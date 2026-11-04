@@ -1,14 +1,10 @@
 cff-version: 1.2.0
-message: "Para los archivos exactos publicados, cite la URL y la versión GitHub r4. El DOI conceptual identifica la edición, no esos mismos bytes."
+message: "Para los archivos exactos publicados, cite la URL y la versión de GitHub."
 title: "The Open Logic Text — edición en español"
 version: "2026-08-20-r4"
 date-released: "2026-08-20"
 authors:
   - name: "The Open Logic Project"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.21997720"
-    description: "Línea conceptual; el registro Zenodo actual no es idéntico al paquete GitHub r4."
 repository-code: "https://github.com/KokunoYumeto/OpenLogic-es"
 url: "https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-08-20-r4"
 license: CC-BY-4.0
@@ -16,7 +12,7 @@ abstract: >-
   Adaptación independiente en español de The Open Logic Text. Las fuentes
   traducidas y la cobertura del lector se verifican por separado; véase
   PUBLICATION_STATUS.json.
-  Traducción y composición asistidas por IA.
+  Traducción y composición hechas por IA.
 preferred-citation:
   type: book
   title: "The Open Logic Text — edición en español"
