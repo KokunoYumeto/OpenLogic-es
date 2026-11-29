@@ -11,3 +11,7 @@ Fuente exacta: commit
 
 La edición fue hecha por IA y no es oficial; no implica el
 respaldo del Open Logic Project. Licencia: CC BY 4.0.
+
+Revisión V2 (29 de noviembre de 2026): las 722 unidades se revisaron frente al commit
+`2e19d0957dca5effe1e739efb13018573bbc41ce` del Open Logic Project (24 de noviembre de 2026); véase
+[history/REVISION_V2_2026-11-29.md](history/REVISION_V2_2026-11-29.md).

@@ -1,26 +1,63 @@
 {
   "schema": "openlogic-publication-status/2",
-  "checked_date": "2026-09-27",
+  "checked_date": "2026-11-29",
   "edition": "es",
-  "status": "Lector completo publicado: 722/722",
+  "status": "Lector completo revisado (V2) publicado: 722/722",
   "source_units_translated": 722,
   "standalone_reader_units": 722,
   "standalone_722_reader_verified": true,
-  "reader_pages": 1140,
-  "reader_revision": "2026-09-20-r2",
-  "github_release": "https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-09-25-reader722-r2",
+  "reader_pages": 893,
+  "reader_revision": "2026-11-28-V2",
+  "english_source_commit": "2e19d0957dca5effe1e739efb13018573bbc41ce",
+  "github_release": "https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-11-29-reader722-v2",
   "github_pdf": {
     "name": "00_OpenLogic_es_722.pdf",
-    "bytes": 6173137,
-    "sha256": "7c58463f0e74ebcbb2a17dfd8696a09aae56b29bc8502347a5bd1c2504ae3a46",
-    "url": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/00_OpenLogic_es_722.pdf",
-    "anonymous_download_rechecked": "2026-09-27"
+    "bytes": 4033556,
+    "sha256": "894b92a33698c96b200ef7929e57c435e806b63252b2736479c09b2b334fe9df",
+    "url": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-11-29-reader722-v2/00_OpenLogic_es_722.pdf",
+    "anonymous_download_rechecked": "2026-11-29"
   },
-  "editable_latex": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/01_OpenLogic_es_722.tex",
-  "complete_source_zip": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/02_OpenLogic_es_fuentes.zip",
-  "zenodo_record": "https://zenodo.org/records/22951064",
-  "doi": "10.5281/zenodo.22951064",
-  "public_release_evidence": "https://github.com/KokunoYumeto/OpenLogic-translations/blob/main/evidence/ROMANCE_READERS_PUBLIC_20260925.json",
+  "editable_latex": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-11-29-reader722-v2/01_OpenLogic_es_722.tex",
+  "complete_source_zip": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-11-29-reader722-v2/02_OpenLogic_es_fuentes.zip",
+  "provenance": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-11-29-reader722-v2/03_OpenLogic_es_proveniencia.md",
+  "revision_records": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-11-29-reader722-v2/04_OpenLogic_es_revision_v2_registros.zip",
+  "revision_v2": {
+    "model": "GPT-6 Astra (modo Pro de ChatGPT)",
+    "effort": "el modo no muestra un nivel de esfuerzo",
+    "units_revised_and_checked": 722,
+    "changes_recorded": 4744,
+    "meaning_errors_corrected": 232,
+    "english_errata_examined": 228,
+    "english_errata_already_correct_in_spanish": 3,
+    "new_english_errata_recorded": 905,
+    "terminology_decisions": 411,
+    "log": {
+      "errors": 0,
+      "undefined_references": 0,
+      "missing_characters": 0,
+      "overfull_boxes": 0
+    },
+    "checked_and_published_by": "Claude Opus 5.5 (Anthropic), esfuerzo max"
+  },
+  "previous_release": {
+    "checked_date": "2026-09-27",
+    "status": "Lector completo publicado: 722/722",
+    "reader_pages": 1140,
+    "reader_revision": "2026-09-20-r2",
+    "github_release": "https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-09-25-reader722-r2",
+    "github_pdf": {
+      "name": "00_OpenLogic_es_722.pdf",
+      "bytes": 6173137,
+      "sha256": "7c58463f0e74ebcbb2a17dfd8696a09aae56b29bc8502347a5bd1c2504ae3a46",
+      "url": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/00_OpenLogic_es_722.pdf",
+      "anonymous_download_rechecked": "2026-09-27"
+    },
+    "editable_latex": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/01_OpenLogic_es_722.tex",
+    "complete_source_zip": "https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/02_OpenLogic_es_fuentes.zip",
+    "zenodo_record": "https://zenodo.org/records/22951064",
+    "doi": "10.5281/zenodo.22951064",
+    "public_release_evidence": "https://github.com/KokunoYumeto/OpenLogic-translations/blob/main/evidence/ROMANCE_READERS_PUBLIC_20260925.json"
+  },
   "historical_reconciliation": {
     "path": "history/PUBLICATION_STATUS_2026-09-04.json",
     "checked_date": "2026-09-04",
@@ -29,6 +66,6 @@
     "explanation": "La cifra 642 pertenecía a una configuración local r6 medida el 4 de septiembre; no describe el PDF independiente de 722 unidades publicado después. Los 80 archivos adicionales incluyen unidades y auxiliares conservados fuera del itinerario ordinario; no son 80 capítulos omitidos."
   },
   "linguistic_review_completed": false,
-  "review_notice": "La completitud del lector y de sus fuentes no equivale a una certificación lingüística ni a una revisión humana. La revisión terminológica y del canon sigue en curso.",
-  "ai_work_notice": "La traducción histórica fue asistida por IA; los registros consultados no permiten atribuir con seguridad un modelo y nivel de esfuerzo a todos los fragmentos. No se inventa esa atribución. El empaquetado y la comprobación de identidad del lector publicado fueron realizados por OpenAI Codex — GPT-6 Astra, esfuerzo Ultra."
+  "review_notice": "La revisión V2, hecha por IA, comparó las 722 unidades con el inglés y fijó 411 decisiones terminológicas; no equivale a una revisión humana, que no se afirma.",
+  "ai_work_notice": "La traducción histórica fue hecha por IA; los registros consultados no permiten atribuir con seguridad un modelo y nivel de esfuerzo a todos los fragmentos. No se inventa esa atribución. El empaquetado y la comprobación de identidad del lector de septiembre los hizo OpenAI Codex — GPT-6 Astra, esfuerzo Ultra. La revisión V2 la hizo GPT-6 Astra en el modo Pro de ChatGPT, que no muestra un nivel de esfuerzo; Claude Opus 5.5 (Anthropic), esfuerzo max, comprobó el registro de compilación, miró páginas, añadió el crédito de IA a la portada y publicó el lector."
 }
