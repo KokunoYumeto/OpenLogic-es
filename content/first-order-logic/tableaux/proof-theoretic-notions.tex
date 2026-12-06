@@ -1,0 +1,192 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{tab}{ptn}}
+      {\olfileid[es]{pl}{tab}{ptn}}
+      
+\olsection{Nociones de teoría de la demostración}
+
+\begin{editorial}
+Esta sección reúne las definiciones de la relación de demostrabilidad y de la
+consistencia para los tableaux.
+\end{editorial}
+
+\begin{explain}
+Así como hemos definido varias nociones semánticas importantes (validez,
+consecuencia lógica y satisfacibilidad), definimos ahora las correspondientes
+\emph{nociones de teoría de la demostración}. Estas no se definen recurriendo
+a la satisfacción de !!{sentence}s en !!{structure}s, sino a la existencia
+de determinados !!{tableau}x cerrados. El descubrimiento de que estas
+nociones coinciden fue importante. Esa coincidencia constituye el contenido
+de los \emph{teoremas de corrección} y \emph{completitud}.
+\end{explain}
+
+
+\begin{defn}[Teoremas]
+Una !!{sentence}~$!A$ es un \emph{teorema} si existe un !!{tableau} cerrado
+para~$\sFmla{\False}{!A}$. Escribimos $\Proves !A$ si $!A$ es un teorema y
+$\Proves/ !A$ si no lo es.
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^a{sentence} $!A$ es \emph{!!{derivable} de} un conjunto de
+!!{sentence}s~$\Gamma$, $\Gamma \Proves !A$, si y solo si existe un
+conjunto finito $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ y un
+!!{tableau} cerrado para el conjunto
+\[
+\{
+  \sFmla{\False}{!A},
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}
+  \}.
+\]
+Si $!A$ no es !!{derivable} de $\Gamma$, escribimos $\Gamma \Proves/
+!A$.
+\end{defn}
+
+\begin{defn}[Consistencia]
+Un conjunto de !!{sentence}s~$\Gamma$ es \emph{inconsistente} si y solo si
+existe un conjunto finito $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ y un
+!!{tableau} cerrado para el conjunto
+\[
+\{
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}  
+  \}.
+\]
+Si $\Gamma$ no es inconsistente, decimos que es \emph{consistente}.
+\end{defn}
+
+\begin{prop}[Reflexividad]
+\ollabel{prop:reflexivity}
+Si $!A \in \Gamma$, entonces $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+Si $!A \in \Gamma$, $\{!A\}$ es un subconjunto finito de~$\Gamma$ y el
+!!{tableau}
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}}, just = \TAss
+    [\sFmla{\True}{\formula{A}}, just = \TAss,close]
+  ]
+\end{oltableau}
+es cerrado.
+\end{proof}
+  
+
+\begin{prop}[Monotonía]
+\ollabel{prop:monotonicity}
+Si $\Gamma \subseteq \Delta$ y $\Gamma \Proves !A$, entonces $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Todo subconjunto finito de~$\Gamma$ es también un subconjunto finito
+de~$\Delta$.
+\end{proof}
+
+\begin{prop}[Transitividad]
+\ollabel{prop:transitivity}
+Si $\Gamma \Proves !A$ y $\{!A\} \cup
+\Delta \Proves !B$, entonces $\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+Supongamos que $\{!A\} \cup \Delta \Proves !B$. Entonces existe un
+subconjunto finito $\Delta_0 = \{!C_1, \dots, !C_n\} \subseteq \Delta$ tal que
+\begin{align*}
+\{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
+\dots, \sFmla{\True}{!C_n}\}
+\intertext{tiene un !!{tableau} cerrado. Si $\Gamma \Proves !A$, existen
+  $!D_1$, \dots, $!D_m \in \Gamma$ tales que}
+\{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
+\dots, \sFmla{\True}{!D_m}\}
+\end{align*}
+tiene un !!{tableau} cerrado.
+
+Considérese ahora el !!{tableau} con supuestos
+\[
+\sFmla{\False}{!B},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n},
+\sFmla{\True}{!D_1}, \dots, \sFmla{\True}{!D_m}.
+\]
+Aplíquese la regla \Cut{} a~$!A$. Esto genera dos ramas: una contiene
+$\sFmla{\True}{!A}$ y la otra $\sFmla{\False}{!A}$. Por tanto, en la primera
+rama están disponibles todas las fórmulas de
+\[
+\{\sFmla{\False}{!B}, \sFmla{\True}{!A},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n}\}
+\]
+Como existe un !!{tableau} cerrado para estos supuestos, podemos unirlo a
+esa rama; toda rama que pasa por $\sFmla{\True}{!A}$ se cierra. En la otra
+rama están disponibles todas las fórmulas de
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!D_1}, \dots,
+\sFmla{\True}{!D_m}\}
+\]
+así que también podemos completar el otro lado para obtener un !!{tableau}
+cerrado. Esto demuestra que $\Gamma \cup \Delta \Proves !B$.
+\end{proof}
+
+Obsérvese que esto significa, en particular, que si $\Gamma \Proves !A$ y $!A
+\Proves !B$, entonces $\Gamma \Proves !B$. También se sigue que, si $!A_1,
+\dots, !A_n \Proves !B$ y $\Gamma \Proves !A_i$ para cada~$i$, entonces
+$\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ es inconsistente si y solo si $\Gamma \Proves !A$ para toda
+!!{sentence}~$!A$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre \olref[fol][tab][ptn]{prop:incons}
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Demuestre \olref[pl][tab][ptn]{prop:incons}
+\end{prob}
+\tagendprob
+
+\begin{prop}[Compacidad]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Si $\Gamma \Proves !A$, existe un subconjunto finito $\Gamma_0
+    \subseteq \Gamma$ tal que $\Gamma_0 \Proves !A$.
+  \item Si todo subconjunto finito de~$\Gamma$ es consistente, entonces
+    $\Gamma$ es consistente.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Si $\Gamma \Proves !A$, existe un subconjunto finito
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ y un !!{tableau} cerrado para
+      \[
+      \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      Este !!{tableau} también demuestra que $\Gamma_0 \Proves !A$.
+    \item Si $\Gamma$ es inconsistente, entonces, para algún subconjunto
+      finito $\Gamma_0 = \{!B_1, \dots, !B_n\}$, existe un !!{tableau}
+      cerrado para
+      \[
+      \{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      Este !!{tableau} cerrado demuestra que $\Gamma_0$ es inconsistente.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

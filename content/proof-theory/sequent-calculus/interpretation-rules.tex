@@ -1,0 +1,144 @@
+% Parte: teoría de la demostración
+% Capítulo: cálculo de secuentes
+% Sección: interpretación de las reglas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{irl}[es]
+
+\olsection{Interpretación de las reglas}
+
+Recuérdese la interpretación de un secuente: un secuente $\Gamma \Sequent
+\Delta$ es verdadero en !!a{structure}~$\Struct{M}$ si al menos un
+$!A \in \Gamma$ es falso o al menos un~$!A \in \Delta$ es verdadero. Podemos
+leer las reglas lógicas de~\Log{G3c} como una codificación de las condiciones de verdad
+de sus !!{formula}s principales. Considérese \RightR{\lif}.
+Su !!{formula} principal es $!A \lif !B$. Es verdadera si $!A$
+es falso o~$!B$ es verdadero. Por tanto, el secuente $\ \Sequent !A \lif !B$ es
+verdadero si y solo si $!A \Sequent !B$ es verdadero. Si añadimos las !!{formula}s de contexto
+$\Gamma$, $\Delta$ a los antecedentes y sucedentes de estos
+secuentes, obtenemos exactamente la conclusión y la premisa de la regla
+\RightR{\lif}. La situación es similar para~\LeftR{\lif}. $!A
+\lif !B$ es falso si $!A$~es verdadero y $!B$~es falso. Así, $!A \lif !B
+\Sequent \ $ es verdadero si y solo si tanto $\ \Sequent !A$ como $!B \Sequent \ $ son
+verdaderos. La conclusión de \LeftR{\lif} equivale a la
+conjunción de sus premisas. Este patrón garantiza que las reglas
+de~\Log{G3c} sean correctas (si todas las premisas son verdaderas, la conclusión es
+verdadera). También garantizan la completitud.
+
+De hecho, las condiciones de verdad de cualquier conectiva veritativo-funcional pueden
+describirse de esta manera como un conjunto de secuentes. Esto se sigue del
+hecho de que toda función de verdad de la lógica clásica puede describirse mediante
+!!a{formula} en forma normal conjuntiva: una conjunción de disyunciones
+de !!{formula}s atómicas y atómicas negadas. Por ejemplo, sea $!A
+\oplus !B$ verdadera si y solo si exactamente una de $!A$ y $!B$ es verdadera, es decir,
+«o exclusivo». Entonces $!A \oplus !B$ es verdadera si y solo si lo es $(!A \lor !B) \land
+(\lnot !A \lor \lnot !B)$, y es falsa si $(\lnot !A \lor !B)
+\land (!A \lor \lnot !B)$ es verdadera. Por tanto, podríamos introducir reglas del cálculo
+de secuentes para $\oplus$ como
+\begin{align*}
+&
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\LeftR{\oplus}}
+\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\\
+&
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\oplus}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \oplus !B$
+\DisplayProof
+\end{align*}
+y estas reglas también serían correctas y completas. Sus conclusiones
+son verdaderas si y solo si todas las premisas son verdaderas.
+
+\begin{prob}
+Supongamos que $!A \downarrow !B$ es verdadera si y solo si ni $!A$ ni~$!B$ son verdaderas
+(«NOR»). ¿Cuáles serían sus reglas de \Log{G3c}? (Encuentre dos secuentes que
+sean verdaderos al mismo tiempo si y solo si $!A \downarrow !B$ es verdadera. Eso proporciona
+la regla \RightR{\downarrow}. Después, encuentre un secuente que sea verdadero
+si y solo si $!A \downarrow !B$ es falsa. Eso proporciona la regla \LeftR{\downarrow}.)
+\end{prob}
+
+En \Log{G3c}, cada conectiva y cuantificador tiene exactamente dos reglas: una
+regla izquierda y una regla derecha. Sin embargo, en \Log{G1c} hay dos reglas
+\LeftR{\land} y dos reglas \RightR{\lor}. La razón es que
+el sistema original de Gentzen~\Log{LK}, en el que se basa \Log{G1c}, tenía
+una variante~\Log{LJ} para una lógica no clásica importante, a saber,
+la lógica intuicionista. Para obtener un sistema que fuera correcto y completo para
+la lógica intuicionista, los sucedentes de todo secuente de~\Log{LJ} están
+restringidos a contener a lo sumo una !!{formula}. Esto hace
+imposible usar la regla \RightR{\lor} de~\Log{G3c}, pues su premisa
+contiene tanto $!A$ como~$!B$ en el sucedente. Por ello, Gentzen usó un par
+de reglas \RightR{\lor} para \Log{LJ}, y usó las mismas para~\Log{LK}.
+La versión intuicionista~\Log{G1i} es, de manera análoga, simplemente~\Log{G1c} con
+todos los sucedentes restringidos a lo sumo a una !!{formula}. (\Log{G3c} también
+tiene una versión intuicionista, pero algunas de sus reglas difieren de
+las reglas correspondientes de~\Log{G3c}. Por ejemplo, también usa un
+par de reglas \RightR{\lor}.)
+
+Es fácil ver que las reglas estructurales de~\Log{G1c} son correctas. Por
+ejemplo, si $\Gamma \Sequent \Delta$ contiene una !!{formula} verdadera a la
+derecha o una !!{formula} falsa a la izquierda, también lo hace $\Gamma \Sequent
+\Delta, !A$: la misma; que $!A$ sea verdadera o falsa es
+irrelevante. Por tanto, si la premisa de~\RightR{\Weakening} es verdadera, también lo es
+su conclusión. Obsérvese que aquí el recíproco no es verdadero. La
+conclusión puede ser verdadera porque $!A$ sea verdadera, y entonces no se
+garantiza que la premisa sea verdadera.
+
+¿Por qué tener reglas estructurales? La contracción (\RightR{\Contraction},
+\LeftR{\Contraction}) se necesita, por ejemplo, para !!{prove} $\ \Sequent !A
+\lor \lnot !A$. Si se comienza con $!A \Sequent !A$, se obtiene primero
+$\Sequent !A, \lnot !A$ mediante~\RightR{\lnot}. Después pueden usarse las dos
+versiones de \RightR{\lor} sucesivamente, una vez para obtener $!A \lor \lnot
+!A$ a partir de $\lnot !A$, y otra para obtener $!A \lor \lnot !A$ a partir de~$!A$.
+Lo que se obtiene es $\ \Sequent !A \lor \lnot !A, !A \lor \lnot !A$. Así, para
+obtener $\Sequent !A \lor \lnot !A$ en~\Log{G1c}, se necesita poder
+«contraer» dos ocurrencias de la misma !!{formula} en !!a{proof}:
+\[
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$\fCenter !A \lor \lnot !A$
+\DisplayProof
+\]
+De hecho, hay secuentes válidos que no podrían demostrarse
+en~\Log{G1c} sin debilitamiento o contracción. Por ejemplo,
+si $!A$ y $!B$ son fórmulas atómicas distintas, un intento de !!{proof}
+del secuente $!A \Sequent !B \lif !A$ en~\Log{G1c} sin reglas estructurales
+tiene que terminar en \RightR{\lif} (pues solo $!B \lif !A$ puede ser
+principal), y eso exige $!B, !A \Sequent !A$ como premisa. Esto, a su vez,
+requiere \LeftR{\Weakening} para obtenerla a partir del axioma $!A \Sequent !A$:
+\[
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!B, !A \fCenter !A$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!A \fCenter !B \lif !A$
+\DisplayProof
+\]
+
+En \Log{G3c}, las reglas de contracción y debilitamiento no son necesarias en
+absoluto. El debilitamiento está incorporado en los axiomas. La contracción puede evitarse en gran medida
+fusionando en uno los dos ejemplares del contexto $\Gamma$, $\Delta$ de las
+reglas con dos premisas. Tanto \Log{G1c} como \Log{G3c} tienen
+reglas de este tipo «con contexto compartido». En las reglas de una sola premisa, la contracción
+solo se necesita para \RightR{\lor}, \LeftR{\land}, \RightR{\lexists}
+y~\LeftR{\lforall}. Las versiones de estas reglas en~\Log{G3c} hacen que
+la contracción sea completamente superflua. Hay un sistema \Log{G2c} (véase
+\olref{tab:G2c}) en el que las reglas con dos premisas tienen contextos
+independientes. En \Log{G2c}, la contracción es aún más importante que
+en~\Log{G1c}.
+
+\subfile{rules-G2c}
+
+\end{document}

@@ -1,0 +1,116 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: pairing-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{pai-alt}
+
+\olsection{Una función de emparejamiento alternativa}
+
+\begin{explain}
+Hay otras enumeraciones de $\Nat^2$ cuyas inversas son más fáciles de
+determinar. He aquí una. En lugar de visualizar la enumeración en una tabla,
+comencemos con la lista de enteros positivos asociada con espacios
+(inicialmente) vacíos. Imaginemos que llenamos sucesivamente estos espacios
+con pares $\tuple{n,m}$ del siguiente modo. Comenzando por los pares que
+tienen~$0$ en la primera posición (es decir, los pares $\tuple{0,m}$),
+colocamos el primero (esto es, $\tuple{0,0}$) en el primer espacio vacío;
+luego dejamos libre un espacio, colocamos el segundo (esto es,
+$\tuple{0,1}$) en el siguiente espacio vacío, volvemos a dejar uno libre, y
+así sucesivamente. El comienzo (incompleto) de nuestra enumeración tiene
+ahora este aspecto:
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} &  & \tuple{0,1} &  & \tuple{0,2} &  & \tuple{0,3} & & \tuple{0,4} &  & \dots \\
+\end{array}
+\]
+Repetimos el procedimiento con los pares $\tuple{1,m}$ en los lugares que
+aún permanecen vacíos, dejando nuevamente libre uno de cada dos espacios
+vacíos:
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} &  & \tuple{0,2} & \tuple{1,1} &
+\tuple{0,3} & & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+Introducimos del mismo modo los pares $\tuple{2,m}$, $\tuple{3,m}$, etc. La
+enumeración completa comienza así:
+\[\small
+\begin{array}{@{}cc c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} & \tuple{2,0}  & \tuple{0,2} &
+\tuple{1,1} & \tuple{0,3} & \tuple{3,0}  & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+Si numeramos las celdas de la tabla anterior según esta enumeración, no
+encontraremos una línea en zigzag nítida, sino la siguiente disposición:
+\[
+\begin{array}{ c | c | c | c | c | c | c | c }
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \dots \\
+\hline
+\mathbf 0 & 1 & 3 & 5 & 7 & 9 & 11 & \dots \\
+\hline
+\mathbf 1 & 2 & 6 & 10 & 14 & 18 & \dots & \dots \\
+\hline
+\mathbf 2 & 4 & 12 & 20 & 28 & \dots & \dots & \dots \\
+\hline
+\mathbf 3 & 8 & 24 & 40 & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 4 & 16 & 48 & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 5 & 32 & \dots & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+Vemos que los pares de la fila~$0$ ocupan los lugares impares de nuestra
+enumeración; es decir, el par $\tuple{0,m}$ ocupa el lugar $2m+1$. Los pares
+de la segunda fila, $\tuple{1,m}$, ocupan lugares cuyo número es el doble de
+un número impar, concretamente $2 \cdot (2m+1)$. Los pares de la tercera
+fila, $\tuple{2,m}$, ocupan lugares cuyo número es cuatro veces un número
+impar, $4 \cdot (2m+1)$; y así sucesivamente. Los factores de $(2m+1)$ para
+cada fila, $1$, $2$, $4$, $8$, \dots, son exactamente las potencias de~$2$:
+$1= 2^0$, $2 = 2^1$, $4 = 2^2$, $8 = 2^3$, \dots\@ De hecho, el exponente
+pertinente es siempre el primer miembro del par considerado. Por tanto, para
+el par $\tuple{n,m}$ el factor es $2^n$. Esto nos da la fórmula general:
+$2^n \cdot (2m+1)$. Sin embargo, esta es una aplicación de los pares a los
+enteros \emph{positivos}; es decir, $\tuple{0,0}$ ocupa la posición~$1$. Si
+queremos comenzar en la posición~$0$, debemos restar~$1$ al resultado. Así
+obtenemos:
+\end{explain}
+
+\begin{ex}
+La función $h\colon \Nat^2 \to \Nat$ dada por
+\[
+h(n,m) = 2^n (2m+1) - 1
+\]
+es una función de emparejamiento para el conjunto de pares de números
+naturales~$\Nat^2$.
+\end{ex}
+
+\begin{explain}
+Por consiguiente, en nuestra segunda enumeración de $\Nat^2$, el par
+$\tuple{0,0}$ tiene código $h(0,0) = 2^0(2\cdot 0+1) - 1 = 0$;
+$\tuple{1,2}$ tiene código $2^{1} \cdot (2 \cdot 2 + 1) - 1 = 2
+\cdot 5 - 1 = 9$; y $\tuple{2,6}$ tiene código $2^{2} \cdot (2
+\cdot 6 + 1) - 1 = 51$.
+\end{explain}
+
+A veces basta con codificar pares de números naturales~$\Nat^2$ sin exigir
+que la codificación sea sobreyectiva. Tales codificaciones tienen inversas
+que solo son funciones parciales.
+
+\begin{ex}
+La función $j\colon \Nat^2 \to \Nat^+$ dada por
+\[
+j(n,m) = 2^n3^m
+\]
+es una función !!{injective} $\Nat^2 \to \Nat$.
+\end{ex}
+
+\end{document}

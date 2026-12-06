@@ -1,0 +1,58 @@
+% Parte: teoría de la demostración
+% Capítulo: normalización
+% Sección: teorema-de-normalización
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nor}{thm}
+
+\olsection{El teorema de normalización}
+
+!!^a{proof} está en forma \emph{normal} si no tiene segmentos de corte. Es
+evidente que esto ocurre si y solo si no podemos aplicarle ni una conversión
+de permutación ni una conversión de reducción. \emph{Normalizar} !!a{proof}
+significa transformarla en una demostración normal aplicando conversiones de
+permutación y reducción hasta que no quede ningún corte. Que esto sea siempre
+posible es el \emph{teorema de normalización}.
+
+\begin{thm}\ollabel{thm:normalization} Toda !!{proof} de \Log{N1i}
+$\delta$ se normaliza; es decir, puede transformarse en
+!!a{proof}~$\delta'$ sin cortes.
+\end{thm}
+
+\begin{proof}
+  Por inducción sobre el rango y la longitud de corte de~$\delta$. La
+  hipótesis de inducción afirma que se normaliza toda !!{proof} que tenga un
+  rango de corte menor, o bien el mismo rango de corte pero una longitud de
+  corte menor.
+
+  Si la longitud de corte es~$0$, no hay cortes y $\delta$ ya es normal.
+  Supóngase, pues, que el rango y la longitud de corte de~$\delta$ son~$>
+  0$. Elíjase un segmento de corte máximo situado lo más arriba y lo más a la derecha posible. Si el segmento de corte tiene longitud $>1$, aplíquese
+  una conversión de permutación. Si tiene longitud~$1$, aplíquese la
+  conversión de reducción correspondiente. El resultado es una nueva
+  !!{proof} que tiene el mismo rango de corte pero una longitud de corte
+  menor, o bien un rango de corte menor, y se aplica la hipótesis de
+  inducción.
+\end{proof}
+
+La estrategia empleada en la demostración anterior (tratar siempre un corte
+máximo situado lo más arriba y lo más a la derecha posible) sugiere un orden
+concreto en el que deben aplicarse las conversiones a !!a{proof} para obtener
+una !!{proof} normal. Sorprendentemente, el orden en realidad no importa. La
+aplicación de conversiones de permutación y reducción en cualquier orden
+termina por producir una demostración normal.
+
+La definición de segmento y corte puede formularse fácilmente para
+\Log{N2i}, y las conversiones de permutación y reducción de \Log{N1i} se
+traducen directamente a \Log{N2i}. En consecuencia, el teorema de
+normalización también vale para \Log{N2i}.
+
+\begin{thm}\ollabel{thm:normalization-N2i} Toda !!{proof} de \Log{N2i}
+$\delta$ se normaliza; es decir, puede transformarse en
+!!a{proof}~$\delta'$ sin cortes.
+\end{thm}
+
+\end{document}

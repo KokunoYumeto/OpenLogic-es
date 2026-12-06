@@ -1,0 +1,136 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: second-order-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{met}{spa}
+
+\olsection{Aritmética de segundo orden}
+
+Recordemos que la teoría $\Th{PA}$ de la aritmética de Peano incluye los
+ocho axiomas de~$\Th{Q}$,
+\begin{align*}
+& \lforall[x][\eq/[x'][\Obj 0]]\\
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])]\\ 
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+\intertext{más todas las oraciones de la forma}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)].
+\end{align*}
+El último es un «esquema», es decir, un patrón que genera infinitas
+!!{sentence}s del lenguaje de la aritmética, una para cada
+!!{formula}~$!A(x)$. Denominamos a este esquema \emph{esquema axiomático de
+inducción} (de primer orden). En la aritmética de Peano de
+\emph{segundo orden}~$\Th{PA^2}$, la inducción puede enunciarse mediante una
+sola oración. $\Th{PA^2}$ consta de los primeros ocho axiomas anteriores más
+el \emph{axioma de inducción} (de segundo orden):
+\[
+\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif \lforall[x][X(x)])].
+\]
+Afirma que, si un subconjunto~$X$ del !!{domain}
+contiene~$\Assign{\Obj{0}}{M}$ y, junto con cada~$x \in \Domain{M}$,
+contiene también~$\Assign{\prime}{M}(x)$ (es decir, es «cerrado bajo el
+sucesor»), entonces contiene todo lo que hay en el !!{domain} (es decir,
+$X = \Domain{M}$).
+
+El axioma de inducción garantiza que cualquier !!{structure} que lo
+satisfaga contiene únicamente aquellos !!{element}s de~$\Domain{M}$ cuya
+presencia exigen los axiomas, es decir, los valores de~$\num{n}$ para
+$n \in \Nat$. Un modelo de $\Th{PA^2}$ no contiene números no estándar.
+
+\begin{thm}
+\ollabel{thm:sol-pa-standard}
+Si $\Sat{M}{\Th{PA^2}}$, entonces $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$.
+\end{thm}
+
+\begin{proof}
+Sea $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$, y supongamos que
+$\Sat{M}{\Th{PA^2}}$. Naturalmente, para cualquier $n \in \Nat$,
+$\Value{\num{n}}{M} \in \Domain{M}$, de modo que
+$N \subseteq \Domain{M}$.
+
+Veamos ahora la inclusión en el otro sentido. Consideremos una asignación
+de variables $s$ con $s(X) = N$. Por hipótesis,
+\begin{align*}
+\Sat{M}{\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x)
+      \lif X(x'))]) \lif \lforall[x][X(x)])]}, & \text{ por tanto}\\
+\Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
+  \lforall[x][X(x)]}[s]. & 
+\end{align*}
+Consideremos el antecedente de este condicional. $\Value{\Obj{0}}{M} \in
+N$, por lo que $\Sat{M}{X(\Obj{0})}[s]$. También se satisface el segundo
+miembro de la conjunción, $\lforall[x][(X(x) \lif X(x'))]$. En efecto,
+supongamos que $x \in N$. Por definición de~$N$,
+$x = \Value{\num{n}}{M}$ para algún~$n$. De ahí se obtiene
+$\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$. Por tanto,
+$\Assign{\prime}{M}(x) \in N$.
+
+Tenemos $\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$.
+En consecuencia, $\Sat{M}{\lforall[x][X(x)]}[s]$. Pero esto significa que,
+para todo $x \in \Domain{M}$, tenemos $x \in s(X) = N$. Por tanto,
+$\Domain{M} \subseteq N$.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:sol-pa-categorical}
+Dos modelos cualesquiera de~$\Th{PA^2}$ son isomorfos.
+\end{cor}
+
+\begin{proof}
+Por \olref{thm:sol-pa-standard}, el dominio de cualquier modelo de
+$\Th{PA^2}$ queda agotado por $\Value{\num{n}}{M}$. Todo modelo de este tipo
+es también un modelo de~$\Th{Q}$. Por
+\olref[mod][mar][stm]{prop:thq-standard}, todo modelo de este tipo es
+estándar, es decir, isomorfo a~$\Struct{N}$.
+\end{proof}
+
+Arriba definimos $\Th{PA^2}$ como la teoría que contiene los primeros ocho
+axiomas aritméticos más el axioma de inducción de segundo orden. De hecho,
+gracias al poder expresivo de la lógica de segundo orden, para la aritmética
+de Peano de segundo orden solo se necesitan los \emph{dos primeros} axiomas
+aritméticos más la inducción.
+
+\begin{prop}\ollabel{prop:sol-pa-definable}
+Sea $\Th{PA^{2\dagger}}$ la teoría de segundo orden que contiene los dos
+primeros axiomas aritméticos (los axiomas del sucesor) y el axioma de
+inducción de segundo orden. Entonces $\le$, $+$ y $\times$ son definibles
+en $\Th{PA^{2\dagger}}$.
+\end{prop}
+
+\begin{proof}
+Para demostrar que $\le$ es definible, debemos encontrar una
+fórmula~$!A_\le(x, y)$ tal que $\Sat{N}{!A_\le(\num n, \num m)}$ si y solo
+si $n \le m$. Consideremos la fórmula
+\[
+!B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
+\]
+Si un conjunto $Y \subseteq \Nat$ satisface $!B(\num n, Y)$,
+entonces $\Setabs{m}{n \le m} \subseteq Y$. Además, el propio conjunto
+$\Setabs{m}{n \le m}$ satisface $!B(\num n, Y)$. Por tanto, podemos tomar
+$!A_\le(x, y) \ident \lforall[Y][(!B(x, Y) \lif Y(y))]$.
+
+Para ver que la suma es definible, obsérvese que $k+l=m$ si y solo si existe
+una función $u$ tal que $u(0)=k$, $u(n')=u(n)'$ para todo $n$, y
+$m = u(l)$. Podemos usar esta equivalencia para definir la suma en
+$\Th{PA^{2\dagger}}$ mediante la siguiente fórmula:
+\[
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
+\] 
+Debe resultar claro que $\Sat{N}{!A_+(\num k, \num l, \num m)}$ si y solo
+si $k+l=m$.
+\end{proof}
+
+\begin{prob}
+Complete la demostración de \olref[sol][met][spa]{prop:sol-pa-definable}.
+\end{prob}
+
+\end{document}

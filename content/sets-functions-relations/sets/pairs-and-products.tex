@@ -1,0 +1,129 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: pairs-and-products
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{pai}
+\olsection{Pares, tuplas y productos cartesianos}
+
+\begin{explain}
+De la extensionalidad se sigue que los elementos de un conjunto no tienen
+orden. Por ello, si queremos representar el orden, usamos \emph{pares
+ordenados} $\tuple{x, y}$. En un par no ordenado $\{x, y\}$ el orden no
+importa: $\{x, y\} = \{y, x\}$. En un par ordenado sí importa: si $x \neq y$,
+entonces $\tuple{x, y} \neq \tuple{y, x}$.
+
+¿Cómo debemos concebir los pares ordenados en teoría de conjuntos? Ante todo,
+queremos conservar la idea de que dos pares ordenados son idénticos si y solo
+si tienen el mismo primer elemento y el mismo segundo elemento; es decir:
+\[
+  \tuple{a, b}= \tuple{c, d}\text{ si y solo si }a = c \text{ y }b=d.
+\]
+Podemos definir los pares ordenados en teoría de conjuntos mediante la
+definición de Wiener--Kuratowski.
+\end{explain}
+
+\begin{defn}[Par ordenado]\ollabel{wienerkuratowski}
+	$\tuple{a, b} = \{\{a\}, \{a, b\}\}$.
+\end{defn}
+
+\begin{prob}
+	Usando \olref[sfr][set][pai]{wienerkuratowski}, demuestre que $\tuple{a,
+	b}= \tuple{c, d}$ si y solo si $a = c$ y $b=d$.
+\end{prob}
+
+\begin{explain}
+Una vez fijada una definición de par ordenado, podemos usarla para definir
+otros conjuntos. Por ejemplo, a veces queremos secuencias ordenadas de más de
+dos objetos, como \emph{ternas} $\tuple{x, y, z}$, \emph{cuádruplas}
+$\tuple{x, y, z, u}$, etc. Podemos concebir las ternas como pares ordenados
+especiales cuyo primer elemento es a su vez un par ordenado: $\tuple{x, y, z}$
+es $\tuple{\tuple{x, y},z}$. Lo mismo vale para las cuádruplas:
+$\tuple{x,y,z,u}$ es $\tuple{\tuple{\tuple{x,y},z},u}$, y así sucesivamente.
+En general, hablamos de \emph{$n$-tuplas ordenadas} $\tuple{x_1, \dots, x_n}$.
+
+Serán útiles ciertos conjuntos de pares ordenados o de otras $n$-tuplas
+ordenadas.
+\end{explain}
+
+\begin{defn}[Producto cartesiano]
+Dados dos conjuntos $A$ y $B$, su \emph{producto cartesiano} $A \times B$ se
+define por
+\[
+  A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ y } y \in B}.
+\]
+\end{defn}
+
+\begin{ex}
+Si $A = \{0, 1\}$ y $B = \{1, a, b\}$, entonces su producto es
+\[
+A \times B = \{ \tuple{0, 1}, \tuple{0, a}, \tuple{0, b},
+    \tuple{1, 1}, \tuple{1, a}, \tuple{1, b} \}.
+\]
+\end{ex}
+
+\begin{ex}
+Si $A$ es un conjunto, el producto de $A$ consigo mismo, $A \times A$, también
+se escribe~$A^2$. Es el conjunto de \emph{todos} los pares $\tuple{x, y}$ con
+$x, y \in A$. El conjunto de todas las ternas $\tuple{x, y, z}$ es $A^3$, y
+así sucesivamente. Podemos dar una definición recursiva:
+\begin{align*}
+  A^1 & = A\\
+  A^{k+1} & = A^k \times A
+\end{align*}
+\end{ex}
+
+\begin{prob}
+Enumere todos los !!{element}s de $\{1, 2, 3\}^3$.
+\end{prob}
+
+\begin{prop}\ollabel{cardnmprod}
+Si $A$ tiene $n$ !!{element}s y $B$ tiene $m$ !!{element}s, entonces $A
+\times B$ tiene $n\cdot m$ elementos.
+\end{prop}
+
+\begin{proof}
+Para cada !!{element}~$x$ de~$A$ hay $m$ !!{element}s de la forma
+$\tuple{x, y} \in A \times B$. Sea $B_x = \Setabs{\tuple{x, y}}{y \in B}$.
+Como siempre que $x_1 \neq x_2$ se tiene $\tuple{x_1, y} \neq \tuple{x_2,
+y}$, resulta que $B_{x_1} \cap B_{x_2} = \emptyset$. Pero si $A = \{x_1,
+\dots, x_n\}$, entonces $A \times B = B_{x_1} \cup \dots \cup B_{x_n}$, de
+modo que tiene $n\cdot m$ !!{element}s.
+
+Para visualizarlo, dispongamos los !!{element}s de~$A \times B$ en una
+cuadrícula:
+\[
+\begin{array}{rcccc}
+  B_{x_1} = & \{\tuple{x_1, y_1} & \tuple{x_1, y_2} & \dots & \tuple{x_1, y_m}\}\\
+  B_{x_2} = & \{\tuple{x_2, y_1} & \tuple{x_2, y_2} & \dots & \tuple{x_2, y_m}\}\\
+  \vdots & & \vdots\\
+  B_{x_n} = & \{\tuple{x_n, y_1} & \tuple{x_n, y_2} & \dots & \tuple{x_n, y_m}\}
+\end{array}
+\]
+Como todos los $x_i$ son distintos y todos los $y_j$ son distintos, no hay
+dos pares iguales en esta cuadrícula, y hay $n\cdot m$ pares.
+\end{proof}
+
+\begin{prob}
+Demuestre por inducción sobre~$k$ que, para todo $k \ge 1$, si $A$ tiene $n$
+!!{element}s, entonces $A^k$ tiene $n^k$ !!{element}s.
+\end{prob}
+
+\begin{ex}
+Si $A$ es un conjunto, una \emph{palabra} sobre~$A$ es cualquier secuencia de
+!!{element}s de~$A$. Una secuencia puede concebirse como una $n$-tupla de
+!!{element}s de~$A$. Por ejemplo, si $A = \{a, b, c\}$, la secuencia ``$bac$''
+puede concebirse como la terna~$\tuple{b, a, c}$. Las palabras, es decir, las
+secuencias de símbolos, tienen una importancia fundamental en informática.
+Por convención, contamos los !!{element}s de~$A$ como secuencias de longitud
+~$1$ y $\emptyset$ como la secuencia de longitud~$0$. El conjunto de \emph{todas}
+las palabras sobre~$A$ es entonces
+\[
+A^* = \{\emptyset\} \cup A \cup A^2 \cup A^3 \cup \dots
+\]
+\end{ex}
+
+\end{document}

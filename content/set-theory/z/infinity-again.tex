@@ -1,0 +1,140 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{z}{infinity-again}	
+\olsection{Infinito}
+
+Ya tenemos suficientes axiomas para garantizar que hay infinitos
+conjuntos (si hay alguno). En efecto, supongamos que existe algún conjunto, de modo que
+existe $\emptyset$ (por \olref[sth][z][sep]{prop:emptyexists}). Ahora bien, para
+cualquier conjunto~$x$, existe el conjunto $x \cup \{x\}$ por
+\olref[sth][z][pairs]{prop:pairsconsequences}. Así, tras aplicar esto unas cuantas
+veces, obtendremos los conjuntos siguientes:
+\begin{enumerate}
+	\item[0.] $\emptyset$ %& $0$ & stage $0$\\
+	\item[1.] $ \{\emptyset\}$ %& $1$ & stage $1$\\
+	\item[2.] $\{\emptyset, \{\emptyset\}\}$ %& $2$ & stage $2$\\
+	\item[3.] $\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}$ %&$3$ & stage $3$\\
+	\item[4.] $\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}, \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}\}$% & $4$ & stage $4$ 
+\end{enumerate}
+y podemos comprobar que cada uno de estos conjuntos es distinto. 
+
+Hemos comenzado la numeración en $0$ por varias razones. Una de
+ellas es la siguiente. No es muy difícil comprobar que el conjunto que hemos
+etiquetado como ``$n$'' tiene exactamente $n$ miembros y que (intuitivamente) se forma
+en la $n$-ésima etapa. 
+
+Pero hay un problema. Esto nos proporciona \emph{infinitos} conjuntos, pero no
+garantiza que haya un \emph{conjunto infinito}, es decir, un conjunto con
+infinitos miembros. Y esto importa de verdad: a menos que podamos hallar un
+conjunto infinito (en el sentido de Dedekind), no podemos construir un álgebra de Dedekind. Pero
+queremos un álgebra de Dedekind para poder tratarla como el conjunto de los
+números naturales. (Compárese con
+\olref[sfr][infinite][dedekindsproof]{sec}.)
+
+Es importante señalar que los axiomas que hemos establecido hasta ahora \emph{no}
+garantizan la existencia de ningún conjunto infinito. Por tanto, debemos establecer un
+nuevo axioma:
+
+\begin{axiom}[Infinito]
+Hay un conjunto, $I$, tal que $\emptyset \in I$ y $x \cup \{x\} \in I$ siempre que $x \in I$.
+\begin{align*}
+	\exists I( & (\exists o \in I)\forall x\ x \notin o \land {}\\
+	& (\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x)))
+\end{align*}
+\end{axiom}
+
+El axioma de infinito permite obtener un álgebra de Dedekind a partir de
+$I$. Para ello se toma la clausura de $\emptyset$ bajo la función sucesor
+$s(x) = x\cup
+\{x\}$. En esta clausura, la inducción permite comprobar que el sucesor es
+inyectivo y que el conjunto vacío no está en su imagen; no hace falta
+suponer que sea inyectivo en todo el conjunto inductivo inicial. Así se
+obtiene un conjunto infinito en el sentido de Dedekind, de acuerdo con la
+construcción de
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra}.
+Trataremos el álgebra así obtenida como nuestro conjunto de números naturales.
+Más precisamente:
+\begin{defn}\ollabel{defnomega}
+Sea $I$ cualquier conjunto que nos proporcione el axioma de infinito. Sea $s$
+la función $s(x) = x \cup \{x\}$. Sea $\omega =
+\closureofunder{s}{\emptyset}$. Los miembros de $\omega$ reciben el nombre de
+\emph{números naturales}, y decimos que $n$ es el resultado de $n$ aplicaciones
+de $s$ a $\emptyset$.
+\end{defn}
+
+Ahora puede volver atrás y comprobar que el conjunto etiquetado como ``$n$'', unos
+párrafos antes, se tratará \emph{como} el número $n$. 
+
+Examinaremos la importancia de esta estipulación en
+\olref[sth][z][nat]{sec}. Por ahora, nos permite demostrar un
+resultado intuitivo:
+
+\begin{prop}\ollabel{naturalnumbersarentinfinite}
+Ningún número natural es infinito en el sentido de Dedekind.
+\end{prop}
+
+\begin{proof}
+La demostración es por inducción, es decir, mediante
+\olref[sfr][infinite][induction]{thm:dedinfiniteinduction}. Es evidente que $0
+= \emptyset$ no es infinito en el sentido de Dedekind. Para el paso inductivo,
+estableceremos la contrapositiva: si (absurdamente) $s(n)$ es infinito en el sentido de Dedekind,
+entonces $n$ es infinito en el sentido de Dedekind. 
+
+Supongamos, pues, que $s(n)$ es infinito en el sentido de Dedekind; es decir, que hay alguna
+!!{injection} $f$ con $\ran{f}\subsetneq \dom{f} = s(n) = n \cup
+\{n\}$. Hay dos casos que considerar. 
+
+\emph{Caso 1: $n \notin \ran{f}$.} Entonces $\ran{f} \subseteq n$, y $f(n) \in n$. Sea $g = \funrestrictionto{f}{n}$; ahora $\ran{g} =
+\ran{f} \setminus \{f(n)\} \subsetneq n = \dom{g}$. Por tanto, $n$ es
+infinito en el sentido de Dedekind. 
+
+\emph{Caso 2: $n \in \ran{f}$.} Fijemos $m \in \dom{f} \setminus \ran{f}$ y definamos una función $h$ con dominio $s(n) = n \cup \{n\}$:
+\[
+h(x) = 
+	\begin{cases}
+		f(x) & \text{si }f(x) \neq n\\
+		m & \text{si }f(x)=n
+	\end{cases}
+\]
+Así, $h$ y $f$ coinciden en todas partes, salvo que $h(f^{-1}(n)) = m
+\neq n = f(f^{-1}(n))$. Puesto que $f$ es !!a{injection}, $n \notin
+\ran{h}$; y $\ran{h} \subsetneq \dom{h} = s(n)$. Ahora $n$ es
+infinito en el sentido de Dedekind, por el argumento del caso 1.
+\end{proof}
+
+Queda, sin embargo, la cuestión de cómo podríamos \emph{justificar} el axioma
+de infinito. La respuesta breve es que tendremos que añadir otro
+principio al relato que hemos venido exponiendo. Ese principio es el
+siguiente:
+\begin{enumerate}
+	\item[] \stagesinf. Hay una etapa infinita. Es decir, hay una etapa que (a) no es la primera y que (b) tiene algunas etapas anteriores, pero que (c) no tiene predecesora inmediata.
+\end{enumerate}
+El axioma de infinito se sigue directamente de este principio.
+Sabemos que el número natural $n$ se forma en la etapa $n$. Por tanto, el conjunto
+$\omega$ se forma en la primera etapa infinita. Y el propio $\omega$
+es testigo del axioma de infinito. 
+
+Esto, sin embargo, solo nos devuelve a la cuestión de cómo podríamos
+justificar \stagesinf. Al igual que \stagessucc, no era una parte explícita
+del relato que contamos acerca de la jerarquía acumulativa-iterativa. Pero
+hay algo más: nada en la propia idea de una jerarquía iterativa, en la
+que los conjuntos se forman etapa por etapa, nos obliga a pensar que el
+proceso comprende una etapa \emph{infinita}. Parece perfectamente coherente
+pensar que las etapas están ordenadas como los números naturales. 
+
+Esto, sin embargo, da lugar a un problema evidente. En
+\olref[sfr][infinite][dedekindsproof]{sec}, consideramos la
+``demostración'' de Dedekind de que existe un conjunto infinito en el sentido de Dedekind (de
+pensamientos). Puede que esta no le haya parecido muy satisfactoria. Pero si
+\stagesinf{} no nos viene ``impuesto'' por la concepción iterativa de
+los conjuntos (o por ``las leyes del pensamiento''), entonces seguimos sin una
+justificación intrínseca de la afirmación de que existe un conjunto infinito en el sentido de Dedekind.
+
+Hay mucho más que decir al respecto, por supuesto. Pero cabe esperar que ahora
+se encuentre en condiciones de empezar a pensar qué podría \emph{hacer falta} para
+justificar un axioma (o principio). En lo que sigue, simplemente daremos
+\stagesinf{} por supuesto.
+
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ord-arithmetic}{expo}
+\olsection{Exponenciación ordinal}
+
+Pasamos ahora a la exponenciación ordinal. Por desgracia, no hay una
+definición sintética \emph{elegante} de la exponenciación ordinal.
+
+Desde luego, \emph{hay} definiciones sintéticas explícitas. Esta es una
+de ellas. Sea $\text{finfun}(\alpha,\beta)$ el conjunto de todas las
+funciones $f \colon \alpha \to \beta$ tales que $\Setabs{\gamma \in
+\alpha}{f(\gamma) \neq 0}$ es equinumeroso con algún número natural.
+Definamos un buen orden sobre $\text{finfun}(\alpha,\beta)$ mediante $f
+\sqsubset g$ si y solo si $f \neq g$ y $f(\gamma_0) < g(\gamma_0)$, donde
+$\gamma_0 = \text{max}\Setabs{\gamma \in \alpha}{f(\gamma) \neq
+g(\gamma)}$. Entonces podemos definir $\ordexpo{\alpha}{\beta}$ como
+$\ordtype{\text{finfun}(\beta, \alpha), \sqsubset}$. Potter utiliza
+esta definición explícita e inmediatamente explica:
+\begin{quote}
+	La elección de este orden viene determinada únicamente por nuestro
+	deseo de obtener una definición de la exponenciación ordinal que
+	satisfaga la condición recursiva apropiada\ldots, y resulta mucho más
+	difícil de imaginar que la suma ordenada o el producto ordenado.
+	\citep[p.~199]{Potter2004}
+\end{quote}
+Exactamente. Explicamos la suma como ``una copia de $\alpha$ seguida de
+una copia de $\beta$'', y la multiplicación como ``una secuencia de tipo
+$\beta$ de copias de $\alpha$''. Pero no tenemos nada conciso que decir
+sobre $\text{finfun}(\beta, \alpha)$. Por eso, en su lugar ofreceremos
+la definición de la exponenciación ordinal directamente \emph{por}
+recursión transfinita, es decir:
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{cuando $\beta$ es un ordinal límite y $\alpha \neq 0$}\\
+\ordexpo{0}{\beta} &= 0 & & \text{cuando $\beta$ es un ordinal límite}
+\end{align*}
+\end{defn}
+
+Si trabajáramos \emph{como} teóricos de conjuntos, quizá querríamos
+explorar algunas propiedades de la exponenciación ordinal. Pero no
+tenemos mucho más que añadir, salvo señalar el hecho nada sorprendente
+de que la exponenciación ordinal no es conmutativa. Así,
+$\ordexpo{2}{\omega} =
+\bigcup_{\delta < \omega}\ordexpo{2}{\delta} = \omega$, mientras que
+$\ordexpo{\omega}{2} = \omega \ordtimes \omega$. Pero tampoco deberíamos
+\emph{esperar} que la exponenciación sea conmutativa, pues no lo es con
+los números naturales: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$. 
+
+\begin{prob}
+Mediante inducción transfinita, demuestre que, si definimos
+$\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\beta, \alpha),
+\sqsubset}$, obtenemos las ecuaciones de recursión de
+\olref[sth][ord-arithmetic][expo]{ordexporecursion}.
+\end{prob}
+
+\end{document}

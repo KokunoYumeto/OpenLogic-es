@@ -1,0 +1,119 @@
+% Publication layout for the independent Spanish complete edition.
+% It preserves the live 160 x 230 mm textbook geometry and 128 mm measure.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{open-logic-es-publication}[2026/08/21 Spanish textbook layout]
+
+\definecolor{esvioleta}{HTML}{583D72}
+\definecolor{esvioletaclaro}{HTML}{DDD4E4}
+\definecolor{estinta}{HTML}{282326}
+
+\setstocksize{230mm}{160mm}
+\settrimmedsize{230mm}{160mm}{*}
+\setlrmarginsandblock{18mm}{14mm}{*}
+\setulmarginsandblock{18mm}{22mm}{*}
+\setheadfoot{9.7mm}{7mm}
+\setheaderspaces{5.1mm}{*}{*}
+\checkandfixthelayout
+
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.25em}
+\setsecnumdepth{subsection}
+\settocdepth{chapter}
+
+\hypersetup{
+  linkcolor=estinta,
+  citecolor=esvioleta,
+  urlcolor=dark-gray
+}
+
+\makepagestyle{esheadings}
+\makepsmarks{esheadings}{%
+  \createmark{chapter}{both}{shownumber}{\chaptername\ }{.\ }
+  \createmark{section}{right}{shownumber}{}{.\ }
+  \createplainmark{toc}{both}{\contentsname}
+  \createplainmark{lof}{both}{\listfigurename}
+  \createplainmark{lot}{both}{\listtablename}
+  \createplainmark{bib}{both}{\bibname}
+  \createplainmark{index}{both}{\indexname}
+  \createplainmark{glossary}{both}{\glossaryname}
+}
+\makeevenhead{esheadings}{}{}{\small\sffamily\color{estinta}\leftmark}
+\makeoddhead{esheadings}{\small\sffamily\color{estinta}\rightmark}{}{}
+\makeheadrule{esheadings}{\textwidth}{0.35pt}
+\makeevenfoot{esheadings}{\sffamily\bfseries\color{esvioleta}\thepage}{}{}
+\makeoddfoot{esheadings}{}{}{\sffamily\bfseries\color{esvioleta}\thepage}
+
+\copypagestyle{esplain}{empty}
+\makeevenfoot{esplain}{\sffamily\color{esvioleta}\thepage}{}{}
+\makeoddfoot{esplain}{}{}{\sffamily\color{esvioleta}\thepage}
+\aliaspagestyle{chapter}{esplain}
+\aliaspagestyle{part}{esplain}
+
+\makeatletter
+
+\let\es@pendingpart\@empty
+\newcommand*{\espart}[1]{%
+  \clearpage
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{\thepart}#1}%
+  \partmark{#1}%
+  \gdef\es@pendingpart{#1}%
+}
+\def\ol@partcs{espart}
+
+\newcommand*{\es@printpendingpart}{%
+  \ifx\es@pendingpart\@empty
+  \else
+    {\raggedright\sffamily\bfseries\color{esvioleta}%
+      \small\MakeUppercase{\partname\space\thepart}\par
+      \vspace{3pt}%
+      \LARGE\es@pendingpart\par}%
+    \vspace{18pt}%
+    \global\let\es@pendingpart\@empty
+  \fi
+}
+
+\makechapterstyle{eschapter}{%
+  \setlength{\beforechapskip}{18pt}%
+  \setlength{\midchapskip}{7pt}%
+  \setlength{\afterchapskip}{25pt}%
+  \renewcommand*{\chapnamefont}{%
+    \normalfont\sffamily\bfseries\small\color{esvioleta}}%
+  \renewcommand*{\chapnumfont}{%
+    \normalfont\sffamily\bfseries\fontsize{42pt}{42pt}\selectfont%
+    \color{esvioletaclaro}}%
+  \renewcommand*{\chaptitlefont}{%
+    \normalfont\sffamily\bfseries\fontsize{25pt}{28pt}\selectfont%
+    \color{esvioleta}}%
+  \renewcommand*{\printchaptername}{\es@printpendingpart}%
+  \renewcommand*{\chapternamenum}{}%
+  \renewcommand*{\printchapternum}{%
+    \chapnumfont\thechapter\hspace{10pt}%
+    \chapnamefont\MakeUppercase{\@chapapp}}%
+  \renewcommand*{\afterchapternum}{\par\nobreak\vskip 7pt}%
+  \renewcommand*{\printchaptertitle}[1]{%
+    \raggedright\chaptitlefont ##1\par}%
+}
+\chapterstyle{eschapter}
+
+\makeatother
+
+\setsecheadstyle{\Large\sffamily\bfseries\color{esvioleta}\raggedright}
+\setsubsecheadstyle{\large\sffamily\bfseries\color{estinta}\raggedright}
+\setsubsubsecheadstyle{\normalsize\sffamily\bfseries\color{estinta}\raggedright}
+
+\renewcommand*{\cftpartfont}{\sffamily\bfseries\color{esvioleta}}
+\renewcommand*{\cftpartpagefont}{\sffamily\bfseries\color{esvioleta}}
+\renewcommand*{\cftchapterfont}{\sffamily\bfseries\color{estinta}}
+\renewcommand*{\cftchapterpagefont}{\sffamily\bfseries\color{estinta}}
+\setlength{\cftbeforepartskip}{1.25em plus 0.25em minus 0.15em}
+\setlength{\cftbeforechapterskip}{0.42em plus 0.15em minus 0.1em}
+\setlength{\cftpartindent}{0pt}
+\setlength{\cftpartnumwidth}{3em}
+\setpnumwidth{3em}
+\setrmarg{4em}
+
+\captionnamefont{\small\sffamily\bfseries\color{esvioleta}}
+\captiontitlefont{\small}

@@ -1,0 +1,77 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{seq}{rul}
+
+\olsection{Reglas y \usetoken{p}{derivation}}
+
+En lo que sigue, sean $\Gamma, \Delta, \Pi, \Lambda$ secuencias finitas de
+!!{sentence}s.
+
+\begin{defn}[Secuente]
+Un \emph{secuente de $n$ lados} es una expresión de la forma
+\[
+\Gamma_1 \nSequent \dots \nSequent \Gamma_n
+\]
+donde cada $\Gamma_i$ es una secuencia finita (posiblemente vacía) de
+!!{sentence}s del lenguaje~$\Lang L$.
+\end{defn}
+
+\begin{defn}[Secuente inicial]
+Un \emph{secuente inicial de $n$ lados} es un secuente de $n$ lados de la
+forma $!A \nSequent \dots \nSequent !A$ para cualquier !!{sentence} $!A$
+del lenguaje.
+
+Si el lenguaje contiene una conectiva de aridad $0$~$\star$, es decir, una
+constante proposicional, tomamos también el secuente $\dots \nSequent
+\star \nSequent \dots$, donde $\star$ aparece en la posición correspondiente
+al valor de verdad asociado con~$\tf{\star} \in V$, y las demás posiciones
+quedan vacías.
+\end{defn}
+
+Para cada conectiva de una lógica de $n$ valores~$\Log{L}$, hay una regla
+lógica por cada valor de verdad que esa conectiva puede tomar en~$\Log{L}$.
+Las !!{derivation}s en un cálculo de secuentes de $n$ lados para~$\Log{L}$
+son árboles de secuentes cuyos secuentes superiores son secuentes iniciales;
+si un secuente se encuentra debajo de uno o más secuentes, debe seguirse
+correctamente de ellos mediante una regla de inferencia para las conectivas
+de~$\Log{L}$.
+
+\begin{defn}[Teoremas]
+!!^a{sentence}~$!A$ es un \emph{teorema} de una lógica de $n$
+valores~$\Log{L}$ si existe !!a{derivation} del secuente de $n$ lados que
+contiene $!A$ en cada posición correspondiente a un valor de verdad designado
+de~$\Log{L}$, y está vacío en las demás posiciones. Escribimos $\Proves[\Log{L}] !A$ si $!A$ es un teorema y
+$\Proves/[\Log{L}] !A$ si no lo es.
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^a{sentence}~$!A$ es \emph{!!{derivable} de} un conjunto de
+!!{sentence}s~$\Gamma$ en una lógica de $n$ valores~$\Log{L}$,
+$\Gamma \Proves[\Log{L}] !A$, si y solo si existe un subconjunto finito
+~$\Gamma_0 \subseteq \Gamma$ y una secuencia $\Gamma_0'$ de las
+!!{sentence}s de~$\Gamma_0$ tales que el secuente siguiente tiene
+!!a{derivation}:
+\[ \Lambda_1 \nSequent \dots \nSequent \Lambda_n \] donde $\Lambda_i$
+es $!A$ si la posición $i$ corresponde a un valor de verdad designado, y
+$\Gamma_0'$ en caso contrario. Si $!A$ no es !!{derivable} de $\Gamma$,
+escribimos $\Gamma \Proves/ !A$.
+\end{defn}
+
+Por ejemplo, la lógica de \L ukasiewicz de $3$ valores tiene un cálculo de
+secuentes de $3$ lados. En un secuente de $3$ lados
+$\Gamma \nSequent \Pi \nSequent \Delta$, $\Gamma$ corresponde a~$\False$,
+$\Delta$ a~$\True$ y $\Pi$ a~$\Undef$. Los axiomas son
+$!A \nSequent !A \nSequent !A$. Si $\Gamma$ es finito y se escribe como
+una secuencia, puesto que solo $\True$ está designado,
+$\Gamma \Proves[\LogLuk[3]] !A$ si y solo si el secuente
+$\Gamma \nSequent \Gamma \nSequent !A$ tiene !!a{derivation}. (Si también
+se designara $\Undef$, necesitaríamos !!a{derivation} de
+$\Gamma \nSequent !A \nSequent !A$.)
+
+\end{document}

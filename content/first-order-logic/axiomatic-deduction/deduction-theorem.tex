@@ -1,0 +1,131 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: deduction-theorem
+
+% verificación de propiedades de la demostrabilidad necesarias para los
+% conjuntos maximalmente consistentes del capítulo sobre completitud.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{axd}{ded}}
+      {\olfileid[es]{pl}{axd}{ded}}
+
+\olsection{El teorema de deducción}
+
+Como hemos visto, proporcionar !!{derivation}s en un sistema axiomático es
+engorroso, y las !!{derivation}s pueden ser difíciles de encontrar. En
+lugar de escribir efectivamente largas listas de !!{formula}s, suele ser más
+fácil argumentar que tales !!{derivation}s existen utilizando unos pocos
+resultados sencillos. Ya hemos establecido tres resultados de ese tipo:
+\olref[ptn]{prop:reflexivity} dice que siempre podemos afirmar $\Gamma
+\Proves !A$ cuando sabemos que $!A \in \Gamma$.
+\olref[ptn]{prop:monotonicity} dice que, si $\Gamma \Proves !A$, entonces
+también $\Gamma \cup \{!B\} \Proves !A$. Y
+\olref[ptn]{prop:transitivity} implica que, si $\Gamma \Proves !A$ y $!A
+\Proves !B$, entonces $\Gamma \Proves !B$. He aquí otro resultado sencillo,
+una versión «meta» de modus ponens:
+
+\begin{prop}
+  \ollabel{prop:mp} Si $\Gamma \Proves !A$ y $\Gamma \Proves !A \lif !B$,
+  entonces $\Gamma \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  Tenemos que $\{!A, !A \lif !B\} \Proves !B$:
+  \begin{derivation}
+    1. & $!A$ & Hip.\\
+    2. & $!A \lif !B$ & Hip.\\
+    3. & $!B$ & 1, 2, MP
+  \end{derivation}
+  Por \olref[ptn]{prop:transitivity}, $\Gamma \Proves !B$.
+\end{proof}
+
+El resultado más importante que utilizaremos en este contexto es el teorema
+de deducción:
+
+\begin{thm}[Teorema de deducción]
+\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$ si y solo si
+$\Gamma \Proves !A \lif !B$.
+\end{thm}
+
+\begin{proof}
+\iftag{FOL}{En esta sección tratamos las derivaciones cuya única regla de inferencia es modus ponens. Los casos de las reglas de cuantificadores se tratan en \olref[ddq]{thm:deduction-thm-q}. }{}La dirección «si» es inmediata. Si $\Gamma \Proves !A \lif !B$, entonces
+también $\Gamma \cup \{!A\} \Proves !A \lif !B$ por
+\olref[ptn]{prop:monotonicity}. Además, $\Gamma \cup \{!A\} \Proves !A$ por
+\olref[ptn]{prop:reflexivity}. Por tanto, por \olref{prop:mp}, $\Gamma \cup
+\{!A\} \Proves !B$.
+
+Para la dirección «solo si», procedemos por inducción sobre la longitud de la
+!!{derivation} de $!B$ a partir de $\Gamma \cup \{!A\}$.
+
+Como base de la inducción, demostramos la afirmación para toda !!{derivation}
+de longitud~$1$. !!^a{derivation} de~$!B$ a partir de $\Gamma \cup \{!A\}$
+de longitud~$1$ consta únicamente de $!B$; y, si es correcta, $!B$ puede
+pertenecer a $\Gamma \cup \{!A\}$ o ser un axioma. Si
+$!B \in \Gamma$ o es un axioma,
+entonces $\Gamma \Proves !B$. También tenemos que $\Gamma \Proves !B \lif
+(!A \lif !B)$ por \olref[prp]{ax:lif1}, y \olref{prop:mp} da $\Gamma
+\Proves !A \lif !B$. Si $!B \in \{ !A\}$, entonces $\Gamma \Proves !A
+\lif !B$ porque la última !!{formula}~$!A \lif !B$ es la misma que $!A \lif
+!A$, y ya la derivamos en \olref[pro]{ex:identity}.
+
+Para el paso inductivo, supongamos que !!a{derivation} de~$!B$ a partir de
+$\Gamma \cup \{!A\}$ termina con un paso~$!B$ justificado por modus ponens.
+(Si no está justificado por modus ponens, entonces $!B \in \Gamma$, $!B
+\ident !A$ o $!B$ es un axioma, y se aplica el mismo razonamiento que en la
+base de la inducción.) Entonces algunos pasos anteriores de la !!{derivation}
+son $!C \lif !B$ y $!C$, para alguna !!{formula}~$!C$; es decir, $\Gamma
+\cup \{!A\} \Proves !C \lif !B$ y $\Gamma \cup \{!A\} \Proves !C$, y las
+!!{derivation}s respectivas son más cortas, por lo que se les aplica la
+hipótesis de inducción. Tenemos, pues, ambas afirmaciones:
+\begin{align*}
+  & \Gamma \Proves !A \lif (!C \lif !B); \\
+  & \Gamma \Proves !A \lif !C.
+\end{align*}
+Pero también
+\[
+\Gamma \Proves (!A \lif (!C \lif !B)) \lif
+((!A\lif !C)  \lif (!A \lif !B)),
+\]
+por \olref[prp]{ax:lif2}, y dos aplicaciones de \olref{prop:mp} dan
+$\Gamma \Proves !A \lif !B$, como se requería.
+\end{proof}
+
+Obsérvese que \olref[prp]{ax:lif1} y \olref[prp]{ax:lif2} se eligieron
+precisamente para que se cumpliera el teorema de deducción.
+
+Los siguientes son algunos hechos útiles acerca de la !!{derivability}, que
+dejamos como ejercicios.
+
+\begin{prop}
+  \ollabel{prop:derivfacts}
+\begin{enumerate}
+\item $\Proves (!A \lif !B) \lif ((!B \lif !C)
+  \lif (!A \lif !C))$; \ollabel{derivfacts:a}
+\item Si $\Gamma \cup \{ \lnot !A\} \Proves \lnot !B$, entonces $\Gamma
+  \cup \{ !B\} \Proves !A$ (contraposición); \ollabel{derivfacts:b}
+\item $\{ !A, \lnot!A\} \Proves !B$ (ex falso quodlibet,
+  explosión); \ollabel{derivfacts:c}
+\item $\{ \lnot\lnot!A\} \Proves !A$ (eliminación de la doble
+  negación);\ollabel{derivfacts:d}
+\item Si $\Gamma \Proves \lnot\lnot!A$, entonces $\Gamma \Proves
+  !A$;\ollabel{derivfacts:e}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+  Demuestre \olref[fol][axd][ded]{prop:derivfacts}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  Demuestre \olref[pl][axd][ded]{prop:derivfacts}.
+\end{prob}
+\tagendprob
+
+\end{document}

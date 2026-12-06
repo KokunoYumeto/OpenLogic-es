@@ -1,0 +1,107 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{his}{set}{pathology}
+\olsection{Patologías}
+
+Sin embargo, resultó que la definición de \emph{límite} permitía algunas
+construcciones bastante «patológicas».
+
+Hacia la década de 1830, Bolzano descubrió una función que era
+\emph{continua en todas partes}, pero \emph{no era diferenciable en ningún punto}.
+(Por desgracia, Bolzano nunca publicó este descubrimiento; los matemáticos
+conocieron la idea por primera vez en 1872, gracias al descubrimiento
+independiente de la misma idea por Weierstrass.)\footnote{La historia está
+documentada en notas al pie extremadamente minuciosas del artículo de
+Wikipedia sobre \href{http://en.wikipedia.org/wiki/Weierstrass_function}{la
+función de Weierstrass}.} Esto resultó, por decirlo suavemente, bastante
+sorprendente. Es fácil encontrar funciones, como $|x|$, que sean continuas
+en todas partes pero no diferenciables en un punto concreto. Sin embargo,
+una función continua en todas partes pero no diferenciable
+\emph{en ningún punto} es algo muy distinto. Pensemos por un momento en cómo se
+podría intentar dibujar una función así. Para garantizar que sea continua,
+debe poder dibujarse sin levantar nunca el lápiz del papel; pero, para
+garantizar que no sea diferenciable en ningún punto, habría que cambiar
+bruscamente y sin cesar la dirección del lápiz.
+
+Siguieron otras «patologías». El 5 de enero de 1874, Cantor escribió una
+carta a Dedekind en la que planteaba el problema:
+\begin{quote}
+¿Puede establecerse una correspondencia biunívoca entre una superficie
+(por ejemplo, un cuadrado con su contorno) y una línea (por ejemplo, un
+segmento rectilíneo con sus extremos), de modo que a cada punto de la
+superficie le corresponda un punto de la línea y, recíprocamente, a cada
+punto de la línea le corresponda un punto de la superficie?
+
+Por el momento, la respuesta a esta pregunta todavía me parece muy difícil,
+aunque también aquí uno se siente tan impelido a responder \emph{no} que
+desearía considerar la demostración casi superflua.
+[Citado en \citealt{Gouvea2011}]
+\end{quote}
+Pero, en 1877, Cantor demostró que se había equivocado. En realidad, una
+línea y un cuadrado tienen exactamente el mismo número de puntos. El 29 de
+junio de 1877 escribió a Dedekind «\emph{je le vois, mais je ne le crois
+pas}»; es decir, «lo veo, pero no lo creo». En el relato histórico habitual de las
+matemáticas, esto suele tomarse como indicio de hasta qué punto estos nuevos
+resultados eran \emph{literalmente increíbles} para los matemáticos de la
+época. (La correspondencia se presenta en \citet{Gouvea2011}, y volvemos a
+ella en \olref[his][set][mythology]{sec}. La demostración de Cantor se esboza
+en \olref[his][set][cantorplane]{sec}.)
+
+Inspirado por el resultado de Cantor, Peano comenzó a preguntarse si sería
+posible establecer una aplicación \emph{continua} de una línea sobre un plano. Se trataría de
+una \emph{curva que llena el espacio}. En \citeyear{Peano1890}, Peano
+construyó precisamente una curva de este tipo. El resultado es verdaderamente
+contraintuitivo: Euclides había definido una línea como «longitud sin anchura»
+(Libro I, Definición 2), pero Peano había mostrado que, enrollando
+adecuadamente una línea, su longitud puede convertirse en anchura. En
+\citeyear{Hilbert1891}, Hilbert describió una curva que llena el espacio algo
+más intuitiva, junto con algunas figuras que la ilustraban. La curva se
+construye por etapas, y estas son las seis primeras etapas de la construcción:
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=110pt, yshift=10pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=2}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=205pt, yshift=5pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=3}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=2.5pt, yshift=-97.5pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=5pt, angle=90, axiom=L, order=4}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=101.25pt, yshift=-98.75pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=2.5pt, angle=90, axiom=L, order=5}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=200.625pt, yshift=-99.375pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=1.25pt, angle=90, axiom=L, order=6}] lindenmayer system;
+\end{scope}
+\draw[gray] (0pt,0pt) rectangle (80pt, 80pt);
+\draw[gray] (100pt,0pt) rectangle (180pt, 80pt);
+\draw[gray] (200pt,0pt) rectangle (280pt, 80pt);
+\draw[gray] (0pt,-100pt) rectangle (80pt, -20pt);
+\draw[gray] (100pt,-100pt) rectangle (180pt, -20pt);
+\draw[gray] (200pt,-100pt) rectangle (280pt, -20pt);
+\end{tikzpicture}
+\end{center}
+En el límite---noción que, para entonces, ya había recibido una definición
+rigurosa---, todo el cuadrado queda relleno uniformemente de !!{colorC}. Dicho sea
+de paso, la curva de Hilbert es continua en todas partes pero no es diferenciable
+en ningún punto; intuitivamente, porque, en el límite infinito, la función cambia
+bruscamente de dirección en cada instante. (Esbozaremos la construcción de
+Hilbert con más detalle en \olref[his][set][hilbertcurve]{sec}.)
+
+Para bien o para mal, estas construcciones geométricas «patológicas» se
+trataron como un motivo para desconfiar de las apelaciones a la intuición
+geométrica. Llegaron a ser algo parecido a \emph{propaganda} de una nueva
+manera de hacer matemáticas, que culminaría en la teoría de conjuntos. En la
+posterior construcción de la mitología de la disciplina, se repitió con
+frecuencia que estos resultados eran a la vez perfectamente rigurosos y
+completamente sorprendentes. Por tanto, cumplieron una doble función: servir
+de advertencia contra la confianza en la intuición geométrica y demostrar la
+fecundidad de nuevas formas de pensar.
+
+\end{document}

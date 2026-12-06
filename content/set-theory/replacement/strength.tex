@@ -1,0 +1,56 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{replacement}{strength}
+\olsection{La fuerza del reemplazo}
+
+Comenzamos con una observación sencilla sobre la fuerza del reemplazo: a
+menos que vayamos más allá de $\Z$, no podemos demostrar la existencia de
+ningún ordinal de von Neumann mayor o igual que $\omega + \omega$.
+
+He aquí un esbozo de la razón. Trabajando en~$\ZF$, consideremos el
+conjunto $V_{\omega+\omega}$. Este conjunto sirve como dominio de un
+\emph{modelo} de~$\Z$. Para ver esto, introducimos una notación para la
+\emph{relativización} de una fórmula:
+\begin{defn}\ollabel{formularelativization}
+	Para cualquier conjunto $M$ y cualquier fórmula $\phi$, sea $\phi^M$ la
+	fórmula que resulta de restringir todos los cuantificadores de $\phi$ a
+	$M$. Es decir, sustitúyase ``$\lexists[x]$'' por ``$(\lexists[x \in
+	M])$'' y sustitúyase ``$\lforall[x]$'' por ``$(\lforall[x \in M])$''.
+\end{defn}\noindent
+Puede demostrarse que, para todo axioma $\phi$ de~$\Z$, se cumple $\ZF
+\vdash \phi^{V_{\omega+\omega}}$. Sin embargo, $\omega+\omega$ no está
+\emph{en} $V_{\omega+\omega}$, por
+\olref[spine][rank]{ordsetrankalpha}. Por tanto, $\Z$ es consistente con la
+inexistencia de $\omega+\omega$.
+
+Por eso dijimos, en \olref[ordinals][replacement]{sec}, que
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} no puede demostrarse
+sin reemplazo. En efecto, dentro de~$\Z$ es fácil definir explícitamente
+un buen orden que intuitivamente \emph{debería} tener tipo de orden
+$\omega+\omega$. De hecho, dimos un ejemplo informal en
+\olref[ordinals][idea]{sec}, cuando presentamos sobre los números
+naturales el orden dado por:
+\begin{align*}
+	n \lessdot m \text{ si y solo si }&\text{o bien }n < m\text{ y }m-n\text{ es par,}\\
+	& \text{o bien $n$ es par y $m$ es impar.}
+\end{align*}
+Pero, si $\omega+\omega$ no existe, este buen orden no es isomorfo a
+ningún ordinal. Así, $\Z$ \emph{no} demuestra
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}.
+
+Visto a la inversa, el reemplazo nos permite demostrar la existencia de
+$\omega+\omega$ y, por tanto, debe permitirnos demostrar la existencia de
+$V_{\omega+\omega}$. Y no solo eso. Para \emph{cualquier} buen orden que
+podamos definir, \olref[ordinals][ordtype]{thmOrdinalRepresentation} nos
+dice que existe algún $\alpha$ isomorfo a ese buen orden y, por tanto, que
+existe $V_\alpha$. Así pues, de manera directa, el reemplazo garantiza que
+la jerarquía de conjuntos debe ser \emph{muy alta}.
+
+En las próximas secciones, y de nuevo en
+\olref[card-arithmetic][fix]{sec}, comprenderemos mejor \emph{cuán} alta
+obliga el reemplazo a que sea la jerarquía. Por ahora, la observación
+sencilla es que el reemplazo realmente \emph{necesita} una justificación.
+
+\end{document}

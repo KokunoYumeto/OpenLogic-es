@@ -1,0 +1,3805 @@
+{
+  "schema": "openlogic-es-source-tree/2",
+  "edition": "es",
+  "revision": "2026-11-28-V2",
+  "english_source": {
+    "repository": "https://github.com/OpenLogicProject/OpenLogic",
+    "commit": "2e19d0957dca5effe1e739efb13018573bbc41ce"
+  },
+  "cumulative_master": "01_OpenLogic_es_722.tex",
+  "build_directory": "editions/open-logic-es/locale/es",
+  "jobname": "open-logic-reader-722",
+  "published_pdf_sha256": "894b92a33698c96b200ef7929e57c435e806b63252b2736479c09b2b334fe9df",
+  "files": [
+    {
+      "path": "01_OpenLogic_es_722.tex",
+      "bytes": 3437763,
+      "sha256": "9405ccc184346b5a16ef800b8c5386d85fefba36e8e0fab9304d61db15b54cbf"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/bijective.tikz",
+      "bytes": 7893,
+      "sha256": "c6b3bf38943e8a2ecef195c57cbe77a2e016610ebd853fca1eba044a9c6789d5"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/composition.tikz",
+      "bytes": 13841,
+      "sha256": "d712231c90796b4b2987506502723cd756fa9c5b7f4111e65284d107a79d2d4b"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/difference.tikz",
+      "bytes": 4614,
+      "sha256": "c4214baef02f0261773a29b793a8221144fbe1d022ef1e753054c56080e4cdfc"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/function.tikz",
+      "bytes": 9766,
+      "sha256": "0f9ad6d025a743c8b90509d7507bd88bfc6934e555175adc29d36c8ce93a04c9"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/injective.tikz",
+      "bytes": 9530,
+      "sha256": "7e2a17dfe1cab68938c4eed21fe135a33c0af33895cfe386fb38f270829060c2"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/intersection.tikz",
+      "bytes": 3937,
+      "sha256": "d95d0e70278ddbdc46e76f94930b6f29aedec8b91a3550338e553ba35067464c"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/surjective.tikz",
+      "bytes": 7262,
+      "sha256": "324e03fb275baee81614586cadb5243deaf801050d061b9ec33d7ccebd4a282d"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/turing-machine.tikz",
+      "bytes": 32195,
+      "sha256": "9bd7deae83ae88cd03ceacaec3b17bbc00b3020660dedcbded89c6fa5c4df092"
+    },
+    {
+      "path": "editions/open-logic-es/assets/diagrams/union.tikz",
+      "bytes": 5031,
+      "sha256": "f9ca5508f0bac1f848271027572c4a59a6caba3db1f2c31bdd844f5bcea3e22e"
+    },
+    {
+      "path": "editions/open-logic-es/assets/logos/by.pdf",
+      "bytes": 1406,
+      "sha256": "e006252e6556509483e13ce851f59c43569dfb77518b01e49bf9892e1f6076ea"
+    },
+    {
+      "path": "editions/open-logic-es/assets/logos/cc.pdf",
+      "bytes": 1943,
+      "sha256": "3675e2ab61cc94de674ab418dcd0e3d6511f306abf50f90c0c6771414186885a"
+    },
+    {
+      "path": "editions/open-logic-es/assets/logos/openlogic-logo-bw.pdf",
+      "bytes": 1084,
+      "sha256": "1c5933c487dbe3f804474ee439e1e189c8547e608ed4eef0edeb21f6981db8d0"
+    },
+    {
+      "path": "editions/open-logic-es/bib/natbib-oup.bst",
+      "bytes": 31657,
+      "sha256": "c3cb1272ab13900bb117f9cc3ba4028ef9f40bcb4943ca852c569c7a2c31e733"
+    },
+    {
+      "path": "editions/open-logic-es/bib/open-logic.bib",
+      "bytes": 36027,
+      "sha256": "0cad63329b415462622f2246b542a0c74b7f1322d80a08b90c1d8d083383ef3c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/applied-modal-logic.tex",
+      "bytes": 439,
+      "sha256": "d93744b1fc6154e0686c29dbde73cc7d9f74e1bfe3bb85670c87fc3adb47908a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/bisimulations.tex",
+      "bytes": 4466,
+      "sha256": "653332aa57948ca4f5c5b52b2259119a8130cf56a3c547aa6e0cac6e9ac8fc60"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/epistemic-logic.tex",
+      "bytes": 805,
+      "sha256": "54d3d9b68580048435b65a2e88852ab2be47b95476497559861f396ad3f23ae7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/introduction.tex",
+      "bytes": 2202,
+      "sha256": "5f0427f38c6a0eb5f1beb04a34c4d39c0f56b217868562fb1c42d3beb903af6c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/language-epistemic-logic.tex",
+      "bytes": 3572,
+      "sha256": "4ef068799731833aa850033c178efcaee95adc4fca832923363416b728a6ff90"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/properties-accessibility.tex",
+      "bytes": 3513,
+      "sha256": "f2f77fb6cae5ca04807242800f22f838038ea818530147ad218aed6d0024e79c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/public-announcement-logic-lang.tex",
+      "bytes": 3213,
+      "sha256": "a1de619897ce68725df82ab149cf1934d3b6e9499dee10c5378796b0c6cc042c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/public-announcement-logic-semantics.tex",
+      "bytes": 6240,
+      "sha256": "05657168e220cf556291c8b7a1e29aa149a6f4d1b8fcdda5c39a196fa0f14bce"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/relational-models.tex",
+      "bytes": 2243,
+      "sha256": "9995493f63743b5c50a22f47c8a9dd1dea74fc892fae5f8bc09e56fa89a86049"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/epistemic-logic/truth-at-w.tex",
+      "bytes": 5554,
+      "sha256": "86fe35171f29f1bca35c1c4102a5952db652cac0e35f59a473c44786104085ba"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/temporal-logic/extra-temporal-operators.tex",
+      "bytes": 1638,
+      "sha256": "134f6a9b3a57a8fdd23ffee94f90faf385589d76883aecf9b43a54a4edbca005"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/temporal-logic/introduction.tex",
+      "bytes": 2781,
+      "sha256": "f4e9c7b61942f60a16e69bc02bdf56107d674e4abe0ee331ee31b981057d8926"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/temporal-logic/possible-histories.tex",
+      "bytes": 4132,
+      "sha256": "a6a3443cc69bf82cd3d6eca641a1b16f16bbfab9fe4a822bf6774e6bb7ab533e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/temporal-logic/properties-accessibility.tex",
+      "bytes": 2507,
+      "sha256": "2daa15451f9bd02e8c1f850eb7d53dcd3115badfb561768a454ae6e4abc9ca1f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/temporal-logic/temporal-logic-semantics.tex",
+      "bytes": 5633,
+      "sha256": "e96935db4b7a1798e2b7ab7726c230dd2ec5efa3c78c5ad9603111d903e2b748"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/applied-modal-logic/temporal-logic/temporal-logic.tex",
+      "bytes": 456,
+      "sha256": "674d4a6efd87509ce5ead4e72653d55ee7cda5d8d79d68fa079f4a92b7e339d2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/application-fixed-point.tex",
+      "bytes": 2894,
+      "sha256": "6edd84c877ae78c01c53edfaeb440a8145109ac7d59c980606a9b3a8ccb99e98"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/ce-closed-cup-cap.tex",
+      "bytes": 3687,
+      "sha256": "a2b65b8dfaed6a80f88af86f369ae84b0d9c85fccc01dafc4f6ce41266a12df8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/ce-sets.tex",
+      "bytes": 1753,
+      "sha256": "6d88bc7998e37d4d1cf7ee912e67af761ddc8e004f50402159580e95dbd36a7f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/coding-computations.tex",
+      "bytes": 2293,
+      "sha256": "e2313437365035d6bbf10339af4391dee61c1e5f32eb71251bf4a03c9fd02673"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/complement-ce.tex",
+      "bytes": 2441,
+      "sha256": "fdba0ed056c8e1ec2f2f058328eafcec23eb77cc2c1edc59a82c502e1f8f245a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/complete-ce-sets.tex",
+      "bytes": 2298,
+      "sha256": "39ced46662a6a0b854bdd812b9bed7c2b76afda1e5d41710d0101e514cefa3f4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/computability-theory.tex",
+      "bytes": 989,
+      "sha256": "c1686403af1124fd6d1189010906c105f2904b778da19eba2981010778c5e526"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/computable-sets.tex",
+      "bytes": 1389,
+      "sha256": "ecb783ad1f54708183cbf8dd1b3422bd3c5e68584cb2131947a59b1896fa15df"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/def-functions-self-reference.tex",
+      "bytes": 2005,
+      "sha256": "477e9aee26258ab6aef3a1e38b99f8cfa58bbb4795c3f0d285559c0f02e76724"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/equiv-ce-defs.tex",
+      "bytes": 6968,
+      "sha256": "bcd1acbae692df6e0ec1cc9fa0eeae439d21c7ba5e56fa01f0ed3c0a5875280b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/fixed-point-thm.tex",
+      "bytes": 8533,
+      "sha256": "126185e9dcb53f2738fa25ebd1ffa6033d56a07beeebd73859e6cd583e6c4af6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/halting-problem.tex",
+      "bytes": 3972,
+      "sha256": "46be32e1fad6b21ad0df5b77f291283012a5d4ac4f1d510a27eb6d0a97cb6c40"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/introduction.tex",
+      "bytes": 3563,
+      "sha256": "fcdff1647ab4c0a1af1ca7c948c5bc156dd9c8e33b5d1e1bd0b03938e132e976"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/k-1.tex",
+      "bytes": 2998,
+      "sha256": "7364c0f36ccdbb728867d0f7e8953493f9b6748fc2eb2ef072379e15a9cb4ec5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/no-universal-function.tex",
+      "bytes": 1872,
+      "sha256": "c3a24b0f4c2847ffb420e6891da2d20714526f31be4a943d8a642c415bab0c27"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/non-comp-set.tex",
+      "bytes": 2319,
+      "sha256": "47b345beb2b0dc6bcc10fa0297ae125ad3988a7108c1f772bf8c72196a5a271a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/normal-form.tex",
+      "bytes": 4752,
+      "sha256": "1c3f1848b120975ca5bbda7c1e9b3dd94fbed619ab11fd40ebdc619ba211b1c2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/prop-reduce.tex",
+      "bytes": 4494,
+      "sha256": "c98722528121fd3046ea0bcd74c379a03b5cc81a9d4c7e9bab2e9a418a4bbe01"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/reducibility.tex",
+      "bytes": 3372,
+      "sha256": "30a44abc6d08b982c40cfc8a0e847efd64038af2059efd570f2e52a178146b32"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/rice-theorem.tex",
+      "bytes": 6230,
+      "sha256": "af6aab740aa92818338662e8d0badd74f864d5173ac92d3e5d77f14b97f7458b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/russells-paradox.tex",
+      "bytes": 2999,
+      "sha256": "de1b6919643df5efc1086edcea7ce1123f601c06754588037c73255fbe64bba7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/s-m-n.tex",
+      "bytes": 1589,
+      "sha256": "48daf118d67540c78ff5a20cb50f4c2069ef20cd8d9840d5890f8ebf5c187581"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/total.tex",
+      "bytes": 1838,
+      "sha256": "81a94b3b65343c0c1ee14b107443fa630fd168b2be8d7819e738b1988bba07af"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability-theory/universal-part-function.tex",
+      "bytes": 1667,
+      "sha256": "7dcc44a723370aba5dfd1f2b324cd373a421e899206fc531e3f969c512b74db5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/computability.tex",
+      "bytes": 577,
+      "sha256": "e23cdf4382addd39a2b846d5b3b674c519439e66fa82afeb75ad55191d669854"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/bounded-minimization.tex",
+      "bytes": 2781,
+      "sha256": "a0e747652ac7df3e790ad79adb2069cdfde12061f37869b9d2af1c462ce56e56"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/composition.tex",
+      "bytes": 3724,
+      "sha256": "6d68d62a4c466d46485222cdb07fb37a3c01649ff4b8857898369109af64b810"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/examples.tex",
+      "bytes": 6043,
+      "sha256": "8bb23500dc0e68f50b217fea40caa67db3a6a950614aca890a7c1d6dc7794c05"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/general-recursive-functions.tex",
+      "bytes": 1817,
+      "sha256": "b2fa19bfeceb1bb619299899e8463bce55daffcb3b98f752d6cfa174bbb9f343"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/halting-problem.tex",
+      "bytes": 3621,
+      "sha256": "df3705543abfa25607076f925bcc34853077086e12b30cf95bb3da882e687c64"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/introduction.tex",
+      "bytes": 3127,
+      "sha256": "26423d14d2f08abad494196abcbff3de93ab0189d804d1500e316f4a1e1d8afa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/non-pr-functions.tex",
+      "bytes": 4821,
+      "sha256": "3777c6d2013fa45eeb046496196703a68026e3aa7f17b5d48c26e1cc1aa80543"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/normal-form.tex",
+      "bytes": 2361,
+      "sha256": "b7354ef1ba7c852ff974c1deb5305265d8a85df031d062ca06d98ab9c603ecc1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/notation-pr-functions.tex",
+      "bytes": 2265,
+      "sha256": "4ed04380945b9e3f714c9d0538858ff80d522364c35bcb78baab4697ce161113"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/other-recursions.tex",
+      "bytes": 2775,
+      "sha256": "0567db2a002ac4b464f3e49a0ae2b5a2a753dd1c0456d1d6130f61792865a06e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/partial-functions.tex",
+      "bytes": 5787,
+      "sha256": "d1d6e56312208bdca572cea0838390b2475e181c7da24e9727c75c0618d02f4e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/pr-functions-computable.tex",
+      "bytes": 1932,
+      "sha256": "a6346ddce3aaf78ec4b24b78eb3e9fd2ccb9cb207393077ac9cd25626ed5a886"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/pr-functions.tex",
+      "bytes": 6270,
+      "sha256": "e6f704dbebe01315c598182900102f04dfa690ac901e000469cef4a2eb4db8d8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/pr-relations.tex",
+      "bytes": 5853,
+      "sha256": "a7fcc57203c64a33ac48ef496559b0cadfa4edbf2b63df7138b882f04adc21c5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/primes.tex",
+      "bytes": 3849,
+      "sha256": "32f7736af0f59fb449133201b4db812d3c5effc79e69be9acfc33039d4335225"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/primitive-recursion.tex",
+      "bytes": 6151,
+      "sha256": "ff0058dac66b4491f580dbd919d74367577ff3fccc6aa177c221b436bdbee904"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/recursive-functions.tex",
+      "bytes": 1029,
+      "sha256": "5d03cdb768517760f054b96f5498eb5e17312d5d28049d2d0680b6734ad33102"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/sequences.tex",
+      "bytes": 7353,
+      "sha256": "fadbc27c3cfb4951639ac7cbb55c30bc4989a40b95a86bcd17d72eba4012b80c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/computability/recursive-functions/trees.tex",
+      "bytes": 3810,
+      "sha256": "d6a06372c8e089147c01e7c3d141d832017bfa8099d09426bead1e5979e72c76"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/content.tex",
+      "bytes": 2454,
+      "sha256": "b706aad906251c8e3f47bb2388f18c2cdf3563df63d5fc562e213b17db2f5f50"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/counterfactuals.tex",
+      "bytes": 266,
+      "sha256": "455ae08681cdb0253ebd74fbc89b4bca31f25a64a3c14f90ee74046cbecf69b5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/introduction/counterfactuals.tex",
+      "bytes": 4940,
+      "sha256": "41ad36070a6c6e86ece8ee63a33d854c96cc62ed9c4aac3e110244c3a4397cbf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/introduction/introduction.tex",
+      "bytes": 325,
+      "sha256": "251d02672dedb10a2c3fbbccf4eb7996dbcc2921d3ba165e2b4e53198640e99f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/introduction/material-conditional.tex",
+      "bytes": 3331,
+      "sha256": "e3093fcf42454cee716cef296913f37d5b0f5d24e4fbd877231c971a7a70dfdc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/introduction/paradoxes-material.tex",
+      "bytes": 2591,
+      "sha256": "d3d3282f4989c3998ba8fc3a5c98a16f8c8c989d7c0fe511ff510e1eb497adbb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/introduction/strict-conditional.tex",
+      "bytes": 4830,
+      "sha256": "25c64dafac66dd1157bdd3d8b898ac9422310a247fc15b9a2ce93e3379b1882e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/antecedent-strengthening.tex",
+      "bytes": 2795,
+      "sha256": "69bd3b40c6e62bcf8a9bbd63b358a593e576e94a99a9e88dad4599f31941944e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/contraposition.tex",
+      "bytes": 2507,
+      "sha256": "acf20f24e45cdcb3f611669c04c621e1c6e42c4dbc852f9eccfabdd91add0789"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/introduction.tex",
+      "bytes": 3749,
+      "sha256": "cfe70f7824c042163b8ce8d3781b414512c0391f8b28c82ce753bd63c8f7628c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/minimal-change-semantics.tex",
+      "bytes": 391,
+      "sha256": "a8093975c48a792f748ad33e3caa2da66482bcf3929f748f7535960346d12500"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/sphere-models.tex",
+      "bytes": 5577,
+      "sha256": "3610062dcca0452f1973a6d7c949d5a21d6ebabb6f357ef54db57c4c4adc6d36"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/transitivity.tex",
+      "bytes": 3852,
+      "sha256": "474f644b4a0cb7809ffada3cca6282ebf7b676887d66944d95c3c97f9f2de4bd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/counterfactuals/minimal-change-semantics/true-false.tex",
+      "bytes": 3890,
+      "sha256": "47b20290e2df03c82222df2f14f6651da274dad032872f36f9de216fc4166f20"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/axiomatic-deduction.tex",
+      "bytes": 1267,
+      "sha256": "9b485b29d4a207fe0f78e248a546aacb0defa370d54277abee5ca0bf0371a5e1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/axioms-rules-propositional.tex",
+      "bytes": 1503,
+      "sha256": "d74b1b3c28d1cd2c21a4c6d5c4204ea782356a63ef9c940b0f3df62620821e7c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/axioms-rules-quantifiers.tex",
+      "bytes": 1563,
+      "sha256": "68c600e1a1d24302af1d0783ea4f748566f0dbdf579b06f06599a0318ca09289"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/deduction-theorem-quantifiers.tex",
+      "bytes": 2951,
+      "sha256": "8f55950764ac6999810d8d57e510270fa8102410c264c853eca9f036129dd140"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/deduction-theorem.tex",
+      "bytes": 5230,
+      "sha256": "c48b1bab026d105984a69b32aef0a220236f42ede926ef716e6eed34a0db73bf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/identity.tex",
+      "bytes": 1484,
+      "sha256": "d9a7edc1830e80079b4bae9ba4e9b17f26192d28aaf655fd7ed58ac6727f47aa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/proof-theoretic-notions.tex",
+      "bytes": 5103,
+      "sha256": "695d8141de881b43fed6e9ca73d831e33dbc60903610723431d892c2196734b5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/provability-consistency.tex",
+      "bytes": 3059,
+      "sha256": "f8c5cab5067813592dfdf652232b572133288b1ed3612def3c83028c16d6150e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/provability-propositional.tex",
+      "bytes": 2752,
+      "sha256": "89ce80600c5dc75fba9e6a0e379cf1bd01b2a7df36c17bffc259880087b99ac4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/provability-quantifiers.tex",
+      "bytes": 1612,
+      "sha256": "60dffc22f8b6edbaabcd611ad9392066eafb43f53fcbc9b3bfabef9946a4d7b5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/provability.tex",
+      "bytes": 14123,
+      "sha256": "664c2dc043ea552df03fbe1ac9e5f09f4b14576c8bbb0607d5499553ba1c5c81"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/proving-things-quant.tex",
+      "bytes": 1880,
+      "sha256": "9d5d644a42931b46a06e83260e547e1f8bc4d3cbc149a3d40f320d8f84e38b40"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/proving-things.tex",
+      "bytes": 5777,
+      "sha256": "28a2bb359cd972c4bf8a6644ffcff68b18521545435e621a97d27616c379eb3a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/rules-and-proofs.tex",
+      "bytes": 4663,
+      "sha256": "4f81f40d25dd35fc1498dc994232001cb5931a01b6c02545967c1f91f4592a9c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/axiomatic-deduction/soundness.tex",
+      "bytes": 6671,
+      "sha256": "2372aad83008bef91c8906f2df9f0f5c833ea353dbe24fc6e6384645dab58b33"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/beyond.tex",
+      "bytes": 867,
+      "sha256": "6be6af5b29e350be8c777e7dab561ea86aa1b0c30308660d0e43cf12255ecca2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/higher-order-logic.tex",
+      "bytes": 7004,
+      "sha256": "28bf8e386453c74a27c71c4b7799efab101e297c818b85b8e4360103963d8d17"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/introduction.tex",
+      "bytes": 2770,
+      "sha256": "d490782d44986a4231f706da1f16c4916472c142714c43aead1fb91f848aff23"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/intuitionistic-logic.tex",
+      "bytes": 11901,
+      "sha256": "9a1b160f8fcd5a19152e20c2dec0582711d4bc806e0e8a37e5d92d620f1ae3f9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/many-sorted-logic.tex",
+      "bytes": 3915,
+      "sha256": "7cd0a784587ecbcd071e3b3fab141eff53ee6635d3a2367795e8667c6f047280"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/modal-logics.tex",
+      "bytes": 4964,
+      "sha256": "839a1751e6433833ee96214cf7f6c20a0bd5f543dc46ac71ccbfc4c5378af5e0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/other-logics.tex",
+      "bytes": 1992,
+      "sha256": "4ad43e02d7b9ebd60a9d7ead1ed7eb646d28d37fb5ddad40361dd98402a6ac0e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/beyond/second-order-logic.tex",
+      "bytes": 13800,
+      "sha256": "3c518b4eb65c6009aa7e16b115361f5169d5ac3f80c0a91756723c59c2cf9667"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/compactness-direct.tex",
+      "bytes": 6995,
+      "sha256": "62d10fc3a482dc70092c1e87471c0e395e1e3f712067c7bcbcc4d16652da3f46"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/compactness.tex",
+      "bytes": 9587,
+      "sha256": "2c268bfbea1d9c236f6325809f454756de31bb1a1dcf7bf1c463fd63f1c52929"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/complete-consistent-sets.tex",
+      "bytes": 9469,
+      "sha256": "a3d69d9423d74fc180972aed79005530d7643e3a46ff455a68ceb55684991191"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/completeness-thm.tex",
+      "bytes": 5070,
+      "sha256": "e921168c3b73cd3a601613fc111bce3061499cc03cb30b9eafaac2ae06e9577e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/completeness.tex",
+      "bytes": 655,
+      "sha256": "bb971dfc4baaf597453013580ff93bbe7c2a8e9b8185c0929a2f3d2fb4b94ac2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/construction-of-model.tex",
+      "bytes": 12167,
+      "sha256": "d29e0504ba0ccffa5f78791da17df41f66a5b08bc01d650a2c93c118d7c074d2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/downward-ls.tex",
+      "bytes": 3152,
+      "sha256": "cb77902d2d1c77eb2cdfcbd1fd5a6e4fb6ee730ac040ea9c6bf42bfeda115733"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/henkin-expansions.tex",
+      "bytes": 9889,
+      "sha256": "66f72a3f6eea8a84b85ff3be564b7c7d1f6af0666822fc582959a69b38d8fa40"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/identity.tex",
+      "bytes": 8726,
+      "sha256": "16bec4374e20408144c0f2b6b5ae0da0a5b3a99ee882d172df2eb670951a7700"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/introduction.tex",
+      "bytes": 4043,
+      "sha256": "456fb0e8d569948edcbd76d9311a1fd55bb0336e19635471e95ea6949b274d20"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/lindenbaums-lemma.tex",
+      "bytes": 4496,
+      "sha256": "f3a627aaee2e30a2e9e059433e87b5ca38790b7aba200d90743580de93bf4369"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "bytes": 8866,
+      "sha256": "b09d33d66f0c976964a3d8c07b1e4b8c637887f859c1fb8d0826fc85495912cd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/completeness/outline.tex",
+      "bytes": 10444,
+      "sha256": "9f64d43835ddfaf187b197a7898ec0f2e4a3269275dfbdc0126b10594226181a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/first-order-logic.tex",
+      "bytes": 1654,
+      "sha256": "1688d6027b026587d44ccd4bc1a58180b090251023dfeb3277a061b3c4c61b67"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/first-order-logic.tex",
+      "bytes": 4989,
+      "sha256": "f78ce0f0b8852c5a1541946da6989ea74164a097110826bd36bc0fe128514fc6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/formulas.tex",
+      "bytes": 4627,
+      "sha256": "586086cf00e24608ee36bd00ca861b83814ea7f7833a6875964e2990149bbc98"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/introduction.tex",
+      "bytes": 466,
+      "sha256": "29d804e8fe8eac679d175de8e23ec2aec9329ff4ed145e0ce3fbb48c135e58b0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/models-theories.tex",
+      "bytes": 4293,
+      "sha256": "558f39844a5f8feab738c3e215e9966e5aedbaf9677739b99b40dd904eee292f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/satisfaction.tex",
+      "bytes": 6377,
+      "sha256": "8d7e901240b5a29b1930e964a521efce9bb81581c4f4dc899c387cee3f3b63db"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/semantic-notions.tex",
+      "bytes": 2579,
+      "sha256": "329a8e810511feb36b1b14d0a85800d28799e54ac61fa04e8c58996e65928ea5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/sentences.tex",
+      "bytes": 3028,
+      "sha256": "7d8ecc27ff403257e5e1a80d29f49a67dc37c890e7b8211bbc47175e2790aac4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/soundness-completeness.tex",
+      "bytes": 3811,
+      "sha256": "fa063f8dfe2be7ef1fd7194a0be81e3c2f4576c95e6318e30c9ab854cf5ec0ac"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/substitution.tex",
+      "bytes": 2685,
+      "sha256": "c2d0924132ce8ba9d8cb66fbbb1e1b6a7ae89d5e2e9cef39cf0e7e80ca98e397"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/introduction/syntax.tex",
+      "bytes": 3164,
+      "sha256": "0f3d6fc2ee862f01a7a9c2ccbb1c8c3a1a6789bf712cef8f6f4433a78a687a49"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/expressing-props-of-structures.tex",
+      "bytes": 3153,
+      "sha256": "d5bfeaf070dbaf0239ead3ca1dc1110b2a426141d095cc51666b946aa875a869"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/expressing-relations.tex",
+      "bytes": 5383,
+      "sha256": "b58b107eb8004b67994dea2cf191f436e053852d13b84dc0f41e33cd93583e39"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/introduction.tex",
+      "bytes": 5560,
+      "sha256": "3ab4e6a7d3a0fc133ba84c17a691b83cf422a28d368b941f50b861be052976c1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/models-theories.tex",
+      "bytes": 391,
+      "sha256": "2992b550a52db3a98040d4efec026bfeec5b31f617d12c20ae58c89ceaeb42a7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/set-theory.tex",
+      "bytes": 9182,
+      "sha256": "5c070a1c925dafb93953644ac58daffe45839cad8398c0286d9834142ecef0f4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/size-of-structures.tex",
+      "bytes": 2779,
+      "sha256": "e897033721a7ac83ba347e8297ac94c087b1cd2e4182381721c1dc0de4f636a5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/models-theories/theories.tex",
+      "bytes": 7012,
+      "sha256": "7262d0de512f0e9d99dac637350461a40058042203d81ce6014a9512fc31fc84"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/derivations.tex",
+      "bytes": 3811,
+      "sha256": "8e49939a7051b97e4f2affbab8e8cf66b2775053132805da6fd626a21416cb0b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/identity.tex",
+      "bytes": 4209,
+      "sha256": "5ab611802a879bb0cf6adf24b644e67f63afb7798239e847b8c5a35891357ea8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/natural-deduction.tex",
+      "bytes": 994,
+      "sha256": "4a7c77d2d27fec6230d5139916609eb08244b13d65393f668af2f82c10eba1db"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/proof-theoretic-notions.tex",
+      "bytes": 5316,
+      "sha256": "d07ffbe9d9854f8984b708cb63f61f16591fabe1a10087c9f61aaea9da6f1887"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/propositional-rules.tex",
+      "bytes": 2413,
+      "sha256": "b08b50924baf56a152fe93022dee8b0424ceb4e67cb08771f46e1cf00ab23d4a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/provability-consistency.tex",
+      "bytes": 4075,
+      "sha256": "13d43755cf80fe88cddc5d5f9d6e65b944eb5b72b55ba6d3b70d4a667c537818"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/provability-propositional.tex",
+      "bytes": 3810,
+      "sha256": "133cc9388d168c3f2b26e090b2fee85994028877feecd3ae635147b8d7cc0de5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/provability-quantifiers.tex",
+      "bytes": 1888,
+      "sha256": "1901d13bd523cf53418708392e95db3c270524ebceb7a189d9fdbe0c103a03d8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/proving-things-quant.tex",
+      "bytes": 10600,
+      "sha256": "b53d16ee6f92f563821dcfc35998efcb2370d5ca726cd56212825479d9258cb5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/proving-things.tex",
+      "bytes": 11268,
+      "sha256": "51b233a369aaee793a75b4bdba967aa086a0923c8bcce46e641a45b2a2eca2c9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/quantifier-rules.tex",
+      "bytes": 4721,
+      "sha256": "5c534f2a3de6ac870343e64659033433f0fa10622a15670ed0907a406f4175b5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/rules-and-proofs.tex",
+      "bytes": 2147,
+      "sha256": "0840570ebdf623a754d074d9a386c44b93c138ae3d8e1d3d5ad03da54f5dd2cc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/soundness-identity.tex",
+      "bytes": 1872,
+      "sha256": "19168f809fb78befb6c0aeb938a23c9979a2f1dd7c081c2271cb93384a0b0b35"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/natural-deduction/soundness.tex",
+      "bytes": 13633,
+      "sha256": "075abbee0d7fd91a9a8ccc7155ec1f454bb8a5ad5873fbfd1a30e2897ed91ec0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/proof-systems/axiomatic-deduction.tex",
+      "bytes": 4296,
+      "sha256": "2fe19d2ef9148ac96a9d00880b16bf80c418778960d7b59a324e2dae9401507e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/proof-systems/introduction.tex",
+      "bytes": 5776,
+      "sha256": "a83da65cd8ee57ad6c8d65b5761c528067136a5a00ddaeaa76b031e5ef868fdc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/proof-systems/natural-deduction.tex",
+      "bytes": 4967,
+      "sha256": "390ef4da7cc9eaa77efc42962fb731eaf697fe31b72aae973fc2257794454e1e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/proof-systems/proof-systems.tex",
+      "bytes": 746,
+      "sha256": "a823d9ecc40de9b4aa17d03eedaefc4a949a6e6588a4f3777d2bdf8edbcbbb70"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/proof-systems/sequent-calculus.tex",
+      "bytes": 3064,
+      "sha256": "1882d772cfe5d1c1634362d436db6ce0f5ddb6f12b947284d484fccd83217e88"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/proof-systems/tableaux.tex",
+      "bytes": 4056,
+      "sha256": "60fd14d15ea61ca955d4b6177f0cb74882d4d0e2c53b43c1f2a4e81b27428d23"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/derivations.tex",
+      "bytes": 4402,
+      "sha256": "5497e9485daff6c378ce49ed8bbe6fe8a43c601b7cfe26540dfcdb7dd5540119"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/identity.tex",
+      "bytes": 2641,
+      "sha256": "0b3ba461b5ac85d1e193500c96a65e666c95ca7362ba65e427bb2bd71b1e3028"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/proof-theoretic-notions.tex",
+      "bytes": 6230,
+      "sha256": "6ab132057551a41191a310811ba93ca57b3865be8e5b6c1696d6e1e3d1f5123a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/propositional-rules.tex",
+      "bytes": 2023,
+      "sha256": "f60a3ce72872f5390ef24594daea155bc72d4662d172c938005d35f45f64c707"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/provability-consistency.tex",
+      "bytes": 4077,
+      "sha256": "0a026042dbf96825ff85fd34570b843997f5bc7359452458ae0b52baa83d5eb1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/provability-propositional.tex",
+      "bytes": 4600,
+      "sha256": "c0fce40dc579f2c4bb4e33000f1b639b0ab6ba75a6f9612df3e865f34ec1d97d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/provability-quantifiers.tex",
+      "bytes": 1931,
+      "sha256": "bb102fdca8ebeac38dd9261b889e71dbf8a3ccb7ceaaa80994999af5c57ea627"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/proving-things-quant.tex",
+      "bytes": 5163,
+      "sha256": "1a420bb1a2e277160ee37c4df0e4d04a71374f04afde17ab401b44213b0862fe"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/proving-things.tex",
+      "bytes": 12592,
+      "sha256": "f1cc40b57ff47dbdbb7676f0155e6e873434f1a9cfeab9584d9d58a8f413ca32"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/quantifier-rules.tex",
+      "bytes": 4339,
+      "sha256": "2e04e5fc49ce31ebd88237c5846c03dd191738342b4dbb1a9c93358d618b4246"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/rules-and-proofs.tex",
+      "bytes": 3010,
+      "sha256": "d8545357751880fb330e2a1a4f3a06dd43cd0a2210a19a24d6eeeb4c541334a4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/sequent-calculus.tex",
+      "bytes": 1108,
+      "sha256": "165d412b5f959413c4fd2ebb4745a7e3c3bf87480daeb72f701cc34946ad4414"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/soundness-identity.tex",
+      "bytes": 2031,
+      "sha256": "8a284bab9a68ee3b400097c3bab9edce126127afb6800fc0fc26336eb1de0f7e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/soundness.tex",
+      "bytes": 18398,
+      "sha256": "37c5d221eb43b4af03cbf1674b3e75a625d2ca7e66a7d581a20c07d9102575db"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/sequent-calculus/structural-rules.tex",
+      "bytes": 2236,
+      "sha256": "a41bd48c387d3d93c41c41d1a51f162353fcca04f6f4cb8203e1a59abe575ca6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/assignments.tex",
+      "bytes": 16252,
+      "sha256": "a7c56a9d752ee35b564f31a2e3b76d4ece473d9676a3d726056fde547c7a5743"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/covered-structures.tex",
+      "bytes": 2785,
+      "sha256": "181228a9e4a024080712d682a619dd91d7387d4d9974d6e6f59fd6ec4cee9602"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/extensionality.tex",
+      "bytes": 5638,
+      "sha256": "0c8c8fd8994f7af0bcb87da60a7b57ef6b08614c5b528fea846bb9f33b8f6aeb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/first-order-languages.tex",
+      "bytes": 7369,
+      "sha256": "93022e10a32322a3a6258d0416c82e68d9616e7fe6c0d86b48f5e1d0fb956cf3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/formation-sequences.tex",
+      "bytes": 11020,
+      "sha256": "28d89bc0b7a00aadffb46a72c269a77fcc56476b88bd3dcadb7ccd7dbd5b65ba"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex",
+      "bytes": 3864,
+      "sha256": "a49ba6552593a5fa8244f50cfb7313c6dc2c7f51c30a103561af349937ec492a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/intro-semantics.tex",
+      "bytes": 2649,
+      "sha256": "c5b40bb520a30422e53987bb8b17c0c5e02c94d9dfe4d1cbce4de78946ce15bb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/intro-syntax.tex",
+      "bytes": 1611,
+      "sha256": "7fb2ea2e66eb65297b96088b1f3cd6e5fc0f64eaf89cb36ef291c4b1a4a6cc6a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/introduction.tex",
+      "bytes": 4055,
+      "sha256": "54fd060e1e24415b9c533f428284d93cd6cc2352c8dacea0dba2253e14c4cad0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/main-operator.tex",
+      "bytes": 3789,
+      "sha256": "59cb475707d78253aeda070315afce992772c62a98c7277daaedc616507be29f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/satisfaction.tex",
+      "bytes": 18118,
+      "sha256": "5c457999e926e5a23f87c6696700e3276ed7bdffc68239f6c8f02d5a199f8b61"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/semantic-notions.tex",
+      "bytes": 6632,
+      "sha256": "04dbc59dfe5793e1a096f01f969a97faca18fce87d72c886a3ab6eb6ddb58367"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/semantics.tex",
+      "bytes": 414,
+      "sha256": "6222be65d541909fd6b25b0b8c149e8b393ba45ba50b3049407ef7045a4e0bbb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/structures.tex",
+      "bytes": 5382,
+      "sha256": "b3acea2a0417228c2c61430fe6de0ca0e37b0c2095dcffd198eaeabc494a4411"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/subformulas.tex",
+      "bytes": 4224,
+      "sha256": "a907e5b66e5f46f9999f4e3e5caf33ef26e89d45fc4a4fb614daa024f23046fb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/substitution.tex",
+      "bytes": 4905,
+      "sha256": "ac0f3d5071c42f8ddf5ed28c8b8267d716d04a991da5ccc624c0b1bb88f31a97"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
+      "bytes": 644,
+      "sha256": "b2caedc4d9dbb29c36f9160480677bb8d64e492b79b01251e70b1b89f2422814"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/syntax.tex",
+      "bytes": 478,
+      "sha256": "cecc0fe77875fc74895f97dec806d6f5cf777e8ff17c28935ba7d32f6a910a56"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/terms-formulas.tex",
+      "bytes": 9589,
+      "sha256": "0729902246cec884f5ea290f701a4d4649cb5a07b8743ccd9661be1fc1b6acd9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/unique-readability.tex",
+      "bytes": 8116,
+      "sha256": "e00a5e754e80a9dd82a71ec663e5aa5de2a0c5029299bebb7c66da6bf7daae5d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/derivations.tex",
+      "bytes": 4009,
+      "sha256": "8f6a6c15dc3a7ef42a03f04339a68e1a685bffff2743a5fee5c182056b3ef32d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/identity.tex",
+      "bytes": 3717,
+      "sha256": "bc89b6e5556a91e84540296c560470b368250334b28f3f9b94caf1d9a42e20b3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/proof-theoretic-notions.tex",
+      "bytes": 5850,
+      "sha256": "0b0a55b1c83bc8f29ea370c18860e0e1454cfaeffeabb5eb716fe2d81fb5f536"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/propositional-rules.tex",
+      "bytes": 2271,
+      "sha256": "0c186c7112dad40574b29185aaae756ef59a71c9de7380ca382eef124fba9146"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/provability-consistency.tex",
+      "bytes": 6466,
+      "sha256": "da26ff914b736b05199190d94be678b5f649dc73b580d5e6199e70bd2e70a2a2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/provability-propositional.tex",
+      "bytes": 6452,
+      "sha256": "3d09a48d5f07d0121fb8c32215672a0bda68c0cc7ee6acfd1be0488e3e701271"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/provability-quantifiers.tex",
+      "bytes": 3261,
+      "sha256": "7d008e28a6f1fdf42293932a3e9823c67ee6e017c220fa371e3db59bc2ea88bb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/proving-things-quant.tex",
+      "bytes": 14327,
+      "sha256": "c044a78a32e554f369cf283a7a5b5645b7776f7292485aad4a298ed096071d08"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/proving-things.tex",
+      "bytes": 18514,
+      "sha256": "c9d0a41c2e113f7a5d32126dbb8f33e1123caf9a84fe98d1f5ca1fe5881894b4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/quantifier-rules.tex",
+      "bytes": 4405,
+      "sha256": "7a812b0ff94b8e6b455c1124702f457567715d35c4b4194cb4a44edc357306c2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/rules-and-proofs.tex",
+      "bytes": 2698,
+      "sha256": "2b6923191fff282bf487cadb7bdd7c915b719d8a69c94ead5ff29cb4cb1c0773"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/soundness-identity.tex",
+      "bytes": 1801,
+      "sha256": "4ed9cce8fe46b1f7ae4ec21cf5dcb9a964a3449470bb6efdeb8c3fe470c5794e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/soundness.tex",
+      "bytes": 11350,
+      "sha256": "3b09e9cef219fe64f0df73f2206e65e559dfd9aeee8ac27e065ca826932c4ade"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/first-order-logic/tableaux/tableaux.tex",
+      "bytes": 939,
+      "sha256": "1046d66f1d69f224ee6415e179946eeacac6885a4b6b5f3c0a2d828810dd1492"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/alan-turing.tex",
+      "bytes": 4121,
+      "sha256": "41302dbe6db15b32e1048c87bfd342ba3c41f8c0aae757e506effbae58fbdea3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/alfred-tarski.tex",
+      "bytes": 2590,
+      "sha256": "1071d85707eb0a4932e2a219ea6453482757d671a6f3a8ffd55cc95acead6579"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/alonzo-church.tex",
+      "bytes": 2500,
+      "sha256": "68170d2bd35a529c7adfb97b89d3d4f295ca59fd764e28773af221456d0c947e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/bertrand-russell.tex",
+      "bytes": 3682,
+      "sha256": "ff5be8af2d94960f8fb16576db0ff6a321fa47ee1f07b1f3ad189b7ebcccd8d6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/biographies.tex",
+      "bytes": 478,
+      "sha256": "a9577e09baee585d2bbc514a9b81d47a7371dde2bd8f884fe61ab5c5738dfaeb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/emmy-noether.tex",
+      "bytes": 4166,
+      "sha256": "938ea24c3f6950821988a3b39ad6d5ab7b11dc781b6dbe17d133e13b20e51c99"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/ernst-zermelo.tex",
+      "bytes": 2763,
+      "sha256": "b57c04376a1d136e529a65b40b7292bee1d973aa15b48c33bd4267f2fc46de40"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/georg-cantor.tex",
+      "bytes": 2151,
+      "sha256": "e47da8e0cb7e76e65e5688c02b7a8e439594237c5e52072cc5ac805770558c6a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/gerhard-gentzen.tex",
+      "bytes": 3305,
+      "sha256": "e00682dd86d710fce46760ad35c519a67e732cea5105dc1b9181816394cf5368"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/julia-robinson.tex",
+      "bytes": 5164,
+      "sha256": "7a562a70f6a0cc880aceebe6c29687d34c261b703f18b7874ed21352e2e80be5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/kurt-goedel.tex",
+      "bytes": 3968,
+      "sha256": "223b20b0812f6b299993194200c8b90d0bad75571156c1367a09692090ff80d0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/biographies/rozsa-peter.tex",
+      "bytes": 4004,
+      "sha256": "ae5a16bb53fcce256b70455d3ec2e481d2b1de885e657454dd6e2d0de1747d8a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/history.tex",
+      "bytes": 219,
+      "sha256": "5f26a2dfaa4829c00ec847cb9d5d214e6b7806e51963839ebd929f4a7449529c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/cantor-plane.tex",
+      "bytes": 3909,
+      "sha256": "6f3ff413589e0bb045038bb6b53fe851b09bcefebab7ed0de1118b20701041e5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/hilbert-curve.tex",
+      "bytes": 9703,
+      "sha256": "cb7506a7c5e7c2e2e07b25565dcacae859751393cdf886e497f6a14ff5259d52"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/infinitesimals.tex",
+      "bytes": 4709,
+      "sha256": "65f128ac0eb28574eb345d61d843041051041d5862b624c342825a12909423ef"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/limits.tex",
+      "bytes": 4374,
+      "sha256": "ca3b4a8e270a3c295369999c3ebb2c94047b35ae49b9de35604ba06607110bd3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/mythology.tex",
+      "bytes": 2477,
+      "sha256": "752dced9218d05a552076d803836b74cd456648b03aac5c8d4114665e6ed492c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/pathologies.tex",
+      "bytes": 6096,
+      "sha256": "6178bfb0defab98b274a091d3f21ae3b840c314cd17603e48a7097f9a1f98b92"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/history/set-theory/set-theory.tex",
+      "bytes": 482,
+      "sha256": "0651082a48dba95a95614fe2c2ed193bfba044c3023b0bb26ec2d6311ae6aaff"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/arithmetization-syntax.tex",
+      "bytes": 620,
+      "sha256": "719c1baaf4d517b182fbfbd583d7eb8bdc2b45ac57258143f8609b526eb9bb62"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/coding-formulas.tex",
+      "bytes": 3330,
+      "sha256": "8279b9d761af7d20216f4886c41dd0a6b366205512eb52ac7e8726bb910d0c23"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/coding-symbols.tex",
+      "bytes": 4818,
+      "sha256": "0fa3ab44dab4da83606b1922f7619a0c8f7041495ad56a8a66b15d1b2a07d73d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/coding-terms.tex",
+      "bytes": 5231,
+      "sha256": "6b247f99a7d361b455437d7f73fe34d4d87b2fa3434ee79af98fb6d14742d76d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/introduction.tex",
+      "bytes": 5754,
+      "sha256": "9136f687239fa0bf85a261462cab15a9845b17de5b8e5951cf1f105040c97295"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/proofs-in-ax.tex",
+      "bytes": 11924,
+      "sha256": "f97c85e2339df6bb5ae0aa7d3862358a3208b67b5d68f3f1237ca6e92dbe556a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/proofs-in-lk.tex",
+      "bytes": 13813,
+      "sha256": "f6d152f8724fade1f86fd94e5986b9ec7725627b98b90b7388880466a5287f98"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/proofs-in-nd.tex",
+      "bytes": 17916,
+      "sha256": "2b128cbb77d5849874de631d17816d79024021ca550d4aa9adda9a250f7ad06a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/arithmetization-syntax/substitution.tex",
+      "bytes": 1661,
+      "sha256": "d91c9a441733ceb1c26d30f0a93d05ce766d08411a06220437525d72c81c4730"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/first-incompleteness-thm.tex",
+      "bytes": 5991,
+      "sha256": "68268edef4accd5aa18e87b98f50e8c47837346be5a5e8e0f743994697afffa0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/fixed-point-lemma.tex",
+      "bytes": 6921,
+      "sha256": "cb55b7696ac7551dd2d0591e7822aef8677746032ebf40790315f7c667043b14"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/godels-paper.tex",
+      "bytes": 1379,
+      "sha256": "84a901e5dff88ac04ad88cbac73cd9be879fbf7b9ef243e143d50ccc7604ff21"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/incompleteness-provability.tex",
+      "bytes": 483,
+      "sha256": "6adae423a6ed1e9f0028f42312d6b42386052f86e80f0cee4c4c7752ae392dec"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/introduction.tex",
+      "bytes": 5052,
+      "sha256": "22d63b4414ffc9e08f5bf776ae3751cdbcdcf422bbe1f68fc6b200889df3f273"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/lob-thm.tex",
+      "bytes": 7852,
+      "sha256": "8da83767a18e17b48dd388a4544ac64695495b17fd0da5aa6d8ec8328458cab0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/provability-conditions.tex",
+      "bytes": 3847,
+      "sha256": "cd6280dd3549707a7c5e8db21687d4cf385e44029316a30c8e5d0e0dd1d22fb1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/rosser-thm.tex",
+      "bytes": 7481,
+      "sha256": "78592dd83673e2b1b88cfe4d18b11f94bded0e595bb3ab945af269ee350d7947"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/second-incompleteness-thm.tex",
+      "bytes": 6349,
+      "sha256": "b31e50391ace3b8cba2c59510577462334d21c56ca9934417c46af557d1afcb8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness-provability/tarski-thm.tex",
+      "bytes": 5040,
+      "sha256": "7bf8dcbc62d3fd05c7189f5f27b39db1478ab2f0098b2653e2d9deda31c0294b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/incompleteness.tex",
+      "bytes": 799,
+      "sha256": "9ad6fd66842eae3e73df920be89ae7e7984f35b5192bea2885492b69cc2ef07f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/introduction/definitions.tex",
+      "bytes": 15788,
+      "sha256": "282472a497a851457f4fdb723c639fa653f991fd91857087c08ff64d8e5232d3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/introduction/historical-background.tex",
+      "bytes": 14305,
+      "sha256": "fda21787dbe4e64f406890fd8a7377e069f7eaf1414249b92a0578a45859b8ce"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/introduction/introduction.tex",
+      "bytes": 334,
+      "sha256": "57315fd78a97a4b48e27efacee113dae889b8db84bacb800cb9e1c6b1132f99b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/introduction/overview.tex",
+      "bytes": 5986,
+      "sha256": "55d78782eb05bca2dcef27cc806d63118d4869f2f925d4a9aee61ad01eedf67b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/introduction/undecidability.tex",
+      "bytes": 6543,
+      "sha256": "bf97b9649da37d1f57fdb1a82cbf56ff6693d131cd6fba241aa7a7456c0e96d9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/basic-representable.tex",
+      "bytes": 8914,
+      "sha256": "93239e4b59bc514f2d508b7305bde49f43dd779e579466b207b0cc1746773297"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/beta-function.tex",
+      "bytes": 7487,
+      "sha256": "4db3b619fda0cf89c03392faadfd9cc81a9fab347971a4ade411d6b27ed1687a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/c-representable.tex",
+      "bytes": 8381,
+      "sha256": "5b8fb8ac556ee01828ec422e300844d8ae581a8be18a7ae9d1c5d6ae24d7600f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/c.tex",
+      "bytes": 1208,
+      "sha256": "4233c530c803acd2c9ba223f2d90cf6745aacb82fe801b252c1d12c38ae4ac1d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/comp-representable.tex",
+      "bytes": 3116,
+      "sha256": "371a9a34cedca16ea51cb21df9d4acb6231e3f966ba86771043148afd72ebd05"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/composition-representable.tex",
+      "bytes": 3603,
+      "sha256": "1c7bb9c55d69efc7b6e74e194665e0b490a4ce93fd2e544247e030a9ef51b2bc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/introduction.tex",
+      "bytes": 6560,
+      "sha256": "9fd3dfb97010d4a79403cb82a6e2d47ac0d9f1be1c39492a8604912f1bbe9373"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/minimization-representable.tex",
+      "bytes": 10519,
+      "sha256": "394d71dd6054b271dad0e711fb148c97aa9f4857c1fa54b7f238fd5627dbeb56"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/prim-rec.tex",
+      "bytes": 2226,
+      "sha256": "53ee8a31a1c8dfef0f642aeca8eecd5257fb6530fa7f2d603d30c2004e254fde"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/representability-in-q.tex",
+      "bytes": 563,
+      "sha256": "7824f02b9fef21b27a9d7025f682dee2fbe5aaece2a016e621b93b736ce6298f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/representable-comp.tex",
+      "bytes": 5258,
+      "sha256": "ee913209add75cba031e4e3b9bf6d752142dc6601706f3ade6bf4a9f93432e01"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/representing-relations.tex",
+      "bytes": 2611,
+      "sha256": "49236bd11b8d13a12a4c862203095b88c67bcec7b6894d8af3aa2f586db106d3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/sigma1-completeness.tex",
+      "bytes": 13252,
+      "sha256": "23fddaabd5b39989b32aa446f28478786a6788618db85d29d93649b600c05e70"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/representability-in-q/undecidability.tex",
+      "bytes": 3065,
+      "sha256": "9b5b4475ce7debe192b6069e51ab3ec9c1762de818506364f16e4d9bb89db8f4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/complete-decidable.tex",
+      "bytes": 1907,
+      "sha256": "1ef167fd44c63e04991b68904dc870e22bd95dc96acd22867d7762ef12a48234"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/computably-axiomatizable.tex",
+      "bytes": 1587,
+      "sha256": "8d75537abee98d2b70b2936511cf420bcbe55c5652b5a7306f43c73684c600ee"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/consis-with-q.tex",
+      "bytes": 2635,
+      "sha256": "0aa2473bd82e3fa117b0fc969fa872708777c4fd238e12dae5518a9aced95ba2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/extensions-of-q-not-decidable.tex",
+      "bytes": 3165,
+      "sha256": "478a07cea90b1fe4ce4cfeaadf4bf1442572bbdb2db4065d1b5620e156517425"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/first-incompleteness.tex",
+      "bytes": 1817,
+      "sha256": "7f8ad3b7d5845d96b39d7b069b9409ddce82191c5b94d5434a70a0fafea49e53"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/inseparability.tex",
+      "bytes": 1964,
+      "sha256": "a2b84eadb3dd31bc4605e87ef0de1eb6b56d68a562b1f6518aa6c94fc6180218"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/interpretability.tex",
+      "bytes": 4239,
+      "sha256": "029e4ec3dc07c9990de887dd4ec875fa02bff0a4067e5fe907d0acdb8d7a981b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/introduction.tex",
+      "bytes": 1688,
+      "sha256": "a3aa75193bd86b122adccf1e42bc45536d4bab213b631ce48b2fc923f2852940"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/oconsis-ext-of-q-undec.tex",
+      "bytes": 2309,
+      "sha256": "af8a1ed726338e546450ac0215eab1c5238ab89f3274677e2ca151a60ae616fc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/q-is-ce.tex",
+      "bytes": 2429,
+      "sha256": "2c6434a302d28b41d1769763220bbdf5348f0066a90aef072f378dfbef7bbda5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/incompleteness/theories-computability/theories-computability.tex",
+      "bytes": 834,
+      "sha256": "6c30ebfafb5289fd4814c7875b47b669a0e393762d43300a4002ff429081a3b8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/introduction/axiomatic-derivations.tex",
+      "bytes": 2645,
+      "sha256": "f0c21b912404c48899e569ce06a2039a422acccac4100ba16f339f34a25b5301"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/introduction/bhk-interpretation.tex",
+      "bytes": 8177,
+      "sha256": "6feeabf32e5f76a511daec4af65ee9f401fd003036158bc51c06a33fd83261b5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/introduction/constructive-reasoning.tex",
+      "bytes": 4320,
+      "sha256": "7ab99eb297e6126a153e6380fe7165dc6ab097dbd773cc84bfe34ecc6c4ac839"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/introduction/introduction.tex",
+      "bytes": 356,
+      "sha256": "6e26eba9e38303849bea9414564c887cdcb3f360a8d5c785dc513157671fc871"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/introduction/natural-deduction.tex",
+      "bytes": 8785,
+      "sha256": "c4cfc6c9fbb07127e396e905d6f5d3e1bfe2a8e26f55c1066dbe2cfd7eb46469"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/introduction/syntax.tex",
+      "bytes": 2872,
+      "sha256": "d0db09470516c6158d242a23246561c42d13070f0dc87f9a7f19af8555d9ce54"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/intuitionistic-logic.tex",
+      "bytes": 335,
+      "sha256": "4fe49149a8f01ce2cd7f3cba32bd1b857a2963d20779bc74c0cefdb55989b069"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/semantics/introduction.tex",
+      "bytes": 3961,
+      "sha256": "820280151e0e79c455192bff929321161b9f91ce965484bc56063bc81b188327"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/semantics/propositions.tex",
+      "bytes": 1464,
+      "sha256": "cdf23b0e0e11bb22d0e6d803c5db78009413008f9f289cd9613e6dc5dc1bc301"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/semantics/relational-models.tex",
+      "bytes": 2689,
+      "sha256": "081339e57dcaceaabe0b900d1477aa2ebdadd048a951670a3ddbed66d9e8a78d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/semantics/semantic-notions.tex",
+      "bytes": 2430,
+      "sha256": "10e161a20ee987a615068db4622de4f241769eb12e6e58e81361ad9b43477f8d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/semantics/semantics.tex",
+      "bytes": 646,
+      "sha256": "b01ac191fbb37312587c124bafe04e2f712a0017483b860da6b592749dee40f7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/semantics/topological-semantics.tex",
+      "bytes": 4633,
+      "sha256": "ce2d033a64711f811d279d2930fcb6c91ec61c18e8da58166b4fee7397443d7d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/canonical-model.tex",
+      "bytes": 2780,
+      "sha256": "df88b3b65b528cc05ae2196d28ed72fe069e1aeb0450317f67e65ceb2e8040fe"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/completeness-thm.tex",
+      "bytes": 1742,
+      "sha256": "692c8e41957799d0b49e22f942e710a87d23f0402cf762ebcc2a6ae34db96d21"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/decidability.tex",
+      "bytes": 1718,
+      "sha256": "c835b1c1dd1624e49b1144a6e88ccd5bfbdcea612314b6f8eed179bd9068c238"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/lindenbaum.tex",
+      "bytes": 7202,
+      "sha256": "f5dfd7cb897374d0765727ca003e55e52fec075f2a14f8b979f129a82afe3c42"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/soundness-axd.tex",
+      "bytes": 2623,
+      "sha256": "a3fa05fdc19edbc843410f0c67f38a3e796a985415ce3362d42733106c2e56d0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/soundness-completeness.tex",
+      "bytes": 723,
+      "sha256": "ac696aff5fc2c5b52bff5cb59a5ebf289c05ec45068a5ceaf5ea881b4c665b62"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/soundness-nd.tex",
+      "bytes": 7822,
+      "sha256": "e6af232a12e641eeb37d78893e10fd9b3973c89ec8bdefa0751b0cc730178b48"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/soundness-completeness/truth-lemma.tex",
+      "bytes": 3436,
+      "sha256": "fa0f8a4ab73e553c97887fdcbe78e882397b8e46189fc961ccc24873e7d0827b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/tableaux/introduction.tex",
+      "bytes": 3186,
+      "sha256": "e62c21965e183bbb09e049c454800f4785cee05564a4d1e3807ee85e8e1ec1bd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/tableaux/proofs.tex",
+      "bytes": 1865,
+      "sha256": "5ea2439463faaf52c48baae12dbc276648b228c93b2e95a4875cb6f4f3575d14"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/tableaux/rules.tex",
+      "bytes": 5449,
+      "sha256": "dab3e8cd686ac43c5176282ca871792dc26931c621cc98d31c9b8b97964dcf52"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/tableaux/soundness.tex",
+      "bytes": 10937,
+      "sha256": "6792a833dbe876363a7b1225e2838480c906904a41778fdbec7e23fed40b764b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/intuitionistic-logic/tableaux/tableaux.tex",
+      "bytes": 639,
+      "sha256": "68d768c08a00442ef642572752100561cba4f74482d8be969c4c863752997637"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/church-rosser/beta-eta-reduction.tex",
+      "bytes": 1815,
+      "sha256": "43b2b197c79438d83b06747ae222ecbb15773265a00b619d09c9c47025558654"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/church-rosser/beta-reduction.tex",
+      "bytes": 3462,
+      "sha256": "0187f88f5de2cd4df389b234f94e3d672351b95e20f0e58b1c4843787fd5ae53"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/church-rosser/church-rosser.tex",
+      "bytes": 388,
+      "sha256": "cfba818306a3a91ad2fc2f6c9da9cdf74f5ff800463d3b7db983da5612540ecc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/church-rosser/definitions-and-properties.tex",
+      "bytes": 3649,
+      "sha256": "8eb0e1ccbfed55b179713d0334794154e8998a15c0691b330a478c30fc32d04b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/church-rosser/parallel-beta-eta-reduction.tex",
+      "bytes": 5911,
+      "sha256": "bfece061ec79a38410404dbd3a6fd6e01c0cf5a56772134c75bf1835fae0ba89"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/church-rosser/parallel-beta-reduction.tex",
+      "bytes": 6473,
+      "sha256": "b4b691e3b303c39c0461c06e827244de8428aa1710507f948fd94b051da01e1b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/basic-pr-lambda.tex",
+      "bytes": 1049,
+      "sha256": "d802219c9fbc697273ba2276eef44ddcdf60b7650f8d3dcad165276d64e88645"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/church-rosser.tex",
+      "bytes": 1411,
+      "sha256": "334cfb5e499549cd870c4273781baca59004f788a91b02c3ee8a589013e53b82"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/composition.tex",
+      "bytes": 1839,
+      "sha256": "8a8695b7132af670f51909dae1553a947adb8db002956c05cb3640da780a3132"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/computable-lambda.tex",
+      "bytes": 2091,
+      "sha256": "e8f6ce33f650755d1d8847905f4c9056f5089c2195c9d6c35b9b800e7125a4b9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/currying.tex",
+      "bytes": 3225,
+      "sha256": "1a30aa41ba2b41080852c22d9cf9923f8bb6d47e8d085c37913137b20070e462"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/fixed-point-combinator.tex",
+      "bytes": 1191,
+      "sha256": "b05236e260902cd34d4c5464a6af87d7af91c6497a62b089f4658e5993b91bf5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/introduction.tex",
+      "bytes": 835,
+      "sha256": "ce956782b21fd9033db6df6d82ddc9b586b264255bc4d1ffb99457e1d29a9678"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/lambda-computable.tex",
+      "bytes": 1831,
+      "sha256": "ad82f30ab1b51ff16ade568ca150d66c5680e941abdc20035013b782b093f417"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/lambda-definability.tex",
+      "bytes": 2098,
+      "sha256": "a7d423bb56d55d644b53f751df12b734caa729eed19d31437b100b0adefff105"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/minimization.tex",
+      "bytes": 4256,
+      "sha256": "f6418b1da48574c2873bd3b1cb9bdf69bae3661421984a62f589844ba9b4e6df"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/overview.tex",
+      "bytes": 3442,
+      "sha256": "bc029302de7437b8b1302301e81346a1ae00623c43b7c55914adeeff92240ec7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/primitive-recursion.tex",
+      "bytes": 6149,
+      "sha256": "d177e3040c686d8f18bf2ae7388587461da2b895554679ad7a3a1b656cf4eee8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/reduction.tex",
+      "bytes": 2845,
+      "sha256": "6c0e691a229fe47f52cab54a98ebe3e97f8b5921eaf95ff5d521df321c99ca18"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/introduction/syntax.tex",
+      "bytes": 2734,
+      "sha256": "7b21e8f9f13df69b9bc71902eb6163751210b7def30dc6aa3b82e3531352ce5d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-calculus.tex",
+      "bytes": 747,
+      "sha256": "9797eabd75709bf829f047d05c9a375a49f9ae8ec79010e53bde6e5fa4f858f7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/arithmetical-functions.tex",
+      "bytes": 5458,
+      "sha256": "f96339358ec0c480cb2972299f031ea11cc45345787f50d258e08424f242af09"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/fixpoints.tex",
+      "bytes": 7359,
+      "sha256": "21705d526ad58242c7eeaa4970bb46b9f3caa7694c25784d783d23ae69976580"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/introduction.tex",
+      "bytes": 3861,
+      "sha256": "8c2ec2e5d6745b663caf295dc2159124b4ee99f2c5c7715746ec6fed9f84a5f8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/lambda-definability.tex",
+      "bytes": 727,
+      "sha256": "64b58c8b7ba11e0c43503f597bf5eab9ab173911f64707c3c946e5f36b96cef1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/lambda-definable-recursive.tex",
+      "bytes": 2216,
+      "sha256": "a696525744b6d0f851131094867acdbb629c0fe232b9e1097dc2d6138407285c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/lists.tex",
+      "bytes": 1832,
+      "sha256": "1b7be8992a5499674367094e9916206b2559391dd9083182ee55714142e4d7fa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/minimization.tex",
+      "bytes": 2683,
+      "sha256": "db6d9e3f3f7087c6dd820d9ee067af5d56fbf9af7aa8dbfaf274d3ab478d0b52"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/pairs.tex",
+      "bytes": 1855,
+      "sha256": "b6035469e3dabf3de3b05e2f2eba956dd75eacad9dbdb30a9bf053c7ebcd754e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/partial-recursive-functions.tex",
+      "bytes": 2023,
+      "sha256": "b38c41646e8b21d18bd851716287f6cea3609b40afeafa8183ba826323b25f89"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/primitive-recursive-functions.tex",
+      "bytes": 6150,
+      "sha256": "ad0d53760eb5fa8e407dd01b91f21244d4fd85d2fcc9a676755fbc720c692989"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/lambda-definability/truth-values.tex",
+      "bytes": 3369,
+      "sha256": "a744759fdf5a0e6bb6651aa30f099f4e410235c4f4736eeb6bbc9a195432084e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/abbreviated-syntax.tex",
+      "bytes": 1384,
+      "sha256": "20896b78174fa467e5dd4a80c262cb478c5d8d8e7d1e3dc8d7ef01d4157b5f1f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/alpha.tex",
+      "bytes": 11531,
+      "sha256": "3ae315cc97d919283d9e8e71fbc1d9dc29b62e3ddf48311da7bd5ceaa0d2c6b1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/beta.tex",
+      "bytes": 5141,
+      "sha256": "122d29aa7c8017f06d936eedb270649002656342d8fcf5ff7546203112e68cf1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/conversion.tex",
+      "bytes": 663,
+      "sha256": "67574e278e760343afa248d031dbd5bc9ee8601efe0671b94478925b1cba1070"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/de-bruijn.tex",
+      "bytes": 3310,
+      "sha256": "6336ea724606e8754d4d8d7c7c1e5e270ae11ed3715d77bf091761540cd36dfe"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/eta.tex",
+      "bytes": 3183,
+      "sha256": "fabbc71ef39dac6c97217f4bf60db643d53be98495c86beaeff8ac3a183150c4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/free-variables.tex",
+      "bytes": 4904,
+      "sha256": "31230afe711794557cad36bf585c692a8bae60b33bc4c7b802e1b6bd370aafc7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/substitution.tex",
+      "bytes": 6820,
+      "sha256": "4f310550bfc495545a5a7699ee61c80fbee6c860eea63b8733f787e525f0ac01"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/syntax.tex",
+      "bytes": 422,
+      "sha256": "242f8180e994c1782cb989ef84976e262eb29ca2e462c76709270774f10bb155"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/term-revisited.tex",
+      "bytes": 3974,
+      "sha256": "765c5b195b1030c57d4e47629cdf2f253c378cbdb8b014224a2c709123ac7ab4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/terms.tex",
+      "bytes": 2157,
+      "sha256": "76a80b67aff372924fa560437322b0e1852703d7a0f50a96fcee3fef9fa04609"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/lambda-calculus/syntax/unique-readability.tex",
+      "bytes": 4047,
+      "sha256": "31d10f33e43bafeed83faa43fdda0167f3324bfd2d1229e0fa281d0d977f4e21"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/infinite-valued-logics/goedel.tex",
+      "bytes": 4491,
+      "sha256": "52922a759292004502480cb0e1b21929a8ae7a05cc5344b3a85ff086fe0640d6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/infinite-valued-logics/infinite-valued-logics.tex",
+      "bytes": 294,
+      "sha256": "1685791c185e4e990341d32ab765de561319fcda8cb421df9d53c1797a0244fb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/infinite-valued-logics/introduction.tex",
+      "bytes": 1486,
+      "sha256": "5fdf102f062994505f2bfd9b9a7c46f84c106ecae4096bc8f5ed31b1a582e01e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/infinite-valued-logics/lukasiewicz.tex",
+      "bytes": 3634,
+      "sha256": "ea9513bfe71e848f1ec01825fe1d08d74c893384595f4a06d624f34047499929"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/many-valued-logic.tex",
+      "bytes": 508,
+      "sha256": "23e5b6a99e20688e146fdb36d64f5a4fa7f03edb0103655265772a7e5384f089"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/sequent-calculus/introduction.tex",
+      "bytes": 3332,
+      "sha256": "1328a393abfbd6dccbeb6329eb8f290455c44b514771a9381a1f622c2c8c2259"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/sequent-calculus/proof-theoretic-notions.tex",
+      "bytes": 6089,
+      "sha256": "32863e40d0480ffc23283e0f1bde9cc3429e7c6a8911b7d88b3b89ebb170c38b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/sequent-calculus/propositional-rules.tex",
+      "bytes": 8141,
+      "sha256": "abb09a9ed266e507c835aa669afeeed44b23451f9213b8a8380102219cf767a4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/sequent-calculus/rules-and-proofs.tex",
+      "bytes": 3246,
+      "sha256": "f51fc181551beabbf351340fb96bdb0b83f0de44648618ac604dc9246c9fca7e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/sequent-calculus/sequent-calculus.tex",
+      "bytes": 333,
+      "sha256": "01f844ec83a53b8597ee8937b647e2bfec568b9b6689aed14bb2ef4bab8fd16d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/sequent-calculus/structural-rules.tex",
+      "bytes": 1820,
+      "sha256": "2ce81c022f42948cb3ee3b10738b5ae0f25733f2879b479aff5fd14a323a6b46"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/connectives.tex",
+      "bytes": 2937,
+      "sha256": "0d148938fef29ee4288a1f574120d06ef29ea9294a636650e78eae21e2f6b694"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/formulas.tex",
+      "bytes": 1567,
+      "sha256": "0167cb63c0c21bde9724ac269da25a9bacd309336252d62228646a24ff51dc4e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/introduction.tex",
+      "bytes": 3457,
+      "sha256": "80b1d25286172b09fcd705ab1f5ebba21baffd742e30ab10e375c8df06824d3a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/matrices.tex",
+      "bytes": 2431,
+      "sha256": "07a96a17e92df0760367d4b504db1e3c710652ff65808dede697673c0ab67b3c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/semantic-notions.tex",
+      "bytes": 2473,
+      "sha256": "e6fd6e919895e8d9df2c1d2d567c8707c0166519ee20a45e256ea6e770b81311"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/sublogics.tex",
+      "bytes": 4436,
+      "sha256": "b3bfb4585ea4d569bef555ec3cdcdb3aac1d9ef0101646a81582d940293cba7c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/syntax-and-semantics.tex",
+      "bytes": 388,
+      "sha256": "704a687f2d27f6a2c7d6ac4fae0dab971f0c75166926ad6c8ff21d5acbf51e33"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/syntax-and-semantics/valuations-sat.tex",
+      "bytes": 1721,
+      "sha256": "1b1c3559a5ca31ce7eff2b6364b701f433ee45819ebff2f92c248f9f86730c3e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/three-valued-logics/goedel.tex",
+      "bytes": 4428,
+      "sha256": "717810a2e5209233387b1e89187a95de1f11615ce75fcdba332a180c2541d4e0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/three-valued-logics/introduction.tex",
+      "bytes": 776,
+      "sha256": "2a724aa1f136cb5dfa34b51d010c95d8019980ba256c187846deb781424ff9d4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/three-valued-logics/kleene.tex",
+      "bytes": 7600,
+      "sha256": "7c6fdce33f8fe8677f6f105a7b02d97018b1ee28f19c1f8f266be9ca56566150"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/three-valued-logics/lukasiewicz.tex",
+      "bytes": 10609,
+      "sha256": "84ddb5b3ae5f842184aaa0b28689dee6ff273d83df6ad3db99629015baa4dc11"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/three-valued-logics/multiple-designation.tex",
+      "bytes": 9698,
+      "sha256": "a252834c69ad42096d8daa9944a3756bdff0a5ee50598f003020c4af0054575e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/many-valued-logic/three-valued-logics/three-valued-logics.tex",
+      "bytes": 337,
+      "sha256": "8e47447edef547c237cde83d1685a88413caf5b66638cfe7cd7e2f35c0cf43ea"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/induction-on-N.tex",
+      "bytes": 6426,
+      "sha256": "faa6182353bd9e4feb7c7891ecc11e650d2298326699545fa62d11ad3deb6091"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/induction.tex",
+      "bytes": 362,
+      "sha256": "80e6c35cd4c532ff056c381c88915304ea4a8f607ddd07c74cec75f1d9cf5949"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/inductive-definitions.tex",
+      "bytes": 7596,
+      "sha256": "d3b16f988505f5b7b523e7085ee03d8f2fa49d24524695c6c587208628ab5660"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/introduction.tex",
+      "bytes": 2554,
+      "sha256": "96576f092db0ccb29868deeca116329c66f2bc23f1b57aa224a43df9daf49f99"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/relations.tex",
+      "bytes": 8094,
+      "sha256": "f78fc5f32f1cb137770732b76d396b0b203305ef993dbc08f1723947bf860e04"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/strong-induction.tex",
+      "bytes": 2659,
+      "sha256": "e7a968331287dd0402da21aa5547db50243611ada43235fd2c959f215413615e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/induction/structural-induction.tex",
+      "bytes": 4973,
+      "sha256": "d391435136e16711294773697b651b4d8b4d2fff6df9452390176126707db879"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/methods.tex",
+      "bytes": 668,
+      "sha256": "4f0ddebab7967af58e3556f1814de3f0d71e50992d16b21612c5fb2b6814dc4e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/cant-do-it.tex",
+      "bytes": 3189,
+      "sha256": "a527b03c5e5108ad5e4bde0e75107e9cad2eecbbee3b465ac54417338eaf15e1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/example-1.tex",
+      "bytes": 8291,
+      "sha256": "c3289d6f35ee8e3a6309f8571bb0368700bc103d98c4510362e5bdcbab3fb1ab"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/example-2.tex",
+      "bytes": 5120,
+      "sha256": "bc986190fa22e5e942b5197ba965f1fcbdfbb574ff4902f8e082138d008b3a99"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/inference-patterns.tex",
+      "bytes": 17959,
+      "sha256": "2bd6d2655b70d7231d1915e6f65399cd89eca43f327fee340d31213f8d946a0a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/introduction.tex",
+      "bytes": 4088,
+      "sha256": "55e799ac10a31337b26028d5eeac9d24b3ad9b11be02a67b69d3b1cefdea1266"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/proof-by-contradiction.tex",
+      "bytes": 10675,
+      "sha256": "2c128bbc31d966353159a8da5ae4cce24a17d24b12ed1658e343ef015408cbcd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/proofs.tex",
+      "bytes": 466,
+      "sha256": "de0b4ef0570d6bfbe8a67af6aff0c35c34e9837c19aab21f11bedb1497d9bea9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/reading-proofs.tex",
+      "bytes": 5292,
+      "sha256": "edf611bc6f96ed1df18c70ff6f2813699df7e1b9055340c755e5770551ca146a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/resources.tex",
+      "bytes": 1685,
+      "sha256": "ee1a47f31413e4e01994ede4e849b4db76d3e0cf5b6eab77c10e1c928be17fe8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/starting-proofs.tex",
+      "bytes": 1470,
+      "sha256": "ea23bfe7559db7574900586d9a8499635f9a2eeece93f0225e851eb31bca5f22"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/methods/proofs/using-definitions.tex",
+      "bytes": 5643,
+      "sha256": "4c80aa089cfad211db2ec68a015c6d462670e095cf8fd130e46f61b11f7e0914"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/basics.tex",
+      "bytes": 422,
+      "sha256": "81f5cc7b2b5f0bb7932d275e1a2a43b4ccd2a126b415462cd65adb97f5de31f5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/dlo.tex",
+      "bytes": 3713,
+      "sha256": "f8d355036a5488abaa4f44c3d0208b9115e36ddecb08cd995cbd75d4142e6851"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/isomorphism.tex",
+      "bytes": 5468,
+      "sha256": "4ea5563752f2b5c3efd6bf0ba810960b39a9c57dfd6dee049199647c42af786b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/nonstandard-arithmetic.tex",
+      "bytes": 12028,
+      "sha256": "419b62579d093cec583541155545eceaa87cd740f7a86f84a71d8a19053b3453"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/overspill.tex",
+      "bytes": 1542,
+      "sha256": "e0caf3198dd2a4dedf1b875dbc8432c8e2b46eb861772eb8350d0f181375713f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/partial-iso.tex",
+      "bytes": 10744,
+      "sha256": "584969880c677e8d9218ec0bb88f223592fad7705f405a8f3c91e6403d362cab"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/reducts-and-expansions.tex",
+      "bytes": 2425,
+      "sha256": "f5431602ec9a1f11917af8fa1b0db4b0eaa1fd8194781d3fd643fd047db885d8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/substructures.tex",
+      "bytes": 1939,
+      "sha256": "edfd2257f100a15d4a9e6fd0ca1440c2e4c1f5a97ca69f2fced071775a0ea7e8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/basics/theory-of-m.tex",
+      "bytes": 2431,
+      "sha256": "54a7f8d9620198f535f6398097a9de0f3023115cac546e9321f4961e8d1fc451"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/interpolation/definability.tex",
+      "bytes": 5313,
+      "sha256": "d331501e5adb26a3881631d433e9a165c32064b03fb1d9be591b1650eb888ff3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/interpolation/interpolation-proof.tex",
+      "bytes": 10679,
+      "sha256": "64f855daef1658a524304b688ff406122404e9aa6a27cec24b4229520d844f89"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/interpolation/interpolation.tex",
+      "bytes": 319,
+      "sha256": "cd34d7716e3b6d2732651a5d233ff7ef4afd2938885799c7a1b9d16289016cc1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/interpolation/introduction.tex",
+      "bytes": 1064,
+      "sha256": "ceb472814b326128490111d6db56890a709863408aadbb864cfc00b15fa5e4aa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/interpolation/separation.tex",
+      "bytes": 5613,
+      "sha256": "753c8800b8b8dd8b9c0d1d003f09c92fa8ab3d061509dc44eb67460518279a52"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/lindstrom/abstract-logics.tex",
+      "bytes": 7615,
+      "sha256": "b18e2ecc6f72e3a1bb22ea9fe77fc0cb49ddf826303943854530c6fca5d6fbf0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/lindstrom/introduction.tex",
+      "bytes": 859,
+      "sha256": "b73e4dadb9b55280beb9e1ae2b5b99c69a7b09602484e9cdb324d1215d842002"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/lindstrom/lindstrom-proof.tex",
+      "bytes": 9914,
+      "sha256": "01ac5be1100b2e14ae1dbc2c2183a70f7ed7d80dff89e2d5ed484226af038ba7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/lindstrom/lindstrom.tex",
+      "bytes": 309,
+      "sha256": "8e2cd0454f1f9b9997f864c50601a9a66a09037f211312e5297c250406fe8095"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/lindstrom/ls-property.tex",
+      "bytes": 8266,
+      "sha256": "0e27083ac78a1fac47e3eb1fcfa790fa400e6c19f3f550fb2bfaf118d6074369"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/model-theory.tex",
+      "bytes": 870,
+      "sha256": "0902ca790c5f0329fa1e17e9d96d41ac254a1e2bb7182bb9a4ca0cb1d09de809"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/computable-models.tex",
+      "bytes": 4974,
+      "sha256": "c65b69018327714849a7c80eccf98e54de55598eed36162450489b3fd87c8f0b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/introduction.tex",
+      "bytes": 3533,
+      "sha256": "2fe6785c68e07314a40a906a96252845bfa1fdb5b65bc0cf569146d02075240e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/models-of-arithmetic.tex",
+      "bytes": 382,
+      "sha256": "1031ead7985022e8251e9601cb6e317509119fb533d1284eb32c83ba16921a84"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/models-of-pa.tex",
+      "bytes": 11423,
+      "sha256": "756caffb67ed09cfa662c2e5622bf5236f6900a8b7ea312b0935335547b509e0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/models-of-q.tex",
+      "bytes": 8294,
+      "sha256": "6020e823b3245d74eed9bc4c145141e43616e007e02eb621fab1c5c6c7a7c014"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/non-standard-models.tex",
+      "bytes": 5248,
+      "sha256": "2dbe941d1000b176a61dfb132d188005a4d773fda8e8b81ae07a56493f248077"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/model-theory/models-of-arithmetic/standard-models.tex",
+      "bytes": 8311,
+      "sha256": "b2f4eb110b4f4081fa4a327166809669c0eca96a991b3d684d9068281a9e4a29"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/axioms-systems.tex",
+      "bytes": 569,
+      "sha256": "78f5b4328efc8b478e5d15d25b96e6dbde1fc6a45a6fb40d76856a74fbb451dd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/consistency.tex",
+      "bytes": 2746,
+      "sha256": "46220918949138b8aa062c1b9a6da44dcba23566d727928cac2f8844b9c84a1d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/derived-rules.tex",
+      "bytes": 6477,
+      "sha256": "f16f19548980ea59e0eaf474ef4ae27a8439feca797d22d3259bf94d2f53dba1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/duals.tex",
+      "bytes": 1271,
+      "sha256": "2d17d51a370430c2bfd2c7db7434edb673776835b762c365ae32f042266dce33"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/introduction.tex",
+      "bytes": 4257,
+      "sha256": "ea38481f1f7ab2e05f30b978f8f8a8cb30dada33a91dde2ddd8c6a517cf9fdd2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/logics-proofs.tex",
+      "bytes": 4780,
+      "sha256": "9b7f807ff6b35ed77850644777056a95b0c680ba902868da55955a8042e70cc0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/more-proofs-in-K.tex",
+      "bytes": 3632,
+      "sha256": "a890a372b44a1a4845e2abd5af603038a177f1b9beb711acbc94e6f241c44b8f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/normal-logics.tex",
+      "bytes": 5195,
+      "sha256": "1f9bde42397cd6b83088b8059c77f899cf4796eadce236dc59d5f5a9c0ac2021"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/proofs-in-K.tex",
+      "bytes": 6525,
+      "sha256": "0d1adf5b269166b2eb366218ce516930b80db81b6c2952d64d976637b6a82b6d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/proofs-modal-systems.tex",
+      "bytes": 4118,
+      "sha256": "a3252672a961bdd529cebb23dda07f1dcb77c29ce2f11124b531e357ea78ae1b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/provability-from-set.tex",
+      "bytes": 951,
+      "sha256": "86d6040320fa2f18411244859b70a4e5d06b5d37f372b6a53b3db7ea486dc407"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/provability-properties.tex",
+      "bytes": 1985,
+      "sha256": "21436dc1230866bf44ecbab68140a577c52ab2e6ef3827e7531812e20fdfbe35"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/soundness.tex",
+      "bytes": 2767,
+      "sha256": "eda0cfea430508e30ac7eb443db0f05d5774cf1ad6bbab207741f42ba45b9ea7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/axioms-systems/systems-distinct.tex",
+      "bytes": 5816,
+      "sha256": "d680b0220326dfe0c04d6778ccc6a6a78265f2fa082c11f332c7bb3123611c9a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/canonical-models.tex",
+      "bytes": 1441,
+      "sha256": "372b60032bce2acefc013a0cfbbf3ee05d632ca2bcd0443dd160647daadbfebf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/complete-consistent-sets.tex",
+      "bytes": 6774,
+      "sha256": "5e3a059372c1bed76444c3397327e138d173a954a2a17f27135f6ab6faee8db4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/completeness-K.tex",
+      "bytes": 2609,
+      "sha256": "837e0aad78fe0d6a8d1791fbfd7818d0c95f5711022d6fdcdb45b9bff0aed0c7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/completeness.tex",
+      "bytes": 446,
+      "sha256": "8dec53d5eef5c7321e0d99552ae508ccd2d4658e4ab781ddf31f4c3361df1b84"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/frame-completeness.tex",
+      "bytes": 11187,
+      "sha256": "798ed190814dd1d824092b5576eb82e95735c7347e4893bfe705b4468c0fdb5a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/introduction.tex",
+      "bytes": 4369,
+      "sha256": "aa1943cf6742a0d248805e0507fd9a7d55ac76a114a07ccdb7b3eea663cd6659"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/lindenbaums-lemma.tex",
+      "bytes": 5341,
+      "sha256": "7c97b55ebcf1c60ac09ae5ac7635f87955f6abd8f59f18a16c4ecbb7fe215072"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/modalities-ccs.tex",
+      "bytes": 11325,
+      "sha256": "9f4eb1bef821482fed1206bd80120f86d7a43a8218a9c6ee7e8a8fbfa5cfecd0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/completeness/truth-lemma.tex",
+      "bytes": 6772,
+      "sha256": "56bb248273fd5b2962c050a9dd56d89aed3e02109c551dcc3fffba93f0d9b6d7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/euclidean-filtrations.tex",
+      "bytes": 5524,
+      "sha256": "fa55220995d56822b092d93afb01bc0f66d9775cecbcbe51d066a0d4f3ab76cc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/examples-of-filtrations.tex",
+      "bytes": 9829,
+      "sha256": "78fed1151aa93d2e190582576b0ccc1a90c9031e817b40ea5acd2a06ce0fb4c3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/filtrations-def.tex",
+      "bytes": 7802,
+      "sha256": "b24b67630934c9ebc718215f49937b8110939ab6998b0174d3fd1cc54e3b7ec9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/filtrations.tex",
+      "bytes": 444,
+      "sha256": "2216302724690088c8047ec0c333090452d31e7f1d3f661ba215d39cc91a7780"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/finite.tex",
+      "bytes": 2075,
+      "sha256": "1cbef076b3b9f7e0144bb6cd609dabd8747c5b6580004b47a0c4f9da44201c0d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/introduction.tex",
+      "bytes": 8345,
+      "sha256": "b226d19f0f6ad8980b24d384c2fae646143d63ee2ca1a8d4de961043c831c04a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/more-filtrations.tex",
+      "bytes": 5655,
+      "sha256": "317fa1c8a34fb07e2609d882e8bfc1d86dd645d9eb1297874366c2dc0a736813"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/preliminaries.tex",
+      "bytes": 3267,
+      "sha256": "221b81d5eabd5d071b4679d7e50857aff47a58665aeb96fd0d8f1bde73b67782"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/S5-decidable.tex",
+      "bytes": 1699,
+      "sha256": "d07f2f3142812563af7da425c5a5bd7c31d2aac180266f4852044b70e10941b6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/filtrations/S5-fmp.tex",
+      "bytes": 3640,
+      "sha256": "114c8c5924511864bf32247bad1b257d9f533b43f9d6718d8fa4ae432dcddba1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/definability.tex",
+      "bytes": 8335,
+      "sha256": "33ef49ca172d0089ac3d48841431dc81fc3811b5f925a1d38036283177096179"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/equivalence-S5.tex",
+      "bytes": 6116,
+      "sha256": "c2af5ac330b68ea78316ed0d8bc4c7564b2a532a8fec91c532db6faa2d6bfa2f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/first-order-definability.tex",
+      "bytes": 4560,
+      "sha256": "5f810f5f156b6ceb0833f35889755e46587621ebb78737f5e462d474a5cdbf5a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/frame-definability.tex",
+      "bytes": 423,
+      "sha256": "d4b0ec6d76f8aa6a9891ef86b40678830734f07a103f88d05ea0d99e8e8f33be"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/frames.tex",
+      "bytes": 1938,
+      "sha256": "71a764503b28d41cc7184003e1291ca53374466a669447ba38fc2312cff8387e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/introduction.tex",
+      "bytes": 3132,
+      "sha256": "9c1b6ad947fd1f42784bec3540d495b4ccee969968f4bd7d155459ad31e462fa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/properties-accessibility.tex",
+      "bytes": 8351,
+      "sha256": "d3f8e25b52ef130238abbab01469a1ad13ea40a3e6a3dd57d0096812ec763c62"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/frame-definability/second-order-definability.tex",
+      "bytes": 7305,
+      "sha256": "756782d6ab231c8e0004bfd342eb046a7fdacc1031c02b9c3ebc398eda8eb743"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/normal-modal-logic.tex",
+      "bytes": 720,
+      "sha256": "61da3a39dcfd93981e0b4b0ed68a841df50d92ca1f25d7c036c623da02836b12"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/sequent-calculus/introduction.tex",
+      "bytes": 1657,
+      "sha256": "b972c0c81348b57cf5dc58e5085baf2451cf16755e34e5840615ac8a570d7aba"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/sequent-calculus/more-rules.tex",
+      "bytes": 11860,
+      "sha256": "0e51971bce7394982cb0fbe9d0cd587fe67dd30d692a0c5f7f24e6ce04a21d3f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/sequent-calculus/proofs-in-K.tex",
+      "bytes": 4261,
+      "sha256": "2200b8fb039f5358b1e45376bfa864e52e5aef9b527acb23d493d22406856bd1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/sequent-calculus/rules-for-K.tex",
+      "bytes": 4987,
+      "sha256": "a4eddd040a8e46f7a47d65d49bbf3a75b0a7bf580e5e90263716025e5743b24b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/sequent-calculus/sequent-calculus.tex",
+      "bytes": 597,
+      "sha256": "05c82f5cda756ffd960ff5fa2437d08128470f3ec577f17daa2617b8639f92be"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/entailment.tex",
+      "bytes": 3656,
+      "sha256": "777e654e1c8119073e434ded7bbf993e59dacc8276e5972537a00768d7d5bdaa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/introduction.tex",
+      "bytes": 5409,
+      "sha256": "5bd38ce43b7859ac79420b99c65430be1c69a0f11c59975d806a8cd93edd2126"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/language-modal-logic.tex",
+      "bytes": 3497,
+      "sha256": "3bcd56f977e9320904d30311cc6c7a35d1104f08ab068c514dda4fba14443154"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/modal-validity.tex",
+      "bytes": 3113,
+      "sha256": "ad60118b83f8952f9fdb9c733cff4d740b09fc10af4d767c77175c348fed1784"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/normal-modal-logics.tex",
+      "bytes": 2764,
+      "sha256": "5c9507f57cdb45512b8e90c13b35628bb5e6b006be79b26597bf760b6a26aa80"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/relational-models.tex",
+      "bytes": 2186,
+      "sha256": "aab6e551399978dccb28d9cb6c99239bb9ac3e2a4299ddd81a906426293eca72"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/schemas.tex",
+      "bytes": 6978,
+      "sha256": "816322d2e40198440fa28addc5fb185e373f6da5a81f7706e2c37b847ac70f1b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/substitution.tex",
+      "bytes": 4850,
+      "sha256": "653fe291054ec1e49bfbafad3bcbe53fe77ffe062f8e816318331f4e766d9943"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/syntax-and-semantics.tex",
+      "bytes": 480,
+      "sha256": "06abff0cd842276f59b7dbcbe4277124aeae5bd3c6020e3abbf0f2be25d049ba"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/tautological-instances.tex",
+      "bytes": 6979,
+      "sha256": "5b181b2d921ad89e747fbc6b534e6a2504e26ce0eb873b70cede3fb683b34aee"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/truth-at-w.tex",
+      "bytes": 5714,
+      "sha256": "740cf1897bf2e5d1efd67a00d81ab29d39001162f6d93897f81d5f0e887672bc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/syntax-and-semantics/truth-in-model.tex",
+      "bytes": 3344,
+      "sha256": "1386ad41c075f89b4250ebfa383acfbb18850ce6eff825b7773075e923e9374b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/completeness.tex",
+      "bytes": 13533,
+      "sha256": "1c220be38a16fd7ac17a1cda50b09bd595812fa6f1f8cfd3cd702352d1471617"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/countermodels.tex",
+      "bytes": 13407,
+      "sha256": "4c8010890cc17a51cc2f5f1acfa304cffd123bc7bd2ab79393dab72386ab5f78"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/introduction.tex",
+      "bytes": 2723,
+      "sha256": "b251830606c4ccf097d31460025843d0daf56e1021398e9169be34d2d60f3e21"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/more-rules.tex",
+      "bytes": 6123,
+      "sha256": "b6ac2dcb519960afd7d4d8480bd04642974a77e9bd858d3b378ce29e7c99a203"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/more-soundness.tex",
+      "bytes": 9642,
+      "sha256": "b8f62814f4d2bae981aa17e2b022166884a5dc4073a6903c43bdc10b58acd811"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/proofs-in-K.tex",
+      "bytes": 3292,
+      "sha256": "f1b4b30e1c92327d9d6585a33091ce2345afd905624123abc4ea1b0b366a2697"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/rules-for-K.tex",
+      "bytes": 10741,
+      "sha256": "7bb152e0468ec2b990330d0a5883573c11c020412a0a45b4ce10547b6f8817ac"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/simple-S5.tex",
+      "bytes": 3128,
+      "sha256": "8c364e0cfe8af1f622033619b675532499247417df1b464ec208aabcf3485642"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/soundness.tex",
+      "bytes": 14448,
+      "sha256": "0a21635f49921b1bc412faf671410558be03b4ba05284e26eceab657f300ce58"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/normal-modal-logic/tableaux/tableaux.tex",
+      "bytes": 696,
+      "sha256": "3e1d21ed9bb746c773409c2da02d3fc2dad8930b5eaa3352b4b54d27f8142507"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/open-logic-about.tex",
+      "bytes": 1670,
+      "sha256": "27cfa5bffa1296a7749b573cc5d4ead37852997ffa354ebbf1a63365b82caddd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/ce-largest.tex",
+      "bytes": 16787,
+      "sha256": "df2d889a4b8d6097f9bca9c43a1a9110a14b84fa9b931676e58f001dea33133e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/ce-topmost.tex",
+      "bytes": 24480,
+      "sha256": "536f13e3f2845f2b043300037cc5d5c5a65d430ff9d760f28ffb729cadbcadcc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/cut-elimination.tex",
+      "bytes": 350,
+      "sha256": "dfdafc75352781ce3fb86aba17dca3f54c1d8ce3622b64cf6e3e6004efdaf941"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/interpolation.tex",
+      "bytes": 28035,
+      "sha256": "516c65f4a09600cd60ac746e2aabfe83252e79fe99c661bcc174cb518a87d92c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/introduction.tex",
+      "bytes": 6005,
+      "sha256": "a39c0577c268e84c2fa39d1c9e1d6761a24ac3a83c0d3a03ce45a47011cb753b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/intuitionistic.tex",
+      "bytes": 2481,
+      "sha256": "f04bd629a58458eacccacb7857fb2249b597dbc7465a896481ddccb5b912866d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/cut-elimination/midsequent.tex",
+      "bytes": 13196,
+      "sha256": "224e2c3821c298f3948429b0fd91abd203fff98af58c42b87a47b5e97efc0429"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/grafting.tex",
+      "bytes": 3758,
+      "sha256": "38d14b4d45365db870566da7081e9f0df41bbd38381a23829b09b01c92f1dcec"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/introduction.tex",
+      "bytes": 5862,
+      "sha256": "6e0dff6fd4bf817ad58b4ad92f5870f5765ee0d36aa3651afa81962903082dac"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/natural-deduction.tex",
+      "bytes": 392,
+      "sha256": "465b184ff3b35a8a1e657324b429f4c77cad241971710871bd6066da5ac49b4a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/quantifiers.tex",
+      "bytes": 8013,
+      "sha256": "883fc9ffd7da758c6e40cd3ebfffc7050eb06427d37007deb53833897b2d4d3b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/rules-N1.tex",
+      "bytes": 2695,
+      "sha256": "2bfa2425ecbc441f22f62ea88bfe5228e20be4557e88f5d71e9f51bae04ab8c2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/rules-N2.tex",
+      "bytes": 2904,
+      "sha256": "f2a33f9a9c5517d7ddd21fe6a2c92a7a0d99115a3aeedde4d958ffd0c5cd8f80"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/rules-proofs.tex",
+      "bytes": 11427,
+      "sha256": "719baffd3b8afe364c8fd48725888eb2def0a08bcca1e7ac3049cfce57d7acb2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/sequents.tex",
+      "bytes": 6053,
+      "sha256": "4c110b03ca1d64fb6f5764d177b673d0f62bd6014a266efe09af1acf9151ccca"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/translation-G2i.tex",
+      "bytes": 9035,
+      "sha256": "c923c87fede73d26abda06960ff07caded8d172a7b1f86dce6aad02d1aa59fc6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/natural-deduction/translation-N2i.tex",
+      "bytes": 5093,
+      "sha256": "1adc7db90f85b67ba3d736caec84c76af6b5963f103a436179abf9cfb0f0b4cc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/introduction.tex",
+      "bytes": 2821,
+      "sha256": "e03443bd84fe5736c3662bee7781e77c3f26013202e5d3abdc85b401f576df36"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/normalization-thm.tex",
+      "bytes": 2614,
+      "sha256": "ea068ca637b18d49bd59c1cabdd34b9e40f43821a144235895e97b0524c36855"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/normalization.tex",
+      "bytes": 362,
+      "sha256": "1349a5e5c2e4c817aeb736715ca87982fced2ac8fd03cb724c4051c016a8fcb0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/permutations.tex",
+      "bytes": 12193,
+      "sha256": "c2230060d8448045f8d47e1edc1e64f3919921a909610b9f5db9834ffdd31ea3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/reductions.tex",
+      "bytes": 11087,
+      "sha256": "993846359832311d02bdf5265088c1e206344b085622cd4849d357361c91e9f3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/segments.tex",
+      "bytes": 3981,
+      "sha256": "26c3600e48486be13b29ca1782ca41827418cdd5a80641162c8f05e38877694e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/normalization/translations.tex",
+      "bytes": 15470,
+      "sha256": "ccf22e347312b1fab72699961775219365536e1d2efeef1d615ddaa847b8e991"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-search/completeness.tex",
+      "bytes": 10328,
+      "sha256": "76618d204a75ac70165c47d94fc142e2cece78730abc808be6a514275fb1937d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-search/introduction.tex",
+      "bytes": 7298,
+      "sha256": "0535a4db773acbe87f0905495ed95826e6e37a056c0a41264c4823744a25d8c0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-search/proof-search.tex",
+      "bytes": 307,
+      "sha256": "47ca19eddd37cd4f45b26712c05443adc2df18e7c4271f26827584e99c7deb69"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-search/rules-Tc.tex",
+      "bytes": 2192,
+      "sha256": "cff6a47e3495292b0d231c995ed8b8be70df4073df03b9e91e2ae17232ddff23"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-search/search-algorithm.tex",
+      "bytes": 7251,
+      "sha256": "ff991cf4fbc25d3e12b60d89bf1dfc9e2b340c26caec743b0767660b03f945b2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-search/tableaux.tex",
+      "bytes": 10153,
+      "sha256": "cf7a189c7f3d7bc50b07f43886936e679d2215b68ce9f2a3b609167eab8b18fb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/proof-theory.tex",
+      "bytes": 533,
+      "sha256": "78dade13afbccfac10ff91ce9fe9058f8d2cc270938743db55ce7b1d0b2dc395"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/introduction.tex",
+      "bytes": 6335,
+      "sha256": "9b0f9c75294fefea59afa542262621c69a7d105fd72ddb687d0534a16491e3a0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/normalization.tex",
+      "bytes": 14326,
+      "sha256": "ba1ed90e73a80877854d113a17fc282da5a7082b9c4ce6f4e0f421022cd08790"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/proof-terms.tex",
+      "bytes": 6613,
+      "sha256": "9a62c5c35bf4ac55e1bca03e391be7d40c398ddf7dbbd0a386c99cbfef72a2d8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/proofs-to-terms.tex",
+      "bytes": 3876,
+      "sha256": "fad93dd59cf0cdf9f6f07937242b6c235ac6b56beba6e2a557f6bc15ae3461e1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/propositions-as-types.tex",
+      "bytes": 1048,
+      "sha256": "3691eeb7675a89d288a11eb2604b90f495fb80871315ac88a03b71b6c6642387"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/reduction.tex",
+      "bytes": 7086,
+      "sha256": "3ec63b26f3f51e38996b3ced9e9f5ad5a7c9d96959cfc2d42bf369965b51991b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/rules-tN2.tex",
+      "bytes": 2076,
+      "sha256": "07f06043752994041ced4ef943887f0356e41056ff8a7e5f5e8eae51bad7bc4e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/rules-tN3.tex",
+      "bytes": 2087,
+      "sha256": "6f1b14a8c19d5d60d40bde26bad5888541273b431638fe5f6523e37cdb43a8c1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/sequent-natural-deduction.tex",
+      "bytes": 4364,
+      "sha256": "b14dddd14d3a271aaf0eb95126dcb79f9591ebbf0b25d6731084a9567a36bff3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/terms-to-proofs.tex",
+      "bytes": 4020,
+      "sha256": "88f990cb6b9f5f5a5644355da9ac866c9b06392eb525d07e247f93c7025a1395"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/type-preservation.tex",
+      "bytes": 5449,
+      "sha256": "83076b444e4376cd1162333fac22f927481d3c0c6f2f9b1a541017b7a4506e79"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/propositions-as-types/types.tex",
+      "bytes": 5694,
+      "sha256": "91ebd660bade0396344dd67efc506782c0c61403152aebdef160d71a425ff73a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/admissible-derivable.tex",
+      "bytes": 10689,
+      "sha256": "5338e5657b4a47d2a96e8ecb9e50163c8fdd212984c6be9008679e47274d4f99"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/interpretation-rules.tex",
+      "bytes": 7465,
+      "sha256": "ac3b425b5f227e6dcc786dadbc659d7cdd2678f446e8eb23d73e4ea61e2490b1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/introduction.tex",
+      "bytes": 6941,
+      "sha256": "7d9ca6ea5caf9a1a3a48de61bcff21f26864ffdbc622d2e26d6ab5b487922090"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/invertibility.tex",
+      "bytes": 16349,
+      "sha256": "e65df360a3f99dba491cefd1a6305e732bbe025dd872275ed9ea5be7cf32a83e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/proof-examples.tex",
+      "bytes": 13715,
+      "sha256": "ac5aa1d379a42bdba6c12cf886248813d002e8894d1e0c138bf2c76ea1ef3d3e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/quantifiers.tex",
+      "bytes": 7102,
+      "sha256": "978ce99683a3f927c95730851a03777e9b965953ca229a486c76768236d4b0e7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-G1c.tex",
+      "bytes": 3231,
+      "sha256": "15a8a7803b21249fb6bc9f2fbfb949cb23feec0099ff860141a1621a1008a82a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-G1i.tex",
+      "bytes": 3168,
+      "sha256": "0a90a428a019cb12fc88b329e2ef3092a80e73dacd2f8c34ed3267766258ad3e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-G2c.tex",
+      "bytes": 3337,
+      "sha256": "17f5a023929ffadca093f3b56b72699bf2a2415ac5e7a8c1a0404c89d5c8ec05"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-G3c.tex",
+      "bytes": 2434,
+      "sha256": "bca11462cd121c5a8f7a6c54d2b9eaf84c3e9982d86a43c43f8b0adabd4dc752"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-G3i.tex",
+      "bytes": 2621,
+      "sha256": "548a579f31b2cdb3f00e41bcf3298f3ee7137280c6dcc679d5ac4702c9d6327b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-LK.tex",
+      "bytes": 3526,
+      "sha256": "ea40861dee1b02bdf3f09d6a7ac441140a885b3c37462d3ade0ad74a5092bf86"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-mG3i.tex",
+      "bytes": 2553,
+      "sha256": "a693c98bea803b85af5f6321a7f96f72a6ba0b668229fc8b96291f8ec8c2ed7b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/rules-proofs.tex",
+      "bytes": 8299,
+      "sha256": "c78fa023b987095f92a16dfef1f0d8c8789afcdb0391c8d32748b61ad9959191"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/sequent-calculus.tex",
+      "bytes": 424,
+      "sha256": "3167e533a4ddb36591be42fa5cb3b93e95c6439895ddfce74b23c88f8ed79a9e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/proof-theory/sequent-calculus/translations.tex",
+      "bytes": 4565,
+      "sha256": "6ef20dd5440b990835d9a3b06841ad19e2df18f7a596b9d2f4a8f3a6ba9a750e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/propositional-logic.tex",
+      "bytes": 1496,
+      "sha256": "cc2831a626679f81be059e9447a637f8ca50f3f27277a0401896febab55b31c0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/completeness.tex",
+      "bytes": 4334,
+      "sha256": "8a204e0847f86a30442b79ea7dab4e688ef522d86af9e726ef14de408eea2deb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/formation-sequences.tex",
+      "bytes": 5653,
+      "sha256": "8938a2c0ae05877cd75b2ae267651445bc510b274f62f0a3034657c1169ac4ed"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/formulas.tex",
+      "bytes": 7318,
+      "sha256": "8091c975d198506bf64995b09589cc922ffef0edfbf61deee20af6b74853f3e7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/introduction.tex",
+      "bytes": 4505,
+      "sha256": "7c90118d19231e973edd23350fcea8ee8c3a25406fa2b609a1075b4b4d80f38c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/preliminaries.tex",
+      "bytes": 4289,
+      "sha256": "43edfa654bfe09b2ba9caaa9060cb2a628e3ca26e4838b80b73e6c29152bc88f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/semantic-notions.tex",
+      "bytes": 3071,
+      "sha256": "8470f4ffd176a5a7d678581db6ef319f44317461d94eddfc1eee0416ee80a617"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/soundness.tex",
+      "bytes": 1082,
+      "sha256": "e5db37b02d3f11223f5e4b7a9bdc3b0b5262767a5df0c2afa602ab0e12dee6de"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/syntax-and-semantics.tex",
+      "bytes": 617,
+      "sha256": "86862715938edbee31ed912d8c808a5bad8611f434437a82a500594f3df32fa1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/propositional-logic/syntax-and-semantics/valuations-sat.tex",
+      "bytes": 5955,
+      "sha256": "e15b1d2f916e65c7a16aaf61ba5f6ee1dae70fdbfce45858226530338827c30c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/reference/fraktur-alphabet/fraktur-alphabet.tex",
+      "bytes": 1490,
+      "sha256": "a66d081a8df1789060e2820b02d8ef3a99eb90619776a60cb81b0d272bcc3f56"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/reference/greek-alphabet/greek-alphabet.tex",
+      "bytes": 983,
+      "sha256": "cc28bba6eb70f67816b99680505acdd9c6bc8c3da2b010ae332b258a4fb0675f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/reference/reference.tex",
+      "bytes": 424,
+      "sha256": "67f0d35b086c23b0644d7755426c9ef322d216058fce285b9900d48f1c87de92"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/metatheory/compactness.tex",
+      "bytes": 2701,
+      "sha256": "195701a1ab56dc9cf970c6d9298f61630c2a96faa2112e62e28fa6619b884f8f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/metatheory/introduction.tex",
+      "bytes": 2309,
+      "sha256": "5ec24123c5a1b66fdb860907783850d92b57dba4ce6535464eeeeea2b7b39f4f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/metatheory/loewenheim-skolem.tex",
+      "bytes": 2008,
+      "sha256": "ec3199469a26b2d3680779ea37e30d65e5b13adee3472f82147330c93dc40502"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/metatheory/metatheory.tex",
+      "bytes": 394,
+      "sha256": "5465dc70580132cb60207484012f9d0cde516223489b2038d6945f9237d1bc8d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/metatheory/second-order-arithmetic.tex",
+      "bytes": 5670,
+      "sha256": "e4654cd8277fc0b69948b9330cd144400beed3cc3059ad5b537be2b24f1448af"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/metatheory/undecidability-and-axiomatizability.tex",
+      "bytes": 2106,
+      "sha256": "ae533a7f951255c09ce21fbc1d9de5b7f37db2f044ff12e8da0fefbf607514cf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/second-order-logic.tex",
+      "bytes": 436,
+      "sha256": "89f354c21ac468e3fda10621a2c8faf460064294a0d2861f579d487dd12a9ade"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/sol-and-set-theory/cardinalities.tex",
+      "bytes": 2764,
+      "sha256": "cdbc9cc3b10a719f6571aad4f0fcc30cc3ad7b6e19d03eb8bdbdde37fa3b3b49"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/sol-and-set-theory/comparing-sets.tex",
+      "bytes": 2807,
+      "sha256": "374bed4fd26623c3db1a40cdf1e517ab3e2016b7ad98156e433832f7965a875a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/sol-and-set-theory/introduction.tex",
+      "bytes": 959,
+      "sha256": "ddce5de7c280edd8c5e049455ad72c082b3b42295aa1980e8660c456a54d06f0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/sol-and-set-theory/power-of-continuum.tex",
+      "bytes": 6927,
+      "sha256": "1df502633d5103194293fcb1265068b26284952c364341919116aba3cf5eeb0e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/sol-and-set-theory/sol-and-set-theory.tex",
+      "bytes": 748,
+      "sha256": "adb4867c5b2a7d3a0593f705cce0557b5a22fd57db3fb49673cc96832eb3dc8c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/expressive-power.tex",
+      "bytes": 4578,
+      "sha256": "3696e924ab9ff5a544a19ad69069aba617b6faff0ec9e33664e7a35393a611f6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/inf-count.tex",
+      "bytes": 6062,
+      "sha256": "ed29afd90e89ab13f9afe100f624e8b2df1ce21055a6f0aa8cb40d6b4468a84d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/introduction.tex",
+      "bytes": 3357,
+      "sha256": "152d8f551ade85552922c33345da8b6afce467846513de5683ae4851fe760411"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
+      "bytes": 1919,
+      "sha256": "ba67f0507c9db1a8b9bba8e1cd5fa9604616779caf08801961160ba3d3b26b87"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/satisfaction.tex",
+      "bytes": 9251,
+      "sha256": "1f72d146a8962b13287dd14d26a9c8bf7806ea5f7913b1f8a170427b90b6d2ee"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/semantic-notions.tex",
+      "bytes": 1370,
+      "sha256": "f9d8ff40f4279e21ddc02f2a3552a3d35f574e8f927936738c48a8fd83c7c0ba"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
+      "bytes": 759,
+      "sha256": "f699266837af9fd14bb829f7f6985e4c7f8c0161e32db2d4c1fa43d5e4b5fec0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/second-order-logic/syntax-and-semantics/terms-formulas.tex",
+      "bytes": 4004,
+      "sha256": "5fcfb48e3f3bc1f2c8fcb645c77cf1782ca95bb5af67b817c6ec8ee33dd720af"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/card-arithmetic/card-arithmetic.tex",
+      "bytes": 319,
+      "sha256": "fa7ef419a612949c48b99c03b09354b06d906b903fce5232f52cbb6d23c71271"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/card-arithmetic/ch.tex",
+      "bytes": 7233,
+      "sha256": "7c3ae74bd1b6640d8a98ec37c4e8a4ef186ec2f0e813351356e58c7b708cce91"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/card-arithmetic/expotough.tex",
+      "bytes": 4842,
+      "sha256": "594b96a8f59c8c14a58bf5a91725b7581a92e0a2b6860a423fd32debc4029cfc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/card-arithmetic/fix.tex",
+      "bytes": 7255,
+      "sha256": "681fcbb8aa8dcd562a03b48dcdbc7c90fe1f1ae94fcc80ae4019d950f6b4e636"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/card-arithmetic/opps.tex",
+      "bytes": 6027,
+      "sha256": "15ad7bcdf57d07e80b2d7eee90c63a8c485a5a2d51e386e79d527b056c246d14"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/card-arithmetic/simp.tex",
+      "bytes": 6230,
+      "sha256": "9c4a5db1d4d7ec9dca7567194da1c2756495f1bb7ca2b2641927a3689260f2cd"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/cardinals/cardinals.tex",
+      "bytes": 303,
+      "sha256": "c1ebb7cd15d919a7e9d7924807c72f3c2fdf2666c32122401045407e6dfcbb9f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/cardinals/cardsasords.tex",
+      "bytes": 6334,
+      "sha256": "a74c02ed3b590d2d5dffe5d39c17869fce30324332117e3b01cb4dec9bbd6d64"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/cardinals/classing.tex",
+      "bytes": 7528,
+      "sha256": "777beb8af125333d100f520de6f9471bb5eb695b32247c63222050de3e87140c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/cardinals/cp.tex",
+      "bytes": 2014,
+      "sha256": "459e8416dfbc3dcd933edca7f22669eb6c47c474730d1de4f472f436a929359e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/cardinals/hp.tex",
+      "bytes": 5192,
+      "sha256": "7fafc919b3d033e2febab9271e18c3b692dfe26d000d4e8bf6124efa18df0403"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/cardinals/milestone.tex",
+      "bytes": 1121,
+      "sha256": "497d69aac6c4c8b9c30259031a9f36039276d8723bb820a772cd8d87a09609ab"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/banach.tex",
+      "bytes": 4405,
+      "sha256": "63d0c8451370a1f09f8136c48547c0de5e87ddf9b76d877c33c7c154b0c7d0f8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/choice.tex",
+      "bytes": 392,
+      "sha256": "a3308ab21832288526f576fe56160f94cae1eed5b57ca6cb37851bbf91af530a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/countablechoice.tex",
+      "bytes": 7585,
+      "sha256": "14061bfb959edd9028e7328d026459b67170a831b7a5bcda7dc78257478eab0f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/hartogs.tex",
+      "bytes": 3767,
+      "sha256": "2ef00e94bcbc563f01fc76d2e039198ae8bd615a57ce42239e7d3dbe0bdf44d3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/introduction.tex",
+      "bytes": 575,
+      "sha256": "886bdfc981d51484839e885decdd499f6d606ea4355fe53d7f34563ea27b10e9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/justifications.tex",
+      "bytes": 3089,
+      "sha256": "90e1036c22066b14e6d856d151fd756993eb6c18fac8cd2df09a8e41802b5e65"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/tarskiscott.tex",
+      "bytes": 3524,
+      "sha256": "7a8a7ef7d65a14feca303c9e7730995800b374e4c4029bd1e124807a4e78c48a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/vitali.tex",
+      "bytes": 14290,
+      "sha256": "5e6e45b1604e38edfea3a3c067e578b52c5193a60b9e34cf53994c9b803667d1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/choice/wellorderingproblem.tex",
+      "bytes": 4259,
+      "sha256": "cb141e1e4c4fbb7bf4c5bdb4a7903e1160263f9ab774efe665a6982f7d3c99c5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ord-arithmetic/addition.tex",
+      "bytes": 9533,
+      "sha256": "64edd2002306ae6e9a346c955d6eee18ccec48b5bf9e39ef61a5738fc9aeb166"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ord-arithmetic/exponentiation.tex",
+      "bytes": 2967,
+      "sha256": "23fcdc4dee0d960930ec174959b29176a0e836e70f0a602c7db63f9b11e16c65"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ord-arithmetic/introduction.tex",
+      "bytes": 938,
+      "sha256": "ae17596bdefa26ab9f1895ade64f2a90de0f2e7587f07e5caa62ae5caa94629a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ord-arithmetic/multiplication.tex",
+      "bytes": 4183,
+      "sha256": "d9e88e91a9c491c9df4bdab5d897aae142ff3708af2aff0d798e824e6682787c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ord-arithmetic/ord-arithmetic.tex",
+      "bytes": 356,
+      "sha256": "6748f6ad8b8940e8f465bab8e0edad33cb4de6d7eb5af0ac5180e69cc349a0b8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ord-arithmetic/using-addition.tex",
+      "bytes": 4919,
+      "sha256": "e2477e0d9ea0b23960a25f81614fcf202aff4982aa1e0aae6508705c0eb33a8b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/basic.tex",
+      "bytes": 8983,
+      "sha256": "ae9176b05c60bb6b4e5e75cdad7805b5ec99996eb12f962ee4c955d74f446c12"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/idea.tex",
+      "bytes": 2482,
+      "sha256": "d0915e3d5c2b1f174eabd4bbb5d1744be61211446367b94613fb2b8128dc0373"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/introduction.tex",
+      "bytes": 1184,
+      "sha256": "85dd53a48bc8fd24d0fa9a2dbb00120d83a8ed8f02fd5232e2e6f80dbb6c90c6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/iso.tex",
+      "bytes": 7074,
+      "sha256": "6b197316a2f1304ac72a106eaaf8f8a672e0ca50459d9ca9c6a6ecec889bdce6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/milestone.tex",
+      "bytes": 1070,
+      "sha256": "5fb5185896914b8d407b288c468335590720e8113b01bc4ed9e024260fee0409"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/opps.tex",
+      "bytes": 4019,
+      "sha256": "cd4488c631dc0ce614f9cff5ffa6066b9e5105e887d50261090cef080b5a0734"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/ordinals.tex",
+      "bytes": 376,
+      "sha256": "a95a4e5c4a24b09333db68e6c32b72e293ac35c660c2b4c619f6e20c00f58266"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/ordtype.tex",
+      "bytes": 3409,
+      "sha256": "605bf3bf9ad55a78a369e0aa6d18baf1302820359b5fd0e19ab73ccef06cd710"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/replacement.tex",
+      "bytes": 3732,
+      "sha256": "3e617e203bda7d2659ad58c1036c7f73106a4273c73cd48130370291e3fd8ca2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/vn.tex",
+      "bytes": 2916,
+      "sha256": "988bcd0ed99835c26e16e7a585f9f14ab896d55af33ad1c69f13077fbb31a68e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/ordinals/wo.tex",
+      "bytes": 2787,
+      "sha256": "5a8045ba5c5d3aabad6601f6b7f88bd79491e62bae29a09bca1c4c268d734bcc"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/absinf.tex",
+      "bytes": 5982,
+      "sha256": "4399659f7e3e7c207a70d08ab2190505b7710e8f35da4dab21bec5398df5d509"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/extrinsic.tex",
+      "bytes": 6327,
+      "sha256": "f6969f2d9a6e0d42840a8338ed35b0122ced662eb03095fc1eaf9bfbab6a4447"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/finiteaxiomatizability.tex",
+      "bytes": 5607,
+      "sha256": "78ef5272d4efd5ab4897af83bd62a03beb75c4fca4326435e3d47e4827c0a650"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/introduction.tex",
+      "bytes": 1256,
+      "sha256": "d0ce7332336459aaa8989f3da461f27bb24ce22a1d232096f5955d8b7c4d4cbe"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/limofsize.tex",
+      "bytes": 3556,
+      "sha256": "4684040bfe15ab4e11160d827814960c0cf3d9bd7ca9a83dcaea6f91339a8702"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/ref.tex",
+      "bytes": 2241,
+      "sha256": "6b39d76dc361c30a442da0670b2cefb4aaced6c4f4c7e8e54dffaf65adf0847a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/refproofs.tex",
+      "bytes": 8364,
+      "sha256": "ccbcc33677a22db8ebc07bd2a3b6e68e50b4852977bebd852faae2fe2fb7d45d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/replacement.tex",
+      "bytes": 385,
+      "sha256": "f0effc28df4bc603389c429911992286b470a3e1c8841e52fe84e95ca8e38663"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/replacement/strength.tex",
+      "bytes": 2808,
+      "sha256": "ab1dd5b64e812815276abffb263b5d5bff57689d2c6d6743917360ca59cf8d89"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/set-theory.tex",
+      "bytes": 421,
+      "sha256": "3cb63eb90db2d8b19a413c55d955d6516a0fbc23d2745003e8155e328c8d1527"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/foundation.tex",
+      "bytes": 4534,
+      "sha256": "d25e762d7f9c1d82f35d96696dba024a3e9c179fcd642a1fd30f8d85cb8d9dae"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/idea.tex",
+      "bytes": 1875,
+      "sha256": "5bdb3d42481cd94e2f89bd4f159f3aad7471ab80e8544afeb2c71d1ab1b15cc2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/rank.tex",
+      "bytes": 5286,
+      "sha256": "7322e78c78cfd62f4e905f7d2eae67c085279cd6f08deb3bd53a5867492ec69c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/recursion.tex",
+      "bytes": 6542,
+      "sha256": "0ff77f39a4cab0c3a9cdbcaa74723bee7293c6fa2176dc60ec6cb9a8b1e0aa46"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/spine.tex",
+      "bytes": 332,
+      "sha256": "d5f64d730b0359d331abfb4a8e1432a482da257e7cf91a66935528f472ce24fa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/stagesbasics.tex",
+      "bytes": 4832,
+      "sha256": "90fc133baec45793759ec28dbccbabdc5463d4e23ca298514a336495df86638f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/spine/zf.tex",
+      "bytes": 2081,
+      "sha256": "25c6486afd76e9fa5c80c5394f209265648736056d6dcabfa9c72ac873484694"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/cumulative-approach.tex",
+      "bytes": 5479,
+      "sha256": "7b32799bf3d2e84bab3aa390675655d2285f35fcc08a617ca4694e765de1ff2c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/extensionality.tex",
+      "bytes": 1431,
+      "sha256": "6c61a68b7fa9e65013eebe55fff3cf1a1c90265b2c37dbb41c70f3cfdd74c2d3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/grundgesetze.tex",
+      "bytes": 3004,
+      "sha256": "992cd161f5a0096f61cdf6de79ec6d68964a0499479056ac1ac0f0e9078cf5c1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/predicativity.tex",
+      "bytes": 6062,
+      "sha256": "ee96b6b99fe64285a5608576f78e8b315ebd873b4decf14bdbd7b5b9dc80f944"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/russells-paradox-again.tex",
+      "bytes": 3522,
+      "sha256": "db246cc6789364781b1b2687eaef00a51364f29a7a294907d3694dc92efe38c1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/story.tex",
+      "bytes": 346,
+      "sha256": "dfba33b65d3c1a33786c5bd70ff2384eb48f9d75e8bf9a199ea8b5aeb56fd320"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/story/urelements.tex",
+      "bytes": 4133,
+      "sha256": "421ecc738cd616d1fbec49fb96bbe5be388ae609f26fa6e4784575ffc5faefc2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/arbintersections.tex",
+      "bytes": 3109,
+      "sha256": "313c82a96c00a638dc1c134da5003d79373bb12d4c9f20a4f0402193a27eadde"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/infinity-again.tex",
+      "bytes": 7072,
+      "sha256": "3b915ad4e1b53287f209716c63bc2614efd049bf8b85b3f76996e3b90f32c4d3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/milestone.tex",
+      "bytes": 1432,
+      "sha256": "dbee6297233965f868213cea21188729c091ea917f2214a74fa126edbd2422ea"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/nat.tex",
+      "bytes": 2938,
+      "sha256": "a15a855bfeb39d32ce88d0449574cfa6dadc8fbdf846cab81ada24a7552a7ee9"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/pairs.tex",
+      "bytes": 2857,
+      "sha256": "fee10c1d10d6e7ed62cb0c3916b457c0078dcb17da847eaf5aab74ab7e0168c8"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/powerset.tex",
+      "bytes": 2570,
+      "sha256": "d118d98d1334481e321f96f67fea66246435fe43472526fd170b705b577f4e24"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/separation.tex",
+      "bytes": 4784,
+      "sha256": "dd81cbb25af056b29e5934c53a7fd5e0442d7d043817cffd9c41a9eeb90ed50d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/story.tex",
+      "bytes": 1759,
+      "sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/union.tex",
+      "bytes": 1001,
+      "sha256": "add285646ece1657a767e88827db618459b8a42faf2b01a54aee809cbd2200a1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/set-theory/z/z.tex",
+      "bytes": 370,
+      "sha256": "b49f93f3e989a814365b2945f5fe4bb0ecf77107cd88134183a97b522496ca94"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/arithmetization.tex",
+      "bytes": 630,
+      "sha256": "326f234fdc284b973277f8f5dc3e3da721ccab5cd6c885884278655b9de88509"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/cauchy.tex",
+      "bytes": 11915,
+      "sha256": "908884bdecbda7096d69462225674edc2757124469d3315282fa71133bb535bf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/checking-details.tex",
+      "bytes": 9066,
+      "sha256": "16768530225e99cb036725e6e18bb6447b6f59b87bd96b988aa4773709ccc70f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/cuts.tex",
+      "bytes": 6491,
+      "sha256": "ef4fbb4b4c259237aa37106242211ebf706d1b1328fe958ef59a7d0a99567a01"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/integers.tex",
+      "bytes": 5856,
+      "sha256": "1884704a262ec25401982b40d8e2c952f1e79142418eb790cfbf29853bfabfa5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/rationals.tex",
+      "bytes": 3612,
+      "sha256": "746cc85b7f3a6bf51d4d6bd7c22c4431c3606e867557e550d6ce4895377e3cae"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/reals.tex",
+      "bytes": 4923,
+      "sha256": "cfb793837de1f953271d1b718e776b38a632e0b3fdd2bc033ed785a3b0dc025a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/arithmetization/reflections.tex",
+      "bytes": 5756,
+      "sha256": "7f53103bc130bc4746c87409f75b523e65c55cbfd8b6b2c2814c0a0268d5a04a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/composition.tex",
+      "bytes": 2608,
+      "sha256": "84a7789c11101babc18a8dfbae8d762f4814b080544b913ab43dbb2492152565"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/function-basics.tex",
+      "bytes": 5711,
+      "sha256": "e8ca090b5f79a29470d70a51b28a59105474fd25f7fb995707e8b2b4ae914913"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/function-kinds.tex",
+      "bytes": 3994,
+      "sha256": "fbe619d680f44a958d4b863f569b61d818e8643a0e51476967beeef67231ae49"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/functions-relations.tex",
+      "bytes": 4252,
+      "sha256": "ea84e228719db6dd0927ab82a6c3931255deb2be4215e72eceedd685746003ef"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/functions.tex",
+      "bytes": 424,
+      "sha256": "ec4e2a19dc7fda295c86eed25f2cf693abe9038d8198e93872172f6367ce0537"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/inverses.tex",
+      "bytes": 7213,
+      "sha256": "c3045aa6ab8193dc8ab3a674bc54733bc5b7a733af887d44779834b036d53878"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/isomorphic-functions.tex",
+      "bytes": 1641,
+      "sha256": "2d99a43ed832113d41d014ceedfc093cdfa9b095c1885c894241c1ce5959adfa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/functions/partial-functions.tex",
+      "bytes": 2784,
+      "sha256": "ca73569ec1b6b18a5122f9c3a8c99809d71e8308f6e4edc1ebf9436366165741"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
+      "bytes": 5420,
+      "sha256": "3c89a8d16e7b9a5d45e5055b835f17dfc84edfb9f4e15279ca62b945c8f5119e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/infinite/card-sb.tex",
+      "bytes": 4680,
+      "sha256": "67e03b4eb1ffbab918c377448fbcf5986c0b7798b9dbeaa4c5a59cf6b1776dab"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/infinite/dedekind-algebra.tex",
+      "bytes": 5535,
+      "sha256": "12a94b3323cff7558ab8a6fda5f990ea807cec4264aa6bc8d4724f50cb832ab2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/infinite/dedekind-induction.tex",
+      "bytes": 3718,
+      "sha256": "92b7f440bb9b5f677a277b3321b08d8b32600b8f754b65ae7e77ddb4fe2bb098"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/infinite/dedekinds-proof.tex",
+      "bytes": 6787,
+      "sha256": "9fe6fa2df243ea1bf09894ee274acbde18a9d946a74312db2685ff894e1c45cf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/infinite/hilberts-hotel.tex",
+      "bytes": 2691,
+      "sha256": "63f2bce86c19c98c157ce58ad4d4464ae1d1a04df0abc4fb1098913103dcd753"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/infinite/infinite.tex",
+      "bytes": 460,
+      "sha256": "5f887d60fed1cdc6a523206ac43d2b702f995e8a7aa83908fc31bd874b443c9e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/equivalence-relations.tex",
+      "bytes": 3672,
+      "sha256": "528aeb8125edcc8a5d4a8ba4445a38a0fa05e66de4ee1a54275e82bddb498db7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/graphs.tex",
+      "bytes": 3074,
+      "sha256": "1d37a87f722d5bf41944e2e32bedb1055572e55b541d995033be86158b19aa95"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/operations.tex",
+      "bytes": 2358,
+      "sha256": "a2780ad9ce7a58ffeee442a39c7b6898a75e6869b43113c11cd9beda3d9d6bcf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/orders.tex",
+      "bytes": 6693,
+      "sha256": "464f01a824ed05ba4fff3f824090537186b367a46bf2bc5faddd255afff9b08c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/reflections.tex",
+      "bytes": 4216,
+      "sha256": "44c8b75036ed1a045d4ef1dc57efe8add8edfa008f5fef11916280e33a590fb7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/relations-as-sets.tex",
+      "bytes": 5712,
+      "sha256": "d99c0da3aa663d2fc026e2139649c2a830b3c633d63bff4493e77bf1edd98567"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/relations-complete.tex",
+      "bytes": 438,
+      "sha256": "fab9b32e2f4d52a7043cedefbeb4d504f9d13d3922bb345bda823f608377fae5"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/relations.tex",
+      "bytes": 379,
+      "sha256": "93fed6ffbccbe75b9ca3cb29e299f02afee45af058630aff4bde1c1be5d96bf3"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/special-properties.tex",
+      "bytes": 3348,
+      "sha256": "6d721cb377d001c3139fe6481b42bb864bac65e33f9dbd7cec671a956c76ec3f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/relations/trees.tex",
+      "bytes": 5526,
+      "sha256": "62acd447f6068a6094ee0b79fa069b79737d8bc9f878e5b947f2b79586d759d2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/basics.tex",
+      "bytes": 4086,
+      "sha256": "5ba3ec1cc903e1f917fc3781361bcfc9c391cf9553f1286278d8b0bb464ac3c4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/important-sets.tex",
+      "bytes": 2819,
+      "sha256": "b280f63ee75c06fb5ce481f2e25c8ee88fb472316870462f319494d099f41113"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/pairs-and-products.tex",
+      "bytes": 4814,
+      "sha256": "0f88e2938fdc5fb1807762cfb454d6f18c144e6e6b3537827717f5f5d73f051d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/proofs-about-sets.tex",
+      "bytes": 4802,
+      "sha256": "cfad25ff5a60c082f98826b56151164b45a0721e9d3b9263b1c3da52261e4a04"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/russells-paradox.tex",
+      "bytes": 4174,
+      "sha256": "e1ff6768d2c77ce28a092dfd51ae1d512e71429c854c0b7e115462d17f87ee7f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/sets.tex",
+      "bytes": 384,
+      "sha256": "ca681c76f81dbb997a5560753194e9bba536a937a956230a1b47270f2650e28e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/subsets.tex",
+      "bytes": 3916,
+      "sha256": "13188de76c1104fa51714417e594a1c86f7de0a9d5819912c606d7cda1fa90df"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets/unions-and-intersections.tex",
+      "bytes": 6331,
+      "sha256": "6dc0f34781f51fdb4b81643cdb1bd3b98714c616980a0119bf30fa60f3eea8c6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets-functions-relations-complete.tex",
+      "bytes": 818,
+      "sha256": "cebdcd7529f2d112a54bb5383bfd98c5c9e7bf24e555b4a282978558e370be45"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/sets-functions-relations.tex",
+      "bytes": 1212,
+      "sha256": "034d64cfba7c9b9e13a2ee93ae060f51438a28dcb62eab7b5772c60a6dc6978f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/comparing-size.tex",
+      "bytes": 7215,
+      "sha256": "54d60e6c03fc69494160eee8cb90f6c4560aa19e6ef07a4d72c20eabe90c0d49"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/enumerability-alt.tex",
+      "bytes": 5137,
+      "sha256": "09bfe2d024005e314c3ccdc09031f7f78b6893b2190d9de768588ab8a9f21d00"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/enumerability.tex",
+      "bytes": 12845,
+      "sha256": "6fe91ac68567faf46ac17e516d6bcd658b3fc40076fe7d17a09f6a67783d3ef2"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/equinumerous-sets.tex",
+      "bytes": 4437,
+      "sha256": "379594ec2202200eb56948e415936042088924a9c93432e38d8a2c25c69d9b54"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/introduction.tex",
+      "bytes": 1249,
+      "sha256": "235c7c163a2d57d72d036a07da05bd5e7ee56b7916a951eeb6612578e222fa46"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/non-enumerability-alt.tex",
+      "bytes": 7162,
+      "sha256": "4830e40cd94faa351185d1445a34d461f8f9f9d5b95f22a89c6508bcd4496468"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/non-enumerability.tex",
+      "bytes": 9889,
+      "sha256": "21c12801af90a4a0b63288c4268802c76499e29cff5b87e3e244a13abfec7504"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/pairing-alt.tex",
+      "bytes": 4887,
+      "sha256": "43bbbf3e5c3c7ac0e0eaad8f775a757f7b4241f20c933396c327315f3ee27cb6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/pairing.tex",
+      "bytes": 4470,
+      "sha256": "034739f492dea731e833e93324d0864cba89b1b7829e139676100abb3b8e9731"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/reduction-alt.tex",
+      "bytes": 5903,
+      "sha256": "7f4a636f2552e5b3e9e120a91facdfe6e2450f2117c9ccc10143391375b84dfa"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/reduction.tex",
+      "bytes": 5964,
+      "sha256": "42575601bfa09d1033106ada84f84ff4859aba16c26495ae3e71e9431e9e8fd7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/schroder-bernstein.tex",
+      "bytes": 2113,
+      "sha256": "b7b6339cb5571c4cbafdbcd853c4646043b63c93f996303f65a3cd98d633f78f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/size-of-sets-complete.tex",
+      "bytes": 1579,
+      "sha256": "97309c5797b01b3dbf65283e866bbc8014dd0493ec3e6219a511bca35e8118b4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/size-of-sets.tex",
+      "bytes": 896,
+      "sha256": "d50f00b8723890787305b80ac2b61ef04545edf82dab6c1babde1764e53cb80f"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/sets-functions-relations/size-of-sets/zig-zag.tex",
+      "bytes": 4537,
+      "sha256": "5679a6d9fc3988ce21925ca5740b8006d9068e34b9b8324b0f2dfead14fc649b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/church-turing-thesis.tex",
+      "bytes": 2472,
+      "sha256": "63cce667e59be81983c328138dd4b3832341256f2cf5283a00c63f026fc0e591"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/combining-machines.tex",
+      "bytes": 9246,
+      "sha256": "9683891d21c2e530db6950e517b809bb5ad709565e4b906adb42e1107c471ddb"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/configuration.tex",
+      "bytes": 4808,
+      "sha256": "7b90f51143f64a46ae94fbc727247995d345cf82fc523623bb61eae9652ccd7c"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/disciplined-machines.tex",
+      "bytes": 4877,
+      "sha256": "cdf3642dd38f9f32b2a715bbbbc97c8d6b7f7cd3acf280d6cec3f5b189223cab"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/halting-states.tex",
+      "bytes": 3345,
+      "sha256": "b40cd312c9de10c73b19a6f3c2753021e230ad236f043bc1de4aa83e81204dd6"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/introduction.tex",
+      "bytes": 7594,
+      "sha256": "e81cb877bce9554adb17a802171201401629d23e21585f948a384e4261b35f1a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/machines-computations.tex",
+      "bytes": 512,
+      "sha256": "4beb03e6fc906d72dbe4c376e12387b6b3410063108238810a3a76d49a6a198a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/representing-tms.tex",
+      "bytes": 13751,
+      "sha256": "ee9af0236490edecfb16ca4f12519856c22e627e4a890209a875142fa8dfa67a"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/turing-machines.tex",
+      "bytes": 2505,
+      "sha256": "12649d58ed062f55389814fe7a9ef469c21c1e712c70f0b34bc766aac1c88cdf"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/unary-numbers.tex",
+      "bytes": 10877,
+      "sha256": "a0fc2f875053167bdbab45f305215ee2b6eba12552e1292b23384c3e2248a380"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/machines-computations/variants.tex",
+      "bytes": 5494,
+      "sha256": "69eeaafa4a9e757fef06d60b63f21bb3f3428b73d4afdb20c0331518d1e11ff1"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/turing-machines.tex",
+      "bytes": 266,
+      "sha256": "23b2d3bcdb166017e163d23e2431fa99af02c94baf02de13757217d2f420fae7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/decision-problem.tex",
+      "bytes": 2496,
+      "sha256": "66ff1d5f2e8374e206dfa2ae6de8c011d43730ff92f826b83a02e8de15e35fe7"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/enumerating-tms.tex",
+      "bytes": 7650,
+      "sha256": "478240917dea5e0abef8136a62c832bc568a510a4fa2e276c438eb0975129685"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/halting-problem.tex",
+      "bytes": 6684,
+      "sha256": "b633ac55d0e4e78bfb28b6672c67f0e5c9d0a010b69638af96b307cd57ca576d"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/introduction.tex",
+      "bytes": 5742,
+      "sha256": "086a4f2f98acd287ee381f4c8de02ca2907789f76eb07e5abf0a78d7a8f1c403"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/representing-tms.tex",
+      "bytes": 8674,
+      "sha256": "0ad428b46e5eb5b612e6cae661887bcdcb412b3a9e51c16933f539915bc0fa1e"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/trakhtenbrot.tex",
+      "bytes": 12039,
+      "sha256": "f2dd311d2b456c543a6a86ca192775293f07995c9a3a1c53adc09bbbcbcb12d4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/undecidability.tex",
+      "bytes": 462,
+      "sha256": "96ebf16d01d20a7029d22aeee72d6d7264a0cb04c8f93e27eed58a58f53a9489"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/universal-tm.tex",
+      "bytes": 8491,
+      "sha256": "2bf48823658e9f286a68a53377895c7831950de407a74060e3b83bedd817909b"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/unsolvability-decision-problem.tex",
+      "bytes": 4696,
+      "sha256": "1c354569a53e2e3fd84ca9b7af0561e0f6caa598a7b948453ec5e02129952212"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/content/turing-machines/undecidability/verification.tex",
+      "bytes": 16055,
+      "sha256": "44147d8e2e1a83ba2b92d1015f661e9a07fc0a7c7c52bc49712e886dffc6e8c0"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/open-logic-config.sty",
+      "bytes": 7793,
+      "sha256": "30c1795a130ac9a43fa2e528fbb3d5c49d01e0c0900acc582fb38a52059dacb4"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/open-logic-locale.sty",
+      "bytes": 4644,
+      "sha256": "c9d876a7ac066b69f11de83c25ac03325144317da4e5173f4b9d7b8c5dd1faec"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/open-logic-reader-722.bbl",
+      "bytes": 29219,
+      "sha256": "ed3c291ede0f2288386976417abf4bc2aae83fe249d3613a346ecd655f664359"
+    },
+    {
+      "path": "editions/open-logic-es/locale/es/open-logic-reader-722.tex",
+      "bytes": 3965,
+      "sha256": "bf55217515605bae3e085d563e27bbc75bf5329a232b06ed2c0fb3db1745b2d6"
+    },
+    {
+      "path": "editions/open-logic-es/open-logic-complete-config.sty",
+      "bytes": 229,
+      "sha256": "cb892e379cdc7eb0a2caccdeff72045b37307a1975a625bd7fd7c47a57bcee2e"
+    },
+    {
+      "path": "editions/open-logic-es/open-logic-config.sty",
+      "bytes": 52113,
+      "sha256": "ab19be71b50b415738603290317b504d9fa6b82850fe640d585c62db1540ced3"
+    },
+    {
+      "path": "editions/open-logic-es/open-logic-envs.sty",
+      "bytes": 4692,
+      "sha256": "031b1d324bdfa2f8434f5fe40f6b7193d35e6a617e149d7ad6e588efde29fcb6"
+    },
+    {
+      "path": "editions/open-logic-es/open-logic-locale.sty",
+      "bytes": 5254,
+      "sha256": "626420f1378baa6e1947f7e523a9ca3c20bee9fbfee651a0174fed32563f81c0"
+    },
+    {
+      "path": "editions/open-logic-es/sty/bussproofs-extra.sty",
+      "bytes": 9645,
+      "sha256": "7dcbc725f91babecb177f2a7dcf9c2bd83800bd9ed30b1f8b25f4eaa9fa60fcf"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic-defer.sty",
+      "bytes": 5083,
+      "sha256": "5fec681f627ac0b840ed02958a9edabe90962a4f66c2972b94a7a704daad81f6"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic-es-publication.sty",
+      "bytes": 4060,
+      "sha256": "bf7fa5c3023c0eac17bba1ba4ae15d71fb63b84da655addbc24e467db1728408"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic-formulas.sty",
+      "bytes": 1629,
+      "sha256": "6c1fe7695cab63cdf9e6ace0327aeedfcab824688cd762fc35281a3b25679369"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic-referencing.sty",
+      "bytes": 3350,
+      "sha256": "6b8df594d50b522a261d7e8fb36c4bf02b8e5d5433b6f096259ff9a3f076eed4"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic-selective.sty",
+      "bytes": 4225,
+      "sha256": "5021f57118408331df98ada83da89e882079ea95a72101d8d66d6018afc176f2"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic-tokenize.sty",
+      "bytes": 4283,
+      "sha256": "8c2a048a6e14e8295d5e5dc08ddda22149007b03786f7d441343e48dc711e731"
+    },
+    {
+      "path": "editions/open-logic-es/sty/open-logic.sty",
+      "bytes": 11069,
+      "sha256": "556675a5ddfc00999dae90da0272ca0e33004866823aec6efb33ffe0a410dcbf"
+    },
+    {
+      "path": "editions/open-logic-es/sty/ptolemaicastronomy.sty",
+      "bytes": 3019,
+      "sha256": "7a2f80ae1bab40570502fb17516b2ad02610201f4da203c2304fc5b6343a924e"
+    },
+    {
+      "path": "LEEME.md",
+      "bytes": 2490,
+      "sha256": "a7e281735a7f5be51ed20924a38e8794d724f4271f13bc6d70bf947aa276f448"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 17227,
+      "sha256": "1094a30e124027cb4cff48d932f1a8673d1386682a475a0edc811f2162241fec"
+    },
+    {
+      "path": "reader-closure-722.inc.tex",
+      "bytes": 5409,
+      "sha256": "c57581beb28224891db2691ef8d54777be713b5adb8326576c185a6101226b17"
+    },
+    {
+      "path": "reader-layout-v2.sty",
+      "bytes": 2130,
+      "sha256": "9e4c390d8889e1675664d032a1c52e6dd40ea66210e0e9b7afeadb290a73ea36"
+    }
+  ]
+}

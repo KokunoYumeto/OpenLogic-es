@@ -1,0 +1,128 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: completeness-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{com}{cth}}
+      {\olfileid[es]{pl}{com}{cth}}
+
+\olsection{Teorema de completitud}
+
+\begin{explain}
+Reunamos nuestros resultados: llegamos al teorema de completitud.
+\end{explain}
+
+\begin{thm}[Teorema de completitud]
+\ollabel{thm:completeness}
+Sea $\Gamma$ un conjunto de !!{sentence}s. Si $\Gamma$ es consistente,
+entonces es satisfacible.
+\end{thm}
+
+\begin{proof}
+Supongamos que $\Gamma$ es consistente.\iftag{FOL}{ Por
+  \olref[hen]{lem:henkin}, existe un conjunto consistente saturado
+  $\Gamma' \supseteq \Gamma$.}{} Por \olref[lin]{lem:lindenbaum}, existe un
+$\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$ que es consistente y
+!!{complete}.
+\iftag{FOL}{
+  Como $\Gamma' \subseteq \Gamma^*$, para cada
+  !!{formula}~$!A(x)$ cuya única variable libre sea $x$, $\Gamma^*$ contiene !!a{sentence} de la forma
+  \iftag{prvEx}
+        {$\lexists[x][!A(x)] \lif !A(c)$}
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}
+  y, por tanto, $\Gamma^*$ es saturado. Si $\Gamma$
+  no contiene~$\eq$, entonces, para toda oración sin identidad, por}{Por}
+\olref[mod]{lem:truth},
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si y solo si
+$!A \in \Gamma^*$. De esto se sigue, en particular, que para todo
+$!A \in \Gamma$, $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$,
+por lo que $\Gamma$ es satisfacible.\iftag{FOL}{
+  Si $\Gamma$ contiene~$\eq$, entonces, por \olref[ide]{lem:truth}, para
+  todas las !!{sentence}s~$!A$,
+  $\Sat{\equivclass{M}{\approx}}{!A}$ si y solo si $!A \in \Gamma^*$. En
+  particular, $\Sat{\equivclass{M}{\approx}}{!A}$ para todo $!A \in
+  \Gamma$, de modo que $\Gamma$ es satisfacible.}{}
+\end{proof}
+
+\begin{cor}[Teorema de completitud, segunda versión]
+\ollabel{cor:completeness}
+Para todo $\Gamma$ y todas las !!{sentence}s~$!A$: si
+$\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{proof}
+Obsérvese que los $\Gamma$ de \olref{cor:completeness} y
+\olref{thm:completeness} están cuantificados universalmente. Para evitar
+confusiones, reformulemos \olref{thm:completeness} utilizando una variable
+distinta: para todo conjunto de !!{sentence}s~$\Delta$, si $\Delta$ es
+consistente, entonces es satisfacible. Por contraposición, si $\Delta$ no es
+satisfacible, entonces $\Delta$ es inconsistente. Utilizaremos esto para demostrar el
+corolario.
+
+Supongamos que $\Gamma \Entails !A$. Entonces
+$\Gamma \cup \{\lnot !A\}$ es insatisfacible por
+\olref[syn][sem]{prop:entails-unsat}. Tomando
+$\Gamma \cup \{\lnot !A\}$ como nuestro $\Delta$, la versión anterior de
+\olref{thm:completeness} nos dice que $\Gamma \cup \{\lnot !A\}$ es
+inconsistente. Por
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
+    prfSC/{fol:seq:prv:prop:prov-incons},
+    prfND/{fol:ntd:prv:prop:prov-incons},
+    prfTab/{fol:tab:prv:prop:prov-incons}}}{%
+  \tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
+    prfSC/{pl:seq:prv:prop:prov-incons},
+    prfND/{pl:ntd:prv:prop:prov-incons},
+    prfTab/{pl:tab:prv:prop:prov-incons}}},
+$\Gamma \Proves !A$.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Utilice \olref[fol][com][cth]{cor:completeness} para demostrar
+\olref[fol][com][cth]{thm:completeness}, mostrando así que las dos
+formulaciones del teorema de completitud son equivalentes.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Utilice \olref[pl][com][cth]{cor:completeness} para demostrar
+\olref[pl][com][cth]{thm:completeness}, mostrando así que las dos
+formulaciones del teorema de completitud son equivalentes.
+\end{prob}
+\tagendprob
+
+\tagprob{FOL}
+\begin{prob}
+Para que un sistema de !!{derivation} sea completo, sus reglas deben ser lo
+bastante fuertes para demostrar que todo conjunto insatisfacible es
+inconsistente. ¿Qué reglas de !!{derivation} fueron necesarias para demostrar
+la completitud? ¿Hay alguna de estas reglas que no se utilice en ningún punto
+de la demostración? Para responder a estas preguntas, elabore una lista o un
+diagrama que muestre qué reglas de !!{derivation} se utilizaron en cada uno
+de los resultados que conducen a la demostración de
+\olref[fol][com][cth]{thm:completeness}. No olvide señalar los usos tácitos
+de reglas en estas demostraciones.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Para que un sistema de !!{derivation} sea completo, sus reglas deben ser lo
+bastante fuertes para demostrar que todo conjunto insatisfacible es
+inconsistente. ¿Qué reglas de !!{derivation} fueron necesarias para demostrar
+la completitud? ¿Hay alguna de estas reglas que no se utilice en ningún punto
+de la demostración? Para responder a estas preguntas, elabore una lista o un
+diagrama que muestre qué reglas de !!{derivation} se utilizaron en cada uno
+de los resultados que conducen a la demostración de
+\olref[pl][com][cth]{thm:completeness}. No olvide señalar los usos tácitos
+de reglas en estas demostraciones.
+\end{prob}
+\tagendprob
+
+\end{document}

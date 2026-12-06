@@ -1,0 +1,647 @@
+% Parte: teoría de la demostración
+% Capítulo: eliminación del corte
+% Sección: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{cut}{top}[es]
+
+\olsection{Eliminación de los cortes superiores}
+
+\begin{defn}
+Considérese !!a{proof}~$\pi$ que termina en una regla \CutCS{},
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+y que no contiene ninguna otra inferencia \CutCS{}. La \emph{altura de corte}
+de~$\pi$ es $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$. El
+\emph{rango de corte} de~$\pi$ es $\cutrank{\pi} = \depth{!A}$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+La regla \CutCS{} es admisible en~\Log{G3c}. En otras palabras, si $\pi$
+es !!a{proof} que termina en una única~\CutCS{} y por lo demás solo usa reglas
+de~$\Log{G3c}$, entonces existe !!a{proof}~$\pi'$ del mismo secuente final en~\Log{G3c}.
+\end{lem}
+
+\begin{proof}
+La demostración es por inducción sobre el rango de corte y, para un rango fijo,
+sobre la !!{height} de corte. La
+!!{proof}~$\pi$ termina en:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+Base de inducción: $\cheight{\pi} = 0$ y $\cutrank{\pi} = 0$. Como
+$\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$, tanto $\Gamma
+\Sequent \Delta, !A$ como $!A, \Gamma \Sequent \Delta$ son axiomas.
+Hay dos casos: (a)~o bien $!A$ no es principal en uno de ellos,
+o bien (b)~$!A$ es principal en ambos. En ambos casos mostraremos
+más abajo que $\Gamma \Sequent \Delta$ debe ser un axioma (y no
+necesitamos la hipótesis de inducción para hacerlo).
+
+Distinguiremos ahora varios casos posibles según si
+$\pi_1$ y $\pi_2$ son axiomas o terminan en una inferencia, y según si
+$!A$~es principal en esa inferencia o no. Los casos A y~B cubren la
+base de inducción. En el paso inductivo suponemos que $\cheight{\pi} > 0$
+o $\cutrank{\pi} > 0$ (o ambos). Podemos usar la hipótesis de inducción,
+a saber, que la última~\CutCS{} puede eliminarse de cualquier !!{proof} que
+termine en una única~\CutCS{} cuyo rango de corte sea $= \cutrank{\pi}$
+y cuya !!{height} de corte sea $< \cheight{\pi}$, o cuyo rango de corte sea~$<
+\cutrank{\pi}$. El caso en que $\cheight{\pi} = 0$ (ambas premisas son
+axiomas) queda cubierto por los casos~A y~B. Los casos en que $\cheight{\pi} >
+0$ quedan cubiertos por los casos C--E.
+
+\paragraph{Caso A:}
+Si $\lfalse$ pertenece a~$\Gamma$, el secuente $\Gamma \Sequent \Delta$
+ya es un axioma. Supongamos ahora que algún $!B$ aparece tanto en
+$\Gamma$ como en~$\Delta$. 
+Entonces $\Gamma \Sequent \Delta$ es un axioma (si $!B$~es atómica), o tiene
+!!a{proof}~$\pi'$ en \Log{G3c} sin \CutCS{} por
+\olref[seq][ex]{prop:G3c-axioms}. Esto cubre el caso~(a) de la
+base de inducción, pues si $!A$ no es principal en $\Gamma
+\Sequent \Delta, !A$ o no es principal en $!A, \Gamma \Sequent \Delta$
+y estos son axiomas, entonces alguna otra fórmula atómica~$!B$ debe aparecer tanto en
+$\Gamma$ como en~$\Delta$, o bien $\lfalse$ pertenece a~$\Gamma$. También cubre el paso inductivo si una de las
+premisas es un axioma en el que $!A$ no es principal (aunque la otra
+premisa sea la conclusión de una regla).
+
+\paragraph{Caso B:} Ambas premisas son axiomas, y $!A$ es principal
+y, por tanto, atómica. Considérese la premisa izquierda, $\Gamma \Sequent
+\Delta, !A$. Como $!A$ es principal, debe aparecer en $\Gamma$
+(de lo contrario, $\Gamma \Sequent \Delta, !A$ no sería un axioma). Análogamente,
+$!A$ debe aparecer en $\Delta$, pues de lo contrario $!A, \Gamma \Sequent \Delta$
+no sería un axioma. Así, $!A$ es atómica y aparece tanto en $\Gamma$
+como en $\Delta$, es decir, $\Gamma \Sequent \Delta$ es un axioma. Esto cubre el
+caso~(b) de la base de inducción.
+
+\begin{center}
+Casos alternativos A y B
+\end{center}
+
+\paragraph{Caso A:} Una de las premisas del corte es un axioma de la
+forma $!C, \Gamma' \Sequent \Delta', !C$, con $!C$~atómica. Si $!C$ no es
+la !!{formula} de corte~$!A$, entonces $!C$ debe aparecer tanto en $\Gamma$
+como en~$\Delta$. En ese caso, $\Gamma \Sequent \Delta$ es un axioma y
+podemos tomarlo como~$\pi'$. Si $!C \ident !A$ es la !!{formula} de corte,
+entonces o bien (si la premisa izquierda es un axioma) $!A \in \Gamma$ y
+$\Gamma = \Gamma', !A$, o bien (si la premisa derecha es un axioma) $!A \in
+\Delta$ y $\Delta = \Delta', !A$. En el primer caso, $\pi_2$ es
+!!a{proof} de $!A, !A, \Gamma' \Sequent \Delta$ y, por la admisibilidad
+de \LeftR{\Contraction} (\olref[seq][inv]{prop:G3c-cont-adm}), existe
+!!a{proof} de $\Gamma \Sequent \Delta$. En el segundo caso, $\pi_1$ es
+!!a{proof} de $\Gamma \Sequent \Delta', !A, !A$ y, por la admisibilidad
+de \RightR{\Contraction}, obtenemos !!a{proof} de $\Gamma \Sequent
+\Delta$.
+
+\paragraph{Caso B:} Una de las premisas es un axioma de la
+forma~$\lfalse, \Gamma' \Sequent \Delta'$. Si la premisa izquierda es tal
+axioma, entonces $\lfalse \in \Gamma$ y $\Gamma \Sequent \Delta$ es
+también un axioma. Si la premisa derecha es tal axioma, entonces o bien
+$\lfalse \in \Gamma$ (en cuyo caso $\Gamma \Sequent \Delta$ vuelve a ser
+un axioma), o bien $!A \ident \lfalse$. En este último caso, $\pi_1$ es
+!!a{proof} de $\Gamma \Sequent \Delta, \lfalse$. Podemos convertirla en
+!!a{proof} de~$\Gamma \Sequent \Delta$ eliminando una copia
+de~$\lfalse$ del sucedente de cada secuente de~$\pi_1$.
+(Ejercicio: verifique esto por inducción sobre~$\pheight{\pi_1}$.)
+
+Supongamos ahora que no se aplica ni el caso~A ni el caso~B. En los casos
+restantes, $\cheight{\pi} > 0$, es decir, al menos una de las premisas es la
+conclusión de una inferencia.
+
+\paragraph{Casos C y D: Permutación de cortes.}
+Las posibilidades consideradas en los casos~C y~D siguen todas un patrón
+común. Comenzamos con !!a{proof} que termina en~\CutCS{}, donde una premisa
+se obtiene mediante una regla~$R$ en la que la !!{formula} de corte~$!A$ no es
+principal (lo es alguna otra !!{formula}~$!D$). En esta !!{proof},
+\CutCS{} sigue a la regla~$R$, y su esquema es el siguiente:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+Esto solo cubre el caso en que $R$~es una regla derecha con una premisa,
+$A$~no es la !!{formula} principal de~$R$, y la !!{formula}~$!D$ que
+\emph{sí} es principal aparece en el sucedente de la premisa derecha
+de~\CutCS. Si $!D$~aparece en el antecedente (es decir, $R$ es una regla izquierda)
+o en la premisa izquierda de~\CutCS, el esquema sería distinto, por supuesto.
+Las !!{formula}s de $\Pi$ y~$\Lambda$ representan las
+!!{formula}s activas de la regla~$R$.
+
+Invertimos este orden y consideramos !!a{proof}
+en la que $R$ sigue a~\CutCS{}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+Usamos debilitamiento que preserva la !!{height} para obtener $\pi_1'$ y $\pi_3'$
+a partir de $\pi_1$ y $\pi_3$, respectivamente.
+
+Como intercambiamos el orden de \CutCS{} y~$R$, esto se denomina
+«permutar un corte hacia arriba a través de~$R$». Al hacerlo disminuye la
+altura de la !!{proof} que termina en la premisa derecha de~\CutCS, y por ello
+disminuye la !!{height} de corte. Es decir, puede suponerse que las subdemostraciones que terminan en la
+nueva \CutCS{} tienen una !!{height} no mayor que la de
+$\pi_1$ y $\pi_3$, de modo que se reduce la !!{height} de corte (hemos eliminado
+una inferencia a la derecha). Ahora se aplica la hipótesis de inducción,
+que nos dice que la inferencia \CutCS{} puede eliminarse. Finalmente,
+eliminamos la copia adicional de~$!D$ mediante la admisibilidad
+de~$\RightR{\Contraction}$.
+
+\paragraph{Caso C:}
+Al menos una de $\pi_1$ y $\pi_2$ termina en una regla con una premisa~$R$ en
+la que $!A$~no es principal. Hay un total de 18 casos, según
+$!A$~no sea principal en la premisa izquierda o derecha
+de~\CutCS, y según cuál de las nueve reglas con una premisa
+(\LeftR{\lnot}, \RightR{\lnot}, \RightR{\lor}, \LeftR{\land},
+\RightR{\lif} y las cuatro reglas de cuantificadores) sea la regla~$R$. Solo
+consideramos dos ejemplos: aquel en que $!A$~no es principal en la última
+inferencia de~$\pi_2$, que termina en~$\RightR{\lif}$, y aquel en que termina
+en~\LeftR{\lexists}. Los demás casos son análogos y se dejan como
+ejercicios.
+
+Supongamos que $\pi$ termina en:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+donde $\Delta = \Delta', !B \lif !C$. Aplicamos debilitamiento que preserva la !!{height}
+(\olref[seq][adm]{prop:weak-G3c-adm}) a $\pi_1$ para obtener
+!!a{proof} $\pi_1'$ de $!B, \Gamma \fCenter \Delta', !B \lif !C, !C,
+!A$ (debilitamos con $!B$ a la izquierda y $!C$ a la derecha).
+Análogamente, aplicamos \olref[seq][adm]{prop:weak-G3c-adm}
+a~$\pi_3$ para obtener !!a{proof}~$\pi_3'$ de $!A, !B, \Gamma \fCenter
+\Delta', !B \lif !C, !C$ (debilitando con $!B \lif !C$ a la derecha).
+La hipótesis de inducción se aplica a
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+con !!{formula} de corte~$!A$: esta !!{proof} tiene el mismo rango de corte y una
+!!{height} de corte menor que~$\pi$. Esto nos da !!a{proof}~$\pi_4$ en
+\Log{G3c} sin \CutCS{} de~$!B, \Gamma \fCenter \Delta', !B \lif
+!C, !C$. Al aplicar $\RightR{\lif}$ obtenemos !!a{proof} de $\Gamma \fCenter
+\Delta', !B \lif !C, !B \lif !C$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+Para obtener !!a{proof}~$\pi'$ de $\Gamma \Sequent \Delta$, es decir, $\Gamma
+\fCenter \Delta', !B \lif !C$, aplicamos
+\olref[seq][inv]{prop:G3c-cont-adm} (la admisibilidad de la
+contracción).
+
+Supongamos ahora que $\pi$ termina en:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+Aplicamos de nuevo la hipótesis de inducción a
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+Obsérvese que se satisface la condición de variable propia, pues la
+condición de variable propia de~\LeftR{\lexists} en~$\pi_2$ garantiza que
+$c$ no aparece en $\lexists[x][!B(x)]$, $\Gamma'$ ni~$\Delta$.
+Finalmente, aplíquese \olref[seq][inv]{prop:G3c-cont-adm}.
+
+
+\paragraph{Caso D:}
+Al menos una de $\pi_1$ y $\pi_2$ termina en una regla con dos premisas~$R$ en
+la que $!A$ no es principal. Hay 6 casos. Consideramos el caso
+en que $!A$ no es principal en la última inferencia de~$\pi_2$, que
+termina en~$\RightR{\land}$; los demás casos son análogos.
+
+Supongamos que $\pi$ termina en:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+La hipótesis de inducción se aplica a las !!{proof}s
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+y
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+Aquí, las !!{proof}s de \Log{G3c} $\pi_1'$ y $\pi_1''$ se obtienen por
+debilitamiento que preserva la !!{height} (\olref[seq][adm]{prop:weak-G3c-adm})
+a partir de~$\pi_1$ (una vez debilitando a la derecha con $!B$, y otra vez con
+$!C$). Las !!{proof}s $\pi_3'$ y~$\pi_4'$ se obtienen a partir de $\pi_3$
+y~$\pi_4$ también por debilitamiento que preserva la !!{height} a partir de $\pi_3$
+y~$\pi_4$, respectivamente (debilitando con $!B \land !C$ a la
+derecha).
+
+La hipótesis de inducción nos da !!{proof}s~$\pi_5$ y~$\pi_6$ en
+\Log{G3c} de $\Gamma \fCenter \Delta', !B \land !C, !B$ y $\Gamma
+\fCenter \Delta', !B \land !C, !C$. Las combinamos en !!a{proof}
+de $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ usando la
+regla~$\RightR{\land}$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
+\DisplayProof
+\]
+Para obtener !!a{proof} de $\Gamma \Sequent \Delta$, es decir, $\Gamma \fCenter
+\Delta', !B \land !C$, aplíquese \olref[seq][inv]{prop:G3c-cont-adm} (la
+admisibilidad de la contracción).
+
+\paragraph{Caso E: Reducción de cortes.}
+El caso final corresponde a la situación en que tanto $\pi_1$ como $\pi_2$
+terminan en inferencias en las que $!A$ es principal. Hay seis casos,
+uno por cada !!{main operator} posible de~$!A$.
+
+En cada caso, convertimos una \CutCS{} con !!{formula} de corte~$!A$ en uno o más
+cortes sobre subfórmulas de~$!A$, concretamente sobre las !!{formula}s activas de
+las inferencias cuya !!{formula} principal es~$!A$. Por ello, estos casos
+suelen denominarse «reducción» o «conversión» de
+la inferencia de corte.
+
+\begin{enumerate}
+\item Si $!A \ident \lnot !B$, entonces $\pi$ termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Por hipótesis de inducción, \CutCS{} puede eliminarse de
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+Si $!A \ident (!B \lor !C)$, entonces $\pi$ termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Considérese la !!{proof} que termina en \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+donde $\pi_2'''$ se obtiene de $\pi_2''$ por debilitamiento que preserva la !!{height}.
+Su rango de corte es $< \cutr{\pi}$, pues $\depth{!C} < \depth{!B \lor !C}$, por lo que la
+hipótesis de inducción produce !!a{proof} en \Log{G3c}, $\pi_1''$, de
+$\Gamma \fCenter \Delta, !B$. La !!{proof} que termina en \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+tiene rango de corte $= \depth{!B} < \depth{!B \lor !C}$, por lo que la hipótesis de
+inducción se aplica de nuevo y produce !!a{proof} $\pi'$ de $\Gamma
+\fCenter \Delta$.
+
+\item $!A \ident (!B \land !C)$. Ejercicio.
+
+\item Si $!A \ident (!B \lif !C)$, entonces $\pi$ termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Debilitamos primero $\pi_2''$ con $!B$ a la izquierda, sin aumentar su
+altura. La !!{proof} que termina en \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+tiene menor rango de corte que~$\pi$. La hipótesis de inducción produce
+!!a{proof}~$\pi_1''$ de $!B, \Gamma \fCenter \Delta$.
+Considérese ahora la !!{proof} que termina en \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Su rango de corte también es menor que el rango de corte de~$\pi$, por lo que la hipótesis de
+inducción produce una \Log{G3c}-!!{proof}~$\pi'$ de $\Gamma \fCenter
+\Delta$.
+\item Si $!A \ident \lforall[x][!B(x)]$, entonces $\pi$ termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Por hipótesis de inducción, \CutCS{} puede eliminarse de
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+donde $\pi_1''$ se obtiene de $\pi_1$ (¡no de~$\pi_1'$!) por
+debilitamiento que preserva la !!{height}. (La !!{proof} tiene el mismo rango de corte,
+pero menor !!{height} de corte.) Esto nos da !!a{proof}~$\pi_2''$ de
+$!B(t), \Gamma \fCenter \Delta$.
+
+La !!{proof}~$\pi_1'$ tiene como secuente final $\Gamma \Sequent \Delta,
+!B(c)$, donde $c$~es la variable propia de una inferencia~$\RightR{\lforall}$.
+Por tanto, $c$~no aparece en~$!B(x)$, $\Gamma$ ni~$\Delta$. Suponemos que la
+!!{proof}~$\pi$ es regular, de modo que $c$~es la variable propia de
+solo la inferencia~$\RightR{\lforall}$ siguiente y solo aparece por encima
+de ella, es decir, solo aparece en~$\pi_1'$ y no es una variable propia de una
+inferencia de~$\pi_1'$. Como $c$ no aparece en~$\pi_2$, no puede
+aparecer en~$t$. Por \olref[seq][qua]{lem:subst-regular}, la
+!!{proof}~$\Subst{\pi_1'}{t}{c}$ es !!a{proof} de $\Gamma \Sequent \Delta,
+!B(t)$. Aplicamos ahora la hipótesis de inducción a la !!{proof}
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+(La hipótesis de inducción se aplica porque la !!{formula} de corte
+es~$!B(t)$, por lo que la !!{proof} tiene menor rango de corte que~$\pi$.)
+\item Dejamos como ejercicio el caso $!A \ident \lexists[x][!B(x)]$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Verifique el subcaso del caso~D en la demostración de \olref{lem:cut-adm-G3c}
+en el que $!A$ no es principal en la última inferencia de~$\pi_1$, que
+termina en~$\LeftR{\lif}$. (Nota: parte de este ejercicio consiste en enunciar claramente
+qué se debe demostrar, es decir, qué forma tiene $\pi$ en este caso.)
+\end{prob}
+
+\begin{prob}
+Verifique el subcaso del caso~C en la demostración de \olref{lem:cut-adm-G3c}
+en el que $!A$ no es principal en la última inferencia de~$\pi_1$, que
+termina en~$\LeftR{\lforall}$.
+\end{prob}
+
+\begin{prob}
+Verifique el subcaso del caso~E en la demostración de \olref{lem:cut-adm-G3c}
+en el que $!A$ es principal en las últimas inferencias tanto de $\pi_1$ como de
+$\pi_2$ y $!A \ident (!B \land !C)$.
+\end{prob}
+
+\begin{prob}
+Verifique el subcaso del caso~E en la demostración de \olref{lem:cut-adm-G3c}
+en el que $!A$ es principal en las últimas inferencias tanto de $\pi_1$ como de
+$\pi_2$ y $!A \ident \lexists[x][!B(x)]$.
+\end{prob}
+
+Obsérvese que en el caso~E la !!{height} de corte de la !!{proof} que termina en
+\CutCS{} a la que aplicamos la hipótesis de inducción puede ser mayor que
+la !!{height} de corte de la demostración original. Por ejemplo, en el caso en que $!A
+\ident (!B \lif !C)$ convertimos $\pi$ en !!a{proof} que contiene dos
+inferencias \CutCS{},
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+La \CutCS{} superior entre $\pi_1'$ y $\pi_2''$ tiene tanto menor rango de corte
+como menor !!{height} de corte que~$\pi$. Pero la
+!!{proof}~$\pi_1''$---el resultado de aplicar la hipótesis de
+inducción---ya no tiene por qué producir una !!{height} de corte menor que la de~$\pi$. Sin embargo, como la
+!!{formula} de corte de la \CutCS{} inferior es $!B$, su \emph{rango} de corte
+es menor que el rango de corte de~$\pi$.
+
+\olref{lem:cut-adm-G3c} establece que podemos eliminar una única inferencia superior
+\CutCS{} de !!a{proof}. Podemos mostrar que podemos eliminar
+cualquier número de inferencias \CutCS{} de !!a{proof} aplicando el lema
+sucesivamente a las subdemostraciones superiores que terminan en~\CutCS.
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost} Toda !!{proof} $\pi$ en
+$\Log{G3c} + \CutCS$ puede transformarse en !!a{proof} en~\Log{G3c}.
+\end{thm}
+
+\begin{proof}
+  Por inducción sobre el número~$n$ de inferencias \CutCS{} en~$\pi$. Si
+  $n=0$, no hay nada que hacer: $\pi$ ya es !!a{proof}
+  en~\Log{G3c}. En caso contrario, considérese la subdemostración~$\pi'$ que termina en
+  una inferencia \CutCS{} más alta. Contiene una única regla \CutCS{} como
+  última inferencia. Aplíquese \olref{lem:cut-adm-G3c} para transformarla en una
+  demostración sin \CutCS{}~$\pi''$, y reemplácese la subdemostración~$\pi'$
+  por~$\pi''$. El resultado es !!a{proof} que contiene $n-1$ inferencias \CutCS{},
+  y se aplica la hipótesis de inducción.
+\end{proof}
+
+\end{document}

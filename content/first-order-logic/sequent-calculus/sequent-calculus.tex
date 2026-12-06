@@ -1,0 +1,43 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+ \documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olchapter{fol}{seq}{El cálculo de secuentes}} {\olchapter{pl}{seq}{El cálculo de secuentes}}
+
+\begin{editorial} Este capítulo presenta el cálculo de secuentes estándar LK de Gentzen para la lógica clásica de primer orden. Le vendrían bien más ejemplos y ejercicios. Para incluir o excluir material relevante para el cálculo de secuentes como sistema de demostración, utilice la etiqueta ``prfLK''. \end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+ \olimport{quantifier-rules} }{}
+
+\olimport{structural-rules}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+ \olimport{proving-things-quant} }{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+ \olimport{provability-quantifiers} }{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+ \olimport{identity} \olimport{soundness-identity} }{}
+
+\OLEndChapterHook
+
+\end{document}

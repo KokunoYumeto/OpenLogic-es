@@ -1,0 +1,69 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{mod}
+
+\olsection{El modelo canónico}
+
+Los mundos de nuestro modelo serán secuencias finitas~$\sigma$ de números
+naturales, es decir, $\sigma \in \Nat^*$. Obsérvese que $\Nat^*$ se define
+inductivamente mediante:
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$.
+\item Si $\sigma \in \Nat^*$ y $n \in \Nat$, entonces $\sigma.n \in
+  \Nat^*$ (donde $\sigma.n$ es $\sigma \concat \tuple{n}$ y
+  $\sigma \concat \sigma'$ es la concatenación de $\sigma$ y $\sigma'$).
+\item Nada más pertenece a $\Nat^*$.
+\end{enumerate}
+Por tanto, podemos usar $\Nat^*$ para dar definiciones inductivas.
+
+Sea $\tuple{!B_0, !C_0}$, $\tuple{!B_1, !C_1}$, \dots, una enumeración de
+todos los pares de !!{formula}s. Dado un conjunto de !!{formula}s~$\Delta$,
+defínase $\Delta(\sigma)$ por inducción del modo siguiente:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$
+\item $\Delta(\sigma.n) = {}$
+  \[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{si $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$} \\
+    \Delta(\sigma) & \text{en caso contrario}
+  \end{cases}
+  \]
+\end{enumerate}
+Aquí, por $(\Delta(\sigma) \cup \{!B_n\})^*$ entendemos el conjunto primo de
+!!{formula}s cuya existencia garantiza \olref[lin]{lem:lindenbaum} al aplicarse
+al conjunto $\Delta(\sigma) \cup \{!B_n\}$ y a la !!{formula}~$!C_n$.
+Obsérvese que, por esta definición, si
+$\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$, entonces
+$\Delta(\sigma.n) \Proves !B_n$ y $\Delta(\sigma.n) \Proves/ !C_n$.
+Obsérvese también que $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ para todo
+$n$. Si $\Delta$ es primo, entonces $\Delta(\sigma)$ es primo para todo
+$\sigma$.
+
+\begin{defn}\ollabel{defn:canonical-model}
+  Supóngase que $\Delta$ es primo. Entonces el \emph{modelo canónico}
+  $\mModel{M(\Delta)}$ para $\Delta$ se define mediante:
+  \begin{enumerate}
+  \item $W = \Nat^*$, el conjunto de secuencias finitas de números naturales.
+  \item $R$ es el orden parcial según el cual $R\sigma\sigma'$ si y solo si
+    $\sigma$ es un segmento inicial de~$\sigma'$ (es decir, $\sigma' =
+    \sigma \concat \sigma''$ para alguna secuencia~$\sigma''$).
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$.
+  \end{enumerate}
+\end{defn}
+
+Es fácil verificar que $R$ es efectivamente un orden parcial. Además, se
+satisface la condición de monotonía sobre~$V$. Como
+$\Delta(\sigma) \subseteq \Delta(\sigma.n)$, obtenemos
+$\Delta(\sigma) \subseteq \Delta(\sigma')$ siempre que $R\sigma\sigma'$, por
+inducción sobre la longitud de la secuencia~$\sigma''$, donde
+$\sigma'=\sigma \concat \sigma''$.
+
+\end{document}
+

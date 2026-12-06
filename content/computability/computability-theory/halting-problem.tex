@@ -1,0 +1,102 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{hlt}
+\olsection{El problema de la parada}
+
+Por construcción, la función computable parcial universal~$\fn{Un}(e,x)$
+está definida si y solo si la computación de la función codificada por~$e$
+produce un valor para la entrada~$x$. Es natural preguntar si podemos
+decidir si este es el caso. De hecho, no podemos. En el modelo de
+computación de las máquinas de Turing, esto significa que es
+computacionalmente indecidible si una máquina de Turing dada se detiene
+para una entrada dada. Por ello, el teorema siguiente se conoce como la
+«indecidibilidad del problema de la parada». Daremos dos demostraciones.
+La primera continúa el hilo de nuestra discusión anterior, mientras que la
+segunda es más directa.
+
+\begin{thm}
+\ollabel{thm:halting-problem}
+Sea
+\[
+h(e, x)  =
+\begin{cases}
+1 & \text{si\/ $\fn{Un}(e, x)$ está definida} \\
+0 & \text{en caso contrario.}
+\end{cases}
+\]
+Entonces $h$ no es computable.
+\end{thm}
+
+\begin{proof}
+Supóngase que $h$ es computable. Demostraremos que esto nos permitiría
+definir una función computable universal. Defínase
+\[
+\fn{Un'}(e,x) =
+\begin{cases}
+\fn{Un}(e,x) & \text{si $h(e,x) = 1$} \\
+0 & \text{en caso contrario.}
+\end{cases}
+\]
+Pero ahora $\fn{Un'}(e, x)$ es una función total, y es computable si~$h$
+lo es. Por ejemplo, podríamos definir $g$ mediante recursión primitiva:
+\begin{align*}
+g(0, e, x) & \simeq 0 \\
+g(y+1, e, x) & \simeq \fn{Un}(e,x);
+\end{align*}
+entonces
+\[
+\fn{Un'}(e,x) \simeq g(h(e,x),e,x).
+\]
+Como $\fn{Un'}(e,x)$ coincide con $\fn{Un}(e,x)$ siempre que esta última
+está definida, $\fn{Un'}$ es universal para aquellas funciones computables
+parciales que resultan ser totales. Pero esto contradice
+\olref[nou]{thm:no-univ}.
+\end{proof}
+
+\begin{proof}
+Supóngase que $h(e,x)$ fuera computable. Defínase la función $g$ mediante
+\[
+g(x) =
+\begin{cases}
+  0                & \text{si $h(x,x) = 0$} \\
+  \fundefined & \text{en caso contrario.}
+\end{cases}
+\]
+La función $g$ es computable parcial. Por ejemplo, puede definirse como
+$\umin{y}{h(x,x) = 0}$. Por tanto, para algún~$e$, $g(x) \simeq \fn{Un}(e,
+x)$ para todo~$x$. ¿Está $g$ definida en $e$? Si lo está, entonces, por la
+definición de~$g$, $h(e,e) = 0$, pues $g$ está definida exactamente cuando se cumple
+esa condición. Por la definición de~$h$, esto significa que $\fn{Un}(e, e)$ no
+está definida. Por nuestra suposición de que $g(x) \simeq \fn{Un}(e, x)$
+para todo~$x$, tenemos que $g(e)$ no está definida, lo cual es una
+contradicción. Por otra parte, si $g(e)$ no está definida, entonces
+$h(e,e) \neq 0$ y, por tanto, $h(e,e) = 1$. Se sigue que $\fn{Un}(e, e)$
+está definida. Pero, como $g(x) \simeq \fn{Un}(e, x)$, entonces $g(e)$
+también estaría definida. De nuevo, una contradicción.
+\end{proof}
+
+\begin{tagblock}{TMs}
+\begin{explain}
+Podemos describir este argumento en términos de máquinas de Turing.
+Supóngase que hubiera una máquina de Turing~$H$ que recibiera como entrada
+una descripción de una máquina de Turing~$E$ y una entrada~$x$, y decidiera
+si $E$ se detiene o no para la entrada~$x$. Entonces podríamos construir
+otra máquina de Turing~$G$ que recibiera una única entrada~$x$, ejecutara
+$H$ para decidir si la máquina $M_x$ de índice~$x$ se detiene para la
+entrada~$x$ e hiciera lo contrario. En otras palabras, si $H$ informa de
+que $M_x$ se detiene para la entrada~$x$, $G$ entra en un bucle infinito;
+y, si $H$ informa de que $M_x$ no se detiene para la entrada~$x$, entonces
+$G$ simplemente se detiene. ¿Se detiene $G$ cuando recibe su propio índice
+como entrada? El argumento anterior demuestra que lo hace si y solo si no
+lo hace: una contradicción. Por tanto, nuestra suposición de que existe tal
+máquina de Turing~$H$ debe ser falsa.
+\end{explain}
+\end{tagblock}
+
+\end{document}

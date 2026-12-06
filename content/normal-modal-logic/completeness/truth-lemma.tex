@@ -1,0 +1,76 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: truth-lemma
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{tru}
+
+\olsection{El lema de verdad}
+
+El modelo canónico~$\mModel{M^\Sigma}$ se define de tal manera que $\mSat{M^\Sigma}{!A}[\Delta]$ si y solo si $!A \in \Delta$. Para las !!{propositional
+variable}s, la definición de $V^\Sigma$ produce esto directamente. Sin embargo, debemos verificar que la equivalencia valga para todas las !!{formula}s. Lo hacemos por inducción. El paso inductivo exige demostrar la equivalencia para !!{formula}s que contienen operadores proposicionales (donde debemos usar \olref[ccs]{prop:ccs-properties}) y operadores modales (donde invocamos los resultados de \olref[mod]{sec}).
+
+\begin{prop}[Lema de verdad] \ollabel{prop:truthlemma} Para cada !!{formula}~$!A$, $\mSat{M^\Sigma}{!A}[\Delta]$ si y solo si $!A \in \Delta$. \end{prop}
+
+\begin{proof} Por inducción sobre~$!A$.   \begin{enumerate} \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat/{M^\Sigma}{\lfalse}[\Delta]$ por \olref[syn][trw]{defn:mmodels}, y $\lfalse \notin \Delta$ por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lfalse}.}}{}
+
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M^\Sigma}{\ltrue}[\Delta]$ por \olref[syn][trw]{defn:mmodels}, y $\ltrue \in \Delta$ por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-ltrue}.}}{}
+
+    \item \indcase{!A}{p}{$\mSat{M^\Sigma}{p}[\Delta]$ si y solo si $\Delta \in
+      V^\Sigma(p)$ por \olref[syn][trw]{defn:mmodels}.  Además, $\Delta
+      \in V^\Sigma(p)$ si y solo si $p \in \Delta$ por definición de~$V^\Sigma$.}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+ \iftag{probNot}{Ejercicio.}{$\mSat{M^\Sigma}{\lnot !B}[\Delta]$ si y solo si $\mSat/{M^\Sigma}{!B}[\Delta]$ (\olref[syn][trw]{defn:mmodels}) si y solo si $!B \notin \Delta$ (por hipótesis de inducción) si y solo si $\lnot !B \in \Delta$ (por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot}).}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{%
+ \iftag{probAnd}{Ejercicio.}{$\mSat{M^\Sigma}{!B \land
+            !C}[\Delta]$ si y solo si $\mSat{M^\Sigma}{!B}[\Delta]$ y $\mSat{M^\Sigma}{!C}[\Delta]$ (por \olref[syn][trw]{defn:mmodels}) si y solo si $!B \in \Delta$ y $!C
+          \in \Delta$ (por hipótesis de inducción) si y solo si $!B \land !C \in
+          \Delta$ (por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land}).}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{!B \lor !C}{%
+ \iftag{probOr}{Ejercicio.}{$\mSat{M^\Sigma}{!B \lor
+            !C}[\Delta]$ si y solo si $\mSat{M^\Sigma}{!B}[\Delta]$ o $\mSat{M^\Sigma}{!C}[\Delta]$ (por \olref[syn][trw]{defn:mmodels}) si y solo si $!B \in \Delta$ o $!C
+          \in \Delta$ (por hipótesis de inducción) si y solo si $!B \lor !C \in
+          \Delta$ (por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor}).}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{!B \lif !C}{%
+ \iftag{probIf}{Ejercicio.}{$\mSat{M^\Sigma}{!B \lif
+            !C}[\Delta]$ si y solo si $\mSat/{M^\Sigma}{!B}[\Delta]$ o $\mSat{M^\Sigma}{!C}[\Delta]$ (por \olref[syn][trw]{defn:mmodels}) si y solo si $!B \notin \Delta$ o $!C \in \Delta$ (por hipótesis de inducción) si y solo si $!B \lif !C
+          \in \Delta$ (por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif}).}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{!B \liff !C}{%
+ \iftag{probIff}{Ejercicio.}{$\mSat{M^\Sigma}{!B \liff
+            !C}[\Delta]$ si y solo si, o bien $\mSat{M^\Sigma}{!B}[\Delta]$ y $\mSat{M^\Sigma}{!C}[\Delta]$, o bien $\mSat/{M^\Sigma}{!B}[\Delta]$ y $\mSat/{M^\Sigma}{!C}[\Delta]$ (por \olref[syn][trw]{defn:mmodels}) si y solo si $!B \in \Delta$ y $!C \in \Delta$ o $!B \notin \Delta$ y $!C \notin
+          \Delta$ (por hipótesis de inducción) si y solo si $!B \liff !C \in
+          \Delta$ (por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff}).}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{%
+        \iftag{probBox}{Ejercicio.}{Primero supongamos que $\mSat{M^\Sigma}{\Box !B}[\Delta]$. Por \olref[syn][trw]{defn:mmodels}, para todo $\Delta'$ tal que $R^\Sigma \Delta\Delta'$, $\mSat{M^\Sigma}{!B}[\Delta']$. Por hipótesis de inducción, para todo $\Delta'$ tal que $R^\Sigma \Delta\Delta'$, $!B \in
+          \Delta'$. Por definición de $R^\Sigma$, para todo $\Delta'$ tal que $\Box^{-1} \Delta \subseteq \Delta'$, $!B \in
+          \Delta'$. Por \olref[mod]{prop:box}, $\Box !B \in
+          \Delta$.
+
+          Ahora supongamos $\Box !B \in \Delta$. Sea $\Delta' \in W^\Sigma$ tal que $R^\Sigma \Delta\Delta'$, es decir, $\Box^{-1}\Delta
+          \subseteq \Delta'$. Como $\Box !B \in \Delta$, $!B \in
+          \Box^{-1} \Delta$. En consecuencia, $!B \in \Delta'$. Por hipótesis de inducción, $\mSat{M^\Sigma}{!B}[\Delta']$. Dado que $\Delta'$ es arbitrario con $R^\Sigma \Delta\Delta'$, para todo $\Delta' \in W^\Sigma$ tal que $R^\Sigma
+          \Delta\Delta'$, $\mSat{M^\Sigma}{!B}[\Delta']$. Por \olref[syn][trw]{defn:mmodels}, $\mSat{M^\Sigma}{\Box
+            !B}[\Delta]$.}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{%
+ \iftag{probDiamond}{Ejercicio.}{Primero supongamos que $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$.  Por \olref[syn][trw]{defn:mmodels}, para algún $\Delta'$ tal que $R^\Sigma \Delta\Delta'$, $\mSat{M^\Sigma}{!B}[\Delta']$.           Por hipótesis de inducción, para algún $\Delta'$ tal que $R^\Sigma \Delta\Delta'$, $!B \in \Delta'$. Por definición de $R^\Sigma$,\iftag{prvBox}{ para algún $\Delta'$ tal que $\Box^{-1} \Delta \subseteq \Delta'$, $!B \in \Delta'$.             Por \olref[mod]{lem:box-iff-diamond},}{} para algún $\Delta'$ tal que $\Diamond \Delta' \subseteq \Delta$, $!B \in
+          \Delta'$. Como $!B \in \Delta'$, $\Diamond !B \in \Diamond
+          \Delta'$, entonces $\Diamond !B \in \Delta$.
+
+          Ahora supongamos $\Diamond !B \in \Delta$. Por \olref[mod]{prop:diamond}, hay un conjunto $\Sigma$-consistente completo $\Delta' \in W^\Sigma$ tal que $\Diamond \Delta' \subseteq \Delta$ y $!B \in
+          \Delta'$.\iftag{prvBox}{ Por \olref[mod]{lem:box-iff-diamond}, existe un $\Delta' \in W^\Sigma$ tal que $\Box^{-1}
+            \Delta \subseteq \Delta'$, y $!B \in \Delta'$.}{} Por definición de $R^\Sigma$, $R^\Sigma \Delta\Delta'$, entonces existe un $\Delta' \in W^\Sigma$ tal que $R^\Sigma
+          \Delta\Delta'$ y $!B \in \Delta'$. Por hipótesis de inducción, $\mSat{M^\Sigma}{!B}[\Delta']$. Por \olref[syn][trw]{defn:mmodels}, $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$.}}}{} \end{enumerate} \end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond} Complete la demostración de \olref[nml][com][tru]{prop:truthlemma}. \end{probtag}
+
+\end{document}

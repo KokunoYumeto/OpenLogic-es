@@ -1,0 +1,41 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: general-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{gen}
+\olsection{Funciones recursivas generales}
+
+Hay otra manera de obtener un conjunto de funciones totales. Digamos que
+una función total $f(x,\vec z)$ es \emph{regular} si, para toda secuencia de
+números naturales $\vec z$, existe un $x$ tal que $f(x,\vec z) = 0$. En
+otras palabras, las funciones regulares son exactamente aquellas a las que
+se puede aplicar una búsqueda no acotada y obtener como resultado una
+función total. Podemos restringir de manera conservadora la búsqueda no
+acotada a funciones regulares:
+
+\begin{defn}
+\ollabel{defn:general-recursive}
+El conjunto de las \emph{funciones recursivas generales} es el menor
+conjunto de funciones de los números naturales en los números naturales
+(de diversas aridades) que contiene cero, sucesor y proyecciones, y que es
+cerrado bajo composición, recursión primitiva y búsqueda no acotada
+aplicada a funciones \emph{regulares}.
+\end{defn}
+
+Es claro que toda función recursiva general es total. La diferencia entre
+\olref{defn:general-recursive} y \olref[par]{defn:recursive-fn} es que en
+la segunda se permite usar funciones recursivas parciales durante el
+proceso; el único requisito es que la función que se obtenga al final sea
+total. Así, la palabra «general», un vestigio histórico, es una
+denominación desacertada; a primera vista,
+\olref{defn:general-recursive} es \emph{menos} general que
+\olref[par]{defn:recursive-fn}. Pero, afortunadamente, la diferencia es
+ilusoria: aunque las definiciones son distintas, el conjunto de las
+funciones recursivas generales y el conjunto de las funciones recursivas
+son el mismo.
+
+\end{document}

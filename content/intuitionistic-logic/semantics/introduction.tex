@@ -1,0 +1,72 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sem}{int}
+
+\olsection{Introducción}
+
+Ninguna lógica queda descrita satisfactoriamente sin una semántica, y la lógica
+intuicionista no es una excepción. Mientras que, para la lógica clásica, la
+semántica basada en !!{valuation}s es canónica, existen varias semánticas
+competidoras para la lógica intuicionista. Ninguna es completamente
+satisfactoria en el sentido de ofrecer una explicación
+intuicionísticamente aceptable de los significados de las conectivas.
+
+La semántica basada en !!{relational model}s, semejante a la semántica de las
+lógicas modales, es quizá la más popular. En esta semántica, las
+!!{propositional variable}s se asignan a mundos, y estos mundos están
+relacionados por una relación de accesibilidad. Esta relación es siempre un
+orden parcial, es decir, es reflexiva, antisimétrica y transitiva.
+
+Intuitivamente, estos mundos pueden concebirse como estados de conocimiento o
+«situaciones probatorias». Un estado~$w'$ es accesible desde~$w$ si y solo si,
+por lo que sabemos, $w'$ es un posible estado (futuro) de conocimiento, es
+decir, uno compatible con lo que se conoce en~$w$. Una vez conocida una
+proposición, no puede dejar de conocerse; es decir, siempre que $!A$ se conozca
+en~$w$ y~$Rww'$, $!A$ también se conoce en~$w'$. Por tanto, el «conocimiento»
+es monótono con respecto a la relación de accesibilidad.
+
+En la interpretación constructiva, $!A \land !B$ es conocida en~$w$ si y solo
+si se conocen tanto $!A$ como~$!B$ en~$w$. Por la monotonía del conocimiento y
+la reflexividad de $R$, esto equivale a que ambas sean conocidas en todas las
+alternativas epistémicas accesibles desde~$w$. Para la disyunción exigimos una
+construcción de uno de los disyuntos: $!A \lor !B$ es conocida en~$w$ si y solo
+si se conoce al menos una de ellas en~$w$. Esta exigencia constructiva no se
+deduce simplemente de entender el conocimiento como verdad en todas las
+alternativas epistémicas. Con estas cláusulas, las condiciones de verdad de
+$\land$ y $\lor$ coinciden con las de la lógica clásica.
+
+Sin embargo, las condiciones de verdad del condicional difieren de las de la
+lógica clásica. $!A \lif !B$ es conocida en~$w$ si y solo si no existe ningún
+$w'$ con $Rww'$ en el que $!A$ sea conocida sin que también se conozca $!B$.
+Esto no equivale a la condición de que $!A$ sea desconocida o que $!B$~sea
+conocida en~$w$. Pues, si no conocemos ni $!A$ ni $!B$ en~$w$, podría existir
+un estado epistémico futuro~$w'$ con $Rww'$ tal que, en $w'$, $!A$ sea conocida
+sin que lleguemos a conocer también~$!B$.
+
+Solo conocemos $\lnot !A$ si no existe ningún estado epistémico futuro posible
+en el que conozcamos~$!A$. La idea es que, si $!A$ pudiera conocerse, entonces
+en algún estado epistémico futuro posible~$!A$ pasaría a ser conocida. Puesto
+que no podemos conocer $\lfalse$, en ese estado epistémico futuro conoceríamos
+$!A$, pero no~$\lfalse$.
+
+En esta interpretación falla el principio del tercero excluido. Pues hay
+algunas fórmulas $!A$ que aún no conocemos, pero que podríamos llegar a conocer. Para
+!!a{formula}~$!A$ de este tipo, tanto $!A$ como~$\lnot !A$ son desconocidas, por lo que
+$!A \lor \lnot !A$ no es conocida. Pero sí sabemos, por ejemplo, que $\lnot(!A
+\land \lnot !A)$. Pues no es posible ningún estado futuro en el que conozcamos
+tanto $!A$ como $\lnot !A$, y esto lo sabemos con independencia de que
+conozcamos o no~$!A$ o $\lnot !A$.
+
+Los !!{relational model}s no son la única semántica disponible para la lógica
+intuicionista. La semántica topológica es otra: en ella, las proposiciones se
+interpretan como conjuntos abiertos de un espacio topológico y las conectivas
+como operaciones sobre esos conjuntos (por ejemplo, $\land$ corresponde a la
+intersección).
+
+\end{document}

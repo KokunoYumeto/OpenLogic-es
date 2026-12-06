@@ -1,0 +1,162 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: tautological-instances
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{tau}
+
+\olsection{Instancias tautológicas}
+
+\begin{explain}
+Una fórmula sin operadores modales es una tautología si es verdadera
+bajo toda asignación de valores de verdad. Evidentemente, toda
+tautología es verdadera en todo mundo de todo modelo. Sin embargo, la
+noción de tautología no está definida para las !!{formula}s que contienen
+$\Box$ y~$\Diamond$. ¿Es válida, por ejemplo, $\Box p \lor \lnot \Box
+p$, una instancia del principio del tercero excluido? Resulta útil la
+noción de \emph{instancia tautológica}: !!a{formula} que es una instancia
+de sustitución de una tautología (no modal). No sorprende que toda
+instancia tautológica sea válida, pero aun así es necesario demostrarlo.
+\end{explain}
+
+\begin{defn}
+  Una !!{formula} modal~$!B$ es una \emph{instancia tautológica} si y
+  solo si existe una tautología sin operadores modales~$!A$, con
+  !!{propositional
+    variable}s $p_1$, \dots,~$p_n$ y !!{formula}s $!D_1$,
+  \dots,~$!D_n$, tal que $!B \ident \SSubst{!A}{\subst{!D_1}{p_1},
+    \dots, \subst{!D_n}{p_n}}$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:valid-taut}
+  Supongamos que $!A$ es una !!{formula} sin operadores modales cuyas
+  !!{propositional
+  variable}s son $p_1$, \dots, $p_n$, y sean $!D_1$,
+  \dots, $!D_n$ !!{formula}s modales. Entonces, para cualquier asignación
+  $\pAssign{v}$, cualquier modelo $\mModel{M} = \tuple{W, R, V}$ y
+  cualquier $w \in W$ tales que $\pAssign{v}(p_i) = \True$ si y solo si
+  $\mSat{M}{!D_i}[w]$, se cumple que $\pSat{v}{!A}$ si y solo si
+  $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+      \subst{!D_n}{p_n}}}[w]$.
+\end{lem}
+
+\begin{proof}
+  Por inducción sobre $!A$.
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Se cumplen tanto
+      $\pSat/{v}{\lfalse}$ como $\mSat/{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Se cumplen tanto
+      $\pSat{v}{\ltrue}$ como $\mSat{M}{\ltrue}[w]$}.}{}
+  \item \indcase{!A}{p_i}{%
+    \begin{align*}
+      \pSat{v}{p_i} \Leftrightarrow {} & \pAssign{v}(p_i) = \True \\
+      & \qquad \text{por definición de $\pSat{v}{p_i}$}\\
+      \Leftrightarrow {} & \mSat{M}{!D_i}[w] \\
+      &\qquad \text{por hipótesis}\\
+      \Leftrightarrow {} & \mSat{M}{\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+      &\qquad \text{pues $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}} \ident !D_i$}.
+      \end{align*}}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+      \begin{align*}
+        \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
+        &\qquad \text{por definición de $\pSat{v}{}$};\\
+        \Leftrightarrow {} & \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por hipótesis de inducción}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por definición de $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
+      \begin{align*}
+        \pSat{v}{!B \land !C} \Leftrightarrow {} &
+        \pSat{v}{!B} \text{ y } \pSat{v}{!C}\\
+        &\qquad \text{por definición de $\pSat{v}{}$}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ y } \\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por hipótesis de inducción}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \land !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por definición de $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{%
+      \begin{align*}
+        \pSat{v}{!B \lor !C} \Leftrightarrow{} &
+        \pSat{v}{!B} \text{ o } \pSat{v}{!C}\\
+        &\qquad \text{por definición de $\pSat{v}{}$};\\
+        \Leftrightarrow{} & \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ o }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por hipótesis de inducción}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lor !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por definición de $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{%
+      \begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow{} &
+        \pSat/{v}{!B} \text{ o } \pSat{v}{!C}\\
+        &\qquad \text{por definición de $\pSat{v}{}$}\\
+        \Leftrightarrow{} &
+        \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ o }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por hipótesis de inducción}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lif !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por definición de $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
+      \begin{align*}
+        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
+        \text{o bien } \pSat{v}{!B} \text{ y } \pSat{v}{!C}\\
+        & \text{o bien } \pSat/{v}{!B} \text{ y } \pSat/{v}{!C}\\
+        &\qquad \text{por definición de $\pSat{v}{}$}\\
+        \Leftrightarrow {} &
+        \text{o bien } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ y }\\
+        & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\ 
+        &  \text{ o bien } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ y }\\
+        & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad\text{por hipótesis de inducción}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{(!B \liff !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{por definición de $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \end{enumerate}
+  \end{proof}
+
+\begin{prop}\ollabel{prop:valid-taut}
+  Todas las instancias tautológicas son válidas.
+\end{prop}
+
+\begin{proof}
+  Por contraposición, supongamos que $!A$ es tal que
+  $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+  \subst{!D_n}{p_n}}}[w]$, para algún modelo $\mModel{M}$ y mundo~$w$.
+  Definamos una asignación $\pAssign{v}$ tal que $\pAssign{v}(p_i) =
+  \True$ si y solo si $\mSat{M}{!D_i}[w]$ (y $\pAssign{v}$ asigne
+  valores arbitrarios a $q \notin \{p_1, \dots, p_n \}$). Entonces,
+  por \olref{lem:valid-taut}, $\pSat/{v}{!A}$, por lo que $!A$ no es
+  una tautología.
+\end{proof}
+
+\end{document}

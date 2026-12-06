@@ -1,0 +1,113 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{tab}{qrl}
+
+\olsection{Reglas para los cuantificadores}
+
+Las fórmulas con signo de estos tableaux son oraciones. En los esquemas siguientes, $!A(x)$ no tiene variables libres distintas de $x$. Se permite ampliar el lenguaje con símbolos de constante auxiliares para disponer de términos cerrados y variables propias nuevas; las oraciones iniciales permanecen en el lenguaje original.
+
+\subsection{Reglas para $\lforall$}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\forall}}
+\UnaryInfC{\sFmla{\True}{!A(t)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lforall}}
+\UnaryInfC{\sFmla{\False}{!A(a)}}
+\DisplayProof
+\end{defish}
+
+En \TRule{\True}{\lforall}, $t$ es un término cerrado (es decir, uno sin
+variables). En \TRule{\False}{\lforall}, $a$~es !!a{constant} que
+no debe aparecer en ningún lugar de la rama por encima de la regla
+\TRule{\False}{\lforall}. Llamamos a $a$ la \emph{variable propia} de la
+inferencia \TRule{\False}{\forall}.\footnote{Usamos el término
+``variable propia'' aunque $a$ en la regla anterior sea !!a{constant}.
+Esto se debe a razones históricas.}
+
+\subsection{Reglas para $\lexists$}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\lexists}}
+\UnaryInfC{\sFmla{\True}{!A(a)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lexists}}
+\UnaryInfC{\sFmla{\False}{!A(t)}}
+\DisplayProof
+\end{defish}
+
+De nuevo, $t$~es un término cerrado y $a$~es !!a{constant} que no
+aparece en la rama por encima de la regla~\TRule{\True}{\lexists}.
+Llamamos a $a$ la \emph{variable propia} de la inferencia
+\TRule{\True}{\lexists}.
+
+La condición de que una variable propia no aparezca en la rama por encima de
+una inferencia \TRule{\False}{\lforall} o \TRule{\True}{\lexists} se
+denomina \emph{condición de variable propia}.
+
+\begin{explain}
+Recordemos la convención de que, cuando $!A$ es !!a{formula} con la
+!!{variable}~$x$ libre, lo indicamos escribiendo~$!A(x)$. En el mismo
+contexto, $!A(t)$ es entonces una abreviatura de~$\Subst{!A}{t}{x}$.
+Por tanto, también podríamos escribir la regla \TRule{\False}{\lexists}
+como sigue:
+\begin{prooftree}
+  \AxiomC{\sFmla{\False}{\lexists[x][!A]}}
+  \RightLabel{\TRule{\False}{\lexists}}
+  \UnaryInfC{\sFmla{\False}{\Subst{!A}{t}{x}}}
+\end{prooftree}
+Obsérvese que $t$ puede aparecer ya en~$!A$; por ejemplo, $!A$ podría
+ser~$\Atom{\Obj P}{t,x}$. Así, inferir $\sFmla{\False}{\Atom{\Obj
+P}{t,t}}$ a partir de~$ \sFmla{\False}{\lexists[x][\Atom{\Obj P}{t,x}]}$
+es una aplicación correcta de~\TRule{\False}{\lexists}. Sin embargo, las
+condiciones de variable propia de \TRule{\False}{\lforall}
+y~\TRule{\True}{\lexists} exigen que el !!{constant}~$a$ no aparezca
+en~$!A$. Por ello, no se puede inferir correctamente
+$\sFmla{\False}{\Atom{\Obj P}{a,a}}$ a partir de
+$\sFmla{\False}{\lforall[x][\Atom{\Obj P}{a,x}]}$
+usando~$\TRule{\False}{\lforall}$.
+\end{explain}
+
+\begin{explain}
+En \TRule{\True}{\lforall} y \TRule{\False}{\lexists} no hay
+restricciones adicionales sobre el término cerrado~$t$. En cambio, en las reglas
+\TRule{\True}{\lexists} y \TRule{\False}{\lforall}, la condición de
+variable propia exige que el !!{constant}~$a$ no aparezca en ningún lugar
+de las ramas por encima de la inferencia correspondiente. Esta condición es
+necesaria para garantizar la corrección del sistema. Sin ella, lo siguiente
+sería un !!{tableau} cerrado para
+$\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$:
+\begin{center}
+\begin{tableau}{}
+  [\sFmla{\False}{\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]}, just=\TAss
+    [\sFmla{\True}{\lexists[x][\formula{A}(x)]},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\lforall[x][\formula{A}(x)]},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}(a)},
+          just={\TRule{\True}{\lexists}[2]}
+          [\sFmla{\False}{\formula{A}(a)},
+            just={\TRule{\False}{\lforall}[3]}, close]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{center}
+Sin embargo, $\lexists[x][\formula{A}(x)] \lif
+\lforall[x][\formula{A}(x)]$ no es válida en general.
+\end{explain}
+
+\end{document}

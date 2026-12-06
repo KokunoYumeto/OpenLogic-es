@@ -1,0 +1,272 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{fseq}
+
+\olsection{Secuencias de formación}
+
+Definir las !!{formula}s mediante una definición inductiva, y emplear la
+técnica complementaria de demostrar propiedades de las !!{formula}s por
+inducción, constituye un enfoque elegante y eficiente. Sin embargo, también
+puede ser útil considerar un enfoque más ascendente y paso a paso para la
+construcción de !!{formula}s, como hacemos aquí mediante la noción de
+\emph{secuencia de formación}.
+%
+Para mostrar cómo pueden introducirse de este modo los términos y las
+!!{formula}s sin necesidad de remitirse a sus definiciones inductivas,
+presentamos primero la noción de una cadena arbitraria de símbolos tomados de
+algún lenguaje~$\Lang L$.
+
+\begin{defn}[Cadenas]
+\ollabel{defn:string}
+Supóngase que $\Lang L$ es un lenguaje de primer orden. Una
+\emph{cadena de~$\Lang L$} es una secuencia finita de símbolos de~$\Lang L$.
+Cuando el contexto fija claramente el lenguaje~$\Lang L$, a menudo llamaremos
+a una cadena de~$\Lang L$ simplemente una \emph{cadena}.
+\end{defn}
+
+\begin{ex}
+Para todo lenguaje de primer orden $\Lang L$, todas las !!{formula}s de
+$\Lang L$ son cadenas de~$\Lang L$, pero no a la inversa. Por ejemplo,
+\[)(\Obj v_0\lif\lexists\] es una cadena de~$\Lang L$, pero no una
+!!{formula} de~$\Lang L$.
+\end{ex}
+
+\begin{defn}[Secuencias de formación de términos]
+\ollabel{defn:fseq-trm}
+Una secuencia finita de cadenas de~$\Lang L$, $\tuple{t_0,\dotsc,t_n}$, es
+una \emph{secuencia de formación} de un término $t$ si $t \ident t_n$ y, para
+todo $i \leq n$, o bien $t_i$ es !!a{variable} o !!a{constant}, o bien
+$\Lang L$ contiene un !!{function} de $k$ lugares~$f$ y existen
+$m_1,\dotsc,m_k < i$ tales que $t_i \ident f(t_{m_1},\dotsc,t_{m_k})$.
+Cuando sea necesario distinguirlas de las secuencias de formación de fórmulas, usaremos la denominación completa \emph{secuencias de formación de términos}.
+\end{defn}
+
+\begin{ex}
+La secuencia
+\[
+    \tuple{\Obj c_0, \Obj v_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}
+\]
+es una secuencia de formación del término $\Atom{\Obj f^1_0}{\Atom{\Obj
+f^2_0}{\Obj c_0, \Obj v_0}}$, al igual que
+\[
+    \tuple{\Obj v_0, \Obj c_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}.
+\]
+\end{ex}
+
+\begin{defn}[Secuencias de formación de fórmulas]
+\ollabel{defn:fseq-frm}
+Una secuencia finita de cadenas de~$\Lang L$, $\tuple{!A_0,\dotsc,!A_n}$,
+es una \emph{secuencia de formación} de~$!A$ si $!A \ident !A_n$ y, para
+todo $i \leq n$, o bien $!A_i$ es una !!{formula} atómica, o bien existen
+$j,k < i$ y !!a{variable}~$x$ tales que se cumple una de las condiciones
+siguientes:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$.}{}%
+    \tagitem{prvAll}{$!A_i \ident \lforall[x][!A_j]$.}{}%
+    \tagitem{prvEx}{$!A_i \ident \lexists[x][!A_j]$.}{}%
+\end{enumerate}
+Cuando sea necesario distinguirlas de las secuencias de formación de términos, usaremos la denominación completa \emph{secuencias de formación de fórmulas}.
+\end{defn}
+
+\begin{ex}
+\[
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}
+\]
+es una secuencia de formación de $\lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj
+c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]$, al igual que
+\begin{multline*}
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \Atom{\Obj A^1_1}{\Obj c_1},\\
+    \lforall[\Obj v_1][\Atom{\Obj A^1_0}{\Obj v_0}],
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}.
+\end{multline*}
+%
+Como se observa en el segundo ejemplo, las secuencias de formación pueden
+contener «material sobrante»: !!{formula}s redundantes o que no contribuyen a
+la construcción.
+\end{ex}
+
+\begin{prop}\ollabel{prop:formed}
+Toda !!{formula}~$!A$ de~$\Frm[L]$ tiene una secuencia de formación.
+\end{prop}
+
+\begin{proof}
+Supóngase que $!A$ es atómica. Entonces la secuencia $\tuple{!A}$ es una
+secuencia de formación de~$!A$.
+%
+Supóngase ahora que $!B$ y~$!C$ tienen, respectivamente, las secuencias de
+formación $\tuple{!B_0,\dotsc,!B_n}$ y $\tuple{!C_0,\dotsc,!C_m}$.
+%
+\begin{enumerate}
+  \tagitem{prvNot}{Si $!A \ident \lnot !B$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$
+      es una secuencia de formación de~$!A$.}{}
+  \tagitem{prvAnd}{Si $!A \ident (!B \land !C)$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
+      es una secuencia de formación de~$!A$.}{}
+  \tagitem{prvOr}{Si $!A \ident (!B \lor !C)$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
+      es una secuencia de formación de~$!A$.}{}
+  \tagitem{prvIf}{Si $!A \ident (!B \lif !C)$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
+      es una secuencia de formación de~$!A$.}{}
+  \tagitem{prvIff}{Si $!A \ident (!B \liff !C)$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
+      es una secuencia de formación de~$!A$.}{}
+  \tagitem{prvAll}{Si $!A \ident \lforall[x][!B]$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,\lforall[x][!B_n]}$
+      es una secuencia de formación de~$!A$.}{}
+  \tagitem{prvEx}{Si $!A \ident \lexists[x][!B]$,
+      entonces $\tuple{!B_0,\dotsc,!B_n,\lexists[x][!B_n]}$
+      es una secuencia de formación de~$!A$.}{}
+\end{enumerate}
+Por el principio de inducción sobre las !!{formula}s, toda !!{formula} tiene
+una secuencia de formación.
+\end{proof}
+
+También podemos demostrar el recíproco. Esto es importante porque muestra que
+nuestras dos maneras de definir las fórmulas son equivalentes: producen los
+mismos resultados. También significa que podemos demostrar teoremas sobre
+fórmulas mediante inducción ordinaria sobre la longitud de las secuencias de
+formación.
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+Supóngase que $\tuple{!A_0,\dotsc,!A_n}$ es una secuencia de formación
+de~$!A_n$ y que $k \leq n$. Entonces $\tuple{!A_0,\dotsc,!A_k}$ es una
+secuencia de formación de~$!A_k$.
+\end{lem}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][fseq]{lem:fseq-init}.
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L]$ es el conjunto de todas las cadenas de~$\Lang L$ de la forma~$!A$ tales que
+existe una secuencia de formación de fórmulas para~$!A$.
+\end{thm}
+
+\begin{proof}
+Sea $F$ el conjunto de todas las cadenas de símbolos del lenguaje~$\Lang L$
+que tienen una secuencia de formación. Hemos visto en
+\olref[fol][syn][fseq]{prop:formed} que $\Frm[L] \subseteq F$; demostraremos
+ahora el recíproco.
+
+Supóngase que $!A$ tiene una secuencia de formación
+$\tuple{!A_0,\dotsc,!A_n}$. Demostramos que $!A \in \Frm[L]$ por inducción
+fuerte sobre~$n$. Nuestra hipótesis de inducción es que toda cadena de
+símbolos que tenga una secuencia de formación $\tuple{!B_0,\dotsc,!B_m}$ con $m < n$ pertenece
+a~$\Frm[L]$. Por la definición de secuencia de formación, o bien
+$!A \ident !A_n$ es atómica, o bien deben existir $j,k < n$ tales que se
+cumpla uno de los casos siguientes:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A \ident (!A_j \liff !A_k)$.}{}%
+    \tagitem{prvAll}{$!A \ident \lforall[x][!A_j]$.}{}%
+    \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
+\end{enumerate}
+Razonamos ahora por casos. Si $!A$ es atómica, entonces
+$!A_n \in \Frm[L]$. Supóngase, en cambio, que
+$!A \ident (!A_j \land !A_k)$. Por
+\olref[fol][syn][fseq]{lem:fseq-init},
+$\tuple{!A_0,\dotsc,!A_j}$ y $\tuple{!A_0,\dotsc,!A_k}$ son secuencias de
+formación de $!A_j$ y~$!A_k$, respectivamente. Como son subsecuencias
+iniciales propias de la secuencia de formación de~$!A$, ambas terminan en un índice
+menor que~$n$. Por tanto, según la hipótesis de inducción, $!A_j$ y~$!A_k$
+pertenecen a~$\Frm[L]$ y, por la definición de !!a{formula}, también
+pertenece $(!A_j \land !A_k)$. Los demás casos se siguen mediante un
+razonamiento paralelo.
+\end{proof}
+
+Las secuencias de formación de términos tienen propiedades semejantes a las
+de las !!{formula}s.
+
+\begin{prop}
+\ollabel{prop:fseq-trm-equiv}
+$\Trm[L]$ es el conjunto de todas las cadenas de~$\Lang L$ de la forma~$t$ tales que
+existe una secuencia de formación de términos para~$t$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][fseq]{prop:fseq-trm-equiv}.
+Indicación: use una estrategia similar a la empleada en la demostración de
+\olref[fol][syn][fseq]{thm:fseq-frm-equiv}.
+\end{prob}
+
+Hay dos tipos de «material sobrante» que pueden aparecer en las secuencias de
+formación: elementos repetidos y elementos irrelevantes para la construcción
+de la fórmula o del término. Podemos eliminar ambos examinando las secuencias
+de formación mínimas.
+
+\begin{defn}[Secuencias de formación mínimas]
+\ollabel{defn:minimal-fseq}
+Una secuencia de formación $\tuple{!A_0, \ldots, !A_n}$ de una fórmula~$!A$
+es una \emph{secuencia de formación mínima} de~$!A$ si, para toda otra
+secuencia de formación~$s$ de~$!A$, la longitud de~$s$ es mayor o igual
+que~$n+1$.
+
+De manera análoga, una secuencia de formación $\tuple{t_0, \ldots, t_n}$ de
+un término~$t$ es una \emph{secuencia de formación mínima} de~$t$ si, para
+toda otra secuencia de formación~$s$ de~$t$, la longitud de~$s$ es mayor o
+igual que~$n+1$.
+\end{defn}
+
+Obsérvese que una fórmula o un término puede tener más de una secuencia de
+formación mínima, pero todas ellas contendrán exactamente las mismas cadenas.
+
+\begin{prop}
+\ollabel{prop:subformula-equivs}
+Las afirmaciones siguientes son equivalentes:
+\begin{enumerate}
+    \item $!B$ es una !!{subformula} de~$!A$.
+    \item $!B$ aparece en toda secuencia de formación de~$!A$.
+    \item $!B$ aparece en una secuencia de formación mínima de~$!A$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][fseq]{prop:subformula-equivs}.
+\end{prob}
+
+\begin{history}
+Raymond Smullyan introdujo las secuencias de formación en su manual
+\emph{First-Order Logic} \citep{Smullyan1968}. Otras propiedades de las
+secuencias de formación fueron establecidas por \citet{Zuckerman1973}.
+\end{history}
+
+\end{document}

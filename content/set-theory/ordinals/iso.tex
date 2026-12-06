@@ -1,0 +1,166 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{iso}
+\olsection{Isomorfismos de orden}
+
+Para explicar \emph{hasta qué punto} es robusto el buen orden, se comenzará
+introduciendo un método para comparar buenos órdenes.
+
+\begin{defn}
+Un \emph{buen orden} es un par $\tuple{A, <}$ tal que $<$ ordena bien $A$. Los
+buenos órdenes $\tuple{A, <}$ y $\tuple{B, \lessdot}$ son \emph{isomorfos de
+orden} {si y solo si} existe !!a{bijection} $f \colon A \to B$ tal que: $x < y$
+si y solo si $f(x) \lessdot  f(y)$. En este caso se escribe
+$\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}$ y se dice que $f$ es un
+\emph{isomorfismo de orden}.
+\end{defn}
+\noindent
+En lo que sigue, por brevedad, se hablará de ``isomorfismos'' en lugar de
+``isomorfismos de orden''. Intuitivamente, los isomorfismos son !!{bijection}s
+que preservan la estructura. He aquí algunos hechos sencillos sobre ellos.
+
+\begin{lem}\ollabel{isoscompose}
+Las composiciones de isomorfismos son isomorfismos; es decir, si $f \colon A
+\to B$ y $g \colon B \to C$ son isomorfismos, entonces $(g \circ f) \colon A
+\to C$ es un isomorfismo.
+\end{lem}
+\begin{prob}
+	Demuestre \olref[sth][ordinals][iso]{isoscompose}.
+\end{prob}
+\begin{proof}
+Se deja como ejercicio.
+\end{proof}
+\begin{cor}\ollabel{ordisoisequiv}
+	$\ordeq{X}{Y}$ es una relación de equivalencia.
+\end{cor}
+\begin{prop}\ollabel{ordisounique}
+Si $\tuple{A, <}$ y $\tuple{B, \lessdot}$ son buenos órdenes isomorfos,
+entonces el isomorfismo entre ellos es único.
+\end{prop}
+
+\begin{proof}
+Sean $f$ y $g$ isomorfismos $A \to B$. Se demostrará el resultado por inducción, es decir,\ utilizando \olref[wo]{propwoinduction}. 
+Fíjese $a\in A$ y supóngase (para la inducción) que $(\forall b < a)f(b) = g(b)$. Fíjese $x \in B$. 
+
+Si $x \lessdot f(a)$, entonces $f^{-1}(x) < a$, por lo que
+$g(f^{-1}(x)) \lessdot g(a)$, en virtud de que $f$ y $g$ son isomorfismos. Pero,
+como $f^{-1}(x) < a$, por el supuesto se tiene $x =f(f^{-1}(x)) =
+g(f^{-1}(x))$. Por tanto, $x \lessdot g(a)$. De manera análoga, si $x \lessdot
+g(a)$, entonces $x \lessdot f(a)$. 
+
+Generalizando, $(\forall x \in B)(x \lessdot f(a) \liff x \lessdot g(a))$. Se
+sigue que $f(a) = g(a)$ por
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}. Por tanto,
+$(\forall a \in A)f(a) = g(a)$ por \olref[wo]{propwoinduction}.
+\end{proof}\noindent 
+Esto permite apreciar en parte la robustez de los buenos órdenes. Para seguir
+explicándola, será útil introducir algo más de notación. 
+
+\begin{defn}
+Si $\tuple{A, <}$ es un buen orden con $a \in A$, sea $A_a = \Setabs{x \in A}{x
+< a}$. Se dice que $A_a$ es un \emph{segmento inicial} propio de $A$ (y se
+admite que el propio $A$ es un segmento inicial impropio de $A$). Sea $<_a$ la
+restricción de $<$ al segmento inicial; es decir,
+$\funrestrictionto{\mathord{<}}{A_a^2}$. 
+\end{defn}
+\noindent
+Con esta notación puede enunciarse y demostrarse que ningún buen orden es
+isomorfo a ninguno de sus segmentos iniciales propios.
+
+\begin{lem}\ollabel{wellordnotinitial}
+Si $\tuple{A, <}$ es un buen orden con $a \in A$, entonces
+$\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$ 
+\end{lem}
+
+\begin{proof}
+Por reducción al absurdo, supóngase que $f \colon A \to A_a$ es un isomorfismo.
+Como $f$ es una biyección y $A_a \subsetneq A$, utilizando
+\olref[wo]{wo:strictorder}, sea $b \in A$ el !!{element} mínimo según $<$ de $A$
+tal que $b \neq f(b)$. Se mostrará que $(\forall x \in A)(x<b \liff x < f(b))$,
+de donde se seguirá, por
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}, que $b = f(b)$,
+con lo que se completa la reducción al absurdo.
+
+Supóngase $x < b$. Entonces $x = f(x)$, por la elección de $b$. Además, $f(x) <
+f(b)$, pues $f$ es un isomorfismo. Por tanto, $x < f(b)$.
+
+Supóngase $x < f(b)$. Entonces $f^{-1}(x) < b$, pues $f$ es un isomorfismo, y
+por tanto $f^{-1}(x) = x$ por la elección de $b$. Así, $x < b$. 
+\end{proof}
+
+El resultado siguiente muestra, a grandes rasgos, que un ``segmento inicial''
+de un isomorfismo es un isomorfismo:
+
+\begin{lem}\ollabel{wellordinitialsegment}
+Sean $\tuple{A, <}$ y $\tuple{B, \lessdot}$ buenos órdenes. Si $f \colon A \to
+B$ es un isomorfismo y $a \in A$, entonces
+$\funrestrictionto{f}{A_{a}} : A_a \to B_{f(a)}$ es un isomorfismo.
+\end{lem}
+
+\begin{proof}
+Como $f$ es un isomorfismo:
+	%Since $f$ is an isomorphism, $b < a$ iff $f(b) \lessdot f(a)$, so that 
+\begin{align*}
+	\funimage{f}{A_a} &= \funimage{f}{\Setabs{x \in A}{x < a}}\\
+	&= \funimage{f}{\Setabs{f^{-1}(y) \in A}{f^{-1}(y) < a}} \\
+	&= \Setabs{y \in B}{y \lessdot f(a)} \\
+	&=B_{f(a)} 
+\end{align*}
+Y $\funrestrictionto{f}{A_a}$ preserva el orden porque $f$ lo preserva. 
+\end{proof}
+
+Los dos resultados siguientes establecen que los buenos órdenes son siempre
+comparables:
+
+\begin{lem}\ollabel{lemordsegments}
+Sean $\tuple{A, <}$ y $\tuple{B, \lessdot}$ buenos órdenes. Si
+$\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$
+y $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$, entonces ${a_1}  < {a_2} \text{ si y solo si }{b_1} \lessdot
+{b_2}$
+\end{lem}
+
+\begin{proof}
+Se demostrará la implicación \emph{de izquierda a derecha}; la otra dirección
+es semejante. Supónganse tanto
+$\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$ como
+$\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}}, \lessdot_{b_2}}}$, y sea
+$f \colon A_{{a_2}} \to B_{{b_2}}$ el isomorfismo. Sea ${a_1} < {a_2}$;
+entonces
+$\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$ por \olref{wellordinitialsegment}. Por tanto,
+$\ordeq{\tuple{B_{b_1}, \lessdot_{b_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$ y, por tanto, ${b_1} = f({a_1})$ por
+\olref{wellordnotinitial}. Ahora ${b_1} \lessdot {b_2}$, pues la imagen de $f$
+es $B_{{b_2}}$.	
+\end{proof}
+
+\begin{thm}\ollabel{thm:woalwayscomparable}
+Dados dos buenos órdenes cualesquiera, uno es isomorfo a un segmento inicial
+(no necesariamente propio) del otro.
+\end{thm}
+
+\begin{proof}
+Sean $\tuple{A, <}$ y $\tuple{B, \lessdot}$ buenos órdenes. Utilizando
+separación, sea
+\[
+	f = \Setabs{\tuple{a, b} \in A \times B}{
+		\ordeq{\tuple{A_a, <_a}}{\tuple{B_b, \lessdot_b}}}.
+\]
+Por \olref{lemordsegments}, $a_1 < a_2$ si y solo si $b_1 \lessdot b_2$ para
+todos $\tuple{a_1, b_1}, \tuple{a_2, b_2} \in f$. Por tanto, $f \colon \dom{f}
+\to \ran{f}$ es un isomorfismo. 
+
+Si $a_2 \in \dom{f}$ y $a_1 < a_2$, entonces $a_1 \in \dom{f}$ por
+\olref{wellordinitialsegment}; por tanto, $\dom{f}$ es un segmento inicial de
+$A$. De manera análoga, $\ran{f}$ es un segmento inicial de $B$. Por reducción
+al absurdo, supóngase que ambos son segmentos iniciales \emph{propios}. Sea
+entonces $a$ el !!{element} mínimo según $<$ de $A \setminus \dom{f}$, de modo
+que $\dom{f} = A_a$, y sea $b$ el !!{element} mínimo según $\lessdot$ de
+$B \setminus \ran{f}$, de modo que $\ran{f} = B_b$. Así, $f \colon A_a \to B_b$ es
+un isomorfismo y, por consiguiente, $\tuple{a, b} \in f$, una contradicción.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,37 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: axioms-rules-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{axd}{qua}
+
+\olsection{Axiomas y reglas para los cuantificadores}
+
+\begin{defn}[Axiomas para los cuantificadores]
+Los \emph{axiomas} que rigen los cuantificadores son todas las instancias de
+las formas siguientes:
+\begin{align}
+\ollabel{ax:q1} & \lforall[x][!B] \lif !B(t), \\
+\ollabel{ax:q2} & !B(t) \lif \lexists[x][!B].
+\end{align}
+En ambos esquemas, $t$ es cualquier término cerrado.
+\end{defn}
+
+\begin{defn}[Reglas para los cuantificadores]
+Sea $\Gamma_0$ el conjunto finito de hipótesis que se usan realmente en la derivación, según la convención de soporte finito establecida al definir las derivaciones. En las reglas siguientes, $a$ es un símbolo de constante. Si no hay uno disponible que cumpla las condiciones de frescura, se amplía el lenguaje con una constante auxiliar nueva; las hipótesis y la conclusión final permanecen en el lenguaje original.
+\begin{enumerate}
+\item Si $!B \lif !A(a)$ ya aparece en la !!{derivation} y $a$ no aparece
+  en~$\Gamma_0$, en~$!B$ ni en~$!A(x)$, entonces $!B \lif \lforall[x][!A(x)]$ es un paso
+  de inferencia correcto.
+\item Si $!A(a) \lif !B$ ya aparece en la !!{derivation} y $a$ no aparece
+  en~$\Gamma_0$, en~$!B$ ni en~$!A(x)$, entonces $\lexists[x][!A(x)] \lif !B$ es un paso
+  de inferencia correcto.
+\end{enumerate}
+\end{defn}
+
+Abreviaremos cualquiera de estas reglas mediante «\QR».
+
+\end{document}

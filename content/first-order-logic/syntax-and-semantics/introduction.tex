@@ -1,0 +1,71 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{int}
+
+\olsection{Introducción}
+
+Para desarrollar la teoría y la metateoría de la lógica de primer orden,
+primero debemos definir la sintaxis y la semántica de sus expresiones. Las
+expresiones de la lógica de primer orden son términos y !!{formula}s. Los
+términos se forman a partir de !!{variable}s, !!{constant}s y !!{function}s. A
+su vez, las !!{formula}s se forman a partir de !!{predicate}s junto con
+términos (estos forman las !!{formula}s «atómicas», las más pequeñas); después,
+a partir de las !!{formula}s atómicas podemos formar otras más complejas usando
+conectivas lógicas y cuantificadores. Hay muchas maneras distintas de
+establecer las reglas de formación; aquí ofrecemos solo una de ellas. Otros
+sistemas elegirán símbolos diferentes, seleccionarán distintos
+conjuntos de conectivas primitivas y usarán los paréntesis de forma diferente (o incluso
+no los usarán, como sucede en la denominada notación polaca). Sin embargo,
+todos los enfoques tienen en común que las reglas de formación definen
+\emph{inductivamente} el conjunto de términos y !!{formula}s. Si esto se hace
+correctamente, cada expresión puede obtenerse, en esencia, de una sola manera
+de acuerdo con las reglas de formación. El hecho de que la definición
+inductiva produzca expresiones de \emph{lectura única} significa que podemos
+dar significado a estas expresiones mediante el mismo método: una definición
+inductiva.
+
+Dar significado a las expresiones pertenece al ámbito de la semántica. El
+concepto central de la semántica es la satisfacción en !!a{structure}.
+!!^a{structure} da significado a los componentes básicos del lenguaje:
+!!a{domain} es un conjunto no vacío de objetos. Los cuantificadores se
+interpretan de modo que recorren este dominio, a los !!{constant}s se
+les asignan elementos del dominio, a los !!{function}s se les asignan funciones
+de la potencia cartesiana correspondiente del !!{domain} en el propio dominio y a los !!{predicate}s se les asignan relaciones
+sobre el !!{domain}. El !!{domain}, junto con las asignaciones al vocabulario
+básico, constituye !!a{structure}. Las !!{variable}s pueden aparecer en
+!!{formula}s y, para dar una semántica, también tenemos que asignarles
+!!{element}s del !!{domain}; esto es una asignación de variables. Por último,
+la relación de satisfacción reúne estos elementos. !!^a{formula} puede ser
+satisfecha en !!a{structure}~$\Struct{M}$ con respecto a una asignación de
+variables~$s$, lo que se escribe $\Sat{M}{!A}[s]$. Esta relación también se
+define por inducción sobre la estructura de~$!A$, usando las tablas de verdad
+de las conectivas lógicas para definir, por ejemplo, la satisfacción de
+$!A \land !B$ en términos de la satisfacción (o no) de $!A$ y~$!B$. Resulta
+entonces que la asignación de variables es irrelevante si la !!{formula}~$!A$
+es !!a{sentence}, es decir, si no tiene variables libres, por lo que podemos
+hablar simplemente de !!{sentence}s que se satisfacen (o no) en
+!!{structure}s.
+
+A partir de la relación de satisfacción $\Sat{M}{!A}$ para las oraciones,
+podemos definir las nociones semánticas básicas de validez, consecuencia lógica y
+satisfacibilidad. Una oración es válida, $\Entails !A$, si toda estructura la
+satisface. Es consecuencia lógica de un conjunto de !!{sentence}s,
+$\Gamma \Entails !A$, si toda !!{structure} que satisface todas las
+!!{sentence}s de~$\Gamma$ también satisface~$!A$. Y un conjunto de oraciones es
+satisfacible si alguna !!{structure} satisface simultáneamente todas las
+!!{sentence}s que contiene. Dado que las !!{formula}s se definen
+inductivamente y que, a su vez, la satisfacción se define por inducción sobre
+la estructura de las !!{formula}s, podemos usar la inducción para demostrar
+propiedades de nuestra semántica y relacionar las nociones semánticas
+definidas.
+
+
+
+
+\end{document}

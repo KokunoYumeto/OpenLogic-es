@@ -1,0 +1,108 @@
+% Parte: métodos
+% Capítulo: demostraciones
+% Sección: uso de definiciones
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{prf}{def}
+
+\olsection{Uso de definiciones}
+
+Hemos señalado que es necesario conocer todas las definiciones que puedan
+usarse en la demostración y saber aplicarlas correctamente. Este punto es
+realmente importante y merece examinarse con algo más de detalle. Las
+definiciones se emplean para abreviar propiedades y relaciones, de modo que
+podamos hablar de ellas de manera más concisa. La abreviatura introducida se
+denomina \emph{definiendum}, y aquello que abrevia, \emph{definiens}. En las
+demostraciones a menudo tenemos que volver al modo en que se introdujo el
+definiendum, porque necesitamos aprovechar la estructura lógica del
+definiens (la versión extensa que el término definido abrevia) para llevar
+adelante la demostración. Al desplegar las definiciones, nos aseguramos de
+llegar al núcleo donde tiene lugar la acción lógica.
+
+Comenzaremos con un ejemplo. Supóngase que se quiere demostrar lo siguiente:
+
+\begin{prop}
+Para cualesquiera conjuntos $A$ y $B$, $A \cup B = B \cup A$.
+\end{prop}
+
+Para poder siquiera comenzar la demostración, debemos saber qué significa que
+dos conjuntos sean idénticos; es decir, debemos saber qué significa «$=$»
+para conjuntos en esa ecuación. Se define que dos conjuntos son idénticos
+cuando tienen los mismos !!{element}s. Por tanto, la definición que debemos
+desplegar es la siguiente:
+
+\begin{defn}
+Los conjuntos $A$ y $B$ son \emph{idénticos}, $A = B$, si y solo si todo
+!!{element} de~$A$ es !!a{element} de~$B$, y viceversa.
+\end{defn}
+
+Esta definición utiliza $A$ y~$B$ como marcadores de posición para conjuntos
+arbitrarios. Lo que define ---el \emph{definiendum}--- es la expresión
+«$A = B$», y lo hace dando la condición bajo la cual $A = B$ es verdadera.
+Esta condición ---«todo !!{element} de~$A$ es !!a{element} de~$B$, y
+viceversa»--- es el \emph{definiens}.
+\footnote{En este caso particular ---y de manera muy desconcertante---,
+  cuando $A = B$, los conjuntos $A$ y $B$ son exactamente un mismo conjunto,
+  aunque usemos letras distintas para él a la izquierda y a la derecha. Sin
+  embargo, las maneras de determinar ese conjunto pueden ser diferentes, y
+  eso hace que la definición no sea trivial.} La definición especifica que
+$A = B$ es verdadera si, y solo si (abreviamos esto como «ssi»), se cumple la
+condición.
+
+Al aplicar la definición, hay que hacer corresponder las letras $A$ y $B$ de
+la definición con el caso que se está tratando. En nuestro caso, para que
+$A \cup B = B \cup A$ sea verdadera, cada $z \in A \cup B$ debe pertenecer
+también a $B \cup A$, y viceversa. La expresión $A \cup B$ de la proposición
+desempeña el papel de~$A$ en la definición, y $B \cup A$ desempeña el de~$B$.
+Como $A$ y $B$ se usan tanto en la definición como en el enunciado de la
+proposición que demostramos, pero con usos distintos, hay que procurar no
+confundirlos. Por ejemplo, sería un error pensar que se podría demostrar la
+proposición mostrando que todo !!{element} de~$A$ es !!a{element} de~$B$, y
+viceversa: eso mostraría que $A = B$, no que $A \cup B = B \cup A$. (Además,
+como $A$ y $B$ pueden ser dos conjuntos cualesquiera, no se avanzaría mucho,
+pues, si no se supone nada sobre $A$ y~$B$, bien podrían ser conjuntos
+distintos.)
+
+En la demostración tratamos con nociones de teoría de conjuntos, como la
+unión, por lo que también debemos conocer el significado del símbolo $\cup$
+para comprender cómo debe proceder la demostración. A veces, además, desplegar
+una definición hace surgir nuevas definiciones que también deben desplegarse.
+Por ejemplo, $A \cup B$ se define como $\Setabs{z}{z \in A
+  \text{ o } z \in B}$. Así, si se quiere demostrar que $x \in A \cup B$,
+desplegar la definición de $\cup$ indica que se debe demostrar
+$x \in \Setabs{z}{z \in A \text{ o } z \in B}$. Ahora también hay que
+recordar que $x \in \Setabs{z}{\dots z\dots}$ si y solo si $\dots x\dots$.
+Por tanto, al desplegar además la definición de la notación
+$\Setabs{z}{\dots z \dots}$, lo que se debe mostrar es: $x \in A$ o
+$x \in B$. Así pues, «todo !!{element} de $A \cup B$ es también
+!!a{element} de $B \cup A$» significa realmente: «para todo $x$, si
+$x \in A$ o $x \in B$, entonces $x \in B$ o $x \in A$». Si desplegamos por
+completo las definiciones de la proposición, vemos que debemos mostrar lo
+siguiente:
+
+\begin{prop}
+Para cualesquiera conjuntos $A$ y $B$: (a) para todo $x$, si $x \in A$ o
+$x \in B$, entonces $x \in B$ o $x \in A$, y (b) para todo $x$, si
+$x \in B$ o $x \in A$, entonces $x \in A$ o $x \in B$.
+\end{prop}
+
+Lo importante es que desplegar definiciones es una parte necesaria de la
+construcción de una demostración. Hacerlo correctamente resulta difícil en
+ocasiones: hay que distinguir y hacer corresponder con cuidado las variables
+de la definición y los términos de la afirmación que se demuestra. Para tener
+éxito, es necesario saber qué pide la pregunta y qué significan todos los
+términos que emplea; a menudo habrá que desplegar más de una definición. En
+demostraciones sencillas como las que aparecen a continuación, la solución se
+sigue casi de inmediato de las propias definiciones. Por supuesto, no siempre
+será tan sencillo.
+
+\begin{prob}
+Supóngase que se pide demostrar que $A \cap B \neq \emptyset$. Despliegue
+todas las definiciones que aparecen aquí; es decir, reformule el enunciado de
+modo que no mencione «$\cap$», «=» ni «$\emptyset$».
+\end{prob}
+
+\end{document}

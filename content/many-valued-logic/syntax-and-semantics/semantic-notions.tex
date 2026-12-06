@@ -1,0 +1,69 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{sem}
+
+\olsection{Nociones semánticas}
+
+Supongamos que una matriz determina una lógica plurivalente $\Log L$.
+Entonces podemos definir para~$\Log L$ las nociones semánticas usuales.
+
+\begin{defn} 
+\begin{enumerate}
+\item !!^a{formula}~$!A$ es \emph{satisfacible} si para alguna
+  ~$\pAssign{v}$, $\pSat{v}{!A}$; es \emph{insatisfacible} si para ninguna
+  $\pAssign{v}$, $\pSat{v}{!A}$;
+\item !!^a{formula}~$!A$ es una \emph{tautología} si $\pSat{v}{!A}$ para
+  todas las !!{valuation}s~$v$;
+\item Si $\Gamma$ es un conjunto de !!{formula}s, $\Gamma \Entails !A$
+  («$\Gamma$ implica semánticamente $!A$») si y solo si $\pSat{v}{!A}$ para toda
+  !!{valuation}~$\pAssign{v}$ para la cual $\pSat{v}{\Gamma}$.
+\item Si $\Gamma$ es un conjunto de !!{formula}s, $\Gamma$ es
+  \emph{satisfacible} si hay !!a{valuation}~$\pAssign{v}$ para la cual
+  $\pSat{v}{\Gamma}$, y $\Gamma$ es \emph{insatisfacible} en caso contrario.
+\end{enumerate} 
+\end{defn}
+
+Para estas nociones se cumplen algunas de las propiedades que conocemos de la
+lógica clásica:
+
+\begin{prop}
+\ollabel{prop:semanticalfacts} 
+\begin{enumerate} 
+\item $!A$ es una tautología si y solo si
+  $\emptyset \Entails !A$; 
+\item Si $\Gamma$ es satisfacible, todo subconjunto finito de $\Gamma$
+  también es satisfacible;
+\item\ollabel{def:monotonicity}%
+Monotonía: si $\Gamma \subseteq \Delta$
+  y $\Gamma \Entails !A$, entonces también $\Delta \Entails !A$;
+\item\ollabel{def:Cut}%
+Transitividad: si $\Gamma \Entails !A$ y
+  $\Delta \cup \{ !A\} \Entails !B$, entonces $\Gamma \cup \Delta \Entails
+  !B$;
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[mvl][syn][sem]{prop:semanticalfacts}
+\end{prob}
+
+En la lógica clásica podemos relacionar la consecuencia lógica y el condicional.
+Por ejemplo, es válido el \emph{modus ponens}: si $\Gamma \Entails !A$ y
+$\Gamma \Entails !A \lif !B$, entonces $\Gamma \Entails !B$. Otra relación
+importante entre $\Entails$ y $\lif$ en la lógica clásica es el teorema
+semántico de la deducción: $\Gamma \Entails !A \lif !B$ si y solo si
+$\Gamma \cup \{!A\} \Entails !B$. Estos resultados \emph{no} se cumplen
+siempre en las lógicas plurivalentes. Que se cumplan depende de la función de
+verdad~$\tf{\lif}$.
+
+\end{document}

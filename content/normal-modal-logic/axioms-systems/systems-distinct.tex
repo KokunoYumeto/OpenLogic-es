@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: systems-distinct
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{dis}
+
+\olsection{Cómo mostrar que los sistemas son distintos}
+
+En \olref[prs]{sec} vimos cómo demostrar que dos sistemas de lógica modal son en realidad el mismo sistema. \olref[snd]{thm:soundness} nos permite mostrar que dos sistemas modales $\Sigma$ y $\Sigma'$ son distintos encontrando !!a{formula}~$!A$ tal que $\Sigma' \Proves !A$ y que falla en un modelo de~$\Sigma$.
+
+\begin{prop} $\Log{KD} \subsetneq \Log{KT}$ \end{prop}
+
+\begin{proof} Esta es la contraparte sintáctica del hecho semántico de que todas las relaciones reflexivas son seriales. Para mostrar $\Log{KD} \subseteq
+  \Log{KT}$ necesitamos ver que $\Log{KD} \Proves !B$ implica $\Log{KT} \Proves !B$, que se deriva de $\Log{KT} \Proves
+  \Ax{D}$, como se muestra en \olref[prs]{prop:S5facts}\olref[prs]{prop:S5facts-KT-D}.  Para demostrar que la inclusión es estricta, por corrección (\olref[snd]{thm:soundness}), basta exhibir un modelo de \Log{KD} donde \Ax{T}, es decir, $\Box p \lif p$, falla (tarea fácil que queda como ejercicio), pues entonces, por corrección, $\Log{KD}
+  \Proves/ \Box p \lif p$. \end{proof}
+
+\begin{prop} $\Log{KB} \neq \Log{K4}$.  \end{prop}
+
+\begin{proof} Construimos un modelo simétrico donde falla alguna instancia de \Ax{4}; como la instancia es obviamente !!{derivable} en \Log{K4}, pero no en \Log{KB}, se seguirá que $\Log{K4} \nsubseteq \Log{KB}$.   Considere el modelo simétrico $\mModel{M}$ de \olref{fig:Bnot4}. Dado que el modelo es simétrico, \Ax{K} y~\Ax{B} son verdaderos en~$\mModel{M}$ (por \olref[syn][sch]{prop:Kvalid} y \olref[frd][acc]{thm:soundschemas}, respectivamente). Sin embargo, $\mSat/{M}{\Box p \lif \Box\Box p}[w_1]$. \end{proof}
+
+\begin{figure}[htpb] \centering \begin{tikzpicture}[modal]
+    \node[world] (w1) [label=above:\mFalse{p},
+    label={below:$\mSat{{}}{\Box p}$\\ $\mSat/{{}}{\Box\Box p}$}] {$w_1$}; 
+    \node[world] (w2) [label=above:\mTrue{p},
+      label=below:$\mSat/{{}}{\Box p}$, right=of w1]{$w_2$}; 
+    \draw[->, bend left] (w1) to (w2); 
+    \draw[->, bend left] (w2) to (w1); 
+  \end{tikzpicture} \caption{Un modelo simétrico que falsifica una instancia de \Ax{4}.} \ollabel{fig:Bnot4} \end{figure} \begin{thm}\ollabel{thm:KTBnot45} $\Log{KTB} \Proves/ \Ax{4}$ y $\Log{KTB} \Proves/ \Ax{5}$. \end{thm}
+
+\begin{proof} Por \olref[frd][acc]{thm:soundschemas} sabemos que todas las instancias de \Ax{T} y \Ax{B} son verdaderas en cada modelo reflexivo y simétrico, respectivamente. Entonces, por corrección, basta con encontrar un modelo reflexivo y simétrico que contenga un mundo en el que falle alguna instancia de~\Ax{4}, y proceder de manera análoga para~\Ax{5}.  Usamos el mismo modelo para ambas afirmaciones. Considere el modelo reflexivo y simétrico de \olref{fig:KTBnot45}.  Entonces $\mSat/{M}{\Box p \to \Box \Box
+    p}[w_1]$, por lo que \Ax{4} falla en $w_1$. De manera similar, $\mSat/{M}{\Diamond
+    \lnot p \lif \Box \Diamond \lnot p}[w_2]$, por lo que la instancia de~\Ax{5} con $!A = \lnot p$ falla en~$w_2$. \end{proof}
+
+\begin{figure}[htpb] \centering \begin{tikzpicture}[modal]
+    \node[world] (w1) [label={right:\mTrue{p}},
+      label={below: $\mSat{{}}{\Box p}$\\
+        $\mSat/{{}}{\Box\Box p}$\\
+        $\mSat/{{}}{\Diamond\lnot p}$}] {$w_1$};
+    \draw[reflexive above] (w1) to (w1);
+    \node[world] (w2) [label={right:\mTrue{p}}, label={below:
+        $\mSat{{}}{\Diamond\lnot p}$\\
+        $\mSat/{{}}{\Box\Diamond\lnot p}$}, right=of w1] {$w_2$} ;
+    \draw[reflexive above] (w2) to (w2);
+    \node[world] (w3) [label={right:\mFalse{p}},right=of w2] {$w_3$};
+    \draw[reflexive above] (w3) to (w3);
+    \draw[->, bend left] (w1) to (w2);  
+    \draw[->, bend left] (w2) to (w3);  
+    \draw[->, bend left] (w3) to (w2);  
+    \draw[->, bend left] (w2) to (w1);  
+  \end{tikzpicture} \caption{El modelo para \olref{thm:KTBnot45}.} \ollabel{fig:KTBnot45} \end{figure}
+
+\begin{thm}\ollabel{thm:KD5not4} $\Log{KD5} \neq \Log{KT4} = \Log{S4}$. \end{thm}
+
+\begin{proof} Por \olref[frd][acc]{thm:soundschemas} sabemos que todas las instancias de \Ax{D} y~\Ax{5} son verdaderas en todos los modelos seriales y euclidianos.   Por tanto, basta con encontrar un modelo serial y euclidiano que contenga un mundo en el que falle alguna instancia de~\Ax{4}.  Considere el modelo de \olref{fig:KD5not4} y observe que $\mSat/{M}{\Box p
+  \lif \Box\Box p}[w_1]$.  \end{proof}
+
+\begin{figure}[t] \centering \begin{tikzpicture}[modal]
+    \node[world] (w2) [label=north west:\mTrue{p}]{$w_2$} ;
+    \draw[reflexive left] (w2) to (w2);
+    \node[world] (w1) [label=right:\mFalse{p},
+      label=below:{$\mSat{{}}{\Box p}, \mSat/{{}}{\Box\Box p}$},
+      below right=of w2]{$w_1$};
+    \node[world] (w3) [label=north east:\mTrue{p}, above right=of w1]{$w_3$} ;
+    \draw[reflexive right] (w3) to (w3);
+    \node[world] (w4) [label=right:\mFalse{p},above right=of w2]{$w_4$};
+    \draw[reflexive above] (w4) to (w4);
+    \draw[->] (w1) to (w2);  
+    \draw[->] (w1) to (w3);  
+    \draw[->, bend left=15] (w2) to (w3);
+    \draw[->, bend left=15] (w3) to (w2);  
+    \draw[->, bend left=15] (w2) to (w4);
+    \draw[->, bend left=15] (w4) to (w2);  
+    \draw[->, bend left=15] (w3) to (w4);
+    \draw[->, bend left=15] (w4) to (w3);  
+  \end{tikzpicture} \caption{El modelo para \olref{thm:KD5not4}.} \ollabel{fig:KD5not4} \end{figure}
+
+\begin{prob} Proporcione una demostración alternativa de \olref[nml][prf][dis]{thm:KD5not4} usando un modelo con $3$ mundos. \end{prob}
+
+\begin{prob} Proporcione un único modelo reflexivo y transitivo que muestre tanto $\Log{KT4} \Proves/ \Ax{B}$ como $\Log{KT4} \Proves/ \Ax{5}$. \end{prob}
+
+\end{document}

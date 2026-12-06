@@ -1,0 +1,69 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: connectives
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{con}
+
+\olsection{Lenguajes y conectivas}
+
+La lógica proposicional clásica, y muchas otras lógicas, emplean un conjunto
+fijo de \emph{constantes proposicionales} y \emph{conectivas}. Por ejemplo,
+usamos como primitivas las siguientes:
+\begin{enumerate}
+\tagitem{prvFalse}{La constante proposicional de !!{falsity}~$\lfalse$.}{}
+\tagitem{prvTrue}{La constante proposicional de !!{truth}~$\ltrue$.}{}
+\item Las conectivas lógicas:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negación)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (conjunción)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (disyunción)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+\end{enumerate}
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+Además de las conectivas primitivas anteriores, también usamos símbolos
+definidos como abreviaturas, tales como
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (negación)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (conjunción)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (disyunción)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}.}{}
+
+Las mismas conectivas se usan también en las lógicas plurivalentes. Sin
+embargo, a menudo es útil incluir en una misma lógica distintas versiones,
+por ejemplo, de la conjunción; para distinguirlas se necesitan símbolos
+diferentes. Algunas lógicas plurivalentes incluyen además conectivas que no
+tienen equivalente en la lógica clásica. Por ello adoptaremos un marco un
+poco más general de lo habitual.
+
+\begin{defn}
+  Un \emph{lenguaje proposicional} consta de un conjunto $\Lang L$ de
+  \emph{conectivas}. Cada conectiva $\star$ tiene una \emph{aridad}; se dice
+  que una conectiva de aridad~$n$ es \emph{de $n$ lugares}. Las conectivas de
+  aridad~$0$ también se llaman \emph{constantes}; las de aridad~$1$ se
+  llaman \emph{unarias}, y las de aridad~$2$, \emph{binarias}.
+\end{defn}
+
+\begin{ex}
+  El lenguaje estándar de la lógica proposicional $\Lang L_0$ consta de
+  las siguientes conectivas (con sus aridades correspondientes):
+  $\lfalse$~($0$),
+  $\lnot$~($1$),
+  $\land$~($2$),
+  $\lor$~($2$),
+  $\lif$~($2$). La mayoría de las lógicas que consideraremos usarán este
+  lenguaje. Por tradición y convención, algunas lógicas emplean símbolos
+  distintos para ciertas conectivas. Por ejemplo, en la lógica del producto
+  el símbolo de conjunción suele ser $\odot$ en vez de~$\land$. A veces
+  conviene añadir un operador nuevo, por ejemplo, el operador de
+  determinación $\triangle$ (unario).
+\end{ex}
+
+\end{document}

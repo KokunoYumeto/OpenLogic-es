@@ -1,0 +1,68 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: important-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{imp}
+\olsection{Algunos conjuntos importantes}
+
+\begin{ex}
+Nos ocuparemos principalmente de conjuntos cuyos !!{element}s son objetos
+matemáticos. Cuatro de estos conjuntos son lo bastante importantes como para
+tener nombres propios:
+\begin{multline*}
+    \Nat = \{0, 1, 2, 3, \ldots\} \\
+    \shoveright{\text{el conjunto de los números naturales}}\\
+    \shoveleft{\Int = \{\ldots, -2, -1, 0, 1, 2, \ldots\}} \\
+    \shoveright{\text{el conjunto de los números enteros}}\\
+    \shoveleft{\Rat = \Setabs{\nicefrac{m}{n}}{m, n \in \Int\text{ y }n \neq 0}}\\
+    \shoveright{\text{el conjunto de los números racionales}}\\
+    \shoveleft{\Real = (-\infty, \infty)}\\
+    \text{el conjunto de los números reales (el continuo)}
+\end{multline*}
+Todos ellos son conjuntos \emph{infinitos}; es decir, cada uno tiene
+infinitos !!{element}s.
+
+A medida que avanzamos por estos conjuntos, añadimos \emph{más} números a
+nuestro repertorio. En efecto, debe estar claro que $\Nat \subseteq \Int
+\subseteq \Rat \subseteq \Real$: todo número natural es entero; todo entero
+es racional; y todo racional es real. Asimismo, debe estar claro que $\Nat
+\subsetneq \Int \subsetneq \Rat$, pues $-1$ es entero pero no natural, y
+$\nicefrac{1}{2}$ es racional pero no entero. Es menos evidente que $\Rat
+\subsetneq \Real$, es decir, que existen números reales que no son
+racionales\oliflabeldef{sfr:arith:real:realline}{, pero volveremos sobre ello
+en \olref[arith][real]{realline}}{}.
+
+A veces también utilizaremos el conjunto de los enteros positivos $\PosInt =
+\{1, 2, 3, \dots\}$ y el conjunto formado únicamente por los dos primeros
+números naturales, $\Bin = \{0, 1\}$.
+\end{ex}
+
+\begin{tagblock}{compsci}
+\begin{ex}[Cadenas]
+Otro ejemplo interesante es el conjunto $A^{*}$ de \emph{cadenas finitas}
+sobre un alfabeto $A$: toda secuencia finita de elementos de~$A$ es una cadena
+sobre $A$. Incluimos la \emph{cadena vacía $\Lambda$} entre las cadenas
+sobre~$A$, para cada alfabeto~$A$. Por ejemplo,
+\begin{multline*}
+\Bin^*
+=\{\Lambda,0,1,00,01,10,11,\\
+000,001,010,011,100,101,110,111,0000,\ldots\}.
+\end{multline*}
+Si $x=x_{1}\ldots x_{n}\in A^{*}$ es una cadena formada por $n$ ``letras''
+de $A$, decimos que la \emph{longitud} de la cadena es~$n$ y escribimos
+$\len{x}=n$.
+\end{ex}
+\end{tagblock}
+
+\begin{ex}[Secuencias infinitas]
+Para cualquier conjunto $A$ también podemos considerar el conjunto~$A^\omega$
+de secuencias infinitas de !!{element}s de~$A$. Una secuencia infinita
+$a_1a_2a_3a_4\dots$ consiste en una lista infinita en una sola dirección de
+objetos, cada uno de los cuales es !!a{element} de~$A$.
+\end{ex}
+
+\end{document}

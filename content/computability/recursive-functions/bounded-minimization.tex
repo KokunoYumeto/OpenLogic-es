@@ -1,0 +1,75 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: bounded-minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{bmi}
+\olsection{Minimización acotada}
+
+\begin{explain}
+A menudo resulta útil definir una función como el menor número que satisface
+cierta propiedad o relación~$P$. Si $P$ es decidible, podemos computar esta
+función probando simplemente todos los números posibles, $0$, $1$, $2$,
+\dots, hasta encontrar el menor que satisfaga~$P$, si existe alguno;
+si no existe, la búsqueda no termina. Esta clase de búsqueda no acotada
+puede producir funciones que no son recursivas primitivas. Sin embargo,
+si $P$ es recursiva primitiva y solo nos interesa el menor número
+\emph{inferior a una cota dada independientemente}, permanecemos dentro
+de la recursión primitiva. En otras
+palabras, y con algo más de generalidad, supongamos que tenemos una relación
+recursiva primitiva~$R(x,z)$. Considérese la función que aplica $x$ e~$y$ al
+menor $z < y$ tal que $R(x, z)$. También puede computarse, comprobando si se
+cumplen $R(x, 0)$, $R(x, 1)$, \dots, $R(x, y-1)$. Pero ¿por qué es recursiva
+primitiva?
+\end{explain}
+
+\begin{prop}
+Si $R(\vec x, z)$ es recursiva primitiva, también lo es la función
+$m_R(\vec{x}, y)$ que devuelve el menor~$z$ inferior a~$y$ tal que se cumple
+$R(\vec x, z)$, si existe alguno, y devuelve $y$ en caso contrario.
+Escribiremos la función~$m_R$ como
+\[
+\bmin{z < y}{R(\vec{x}, z)},
+\]
+\end{prop}
+
+\begin{proof}
+Obsérvese que no puede haber ningún~$z < 0$ tal que $R(\vec{x}, z)$, pues no
+hay ningún $z < 0$. Por tanto, $m_R(\vec x, 0) = 0$.
+
+Cuando la cota tiene la forma $y + 1$, tenemos tres casos:
+\begin{enumerate}
+\item Existe un $z < y$ tal que $R(\vec{x}, z)$; en este caso,
+$m_R(\vec{x}, y+1) = m_R(\vec{x}, y)$.
+\item No existe tal~$z<y$, pero se cumple $R(\vec{x}, y)$; entonces,
+$m_R(\vec{x}, y+1) = y$.
+\item No existe ningún $z < y+1$ tal que $R(\vec{x}, z)$; entonces,
+$m_R(\vec{x}, y+1) = y+1$.
+\end{enumerate}
+Así, podemos definir $m_R$ por recursión primitiva del modo
+siguiente:
+\begin{align*}
+m_R(\vec{x}, 0) & = 0\\
+m_R(\vec{x}, y+1) & =
+\begin{cases}
+m_R(\vec{x}, y) & \text{si $m_R(\vec x, y) \neq y$}\\
+y & \text{si $m_R(\vec x, y) = y$ y $R(\vec{x}, y)$}\\
+y+1 & \text{en caso contrario.}
+\end{cases}
+\end{align*}
+Obsérvese que existe un $z<y$ tal que $R(\vec x, z)$ si y solo si
+$m_R(\vec x, y) \neq y$.
+\end{proof}
+
+\begin{prob}
+Supongamos que $R(\vec x, z)$ es recursiva primitiva. Defina la función
+$m'_R(\vec{x}, y)$ que devuelve
+el menor~$z$ inferior a~$y$ tal que se cumple $R(\vec{x}, z)$, si existe
+alguno, y devuelve $0$ en caso contrario, por recursión primitiva a partir
+de~$\Char{R}$.
+\end{prob}
+
+\end{document}

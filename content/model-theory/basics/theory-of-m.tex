@@ -1,0 +1,65 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: theory-of-m
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{thm}
+
+\section{La teoría de una \printtoken{S}{structure}}
+
+Cada !!{structure}~$\Struct{M}$ hace verdaderas algunas !!{sentence}s y
+falsas otras. El conjunto de todas las !!{sentence}s que hace verdaderas se
+denomina su \emph{teoría}. Ese conjunto es efectivamente una teoría, pues
+todo lo que sea consecuencia suya debe ser verdadero en todos sus modelos,
+incluida~$\Struct{M}$.
+
+\begin{defn}
+  Dada !!a{structure}~$\Struct M$, la \emph{teoría} de $\Struct{M}$ es el
+  conjunto $\Theory{M}$ de !!{sentence}s verdaderas en $\Struct{M}$, es
+  decir, $\Theory{M} = \Setabs{!A}{\Sat{M}{!A}}$.
+\end{defn}
+
+También usamos informalmente el término «teoría» para referirnos a conjuntos
+de !!{sentence}s con una interpretación pretendida, estén o no cerrados
+deductivamente.
+
+\begin{prop}
+Para toda $\Struct{M}$, $\Theory{M}$ es completa.
+\end{prop}
+
+\begin{proof}
+Para toda !!{sentence}~$!A$, se cumple $\Sat{M}{!A}$ o
+$\Sat{M}{\lnot !A}$; por tanto, $!A \in \Theory{M}$ o
+$\lnot !A \in \Theory{M}$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:equiv}
+  Si $\Struct{N} \models !A$ para todo $!A \in \Theory{M}$, entonces
+  $\Struct{M} \elemequiv \Struct{N}$.
+\end{prop}
+
+\begin{proof}
+Como $\Sat{N}{!A}$ para todo $!A \in \Theory{M}$, $\Theory{M} \subseteq
+\Theory{N}$. Si $\Sat{N}{!A}$, entonces $\Sat/{N}{\lnot !A}$, de modo que
+$\lnot !A \notin \Theory{M}$. Puesto que $\Theory{M}$ es completa,
+$!A \in \Theory{M}$. Así pues, $\Theory{N} \subseteq \Theory{M}$ y tenemos
+$\Struct{M} \elemequiv \Struct{N}$.
+\end{proof}
+
+\begin{rem}\ollabel{remark:R}
+  Considérese $\Struct{R} = \langle\Real, <\rangle$, la !!{structure} cuyo
+  dominio es el conjunto $\Real$ de los números reales, en el !!{language}
+  que comprende únicamente un !!{predicate} de 2 lugares interpretado como
+  la relación $<$ sobre los reales. Es evidente que $\Struct{R}$ es
+  !!{nonenumerable}; sin embargo, como $\Theory{R}$ es manifiestamente
+  consistente, por el teorema de L\"owenheim--Skolem tiene un modelo
+  !!{enumerable}, digamos $\Struct{S}$, y por \olref{prop:equiv}, $\Struct{R}
+  \equiv \Struct{S}$. Además, como $\Struct{R}$ y $\Struct{S}$ no son
+  isomorfas, esto muestra que el recíproco de \olref[iso]{thm:isom} falla en
+  general.
+\end{rem}
+
+\end{document}

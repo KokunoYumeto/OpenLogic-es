@@ -1,0 +1,285 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: construction-of-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{com}{mod}}
+      {\olfileid[es]{pl}{com}{mod}}
+
+\olsection{Construcción de un modelo}
+
+\begin{explain}
+\iftag{FOL}{Por ahora no nos ocupamos de~$\eq$; es decir, solo queremos
+  mostrar que un conjunto consistente~$\Gamma$ de !!{sentence}s que no
+  contiene~$\eq$ es satisfacible. Primero extendemos~$\Gamma$ a un conjunto
+  consistente, !!{complete} y saturado~$\Gamma^*$. En este caso, la
+  definición de un modelo~$\Struct{M(\Gamma^*)}$ es sencilla: tomamos como
+  dominio el conjunto de términos cerrados de~$\Lang{L'}$. Asignamos cada
+  !!{constant} a sí mismo y, más generalmente, hacemos que, para todo término
+  cerrado~$t$, $\Value{t}{M(\Gamma^*)} = t$. A los !!{predicate}s les
+  asignamos extensiones de tal manera que una !!{sentence} atómica sea
+  verdadera en $\Struct{M(\Gamma^*)}$ si y solo si pertenece a~$\Gamma^*$.
+  Evidentemente, esto hará verdaderas todas las !!{sentence}s atómicas
+  de~$\Gamma^*$ en $\Struct{M(\Gamma^*)}$. Las demás serán verdaderas siempre
+  que el $\Gamma^*$ del que partimos sea consistente, completo y
+  saturado.}{Ya estamos en condiciones de definir !!a{valuation} que haga
+  verdaderas todas las oraciones $!A \in \Gamma$. Para ello, aplicamos primero el lema
+  de Lindenbaum: obtenemos un $\Gamma^* \supseteq \Gamma$ completo y
+  consistente. Hacemos que las !!{propositional variable}s de~$\Gamma^*$
+  determinen~$\pAssign v(\Gamma^*)$.}
+\end{explain}
+
+\iftag{FOL}{%
+\begin{defn}[Modelo de términos]
+\ollabel{defn:termmodel}
+Sea $\Gamma^*$ un conjunto !!{complete}, consistente y saturado de
+!!{sentence}s en un lenguaje~$\Lang L$. El \emph{modelo de
+  términos}~$\Struct M(\Gamma^*)$ de $\Gamma^*$ es la !!{structure} definida
+de la manera siguiente:
+\begin{enumerate}
+\item El !!{domain}~$\Domain{M(\Gamma^*)}$ es el conjunto de todos los
+  términos cerrados de~$\Lang L$.
+\item La interpretación de !!a{constant} $c$ es el propio $c$:
+  $\Assign{c}{M(\Gamma^*)} = c$.
+\item Al !!{function}~$f$ se le asigna la función que, dados como argumentos
+  los términos cerrados $t_1$, \dots, $t_n$, tiene por valor el término
+  cerrado $f(t_1, \dots, t_n)$:
+\[
+\Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
+\]
+\item Si $R$ es un !!{predicate} de $n$ lugares, entonces
+  \[
+  \tuple{t_1, \dots,
+  t_n} \in \Assign{R}{M(\Gamma^*)} \text{ si y solo si } \Atom{R}{t_1, \dots,
+    t_n} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{defn}
+}{%
+\begin{defn}
+\ollabel{defn:termmodel}
+Supóngase que $\Gamma^*$ es un conjunto completo y consistente de
+!!{formula}s. Entonces definimos
+\[
+\pAssign v(\Gamma^*)(p) = \begin{cases}
+  \True & \text{si $p \in \Gamma^*$}\\
+  \False & \text{si $p \notin \Gamma^*$}
+  \end{cases}
+\]
+\end{defn}
+}
+
+\iftag{FOL}{%
+Comprobaremos ahora que, para todo término cerrado, en efecto, $\Value{t}{M(\Gamma^*)} = t$.
+
+\begin{lem} 
+\ollabel{lem:val-in-termmodel} Sea $\Struct M(\Gamma^*)$ el modelo de
+términos de \olref{defn:termmodel}; para todo término cerrado~$t$, se tiene $\Value{t}{M(\Gamma^*)} = t$.
+\end{lem}
+\begin{proof} 
+ La demostración es por inducción sobre $t$. El caso base, cuando $t$ es
+ !!a{constant}, se sigue directamente de la definición del modelo de
+ términos. Para el paso inductivo, supóngase que $t_1, \ldots, t_n$ son
+ términos cerrados tales que $\Value{t_i}{M(\Gamma^*)} = t_i$ y que $f$ es
+ un !!{function} de $n$ lugares. Entonces
+\begin{align*}
+\Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
+ {M(\Gamma^*)}, 
+\ldots, \Value{t_n}{M(\Gamma^*)}) \\
+&= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
+&= f(t_1,\dots, t_n),
+\end{align*} 
+y, por inducción, esto vale para todo término cerrado~$t$.
+\end{proof}
+}
+
+\iftag{FOL}{%
+\begin{explain}
+  \iftag{prvEx}{!!^a{structure}~$\Struct{M}$ puede hacer verdadera una
+    !!{sentence} existencialmente cuantificada~$\lexists[x][!A(x)]$ sin que
+    exista una instancia~$!A(t)$ que haga verdadera.}{}
+  \iftag{prvAll}{!!^a{structure}~$\Struct{M}$ puede hacer verdaderas todas
+    las instancias~$!A(t)$ de una !!{sentence} universalmente
+    cuantificada~$\lforall[x][!A(x)]$ sin hacer verdadera~$\lforall[x][!A(x)]$.}{} Esto se debe a que, en general, no todo
+  !!{element} de~$\Domain{M}$ es el valor de un término cerrado
+  ($\Struct{M}$ puede no estar cubierta). Esta es la razón por la que la
+  relación de satisfacción se define mediante asignaciones de variables. Sin
+  embargo, para nuestro modelo de términos~$\Struct{M(\Gamma^*)}$ esto no
+  sería necesario, porque sí está cubierto. Este es el contenido del
+  siguiente resultado.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:quant-termmodel}
+Sea $\Struct M(\Gamma^*)$ el modelo de términos de
+\olref{defn:termmodel}, y sea $!A(x)$ una fórmula cuya única variable que puede aparecer libre es $x$.
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ si y solo si
+  $\Sat{M(\Gamma^*)}{!A(t)}$ para al menos un término cerrado~$t$.}{}
+\tagitem{prvAll}{$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ si y solo si
+  $\Sat{M(\Gamma^*)}{!A(t)}$ para todo término cerrado~$t$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{%
+  \iftag{probEx}{Ejercicio.}{Por \olref[syn][ass]{prop:sat-quant},
+    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ si y solo si, para al menos una
+    asignación de variables~$s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Como
+    $\Domain{M(\Gamma^*)}$ consta de los términos cerrados de~$\Lang{L}$,
+    esto ocurre si y solo si existen una asignación~$s$ y un término cerrado~$t$ tales que
+    $s(x) = t$ y $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Por
+    \olref[fol][syn][ext]{prop:ext-formulas},
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si y solo si
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, donde $s(x) = t$. Por
+    \olref[fol][syn][ass]{prop:sentence-sat-true},
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ si y solo si
+    $\Sat{M(\Gamma^*)}{!A(t)}$, pues $!A(t)$ es una oración.}}{}
+\tagitem{prvAll}{%
+  \iftag{probAll}{Ejercicio.}{Por \olref[syn][ass]{prop:sat-quant},
+    $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ si y solo si, para toda
+    asignación de variables $s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Recuérdese
+    que $\Domain{M(\Gamma^*)}$ consta de los términos cerrados de~$\Lang{L}$;
+    por tanto, para todo término cerrado~$t$ existe una asignación de
+    variables~$s$ tal que $s(x) = t$ y, para toda asignación de variables, $s(x)$ es
+    algún término cerrado~$t$. Por
+    \olref[fol][syn][ext]{prop:ext-formulas},
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si y solo si
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, donde $s(x) = t$. Por
+    \olref[fol][syn][ass]{prop:sentence-sat-true},
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ si y solo si
+    $\Sat{M(\Gamma^*)}{!A(t)}$, pues $!A(t)$ es una oración.}}{}
+\end{tagenumerate}
+\end{proof}
+}{}
+
+\tagprob[FOL]{probEx,probAll}
+\begin{prob}
+Complete la demostración de \olref[fol][com][mod]{prop:quant-termmodel}.
+\end{prob}
+\tagendprob
+
+\begin{lem}[Lema de verdad]
+\ollabel{lem:truth} Sea $!A$ una !!{sentence}. \iftag{FOL}{Supóngase además que $!A$ no contiene~$\eq$.}{} Entonces
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si y solo si
+$!A \in \Gamma^*$.
+\end{lem}
+
+\begin{proof}
+Demostramos simultáneamente las dos implicaciones por inducción sobre el número de conectivas y cuantificadores de $!A$.
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}
+  {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$
+    por la definición de satisfacción. Por otra parte, $\lfalse \notin
+    \Gamma^*$ porque $\Gamma^*$ es consistente.}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}
+  {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\ltrue}$
+    por la definición de satisfacción. Por otra parte, $\ltrue \in
+    \Gamma^*$ porque $\Gamma^*$ es consistente y !!{complete}, y
+    $\Gamma^* \Proves \ltrue$.}}{}
+
+\tagitem{FOL}{\indcase{!A}{R(t_1, \dots, t_n)}
+  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ si y solo si
+    $\tuple{t_1, \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$ (por la
+    definición de satisfacción), si y solo si $R(t_1, \dots, t_n) \in
+    \Gamma^*$ (por la construcción de $\Struct M(\Gamma^*)$).}}{
+    \indcase{!A}{p}{$\pSat{v(\Gamma^*)}{p}$ si y solo si
+    $\pAssign v(\Gamma^*)(p) = \True$ (por la definición de satisfacción),
+    si y solo si $p \in \Gamma^*$ (por la construcción de
+    $\pAssign v(\Gamma^*)$).}}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ si y solo
+    si $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ (por
+    la definición de satisfacción). Por la hipótesis de inducción,
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ si y
+    solo si $!B \notin \Gamma^*$. Como $\Gamma^*$ es consistente y
+    !!{complete}, $!B \notin \Gamma^*$ si y solo si $\lnot !B \in
+    \Gamma^*$.}}{}
+
+\tagitem{prvAnd}{%
+\iftag{probAnd}{%
+  \indcase!{!A}{!B \land !C}{}}{%
+  \indcase{!A}{!B \land
+    !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    si y solo si se cumplen a la vez
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ y
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (por la
+    definición de satisfacción), si y solo si $!B \in \Gamma^*$ y $!C \in
+    \Gamma^*$ (por la hipótesis de inducción). Por
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and}, esto ocurre si y solo si
+    $(!B \land !C) \in \Gamma^*$.}}}{}
+
+\tagitem{prvOr}{%
+\iftag{probOr}{%
+  \indcase!{!A}{!B \lor !C}{}}{%
+  \indcase{!A}{!B \lor !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    si y solo si $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$
+    o $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (por la
+    definición de satisfacción), si y solo si $!B \in \Gamma^*$ o $!C \in
+    \Gamma^*$ (por la hipótesis de inducción). Esto ocurre si y solo si
+    $(!B \lor !C) \in \Gamma^*$ (por
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or}).}}}{}
+  
+\tagitem{prvIf}{%
+\iftag{probIf}{%
+  \indcase!{!A}{!B \lif !C}{}}{%
+  \indcase{!A}{!B \lif !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    si y solo si $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$
+    o $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (por la
+    definición de satisfacción), si y solo si $!B \notin \Gamma^*$ o $!C
+    \in \Gamma^*$ (por la hipótesis de inducción). Esto ocurre si y solo si
+    $(!B \lif !C) \in \Gamma^*$ (por
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}).}}}{}
+
+\iftag{FOL}{%
+\tagitem{prvAll}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
+    \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ si y solo
+      si $\Sat{M(\Gamma^*)}{!B(t)}$ para todos los términos cerrados~$t$
+      (\olref{prop:quant-termmodel}). Por la hipótesis de inducción, esto
+      ocurre si y solo si $!B(t) \in \Gamma^*$ para todos los términos cerrados~$t$;
+      por \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
+      solo si $\lforall[x][!B(x)] \in \Gamma^*$.}}}{}
+
+\tagitem{prvEx}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
+    \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ si y solo
+      si $\Sat{M(\Gamma^*)}{!B(t)}$ para al menos un término cerrado~$t$
+      (\olref{prop:quant-termmodel}). Por la hipótesis de inducción, esto
+      ocurre si y solo si $!B(t) \in \Gamma^*$ para al menos un término cerrado~$t$.
+      Por \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
+      solo si $\lexists[x][!B(x)] \in \Gamma^*$.}}}{}
+}{}
+\end{enumerate}
+\end{proof}
+
+
+\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+
+\begin{prob}
+Complete la demostración de \olref[fol][com][mod]{lem:truth}.
+\end{prob}
+
+\tagendprob
+
+\tagprob[notFOL]{probOr,probAnd,probIf}
+
+\begin{prob}
+Complete la demostración de \olref[pl][com][mod]{lem:truth}.
+\end{prob}
+
+\tagendprob
+
+\end{document}

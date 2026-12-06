@@ -1,0 +1,110 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: proofs-about-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{prf}
+\olsection{Demostraciones sobre conjuntos}
+
+\begin{editorial}
+Esta sección ha sido sustituida por \verb|content/methods/proofs| y se ha
+eliminado de este capítulo de manera predeterminada.
+\end{editorial}
+
+\begin{explain}
+Los conjuntos y las notaciones que hemos introducido hasta ahora nos ofrecen
+abreviaturas convenientes para especificar conjuntos y expresar relaciones
+entre ellos. Con frecuencia también será necesario demostrar afirmaciones
+sobre tales relaciones. Si no está familiarizado con las demostraciones
+matemáticas, esto puede resultarle novedoso. Por ello, examinaremos paso a paso
+un ejemplo sencillo. Demostraremos que, para cualesquiera conjuntos $X$ e
+$Y$, siempre se cumple que $X \cap
+(X \cup Y) = X$. ¿Cómo se demuestra una identidad entre conjuntos como esta?
+Recuérdese que los conjuntos están determinados únicamente por sus
+!!{element}s, es decir, que dos conjuntos son idénticos si y solo si tienen
+los mismos !!{element}s. Por tanto, en este caso debemos demostrar que
+(a) todo !!{element} de $X \cap (X \cup
+Y)$ es también !!{element} de $X$ y, recíprocamente, que (b) todo
+!!{element} de $X$ es también !!{element} de $X \cap (X \cup Y)$. En
+otras palabras, mostramos tanto (a) $X \cap (X \cup Y) \subseteq X$ como
+(b) $X \subseteq X \cap (X \cup Y)$.
+
+Una afirmación general como «todo !!{element}~$z$ de $X \cap (X
+\cup Y)$ es también !!{element} de $X$» se demuestra suponiendo primero
+que se da un $z \in X \cap (X \cup Y)$ arbitrario y demostrando, a partir
+de este supuesto, que $z \in X$. Quizá conozca este patrón como «demostración
+condicional general». En esta demostración también tendremos que usar las
+definiciones que intervienen en el supuesto y en la conclusión, por ejemplo,
+en este caso las de «$\cap$» y «$\cup$». Así, el caso (a) se argumentaría
+como sigue:
+
+\begin{quote}
+(a) Primero queremos mostrar que $X \cap (X \cup Y) \subseteq X$, es decir,
+por la definición de $\subseteq$, que, si $z \in X \cap (X \cup Y)$, entonces
+$z \in X$, para todo~$z$. Supongamos, pues, que $z \in X \cap (X \cup
+Y)$. Como $z$ es !!{element} de la intersección de dos conjuntos si y solo
+si es !!{element} de ambos conjuntos, podemos concluir que $z \in X$ y
+también que $z \in X \cup Y$. En particular, $z \in X$, que es lo que
+queríamos demostrar.
+\end{quote}
+
+Esto completa la primera mitad de la demostración. Obsérvese que en el último
+paso hemos usado el hecho de que, si de un supuesto se sigue una conjunción
+($z \in X$ y $z \in X
+\cup Y$), entonces cada miembro de la conjunción se sigue del mismo supuesto.
+Quizá conozca esta regla como «eliminación de la conjunción» o
+$\land$Elim. Demostremos ahora (b):
+
+\begin{quote}
+(b) Demostramos ahora que $X \subseteq X \cap (X \cup Y)$, es decir, por la
+definición de $\subseteq$, que, si $z \in X$, entonces también
+$z \in X \cap
+(X \cup Y)$, para todo~$z$. Supongamos que $z \in X$. Para mostrar que
+$z \in X
+\cap (X \cup Y)$, debemos mostrar (por la definición de «$\cap$») que
+(i) $z \in X$ y también (ii) $z \in X \cup Y$. Aquí, (i) es simplemente
+nuestro supuesto, por lo que no hay nada más que demostrar. Para (ii),
+recuérdese que $z$
+es !!{element} de una unión de conjuntos si y solo si es !!{element} de al
+menos uno de esos conjuntos. Como $z \in X$, y $X \cup Y$ es la unión de
+$X$ e $Y$, este es el caso. Por tanto, $z \in X \cup Y$. Hemos demostrado
+tanto (i) $z \in X$ como (ii) $z \in X \cup Y$; por tanto, por la definición
+de «$\cap$», $z \in X \cap (X \cup Y)$.
+\end{quote}
+
+La explicación ha sido algo prolija, pero ilustra cómo razonamos sobre los
+conjuntos y sus relaciones. Por lo general no somos tan explícitos; en
+particular, puede que no repitamos todas las definiciones. Una demostración de
+nuestro resultado en un texto más avanzado sería mucho más condensada. Podría
+tener un aspecto parecido al siguiente.
+\end{explain}
+
+
+\begin{prop}[Absorción]
+Para todos los conjuntos $X$, $Y$,
+\[
+X \cap (X \cup Y) = X
+\]
+\end{prop}
+
+\begin{proof}
+(a) Supongamos que $z \in X \cap (X \cup Y)$. Entonces $z \in X$, por lo que
+$X \cap (X
+  \cup Y) \subseteq X$.
+
+(b) Supongamos ahora que $z \in X$. Entonces también $z \in X \cup Y$ y, por
+tanto, también $z \in X \cap (X \cup Y)$. Así, $X \subseteq X \cap (X \cup
+  Y)$.
+\end{proof}
+
+\begin{prob}
+Demuestre con detalle que $X \cup (X \cap Y) = X$. A continuación, proporcione
+una demostración abreviada y condensada. (Pista: para la dirección
+$X \cup (X \cap Y) \subseteq X$ necesitará una demostración por casos, también
+conocida como $\lor$Elim.)
+\end{prob}
+
+\end{document}

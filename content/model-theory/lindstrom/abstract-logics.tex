@@ -1,0 +1,147 @@
+% Part: first-order-logic
+% Chapter: lindstrom
+% Section: abstract-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{lin}{alg}
+\olsection{Lógicas abstractas}
+
+\begin{defn}
+Una \emph{lógica abstracta} es un par $\tuple{L, \models_L}$, donde $L$ es
+una función que asigna a cada !!{language}~$\Lang{L}$ un conjunto
+$L(\Lang{L})$ de !!{sentence}s, y $\models_L$ es una relación entre las
+!!{structure}s para el !!{language}~$\Lang{L}$ y los !!{element}s de
+$L(\Lang{L})$. En particular, $\tuple{F, \models}$ es la lógica ordinaria de
+primer orden; es decir, $F$ es la función que asigna al
+!!{language}~$\Lang{L}$ el conjunto de las !!{sentence}s de primer orden
+construidas a partir de los símbolos no lógicos de $\Lang{L}$, y $\models$ es la
+relación de satisfacción de la lógica de primer orden.
+\end{defn}
+
+Obsérvese que seguimos utilizando la misma noción de !!{structure} para un
+!!{language} dado que en la lógica de primer orden, pero no presuponemos que
+las !!{sentence}s se construyan a partir de los símbolos básicos de
+$\Lang{L}$ del modo habitual, ni que la relación $\models_L$ se defina
+recursivamente del mismo modo que para la lógica de primer orden. Así, por
+ejemplo, la definición, al ser completamente general, pretende incluir el
+caso en que las !!{sentence}s de $\tuple{L,\models_L}$ contengan conjunciones
+o disyunciones de longitud infinita, cuantificadores distintos de
+$\lexists$ y $\lforall$ (por ejemplo, «hay infinitos~$x$ tales que \dots»), o
+quizá prefijos de cuantificadores de longitud infinita. Para subrayar que las
+«!!{sentence}s» de $L(\Lang{L})$ no tienen por qué ser !!{sentence}s
+ordinarias de la lógica de primer orden, en este capítulo utilizamos las
+!!{variable}s $!E$, $!F$,~\dots para recorrerlas y reservamos $!A$,
+$!B$,~\dots para las !!{formula}s ordinarias de primer orden.
+
+\begin{defn}
+Sea $\Mod(L){!E}$ la clase $\Setabs{\Struct{M}}{\Struct{M}
+  \models_L !E}$. Si es necesario hacer explícito el !!{language},
+escribimos $\Mod[L](L){!E}$. Dos !!{structure}s $\Struct{M}$ y
+$\Struct{N}$ para $\Lang{L}$ son \emph{elementalmente equivalentes en}
+$\tuple{L, \models_L}$, lo que se escribe
+$\Struct{M} \elemequiv[L] \Struct{N}$, si en ambas son verdaderas las mismas
+!!{sentence}s de $L(\Lang{L})$.
+\end{defn}
+
+\begin{defn}
+Una lógica abstracta $\tuple{L,\models_L}$ para el !!{language} $\Lang{L}$
+es \emph{normal} si satisface las propiedades siguientes:
+\begin{enumerate}
+\item (\emph{Monotonía de $L$}) Para cualesquiera !!{language}s $\Lang{L}$ y
+  $\Lang{L'}$, si $\Lang{L} \subseteq \Lang{L'}$, entonces
+  $L(\Lang{L}) \subseteq L(\Lang{L'})$.
+\item (\emph{Propiedad de expansión}) Para cada $!E \in L(\Lang{L})$ existe
+  un subconjunto \emph{finito} $\Lang{L'}$ de $\Lang{L}$ tal que
+$!E\in L(\Lang{L'})$ y la relación
+  $\Struct{M} \models_L !E$ depende únicamente del reducto de $\Struct{M}$
+  a $\Lang{L'}$; es decir, si $\Struct{M}$ y $\Struct{N}$ tienen el mismo
+  reducto a $\Lang{L'}$, entonces $\Struct{M} \models_L !E$ si y solo si
+  $\Struct{N} \models_L !E$.
+\item (\emph{Propiedad de isomorfismo}) Si $\Struct{M} \models_L !E$ y
+  $\Struct{M} \simeq \Struct{N}$, entonces también
+  $\Struct{N} \models_L !E$.
+\item (\emph{Propiedad de renombramiento}) La relación $\models_L$ se
+  conserva bajo renombramiento: si el !!{language} $\Lang{L}'$ se obtiene de
+  $\Lang{L}$ renombrando biyectivamente los símbolos de predicado, de modo que cada
+  $P$ se sustituya por un símbolo distinto $P'$ de la misma aridad, y cada
+  símbolo de constante $c$ por un símbolo de constante distinto $c'$, entonces,
+  para cada !!{structure}~$\Struct{M}$ y cada !!{sentence}~$!E$,
+  $\Struct{M} \models_L !E$ si y solo si
+  $\Struct{M}' \models_L !E'$, donde $\Struct{M}'$ es la
+  !!{structure} de $\Lang{L}'$ correspondiente a $\Struct{M}$ y
+  $!E' \in L(\Lang{L}')$.
+\item (\emph{Propiedad booleana}) La lógica abstracta
+  $\tuple{L, \models_L}$ está cerrada bajo las conectivas booleanas en el
+  sentido de que, para cada $!E \in L(\Lang{L})$, existe un
+  $!F \in L(\Lang{L})$ tal que $\Struct{M} \models_L !F$ si y solo si
+  $\Struct{M} \not\models_L !E$; y, para cada $!E$ y $!F$, existe un $!G$
+  tal que $\Mod(L){!G} = \Mod(L){!E} \cap \Mod(L){!F}$. De modo análogo para
+  las oraciones atómicas y las demás conectivas.
+\item (\emph{Propiedad de cuantificación}) Para cada símbolo de constante $c$ de
+  $\Lang{L}$ y cada $!E \in L(\Lang{L})$, existe un
+  $!F \in L(\Lang{L'})$, donde $\Lang{L'}=\Lang{L}\setminus\{c\}$, tal que
+  \[
+  \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
+  \Mod[L](L){!E} \text{ para algún } a \in \Domain{M}},
+  \]
+  donde $\Lang{L'} = \Lang{L} \setminus \{c\}$ y $\Expan{M}{a}$ es la
+  expansión de $\Struct{M}$ a $\Lang{L}$ que asigna $a$ a~$c$.
+\item (\emph{Propiedad de relativización}) Dados !!a{sentence}
+  $!E \in L(\Lang{L})$ y símbolos $R$, $c_1$, \dots, $c_n$ que no están en
+  $\Lang{L}$, existe !!a{sentence}
+  $!F \in L(\Lang{L} \cup \{R,c_1,\ldots,c_n\})$ denominada la
+  \emph{relativización} de $!E$ a $\Atom{R}{x, c_1, \dots c_n}$, tal que
+  para cada !!{structure}~$\Struct{M}$ y cada interpretación de los símbolos
+  nuevos para la que el dominio definido a continuación sea no vacío y
+  contenga las interpretaciones de todos los símbolos de constante de
+  $\Lang{L}$:
+  \[
+  \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ si y
+    solo si } \Struct{N} \models_L !E,
+  \]
+  donde $\Struct{N}$ es la subestructura de $\Struct{M}$ con !!{domain}
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\tuple{a, b_1, \dots, b_n} \in X}$
+  (véase \olref[bas][sub]{rem:substructure}), y
+  $\Expan{M}{X, b_1, \ldots, b_n}$ es la expansión de $\Struct{M}$ que
+  interpreta $R$, $c_1$, \dots, $c_n$ mediante $X$, $b_1,$ \dots, $b_n$,
+  respectivamente (con $X \subseteq \Domain{M}^{n+1}$).
+\end{enumerate}
+\end{defn}
+ 
+\begin{defn}
+Dadas dos lógicas abstractas $\tuple{L_1, \models_{L_1}}$ y
+$\tuple{L_2, \models_{L_2}}$, decimos que la segunda es \emph{al menos tan
+  expresiva} como la primera, lo que se escribe
+$\tuple{L_1, \models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$, si para cada
+!!{language} $\Lang{L}$ y cada !!{sentence} $!E \in L_1(\Lang{L})$ existe
+!!a{sentence} $!F \in L_2(\Lang{L})$ tal que
+$\Mod[L](L_1){!E} = \Mod[L](L_2){!F}$. Las lógicas
+$\tuple{L_1, \models_{L_1}}$ y $\tuple{L_2, \models_{L_2}}$ son
+\emph{equivalentes} si
+$\tuple{L_1, \models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$ y
+$\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$.
+\end{defn}
+
+\begin{rem}
+  La lógica de primer orden, es decir, la lógica abstracta
+  $\tuple{F, \models}$, es normal. De hecho, las propiedades anteriores son
+  en su mayoría inmediatas para la lógica de primer orden. Solo señalamos que
+  la propiedad de expansión se reduce a la extensionalidad, y que la
+  relativización de !!a{sentence} $!E$ a
+  $\Atom{R}{x, c_1, \dots, c_n}$ se obtiene sustituyendo recursivamente cada !!{subformula}
+  $\lforall[x][!F]$ por
+  $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$. Asimismo,
+  cada subfórmula $\lexists[x][!F]$ se sustituye por
+  $\lexists[x][(\Atom{R}{x,c_1,\dots,c_n} \land !F)]$, con su matriz
+  ya relativizada. Además, si
+  $\tuple{L, \models_L}$ es normal, entonces
+  $\tuple{F, \models} \leq \tuple{L, \models_{L}}$, como puede
+  demostrarse por inducción sobre las !!{formula}s de primer orden. En
+  consecuencia, sin pérdida de generalidad, podemos suponer que toda
+  !!{sentence} de primer orden pertenece a toda lógica normal.
+\end{rem}
+
+\end{document}

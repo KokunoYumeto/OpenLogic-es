@@ -1,0 +1,357 @@
+% Parte: teoría de la demostración
+% Capítulo: eliminación del corte
+% Sección: ce-largest
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{cut}{inv}[es]
+
+\olsection{Eliminación de los cortes de mayor rango}
+
+La demostración de \olref[seq][inv]{lem:G3c-invert} muestra que si \Log{G3c}
+demuestra la conclusión de una regla lógica (distinta de
+\RightR{\lexists} y \LeftR{\lforall}), también demuestra cada una de
+las premisas de la regla sin aumentar la !!{height} de la
+demostración. Podemos mejorar este resultado y mostrar que también vale para $\Log{G3c} +
+\CutCS$.
+
+Como antes, tomamos como \emph{rango de corte} de una inferencia \CutCS{}
+la profundidad de su !!{formula} de corte.
+
+\begin{lem}\ollabel{lem:inv-G3c-cut}
+Si $\Log{G3c} + \CutCS$ demuestra la conclusión de una regla
+lógica~$R$ distinta de \RightR{\lexists} o \LeftR{\lforall} mediante !!a{proof}~$\pi$, entonces también demuestra cada premisa
+mediante !!{proof}~$\pi'$ (o !!{proof}s~$\pi'$, $\pi''$, según
+la regla tenga una o dos premisas). Además,
+(a)~$\pheight{\pi'}\le\pheight{\pi}$ (y
+$\pheight{\pi''}\le\pheight{\pi}$) y (b)~el número de inferencias
+\CutCS{} no aumenta en~$\pi'$ (ni en $\pi''$), y cada corte
+conservado mantiene el rango que tenía en~$\pi$.
+\end{lem}
+
+\begin{proof}
+Por inspección de las demostraciones de
+\cref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant}. Esa
+demostración se hizo por inducción sobre~$\pheight{\pi}$. En el caso base,
+reemplazamos un axioma por otro axioma. Por tanto, las condiciones (a) y~(b) se
+satisfacen trivialmente. Si la última regla de~$\pi$ era~$R$, sus
+subdemostraciones inmediatas son las !!{proof}s~$\pi_i$ que buscamos, y (a) y~(b) se
+satisfacen ambas: al tomar una subdemostración pueden descartarse cortes,
+pero no se añaden cortes ni se aumenta su rango. En todos los demás casos, aplicamos la hipótesis
+inductiva a las subdemostraciones inmediatas de~$\pi$, es decir, las que
+conducen a la premisa o las premisas de la última inferencia~$R$, y después aplicamos
+esa misma regla $R$ a los resultados. Las condiciones (a) y~(b) valen para
+las subdemostraciones inmediatas de la nueva demostración, y por tanto (a) y~(b) valen
+para toda la demostración. Queda verificar el caso en que la última
+inferencia es~\CutCS. Lo hacemos de nuevo para un solo ejemplo: supongamos que
+$\pi$ es !!a{proof} de la conclusión $!B \land !C, \Gamma \Sequent
+\Delta$ de \LeftR{\land}, y termina en~\CutCS:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, !B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+La hipótesis de inducción se aplica a $\pi_1$ y~$\pi_2$ (que también son
+!!{proof}s de instancias de la conclusión de $\LeftR{\land}$) y
+produce !!{proof}s $\pi_1'$ y~$\pi_2'$ de $!B, !C, \Gamma \fCenter
+\Delta, !A$ y $!A, !B, !C, \Gamma \fCenter \Delta$,
+respectivamente. Las combinamos mediante \CutCS{} para obtener~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Claramente, (a) y~(b) se satisfacen.
+\end{proof}
+
+Obsérvese que esto no funcionaría si usáramos \Cut{} en lugar de \CutCS, pues
+entonces la conclusión de la última !!{proof} tendría dos copias de
+$!B, !C, \Gamma$ en el antecedente y dos copias de $\Delta$ en el
+sucedente. Tendríamos que recurrir a la admisibilidad de la
+contracción, pero la demostración de \olref[seq][inv]{prop:G3c-cont-adm} usa
+el lema de invertibilidad. Estaríamos, pues, razonando en círculo.
+
+Podemos usar \cref{pt:cut:inv:lem:inv-G3c-cut} para dar una demostración
+alternativa de la eliminación del corte. En esta demostración no eliminamos sucesivamente
+las ocurrencias superiores de inferencias \CutCS{}, sino ocurrencias de
+inferencias \CutCS{} de rango máximo. Es decir, comenzamos con !!a{proof}~$\pi$ en
+$\Log{G3c} + \CutCS$ y eliminamos un corte en cualquier lugar de ella (posiblemente
+reemplazándolo por cortes de menor rango)---y seguimos haciéndolo
+hasta que no quede ningún corte. La única condición es que por encima del corte que
+tratamos no aparezca ningún corte del mismo rango o de rango mayor.
+
+\begin{lem}\ollabel{lem:max-cut-red-G3c} Si $\pi$ es !!a{proof} en
+$\Log{G3c}+\CutCS$ que termina en una inferencia~\CutCS{} de rango~$n$ y
+por lo demás solo usa reglas de~$\Log{G3c}$ e inferencias \CutCS{} de
+rango $<n$, entonces existe una demostración~$\pi'$ del mismo secuente final
+en~$\Log{G3c} + \CutCS$ en la que toda inferencia \CutCS{} tiene rango~$<n$.
+\end{lem}
+
+\begin{proof}
+La !!{proof}~$\pi$ termina en:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Distinguimos casos según la forma de~$!A$.
+
+Supongamos que $!A$ es atómica. Obsérvese que, por la condición de que todas las
+inferencias \CutCS{} de~$\pi_1$ y $\pi_2$ deben tener rango $<
+\depth{!A} = 0$, no puede haber inferencias \CutCS{} en~$\pi_1$
+ni en~$\pi_2$. Mostramos que $\Gamma \Sequent \Delta$ tiene una demostración sin cortes
+por inducción sobre $\pheight{\pi_2}$. Si $\pheight{\pi_2} = 0$, entonces $!A,
+\Gamma \Sequent \Delta$ es un axioma. Si $!A$ no es principal, alguna
+fórmula atómica $!C$ es !!a{element} tanto de~$\Gamma$ como de $\Delta$,
+o bien $\lfalse$ pertenece a~$\Gamma$; en ambos casos, $\Gamma
+\Sequent \Delta$ es a su vez un axioma. Si $!A \ident \lfalse$ es principal, el axioma es una instancia de
+\LeftR{\lfalse}; al eliminar de los sucedentes de~$\pi_1$ las ocurrencias
+de~$\lfalse$ de las que desciende la del secuente final, obtenemos una
+demostración sin cortes de $\Gamma \Sequent \Delta$, pues $\lfalse$ nunca
+es principal a la derecha. Si $!A$ es principal en cualquier otro caso, entonces
+$\Delta = \Delta', !A$. En este caso, $\pi_1$ termina en $\Gamma \Sequent
+\Delta', !A, !A$. Obtenemos una demostración sin cortes de $\Gamma \Sequent
+\Delta', !A$ aplicando \olref[seq][inv]{prop:G3c-cont-adm}
+(admisibilidad de la contracción). Si $\pheight{\pi_2} > 0$, termina en una
+regla~$R$. Tomemos una premisa de esa regla: tiene la forma $!A, \Gamma',
+\Pi \Sequent \Delta', \Lambda$, donde $\Pi$ y $\Lambda$ son las
+!!{formula}s activas de~$R$. \olref[seq][adm]{prop:weak-G3c-adm}
+aplicado a~$\pi_1$ y a la subdemostración de $\pi_2$ que termina
+en la premisa considerada produce !!{proof}s de $\Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda, !A$ y $!A, \Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda$, a las que se aplica la hipótesis
+de inducción. Esto nos da !!a{proof} de $\Gamma, \Gamma', \Pi
+\Sequent \Delta, \Delta', \Lambda$ para cada premisa de~$R$. Al aplicar
+$R$ obtenemos $\Gamma, \Gamma \Sequent \Delta, \Delta$, y
+\olref[seq][inv]{prop:G3c-cont-adm} proporciona la demostración sin cortes de
+$\Gamma \Sequent \Delta$.
+
+Si $!A$ no es atómica, distinguimos casos según el !!{main
+operator} de~$!A$. En cada caso, aplicamos \olref{lem:inv-G3c-cut} para
+obtener !!{proof}s de las premisas de las reglas izquierda y derecha en las que
+$!A$ es fórmula principal. Procedemos entonces como en el caso~E de la demostración
+de \olref[top]{lem:cut-adm-G3c}.
+\begin{enumerate}
+  \item $!A \ident \lnot !B$. Las !!{proof}s $\pi_1$ y $\pi_2$ terminan
+  en $\Gamma \Sequent \Delta, \lnot !B$ y $\lnot !B, \Gamma \Sequent
+  \Delta$. Por \olref{lem:inv-G3c-cut}, existen !!{proof}s $\pi_1'$
+  y $\pi_2'$ de $!B, \Gamma \Sequent
+  \Delta$ y $\Gamma \Sequent \Delta, !B$. La !!{proof}~$\pi'$ es:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \lor !C)$. Las !!{proof}s $\pi_1$ y $\pi_2$
+  terminan en $\Gamma \Sequent \Delta, !B \lor !C$ y $!B \lor !C, \Gamma
+  \Sequent \Delta$. Por \olref{lem:inv-G3c-cut} (inversión para
+  \RightR{\lor} aplicada a~$\pi_1$), existe !!a{proof} $\pi_1'$ de
+  $\Gamma \Sequent \Delta, !B, !C$. Por \olref{lem:inv-G3c-cut}
+  (inversión para \LeftR{\lor} aplicada a~$\pi_2$), existe !!a{proof}
+  $\pi_2'$ de $!B, \Gamma \Sequent \Delta$ y !!a{proof} $\pi_2''$ de
+  $!C, \Gamma \Sequent \Delta$. Al aplicar
+  \olref[seq][adm]{prop:weak-G3c-adm} a $\pi_2''$ obtenemos también
+  !!a{proof}~$\pi_2'''$ de $!C, \Gamma \Sequent \Delta, !B$. La
+  !!{proof}~$\pi'$ es:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta, !B, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, \Gamma \fCenter \Delta, !B$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \land !C)$. Ejercicio.
+  \item $!A \ident (!B \lif !C)$. Las !!{proof}s $\pi_1$ y $\pi_2$
+  terminan en $\Gamma \Sequent \Delta, !B \lif !C$ y $!B \lif !C, \Gamma
+  \Sequent \Delta$. Por \olref{lem:inv-G3c-cut} (inversión para
+  \RightR{\lif} aplicada a~$\pi_1$), existe !!a{proof} $\pi_1'$ de
+  $!B, \Gamma \Sequent \Delta, !C$. Por \olref{lem:inv-G3c-cut}
+  (inversión para \LeftR{\lif} aplicada a~$\pi_2$), existe
+  !!a{proof} $\pi_2'$ de $\Gamma \Sequent \Delta, !B$ y !!a{proof}
+  $\pi_2''$ de $!C, \Gamma \Sequent \Delta$. Al aplicar
+  \olref[seq][adm]{prop:weak-G3c-adm} a $\pi_2''$ obtenemos también
+  !!a{proof}~$\pi_2'''$ de $!C, !B, \Gamma \Sequent \Delta$. La
+  !!{proof}~$\pi'$ es:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident \lforall[x][!B(x)]$. Las !!{proof}s $\pi_1$ y
+  $\pi_2$ terminan en $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ y
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Por
+  \olref{lem:inv-G3c-cut}, existe !!a{proof}~$\pi_1'$ de $\Gamma
+  \Sequent \Delta, !B(c)$, eligiendo $c$ nuevo en~$\pi$ y renombrando
+  las variables propias de~$\pi_1'$ para que no aparezcan en ninguno de
+  los términos de instanciación usados en~$\pi_2$.
+
+  Consideremos ahora la !!{proof}~$\pi_2$. Termina en $\lforall[x][!B(x)],
+  \Gamma \Sequent \Delta$. Al avanzar hacia arriba desde el secuente final
+  de~$\pi_2$, marquemos toda ocurrencia de $\lforall[x][!B(x)]$ a la
+  izquierda de un secuente que «conduzca a» la ocurrencia de
+  $\lforall[x][!B(x)]$ en el secuente final de~$\pi_2$, es decir:
+  (a)~Marquemos $\lforall[x][!B(x)]$ en el secuente final de~$\pi_2$. (b)~Si
+  $\lforall[x][!B(x)]$ aparece en el contexto de la conclusión de una
+  regla y está marcada, marquemos una ocurrencia correspondiente en la premisa o las
+  premisas de la regla. (c)~Si $\lforall[x][!B(x)]$ es principal en
+  la conclusión de una regla \LeftR{\lforall} y está marcada, marquemos las
+  ocurrencias activas correspondientes de $\lforall[x][!B(x)]$ y $!B(t)$
+  en la premisa.
+  
+  Consideremos ahora todas estas ocurrencias marcadas de $\lforall[x][!B(x)]$.
+  Ninguna es activa en una regla distinta de \LeftR{\lforall} (solo se
+  marcan las !!{formula}s activas de \LeftR{\lforall}). Eliminemos todas las
+  ocurrencias marcadas de $\lforall[x][!B(x)]$ en $\pi_2$.
+  Si esta es una !!{proof} correcta, las ocurrencias marcadas de
+  $\lforall[x][!B(x)]$ nunca fueron activas; procedían todas directamente de
+  axiomas. La !!{proof} termina en~$\Gamma \Sequent \Delta$ y podemos
+  reemplazar $\pi$ por ella. Hemos eliminado un corte de rango máximo.
+
+  De lo contrario, lo obtenido no es una demostración correcta porque hemos
+  eliminado !!{formula}s $\lforall[x][!B(x)]$ que eran activas en algunas
+  inferencias \LeftR{\lforall}. Las hemos convertido en
+  «inferencias» de la forma
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_t$}
+  \Deduce$!B(t), \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  Reemplacemos cada una de esas «inferencias» superiores por
+  \[
+  \AxiomC{}
+  \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
+  \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B(t)$
+  \AxiomC{}
+  \RightLabel{$\pi_t[\Gamma \Sequent \Delta]$}
+  \Deduce$!B(t), \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \DisplayProof
+  \]
+  y añadamos $\Gamma$ a la izquierda y $\Delta$ a la derecha de cada
+  secuente situado debajo. En cada regla con dos premisas, debilitemos
+  también la otra premisa para que coincidan los contextos compartidos. Repitamos hasta que todas las «inferencias» \LeftR{\lforall}
+  con un $!B(t)$ marcado en la premisa hayan sido reemplazadas por una
+  inferencia \CutCS{} sobre algún~$!B(t)$. El secuente final de la
+  !!{proof} resultante (que ahora sí es una !!{proof} correcta) tiene la forma
+  $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$. Apliquemos la
+  admisibilidad de la contracción (cuya demostración se extiende a
+  $\Log{G3c} + \CutCS$ sin introducir cortes de rango mayor) para
+  convertirla en !!a{proof} de~$\Gamma
+  \Sequent \Delta$ y reemplacemos $\pi$ por ella. Hemos reemplazado un corte
+  sobre $\lforall[x][!B(x)]$ por (posiblemente muchos) cortes sobre $!B(t)$, pero
+  todos ellos son de rango menor. Los cortes que ya aparecieran en $\pi_1$ o
+  $\pi_2$ siguen presentes, pero también son todos de rango menor.
+  \item $!A \ident \lexists[x][!B(x)]$. Es el caso dual del anterior:
+  apliquemos \olref{lem:inv-G3c-cut} a~$\pi_2$, marquemos las ocurrencias
+  de~$\lexists[x][!B(x)]$ en~$\pi_1$ de las que desciende la fórmula de
+  corte y reemplacemos las inferencias \RightR{\lexists} con un
+  $!B(t)$ marcado en la premisa por cortes sobre~$!B(t)$, de rango menor.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Verifique el caso en que $!A \ident (!B \land !C)$ en la demostración de
+\olref{lem:max-cut-red-G3c}. Es decir, muestre que si existe
+!!a{proof}~$\pi$ que termina en 
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+con $\pi_1$ y $\pi_2$ que solo contienen cortes de rango $<\depth{!B
+\land !C}$, entonces existe !!a{proof}~$\pi'$ de $\Gamma \Sequent \Delta$
+que solo contiene cortes de rango $<\depth{!B \land !C}$.
+\end{prob}
+
+% \begin{prob}
+% Verifique el caso en que $!A \ident \lexists[x][!B(x)]$ en la demostración de
+% \olref{lem:inv-G3c-cut}.
+% \end{prob}
+
+
+\olref{lem:max-cut-red-G3c} establece que podemos reemplazar una inferencia
+\CutCS{} de rango máximo en !!a{proof} por inferencias \CutCS{} de
+menor rango. Podemos usar de nuevo este lema para mostrar que podemos eliminar
+cualquier número de inferencias \CutCS{} de !!a{proof} aplicándolo
+sucesivamente a las subdemostraciones superiores que terminan en inferencias máximas~\CutCS.
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-largest}
+Toda !!{proof} $\pi$ en $\Log{G3c} + \CutCS$ puede transformarse en una demostración en~\Log{G3c}.
+\end{thm}
+
+\begin{proof}
+  Primero demostramos que pueden eliminarse todos los cortes de rango máximo en~$\pi$.
+  Sea $d$ el rango máximo de los cortes que aparecen en~$\pi$, y
+  sea $n$ el número de cortes de rango~$d$. La demostración es por inducción
+  sobre~$n$. Si $n=0$, no hay nada que demostrar. Si $n>0$, elijamos un corte
+  superior de rango~$d$, y sea $\pi_1$ la subdemostración que termina en él.
+  Por \olref{lem:max-cut-red-G3c}, existe !!a{proof}~$\pi_1'$ del
+  mismo secuente final con todos los cortes de rango $<d$. Reemplacemos $\pi_1$ por
+  $\pi_1'$ en~$\pi$. El resultado es !!a{proof} que contiene $n-1$ cortes
+  de rango~$d$, y se aplica la hipótesis de inducción.
+
+  El resultado se sigue ahora por inducción sobre~$d$. Si $d=0$, todos los cortes son
+  atómicos y, por el resultado anterior, pueden eliminarse todos. Si $d>0$,
+  el resultado anterior produce una demostración en la que todos los cortes de rango $d$
+  han sido reemplazados por cortes de rango~$<d$. Como $d$ era el rango máximo
+  de los cortes de~$\pi$, tenemos una demostración en la que el rango máximo de los
+  cortes es $<d$, y se aplica la hipótesis de inducción.
+\end{proof}
+
+\end{document}

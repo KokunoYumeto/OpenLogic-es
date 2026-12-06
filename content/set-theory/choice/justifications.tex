@@ -1,0 +1,67 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{justifications}
+\olsection{Consideraciones intrínsecas sobre la elección}
+
+La cuestión más general, entonces, es si el buen orden, la elección o,
+en efecto, la comparabilidad de todos los conjuntos con respecto a su
+tamaño---no importa cuál de estos principios---puede justificarse.
+
+He aquí un intento de justificación \emph{intrínseca}. En
+\olref[z][story]{sec} introdujimos varios principios sobre la jerarquía. Vale
+la pena reiterar uno de ellos:
+\begin{enumerate}
+	\item[] \stagesacc. Para cualquier etapa $S$, y para cualesquiera conjuntos
+	formados \emph{antes} de la etapa $S$: en la etapa $S$ se forma un conjunto
+	cuyos miembros son exactamente esos conjuntos. No se forma nada más en la
+	etapa~$S$.
+\end{enumerate}
+De hecho, muchos autores han sugerido que el axioma de elección puede
+justificarse mediante este principio (o algo semejante). Expondremos
+brevemente esa propuesta.
+
+Comenzaremos con un pequeño resultado sencillo, que ofrece \emph{otro más} de
+los equivalentes de la elección:
+
+\begin{thm}[en $\ZF$]\ollabel{choiceset}
+La elección equivale al siguiente principio. Si los !!{element}s de $A$ son
+disjuntos y no vacíos, entonces existe algún $C$ tal que $C
+\cap x$ es un
+conjunto unitario para todo $x \in A$. (Llamamos a tal $C$ un {conjunto de
+elección} para $A$).
+\end{thm}
+
+La demostración de este resultado es directa, y la dejamos como ejercicio para
+el lector.
+
+\begin{prob}
+Demuestre \olref[sth][choice][justifications]{choiceset}. Si encuentra
+dificultades, puede consultar una demostración en
+\cite[pp.~242--3]{Potter2004}.
+\end{prob}
+
+El punto esencial es que la intersección de un conjunto de elección para $A$ con
+$\bigcup A$ es la imagen de una función de elección para $A$. Así pues, para justificar la
+elección, podemos intentar simplemente justificar su formulación equivalente
+en términos de la existencia de conjuntos de elección. Y eso es exactamente lo
+que intentaremos hacer ahora.
+
+Sean disjuntos y no vacíos los !!{element}s de $A$. Por \stageshier{}
+(véase \olref[z][story]{sec}), $A$ se forma en alguna etapa~$S$. Obsérvese que
+todos los !!{element}s de $\bigcup A$ están disponibles antes de la etapa $S$.
+Ahora, por \stagesacc{}, para \emph{cualesquiera} conjuntos formados antes
+de~$S$, se forma un conjunto cuyos miembros son exactamente esos conjuntos.
+Dicho de otro modo: toda colección \emph{posible} de conjuntos disponibles con
+anterioridad existirá en~$S$. Pero sin duda es \emph{posible} seleccionar
+objetos que podrían formar un conjunto de elección para~$A$; se trata
+simplemente de algún subconjunto muy específico de $\bigcup A$. Por tanto,
+existe algún conjunto de elección de esa clase, como se requería.
+
+Bien, este es un intento \emph{muy} breve de ofrecer una justificación de la
+elección por razones intrínsecas. Pero, para desarrollar más esta idea, conviene
+leer la elegante exposición que Potter hace de ella
+(\citeyear[\S14.8]{Potter2004}).
+
+\end{document}

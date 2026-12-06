@@ -1,0 +1,145 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{tab}{rul}
+
+\olsection{Reglas para la lógica intuicionista}
+
+Las reglas para las conectivas $\land$ y $\lor$ son las mismas que para los
+!!{tableau}s proposicionales signados ordinarios, salvo que se añaden prefijos.
+En cada caso, la regla aplicada a una !!{formula} signada
+$\sFmla{S}{!A}[\sigma]$ produce nuevas !!{formula}s que también llevan el
+prefijo~$\sigma$. Esto debería resultar intuitivamente claro: por ejemplo, si
+$!A \land !B$ es verdadera en (un mundo nombrado por)~$\sigma$, entonces $!A$ y
+$!B$ son verdaderas en~$\sigma$ y, por monotonía, también en los mundos
+accesibles desde él. Las reglas para
+$\land$ y $\lor$ se reúnen en \olref{tab:prop-rules}.
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{Reglas de !!{tableau} con prefijos para $\land$ y $\lor$}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+La condición de cierre es semejante a la de los !!{tableau}s ordinarios, aunque
+se exige que coincidan no solo las !!{formula}s, sino también los prefijos. De
+hecho, puede admitirse una condición algo más liberal: como en los modelos
+intuicionistas las !!{formula}s, una vez verdaderas, siguen siéndolo, es
+imposible que $!A$ sea verdadera en~$\sigma$ pero falsa en algún prefijo
+accesible~$\sigma.{*}$. Por tanto, una rama está cerrada si contiene tanto
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{como}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+para algún prefijo $\sigma$ y alguna !!{formula}~$!A$. Obsérvese que, si se
+invierten los signos, es decir, si contiene
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{y}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+este par de fórmulas solo cierra la rama si $*$ es la secuencia vacía.
+
+Además, una rama está cerrada si contiene~$\sFmla{\True}{\bot}[\sigma]$.
+
+Las reglas para establecer los supuestos son también las mismas que para los
+!!{tableau}s ordinarios, salvo que para los supuestos se utiliza siempre el
+prefijo~$1$. (No importa qué prefijo se utilice, siempre que sea el mismo para
+todos los supuestos.) Así, por ejemplo, se dice que
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+si y solo si existe un tableau cerrado para los supuestos
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+Para el condicional~$\lif$, las reglas difieren de las de los casos clásico y
+modal. La regla $\TRule{\True}{\lif}$ extiende una rama que contiene
+$\sFmla{\True}{!A \lif !B}[\sigma]$ mediante
+$\sFmla{\False}{!A}[\sigma.{*}]$ y $\sFmla{\True}{!B}[\sigma.{*}]$ en dos ramas
+distintas. Solo puede aplicarse para un prefijo~$\sigma.{*}$ que \emph{ya}
+aparezca en la rama en la que se aplica. Se denominará ``usado'' a tal prefijo
+(en la rama). (Como $\sigma.{*}$ incluye el propio $\sigma$, la regla siempre
+puede aplicarse añadiendo las fórmulas signadas con prefijo
+$\sFmla{\False}{!A}[\sigma]$ y $\sFmla{\True}{!B}[\sigma]$ en ramas separadas.)
+
+La regla $\TRule{\False}{\lif}$ extiende una rama que contiene
+$\sFmla{\False}{!A \lif !B}[\sigma]$ añadiendo tanto
+$\sFmla{\True}{!A}[\sigma.n]$ como $\sFmla{\False}{!B}[\sigma.n]$ en la misma
+rama, donde $\sigma.n$ es un prefijo nuevo en ella. 
+
+Las reglas para $\lnot$ se definen de manera análoga (utilizando la definición
+de $\lnot !A$ como $!A \lif \lfalse$).
+
+Las reglas se presentan en \olref{tab:rules-lif-lnot}.
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ está usado} & \text{$\sigma.n$ es nuevo}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ está usado} & \text{$\sigma.n$ es nuevo}\\
+    \hline
+  \end{array}\]
+  \caption{Reglas de !!{tableau} con prefijos para $\lnot$ y $\lif$}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

@@ -1,0 +1,58 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: filtrations-def
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{fil}{fil}
+
+\olsection{Filtraciones}
+
+En lugar de definir ``la'' filtración de $\mModel{M}$ respecto de $\Gamma$, definimos cuándo un modelo~$\mModel{M^*}$ cuenta como una filtración de~$\mModel{M}$. Todas las filtraciones tienen el mismo conjunto de mundos~$W^*$ y la misma valuación~$V^*$, pero pueden tener distintas relaciones de accesibilidad~$R^*$. Para contar como filtración, $R^*$ debe cumplir una serie de condiciones. Estas condiciones son precisamente las que necesitaremos para probar el resultado principal, a saber, que $\mSat{M}{!A}[w]$ si y solo si $\mSat{M^*}{!A}[{[w]}]$, siempre que $!A \in
+\Gamma$.
+
+\begin{defn}\ollabel{defn:filtration} Sea $\Gamma$ cerrado bajo subfórmulas y sea $\mModel{M} = \tuple{W,
+    R, V}$. Una \emph{filtración de $\mModel{M}$ respecto de $\Gamma$} es cualquier modelo $\mModel{M^*} = \tuple{W^*,R^*,V^*}$, donde: \begin{enumerate} \item $W^* = \Setabs{[w]}{w \in W}$;   \item \ollabel{defn:filtration-R}%
+ Para cualquier $u,v \in W$: \begin{enumerate} \item \ollabel{defn:filtration-R1}%
+ Si $Ruv$, entonces $R^*[u][v]$;     \tagitem{prvBox}{\ollabel{defn:filtration-R2}%
+ Si $R^*[u][v]$ entonces para cualquier $\Box !A \in \Gamma$, si $\mSat{M}{\Box!A}[u]$ entonces $\mSat{M}{!A}[v]$}{};     \tagitem{prvDiamond}{\ollabel{defn:filtration-R3}%
+ Si $R^*[u][v]$ entonces para cualquier $\Diamond !A \in \Gamma$, si $\mSat{M}{!A}[v]$ entonces $\mSat{M}{\Diamond!A}[u]$.}{} \end{enumerate} \item $V^*(p) = \Setabs{[u]}{u \in V(p)}$.   \end{enumerate} \end{defn}
+
+Vale la pena pensar en qué es $V^*(p)$: el conjunto que consta de las clases de equivalencia~$[w]$ de todos los mundos~$w$ donde $p$ es verdadero en~$\mModel{M}$. Por un lado, si $w \in V(p)$, entonces $[w] \in
+V^*(p)$ según esa definición. Sin embargo, no es necesariamente el caso que si $[w] \in V^*(p)$, entonces $w \in V(p)$. Si $[w] \in V^*(p)$ solo tenemos la garantía de que $[w] = [u]$ para \emph{algún}~$u \in V(p)$. Por supuesto, $[w] = [u]$ significa que $w \equiv u$.  Entonces, cuando $[w] \in
+V^*(p)$ podemos (solo) concluir que $w \equiv u$ para algún $u \in
+V(p)$.
+
+\begin{thm}\ollabel{thm:filtrations} Si $\mModel{M^*}$ es una filtración de $\mModel{M}$ respecto de $\Gamma$, entonces para cada $!A \in \Gamma$ y $w \in W$, tenemos $\mSat{M}{!A}[w]$ si y solo si $\mSat{M^*}{!A}[{[w]}]$. \end{thm}
+
+\begin{proof} Por inducción sobre $!A$, aprovechando que $\Gamma$ está cerrado bajo subfórmulas. Dado que $!A \in \Gamma$ y $\Gamma$ está cerrado bajo !!{subformula}s, todas las !!{subformula}s de~$!A$ también están $\in
+  \Gamma$. Por tanto, en cada paso inductivo la hipótesis de inducción se aplica a las !!{subformula}s de~$!A$.   \begin{enumerate} \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Ni $\mSat{M}{\indfrm}[w]$ ni $\mSat{M^*}{\indfrm}[{[w]}]$.}}{} \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Tanto $\mSat{M}{\indfrm}[w]$ como $\mSat{M^*}{\indfrm}[{[w]}]$.}}{} \item \indcase{!A}{p}{La dirección de izquierda a derecha es inmediata, pues $\mSat{M}{\indfrm}[w]$ solo si $w \in V(p)$, lo que implica $[w]
+      \in V^*(p)$, es decir, $\mSat{M^*}{\indfrm}[{[w]}]$. Por el contrario, supongamos $\mSat{M^*}{\indfrm}[{[w]}]$, es decir, $[w] \in
+      V^*(p)$. Entonces, para algún $v \in V(p)$, $w \equiv v$. Por supuesto, también $\mSat{M}{p}[v]$. Dado que $w \equiv v$, $w$ y $v$ hacen verdaderas las mismas !!{formula}s de~$\Gamma$. Puesto que, por hipótesis, $p
+      \in \Gamma$ y $\mSat{M}{p}[v]$, $\mSat{M}{\indfrm}[w]$.}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{\iftag{probNot}{Ejercicio.}{$\mSat{M}{\indfrm}[w]$ si y solo si $\mSat/{M}{!B}[w]$. Por hipótesis de inducción, $\mSat/{M}{!B}[w]$ si y solo si $\mSat/{M^*}{!B}[{[w]}]$.  Finalmente, $\mSat/{M^*}{!B}[{[w]}]$ si y solo si $\mSat{M^*}{\indfrm}[{[w]}]$.}}}{} \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{\iftag{probAnd}{Ejercicio.}{$\mSat{M}{\indfrm}[w]$ si y solo si $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$. Por hipótesis de inducción, $\mSat{M}{!B}[w]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$, y $\mSat{M}{!C}[w]$ si y solo si $\mSat{M^*}{!C}[{[w]}]$. Y $\mSat{M^*}{\indfrm}[{[w]}]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$ y $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{\iftag{probOr}{Ejercicio.}{$\mSat{M}{\indfrm}[w]$ si y solo si $\mSat{M}{!B}[w]$ o $\mSat{M}{!C}[w]$. Por hipótesis de inducción, $\mSat{M}{!B}[w]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$, y $\mSat{M}{!C}[w]$ si y solo si $\mSat{M^*}{!C}[{[w]}]$. Y $\mSat{M^*}{\indfrm}[{[w]}]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$ o $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{\iftag{probIf}{Ejercicio.}{$\mSat{M}{\indfrm}[w]$ si y solo si $\mSat/{M}{!B}[w]$ o $\mSat{M}{!C}[w]$. Por hipótesis de inducción, $\mSat{M}{!B}[w]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$, y $\mSat{M}{!C}[w]$ si y solo si $\mSat{M^*}{!C}[{[w]}]$. Y $\mSat{M^*}{\indfrm}[{[w]}]$ si y solo si $\mSat/{M^*}{!B}[{[w]}]$ o $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{\iftag{probIff}{Ejercicio.}{$\mSat{M}{\indfrm}[w]$ si y solo si $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$, o $\mSat/{M}{!B}[w]$ y $\mSat/{M}{!C}[w]$. Por hipótesis de inducción, $\mSat{M}{!B}[w]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$, y $\mSat{M}{!C}[w]$ si y solo si $\mSat{M^*}{!C}[{[w]}]$. Y $\mSat{M^*}{\indfrm}[{[w]}]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$ y $\mSat{M^*}{!C}[{[w]}]$, o $\mSat/{M^*}{!B}[{[w]}]$ y $\mSat/{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{\iftag{probBox}{Ejercicio.}{Supongamos $\mSat{M}{\indfrm}[w]$; para mostrar que $\mSat{M^*}{\indfrm}[{[w]}]$, sea $v$ tal que $R^*[w][v]$. De \olref{defn:filtration}\olref{defn:filtration-R2}, tenemos que $\mSat{M}{!B}[v]$, y por hipótesis de inducción $\mSat{M^*}{!B}[{[v]}]$. Dado que $v$ era arbitrario, sigue $\mSat{M^*}{\indfrm}[{[w]}]$.
+
+          Por el contrario, supongamos $\mSat{M^*}{\indfrm}[{[w]}]$ y sea $v$ arbitrario tal que $Rwv$. De \olref{defn:filtration}\olref{defn:filtration-R1}, tenemos $R^*[w][v]$, por lo que $\mSat{M^*}{!B}[{[v]}]$; por hipótesis de inducción $\mSat{M}{!B}[v]$, y dado que $v$ era arbitrario, $\mSat{M}{\indfrm}[w]$.}}}{} \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{\iftag{probDiamond}{Ejercicio.}{Supongamos $\mSat{M}{\indfrm}[w]$. Entonces, para algún $v \in W$, $Rwv$ y $\mSat{M}{!B}[v]$.  Por hipótesis de inducción $\mSat{M^*}{!B}[{[v]}]$, y por \olref{defn:filtration}\olref{defn:filtration-R1}, tenemos $R^*[w][v]$. Por tanto, $\mSat{M^*}{\indfrm}[{[w]}]$.
+
+          Supongamos ahora $\mSat{M^*}{\indfrm}[{[w]}]$. Entonces, para algún $[v]
+          \in W^*$ con $R^*[w][v]$, $\mSat{M^*}{!B}[{[v]}]$.  Por hipótesis de inducción $\mSat{M}{!B}[v]$.  Por \olref{defn:filtration}\olref{defn:filtration-R3}, tenemos $\mSat{M}{\indfrm}[w]$.}}}{} \end{enumerate} \end{proof}
+
+\begin{prob} Complete la demostración de \olref[nml][fil][fil]{thm:filtrations}. \end{prob}
+
+Lo que vale para la verdad en los mundos de un modelo también vale para la verdad en un modelo y para la validez en una clase de modelos.
+
+\begin{cor} Sea $\Gamma$ cerrado bajo subfórmulas. Entonces: \begin{enumerate} \item Si $\mModel{M^*}$ es una filtración de $\mModel{M}$ respecto de $\Gamma$, entonces para cualquier $!A \in \Gamma$: $\mSat{M}{!A}$ si y solo si $\mSat{M^*}{!A}$.   \item Si $\mClass{C}$ es una clase de modelos y $\Gamma(\mClass{C})$ es la clase de $\Gamma$-filtraciones de modelos en $\mClass{C}$, entonces cualquier !!{formula}~$!A \in \Gamma$ es válida en $\mClass{C}$ si y solo si es válida en $\Gamma(\mClass{C})$.   \end{enumerate} \end{cor}
+
+
+
+\end{document}

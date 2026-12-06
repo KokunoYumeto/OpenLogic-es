@@ -1,0 +1,44 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: computable-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{cps}
+\olsection{Conjuntos computables}
+
+Podemos extender la noción de computabilidad de las funciones computables
+a los conjuntos computables:
+
+\begin{defn}
+  Sea $S$ un conjunto de números naturales. Entonces $S$ es
+  \emph{computable} si y solo si lo es su función
+  característica~$\Char{S}$. En otras palabras, $S$~es computable si y
+  solo si la función
+\[
+\Char{S}(x) =
+\begin{cases}
+1 & \text{si $x \in S$} \\
+0 & \text{en caso contrario}
+\end{cases}
+\]
+es computable. Del mismo modo, una relación $R(x_0, \dots, x_{k-1})$ es
+computable si y solo si lo es su función característica.
+
+Los conjuntos y relaciones computables también se denominan
+\emph{decidibles}.
+\end{defn}
+
+\begin{explain}
+Obsérvese que ahora tenemos varias nociones de computabilidad: para
+funciones parciales, para funciones y para conjuntos. ¡No deben
+confundirse!{} \iftag{TMs}{La máquina de Turing que computa una función
+  parcial devuelve la salida de la función para los valores de entrada en
+  los que la función está definida; la máquina de Turing que computa un
+  conjunto devuelve $1$ o~$0$, después de decidir si el valor de entrada
+  pertenece o no al conjunto.}{}
+\end{explain}
+
+\end{document}

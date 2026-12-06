@@ -1,0 +1,250 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: fixed-point-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{fix}
+\olsection{El teorema del punto fijo}
+
+Consideremos de nuevo el problema de la parada. Como notación temporal,
+escribamos $\gn{\cfind{x}(y)}$ en lugar de $\tuple{x, y}$; puede pensarse
+que esto representa un «nombre» del valor $\cfind{x}(y)$. Con esta
+notación, podemos reformular una de nuestras demostraciones de que el
+problema de la parada es indecidible.
+
+Pregunta: ¿existe una función computable $h$ con la propiedad siguiente?
+Para todos $x$ e $y$,
+\[
+h(\gn{\cfind{x}(y)}) =
+\begin{cases}
+1 & \text{si $\cfind{x}(y) \fdefined$} \\
+0 & \text{en caso contrario.}
+\end{cases}
+\]
+
+Respuesta: no; en caso contrario, la función parcial
+\[
+g(x) \simeq
+\begin{cases}
+0 & \text{si $h(\gn{\cfind{x}(x)}) = 0$} \\
+\text{sin definir} & \text{en caso contrario}
+\end{cases}
+\]
+sería computable parcial y, por tanto, tendría algún índice~$e$. Pero entonces
+tendríamos
+\[
+\cfind{e}(e) \simeq
+\begin{cases}
+0 & \text{si $h(\gn{\cfind{e}(e)}) = 0$} \\
+\text{sin definir} & \text{en caso contrario,}
+\end{cases}
+\]
+en cuyo caso $\cfind{e}(e)$ estaría definida si y solo si no lo estuviera,
+una contradicción.
+
+Examinemos ahora la ecuación que contiene $\cfind{e}$. En cierto sentido,
+hay en ella un caso de autorreferencia: hemos dispuesto que el valor de
+$\cfind{e}(e)$ dependa, de cierto modo, de $\gn{\cfind{e}(e)}$. El teorema
+del punto fijo dice que, en general, {\em podemos} hacer esto, no solo con
+el fin de demostrar contradicciones.
+
+El \olref{lem:fixed-equiv} proporciona dos maneras equivalentes de enunciar
+el teorema del punto fijo. Desde el punto de vista lógico, la equivalencia
+de los enunciados se sigue de que ambos son verdaderos; pero lo que
+queremos decir realmente es que cada uno se sigue directamente del otro,
+de modo que pueden tomarse como enunciados alternativos del mismo teorema.
+
+\begin{lem}
+\ollabel{lem:fixed-equiv}
+Los enunciados siguientes son equivalentes:
+\begin{enumerate}
+\item Para toda función computable parcial $g(x,y)$, existe un índice~$e$
+  tal que, para todo~$y$,
+\[
+\cfind{e}(y) \simeq g(e,y).
+\]
+\item Para toda función computable~$f(x)$, existe un índice~$e$ tal que,
+  para todo~$y$,
+\[
+\cfind{e}(y) \simeq \cfind{f(e)}(y).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+$(1) \Rightarrow (2)$: Dada $f$, defínase $g$ mediante $g(x,y) \simeq
+\fn{Un}(f(x),y)$. Úsese (1) para obtener un índice~$e$ tal que, para
+todo~$y$,
+\begin{align*}
+\cfind{e}(y) & \simeq \fn{Un}(f(e),y) \\
+& \simeq \cfind{f(e)}(y).
+\end{align*}
+
+$(2) \Rightarrow (1)$: Dada $g$, úsese el teorema $s$-$m$-$n$ para obtener
+$f$ tal que, para todos $x$ e~$y$, $\cfind{f(x)}(y) \simeq g(x,y)$.
+Úsese (2) para obtener un índice~$e$ tal que
+\begin{align*}
+\cfind{e}(y) & \simeq \cfind{f(e)}(y) \\
+& \simeq g(e,y).
+\end{align*}
+Esto concluye la demostración.
+\end{proof}
+
+\begin{explain}
+Antes de demostrar que el enunciado (1) es verdadero (y, por tanto, que
+(2) también lo es), considérese lo extraño que resulta. Piénsese en $e$
+como un programa informático; el enunciado (1) dice que, dada cualquier
+función computable parcial $g(x,y)$, se puede encontrar un programa
+informático $e$ que compute $g_e(y) \simeq g(e,y)$. En otras palabras, se
+puede encontrar un programa informático que compute una función que hace
+referencia al propio programa.
+\end{explain}
+
+\begin{thm}
+Los dos enunciados de \olref{lem:fixed-equiv} son verdaderos. En concreto,
+para toda función computable parcial $g(x,y)$, existe un índice~$e$ tal
+que, para todo~$y$,
+\[
+\cfind{e}(y) \simeq g(e,y).
+\]
+\end{thm}
+
+\begin{proof}
+Los ingredientes ya están implícitos en la discusión anterior del
+problema de la parada. Sea $\fn{diag}(x)$ una función computable que, para
+cada $x$, devuelve un índice de la función $f_x(y) \simeq
+\cfind{x}[2](x,y)$, es decir,
+\[
+\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}[2](x,y).
+\]
+Piénsese en $\fn{diag}$ como una función que transforma un programa para
+una función binaria en un programa para una función unaria, obtenido
+fijando el programa original como primer argumento. La función
+$\fn{diag}$ puede definirse formalmente como sigue: defínase primero $s$
+mediante
+\[
+s(x,y) \simeq \fn{Un}^2(x,x,y),
+\]
+donde $\fn{Un}^2$ es una función ternaria que es universal para las
+funciones computables parciales binarias. Entonces, por el teorema
+$s$-$m$-$n$, podemos encontrar una función recursiva primitiva $\fn{diag}$
+que satisface
+\[
+\cfind{\fn{diag}(x)}(y) \simeq s(x,y).
+\]
+
+Defínase ahora la función $l$ mediante
+\[
+l(x,y) \simeq g(\fn{diag}(x),y).
+\]
+y sea $\gn{l}$ un índice de $l$. Por último, sea $e =
+\fn{diag}(\gn{l})$. Entonces, para todo $y$, tenemos
+\begin{align*}
+\cfind{e}(y) & \simeq \cfind{\fn{diag}(\gn{l})}(y) \\
+& \simeq \cfind{\gn{l}}[2](\gn{l}, y) \\
+& \simeq l(\gn{l}, y) \\
+& \simeq g(\fn{diag}(\gn{l}),y) \\
+& \simeq g(e, y),
+\end{align*}
+como se quería demostrar.
+\end{proof}
+
+\begin{explain}
+¿Qué está ocurriendo? Supóngase que se recibe la tarea de escribir un
+programa informático que se imprima a sí mismo. Supóngase además, sin
+embargo, que se trabaja con un lenguaje de programación provisto de una
+biblioteca rica y extraña de funciones sobre cadenas. En particular,
+supóngase que el lenguaje de programación tiene una función $\fn{diag}$
+que funciona como sigue: dada una cadena de entrada~$s$, $\fn{diag}$
+localiza cada aparición del símbolo `x' en~$s$ y la sustituye por una
+versión entre comillas de la cadena original. Por ejemplo, dada como
+entrada la cadena
+\begin{quote}
+\begin{verbatim}
+hello x world
+\end{verbatim}
+\end{quote}
+la función devuelve como salida
+\begin{quote}
+\begin{verbatim}
+hello 'hello x world' world
+\end{verbatim}
+\end{quote}
+En tal caso, es fácil escribir el programa deseado; puede comprobarse que
+\begin{quote}
+\begin{verbatim}
+print(diag('print(diag(x))'))
+\end{verbatim}
+\end{quote}
+cumple la tarea. Para lenguajes de programación más habituales, como C++ y
+Java, la misma idea (con una implementación más compleja) sigue funcionando.
+
+Solo faltan un par de pasos para llegar a la demostración del teorema del
+punto fijo. Supóngase que una variante de la función de impresión
+$\fn{print}(x,y)$ acepta una cadena $x$ y otro argumento numérico $y$, e
+imprime la cadena $x$ repetidamente, $y$ veces. Entonces el «programa»
+\begin{quote}
+\begin{verbatim}
+getinput(y); print(diag('getinput(y); print(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}
+se imprime a sí mismo $y$ veces para la entrada $y$. Al sustituir el
+esqueleto $\fn{getinput}$---$\fn{print}$---$\fn{diag}$ por una función
+arbitraria $g(x,y)$, se obtiene
+\begin{quote}
+\begin{verbatim}
+g(diag('g(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}
+que es un programa que, para la entrada $y$, ejecuta $g$ sobre el propio
+programa e $y$. Si se interpreta «poner entre comillas» como «usar un
+índice de», se obtiene la demostración anterior.
+
+Por ahora, puede pensarse en la demostración como un artificio formal
+o magia negra. Pero debería ser posible reconstruir los detalles del
+argumento anterior. Cuando demostremos los teoremas de incompletitud (y el
+«teorema del punto fijo» relacionado), examinaremos otras maneras de
+comprender por qué funciona.
+\end{explain}
+
+\begin{tagblock}{lambda}
+\begin{digress}
+La misma idea puede usarse para obtener un combinador de «punto fijo».
+Supóngase que se tiene un término lambda $g$ y se quiere otro término $k$
+con la propiedad de que $k$ sea $\beta$-equivalente a $gk$. Defínanse los
+términos
+\[
+\fn{diag}(x) = xx
+\]
+y
+\[
+l(x) = g(\fn{diag}(x))
+\]
+usando nuestras convenciones notacionales y eligiendo $x$ de modo que
+no aparezca libre en $g$; en otras palabras, $l$ es el término
+$\lambd[x][g(xx)]$. Sea $k$ el término $ll$. Entonces tenemos
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+Si se toma
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+entonces $Yg$ y $g(Yg)$ se reducen a un término común; por tanto,
+$Yg \equiv_\beta g(Yg)$. Esto se conoce como «combinador de Curry». Si en
+su lugar se toma
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+entonces, de hecho, $Yg$ se reduce a $g(Yg)$, lo que constituye una
+afirmación más fuerte. Esta última versión de $Y$ se conoce como
+«combinador de Turing».
+\end{digress}
+\end{tagblock}
+
+\end{document}

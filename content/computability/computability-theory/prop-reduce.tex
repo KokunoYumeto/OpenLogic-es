@@ -1,0 +1,105 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: prop-reduce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{ppr}
+\olsection{Propiedades de la reducibilidad}
+
+Escribimos $A \leq_m B$ si $A$ se reduce a~$B$, y esta notación sugiere
+que, si $A \leq_m B$, entonces $A$ «no es más difícil que»~$B$ y $B$ es
+«tan difícil como»~$A$ o más, y que $\le_m$, como el orden $\le$ habitual
+de los números, ordena conjuntos (o problemas de decisión) según su
+complejidad. Las dos proposiciones siguientes respaldan esta intuición. La
+primera dice que $\le_m$ es transitiva.
+
+\begin{prop}
+\ollabel{prop:trans-red}
+Si $A \leq_m B$ y $B \leq_m C$, entonces $A \leq_m C$.
+\end{prop}
+
+\begin{proof}
+Componer una reducción de $A$ a~$B$ con una reducción de $B$ a $C$
+produce una reducción de $A$ a~$C$.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref{prop:trans-red} probando que, si $f$ y~$g$ son,
+respectivamente, reducciones muchos a uno de $A$ a~$B$ y de $B$ a~$C$,
+entonces $\comp{f}{g}$ es una reducción muchos a uno de $A$ a~$C$.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:reduce}
+Sean $A$ y $B$ conjuntos cualesquiera, y supóngase que $A \leq_m B$.
+\begin{enumerate}
+\item Si $B$ es computablemente enumerable, también lo es~$A$.
+\item Si $B$ es computable, también lo es~$A$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Sea $f$ una reducción muchos a uno de $A$ a~$B$. Para la primera
+afirmación, basta comprobar que, si $B$ es el dominio de una función
+computable parcial~$g$, entonces $A$ es el dominio de~$\comp{f}{g}$:
+\begin{align*}
+x \in A & \text{ si y solo si } f(x) \in B \\
+& \text{ si y solo si }  g(f(x)) \fdefined.
+\end{align*}
+
+Para la segunda afirmación, recuérdese que, si $B$~es computable, entonces
+$B$ y~$\Complement{B}$ son computablemente enumerables
+(\olref[cmp]{thm:ce-comp}). No es difícil comprobar que $f$~también es una
+reducción muchos a uno de $\Complement{A}$ a $\Complement{B}$, de modo que,
+por la primera parte de esta demostración, $A$ y~$\Complement{A}$ son
+!!{computably enumerable}s. Así, $A$ también es computable por
+\olref[cmp]{thm:ce-comp}. (Otra posibilidad es comprobar que $\Char{A} =
+\comp{f}{\Char{B}}$; por tanto, si $\Char{B}$ es computable, también lo es
+~$\Char{A}$.)
+\end{proof}
+
+\begin{prob}
+Supóngase que $f$ es una reducción muchos a uno de $A$ a~$B$. Demuestre
+que $f$ también es una reducción muchos a uno de $\Complement{A}$ a
+$\Complement{B}$.
+\end{prob}
+
+\begin{prob}
+Demuestre que, si $f$ es una reducción muchos a uno de $A$ a~$B$, entonces
+$\Char{A} = \comp{f}{\Char{B}}$.
+\end{prob}
+
+\begin{digress}
+Una noción más general de reducibilidad llamada \emph{reducibilidad de
+Turing} resulta útil en otros contextos, especialmente para demostrar
+resultados de indecidibilidad. Obsérvese que, por
+\olref[cmp]{cor:comp-k}, el complemento de~$K_0$ no es reducible a~$K_0$,
+pues no es computablemente enumerable. Pero, intuitivamente, si se
+conocieran las respuestas a preguntas sobre $K_0$, también se conocerían
+las respuestas a preguntas sobre su complemento. Se dice que un conjunto
+$A$ es reducible en el sentido de Turing a~$B$ si se pueden determinar las
+respuestas a preguntas sobre~$A$ mediante un procedimiento computable que
+puede formular preguntas sobre~$B$. Esta noción es más permisiva que la
+reducibilidad muchos a uno, en la que (1)~solo se permite formular una
+pregunta sobre $B$, y (2)~una respuesta «sí» tiene que traducirse en una
+respuesta «sí» a la pregunta sobre $A$, y de manera análoga para «no».
+Sigue siendo cierto que, si $A$~es reducible en el sentido de Turing a~$B$
+y $B$~es computable, entonces $A$~también es computable (aunque, como
+hemos visto, el enunciado análogo no es válido para la enumerabilidad
+computable).
+
+Conviene reflexionar sobre las diversas nociones de reducibilidad que
+hemos tratado y comprender las diferencias entre ellas. No obstante, en
+este capítulo solo nos ocuparemos de la reducibilidad muchos a uno. Por
+cierto, los dos tipos de reducibilidad tratados en el párrafo anterior
+tienen análogos en complejidad computacional, con el requisito adicional
+de que las máquinas de Turing funcionen en tiempo polinómico: la versión
+para complejidad de la reducibilidad muchos a uno se conoce como
+\emph{reducibilidad de Karp}, mientras que la versión para complejidad de
+la reducibilidad de Turing se conoce como \emph{reducibilidad de Cook}.
+\end{digress}
+
+\end{document}

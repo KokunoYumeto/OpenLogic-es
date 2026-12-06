@@ -1,0 +1,70 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{min}
+\olsection{Minimización}
+
+Las funciones recursivas generales son aquellas que pueden obtenerse a
+partir de las funciones básicas $\Zero$, $\Succ$, $\Proj{n}{i}$ mediante
+composición, recursión primitiva y minimización regular. Para mostrar que
+todas las funciones recursivas generales son !!{lambda definable}s, debemos
+mostrar que toda función definida por minimización regular a partir de una
+función !!{lambda definable} es también !!{lambda definable}.
+
+\begin{lem}
+  \ollabel{lem:min} Si $f(x_1, \dots, x_k, y)$ es regular y
+  !!{lambda definable}, entonces la función~$h$ definida por
+  \[
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+  también es !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+  Supongamos que el término lambda~$F$ $\lambd$-define la función
+  regular $f(\vec x, y)$. Para !!{lambda define}~$h$, usamos una función de
+  búsqueda y un combinador de punto fijo:
+  \begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  donde $Y$ es el combinador de punto fijo de Turing. En términos informales,
+  $\fn{Search}$ es una función autorreferencial: comenzando con~$y$,
+  comprueba si $f\, \vec x\, y$ es cero; de ser así, devuelve~$y$ y, en caso
+  contrario, se llama a sí misma con $\fn{Succ}\, y$. Por lo tanto,
+  $(Y \, \fn{Search}) F \num{n_1}\dots\num{n_k}\,\num{0}$ devuelve el
+  menor~$m$ para el cual $f(n_1, \dots, n_k, m) = 0$.
+  
+  Más precisamente, obsérvese que
+  \begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{si $f(n_1, \dots,
+      n_k, m) = 0$, o bien}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{en caso contrario. Como $f$ es regular, $f(n_1, \dots, n_k, y)
+      = 0$ para algún $y$, y por ello}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{h(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  Toda función recursiva general es !!{lambda definable}.
+\end{prop}
+
+\begin{proof}
+ Por \olref[prf]{lem:basic}, todas las funciones básicas son
+ !!{lambda definable}s; y, por \olref[prf]{lem:comp},
+ \olref[prf]{lem:prim} y \olref{lem:min}, las funciones !!{lambda definable}s
+ son cerradas bajo composición, recursión primitiva y minimización regular.
+\end{proof}
+
+\end{document}

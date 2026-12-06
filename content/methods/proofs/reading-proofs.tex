@@ -1,0 +1,106 @@
+% Part: methods
+% Chapter: proofs
+% Section: reading-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{prf}{rea}
+\olsection{Lectura de demostraciones}
+
+Las demostraciones de los libros de texto y los artículos rara vez ofrecen
+todos los detalles incluidos hasta ahora en los ejemplos. A menudo los autores
+no llaman la atención sobre el momento en que distinguen casos o presentan una
+demostración indirecta, ni mencionan que utilizan una definición. Por ello, al
+leer una demostración en un libro de texto, con frecuencia será necesario
+completar esos detalles para comprenderla. Hacerlo también es una buena
+práctica para dominar los distintos movimientos que deben realizarse en una
+demostración. Considérese un ejemplo.
+
+\begin{prop}[Absorción]
+Para todos los conjuntos $A$, $B$,
+\[
+A \cap (A \cup B) = A
+\]
+\end{prop}
+
+\begin{proof}
+Si $z \in A \cap (A \cup B)$, entonces $z \in A$, por lo que $A \cap (A \cup B)
+\subseteq A$. Supóngase ahora $z \in A$. Entonces también $z \in A \cup B$ y,
+por tanto, también $z \in A \cap (A \cup B)$.
+\end{proof}
+
+La demostración anterior de la ley de absorción está muy condensada. No
+menciona ninguna de las definiciones utilizadas ni dice ``hay que demostrar
+que'' antes de hacerlo, etc. Desarrollémosla. La proposición demostrada es una
+afirmación general sobre cualesquiera conjuntos $A$ y $B$; cuando la
+demostración menciona $A$ o $B$, estas son variables para conjuntos
+arbitrarios. La afirmación general que establece la demostración es lo que se
+requiere para demostrar una identidad de conjuntos, es decir, que todo
+!!{element} del lado izquierdo de la identidad es !!a{element} del derecho y
+viceversa.  
+
+\begin{quote}
+``Si $z \in A \cap (A \cup B)$, entonces $z \in A$, por lo que $A \cap (A \cup B)
+  \subseteq A$''.
+\end{quote}
+
+Esta es la primera mitad de la demostración de la identidad: establece que, si
+un~$z$ arbitrario es !!a{element} del lado izquierdo, también es !!a{element} del derecho,
+es decir, $A \cap (A \cup B) \subseteq A$. Supóngase que $z \in A \cap (A \cup
+B)$. Como $z$ es un !!{element} de la intersección de dos conjuntos si y solo
+si es un !!{element} de ambos, puede concluirse que $z \in A$ y también $z \in
+A \cup B$. En particular, $z \in A$, que es lo que se deseaba mostrar. Como eso
+es todo lo necesario para la primera mitad, se sabe que el resto de la
+demostración debe ocuparse de la segunda, es decir, demostrar que $A \subseteq
+A \cap (A \cup B)$.
+
+\begin{quote}
+``Supóngase ahora $z \in A$. Entonces también $z \in A \cup B$ y,
+por tanto, también $z \in A \cap (A \cup B)$''.
+\end{quote}
+
+Se comienza suponiendo que $z \in A$, pues se muestra que, para todo~$z$, si
+$z \in A$, entonces $z \in A \cap (A \cup B)$. Para mostrar que $z \in A \cap
+(A \cup B)$, hay que mostrar (por la definición de ``$\cap$'') que (i) $z \in
+A$ y también (ii) $z \in A \cup B$. Aquí (i) es precisamente el supuesto, por
+lo que nada más debe demostrarse; de ahí que la demostración no vuelva a
+mencionarlo. Para (ii), recuérdese que $z$ es !!a{element} de una unión de
+conjuntos si y solo si es un !!{element} de al menos uno de ellos. Como $z \in
+A$ y $A \cup B$ es la unión de $A$ y $B$, este es el caso. Por tanto, $z \in A
+\cup B$. Se han mostrado tanto (i) $z \in A$ como (ii) $z \in A \cup B$; por
+consiguiente, por la definición de ``$\cap$'', $z \in A \cap (A \cup B)$. La
+demostración no menciona esas definiciones; se supone que el lector ya las ha
+interiorizado. Si no es así, tendrá que volver atrás y recordarlas. También
+deberá reconocer por qué de $z \in A$ se sigue $z \in A \cup B$, y de $z \in
+A$ y $z \in A \cup B$ se sigue que $z \in A \cap (A \cup B)$.
+
+He aquí otra versión de la demostración anterior en la que todo se hace explícito:
+\begin{proof}{}
+[Por la definición de $=$ para conjuntos, para $A \cap (A \cup B) = A$ hay que
+  mostrar (a) $A \cap (A \cup B) \subseteq A$ y (b) $A \subseteq A \cap (A
+  \cup B)$. (a): Por la definición de $\subseteq$, hay que mostrar que, si
+  $z \in A \cap (A \cup B)$, entonces $z \in A$.] Si $z \in A \cap (A \cup B)$,
+entonces $z \in A$ [pues, por la definición de $\cap$, $z \in A \cap (A \cup
+  B)$ si y solo si $z \in A$ y $z \in A \cup B$], por lo que $A \cap (A \cup
+B) \subseteq A$. [(b): Por la definición de $\subseteq$, hay que mostrar que,
+  si $z \in A$, entonces $z \in A \cap (A \cup B)$.] Supóngase ahora [(1)] $z
+\in A$. Entonces también [(2)] $z \in A \cup B$ [pues, por (1), $z \in A$ o
+$z \in B$, lo que por la definición de $\cup$ significa que $z \in A \cup B$]
+y, por tanto, también $z \in A \cap (A \cup B)$ [pues la definición de $\cap$
+exige que $z \in A$, es decir, (1), y $z \in A \cup B$, es decir, (2)].
+\end{proof}
+
+\begin{prob}
+Desarrolle la siguiente demostración de $A \cup (A \cap B) = A$, mencionando
+todos los patrones de inferencia utilizados, por qué cada paso se sigue de los
+supuestos o afirmaciones establecidos anteriormente y en qué puntos debe
+apelarse a qué definiciones.
+\begin{proof}
+  Si $z \in A \cup (A \cap B)$, entonces $z \in A$ o $z \in A \cap B$. Si $z
+  \in A \cap B$, $z \in A$. Todo $z \in A$ está también $\in A \cup (A \cap B)$.
+\end{proof}
+\end{prob}
+
+\end{document}

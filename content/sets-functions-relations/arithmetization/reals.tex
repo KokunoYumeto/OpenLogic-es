@@ -1,0 +1,105 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section:reals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{arith}{real}
+\olsection{La recta real}
+
+El paso siguiente consiste en mostrar cómo construir los reales a partir de
+los racionales. Antes de hacerlo, debemos comprender qué es lo
+\emph{distintivo} de los reales.
+
+Los reales se comportan de manera muy semejante a los racionales.
+(Técnicamente, ambos son ejemplos de \emph{cuerpos ordenados}; para la
+definición, véase \olref[check]{orderedfield}.) Si se resolvieron los
+ejercicios de \olref[sfr][siz][]{chap}, se sabrá que hay estrictamente más
+reales que racionales; es decir, que $\cardless{\Rat}{\Real}$. Cantor fue el
+primero en demostrarlo. Pero desde hace unos dos milenios y medio se sabe que
+existen números irracionales, es decir, reales que no son racionales. En
+efecto:
+%\footnote{Ahora bien: «$\sqrt{2}$» designa por igual las raíces positiva y negativa; pero en las próximas páginas olvidaré este hecho y consideraré únicamente la raíz positiva.}
+\begin{thm}\ollabel{root2irrational}
+$\sqrt{2}$ no es racional; es decir, $\sqrt{2} \notin \Rat$.
+\end{thm}
+
+\begin{proof}
+Supongamos, por reducción al absurdo, que $\sqrt{2}$ es racional. Entonces
+$\sqrt{2} = \nicefrac{m}{n}$ para ciertos números naturales $m$ y $n$. De
+hecho, podemos elegir $m$ y $n$ de modo que la fracción ya no pueda
+simplificarse. Reordenando, $m^{2} = 2n^{2}$. A partir de aquí podemos
+completar la demostración de dos maneras:
+
+\emph{Primero, geométricamente} (siguiendo a Tennenbaum).\footnote{Esta
+demostración aparece citada por \cite{Conway2006}.} Considérense los
+siguientes cuadrados:
+\begin{center}	
+	\begin{tikzpicture}
+		\draw[thick] (0,0) rectangle (3,3);
+		\draw[thick, fill=red!50] (0,0) rectangle (2.3,2.3);
+		\draw[thick, fill=yellow!50] (0.7,0.7) rectangle (3, 3);
+		\draw[thick, fill=orange!50] (0.7,0.7) rectangle (2.3, 2.3);
+		\draw[<->] (4, 0.7)--(4, 3);
+		\node at (4.25, 1.85) (n) {$n$};
+		\draw[<->] (5, 0)--(5, 3);
+		\node at (5.25, 1.5) (m) {$m$};
+	\end{tikzpicture}
+\end{center}
+Como $m^2 = 2n^2$, la región donde se superponen los dos cuadrados de lado
+$n$ tiene la misma área que la región que ninguno de ellos cubre; es decir,
+el área del cuadrado naranja equivale a la suma de las áreas de los dos
+cuadrados sin sombrear. Por tanto, si el cuadrado naranja tiene lado $p$ y
+cada cuadrado sin sombrear tiene lado $q$, entonces $p^2 = 2q^2$. Pero ahora
+$\sqrt{2} = \nicefrac{p}{q}$, con $p < m$, $q < n$ y $p, q \in \Nat$. Esto
+contradice que $m$ y $n$ se eligieran tan pequeños como fuera posible.
+		
+\emph{Segundo, formalmente.} Como $m^{2} = 2n^{2}$, se sigue que $m$ es par.
+(Es fácil mostrar que, si $x$ es impar, entonces $x^2$ es impar.) Así,
+$m = 2r$ para algún $r \in \Nat$. Reordenando, $2r^2 = n^2$,
+		% 				\begin{align*}
+		% 					(2q)^{2} &= 2n^{2}\\
+		% 					4q^{2} &= 2n^{2}\\
+		% 					2q^{2} &= n^{2}
+		% 				\end{align*}
+por lo que $n$ también es par. Por tanto, tanto $m$ como $n$ son pares y, en
+consecuencia, la fracción $\nicefrac{m}{n}$ \emph{sí} puede simplificarse.
+¡Contradicción!
+\end{proof}
+
+De paso, esta demostración mediante un diagrama nos permite volver al
+material de \olref[his][set][mythology]{sec}. Tennenbaum (1927--2006) fue un
+matemático completamente moderno; sin embargo, la demostración es
+indiscutiblemente elegante, plenamente rigurosa y apela a la intuición
+geométrica.
+
+En cualquier caso, los reales son «más amplios» que los racionales. En cierto
+sentido, hay «huecos» entre los racionales, y los reales los llenan.
+Weierstrass advirtió que esto describe una única propiedad de los números
+reales que los distingue de los racionales, a saber, la propiedad de
+completitud: \emph{todo conjunto no vacío de números reales que tenga una
+cota superior posee una menor cota superior}.
+
+Es fácil ver que los racionales no tienen la propiedad de completitud. Por
+ejemplo, considérese el conjunto de los racionales menores que $\sqrt{2}$;
+es decir:
+\[
+	\Setabs{p \in \Rat}{p^2 < 2 \text{ o }p < 0}
+\]
+Este conjunto tiene una cota superior racional; por ejemplo, todos sus
+!!{element}s son menores que $3$. Pero ¿cuál es su menor cota superior?
+Queremos responder «$\sqrt{2}$», pero acabamos de ver que $\sqrt{2}$
+\emph{no} es racional. Y no existe un número racional \emph{mínimo} mayor
+que $\sqrt{2}$. Así, el conjunto posee una cota superior, pero no una menor
+cota superior. Por tanto, los racionales carecen de la propiedad de
+completitud.
+
+En cambio, el continuo «debería moralmente» tener la propiedad de
+completitud. No solo queremos que $\sqrt{2}$ sea un número real; queremos
+llenar todos los «huecos» de la recta racional. En efecto, queremos que el
+propio continuo no tenga «huecos». Eso es precisamente lo que obtendremos
+mediante la completitud.
+
+\end{document}

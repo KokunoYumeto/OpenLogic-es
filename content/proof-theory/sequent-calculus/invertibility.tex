@@ -1,0 +1,394 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: invertibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{inv}
+
+\olsection{Invertibilidad de las reglas}
+
+\begin{defn}
+Una regla~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+es \emph{invertible} en un sistema si, siempre que $\Proves S$, se tiene
+$\Proves S_i$ para $i = 1$, \dots,~$n$. Es
+\emph{invertible con preservación de la !!{height}} (o
+\emph{!!{hp}-invertible}) en un sistema si, siempre que $\Proves[h] S$, se
+tiene $\Proves[h] S_i$ para $i = 1$, \dots,~$n$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:G3c-invert}
+Las reglas de~\Log{G3c} para $\lnot$, $\land$, $\lor$ y $\lif$ son
+invertibles con preservación de la !!{height}, es decir:
+\begin{enumerate}
+  \item \RightR{\lnot}: Si $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, \lnot !A$, entonces $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$.
+  \item \LeftR{\lnot}: Si $\Log{G3c} \Proves[n] \Gamma, \lnot !A
+  \Sequent \Delta$, entonces $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A$.
+  \item \RightR{\land}: Si $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \land !B$, entonces $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A$ y $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !B$.
+  \item \LeftR{\land}: Si $\Log{G3c} \Proves[n] \Gamma, !A \land !B
+  \Sequent \Delta$, entonces $\Log{G3c} \Proves[n] !A, !B, \Gamma
+  \Sequent \Delta$.
+  \item \RightR{\lor}: Si $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lor !B$, entonces $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A, !B$.
+  \item \LeftR{\lor}: Si $\Log{G3c} \Proves[n] !A \lor !B, \Gamma
+  \Sequent \Delta$, entonces $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$ y $\Log{G3c} \Proves[n] !B, \Gamma \Sequent
+  \Delta$.
+  \item \RightR{\lif}: Si $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lif !B$, entonces $\Log{G3c} \Proves[n] !A, \Gamma
+  \Sequent \Delta, !B$.
+  \item \LeftR{\lif}: Si $\Log{G3c} \Proves[n] !A \lif !B, \Gamma
+  \Sequent \Delta$, entonces $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A$ y $\Log{G3c} \Proves[n] !B, \Gamma \Sequent \Delta$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Tenemos que demostrar que, para toda regla~$R$ de~\Log{G3c}, si existe
+!!a{proof}~$\pi$ de la conclusión~$S$ de~$R$, entonces también existen
+!!{proof}s~$\pi_i$ de las premisas $S_i$ de~$R$, con $\pheight{\pi_i}
+\le \pheight{\pi}$. Considérese la regla \LeftR{\land}: supongamos que
+existe !!a{proof}~$\pi$ cuyo secuente final tiene la forma $!A \land !B,
+\Gamma \Sequent \Delta$. Tenemos que demostrar que existe !!a{proof}
+$\pi'$ de $!A, !B, \Gamma \Sequent \Delta$ con $\pheight{\pi'} \le
+\pheight{\pi}$. Lo hacemos por inducción sobre $n = \pheight{\pi}$.
+
+Si $n = 0$, $\pi$ consta únicamente de un axioma: $!A \land !B, \Gamma
+\Sequent \Delta$. En \Log{G3c}, los axiomas tienen la forma $!C, \Gamma
+\Sequent \Delta, !C$, con $!C$ atómica. En otras palabras, $!C$ no puede
+ser $!A \land !B$. Si $!A \land !B, \Gamma \Sequent \Delta$ es un axioma,
+alguna $!C$ atómica debe ser !!a{element} tanto de $\Gamma$ como
+de~$\Delta$, o bien $\lfalse$ debe pertenecer a~$\Gamma$. Pero entonces $!A, !B, \Gamma \Sequent \Delta$ también es un
+axioma, y hemos encontrado nuestra !!{proof}~$\pi'$ (que también tiene
+!!{height}~$0$).
+
+Si $n>0$, termina con una inferencia. Tenemos que demostrar la afirmación
+para~$n$, pero podemos suponer que es verdadera para toda !!{proof} de
+altura~$<n$, aunque el contexto sea distinto. En otras palabras, para todo
+$k<n$ y cualesquiera $\Pi$ y $\Lambda$, si $!A \land !B, \Pi \Sequent
+\Lambda$ tiene !!a{proof} de !!{height}~$k$, entonces existe !!a{proof} de
+!!{height}~$\le k$ de $!A, !B, \Pi \Sequent \Lambda$.
+
+Hay dos casos: o bien $!A \land
+!B$ a la izquierda es principal, o bien no lo es. Si es principal, la
+última inferencia es \LeftR{\land} y la subdemostración inmediata~$\pi_1$
+termina en $!A, !B, \Gamma \Sequent \Delta$. El resultado se cumple en
+este caso porque $\pheight{\pi_1} < \pheight{\pi}$.
+
+Si $!A \land !B$ no es principal, alguna otra !!{formula} lo es y $!A
+\land !B$ pertenece al contexto de la última inferencia. Entonces la
+hipótesis de inducción se aplica a las subdemostraciones inmediatas de la última
+regla~$R$, lo cual produce !!a{proof}~$\pi_1'$ o dos !!{proof}s~$\pi_1'$
+y~$\pi_2'$ de !!{height} no mayor que la altura o las alturas de las
+subdemostraciones inmediatas de~$\pi$. Los secuentes finales de $\pi_1'$ y
+$\pi_2'$ contienen $!A, !B$ en el contexto de la izquierda en lugar de
+$!A \land !B$. Aplíquese la regla~$R$ para obtener la demostración~$\pi'$.
+Por ejemplo, supongamos que $\pi$ termina en~\LeftR{\lif}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A \land !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A \land !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A \land !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+Aquí $!C \lif !D$ a la izquierda es principal, y el contexto de la izquierda
+es $!A \land !B, \Gamma'$ (es decir, $\Gamma = \Gamma', !C \lif !D$).
+La hipótesis de inducción proporciona !!{proof}s $\pi_1'$ y $\pi_2'$ de 
+$!A, !B, \Gamma' \Sequent \Delta, !C$ y $!A, !B, \Gamma',
+!D \Sequent \Delta$, respectivamente. Estos dos secuentes pueden servir de
+nuevo como premisas de la regla \LeftR{\lif} para obtener~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!A, !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A, !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+Tenemos 
+\begin{align*}
+\pheight{\pi} & = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1\\
+\pheight{\pi'} & = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1
+\intertext{por definición, y}
+\pheight{\pi_1'} & \le \pheight{\pi_1}\\
+\pheight{\pi_2'} & \le \pheight{\pi_2}
+\intertext{por la hipótesis de inducción. Por tanto,}
+\pheight{\pi'} & \le \pheight{\pi}.
+\end{align*}
+\end{proof}
+
+\begin{prob}
+Dé la demostración de \olref{lem:G3c-invert} para \RightR{\lif}.
+\end{prob}
+
+\begin{lem}\ollabel{lem:invert-quant}
+Las reglas \RightR{\lforall} y \LeftR{\lexists} son invertibles con
+preservación de la !!{height} en el sentido siguiente:
+\begin{enumerate}
+  \item Si $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  \lforall[x][!A(x)]$, entonces $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A(c)$, y
+  \item si $\Log{G3c} \Proves[n] \lexists[x][!A(x)], \Gamma \Sequent
+  \Delta$, entonces $\Log{G3c} \Proves[n] !A(c), \Gamma \Sequent \Delta$,
+\end{enumerate}
+para todo $c$ que no aparezca en $\Gamma$, $\Delta$ y
+$\lforall[x][!A(x)]$ o $\lexists[x][!A(x)]$, respectivamente.
+\end{lem}
+
+\begin{proof}
+  Demostramos (1) y dejamos (2) como ejercicio. El argumento es similar a la
+  demostración de \olref{lem:G3c-invert}. En el paso inductivo hay de nuevo
+  dos casos. El caso en que $\lforall[x][!A(x)]$ es principal vuelve a ser
+  rápido: la premisa de la última inferencia $\RightR{\lforall}$ tiene la
+  forma requerida $\Gamma \Sequent \Delta, !A(a)$, y la subdemostración
+  inmediata~$\pi_1$ que termina en ella satisface $\pheight{\pi_1} <
+  \pheight{\pi}$. Además, la condición de variable propia garantiza que $a$
+  no aparece en $\Gamma$, $\Delta$ ni $\lforall[x][!A(x)]$. Puesto que
+  podemos suponer que $\pi_1$ es regular y que sus variables propias
+  son distintas de~$c$, $\Subst{\pi_1}{c}{a}$ es
+  !!a{proof} de la misma !!{height} de $\Gamma \Sequent \Delta, !A(c)$ por
+  \olref[qua]{lem:subst-regular}.
+
+  En el segundo caso, $\lforall[x][!A(x)]$ no es principal en la última
+  inferencia; alguna otra fórmula lo es. Consideramos de nuevo un caso a modo
+  de ejemplo. Supongamos que la última inferencia es~\RightR{\land}. Alguna
+  !!{formula} de $\Delta$ tiene la forma~$!B \land !C$ y es principal. La
+  !!{proof}~$\pi$ termina en
+  \[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+donde $\Delta = \Delta', !B \land !C$. Sea $c$ !!a{constant} que no
+aparezca en $\Delta$; entonces es claro que tampoco aparece en $\Delta', !B$
+ni en $\Delta', !C$. Por tanto, la hipótesis de inducción se aplica a $\pi_1$
+y~$\pi_2$; tenemos !!{proof}s~$\pi_1'$ y $\pi_2'$ con
+$\pheight{\pi_1'} \le \pheight{\pi_1}$ y $\pheight{\pi_2'} \le
+\pheight{\pi_2}$. La !!{proof} requerida~$\pi'$ de $\Gamma \Sequent
+\Delta, !A(c)$ es:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !A(c), !B \land !C$
+\DisplayProof
+\]
+con $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'})+1 \le \pheight{\pi}$.
+\end{proof}
+
+\Olref{lem:G3c-invert} desempeña un papel importante en la demostración del
+teorema de eliminación del corte. Pero también puede usarse para demostrar
+lo siguiente:
+
+\begin{prop}\ollabel{prop:G3c-cont-adm}
+Las reglas de contracción \LeftR{\Contraction} y \RightR{\Contraction}
+de~\Log{G1c} son admisibles con preservación de la !!{height} en~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+Damos simultáneamente el argumento para \RightR{\Contraction} y
+\LeftR{\Contraction}. Supongamos que $\pi$ es !!a{proof} de $\Gamma \Sequent
+\Delta, !A, !A$ o de $!A, !A, \Gamma \Sequent \Delta$ en~\Log{G3c}.
+Tenemos que demostrar que también existe una \Log{G3c}-!!{proof}~$\pi'$ de
+$\Gamma \Sequent \Delta, !A$ o $!A, \Gamma \Sequent \Delta$,
+respectivamente, con $\pheight{\pi'} \le \pheight{\pi}$. Lo hacemos por
+inducción sobre $n = \pheight{\pi}$.
+
+Si $n=0$, $\pi$ es solo un axioma. Pero si $\Gamma \Sequent \Delta, !A,
+!A$ es un axioma de~\Log{G3c}, también lo es $\Gamma \Sequent \Delta, !A$:
+o alguna~$!C$ atómica es !!a{element} tanto de $\Gamma$ como de~$\Delta$,
+o $!A$ es atómica y !!a{element} de~$\Gamma$, o bien
+$\lfalse$ pertenece al antecedente. El mismo razonamiento se
+aplica si el secuente final es $!A, !A, \Gamma \Sequent \Delta$.
+
+Si $n>0$, $\pi$ termina con alguna regla~$R$. Si $!A$ no es principal en
+esta última inferencia, podemos obtener !!a{proof}~$\pi'$ como en la
+demostración de \olref{lem:G3c-invert}, aplicando la hipótesis de inducción a
+las subdemostraciones inmediatas de~$\pi$ y aplicando la misma regla~$R$ a las
+!!{proof}(s) resultantes. La hipótesis de inducción dice que, si existe
+!!a{proof} de !!{height}~$k<n$ de $\Pi \Sequent \Lambda, !D, !D$ o de $!D,
+!D, \Pi \Sequent \Lambda$, entonces existe !!a{proof} de
+!!{height}~$\le k$ de $\Pi \Sequent \Lambda, !D$ o de $!D, \Pi \Sequent
+\Lambda$, respectivamente. (Obsérvese que la hipótesis de inducción se aplica
+si los contextos o la !!{formula} contraída son distintos de $\Gamma$,
+$\Delta$ o~$!A$.)
+
+Por ejemplo, supongamos que $R$ es $\RightR{\land}$
+y que $\pi$~termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A, !A$
+\DisplayProof
+\]
+donde $\Delta = \Delta', !B \land !C$. La hipótesis de inducción proporciona
+!!{proof}s $\pi_1'$ y $\pi_2'$ de $\Gamma \fCenter \Delta', !B, !A$
+y $\Gamma \fCenter \Delta', !C, !A$, respectivamente, con
+$\pheight{\pi_1'} \le  \pheight{\pi_1}$ y $\pheight{\pi_2'} \le
+\pheight{\pi_2}$. La !!{proof}~$\pi'$ es:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+\DisplayProof
+\]
+
+Si $!A$ es principal en la última inferencia, aplicamos el lema de inversión
+(\olref{lem:G3c-invert}) a las subdemostraciones inmediatas de~$\pi$, después
+la hipótesis de inducción y, por último, de nuevo la regla~$R$. Por ejemplo,
+supongamos que $\pi$ demuestra $\Gamma \Sequent \Delta, !A, !A$, que $!A
+\ident (!B \land !C)$ y que es principal en la última inferencia. Entonces
+$\pi$ tiene la forma siguiente:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+Aplíquese \olref{lem:G3c-invert} a $\pi_1$ para obtener !!a{proof}~$\pi_1'$
+de $\Gamma \Sequent \Delta, !B, !B$. (También proporciona !!a{proof} de
+$\Gamma \Sequent \Delta, !C, !B$, pero no la necesitamos.) De manera
+análoga, al aplicar \olref{lem:G3c-invert} a~$\pi_2$ obtenemos
+!!a{proof}~$\pi_2'$ de $\Gamma \Sequent \Delta, !C, !C$. Como la inversión
+de \RightR{\land} preserva la !!{height}, $\pheight{\pi_1'} \le
+\pheight{\pi_1} < \pheight{\pi}$ y $\pheight{\pi_2'} \le
+\pheight{\pi_2} < \pheight{\pi}$. Por tanto, la hipótesis de inducción se
+aplica a $\pi_1'$ y $\pi_2'$: existen !!{proof}s~$\pi_1''$ y $\pi_2''$ de
+$\Gamma \Sequent \Delta, !B$ y $\Gamma \Sequent \Delta, !C$,
+respectivamente, con $\pheight{\pi_1''} \le \pheight{\pi_1'} \le
+\pheight{\pi_1}$ y $\pheight{\pi_2''} \le \pheight{\pi_2'} \le
+\pheight{\pi_2}$. La !!{proof}~$\pi'$ es entonces:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$\Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+con $\pheight{\pi'} \le \pheight{\pi}$.
+
+Debemos prestar especial atención a las reglas de cuantificadores en los
+casos en que la !!{formula} es principal.
+
+Supongamos que $!A \ident \lforall[x][!B(x)]$ es principal a la derecha.
+Entonces $\pi$ termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lforall[x][!B(x)], !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)], \lforall[x][!B(x)]$
+\DisplayProof
+\]
+Por \olref{lem:invert-quant}, existe !!a{proof}~$\pi_1'$ con
+!!{height} $\le \pheight{\pi_1}$ de $\Gamma \fCenter \Delta, !B(c),
+!B(a)$ para todo~$c$ que no aparezca en $\Gamma \fCenter \Delta,
+\lforall[x][!B(x)], !B(a)$. Podemos suponer que $\pi_1'$ es regular y que sus variables propias
+son distintas de $a$ y~$c$; por
+tanto, por \olref[qua]{lem:subst-regular}, la !!{proof}
+$\Subst{\pi_1'}{a}{c}$ es !!a{proof} de $\Gamma \fCenter \Delta, !B(a),
+!B(a)$ también de !!{height} $\le \pheight{\pi_1}$. Ahora se aplica la
+hipótesis de inducción y nos da !!a{proof}~$\pi_1''$ de $\Gamma \fCenter
+\Delta, !B(a)$. Aplíquese la regla \RightR{\lforall} para obtener~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+con $\pheight{\pi'} \le \pheight{\pi}$.
+
+Supongamos ahora que $!A \ident \lexists[x][!B(x)]$
+y que es principal a la derecha. Entonces $\pi$ tiene la forma siguiente:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)]$
+\DisplayProof
+\]
+La hipótesis de inducción se aplica a~$\pi_1$ y existe
+!!a{proof}~$\pi_1'$ de $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
+!B(t)$. (Obsérvese que aquí no se necesita ningún lema de inversión.) La
+!!{proof}~$\pi'$ es entonces:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta,  \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)]$
+\DisplayProof
+\]
+con $\pheight{\pi'} \le \pheight{\pi}$.
+\end{proof}
+
+\begin{prob}
+Esboce la demostración de \olref{prop:G3c-cont-adm} para
+\LeftR{\Contraction}. Describa los casos en que $!A \ident (!B \land !C)$
+y $!A \ident (!B \lif !C)$.
+\end{prob}
+
+\begin{prob}
+Esboce la demostración de \olref{prop:G3c-cont-adm} para
+\LeftR{\Contraction} en los casos de cuantificadores restantes, es decir,
+cuando $!A \ident \lforall[x][!B(x)]$ y $!A \ident \lexists[x][!B(x)]$.
+\end{prob}
+
+
+\end{document}

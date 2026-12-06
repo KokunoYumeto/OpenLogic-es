@@ -1,0 +1,104 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: main-operator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{mai}
+
+\olsection{\printtoken{S}{main operator} de una fórmula}
+
+\begin{explain}
+A menudo resulta útil hablar del último operador utilizado al construir
+!!a{formula}~$!A$. Este operador se denomina \emph{operador principal}
+de~$!A$. Intuitivamente, es el operador «más exterior» de $!A$. Por ejemplo,
+el operador principal de $\lnot !A$ es $\lnot$, el operador principal de
+$(!A \lor !B)$ es $\lor$, etc.
+\end{explain}
+
+
+\begin{defn}[!!^{main operator}]
+\ollabel{def:main-op}
+El \emph{!!{main operator}} de !!a{formula}~$!A$ se define del modo
+siguiente:
+\begin{enumerate}
+\item \indcase*{!A}{!A}{$\indfrm$ no tiene !!{main operator}.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{el !!{main operator} de
+  $\indfrm$ es~$\lnot$.}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{el !!{main operator} de
+  $\indfrm$ es~$\land$.}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{el !!{main operator} de
+  $\indfrm$ es~$\lor$.}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{el !!{main operator} de
+  $\indfrm$ es~$\lif$.}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{el !!{main operator} de
+  $\indfrm$ es~$\liff$.}}{}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{el !!{main operator}
+  de $\indfrm$ es~$\lforall$.}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{el !!{main operator} de
+  $\indfrm$ es~$\lexists$.}}{}
+\end{enumerate}
+\end{defn}
+
+En cada caso nos referimos a la \emph{aparición} concreta indicada del
+!!{main operator} en la fórmula. Por ejemplo, como la fórmula
+$((!D \lif !E) \lif (!E \lif !D))$ tiene la forma $(!B \lif !C)$, donde
+$!B$ es $(!D \lif !E)$ y $!C$ es $(!E \lif !D)$, la segunda aparición de
+$\lif$ es el !!{main operator}.
+
+\begin{explain}
+Esta es una definición \emph{por casos} de una función que hace corresponder
+a toda !!{formula} no atómica la aparición de su !!{main operator}.
+Debido a la manera en que las !!{formula}s se definen inductivamente, toda
+!!{formula}~$!A$ satisface uno de los casos de \olref{def:main-op}. Esto
+garantiza que, para cada !!{formula} no atómica~$!A$, existe
+!!a{main
+  operator}. Como cada !!{formula} satisface solo una de estas
+condiciones y las !!{formula}s menores a partir de las cuales se construye
+$!A$ quedan determinadas de manera única en cada caso, la aparición del
+!!{main
+  operator} de~$!A$ es única y, por tanto, hemos definido una
+función.
+\end{explain}
+
+Denominamos las !!{formula}s mediante los nombres de \olref{tab:main-op} en
+función del símbolo que constituye su !!{main operator}.
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+{ Recuérdese, sin embargo, que los operadores definidos no aparecen
+oficialmente en las !!{formula}s. Son meras abreviaturas y, por ello,
+oficialmente no pueden ser el operador principal de una fórmula. En las
+demostraciones acerca de todas las !!{formula}s, por tanto, no es necesario
+tratarlos por separado.}
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{c | c | c}
+!!^{main operator} & Tipo de !!{formula} & Ejemplo\\
+\hline
+ninguno & atómica (!!{formula}) &
+\iftag{prvFalse}{$\lfalse$,}{}
+\iftag{prvTrue}{$\ltrue$,}{}
+$\Atom{R}{t_1, \dots, t_n}$,
+$\eq[t_1][t_2]$\\
+$\lnot$ & negación & $\lnot !A$ \\
+$\land$ & conjunción & $(!A \land !B$) \\
+$\lor$ & disyunción & $(!A \lor !B$) \\
+$\lif$ & !!{conditional} & $(!A \lif !B$) \\
+$\liff$ & !!{biconditional} & $(!A \liff !B)$ \\
+$\lforall[][]$ & universal (!!{formula})& $\lforall[x][!A]$ \\
+$\lexists[][]$ & existencial (!!{formula})& $\lexists[x][!A]$
+\end{tabular}
+\caption{Operador principal y nombres de las !!{formula}s}
+\ollabel{tab:main-op}
+\end{table}
+
+\end{document}

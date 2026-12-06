@@ -1,0 +1,136 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nat}{tni}
+
+\olsection{Traducción de \Log{N2} a \Log{G2}}
+
+\begin{prop}\ollabel{prop:N2-to-G2} Si $\Log{N2c}\ (\Log{N2i}) \Proves
+\Gamma \Sequent !A$, entonces $\Log{G2c}\ (\Log{G2i}) + \Cut \Proves \Gamma'
+\Sequent \Delta$, donde $\Gamma'$ es el multiconjunto de !!{formula}s
+resultante de $\Gamma$ al eliminar las etiquetas, y $\Delta = \{!A\}$ si
+$!A$ no es~$\lfalse$, mientras que $\Delta = \emptyset$ si lo es.
+\end{prop}
+
+\begin{proof}
+La demostración procede nuevamente por inducción sobre la altura de la
+!!{proof}~$\delta$ de $\Gamma \Sequent !A$. Si $\delta$ es un axioma
+$x:!A \Sequent !A$, $\pi$ es el axioma correspondiente $!A \Sequent !A$
+o $\lfalse \Sequent \ $ si $!A \ident \lfalse$.
+
+Si $\delta$ termina en una regla de inferencia, distinguimos casos:
+\begin{enumerate}
+  \item Si $R$ es \Intro{\lif} con fórmula principal $!B \lif !C$ y
+  $x:!B$ está presente en el contexto de la premisa pero no en la
+  conclusión, entonces $\delta$ termina en
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  La hipótesis de inducción proporciona !!a{proof}~$\pi_1$ de $!B, \Gamma'
+  \Sequent !C$ (o de $!B, \Gamma'
+  \Sequent \ $ si $!C \ident \lfalse$), a partir de la cual obtenemos $\pi$
+  aplicando~\RightR{\lif} (después de aplicar \RightR{\Weakening} en caso de
+  que $!C \ident \lfalse$).
+  \item Si $R$ es \Intro{\lif}, pero $x:!B$ no está presente en el
+  contexto de la premisa, entonces $\delta$ termina en
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  La hipótesis de inducción proporciona !!a{proof}~$\pi_1$ de $\Gamma'
+  \Sequent !C$ (o $\Gamma' \Sequent \ $ si $!C \ident \lfalse$).
+  En este último caso aplicamos primero \RightR{\Weakening} con~$!C$;
+  después obtenemos $\pi$ aplicando \LeftR{\Weakening} con~$!B$
+  y~\RightR{\lif}.
+  \item Si $R$ es \Elim{\lif}, $\delta$ termina en
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  donde $\Gamma = \Gamma_1 \cup \Gamma_2$. La hipótesis de inducción
+  proporciona !!{proof}s $\pi_1$ de $\Gamma_1' \Sequent !B \lif !A$ y
+  $\pi_2$ de $\Gamma_2' \Sequent !B$; si $!B \ident \lfalse$,
+  esta última se obtiene del secuente con sucedente vacío mediante
+  \RightR{\Weakening}. Cuando $!A \not\ident \lfalse$, obtenemos la !!{proof}~$\pi$ como
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  El multiconjunto $\Gamma_1' \cup \Gamma_2'$ puede no ser igual a $\Gamma' =
+  (\Gamma_1 \cup \Gamma_2)'$: por ejemplo, si tanto $\Gamma_1$ como
+  $\Gamma_2$ contienen $x:!C$, entonces $\Gamma_1' \cup \Gamma_2'$ contiene
+  dos copias de $!C$, pero $(\Gamma_1 \cup \Gamma_2)'$ solo contiene una.
+  Podemos corregirlo añadiendo inferencias \LeftR{\Contraction} adecuadas.
+
+  Si $!A \ident \lfalse$, usamos en el árbol anterior el axioma
+  $\lfalse \Sequent \ $ y un sucedente vacío en las conclusiones
+  de \LeftR{\lif} y \Cut.
+
+  Si $!B \ident \lfalse$, la hipótesis de inducción aplicada a $\delta_2$
+  proporciona directamente !!a{proof} de $\Gamma_2' \Sequent \ $.
+  En este caso también podemos obtener $\pi$ añadiendo las inferencias
+  \LeftR{\Weakening} necesarias para llegar a $\Gamma'$ y, solo si
+  $!A \not\ident \lfalse$, una \RightR{\Weakening} con~$!A$.
+\item Si $R$ es \FalseCl, $\delta$ termina en
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  Por la hipótesis de inducción, existe !!a{proof} $\pi_1$ de $\lnot !A,
+  \Gamma' \Sequent \ $; si la descarga es vacua, añadimos
+  $\lnot !A$ mediante \LeftR{\Weakening}. Tomamos como !!{proof}~$\pi$
+  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+  Si $!A \ident \lfalse$, añadimos un corte con el axioma
+  $\lfalse \Sequent \ $ para obtener el sucedente vacío requerido.
+\end{enumerate}
+Obsérvese que solo la traducción de \FalseCl{} produce
+!!a{proof}~$\pi$ con más de una !!{formula} a la derecha. Es decir,
+la traducción de una !!{proof} de~\Log{N2i} es una !!{proof} de \Log{G2i}.
+\end{proof}
+
+\end{document}

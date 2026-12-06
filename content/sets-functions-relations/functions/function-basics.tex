@@ -1,0 +1,138 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: basics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{bas}
+\olsection{Nociones básicas}
+
+\begin{explain}
+Una \emph{función} es una aplicación que envía cada !!{element} de un
+conjunto dado a un !!{element} específico de algún (otro) conjunto dado.
+Por ejemplo, la operación de sumar~$1$ define una función: cada número~$n$
+se envía a un único número~$n+1$.
+
+En términos más generales, las funciones pueden tomar pares, ternas, etc.,
+como entradas y devolver algún tipo de salida. Conocemos muchas funciones
+de la aritmética elemental. Por ejemplo, la suma y la multiplicación son
+funciones: toman dos números y devuelven un tercero.
+
+En este sentido matemático y abstracto, una función es una \emph{caja
+negra}: solo importa qué salida se empareja con qué entrada, y no el método
+empleado para calcular la salida.
+\end{explain}
+
+\begin{defn}[Función]
+Una \emph{función} $f \colon A \to B$ es una aplicación de cada
+!!{element} de~$A$ a un !!{element} de~$B$.
+
+Llamamos a $A$ el \emph{dominio} de~$f$ y a $B$ el \emph{codominio}
+de~$f$. Los !!{element}s de~$A$ se llaman entradas o \emph{argumentos}
+de~$f$, y el !!{element} de~$B$ que se empareja con un argumento~$x$
+mediante~$f$ se llama el \emph{valor de~$f$} para el argumento~$x$, y se
+escribe~$f(x)$.
+
+La \emph{imagen} $\ran{f}$ de~$f$ es el subconjunto del codominio formado
+por los valores de~$f$ para algún argumento; $\ran{f} =
+\Setabs{f(x)}{x \in A}$.
+\end{defn}
+
+El diagrama de \olref{fig:function} puede ayudar a entender las funciones.
+La elipse de la izquierda representa el \emph{dominio} de la función; la
+elipse de la derecha representa su \emph{codominio}; y una flecha va desde
+un \emph{argumento} del dominio hasta el \emph{valor} correspondiente en
+el codominio.
+
+\begin{figure}
+  \olasset{assets/diagrams/function.tikz}
+  \caption{Una función es una aplicación de cada !!{element} de un
+    conjunto a !!a{element} de otro. Una flecha va desde un argumento
+    del dominio hasta el valor correspondiente en el codominio.}
+  \ollabel{fig:function}
+\end{figure}
+
+\begin{ex}
+La multiplicación toma como entradas pares de números naturales y los
+envía a números naturales como salidas; por tanto, va de $\Nat \times
+\Nat$ (el dominio) a $\Nat$ (el codominio). Su imagen también resulta ser
+$\Nat$, pues todo $n \in \Nat$ es $n \times 1$.
+\end{ex}
+
+\begin{ex}
+La multiplicación es una función porque empareja cada entrada---cada par
+de números naturales---con una sola salida: $\times \colon \Nat^2 \to
+\Nat$. En cambio, enviar un número natural~$n$ a un número real~$x$ tal
+que $x^2 = n$ no es funcional, pues cada entero positivo~$n$ tiene dos
+raíces cuadradas: $\sqrt{n}$ y~$-\sqrt{n}$. Podemos convertir esta
+correspondencia en una función devolviendo únicamente la raíz cuadrada
+no negativa: $\sqrt{\phantom{X}} \colon \Nat \to \Real$.
+\end{ex}
+
+\begin{ex}
+La relación que empareja a cada estudiante de una clase con su calificación
+final es una función: ningún estudiante puede obtener dos calificaciones
+finales distintas en la misma clase. La relación que empareja a cada
+estudiante de una clase con sus progenitores no es una función: un
+estudiante puede tener cero, dos o más progenitores.
+\end{ex}
+
+\begin{explain}
+Podemos definir funciones especificando de manera precisa cuál es el valor
+de la función para cada argumento posible. Esto puede hacerse mediante una
+fórmula, describiendo un método para calcular el valor o enumerando los
+valores correspondientes a cada argumento. Sea cual sea el modo en que se
+defina una función, debemos asegurarnos de especificar para cada argumento
+un valor, y solo uno.
+\end{explain}
+
+
+\begin{ex}
+Sea $f \colon \Nat \to \Nat$ definida por $f(x) = x+1$. Esta definición
+especifica $f$ como una función que toma números naturales y produce números
+naturales. Nos dice que, dado un número natural~$x$, $f$ produce su
+sucesor~$x+1$. En este caso, el codominio $\Nat$ no es la imagen de~$f$,
+pues el número natural~$0$ no es sucesor de ningún número natural. La imagen
+de~$f$ es el conjunto de todos los enteros positivos, $\Int^{+}$.
+\end{ex}
+
+\begin{ex}\ollabel{examplefunext}
+Sea $g \colon \Nat \to \Nat$ definida por $g(x) = x+2-1$. Esto nos dice
+que $g$ es una función que toma números naturales y produce números
+naturales. Dado un número natural~$x$, $g$ produce el predecesor del sucesor
+del sucesor de~$x$, es decir, $x+1$.
+\end{ex}
+
+\begin{explain}
+Acabamos de considerar dos funciones, $f$ y $g$, con \emph{definiciones}
+distintas. Sin embargo, son la \emph{misma función}. En efecto, para todo
+número natural~$n$ tenemos $f(n) = n+1 = n+2-1 = g(n)$. Dicho de otro modo:
+nuestras definiciones de $f$ y~$g$ especifican la misma aplicación mediante
+ecuaciones diferentes. Por tanto, estamos usando implícitamente un principio
+de extensionalidad para las funciones:
+\[
+  \text{si }\forall x\, f(x) = g(x)\text{, entonces }f = g
+\]
+siempre que $f$ y~$g$ tengan el mismo dominio y el mismo codominio.
+\end{explain}
+
+\begin{ex}
+También podemos definir funciones por casos. Por ejemplo, podríamos definir
+$h \colon \Nat \to \Nat$ mediante
+\[
+h(x) =
+\begin{cases}
+  \frac{x}{2} & \text{si $x$ es par} \\
+  \frac{x+1}{2} & \text{si $x$ es impar.}
+\end{cases}
+\]
+Como todo número natural es par o impar, la salida de esta función siempre
+será un número natural. Recuerde que, al definir una función por casos, toda
+entrada posible debe pertenecer exactamente a un caso. En algunas
+situaciones habrá que demostrar que los casos son exhaustivos y mutuamente
+excluyentes.
+\end{ex}
+
+\end{document}

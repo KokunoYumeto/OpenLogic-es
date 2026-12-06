@@ -1,0 +1,108 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nor}{seg}
+
+\olsection{Segmentos y cortes}
+
+Una regla de !!{introduction} seguida de una regla de !!{elimination} constituye un
+rodeo en !!a{proof}, y normalizar !!a{proof} consiste en eliminar tales
+rodeos. Sin embargo, \Elim{\lor} y \Elim{\lexists} hacen que incluso la
+definición de «rodeo que queremos eliminar» sea un poco complicada. El
+problema es el siguiente. Debido a estas reglas, no se garantiza que, en un
+rodeo, la !!{elimination} siga \emph{inmediatamente} a la
+!!{introduction}. Podría haber una \Elim{\lor} o
+\Elim{\lexists} entre ambas, por ejemplo,
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+De hecho, cualquier número de \Elim{\lor} o
+\Elim{\lexists} puede separar la \Intro{\lif} de la \Elim{\lif}, por ejemplo,
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+Este ejemplo muestra que la misma \Elim{\lif} podría estar implicada incluso
+en varios rodeos, pues sigue a más de una~\Intro{\lif}. Para tener en cuenta
+todas estas posibilidades, definimos los rodeos mediante ciertos tipos de
+secuencias de ocurrencias de !!{formula} en una demostración de \Log{N1i},
+llamadas \emph{segmentos}. En nuestro ejemplo, se trata de una secuencia de
+ocurrencias de~$!A \lif !B$, en la que la conclusión de $\Elim{\lor}$ o
+$\Elim{\lexists}$ sigue a una premisa menor. En el ejemplo hay dos segmentos
+de este tipo, cada uno de los cuales contiene tres ocurrencias de~$!A \lif !B$.
+Esta es la definición oficial.
+
+\begin{defn}
+Un \emph{segmento} en una !!{proof} de \Log{N1i}~$\delta$ es una secuencia de
+ocurrencias $!A_1$, \dots, $!A_n$ de la misma !!{formula}~$!A$ en $\delta$ tal que
+\begin{enumerate}
+  \item $!A_1$ no es la conclusión de \Elim{\lor} ni de \Elim{\lexists};
+  \item $!A_n$ no es una premisa menor de \Elim{\lor} ni de \Elim{\lexists};
+  \item Para $i = 1$, \dots,~$n-1$, $!A_i$ es una premisa menor de
+  \Elim{\lor} o \Elim{\lexists} y $!A_{i+1}$ es la conclusión de
+  esa inferencia.
+\end{enumerate}
+La \emph{longitud} de ese segmento es~$n$.
+\end{defn}
+
+No todo segmento es un objetivo de eliminación (un rodeo). Los que sí lo son
+se denominan \emph{cortes}.
+
+\begin{defn}
+Un \emph{corte} es un segmento en el que $!A_n$ es la premisa mayor en
+una !!{elimination}, y, o bien $n=1$ y $!A_1 = !A_n$ es la
+conclusión obtenida mediante una !!{introduction} o mediante~\FalseInt, o
+bien~$n>1$.
+\end{defn}
+
+Obsérvese que un segmento de corte no tiene por qué comenzar con la conclusión
+obtenida mediante una !!{introduction}. Solo se requiere que termine con la
+premisa mayor de una !!{elimination}. Sin embargo, un segmento de longitud~$1$ sí
+debe ser la conclusión de una regla de !!{introduction} o de~\FalseInt
+para contar como corte.
+
+\begin{defn}
+El \emph{rango} de un corte es~$\depth{!A}$. El \emph{rango de
+corte}~$\cutrank{\delta}$ de !!a{proof}~$\delta$ es el rango máximo de los
+cortes de~$\delta$; si no hay cortes, fijamos este rango en~$0$. Un corte es \emph{máximo} en~$\delta$ si su rango
+es~$\cutrank{\delta}$, es decir, si tiene rango máximo. La \emph{longitud de
+corte} de~$\delta$ es la suma de las longitudes de todos sus cortes máximos.
+\end{defn}
+
+\end{document}

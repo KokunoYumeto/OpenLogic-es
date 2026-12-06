@@ -1,0 +1,206 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{com}{ide}
+\olsection{Identidad}
+
+\begin{explain}
+La construcción del modelo de términos dada en la sección anterior basta
+para establecer la completitud de la lógica de primer orden para
+conjuntos~$\Gamma$ que no contienen~$\eq$. El modelo de términos satisface todo
+$!A \in \Gamma^*$ que no contiene~$\eq$ (y, por tanto, todo
+$!A \in \Gamma$). Sin embargo, no funciona si $\eq$ está presente. La razón
+es que $\Gamma^*$ puede contener entonces !!a{sentence}~$\eq[t][t']$, pero
+en el modelo de términos el valor de cada término cerrado es ese mismo término. Por
+consiguiente, si $t$ y $t'$ son términos distintos, sus valores en el modelo
+de términos---es decir, $t$ y $t'$, respectivamente---son distintos, por lo
+que $\eq[t][t']$ es falsa. No obstante, podemos solucionar esto mediante una
+construcción conocida como «paso al cociente».
+\end{explain}
+
+\begin{defn}
+  Sea $\Gamma^*$ un conjunto consistente y !!{complete} de oraciones
+  en~$\Lang L$. Denotamos por $T$ el conjunto de los términos cerrados de~$\Lang L$ y definimos la relación $\approx$ en $T$ mediante
+  \[
+  t \approx t' \text{\quad si y solo si \quad} \eq[t][t'] \in \Gamma^*
+  \]
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:approx-equiv}
+La relación $\approx$ tiene las propiedades siguientes:
+\begin{enumerate}
+\item $\approx$ es reflexiva.
+\item $\approx$ es simétrica.
+\item $\approx$ es transitiva.
+\item Si $t \approx t'$, $f$ es !!a{function}, y $t_1$, \dots,
+  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ son términos cerrados, entonces
+\[
+\Atom{f}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \approx
+\Atom{f}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n}.
+\]
+\item Si $t \approx t'$, $R$ es !!a{predicate}, y $t_1$, \dots,
+  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ son términos cerrados, entonces
+\begin{multline*}
+\Atom{R}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \in \Gamma^* \text{ si y solo si } \\
+\Atom{R}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n} \in \Gamma^*.
+\end{multline*}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Como $\Gamma^*$ es consistente y !!{complete}, $\eq[t][t'] \in \Gamma^*$
+si y solo si $\Gamma^* \Proves \eq[t][t']$. Por tanto, basta mostrar lo
+siguiente:
+\begin{enumerate}
+\item $\Gamma^* \Proves \eq[t][t]$ para todo término cerrado~$t$.
+\item Si $\Gamma^* \Proves \eq[t][t']$, entonces
+$\Gamma^* \Proves \eq[t'][t]$.
+\item Si $\Gamma^* \Proves \eq[t][t']$ y
+$\Gamma^* \Proves \eq[t'][t'']$, entonces
+$\Gamma^* \Proves \eq[t][t'']$.
+\item Si $\Gamma^* \Proves \eq[t][t']$, entonces
+\[
+\Gamma^* \Proves
+\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
+\]
+para todo !!{function} de $n$ lugares~$f$ y términos cerrados $t_1$,
+\dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
+\item Si $\Gamma^* \Proves \eq[t][t']$ y
+$\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$,
+entonces
+\[
+\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}
+\]
+para todo !!{predicate} de $n$ lugares~$R$ y términos cerrados $t_1$,
+\dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Complete la demostración de~\olref[fol][com][ide]{prop:approx-equiv}.
+\end{prob}
+
+\begin{defn}
+Supongamos que $\Gamma^*$ es un conjunto consistente y !!{complete} de oraciones en un
+lenguaje~$\Lang L$, que $t$ es un término cerrado y que $\approx$ es como en
+la definición anterior. Entonces:
+\[
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T, t \approx t'}
+\]
+y
+$\equivclass{T}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T}$.
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:term-model-factor}
+Supongamos además que $\Gamma^*$ es saturado y que $T$ no es vacío, como ocurre en la construcción de Henkin. Sea $\Struct M = \Struct M(\Gamma^*)$ el modelo de términos para~$\Gamma^*$ de \olref[mod]{defn:termmodel}. Entonces
+$\Struct{\equivclass{M}{\approx}}$ es la !!{structure} siguiente:
+\begin{enumerate}
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T}{\approx}$.
+\item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
+\item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
+  \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
+\item $\tuple{\equivrep{t_1}{\approx}, \dots, \equivrep{t_n}{\approx}} \in
+  \Assign{R}{\equivclass{M}{\approx}}$ si y solo si
+  $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$; es decir, si y solo si
+  $\Atom{R}{t_1,\dots, t_n} \in \Gamma^*$.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Obsérvese que hemos definido $\Assign{f}{\equivclass{M}{\approx}}$ y
+$\Assign{R}{\equivclass{M}{\approx}}$ para elementos de
+$\equivclass{T}{\approx}$ refiriéndonos a ellos como
+$\equivrep{t}{\approx}$; es decir, mediante \emph{representantes}~$t \in
+\equivrep{t}{\approx}$. Debemos asegurarnos de que estas definiciones
+no dependan de la elección de esos representantes; es decir, que para otras
+elecciones~$t'$ que determinen las mismas clases de equivalencia
+($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$), las definiciones den el
+mismo resultado. Por ejemplo, si $R$ es un !!{predicate} unario, la
+última cláusula de la definición dice que
+$\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ si y solo si
+$\Sat{M}{\Atom{R}{t}}$. Si, para algún otro término~$t'$ con $t \approx t'$,
+$\Sat/{M}{\Atom{R}{t'}}$, entonces la definición exigiría
+$\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$. Si
+$t \approx t'$, entonces
+$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$, pero no podemos tener a la
+vez $\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ y
+$\equivrep{t}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$. Sin
+embargo, \olref{prop:approx-equiv} garantiza que esto no puede suceder.
+\end{explain}
+
+\begin{prop}
+$\Struct{\equivclass{M}{\approx}}$ está bien definida; es decir, si $t_1$,
+  \dots, $t_n$, $t_1'$, \dots, $t_n'$ son términos cerrados y
+  $t_i \approx t_i'$ para cada $i$ entre $1$ y $n$, entonces
+\begin{enumerate}
+\item $\equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx} =
+    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$; es decir,
+  \[
+  \Atom{f}{t_1,\dots, t_n} \approx \Atom{f}{t_1',\dots, t_n'}
+  \]
+  y
+\item $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$ si y solo si
+  $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$; es decir,
+  \[
+    \Atom{R}{t_1,\dots, t_n} \in \Gamma^* \text{ si y solo si }
+    \Atom{R}{t_1',\dots, t_n'} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Se sigue de \olref{prop:approx-equiv} sustituyendo los representantes uno por uno: se aplica inducción al número de posiciones ya sustituidas, hasta alcanzar las $n$ posiciones.
+\end{proof}
+
+Como en el caso del modelo de términos, antes de demostrar el lema de verdad
+necesitamos el lema siguiente.
+
+\begin{lem} 
+\ollabel{lem:val-in-termmodel-factored} Sea $\Struct M = \Struct M
+ (\Gamma^*)$; para todo término cerrado~$t$, se tiene
+$\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}{\approx}$.
+\end{lem}
+\begin{proof} 
+La demostración es análoga a la de \olref[mod]{lem:val-in-termmodel}.
+\end{proof}
+
+\begin{prob}
+Complete la demostración de~\olref[fol][com][ide]{lem:val-in-termmodel-factored}.
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:truth}
+$\Sat{\equivclass{M}{\approx}}{!A}$ si y solo si $!A \in \Gamma^*$ para
+todas las oraciones~$!A$.
+\end{lem}
+
+\begin{proof}
+Por inducción sobre el número de conectivas y cuantificadores de~$!A$, como en la demostración de
+\olref[mod]{lem:truth}. El único caso que requiere atención adicional es
+cuando $!A \ident \eq[t][t']$.
+\begin{align*}
+\Sat{\equivclass{M}{\approx}}{\eq[t][t']} & \text{ si y solo si } \equivrep{t}{\approx} = \equivrep{t'}{\approx}
+\text{ (por definición de $\Struct{\equivclass{M}{\approx}}$)}\\
+& \text{ si y solo si } t \approx t' \text{ (por definición de $\equivrep{t}{\approx}$)}\\
+& \text{ si y solo si } \eq[t][t'] \in \Gamma^* \text{ (por definición de $\approx$).}
+\end{align*}
+\end{proof}
+
+\begin{digress}
+Obsérvese que, en el lenguaje de Henkin utilizado aquí, con infinitos símbolos de constante, $\Struct{M(\Gamma^*)}$ es !!{enumerable} e infinito; sin embargo, $\Struct{\equivclass{M}{\approx}}$ puede ser finito, pues puede
+ocurrir que solo haya un número finito de clases $\equivrep{t}{\approx}$.
+Esto es de esperar, ya que $\Gamma$ puede contener !!{sentence}s que exijan
+que toda !!{structure} en la que sean verdaderas sea finita. Por ejemplo,
+$\lforall[x][\lforall[y][x = y]]$ es una !!{sentence} consistente, pero solo se
+satisface en !!{structure}s con !!a{domain} que contiene exactamente un
+!!{element}.
+\end{digress}
+
+\end{document}

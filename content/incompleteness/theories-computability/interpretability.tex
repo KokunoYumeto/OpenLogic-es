@@ -1,0 +1,70 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: intepretability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{itp}
+
+\olsection{Las teorías en las que $\Th{Q}$ es interpretable son indecidibles}
+
+Podemos reforzar aún más estos resultados. Informalmente, una interpretación
+de un lenguaje $\Lang{L_1}$ en otro lenguaje $\Lang{L_2}$ implica definir el
+universo, los símbolos de relación y los símbolos de función de $\Lang{L_1}$
+mediante !!{formula}s de $\Lang{L_2}$. Aunque no nos detendremos a hacerlo, es
+posible precisar esta definición.
+
+\begin{thm}
+  Supongamos que $\Th{T}$ es una teoría formulada en un lenguaje en el que se
+  puede interpretar el lenguaje de la aritmética de tal manera que $\Th{T}$
+  sea consistente con la interpretación de $\Th{Q}$. Entonces $\Th{T}$ es
+  indecidible. Si $\Th{T}$ demuestra la interpretación de los axiomas de
+  $\Th{Q}$, entonces ninguna extensión consistente de $\Th{T}$ es decidible.
+\end{thm}
+
+La demostración solo requiere una pequeña modificación de la demostración del
+teorema anterior; podría usarse un contraejemplo para obtener una separación
+de $\Th{Q}$ y $\Th{\bar Q}$. Podemos considerar que $\Th{ZFC}$, la teoría de
+conjuntos de Zermelo--Fraenkel con el axioma de elección, es un fundamento
+axiomático lo bastante potente como para desarrollar buena parte de las
+matemáticas ordinarias. En $\Th{ZFC}$ pueden definirse los números naturales y,
+mediante esta interpretación, las traducciones de los axiomas de $\Th{Q}$ son demostrables en $\Th{ZFC}$. Por
+tanto, tenemos lo siguiente:
+
+\begin{cor}
+No existe ninguna extensión consistente y decidible de $\Th{ZFC}$.
+\end{cor}
+
+\begin{cor}
+No existe ninguna extensión de $\Th{ZFC}$ que sea completa, consistente y
+!!{axiomatizable} de manera computable.
+\end{cor}
+
+El lenguaje de $\Th{ZFC}$ solo tiene una relación binaria, $\in$. (De hecho,
+ni siquiera se necesita la igualdad). Para aplicar el teorema a la lógica pura de este lenguaje no hace falta suponer la consistencia de $\Th{ZFC}$: la estructura de los conjuntos hereditariamente finitos, con la relación de pertenencia, toma como dominio de la interpretación los ordinales finitos de von Neumann. El cero es el conjunto vacío y el sucesor se obtiene adjuntando cada ordinal a sí mismo. La suma y el producto se definen mediante cardinalidades de uniones disjuntas y productos de conjuntos finitos; la igualdad puede expresarse por tener los mismos elementos. Esta estructura satisface la interpretación de los axiomas de $\Th{Q}$. Los axiomas traducidos, junto con las condiciones finitas de la interpretación, forman una teoría finitamente axiomatizada y consistente. Si la validez en este lenguaje binario fuera decidible, sus consecuencias se decidirían comprobando la validez de la implicación cuyo antecedente es la conjunción de esos axiomas. Esto contradice el teorema de interpretabilidad anterior. Por tanto, tenemos lo siguiente:
+
+\begin{cor}
+La lógica de primer orden para cualquier lenguaje que tenga un símbolo de
+relación binaria es indecidible.
+\end{cor}
+
+Este resultado se extiende a cualquier lenguaje que tenga dos símbolos de
+función unarios, pues estos pueden utilizarse para simular un símbolo de
+relación binaria. Los resultados que acabamos de citar son ajustados: resulta
+que la lógica de primer orden para un lenguaje que solo tenga símbolos de
+relación \emph{unarios} y, a lo sumo, un símbolo de función \emph{unario} es
+decidible.
+
+Un último dato curioso. Sabemos que es indecidible el conjunto de las
+oraciones del lenguaje $\Obj 0$, $'$, $+$, $\times$, $<$ que son verdaderas en
+el modelo estándar. De hecho, se puede definir $<$ mediante los demás símbolos,
+y después se puede definir $+$ mediante $\times$ y $'$. Por tanto, es
+indecidible el conjunto de las oraciones verdaderas del lenguaje $\Obj 0$,
+$'$, $\times$. Por otra parte, Presburger demostró que es decidible el conjunto
+de las oraciones del lenguaje $\Obj 0$, $'$, $+$ verdaderas en el modelo
+estándar. Sin embargo, en el peor caso el procedimiento tiene un coste que lo hace impracticable desde el punto de
+vista computacional.
+
+\end{document}

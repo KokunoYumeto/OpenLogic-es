@@ -1,0 +1,50 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: equality
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{seq}{ide}
+
+\olsection{\usetoken{P}{derivation} con \usetoken{s}{identity}}
+
+Las !!{derivation}s con !!{identity} requieren secuentes iniciales y reglas de inferencia adicionales.
+
+\begin{defn}[Secuentes iniciales para $\eq$] Si $t$ es un término cerrado, entonces ${} \Sequent \eq[t][t]$ es un secuente inicial. \end{defn}
+
+Las reglas para $\eq$ son las siguientes: $t_1$ y $t_2$ son términos cerrados, y $!A(x)$ no tiene variables libres distintas de $x$.
+
+\begin{defish} \Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $ \RightLabel{$\eq$} \UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$ \DisplayProof \hfill \Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $ \RightLabel{$\eq$} \UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$ \DisplayProof \end{defish}
+
+\begin{ex} Si $s$ y $t$ son términos cerrados, entonces $\eq[s][t], !A(s)
+\Proves !A(t)$: \begin{prooftree}
+\Axiom$ !A(s) \fCenter !A(s)$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(s)$
+\RightLabel{$\eq$}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(t)$
+\end{prooftree} Esto puede resultar familiar como el principio de sustituibilidad de idénticos, o ley de Leibniz.
+
+$\Log{LK}$ demuestra que la relación $\eq$ es simétrica y transitiva: \begin{prooftree}
+\Axiom$ \fCenter \eq[t_1][t_1] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_1][t_1] $
+\RightLabel{$\eq$}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_2][t_1]$
+\DisplayProof\qquad\bottomAlignProof
+\Axiom$ \eq[t_1][t_2] \fCenter \eq[t_1][t_2] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_2] $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_3]$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
+\end{prooftree} En la !!{derivation} de la izquierda, la !!{formula}~$\eq[x][t_1]$ es nuestra $!A(x)$. A la derecha, tomamos $!A(x)$ como~$\eq[t_1][x]$. \end{ex}
+
+\begin{prob} Dé !!{derivation}s de los siguientes secuentes. Las sustituciones por variables deben evitar la captura; renómbrese antes cualquier variable ligada que sea necesario: \begin{enumerate} \item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$ \item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif y = z)]] \Sequent 
+\lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$ \end{enumerate} \end{prob}
+
+\end{document}
+

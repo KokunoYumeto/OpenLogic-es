@@ -1,0 +1,12 @@
+english	translation	forms	token	set_in	uses	decision
+Stages-are-key	Las etapas son fundamentales	"{""macro_body"": ""\\emph{Las etapas son fundamentales}""}"	\stageshier	open-logic-native-helpers.sty	6	NATIVE_HELPERS.json:stageshier; new_editorial_rendering
+Stages-are-ordered	Las etapas están ordenadas	"{""macro_body"": ""\\emph{Las etapas están ordenadas}""}"	\stagesord	open-logic-native-helpers.sty	3	NATIVE_HELPERS.json:stagesord; new_editorial_rendering
+Stages-accumulate	Las etapas acumulan	"{""macro_body"": ""\\emph{Las etapas acumulan}""}"	\stagesacc	open-logic-native-helpers.sty	7	NATIVE_HELPERS.json:stagesacc; new_editorial_rendering
+Stages-keep-going	Las etapas continúan	"{""macro_body"": ""\\emph{Las etapas continúan}""}"	\stagessucc	open-logic-native-helpers.sty	5	NATIVE_HELPERS.json:stagessucc; new_editorial_rendering
+Stages-hit-infinity	Las etapas alcanzan el infinito	"{""macro_body"": ""\\emph{Las etapas alcanzan el infinito}""}"	\stagesinf	open-logic-native-helpers.sty	5	NATIVE_HELPERS.json:stagesinf; new_editorial_rendering
+Limitation-of-size	Limitación de tamaño	"{""macro_body"": ""\\emph{Limitación de tamaño}""}"	\limofsize	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:limofsize; exact_native_section_title
+Stages-are-inexhaustible	Las etapas son inagotables	"{""macro_body"": ""\\emph{Las etapas son inagotables}""}"	\stagesinex	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:stagesinex; new_editorial_rendering
+Stages-are-super-cofinal	Las etapas superan toda familia de etapas indexada por un conjunto	"{""macro_body"": ""\\emph{Las etapas superan toda familia de etapas indexada por un conjunto}""}"	\stagescofin	open-logic-native-helpers.sty	1	NATIVE_HELPERS.json:stagescofin; new_editorial_rendering
+is atomic	$#3$ es atómica: 	"{""macro_body"": ""$#3$ es atómica: ""}"	\indcase*	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:indcase*; exact_source_phrase_parameterized
+exercise.	problema.	"{""macro_body"": ""problema.""}"	\indcase!	open-logic-native-helpers.sty	3	NATIVE_HELPERS.json:indcase!; native_reference_name_with_punctuation
+equation	ecuación	"{""singular"": ""ecuación"", ""plural"": ""ecuaciones"", ""capital_singular"": ""Ecuación"", ""capital_plural"": ""Ecuaciones""}"	\equation	open-logic-native-helpers.sty	7	NATIVE_HELPERS.json:equation; attested_noun_with_editorial_reference_forms

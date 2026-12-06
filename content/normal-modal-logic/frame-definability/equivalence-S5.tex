@@ -1,0 +1,147 @@
+% Part: normal-modal-logic
+% Chapter: frame-correspondence
+% Section: equivalence-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{frd}{es5}
+
+\olsection{Relaciones de equivalencia y \Log{S5}}
+
+La lógica modal \Log{S5} se caracteriza como el conjunto de
+!!{formula}s válidas en todos los marcos universales, es decir, aquellos
+en los que todo mundo es accesible desde cualquier mundo, incluido él
+mismo. En tal situación, $\Box$ corresponde a la necesidad y $\Diamond$
+a la posibilidad: $\Box !A$ es verdadera si $!A$ es verdadera en
+\emph{todo} mundo, y $\Diamond !A$ es verdadera si $!A$ es verdadera en
+\emph{algún} mundo. Resulta que \Log{S5} también puede caracterizarse
+como las !!{formula}s válidas en todos los marcos reflexivos, simétricos
+y transitivos, es decir, en todas las \emph{relaciones de equivalencia}.
+
+\begin{defn}
+  Una relación binaria $R$ sobre $W$ es una \emph{relación de
+  equivalencia} si y solo si es reflexiva, simétrica y transitiva. Una
+  relación $R$ sobre $W$ es \emph{universal} si y solo si $Ruv$ para
+  todos $u,v \in W$.
+\end{defn}
+
+Como \Ax{T}, \Ax{B} y \Ax{4} caracterizan los marcos reflexivos,
+simétricos y transitivos, los marcos cuya relación de accesibilidad es
+una relación de equivalencia son exactamente aquellos en los que las
+tres !!{formula}s son válidas. Las relaciones de equivalencia también
+pueden caracterizarse mediante otras combinaciones de !!{formula}s,
+pues las condiciones con las que las hemos definido son equivalentes a
+combinaciones de otras condiciones conocidas sobre~$R$.
+
+\begin{prop}\ollabel{prop:equivalences}
+  Las siguientes condiciones son equivalentes:
+  \begin{enumerate}
+  \item $R$ es una relación de equivalencia;
+  \item $R$ es reflexiva y euclidiana;
+  \item $R$ es serial, simétrica y euclidiana;
+  \item $R$ es serial, simétrica y transitiva.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[nml][frd][es5]{prop:equivalences} mostrando que:
+  \begin{enumerate}
+  \item Si $R$ es simétrica y transitiva, es euclidiana.
+  \item Si $R$ es reflexiva, es serial.
+  \item Si $R$ es reflexiva y euclidiana, es simétrica.
+  \item Si $R$ es simétrica y euclidiana, es transitiva.
+  \item Si $R$ es serial, simétrica y transitiva, es reflexiva.
+  \end{enumerate}
+  Explique por qué esto basta para demostrar que las condiciones son
+  equivalentes.
+\end{prob}
+
+\olref{prop:equivalences} es la contraparte semántica de
+\olref[prf][prs]{prop:S5}, pues ofrece una caracterización equivalente de
+la lógica modal de los marcos en los que $R$ es una relación de
+equivalencia (la lógica denominada tradicionalmente \Log{S5}).
+
+¿Qué relación existe entre las relaciones universales y las de
+equivalencia? Aunque toda relación universal es una relación de
+equivalencia, es evidente que no toda relación de equivalencia es
+universal. Sin embargo, las !!{formula}s válidas en todas las relaciones
+universales son exactamente las mismas que las válidas en todas las
+relaciones de equivalencia.
+
+\begin{prop}
+  Sea $R$ una relación de equivalencia y, para cada $w \in W$, definamos
+  la \emph{clase de equivalencia} de $w$ como el conjunto $[w] =
+  \{w'\in W : Rww'\}$. Entonces:
+  \begin{enumerate}
+  \item $w \in [w]$;
+  \item $R$ es universal en cada clase de equivalencia $[w]$;
+  \item La colección de clases de equivalencia divide $W$ en subconjuntos
+    mutuamente excluyentes y conjuntamente exhaustivos.
+  \end{enumerate}
+\end{prop}
+
+\begin{prop}\ollabel{prop:S5=univ}
+  !!^a{formula}~$!A$ es válida en todos los marcos $\mModel{F}
+  =\tuple{W,R}$ donde $R$ es una relación de equivalencia si y solo si
+  es válida en todos los marcos $\mModel{F} =\tuple{W,R}$ donde $R$ es
+  universal. Por tanto, la lógica de los marcos universales es
+  precisamente \Log{S5}.
+\end{prop}
+
+\begin{proof}
+  Es inmediato verificar que una relación universal~$R$ sobre~$W$ es
+  una equivalencia. Por tanto, si $!A$ es válida en todos los marcos
+  donde $R$ es una equivalencia, es válida en todos los marcos
+  universales. Para la otra dirección, argumentamos por contraposición:
+  supongamos que $!B$ es !!a{formula} que falla en un mundo $w$ de un
+  modelo $\mModel{M} = \tuple{W, R, V}$ basado en un marco
+  $\tuple{W,R}$ donde $R$ es una equivalencia sobre $W$. Así,
+  $\mSat/{M}{!B}[w]$. Definamos un modelo $\mModel{M}' = \tuple{W', R',
+    V'}$ como sigue:
+  \begin{enumerate}
+  \item $W' = [w]$;
+  \item $R'$ es universal sobre $W'$;
+  \item $V'(p) = V(p) \cap W'$. 
+  \end{enumerate}
+  (Así, el conjunto $W'$ de mundos de $\mModel{M}'$ está representado
+  por el área sombreada de \olref{fig:partition}.) Es fácil ver que $R$
+  y $R'$ coinciden sobre $W'$. Entonces puede mostrarse por inducción
+  sobre las !!{formula}s que, para todo $w' \in W'$,
+  $\mSat{M'}{!A}[w']$ si y solo si $\mSat{M}{!A}[w']$, para cada $!A$
+  (esto tiene sentido porque $W' \subseteq W$). En particular,
+  $\mSat/{M'}{!B}[w]$, y $!B$ falla en un modelo basado en un marco
+  universal.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \clip [rounded corners] (0,0) -- (6,0) -- (6,4) -- (0,4) --  cycle;
+    \begin{scope}
+      \clip (0,0) -- (2,0)  .. controls (1.5,1.5) and (4.5,1.5)
+      .. (4,4) -- (0,4) -- (0,0) -- cycle;
+      \filldraw[fill=gray!40] (0,4) -- (0,2) .. controls (1.5,1.5)
+      and (4.5,1.5) .. (4.5,0) -- (6,0) -- (6,4) -- (0,4) --  cycle;
+    \end{scope}
+    \draw [name path=line1] (2,0) .. controls (1.5,1.5) and (4.5,1.5) .. (4,4);
+    \draw [name path=line2] (0,2)  .. controls (1.5,1.5) and (4.5,1.5) .. (4.5,0);
+    \path [name intersections={of=line1 and line2}];
+    \draw [rounded corners, use as bounding box, very thick] (0,0)
+    -- (6,0) -- (6,4) -- (0,4) --  cycle; 
+    \node at (2,3) {$[w]$} ;
+    \node at (1,1) {$[u]$} ;
+    \node at (3,0.75) {$[v]$} ;
+    \node at (4.75,2) {$[z]$} ;
+  \end{tikzpicture}
+  \caption{Una partición de $W$ en clases de equivalencia.}
+  \ollabel{fig:partition}
+\end{figure}
+
+\end{document}
+

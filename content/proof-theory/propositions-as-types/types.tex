@@ -1,0 +1,110 @@
+% parte: lógica intuicionista
+% capítulo: proposiciones como tipos
+% sección: tipos
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{typ}
+
+\olsection{Tipos}
+
+Un término de demostración como $(MN)$ no determina por sí solo de manera unívoca la
+demostración de la que es término. Esto se debe a que las variables libres, es decir,
+los términos de demostración de los axiomas, no especifican las !!{formula}s de los
+axiomas correspondientes. Sin embargo, si las especificamos en un
+contexto~$\Gamma$ y el término es correcto para ese contexto, la demostración \emph{queda} determinada de manera unívoca.
+
+\begin{defn}
+Un \emph{contexto} para un término de demostración~$N$ es un conjunto $\Gamma$ tal que, para
+cada variable libre de~$N$, $\Gamma$ contiene exactamente un par $x : !A$.
+\end{defn}
+
+Obsérvese que la definición no exige que $\Gamma$ contenga
+$x:!A$ \emph{solo} para las variables libres de~$N$. Así, por ejemplo, $\Gamma =
+\{x:!A, y:!B, z:!C\}$ es un contexto para $\pair{x}{y}$.
+
+\begin{defn}\ollabel{defn:type}
+  Supongamos que $\Gamma$ es un contexto para~$N$. El \emph{tipo} de~$N$
+  (relativo a~$\Gamma$) se define inductivamente como sigue:
+  \begin{enumerate}
+  \item El tipo de $x$ es $!A$ si y solo si $x:!A \in \Gamma$.
+  \item Si $N$ tiene tipo~$!B$ relativo a $x:!A, \Gamma$, entonces el tipo de $\lambd[\typeof{x}{!A}][N]$ es $!A \lif !B$.
+  \item Si $N$ tiene tipo $!A \lif !B$ y $M$ tiene tipo~$!A$, entonces $(NM)$
+  tiene tipo~$!B$.
+  \item Si $N$ tiene tipo $!A$ y $M$ tiene tipo~$!B$, entonces $\pair{N}{M}$
+  tiene tipo $!A \land !B$.
+  \item Si $N$ tiene tipo~$!A_1 \land !A_2$, entonces $\proj{i}{N}$ tiene tipo~$!A_i$.
+  \item Si $N$ tiene tipo $!A$, entonces
+    $\inj[!B]{i}{N}$ tiene tipo $!A \lor !B$ si $i=1$ y tipo $!B \lor
+    !A$ si $i=2$.
+  \item Si $M$ tiene tipo $!A \lor !B$, $N_1$ tiene tipo $!C$ relativo
+  a $x_1:!A, \Gamma$ y $N_2$ tiene tipo~$!C$ relativo a $x_2:!B,
+  \Gamma$, entonces $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ tiene tipo~$!C$.
+  \item Si $N$ tiene tipo~$\lfalse$, entonces
+    $\abort{!A}{N}$ tiene tipo~$!A$.
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+Todo término de demostración~$N$ tiene exactamente un tipo relativo a un
+contexto~$\Gamma$ para~$N$, si tiene algún tipo (es decir, si es un
+término de demostración correcto).
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre~$N$.
+\end{proof}
+
+Escribimos $\Gamma \Sequent N : !A$ si el tipo de $N$ relativo a
+$\Gamma$ es~$!A$. Las cláusulas de \olref{defn:type} deberían resultar familiares:
+son precisamente las reglas de \Log{tN2i} con una pequeña diferencia:
+el contexto~$\Gamma$ es el mismo en todo momento. Podemos codificar la
+definición como un cálculo \Log{tN3i} con las reglas dadas en \olref{tab:tN3ip}.
+
+\subfile{rules-tN3}
+
+Los términos de demostración son términos de una versión del cálculo $\lambd$, el
+\emph{cálculo $\lambd$ tipado con productos, sumas y tipo vacío}. El
+cálculo $\lambd$ clásico solo tiene términos construidos a partir de variables,
+\emph{abstracciones $\lambd$}~$\lambd[x][N]$ y aplicación $(MN)$, y
+carece de la anotación por~$!A$ de la abstracción $\lambd$ tipada
+$\lambd[\typeof{x}{!A}][N]$. El cálculo $\lambd$ es un modelo de
+computación que es completo en el sentido de Turing (es decir, toda función computable parcial
+puede representarse en él mediante un término). La versión del
+cálculo $\lambd$ dada por los términos de demostración y las reglas de tipado es un
+modelo restringido de computación, pero las ideas básicas son las mismas. Está
+restringido por la asignación de tipos: solo los términos \emph{bien tipados},
+es decir, los términos de demostración con tipos (relativos a un contexto~$\Gamma$), son
+términos legales. Por ejemplo, $\lambd[x][(xx)]$ es un término legal en el
+cálculo $\lambd$ clásico no tipado, pero
+$\lambd[\typeof{x}{!A}][(xx)]$ no está bien tipado para ningún $!A$. Esto se
+debe a que las reglas de tipado exigen que, para que $(xx)$ tenga un
+tipo, el primer~$x$ tendría que tener tipo $!A \lif !B$ y el
+segundo $x$, tipo~$!A$, y esto es imposible porque $!A$ es una
+subfórmula propia de~$!A \lif !B$.
+
+Podemos entender intuitivamente los tipos como la clase de cosa nombrada por un término
+de ese tipo. Así, un término de tipo $!A \land !B$ selecciona un par con
+primer componente de tipo~$!A$ y segundo componente de tipo~$!B$, es decir,
+!!a{element} del producto~$!A \times !B$. Un término de tipo $!A \lif !B$
+es una función de cosas de tipo $!A$ a cosas de tipo~$!B$. Un término
+de tipo $!A \lor !B$ es o bien algo de tipo $!A$, o bien algo de
+tipo~$!B$, junto con la información de cuál de los dos es. Esto se parece a la
+unión disjunta de los dos conjuntos $!A$ y $!B$ definida como $\{\tuple{i,x}
+: i = 1 \text{ o } 2, x \in !A \text{ si } i = 1, x \in !B \text{ si
+} i=2\}$. El tipo $\lfalse$ es el conjunto vacío, es decir, si un término tiene
+ese tipo, no puede nombrar nada. Como la deducción natural (incluida
+\Log{tN3i}) es consistente, no hay ninguna !!{proof} de~$\lfalse$ salvo que
+haya supuestos abiertos, por lo que no hay ningún término de demostración cerrado (término
+sin variables libres) que tenga tipo~$\lfalse$.
+
+Los operadores del cálculo $\lambd$ tipado producen términos que
+intuitivamente nombran la clase adecuada de cosa, siempre que los términos a los que se
+aplican nombren ciertas cosas. Por ejemplo, «si $N_1 : !A$ y $N_2 : !B$,
+entonces $\pair{N_1}{N_2} : !A \land !B$» dice que, si $N_1$ nombra
+algo de tipo~$!A$ y $N_2$ nombra algo de tipo~$!B$, entonces
+$\pair{N_1}{N_2}$ nombra algo de tipo $!A \land !B$.
+
+\end{document}

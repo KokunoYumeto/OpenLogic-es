@@ -1,0 +1,82 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: equivalence-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{eqv}
+
+\olsection{Relaciones de equivalencia}
+
+La relación identidad sobre un conjunto es reflexiva, simétrica y transitiva.
+Las relaciones~$R$ que poseen estas tres propiedades son muy frecuentes.
+
+\begin{defn}[Relación de equivalencia]
+Una relación $R \subseteq A^2$ que es reflexiva, simétrica y transitiva se
+llama \emph{relación de equivalencia}. Se dice que los !!{element}s $x$ e
+$y$ de~$A$ son \emph{$R$-equivalentes} si~$Rxy$.
+\end{defn}
+
+Las relaciones de equivalencia dan lugar a la noción de \emph{clase de
+equivalencia}. Una relación de equivalencia ``divide'' el dominio en distintas
+partes. Dentro de cada parte, todos los objetos están relacionados entre sí;
+ningún objeto de una parte está relacionado con un objeto de otra. A veces
+resulta útil hablar \emph{directamente} de estas partes. Para ello,
+introducimos una definición:
+
+\begin{defn}\ollabel{def:equivalenceclass}
+Sea $R \subseteq A^2$ una relación de equivalencia. Para cada $x \in A$, la
+\emph{clase de equivalencia} de $x$ en~$A$ es el conjunto $\equivrep{x}{R} =
+\Setabs{y \in A}{Rxy}$. El \emph{cociente} de $A$ por~$R$ es
+$\equivclass{A}{R} = \Setabs{\equivrep{x}{R}}{x \in A}$; es decir, el
+conjunto de estas clases de equivalencia.
+\end{defn}
+
+El resultado siguiente justifica la definición de clase de equivalencia al
+demostrar que las clases de equivalencia son, en efecto, las partes de~$A$:
+
+\begin{prop}
+Si $R \subseteq A^2$ es una relación de equivalencia, entonces $Rxy$ si y solo
+si $\equivrep{x}{R} = \equivrep{y}{R}$.
+\end{prop}
+
+\begin{proof}
+Para la dirección de izquierda a derecha, supongamos $Rxy$ y sea $z \in
+\equivrep{x}{R}$. Por definición, $Rxz$. Como $R$ es una relación de
+equivalencia, $Ryz$. (En detalle: como $Rxy$ y~$R$ es simétrica, tenemos
+$Ryx$; y como $Rxz$ y~$R$ es transitiva, tenemos~$Ryz$.) Por tanto, $z \in
+\equivrep{y}{R}$. Generalizando, $\equivrep{x}{R} \subseteq
+\equivrep{y}{R}$. Pero, exactamente del mismo modo, $\equivrep{y}{R}
+\subseteq \equivrep{x}{R}$. Por extensionalidad, $\equivrep{x}{R} =
+\equivrep{y}{R}$.
+
+Para la dirección de derecha a izquierda, supongamos $\equivrep{x}{R} =
+\equivrep{y}{R}$. Como $R$ es reflexiva, $Ryy$, de modo que $y \in
+\equivrep{y}{R}$. Por tanto, también $y \in \equivrep{x}{R}$, por la
+hipótesis de que $\equivrep{x}{R} = \equivrep{y}{R}$. Por tanto, $Rxy$.
+\end{proof}
+
+\begin{ex}
+La aritmética modular ofrece un buen ejemplo de relaciones de equivalencia.
+Para cualesquiera $a$, $b \in \Nat$ y $n \in \PosInt$, digamos que $a \equiv_n b$ si
+y solo si dividir $a$ por~$n$ da el mismo residuo que dividir $b$ por~$n$.
+(En una formulación más simbólica: $a \equiv_n b$ si y solo si, para algún $k
+\in \Int$, $a - b = kn$.) Ahora bien, $\equiv_n$ es una relación de
+equivalencia para todo~$n$. Además, hay exactamente $n$ clases de equivalencia
+distintas generadas por~$\equiv_n$; es decir, $\equivclass{\Nat}{\equiv_n}$
+tiene $n$ !!{element}s.
+Estas son: el conjunto de los números divisibles por $n$ sin residuo, es decir,
+$\equivrep{0}{\equiv_n}$; el conjunto de los números que al dividirse por $n$
+dejan residuo~$1$, es decir, $\equivrep{1}{\equiv_n}$; \ldots; y el conjunto
+de los números que al dividirse por~$n$ dejan residuo~$n-1$, es decir,
+$\equivrep{n-1}{\equiv_n}$.
+\end{ex}
+
+\begin{prob}
+Demuestre que $\equiv_n$ es una relación de equivalencia para todo $n \in
+\PosInt$, y que $\equivclass{\Nat}{\equiv_n}$ tiene exactamente $n$ miembros.
+\end{prob}
+
+\end{document}

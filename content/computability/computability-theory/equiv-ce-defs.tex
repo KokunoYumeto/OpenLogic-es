@@ -1,0 +1,175 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: equiv-ce-defs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{eqc}
+
+\olsection[Definiciones de conjuntos c.e.]{Definiciones equivalentes de
+  los conjuntos computablemente enumerables}
+
+
+El resultado siguiente ofrece varios enunciados equivalentes importantes
+de lo que significa ser computablemente enumerable.
+
+\begin{thm}
+\ollabel{thm:ce-equiv}
+Sea $S$ un conjunto de números naturales. Entonces las condiciones
+siguientes son equivalentes:
+\begin{enumerate}
+\item\ollabel{case:ce} $S$ es computablemente enumerable.
+\item\ollabel{case:ran-pc} $S$ es la imagen de una función computable
+\emph{parcial}.
+\item\ollabel{case:ran-prim} $S$ es vacío o es la imagen de una función
+recursiva primitiva.
+\item\ollabel{case:ce-domain} $S$ es el \emph{dominio} de una función
+computable parcial.
+\end{enumerate}
+\end{thm}
+
+\begin{explain}
+Las tres primeras cláusulas dicen que, de manera equivalente, podemos
+considerar que cualquier conjunto computablemente enumerable no vacío es
+enumerado por una función computable, por una función computable parcial o
+por una función recursiva primitiva. La cuarta cláusula nos dice que, si
+$S$ es computablemente enumerable, entonces, para algún índice~$e$,
+\[
+S = \Setabs{x}{\cfind{e}(x) \fdefined}.
+\]
+En otras palabras, $S$ es el conjunto de entradas para las cuales se
+detiene la computación de $\cfind{e}$. Por esta razón, los conjuntos
+computablemente enumerables se denominan a veces \emph{semidecidibles}: si
+un número pertenece al conjunto, finalmente se obtiene un «sí», pero, si
+no pertenece, ¡nunca se obtiene un «no»!{}
+\end{explain}
+
+\begin{proof}
+Como toda función recursiva primitiva es computable y toda función
+computable es computable parcial, \olref{case:ran-prim} implica
+\olref{case:ce}, y \olref{case:ce} implica~\olref{case:ran-pc}. (Obsérvese
+que, si $S$ es vacío, $S$~es la imagen de la función computable parcial
+que no está definida en ningún punto.) Si demostramos que
+\olref{case:ran-pc} implica \olref{case:ran-prim}, habremos demostrado que
+las tres primeras cláusulas son equivalentes.
+
+Supóngase, por tanto, que $S$ es la imagen de la función computable
+parcial $\cfind{e}$. Si $S$ es vacío, hemos terminado. En caso contrario,
+sea $a$ un elemento cualquiera de~$S$. Por el teorema de la forma normal
+de Kleene, podemos escribir
+\[
+\cfind{e}(x) = U(\umin{s}{T(e, x, s)}).
+\]
+En particular, $\cfind{e}(x) \fdefined$ y $= y$ si y solo si existe un $s$
+tal que $T(e, x, s)$ y $U(s) = y$. Defínase $f(z)$ mediante
+\[
+f(z) = \begin{cases}
+  U((z)_1) & \text{si $T(e, (z)_0, (z)_1)$} \\
+  a        & \text{en caso contrario.}
+\end{cases}
+\]
+Entonces $f$ es recursiva primitiva, pues $T$ y $U$ lo son.
+\iftag{TMs}{Expresado en términos de máquinas de Turing, si $(z)_1$
+  codifica una computación de la máquina $M_e$ que se detiene para la
+  entrada $(z)_0$, entonces $f$ devuelve la salida de esa computación;
+  en caso contrario, devuelve~$a$.}{}
+
+Debemos demostrar que $S$ es la imagen de~$f$, es decir, que, para todo
+número natural~$y$, $y \in S$ si y solo si pertenece a la imagen de~$f$.
+En una dirección, supóngase que $y \in S$. Entonces $y$ pertenece a la
+imagen de $\cfind{e}$, de modo que, para ciertos $x$ y~$s$, se cumple
+$T(e,x,s)$ y $U(s) = y$. Pero entonces $y = f(\tuple{x,s})$. Recíprocamente,
+supóngase que $y$ pertenece a la imagen de~$f$. Entonces o bien $y = a$,
+o bien, para algún~$z$, $T(e,(z)_0,(z)_1)$ y $U((z)_1) = y$. Como, en este
+último caso, $\cfind{e}((z)_0) \fdefined = y$, en cualquiera de los dos casos
+$y$ pertenece a~$S$.
+
+(La notación $\cfind{e}(x) \fdefined = y$ significa «$\cfind{e}(x)$ está
+definida y es igual a $y$». Podríamos usar simplemente $\cfind{e}(x) = y$,
+pero la flecha adicional resulta útil a veces para recordarnos que estamos
+tratando con una función parcial.)
+
+Para terminar la demostración de \olref{thm:ce-equiv}, basta con demostrar
+que \olref{case:ce} y~\olref{case:ce-domain} son equivalentes. Demostremos
+primero que \olref{case:ce} implica~\olref{case:ce-domain}. Si $S$
+es vacío, es el dominio de la función indefinida en todos los
+argumentos. Si $S$ no es vacío, supóngase que
+$S$ es la imagen de una función computable~$f$, es decir,
+\[
+S = \Setabs{y}{\text{para algún $x$, } f(x) = y}.
+\]
+Sea
+\[
+g(y) = \umin{x}{(f(x) = y)}.
+\]
+Entonces $g$ es una función computable parcial, y $g(y)$ está definida si
+y solo si, para algún~$x$, $f(x) = y$. En otras palabras, el dominio
+de~$g$ es la imagen de~$f$. \iftag{TMs}{Expresado en términos de
+máquinas de Turing: dada una máquina de Turing~$F$ que enumera los
+elementos de~$S$, sea $G$ la máquina de Turing que semidecide $S$ buscando
+entre las salidas de~$F$ para comprobar si un elemento dado pertenece al
+conjunto, se detiene si pertenece y sigue buscando indefinidamente si no
+pertenece.}{}
+
+Por último, para demostrar que \olref{case:ce-domain} implica
+~\olref{case:ce}, supóngase que $S$~es el dominio de la función computable
+parcial~$\cfind{e}$, es decir,
+\[
+S = \Setabs{x}{\cfind{e}(x) \fdefined}.
+\]
+Si $S$ es vacío, hemos terminado; en caso contrario, sea $a$ un elemento
+cualquiera de~$S$. Defínase $f$ mediante
+\[
+f(z) = \begin{cases}
+(z)_0 & \text{si $T(e,(z)_0,(z)_1)$} \\
+a & \text{en caso contrario.}
+\end{cases}
+\]
+Entonces, como antes, un número $x$ pertenece a la imagen de~$f$ si y
+solo si $\cfind{e}(x) \fdefined$, es decir, si y solo si $x \in S$.
+\iftag{TMs}{Expresado en términos de máquinas de Turing: dada una máquina
+$M_e$ que semidecide $S$, se enumeran los elementos de $S$ recorriendo
+todas las computaciones posibles de máquinas de Turing y devolviendo las
+entradas que corresponden a computaciones que se detienen.}{}
+\end{proof}
+
+La cláusula~\olref{case:ce-domain} de \olref{thm:ce-equiv} nos proporciona
+un modo conveniente de enumerar los conjuntos computablemente enumerables:
+para cada~$e$, sea $W_e$ el dominio de $\cfind{e}$, es decir,
+\[
+W_e = \Setabs{x}{\cfind{e}(x) \fdefined}.
+\] 
+Entonces, si $A$ es cualquier conjunto computablemente enumerable,
+$A = W_e$ para algún~$e$.
+
+El resultado siguiente proporciona otra caracterización más de los
+conjuntos computablemente enumerables.
+
+\begin{thm}
+\ollabel{thm:exists-char}
+Un conjunto $S$ es computablemente enumerable si y solo si existe una
+relación computable $R(x,y)$ tal que
+\[
+S = \Setabs{ x }{ \lexists[y][R(x,y)] }.
+\]
+\end{thm}
+
+\begin{proof}
+En una dirección, supóngase que $S$ es computablemente enumerable.
+Entonces, para algún $e$, $S = W_e$. Para este valor de~$e$ podemos
+escribir $S$ como
+\[
+S = \Setabs{ x }{ \lexists[y][T(e, x, y)] }.
+\]
+En la dirección inversa, supóngase que $S = \Setabs{ x }{
+  \lexists[y][R(x, y)] }$. Defínase $f$~mediante
+\[
+f(x) \simeq \umin{y}{R(x, y)}.
+\]
+Entonces $f$ es computable parcial, y $S$ es el dominio de~$f$.
+\end{proof}
+
+
+\end{document}

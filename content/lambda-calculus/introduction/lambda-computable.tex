@@ -1,0 +1,43 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: lambda-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{cmp}
+\olsection{Las funciones \usetoken{p}{lambda definable} son computables}
+
+\begin{thm}
+\ollabel{thm:lambda-computable}
+Si una función parcial $f$ es $\lambd$-definida por un término lambda,
+entonces es computable.
+\end{thm}
+
+\begin{proof}
+Supóngase que una función~$f$ es $\lambd$-definida por un término
+lambda~$X$. Describamos un procedimiento informal para calcular~$f$. Ante
+una entrada $m_0$, \dots,~$m_{n-1}$, escríbase el término $X \num m_0
+\ldots \num m_{n-1}$. Constrúyase un árbol escribiendo primero todas las
+reducciones de un paso del término original; debajo de ellas, todas las
+reducciones de un paso de esos términos (es decir, las reducciones de dos
+pasos del término original); y continúese de este modo. Si en algún momento
+se alcanza un numeral, devuélvase este como respuesta; de lo contrario, la
+función no está definida.
+
+La tesis de Church nos dice que esta función es computable. Una mejor manera
+de demostrar el teorema consistiría en dar una descripción recursiva de este
+procedimiento de búsqueda. Por ejemplo, podría definirse una secuencia de
+funciones y relaciones recursivas primitivas como
+«$\fn{IsASubterm}$», «$\fn{Substitute}$»,
+«$\fn{ReducesToInOneStep}$», «$\fn{ReductionSequence}$»,
+«$\fn{Numeral}$», etc. El procedimiento recursivo parcial para calcular
+$f(m_0, \dots, m_{n-1})$ consiste entonces en buscar una secuencia de
+reducciones de un paso que comience por $X \num{m_0} \dots
+\num{m_{n-1}}$ y termine en un numeral, y devolver el número correspondiente
+a ese numeral. Los detalles son largos y tediosos, pero por lo demás
+rutinarios.
+\end{proof}
+
+\end{document}

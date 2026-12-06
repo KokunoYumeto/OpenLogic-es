@@ -1,0 +1,63 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: complete-consistent-sets
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{ccs}
+
+\olsection{Conjuntos $\Sigma$-consistentes completos}
+
+Supongamos que $\Sigma$ es un conjunto de !!{formula}s modales; piénsese en ellas como los axiomas o principios definitorios de una lógica modal normal. Un conjunto $\Gamma$ es $\Sigma$-consistente si y solo si $\Gamma \Proves/[\Sigma] \lfalse$, es decir, si no hay !!{derivation} de~$!A_1 \lif (!A_2 \lif \cdots (!A_n \lif
+\lfalse)\dots)$ a partir de $\Sigma$, donde cada $!A_i \in \Gamma$. Construiremos un modelo ``canónico'' en el que cada mundo se considera un tipo especial de conjunto $\Sigma$-consistente: uno que no solo es $\Sigma$-consistente, sino máximamente consistente, en el sentido de que determina el valor de verdad de cada !!{formula} modal: para cada $!A$, o bien $!A
+\in \Gamma$ o $\lnot !A \in \Gamma$:
+
+\begin{defn} Un conjunto $\Gamma$ es \emph{$\Sigma$-consistente completo} si y solo si es $\Sigma$-consistente y, para cada~$!A$, o bien $!A \in \Gamma$ o bien $\lnot !A \in \Gamma$. \end{defn}
+
+Los conjuntos $\Sigma$-consistentes completos $\Gamma$ tienen una serie de propiedades útiles. En primer lugar, son deductivamente cerrados, es decir, si $\Gamma
+\Proves[\Sigma] !A$, entonces $!A \in \Gamma$. Esto significa en particular que cada instancia de !!a{formula}~$!A \in \Sigma$ también es un elemento de este conjunto ($\in
+\Gamma$). Además, la pertenencia a $\Gamma$ refleja las condiciones de verdad de las conectivas proposicionales. Esto será importante cuando definamos el "modelo canónico".
+
+\begin{prop}\ollabel{prop:ccs-properties} Supongamos que $\Gamma$ es $\Sigma$-consistente completo. Entonces: \begin{enumerate} \item \ollabel{prop:ccs-closed}%
+ $\Gamma$ es deductivamente cerrado en~$\Sigma$.   \item \ollabel{prop:ccs-sigma}%
+ $\Sigma \subseteq \Gamma$.   \tagitem{prvFalse}{\ollabel{prop:ccs-lfalse}%
+ $\lfalse \notin \Gamma$}{} \tagitem{prvTrue}{\ollabel{prop:ccs-ltrue}%
+ $\ltrue \in \Gamma$}{} \item \ollabel{prop:ccs-lnot}%
+ $\lnot!A \in \Gamma$ si y solo si $!A \notin
+    \Gamma$.   \tagitem{prvAnd}{\ollabel{prop:ccs-land}%
+ $!A \land !B \in \Gamma$ si y solo si $!A \in \Gamma$ y $!B \in \Gamma$}{} \tagitem{prvOr}{\ollabel{prop:ccs-lor}%
+ $!A \lor !B \in \Gamma$ si y solo si $!A \in \Gamma$ o $!B \in \Gamma$}{} \tagitem{prvIf}{\ollabel{prop:ccs-lif}%
+ $!A \lif !B \in \Gamma$ si y solo si $!A \notin \Gamma$ o $!B \in \Gamma$}{} \tagitem{prvIff}{\ollabel{prop:ccs-liff}%
+ $!A \liff !B \in \Gamma$ si y solo si $!A \in \Gamma$ y $!B \in
+    \Gamma$, o $!A \notin \Gamma$ y $!B \notin \Gamma$}{} \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Supongamos $\Gamma \Proves[\Sigma] !A$ pero $!A \notin
+    \Gamma$. Entonces, dado que $\Gamma$ es $\Sigma$-consistente completo, $\lnot!A \in \Gamma$. Esto haría que $\Gamma$ fuera inconsistente, ya que $!A, \lnot !A \Proves[\Sigma] \lfalse$.        \item Si $!A \in \Sigma$ entonces $\Gamma \Proves[\Sigma] !A$, y $!A
+    \in \Gamma$ por cierre deductivo, es decir, por el caso~\olref{prop:ccs-closed}.        \tagitem{prvFalse}{Si $\lfalse \in \Gamma$, entonces $\Gamma
+    \Proves[\Sigma] \lfalse$, por lo que $\Gamma$ sería $\Sigma$-inconsistente.}{} \tagitem{prvTrue}{$\Gamma \Proves[\Sigma] \ltrue$, entonces $\ltrue \in
+    \Gamma$ por cierre deductivo, es decir, caso~\olref{prop:ccs-closed}.}{}
+
+\item Si $\lnot!A \in \Gamma$, entonces por consistencia $!A \notin
+    \Gamma$; y si $!A \notin \Gamma$, entonces $\lnot !A \in \Gamma$, ya que $\Gamma$ es $\Sigma$-consistente completo.        \tagitem{prvAnd}{\iftag{probAnd}{Ejercicio.}{Supongamos $!A \land !B \in
+      \Gamma$. Dado que $(!A \land !B) \lif !A$ es una instancia tautológica, $!A \in \Gamma$ por cierre deductivo, es decir, caso~\olref{prop:ccs-closed}. Lo mismo ocurre con $!B \in \Gamma$. Por otro lado, supongamos tanto $!A \in \Gamma$ como $!B \in
+      \Gamma$. Entonces el cierre deductivo implica $(!A \land !B) \in
+      \Gamma$, ya que $!A \lif (!B \lif (!A \land !B))$ es una instancia tautológica.}}{}
+
+  \tagitem{prvOr}{\iftag{probOr}{Ejercicio.}{Supongamos $!A \lor !B \in
+      \Gamma$, y $!A \notin \Gamma$ y $!B \notin \Gamma$. Dado que $\Gamma$ es $\Sigma$-consistente completo, $\lnot!A \in \Gamma$ y $\lnot !B \in \Gamma$. Entonces $\lnot(!A \lor !B) \in \Gamma$ ya que $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ es una instancia tautológica. Esto significaría que $\Gamma$ es $\Sigma$-inconsistente, una contradicción. Recíprocamente, si $!A \in \Gamma$ o $!B \in \Gamma$, las instancias tautológicas $!A \lif (!A \lor !B)$ y $!B \lif (!A \lor !B)$, junto con el cierre deductivo, dan $!A \lor !B \in \Gamma$.}}{} \tagitem{prvIf}{\iftag{probIf}{Ejercicio.}{Supongamos $!A \lif !B \in
+      \Gamma$ y $!A \in \Gamma$; luego $\Gamma \Proves[\Sigma] !B$, de donde $!B \in \Gamma$ por cierre deductivo. Por el contrario, si $!A
+      \lif !B \notin \Gamma$ entonces, dado que $\Gamma$ es $\Sigma$-consistente completo, $\lnot (!A \lif !B) \in \Gamma$. Dado que $\lnot(!A \lif !B) \lif !A$ es una instancia tautológica, $!A \in
+      \Gamma$ por cierre deductivo. Dado que $\lnot(!A \lif !B) \lif
+      \lnot !B$ es una instancia tautológica, $\lnot !B \in
+      \Gamma$. Entonces $!B \notin \Gamma$ ya que $\Gamma$ es consistente con $\Sigma$.}}{} \tagitem{prvIff}{\iftag{probIff}{Ejercicio.}{Supongamos $!A \liff !B \in
+      \Gamma$. Si $!A \in \Gamma$, entonces $!B \in \Gamma$, ya que $(!A
+      \liff !B) \lif (!A \lif !B)$ es una instancia tautológica. De manera similar, si $!B \in \Gamma$, entonces $!A \in \Gamma$.       Entonces, tanto $!A \in \Gamma$ como $!B \in \Gamma$, o ni $!A \in \Gamma$ ni $!B \in \Gamma$.              Recíprocamente, supongamos $!A \liff !B \notin \Gamma$. Dado que $\Gamma$ es $\Sigma$-consistente completo, $\lnot (!A \liff !B) \in
+      \Gamma$. Dado que $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$ es una instancia tautológica, si $!A \in \Gamma$ entonces $\lnot !B \in
+      \Gamma$, y dado que $\Gamma$ es consistente con $\Sigma$, $!B \notin
+      \Gamma$. De manera similar, si $!B \in \Gamma$, entonces $!A \notin \Gamma$. Además, $\lnot(!A \liff !B) \lif (!A \lor !B)$ es una instancia tautológica, de modo que $!A \lor !B \in \Gamma$ por cierre deductivo. Por el caso de la disyunción, al menos una de las dos fórmulas pertenece a $\Gamma$. Por tanto, ni $!A \in \Gamma$ y $!B \in \Gamma$, ni $!A \notin
+      \Gamma$ y $!B \notin \Gamma$.}}{} \end{enumerate} \end{proof}
+
+\begin{probtag}{probAnd,probOr,probIf,probIff} Complete la demostración de \olref[nml][com][ccs]{prop:ccs-properties}. \end{probtag}
+
+\end{document}

@@ -1,0 +1,154 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{lob}
+
+\olsection{Teorema de L\"ob}
+
+La oración de G\"odel para una teoría~$\Th{T}$ es un punto fijo de $\lnot
+\OProv[\Th{T}](y)$, es decir, !!a{sentence}~$!G$ tal que
+\[
+\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
+\]
+Si $\Th{T}$ es consistente, no es !!{derivable}, porque si $\Th{T} \Proves !G$, (a) por la condición de
+!!{derivability}~P1, $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$, y (b)
+$\Th{T} \Proves !G$ junto con $\Th{T} \Proves \lnot
+\OProv[\Th{T}](\gn{!G}) \liff !G$ da $\Th{T} \Proves \lnot
+\OProv[\Th{T}](\gn{!G})$, por lo que $\Th{T}$ sería inconsistente. Ahora es
+natural preguntar por el estatus de un punto fijo de $\OProv[\Th{T}](y)$, es
+decir, !!a{sentence}~$!H$ tal que
+\[
+\Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
+\]
+Si fuera !!{derivable}, $\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$ por la
+condición~P1, pero la misma conclusión se obtiene si se aplica modus ponens a
+la equivalencia anterior. Por tanto, no se obtiene que $\Th{T}$ sea
+inconsistente, al menos no mediante el mismo argumento que en el caso de la
+oración de G\"odel. Esto, por supuesto, no muestra que $\Th{T}$
+\emph{sí} derive~$!H$.
+
+Puede avanzarse en esta cuestión si se la generaliza un poco. La dirección de
+izquierda a derecha de la equivalencia de punto fijo,
+$\OProv[\Th{T}](\gn{!H}) \lif !H$, es una instancia de un esquema general
+denominado \emph{principio de reflexión}: $\OProv[\Th{T}](\gn{!A}) \lif !A$.
+Se lo denomina así porque expresa, en cierto sentido, que $\Th{T}$ puede
+«reflexionar» sobre lo que puede !!{derive}; en esencia dice: «Si $\Th{T}$
+puede !!{derive}~$!A$, entonces~$!A$ es verdadera», para cualquier~$!A$. La verdad de todas estas instancias en el modelo estándar requiere que la teoría sea correcta en él, y ello sugiere que, en
+general, las teorías no podrán !!{derive} todas sus instancias. Entonces,
+¿cuáles instancias puede una teoría (suficientemente fuerte y que satisfaga las
+condiciones de !!{derivability}) !!{derive}? Sin duda, todas aquellas en las
+que la propia $!A$ sea !!{derivable}. Y eso es todo, como muestra el resultado
+siguiente.
+
+\begin{thm}\ollabel{thm:lob}
+Sea $\Th{T}$ una teoría !!{axiomatizable} que extienda $\Th{Q}$, y supóngase que
+$\OProv[\Th{T}](y)$ es una fórmula que satisface las condiciones P1--P3 de
+\olref[prc]{sec}. Para cualquier oración~$!A$, si $\Th{T}$ deriva $\OProv[\Th{T}](\gn{!A}) \lif !A$,
+entonces, de hecho, $\Th{T}$ deriva $!A$.
+\end{thm}
+
+Dicho de otro modo, si $\Th{T} \Proves/ !A$, entonces $\Th{T} \Proves/
+\OProv[\Th{T}](\gn{!A}) \lif !A$. Este resultado se conoce como teorema de
+L\"ob.
+
+\begin{explain}
+La idea heurística de la demostración del teorema de L\"ob es una ingeniosa
+demostración de que Papá Noel existe. (Si no le agrada esa conclusión, puede
+sustituirla libremente por cualquier otra conclusión que prefiera). Es esta:
+\begin{enumerate}
+\item Sea $X$ la oración «Si $X$ es verdadera, entonces Papá Noel existe».
+\item Supóngase que $X$ es verdadera.
+\item Entonces se cumple lo que afirma; es decir, se tiene: si $X$ es
+  verdadera, entonces Papá Noel existe.
+\item Puesto que se está suponiendo que $X$ es verdadera, puede concluirse que
+  Papá Noel existe, por modus ponens a partir de (2) y~(3).
+\item Se ha conseguido derivar (4), «Papá Noel existe», a partir del
+  supuesto~(2), «$X$ es verdadera». Por demostración condicional, se ha
+  mostrado: «Si $X$ es verdadera, entonces Papá Noel existe».
+\item Pero esta no es sino la oración~$X$. Por tanto, se ha mostrado que $X$
+  es verdadera.
+\item Pero entonces, por el argumento (2)--(4) anterior, Papá Noel existe.
+\end{enumerate}
+Una formalización de esta idea, en la que «es verdadera» se sustituye por «es
+!!{derivable}» y «Papá Noel existe» por~$!A$, proporciona la demostración del
+teorema de L\"ob. El truco consiste en aplicar el lema del punto fijo a la
+!!{formula}~$\OProv[\Th{T}](y) \lif !A$. Su punto fijo corresponde a la
+oración~$X$ del esbozo anterior.
+\end{explain}
+
+\begin{proof}[Demostración de \olref{thm:lob}]
+Supóngase que $!A$ es !!a{sentence} tal que $\Th{T}$ deriva
+$\OProv[\Th{T}](\gn{!A}) \lif !A$. Sea $!B(y)$ la
+!!{formula}~$\OProv[\Th{T}](y) \lif !A$, y úsese el lema del punto fijo para
+hallar !!a{sentence}~$!D$ tal que $\Th{T}$ deriva $!D \liff
+!B(\gn{!D})$. Entonces cada una de las fórmulas siguientes es !!{derivable}
+en $\Th{T}$:
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{$!D$ es un punto fijo de~$!B(y)$}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{a partir de \olref{L-1}}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{a partir de \olref{L-2} por la condición P1}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{a partir de \olref{L-3} usando la condición P2}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{a partir de \olref{L-4} usando P2 nuevamente} \notag\\
+& \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{por la condición de !!{derivability} P3} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{a partir de \olref{L-5} y \olref{L-6}}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{por el supuesto del teorema} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{a partir de \olref{L-7} y \olref{L-8}}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{a partir de \olref{L-1}}\notag \\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{a partir de \olref{L-9} y \olref{L-10}}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{a partir de \olref{L-11} por la condición~P1}\notag \\
+  & !A \qquad\qquad\text{a partir de \olref{L-9} y \olref{L-12}}\notag
+\end{align}
+\end{proof}
+
+Con el teorema de L\"ob se obtiene una demostración breve del segundo
+teorema de incompletitud (para teorías que tienen un predicado de !!{derivability}
+que satisface las condiciones P1--P3): si $\Th{T} \Proves
+\OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, entonces $\Th{T} \Proves
+\lfalse$. Si $\Th{T}$ es consistente, $\Th{T} \Proves/ \lfalse$. Por tanto,
+$\Th{T} \Proves/ \OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, es decir,
+$\Th{T} \Proves/ \OCon[\Th{T}]$. También puede aplicarse para mostrar
+que~$!H$, el punto fijo de $\OProv[\Th{T}](x)$, es !!{derivable}. En efecto,
+puesto que
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{en particular}
+    \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H
+\end{align*}
+se sigue, por el teorema de L\"ob, que $\Th{T} \Proves !H$.
+
+% Going in the other direction, for homework I
+% may ask you to work through a short proof of L\"ob's theorem, using
+% the second incompleteness theorem instead of the fixed-point lemma.
+
+\begin{prob}
+Sea $\Th{T}$ una teoría axiomatizada de manera computable y sea
+$\OProv[\Th{T}]$ un predicado de !!{derivability} para $\Th{T}$. Considérense las
+cuatro afirmaciones siguientes:
+\begin{enumerate}
+\item Si $T \Proves !A$, entonces $T \Proves \OProv[\Th{T}](\gn{!A})$.
+\item $T \Proves !A \lif \OProv[\Th{T}](\gn{!A})$.
+\item Si $T \Proves \OProv[\Th{T}](\gn{!A})$, entonces $T \Proves !A$.
+\item $T \Proves \OProv[\Th{T}](\gn{!A}) \lif !A$
+\end{enumerate}
+¿Bajo qué condiciones es verdadera cada una de estas afirmaciones?
+\end{prob}
+
+\end{document}

@@ -1,0 +1,149 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{snd}
+
+\olsection{Corrección de la deducción natural}
+
+Se demostrará ahora la corrección de la deducción natural con respecto a la
+semántica relacional; es decir, se mostrará que, si !!a{formula} es
+!!{derivable} a partir de un conjunto de supuestos, entonces ese conjunto de
+supuestos tiene como consecuencia lógica la !!{formula}.
+
+\begin{thm}[Corrección]
+  \ollabel{thm:soundness}
+  Si $\Gamma \Proves !A$, entonces $ \Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+  Se demuestra que, si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
+  La demostración procede por inducción sobre la !!{derivation} de~$!A$ a
+  partir de~$\Gamma$.
+  
+  \begin{enumerate}
+  \item Si la !!{derivation} consta únicamente del supuesto~$!A$, se tiene $!A
+    \Proves !A$ y se desea mostrar que $!A \Entails !A$. Supóngase que
+    $\mSat{M}{!A}[w]$. Entonces, trivialmente, $\mSat{M}{!A}[w]$.
+
+  \item La !!{derivation} termina en $\Intro{\land}$:
+    \iftag{probAnd}{Ejercicio.}{Las !!{derivation}s de las premisas $!B$ a
+      partir de los supuestos~$\Gamma$ !!{undischarged}s y de~$!C$ a partir de
+      los supuestos~$\Delta$ !!{undischarged}s muestran que $\Gamma \Proves !B$
+      y $\Delta \Proves !C$. Por hipótesis de inducción, se tiene $\Gamma
+      \Entails !B$ y $\Delta \Entails !C$. Debe mostrarse que $\Gamma \cup
+      \Delta \Entails !B \land !C$, pues los supuestos !!{undischarged}s de la
+      !!{derivation} completa son $\Gamma$ junto con $\Delta$. Supóngase,
+      entonces, que $\mSat{M}{\Gamma \cup \Delta}[w]$. También se tiene
+      $\mSat{M}{\Gamma}[w]$. Como $\Gamma \Entails !B$, $\mSat{M}{!B}[w]$. De
+      manera análoga, $\mSat{M}{!C}[w]$. Por tanto, $\mSat{M}{!B \land !C}[w]$.}
+
+  \item La !!{derivation} termina en $\Elim{\land}$:
+    \iftag{probAnd}{Ejercicio.}{La !!{derivation} de la premisa $!B \land !C$ a
+        partir de los supuestos $\Gamma$ !!{undischarged}s muestra que $\Gamma
+        \Proves !B \land !C$. Por hipótesis de inducción, $\Gamma \Entails !B
+        \land !C$. Debe mostrarse que $\Gamma \Entails !B$. Supóngase, pues,
+        que $\mSat{M}{\Gamma}[w]$. Como $\Gamma \Entails !B \land !C$,
+        $\mSat{M}{!B \land !C}[w]$. Entonces también $\mSat{M}{!B}[w]$. De
+        manera análoga, si $\Elim\land$ termina en~$!C$, entonces $\Gamma
+        \Entails !C$.}
+
+  \item La !!{derivation} termina en $\Intro{\lor}$:
+    \iftag{probOr}{Ejercicio.}{Supóngase que la premisa es $!B$ y que los
+      supuestos !!{undischarged}s de la !!{derivation} que termina en~$!B$ son
+      $\Gamma$. Entonces se tiene $\Gamma \Proves !B$ y, por hipótesis de
+      inducción, $\Gamma \Entails !B$. Debe mostrarse que $\Gamma \Entails !B
+      \lor !C$. Supóngase que $\mSat{M}{\Gamma}[w]$. Como $\Gamma \Entails !B$,
+      $\mSat{M}{!B}[w]$. Pero entonces también $\mSat{M}{!B \lor !C}[w]$. De
+      manera análoga, si la premisa es~$!C$, se tiene $\Gamma \Entails !C$ y, por
+      tanto, $\Gamma \Entails !B \lor !C$.}
+    
+  \item La !!{derivation} termina en~$\Elim{\lor}$:
+    \iftag{probOr}{Ejercicio.}{Las !!{derivation}s que terminan en las premisas
+      son de $!B \lor !C$ a partir de los supuestos~$\Gamma$ !!{undischarged}s,
+      de $!D$ a partir de los supuestos $\Delta_1 \cup \{!B\}$ !!{undischarged}s,
+      y de $!D$ a partir de los supuestos~$\Delta_2 \cup \{!C\}$
+      !!{undischarged}s. Por tanto, se tiene $\Gamma \Proves !B \lor !C$,
+      $\Delta_1 \cup \{!B\} \Proves !D$ y $\Delta_2 \cup \{!C\} \Proves
+      !D$. Por hipótesis de inducción, $\Gamma \Entails !B \lor !C$,
+      $\Delta_1 \cup \{!B\} \Entails !D$ y $\Delta_2 \cup \{!C\} \Entails
+      !D$. Debe demostrarse que $\Gamma \cup \Delta_1 \cup \Delta_2 \Entails
+      !D$.
+
+    Supóngase que $\mSat{M}{\Gamma \cup \Delta_1 \cup \Delta_2}[w]$. Entonces
+    $\mSat{M}{\Gamma}[w]$ y, como $\Gamma \Entails !B \lor !C$,
+    $\mSat{M}{!B \lor !C}[w]$. Por definición de $\mSat{M}{}$, o bien
+    $\mSat{M}{!B}[w]$ o bien $\mSat{M}{!C}[w]$. Se distinguen, pues, dos casos:
+    (a)~$\mSat{M}{!B}[w]$. Entonces $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$. Como
+    $\Delta_1 \cup \{!B\} \Entails !D$, se tiene $\mSat{M}{!D}[w]$.
+    (b)~$\mSat{M}{!C}[w]$. Entonces $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$. Como
+    $\Delta_2 \cup \{!C\} \Entails !D$, se tiene $\mSat{M}{!D}[w]$. Por tanto, en
+    ambos casos, $\mSat{M}{!D}[w]$, como se quería demostrar.}
+
+  \item La !!{derivation} termina con $\Intro{\lif}$ y concluye~$!B\lif !C$.
+    Entonces la premisa es~$!C$, y la !!{derivation} que termina en ella tiene
+    los supuestos~$\Gamma \cup \{!B\}$ !!{undischarged}s. Por tanto, se tiene
+    $\Gamma \cup \{!B\} \Proves !C$ y, por hipótesis de inducción, $\Gamma \cup
+    \{!B\} \Entails !C$. Debe mostrarse que $\Gamma \Entails !B \lif !C$.
+
+    Supóngase que $\mSat{M}{\Gamma}[w]$. Se desea mostrar que, para todo $w'$ tal
+    que $Rww'$, si $\mSat{M}{!B}[w']$, entonces $\mSat{M}{!C}[w']$. Supóngase,
+    pues, que $Rww'$ y $\mSat{M}{!B}[w']$. Por
+    \olref[sem][rel]{prop:true-monotonic}, $\mSat{M}{\Gamma}[w']$. Como $\Gamma
+    \cup \{!B\} \Entails !C$, $\mSat{M}{!C}[w']$, que era lo que se quería
+    mostrar. 
+
+  \item La !!{derivation} termina en $\Elim{\lif}$ y su conclusión es~$!C$. Las
+    premisas son $!B \lif !C$ y $!B$, con !!{derivation}s a partir de los
+    supuestos $\Gamma$, $\Delta$ !!{undischarged}s. Por tanto, se tiene $\Gamma
+    \Proves !B \lif !C$ y $\Delta \Proves !B$. Por hipótesis de inducción,
+    $\Gamma \Entails !B \lif !C$ y $\Delta \Entails !B$. Debe mostrarse que
+    $\Gamma \cup \Delta \Entails !C$.
+
+    Supóngase que $\mSat{M}{\Gamma \cup \Delta}[w]$. Como
+    $\mSat{M}{\Gamma}[w]$ y $\Gamma \Entails !B \lif !C$, $\mSat{M}{!B \lif
+    !C}[w]$. Por definición, esto significa que, para todo $w'$ tal que $Rww'$,
+    si $\mSat{M}{!B}[w']$, entonces $\mSat{M}{!C}[w']$. Como $R$ es reflexiva,
+    $w$ está entre los $w'$ tales que $Rww'$; es decir, se tiene que, si
+    $\mSat{M}{!B}[w]$, entonces $\mSat{M}{!C}[w]$. Como
+    $\mSat{M}{\Delta}[w]$ y $\Delta \Entails !B$, $\mSat{M}{!B}[w]$. Por tanto,
+    $\mSat{M}{!C}[w]$, como se quería demostrar.
+
+  \item La !!{derivation} termina en $\FalseInt$ y concluye~$!A$. La premisa es
+    $\lfalse$ y los supuestos !!{undischarged}s de la !!{derivation} de la
+    premisa son~$\Gamma$. Entonces $\Gamma \Proves \lfalse$. Por hipótesis de
+    inducción, $\Gamma \Entails \lfalse$. Debe mostrarse que $\Gamma \Entails
+    !A$.
+
+    Se procede indirectamente. Si $\Gamma \Entails/ !A$, existe un
+    modelo~$\mModel{M}$ y un mundo~$w$ tales que $\mSat{M}{\Gamma}[w]$ y
+    $\mSat/{M}{!A}[w]$. Como $\Gamma \Entails \lfalse$,
+    $\mSat{M}{\lfalse}[w]$. Pero esto es imposible, pues, por definición,
+    $\mSat/{M}{\lfalse}[w]$. Por tanto, $\Gamma \Entails !A$.
+  \item La !!{derivation} termina en $\Intro\lnot$: ejercicio.
+  \item La !!{derivation} termina en $\Elim\lnot$: ejercicio.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[int][sc][snd]{thm:soundness}. Para los
+  casos de $\Intro\lnot$ y $\Elim\lnot$, utilice la definición de
+  $\mSat{M}{\lnot !A}[w]$ de \olref[int][sem][rel]{defn:true-at-w}; es decir, no
+  trate $\lnot !A$ como si estuviera definida por $!A \lif \lfalse$.
+\end{prob}
+
+\begin{prob}
+  Muestre que las siguientes !!{formula}s no son !!{derivable}s en la lógica
+  intuicionista:
+  \begin{enumerate}
+    \item $(!A \lif !B) \lor (!B \lif !A)$
+    \item $(\lnot\lnot !A \lif !A) \lif (!A \lor \lnot !A)$
+    \item $(!A \lif !B \lor !C) \lif \bigl((!A \lif !B)\lor(!A \lif !C)\bigr)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

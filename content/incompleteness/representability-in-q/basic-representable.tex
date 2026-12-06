@@ -1,0 +1,232 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: basic-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{bre}
+\olsection{Las funciones básicas son representables en~$\Th{Q}$}
+
+Primero debemos mostrar que todas las funciones básicas son representables
+en~$\Th{Q}$. Al final, debemos mostrar cómo asignar a cada función básica
+de $k$ lugares $f(x_0,\dots,x_{k-1})$ !!a{formula}
+$!A_f(x_0,\dots,x_{k-1},y)$ que la represente.
+
+Podremos representar cero, sucesor, suma, multiplicación, la función
+característica de la igualdad y las proyecciones. En cada caso, la fórmula
+que representa la función es muy sencilla; por ejemplo, la función cero está
+representada por la fórmula $y = \Obj 0$, la función sucesor está representada por la
+!!{formula} $x_0' = y$, y la suma está representada por la !!{formula}
+$(x_0 + x_1) = y$. El trabajo consiste en mostrar que $\Th{Q}$ puede demostrar
+las !!{sentence}s pertinentes; por ejemplo, decir que la suma está
+representada por la !!{formula} anterior supone mostrar que, para todo par de
+números naturales $m$ y $n$, $\Th{Q}$ demuestra
+\begin{align*}
+& \eq[\num n + \num m][\num {n+m}] \text{ y}\\
+& \lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num{n+m}])].
+\end{align*}
+
+\begin{prop}
+\ollabel{prop:rep-zero}
+La función cero $\Zero(x) = 0$ está representada en~$\Th{Q}$ por
+$!A_{\Zero}(x,y) \ident \eq[y][\Obj 0]$.
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-succ}
+La función sucesor $\Succ(x) = x+1$ está representada en~$\Th{Q}$ por
+$!A_{\Succ}(x,y) \ident \eq[y][x']$.
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-proj}
+La función de proyección $\Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i$ está
+representada en~$\Th{Q}$ por
+\[!A_{\Proj{n}{i}}(x_0, \dots, x_{n-1}, y) \ident \eq[y][x_i].\]
+\end{prop}
+
+\begin{prob}
+Demuestre que $\eq[y][\Obj 0]$, $\eq[y][x']$ y $\eq[y][x_i]$ representan
+$\Zero$, $\Succ$ y $\Proj{n}{i}$, respectivamente.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:rep-id}
+La función característica de~$=$,
+\[
+\Char{=}(x_0, x_1) =
+\begin{cases}
+  1 & \text{si } x_0 =x_1\\
+  0 & \text{en otro caso}
+\end{cases}
+\]
+está representada en~$\Th{Q}$ por
+\[
+  !A_{\Char{=}}(x_0, x_1, y) \ident (\eq[x_0][x_1] \land \eq[y][\num{1}]) \lor (\eq/[x_0][x_1] \land
+\eq[y][\num{0}]).
+\]
+\end{prop}
+
+La demostración requiere el lema siguiente.
+
+\begin{lem}
+\ollabel{lem:q-proves-neq} Dados números naturales $n$ y $m$, si $n \neq m$,
+entonces $\Th{Q} \Proves \eq/[\num n][\num m]$.
+\end{lem}
+
+\begin{proof}
+Usamos inducción sobre $n$ para mostrar que, para todo $m$, si $n \neq m$,
+entonces $Q \Proves \eq/[\num n][\num m]$.
+
+En el caso base, $n = 0$. Si $m$ no es igual a $0$, entonces $m = k + 1$ para
+algún número natural $k$. Tenemos un axioma que dice
+$\lforall[x][\eq/[0][x']]$. Mediante un axioma de cuantificadores, sustituyendo
+$x$ por $\num k$, podemos concluir $\eq/[0][\num k']$. Pero $\num k'$ es
+simplemente $\num m$.
+
+En el paso de inducción, podemos suponer que la afirmación es verdadera para $n$
+y considerar $n+1$. Sea $m$ un número natural cualquiera. Hay dos
+posibilidades: o bien $m = 0$, o bien, para algún $k$, tenemos $m = k+1$. El
+primer caso se trata como antes. En el segundo, supongamos que $n+1 \neq k+1$.
+Entonces $n \neq k$. Por la hipótesis de inducción para $n$, tenemos $\Th{Q}
+\Proves \eq/[\num n][\num k]$. Tenemos un axioma que dice
+$\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$. Usando un axioma de
+cuantificadores, tenemos $\eq[\num n'][\num k'] \lif \eq[\num n][\num
+  k]$. Mediante la lógica proposicional podemos concluir, en $\Th{Q}$,
+$\eq/[\num n][\num k] \lif \eq/[\num n'][\num k']$. Por modus ponens,
+podemos concluir $\eq/[\num n'][\num k']$, que es lo que queríamos, pues
+$\num k'$ es $\num m$.
+\end{proof}
+
+\begin{explain}
+Obsérvese que el lema no dice gran cosa: en esencia, afirma que $\Th{Q}$ puede
+demostrar que numerales distintos denotan objetos distintos. Por ejemplo,
+$\Th{Q}$ demuestra $0'' \neq 0'''$. Pero mostrar que esto se cumple en general
+requiere cierto cuidado. Obsérvese también que, aunque usamos inducción, es
+inducción \emph{fuera} de $\Th{Q}$.
+\end{explain}
+
+\begin{proof}[Demostración de \olref{prop:rep-id}]
+Si $n = m$, entonces $\num{n}$ y $\num{m}$ son el mismo término, y
+$\Char{=}(n, m) = 1$. Pero $\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land
+\eq[\num{1}][\num{1}])$, por lo que demuestra $!A_=(\num{n}, \num{m},
+\num{1})$. Si $n \neq m$, entonces $\Char=(n, m) = 0$. Por
+\olref{lem:q-proves-neq}, $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$ y, por
+tanto, también $(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$. Así,
+$\Th{Q} \Proves !A_=(\num{n}, \num{m}, \num{0})$.
+
+Para la segunda parte también tenemos dos casos. Si $n = m$, debemos mostrar
+que $\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y)
+  \lif \eq[y][\num{1}])]$. Razonando informalmente, supongamos
+$!A_=(\num{n}, \num{m}, y)$, es decir,
+\[
+(\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
+(\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
+\]
+El disyunto izquierdo implica $\eq[y][\num{1}]$ por la lógica;
+el derecho contradice $\eq[\num{n}][\num{n}]$, que es demostrable por la lógica.
+
+Supongamos, por otra parte, que $n \neq m$. Entonces $!A_=(\num{n},
+\num{m}, y)$ es
+\[
+(\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor
+(\eq/[\num{n}][\num{m}] \land \eq[y][\num{0}])
+\]
+Aquí, el disyunto izquierdo contradice
+$\eq/[\num{n}][\num{m}]$, que es demostrable en $\Th{Q}$ por
+\olref{lem:q-proves-neq}; el disyunto derecho implica $\eq[y][\num{0}]$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-add}
+La función de suma $\Add(x_0, x_1) = x_0+x_1$ está representada
+en~$\Th{Q}$ por
+\[
+  !A_{\Add}(x_0, x_1, y) \ident \eq[y][(x_0 + x_1)].
+\]
+\end{prop}
+
+\begin{lem}
+\ollabel{lem:q-proves-add}
+$\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$.
+\end{lem}
+
+\begin{proof}
+Lo demostramos por inducción sobre~$m$. Si $m = 0$, la afirmación es que
+$\Th{Q} \Proves \eq[(\num{n} + \Obj 0)][\num{n}]$. Esto se sigue del
+axioma~$!Q_4$. Supongamos ahora la afirmación para $m$; demostremos la
+afirmación para $m+1$, es decir, demostremos que $\Th{Q} \Proves
+\eq[(\num{n} + \num{m+1})][\num{n+m+1}]$. Obsérvese que $\num{m+1}$ es
+simplemente $\num{m}'$, y $\num{n+m+1}$ es simplemente $\num{n+m}'$. Por el
+axioma $!Q_5$, $\Th{Q} \Proves \eq[(\num{n} +
+\num{m}')][(\num{n}+\num{m})']$. Por la hipótesis de inducción, $\Th{Q} \Proves
+\eq[(\num{n} + \num{m})][\num{n+m}]$. Por tanto, $\Th{Q} \Proves
+\eq[(\num{n} + \num{m}')][\num{n+m}']$.
+\end{proof}
+
+\begin{proof}[Demostración de \olref{prop:rep-add}]
+La !!{formula}~$!A_\Add(x_0, x_1, y)$ que representa $\Add$ es
+$\eq[y][(x_0 + x_1)]$. Primero mostramos que, si $\Add(n, m) = k$, entonces
+$\Th{Q} \Proves !A_\Add(\num{n}, \num{m}, \num{k})$, es decir, $\Th{Q}
+\Proves \eq[\num{k}][(\num{n} + \num{m})]$. Pero, como $k = n + m$,
+$\num{k}$ es simplemente $\num{n+m}$, y hemos mostrado en
+\olref{lem:q-proves-add} que $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m})][\num{n+m}]$.
+
+También debemos mostrar que, si $\Add(n, m) = k$, entonces
+\[
+\Th{Q} \Proves \lforall[y][(!A_\Add(\num{n}, \num{m}, y) \lif
+  \eq[y][\num{k}])].
+\]
+Supongamos que tenemos $\eq[(\num{n} + \num{m})][y]$. Puesto que
+\[
+\Th{Q} \Proves \eq[(\num{n}+\num{m})][\num{n+m}],
+\]
+podemos sustituir el lado izquierdo por $\num{n+m}$ y obtener
+$\eq[\num{n+m}][y]$, para un~$y$ arbitrario.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-mult}
+La función de multiplicación $\Mult(x_0, x_1) = x_0 \cdot x_1$ está
+representada en~$\Th{Q}$ por
+\[
+  !A_{\Mult}(x_0, x_1, y) \ident y = (x_0 \times x_1).
+\]
+\end{prop}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\begin{lem}
+\ollabel{lem:q-proves-mult}
+$\Th{Q} \Proves \eq[(\num{n} \times \num{m})][\num{n \cdot m}]$.
+\end{lem}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\begin{prob}
+Demuestre \olref[inc][req][bre]{lem:q-proves-mult}.
+\end{prob}
+
+\begin{prob}
+Use \olref[inc][req][bre]{lem:q-proves-mult} para demostrar
+\olref[inc][req][bre]{prop:rep-mult}.
+\end{prob}
+
+\begin{explain}
+  Recuérdese que usamos $\times$ para el símbolo de función del lenguaje de la
+  aritmética y $\cdot$ para la operación ordinaria de multiplicación de
+  números. Así pues, $\cdot$ puede aparecer entre expresiones que denotan
+  números (como en $m \cdot n$), mientras que $\times$ solo aparece entre
+  términos del lenguaje de la aritmética (como en $(\num{m} \times
+  \num{n})$). De manera aún más confusa, $+$ se usa tanto para el !!{function}
+  como para la operación de suma. Cuando aparece entre términos ---por ejemplo,
+  en $(\num{n} + \num{m})$---, es el !!{function} binario del lenguaje de la
+  aritmética, y cuando aparece entre números ---por ejemplo, en $n+m$---, es la
+  operación de suma. Esto incluye el caso $\num{n+m}$: se trata del numeral
+  estándar correspondiente al número~$n+m$.
+\end{explain}
+
+\end{document}

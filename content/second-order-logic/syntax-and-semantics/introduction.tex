@@ -1,0 +1,61 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{int}
+
+\olsection{Introducción}
+
+En la lógica de primer orden, combinamos los símbolos no lógicos de un
+lenguaje dado, es decir, sus !!{constant}s, !!{function}s y !!{predicate}s,
+con los símbolos lógicos para expresar cosas acerca de las !!{structure}s
+de primer orden. Esto se hace mediante la noción de satisfacción, que
+relaciona !!a{structure}~$\Struct{M}$, junto con una asignación de
+variables~$s$, y !!a{formula}~$!A$: $\Sat{M}{!A}[s]$ se cumple si y solo si
+es verdadero lo que expresa~$!A$ cuando sus !!{constant}s, !!{function}s y
+!!{predicate}s se interpretan como indica~$\Struct{M}$ y sus variables
+libres se interpretan como indica~$s$. La interpretación de el
+!!{identity}~$\eq$ está incorporada en la definición de
+$\Sat{M}{!A}[s]$, al igual que las interpretaciones de~$\lforall$ y
+$\lexists$. La primera siempre se interpreta como la relación de identidad
+sobre el !!{domain}~$\Domain{M}$ de la estructura, y los cuantificadores
+siempre se interpretan de manera que recorren todo el !!{domain}. Pero,
+fundamentalmente, la cuantificación solo se permite sobre elementos del
+!!{domain}, por lo que únicamente las !!{variable}s de objeto pueden seguir
+a un cuantificador.
+
+En la lógica de segundo orden, tanto el lenguaje como la definición de
+satisfacción se amplían para incluir variables de función y de predicado,
+libres y ligadas, así como la cuantificación sobre ellas. Estas variables
+se relacionan con los !!{function}s y los !!{predicate}s del mismo modo que
+las variables de objeto se relacionan con los !!{constant}s. Desempeñan el
+mismo papel en la formación de términos y !!{formula}s de la lógica de
+segundo orden, y la cuantificación sobre ellas se trata de manera similar.
+En la semántica \emph{estándar}, los cuantificadores de segundo orden
+recorren todos los objetos posibles del tipo adecuado (funciones de $n$
+argumentos de $\Domain{M}$ en~$\Domain{M}$ para las variables de función y
+relaciones de $n$ argumentos para las variables de predicado). Por ejemplo,
+aunque
+$\lforall[\Obj{v_0}][(\Obj{P^1_0}(\Obj{v_0}) \lor \lnot
+  \Obj{P^1_0}(\Obj{v_0}))]$ es una fórmula tanto en la lógica de primer
+como de segundo orden, en esta última también podemos considerar
+$\lforall[\Obj{V^1_0}][\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor
+    \lnot \Obj{V^1_0}(\Obj{v_0}))]]$ y
+$\lexists[\Obj{V^1_0}][\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor
+    \lnot \Obj{V^1_0}(\Obj{v_0}))]]$. Puesto que no contienen variables
+libres, son !!{sentence}s de segundo orden. Aquí, $\Obj{V^1_0}$ es una
+variable de predicado de segundo orden unaria. Las
+interpretaciones admisibles de $\Obj{V^1_0}$ son las mismas que podemos
+asignar a un !!{predicate} unario como $\Obj{P^1_0}$, es decir,
+subconjuntos de~$\Domain{M}$. Cuantificar sobre ellas equivale entonces a
+afirmar que
+$\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor \lnot
+  \Obj{V^1_0}(\Obj{v_0}))]$ se cumple para todas las maneras de asignar un
+subconjunto de~$\Domain{M}$ como valor de $\Obj{V^1_0}$, o para al menos
+una. Puesto que todo conjunto contiene o no contiene un objeto dado, ambas
+son verdaderas en cualquier !!{structure}.
+\end{document}

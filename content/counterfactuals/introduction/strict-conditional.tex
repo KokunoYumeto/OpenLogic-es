@@ -1,0 +1,113 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: strict-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{int}{str}
+
+\olsection{El condicional estricto}
+
+Lewis introdujo el \emph{condicional estricto}~$\strictif$ y sostuvo que este,
+y no el condicional material, corresponde a la implicación. En la lógica
+modal alética, $!A \strictif !B$ puede definirse como $\Box(!A \lif !B)$. Por
+tanto, un condicional estricto es verdadero (en un mundo) si y solo si el
+condicional material correspondiente es necesario. En esta sección
+trabajaremos con la semántica de \Log{S5}.
+
+¿Cómo responde el condicional estricto a las paradojas del condicional
+material? Un condicional estricto con antecedente falso, y uno con consecuente
+verdadero, pueden ser verdaderos o falsos. Además,
+$(!A \strictif !B) \lor (!B \strictif !A)$ no es válida. El condicional
+estricto $!A \strictif !B$ tampoco equivale a $\lnot !A \lor !B$, por lo que
+no es veritativo-funcional.
+
+Tenemos:
+\begin{align}
+  !A \strictif !B & \Entails \lnot !A \lor !B
+  \text{ pero:}\\
+  \lnot !A \lor !B & \Entails/ !A \strictif !B\\
+  !B & \Entails/ !A \strictif !B\\
+  \lnot !A & \Entails/ !A \strictif !B\\
+  \lnot(!A \strictif !B) & \Entails/ !A \land \lnot !B
+  \text{ pero:}\\
+  !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
+  \intertext{Sin embargo, el condicional estricto sigue admitiendo modus
+    ponens:}
+  !A, !A \strictif !B & \Entails !B
+  \intertext{El condicional estricto permite la aglomeración:}
+  !A \strictif !B,  !A \strictif !C & \Entails !A \strictif (!B \land !C)
+  \intertext{El fortalecimiento del antecedente se cumple para el condicional
+    estricto:}
+  !A \strictif !B & \Entails (!A \land !C) \strictif !B
+  \intertext{El condicional estricto también es transitivo:}
+  !A \strictif !B, !B \strictif !C & \Entails !A \strictif !C
+  \intertext{Por último, el condicional estricto equivale a su
+    contrapositiva:}
+  !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
+  \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
+\end{align}
+
+\begin{prob}
+  Dé contraejemplos en \Log{S5} para las relaciones de consecuencia lógica que no se
+  cumplen para el condicional estricto, es decir, para:
+  \begin{enumerate}
+  \item $\lnot p \Entails/ \Box(p \lif q)$
+  \item $q \Entails/ \Box(p \lif q)$
+  \item $\lnot\Box(p \lif q) \Entails/ p \land \lnot q$
+  \item $\Entails/ \Box(p \lif q) \lor \Box(q \lif p)$
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Demuestre que las relaciones de consecuencia lógica válidas se cumplen para el
+  condicional estricto proporcionando demostraciones en \Log{S5} de:
+  \begin{enumerate}
+  \item  $\Box(!A \lif !B) \Entails \lnot !A \lor !B$
+  \item $!A \land \lnot !B \Entails \lnot\Box(!A \lif !B)$
+  \item $!A, \Box(!A \lif !B) \Entails !B$
+  \item $\Box(!A \lif !B), \Box(!A \lif !C) \Entails \Box(!A \lif (!B
+    \land !C))$
+  \item $\Box(!A \lif !B) \Entails \Box((!A \land !C) \lif !B)$
+  \item $\Box(!A \lif !B), \Box(!B \lif !C) \Entails \Box(!A
+    \lif !C)$
+  \item $\Box(!A \lif !B) \Entails \Box(\lnot !B \lif \lnot !A)$
+  \item $\Box(\lnot !B \lif \lnot !A) \Entails \Box(!A \lif !B)$
+  \end{enumerate}
+  \end{prob}
+
+Sin embargo, el condicional estricto también tiene sus propias ``paradojas''.
+Así como un condicional material con antecedente falso o consecuente verdadero
+es verdadero, también lo es un condicional estricto con un antecedente
+\emph{necesariamente} falso o un consecuente necesariamente verdadero.
+Además, todo condicional estricto verdadero es necesariamente verdadero, y
+todo condicional estricto falso es necesariamente falso. En otras palabras,
+tenemos
+\begin{align}
+  \Box \lnot !A & \Entails !A \strictif !B\\
+  \Box !B & \Entails !A \strictif !B\\
+  !A \strictif !B& \Entails \Box(!A \strictif !B)\\
+  \lnot(!A \strictif !B) & \Entails \Box\lnot(!A \strictif !B)
+\end{align}
+Estas relaciones no plantean problemas si se interpreta $\strictif$ como
+``implica''. Al fin y al cabo, las relaciones de consecuencia lógica son
+hechos matemáticos y, por tanto, no pueden ser contingentes. Pero sí plantean
+problemas si se quiere usar $\strictif$ como una conectiva lógica destinada a
+captar ``si \dots, entonces \dots'', en especial las dos últimas. Sin duda
+hay enunciados de tipo ``si \dots, entonces \dots'' que son contingentemente
+verdaderos o contingentemente falsos---de hecho, por lo general no son
+necesarios ni imposibles.
+
+\begin{prob}
+  Dé demostraciones en \Log{S5} de:
+  \begin{enumerate}
+    \item  $\Box \lnot !A \Entails !A \strictif !B$
+    \item $!A \strictif !B \Entails \Box(!A \strictif !B)$
+    \item $\lnot(!A \strictif !B)  \Entails \Box\lnot(!A \strictif !B)$
+  \end{enumerate}
+  Use para ello la definición de $\strictif$.
+\end{prob}
+
+\end{document}

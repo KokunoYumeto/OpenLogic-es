@@ -1,0 +1,278 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: enumerations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{enm}
+
+\olsection{Enumeraciones y conjuntos \usetoken{p}{enumerable}}
+
+\begin{editorial}
+  Esta sección trata de las enumeraciones de conjuntos y las define como
+  sobreyecciones desde $\PosInt$. Lo hace detenidamente, para quienes tienen
+  poca formación matemática. En \olref[enm-alt]{sec} se ofrece una versión
+  alternativa más concisa, que define las enumeraciones de otro modo: como
+  biyecciones con $\Nat$ (o con un segmento inicial).
+\end{editorial}
+
+\begin{explain}
+Ya hemos dado ejemplos de conjuntos mediante listas de sus !!{element}s.
+Examinemos en términos más generales cómo y cuándo podemos enumerar los
+!!{element}s de un conjunto, incluso si ese conjunto es infinito.
+\end{explain}
+
+\begin{defn}[Enumeración, informalmente]
+Informalmente, una \emph{enumeración} de un conjunto~$A$ es una lista
+(posiblemente infinita) de !!{element}s de~$A$ tal que cada !!{element}
+de~$A$ aparece en alguna posición finita de la lista. Si $A$ posee una
+enumeración, se dice que $A$ es \emph{!!{enumerable}}.
+\end{defn}
+
+\begin{explain}
+Conviene señalar algunos aspectos de las enumeraciones:
+\begin{enumerate}
+\item Solo contamos como enumeraciones las listas que tienen un comienzo y
+  en las que cada !!{element}, salvo el primero, tiene un único
+  !!{element} inmediatamente anterior. En otras palabras, solo hay un
+  número finito de elementos entre el primer !!{element} de la lista y
+  cualquier otro !!{element}. En particular, esto significa que cada
+  !!{element} de una enumeración ocupa una posición finita: el primer
+  !!{element} ocupa la posición~$1$, el segundo la posición~$2$, etc.
+\item Podemos tener distintas enumeraciones del mismo conjunto~$A$ que
+  difieran en el orden en que aparecen los !!{element}s: $4$, $1$, $25$,
+  $16$,~$9$ enumera el conjunto de los cinco primeros cuadrados tan bien
+  como lo hace $1$, $4$, $9$, $16$,~$25$.
+\item Las enumeraciones redundantes siguen siendo enumeraciones: $1$, $1$,
+  $2$, $2$, $3$, $3$,~\dots{} enumera el mismo conjunto que $1$, $2$,
+  $3$,~\dots{}
+\item El orden y la redundancia \emph{sí} importan cuando especificamos una
+  enumeración: podemos enumerar los enteros positivos comenzando por $1$,
+  $2$, $3$, $1$, \dots{}, pero el patrón se ve con mayor claridad cuando se
+  enumeran de la manera usual: $1$, $2$, $3$, $4$,~\dots
+\item Las enumeraciones deben tener un comienzo: \dots, $3$, $2$, $1$ no
+  es una enumeración de los enteros positivos porque no tiene primer
+  !!{element}. Para ver cómo se sigue esto de la definición informal,
+  pregúntese: «¿en qué posición de la lista aparece el número 76?»
+\item Lo siguiente no es una enumeración de los enteros positivos: $1$,
+  $3$, $5$, \dots, $2$, $4$, $6$, \dots\@ El problema es que los números
+  pares aparecen en los lugares $\infty + 1$, $\infty + 2$, $\infty + 3$,
+  en vez de ocupar posiciones finitas.
+\item El conjunto vacío es numerable: ¡lo enumera la lista vacía!{}
+\end{enumerate}
+\end{explain}
+
+\begin{prop}
+  Si $A$ tiene una enumeración, tiene una enumeración sin repeticiones.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $A$ tiene una enumeración $x_1$, $x_2$, \dots{} en la que
+  cada $x_i$ es un !!{element} de~$A$. Podemos eliminar las repeticiones de
+  una enumeración suprimiendo los !!{element}s repetidos. Por ejemplo,
+  podemos convertir la enumeración en una nueva en la que incluimos $x_i$
+  si es !!a{element} de~$A$ que no se encuentra entre $x_1$, \dots,
+  $x_{i-1}$, o eliminamos $x_i$ de la lista si ya aparece entre $x_1$,
+  \dots,~$x_{i-1}$.
+\end{proof}
+
+El argumento anterior muestra que, para comprender adecuadamente las
+enumeraciones y los conjuntos !!{enumerable}s, y para demostrar resultados
+sobre ellos, necesitamos una definición más precisa. La siguiente nos la
+proporciona.
+
+\begin{defn}[Enumeración, formalmente]
+Una \emph{enumeración} de un conjunto $A \neq \emptyset$ es cualquier
+función !!{surjective} $f \colon \PosInt \to A$.
+\end{defn}
+
+\begin{explain}
+Comprobemos que la definición formal y la definición informal mediante una
+lista posiblemente infinita son equivalentes. En primer lugar, toda función
+!!{surjective} de $\PosInt$ a un conjunto~$A$ enumera~$A$. Tal función
+determina una enumeración en el sentido informal anterior: la lista $f(1)$,
+$f(2)$, $f(3)$, \dots. Puesto que $f$ es !!{surjective}, está garantizado
+que cada !!{element} de~$A$ es el valor de~$f(n)$ para algún~$n \in
+\PosInt$. Por tanto, cada !!{element} de $A$ aparece en alguna posición
+finita de la lista. Como la función puede no ser !!{injective}, la lista
+puede ser redundante, pero eso es admisible (como se indicó antes).
+
+En sentido inverso, dada una lista que enumera todos los !!{element}s
+de~$A$, podemos definir una función !!{surjective} $f\colon \PosInt \to A$
+haciendo que $f(n)$ sea el $n$-ésimo !!{element} de la lista, o el último
+!!{element} de la lista si no existe un $n$-ésimo !!{element}. El único
+caso en que esto no produce una función !!{surjective} es cuando $A$ es vacío
+y, por tanto, la lista está vacía. Así, toda lista no vacía determina
+una función !!{surjective} $f\colon \PosInt \to A$.
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:enumerable}
+  Un conjunto~$A$ es !!{enumerable} si y solo si es vacío o tiene una
+  enumeración.
+\end{defn}
+
+\begin{ex}
+Una función que enumera los enteros positivos ($\PosInt$) es simplemente la
+función identidad dada por $f(n) = n$. Una función que enumera los números
+naturales $\Nat$ es la función $g(n) = n - 1$.
+\end{ex}
+
+\begin{ex}
+Las funciones $f\colon \PosInt \to \PosInt$ y $g \colon \PosInt \to
+\PosInt$ dadas por
+\begin{align*}
+f(n) & = 2n \text{ y}\\
+g(n) & = 2n - 1
+\end{align*}
+enumeran, respectivamente, los enteros positivos pares y los enteros
+positivos impares. Sin embargo, ninguna de las dos funciones es una
+enumeración de $\PosInt$, pues ninguna es !!{surjective}.
+\end{ex}
+
+\begin{prob}
+Defina una enumeración de los cuadrados positivos $1$, $4$, $9$, $16$,
+\dots
+\end{prob}
+
+\begin{ex}
+La función $f(n) = (-1)^{n} \lceil \frac{(n-1)}{2}\rceil$ (donde
+$\lceil x \rceil$ denota la función \emph{techo}, que redondea $x$ hacia
+arriba al entero más próximo) enumera el conjunto de los enteros~$\Int$.
+Obsérvese cómo $f$ genera los valores de $\Int$ «saltando» de un lado a otro
+entre los enteros positivos y los negativos:
+\[
+\begin{array}{c c c c c c c c}
+f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & f(7) & \dots \\ \\
+- \lceil \tfrac{0}{2} \rceil & \lceil \tfrac{1}{2}\rceil & - \lceil \tfrac{2}{2} \rceil & \lceil \tfrac{3}{2} \rceil & - \lceil \tfrac{4}{2} \rceil  & \lceil \tfrac{5}{2}
+\rceil & - \lceil \tfrac{6}{2} \rceil & \dots \\ \\
+0 & 1 & -1 & 2 & -2 & 3 & -3 & \dots
+\end{array}
+\]
+También puede pensarse que $f$ está definida por casos como sigue:
+\[
+f(n) = \begin{cases}
+  0 & \text{si $n = 1$}\\
+  n/2 & \text{si $n$ es par}\\
+  -(n-1)/2 & \text{si $n$ es impar y $>1$}
+  \end{cases}
+\]
+\end{ex}
+
+\begin{prob}
+  Demuestre que, si $A$ y $B$ son !!{enumerable}s, entonces $A \cup B$
+  también lo es. Para ello, suponga que existen funciones !!{surjective}s
+  $f\colon \PosInt \to A$ y $g\colon \PosInt \to B$, defina
+  una función !!{surjective}~$h\colon \PosInt \to A \cup B$ y demuestre que
+  es !!{surjective}. Considere también los casos en que $A$ o~$B =
+  \emptyset$.
+\end{prob}
+
+\begin{prob}
+  Demuestre que, si $B \subseteq A$ y $A$ es !!{enumerable}, entonces~$B$
+  también lo es. Para ello, suponga que existe una función !!{surjective}
+  $f\colon \PosInt \to A$. Defina una función !!{surjective}~$g\colon
+  \PosInt \to B$ y demuestre que es !!{surjective}. ¿Qué ocurre si $B =
+  \emptyset$?
+\end{prob}
+
+\begin{prob}
+  Demuestre por inducción sobre $n$ que, si $A_1$, $A_2$, \dots, $A_n$ son
+  todos !!{enumerable}s, entonces $A_1 \cup \dots \cup A_n$ también lo es.
+  Puede suponer el hecho de que, si dos conjuntos $A$ y~$B$ son
+  !!{enumerable}s, entonces~$A \cup B$ también lo es.
+\end{prob}
+
+Aunque quizá sea más natural comenzar a contar por el primer !!{element}
+cuando se enumeran los !!{element}s de un conjunto, a los matemáticos les
+gusta utilizar los números naturales~$\Nat$ para contar cosas. Hablan de los
+!!{element}s número $0$, $1$, $2$, y así sucesivamente, de una lista. En
+consecuencia, podemos definir una enumeración como una función !!{surjective}
+de $\Nat$ a~$A$. Por supuesto, ambas definiciones son equivalentes.
+
+\begin{prop}\ollabel{prop:enum-shift}
+  Existe !!a{surjection} $f\colon \PosInt \to A$ si y solo si existe
+  !!a{surjection} $g\colon \Nat \to A$.
+\end{prop}
+
+\begin{proof}
+  Dada !!a{surjection} $f\colon \PosInt \to A$, podemos definir $g(n) =
+  f(n+1)$ para todo $n \in \Nat$. Es fácil ver que $g\colon \Nat \to A$
+  es !!{surjective}. Recíprocamente, dada !!a{surjection} $g\colon \Nat
+  \to A$, definimos $f(n) = g(n-1)$.
+\end{proof}
+
+Esto nos da el siguiente resultado:
+
+\begin{cor}\ollabel{cor:enum-nat}
+Un conjunto $A$ es !!{enumerable} si y solo si es vacío o existe
+una función !!{surjective} $f\colon \Nat \to A$.
+\end{cor}
+
+Antes señalamos que una lista de !!{element}s de un conjunto~$A$ puede
+convertirse en una lista sin repeticiones. Lo mismo vale para las
+enumeraciones, aunque es algo más difícil de formular y demostrar con rigor.
+Toda función $f\colon \PosInt \to A$ debe estar definida para cada $n \in
+\PosInt$. Si $A$ solo tiene un número finito de !!{element}s, es evidente
+que no podemos tener una función definida sobre los infinitos !!{element}s
+de~$\PosInt$ que tome como valores todos los !!{element}s de~$A$ sin tomar
+nunca dos veces el mismo valor. En ese caso, es decir, cuando la lista sin
+repeticiones es finita, debemos elegir para~$f$ otro dominio que solo tenga
+un número finito de !!{element}s. La ausencia de repeticiones significa que
+$f$ debe ser !!{injective}. Como también es !!{surjective}, buscamos
+!!a{bijection} entre algún conjunto finito $\{1, \dots, n\}$ o $\PosInt$ y
+el conjunto~$A$.
+
+\begin{prop}\ollabel{prop:enum-bij}
+Si $f\colon \PosInt \to A$ es !!{surjective} (es decir, una enumeración
+de~$A$), existe !!a{bijection} $g\colon Z \to A$, donde $Z$ es
+$\PosInt$ o $\{1, \dots, n\}$ para algún~$n \in \PosInt$.
+\end{prop}
+
+\begin{proof}
+  Definimos la función $g$ recursivamente: sea $g(1) = f(1)$. Si $g(i)$ ya
+  está definido, sea $g(i+1)$ el primer valor de $f(1)$, $f(2)$, \dots{} que
+  no se encuentre ya entre $g(1)$, \dots, $g(i)$, si existe alguno. Si $A$
+  tiene exactamente $n$ !!{element}s, entonces $g(1)$, \dots, $g(n)$ están
+  todos definidos y, por tanto, hemos definido una función $g\colon \{1,
+  \dots, n\} \to A$. Si $A$ tiene infinitos !!{element}s, entonces, para
+  todo $i$, debe haber !!a{element} de~$A$ en la enumeración $f(1)$,
+  $f(2)$, \dots, que no se encuentre ya entre $g(1)$, \dots, $g(i)$. En
+  este caso hemos definido una función $g\colon \PosInt \to A$.
+
+  La función $g$ es !!{surjective}, pues cualquier elemento de~$A$ se
+  encuentra entre $f(1)$, $f(2)$, \dots{} (ya que $f$ es
+  !!{surjective}) y, por tanto, acabará siendo un valor de~$g(i)$ para
+  algún~$i$. También es !!{injective}, pues, si existieran $j < i$ tales que
+  $g(j) = g(i)$, entonces $g(i)$ ya se encontraría entre $g(1)$, \dots,
+  $g(i-1)$, en contra de la manera en que definimos~$g$.
+\end{proof}
+
+\begin{cor}\ollabel{cor:enum-nat-bij}
+Un conjunto $A$ es !!{enumerable} si y solo si es vacío o existe
+!!a{bijection} $f\colon N \to A$, donde $N = \Nat$ o $N = \{0, \dots,
+n\}$ para algún $n \in \Nat$.
+\end{cor}
+
+\begin{proof}
+$A$ es !!{enumerable} si y solo si $A$ es vacío o existe una función !!{surjective} $f\colon \PosInt \to A$. Por \olref{prop:enum-bij}, esto
+último ocurre si y solo si existe una función !!{bijective}~$f\colon Z \to A$,
+donde $Z = \PosInt$ o $Z = \{1, \dots, n\}$ para algún $n \in \PosInt$.
+Por el mismo argumento que en la demostración de \olref{prop:enum-shift},
+esto, a su vez, ocurre si y solo si existe !!a{bijection} $g\colon N \to A$,
+donde $N = \Nat$ o $N = \{0, \dots, n-1\}$.
+\end{proof}
+
+\begin{prob}
+  Según \olref[sfr][siz][enm]{defn:enumerable}, un conjunto $A$ es numerable
+  si y solo si $A = \emptyset$ o existe una función !!{surjective} $f\colon
+  \PosInt \to A$. También es posible definir con precisión «conjunto
+  !!{enumerable}» así: un conjunto es numerable si y solo si existe
+  una función !!{injective} $g\colon A \to \PosInt$. Demuestre que las
+  definiciones son equivalentes; es decir, demuestre que existe una función !!{injective} $g\colon A \to \PosInt$ si y solo si $A = \emptyset$ o existe
+  una función !!{surjective} $f\colon \PosInt \to A$.
+\end{prob}
+
+\end{document}

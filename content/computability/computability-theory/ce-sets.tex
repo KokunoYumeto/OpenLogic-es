@@ -1,0 +1,52 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: ce-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{ces}
+\olsection{Conjuntos computablemente enumerables}
+
+\begin{defn}
+Un conjunto es \emph{computablemente enumerable} si es vacío o es la
+imagen de una función computable.
+\end{defn}
+
+\begin{history}
+Los conjuntos computablemente enumerables también se denominan
+\emph{recursivamente enumerables}. Esta es la terminología original; hoy
+se usan habitualmente ambas denominaciones, así como las abreviaturas
+«c.e.» y «r.e.».
+\end{history}
+
+\begin{explain}
+Conviene pensar qué significa la definición y por qué la terminología es
+adecuada. La idea es que, si $S$ es la imagen de la función
+computable~$f$, entonces
+\[
+S = \{ f(0), f(1), f(2), \dots \},
+\]
+de modo que puede considerarse que $f$ «enumera» los elementos de~$S$.
+Obsérvese que, según la definición, $f$~no tiene que ser una función
+creciente; es decir, la enumeración no tiene que seguir un orden creciente.
+De hecho, $f$ ni siquiera tiene que ser inyectiva; es decir, se permiten
+repeticiones en la enumeración $f(0)$, $f(1)$, $f(2)$, \dots{} de~$S$. Por
+ejemplo, la función constante $f(x) = 0$ enumera el conjunto $\{ 0 \}$.
+\end{explain}
+
+Todo conjunto computable es computablemente enumerable. Para verlo,
+supóngase que $S$~es computable. Si $S$ es vacío, entonces, por definición,
+es computablemente enumerable. En caso contrario, sea $a$ un elemento
+cualquiera de $S$. Defínase $f$ mediante
+\[
+f(x) =
+\begin{cases}
+x & \text{si $\Char{S}(x) = 1$} \\
+a & \text{en caso contrario.}
+\end{cases}
+\]
+Entonces $f$ es una función computable, y $S$ es la imagen de~$f$.
+
+\end{document}

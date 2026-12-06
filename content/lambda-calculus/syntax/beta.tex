@@ -1,0 +1,129 @@
+% Parte: lambda-calculus
+% Capítulo: introduction
+% Sección: beta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{bet}
+\olsection{Reducción-$\beta$}
+
+Cuando vemos $(\lambd[m][(\lambd[y][y]) m])$, es natural conjeturar que
+guarda alguna relación con $\lambd[m][m]$; concretamente, el segundo término
+debería ser el resultado de ``simplificar'' el primero. La noción de
+\emph{reducción-$\beta$} formaliza esta intuición.
+
+\begin{defn}[Contracción-$\beta$, $\bredone$] \ollabel{defn:betacontr}
+  La \emph{contracción-$\beta$} ($\bredone$) es la menor relación compatible
+  sobre términos que satisface la siguiente condición:
+  \[
+    (\lambd[x][N])Q \bredone \Subst{N}{Q}{x} 
+  \]
+  Decimos que $P$ se \emph{contrae por $\beta$} a $Q$ si $P \bredone Q$. Un
+  término de la forma $(\lambd[x][N])Q$ se denomina \emph{redex}.
+\end{defn}
+
+\begin{prob} \ollabel{prob:def}
+  Explicite las definiciones inductivas equivalentes de la contracción-$\beta$,
+  como hicimos para el cambio de variable ligada en
+  \olref[lam][syn][alp]{defn:aconvone}.
+\end{prob}
+  
+\begin{defn}[Reducción-$\beta$, $\bred$] \ollabel{defn:betared}
+  La \emph{reducción-$\beta$} ($\bred$) es la menor relación reflexiva y
+  transitiva sobre términos que contiene $\bredone$. Decimos que $P$ se
+  reduce por $\beta$ a $Q$ si $P \bred Q$.
+\end{defn}
+
+Escribiremos $\redone$ en lugar de $\bredone$, y $\red$ en lugar de
+$\bred$, cuando el contexto sea claro.
+
+En términos informales, $M \bred N$ si y solo si $M$ puede transformarse en
+$N$ mediante cero o varios pasos de contracción-$\beta$.
+
+\begin{defn}[Normal por $\beta$]
+Se dice que un término que ya no puede contraerse por $\beta$ es
+\emph{normal por $\beta$}.
+\end{defn}
+
+Si $M \bred N$ y $N$ es normal por $\beta$, decimos que $N$ es una
+\emph{forma normal} de~$M$. Cabe preguntar si la forma normal de un término es
+única; la respuesta es afirmativa, como veremos más adelante.
+
+Consideremos algunos ejemplos.
+\begin{enumerate}
+\item Tenemos
+\begin{align*}
+(\lambd[x][xxy]) \lambd[z][z] & \redone (\lambd[z][z])(\lambd[z][z]) y \\
+& \redone (\lambd[z][z]) y \\
+& \redone y
+\end{align*}
+\item ``Simplificar'' un término puede, en realidad, volverlo más complejo:
+\begin{align*}
+(\lambd[x][xxy])(\lambd[x][xxy]) & \redone (\lambd[x][xxy])(\lambd[x][xxy])y \\
+& \redone (\lambd[x][xxy])(\lambd[x][xxy])yy \\
+& \redone \dots
+\end{align*}
+\item También puede dejar un término sin cambios:
+\[
+(\lambd[x][xx])(\lambd[x][xx]) \redone (\lambd[x][xx])(\lambd[x][xx])
+\]
+\item Además, algunos términos pueden reducirse de más de una manera; por
+  ejemplo,
+\[
+(\lambd[x][(\lambd[y][yx]) z]) v \redone (\lambd[y][yv]) z
+\]
+contrayendo la aplicación más externa; y
+\[
+(\lambd[x][(\lambd[y][yx]) z]) v \redone (\lambd[x][zx]) v
+\]
+contrayendo la más interna. Obsérvese, sin embargo, que en este caso ambos
+términos se reducen después al mismo término, $zv$.
+\end{enumerate}
+
+El resultado final del último ejemplo no es una coincidencia, sino que
+ilustra una propiedad profunda e importante del cálculo lambda, conocida como
+la propiedad de Church--Rosser.
+
+\begin{digress}
+  En general, hay más de una manera de reducir un término por $\beta$, por lo
+  que se han ideado muchas estrategias de reducción. La más habitual es la
+  \emph{estrategia natural}. La estrategia natural contrae siempre el redex
+  situado \emph{más a la izquierda}, donde la posición de un redex se define como su
+  punto inicial en el término. La estrategia natural tiene la propiedad útil
+  de que un término puede reducirse a una forma normal mediante alguna
+  estrategia si y solo si puede reducirse a una forma normal mediante la
+  estrategia natural. En lo sucesivo usaremos la estrategia natural, salvo
+  que se indique lo contrario.
+\end{digress}
+
+\begin{defn}[Equivalencia-$\beta$, $\equal$]
+  La \emph{equivalencia-$\beta$} ($\equal$) es la relación definida
+  inductivamente como sigue:
+  \begin{enumerate}
+  \item $M \equal M$.
+  \item Si $M \equal N$, entonces $N \equal M$.
+  \item Si $M \equal N$, $N \equal O$, entonces $M \equal O$.
+  \item Si $M \equal N$, entonces $PM \equal PN$.
+  \item Si $M \equal N$, entonces $MQ \equal NQ$.
+  \item Si $M \equal N$, entonces $\lambd[x][M] \equal \lambd[x][N]$.
+  \item $(\lambd[x][N])Q \equal \Subst{N}{Q}{x}$.
+  \end{enumerate}
+\end{defn}
+
+Las tres primeras reglas hacen de la relación una relación de equivalencia;
+las tres siguientes la hacen compatible; la última garantiza que contiene
+la contracción-$\beta$.
+
+En términos informales, dos términos son $\beta$-equivalentes si y solo si
+uno puede transformarse en el otro mediante cero o más pasos de
+contracción-$\beta$, o mediante la ``inversa'' de la contracción-$\beta$. La
+inversa de la contracción-$\beta$ se define de modo que $M$ se contrae por
+$\beta$ inversamente a $N$ si y solo si $N$ se contrae por $\beta$ a $M$.
+
+Además de las reglas anteriores, ampliaremos la relación con más reglas y
+denotaremos la relación de equivalencia ampliada por $\equal[X]$, donde $X$ es
+la regla de ampliación.
+
+\end{document}

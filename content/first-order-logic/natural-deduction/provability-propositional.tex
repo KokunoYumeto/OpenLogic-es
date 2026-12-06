@@ -1,0 +1,83 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-propositional
+ % verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{ppr}} {\olfileid[es]{pl}{ntd}{ppr}}
+
+\olsection{\usetoken{S}{derivability} y las conectivas proposicionales}
+
+\begin{explain} Establecemos que la relación de !!{derivability}~$\Proves$ de la deducción natural es lo suficientemente fuerte como para establecer algunos hechos básicos que involucran a las conectivas proposicionales, como por ejemplo $!A \land !B
+  \Proves !A$ y $!A, !A \lif !B \Proves !B$ (modus ponens). Estos hechos son necesarios para la demostración del teorema de completitud. \end{explain}
+
+\begin{prop}\ollabel{prop:provability-land} \begin{enumerate} \item \ollabel{prop:provability-land-left} Tanto $!A \land !B \Proves
+    !A$ como $!A \land !B \Proves !B$ \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Podemos !!{derive} ambos \begin{prooftree}
+      \AxiomC{$!A \land !B$}
+      \RightLabel{\Elim{\land}}
+      \UnaryInfC{$!A$}
+      \DisplayProof\qquad\bottomAlignProof
+      \AxiomC{$!A \land !B$}
+      \RightLabel{\Elim{\land}}
+      \UnaryInfC{$!B$}
+    \end{prooftree} \item Podemos !!{derive}: \begin{prooftree}
+      \AxiomC{$!A$}
+      \AxiomC{$!B$}
+      \RightLabel{\Intro{\land}}
+      \BinaryInfC{$!A \land !B$}
+    \end{prooftree} \end{enumerate} \end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor} \begin{enumerate} \item $!A \lor !B, \lnot !A, \lnot !B$ es inconsistente.   \item Tanto $!A \Proves !A \lor !B$ como $!B \Proves !A \lor !B$.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Considere la siguiente !!{derivation}: \begin{prooftree}
+      \AxiomC{$!A \lor !B$}
+      \AxiomC{$\lnot !A$}
+      \AxiomC{$\Discharge{!A}{1}$}
+      \RightLabel{\Elim{\lnot}}
+      \BinaryInfC{$\lfalse$}
+      \AxiomC{$\lnot !B$}
+      \AxiomC{$\Discharge{!B}{1}$}
+      \RightLabel{\Elim{\lnot}}
+      \BinaryInfC{$\lfalse$}
+      \DischargeRule{\Elim{\lor}}{1}
+      \TrinaryInfC{$\lfalse$}
+    \end{prooftree} Esta es !!a{derivation} de~$\lfalse$ a partir de los supuestos !!{undischarged}s $!A \lor !B$, $\lnot !A$ y $\lnot !B$.   \item Podemos !!{derive} ambos \begin{prooftree}
+      \AxiomC{$!A$}
+      \RightLabel{\Intro{\lor}}
+      \UnaryInfC{$!A \lor !B$}
+      \DisplayProof\qquad\bottomAlignProof
+      \AxiomC{$!B$}
+      \RightLabel{\Intro{\lor}}
+      \UnaryInfC{$!A \lor !B$}
+    \end{prooftree} \end{enumerate} \end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif} \begin{enumerate} \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$.   \item \ollabel{prop:provability-lif-right} Tanto $\lnot !A \Proves !A \lif !B$ como $!B \Proves !A \lif !B$.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Podemos !!{derive}: \begin{prooftree}
+      \AxiomC{$!A \lif !B$}
+      \AxiomC{$!A$}
+      \RightLabel{\Elim{\lif}}
+      \BinaryInfC{$!B$}
+    \end{prooftree} \item Esto se muestra con las siguientes dos !!{derivation}s: \begin{prooftree}
+      \AxiomC{$\lnot !A$}
+      \AxiomC{$\Discharge{!A}{1}$}
+      \RightLabel{\Elim{\lnot}}
+      \BinaryInfC{$\lfalse$}
+      \RightLabel{\FalseInt}
+      \UnaryInfC{$!B$}
+      \DischargeRule{\Intro{\lif}}{1}
+      \UnaryInfC{$!A \lif !B$}
+      \DisplayProof\qquad\bottomAlignProof
+      \AxiomC{$!B$}
+      \RightLabel{\Intro{\lif}}
+      \UnaryInfC{$!A \lif !B$}
+    \end{prooftree} Tenga en cuenta que $\Intro{\lif}$ puede, aunque no tiene por qué, descargar el supuesto~$!A$.   \end{enumerate} \end{proof}
+
+\end{document}
+

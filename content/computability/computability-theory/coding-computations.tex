@@ -1,0 +1,47 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: coding-computations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{cod}
+\olsection{Codificación de computaciones}
+
+En todo modelo de computación es posible hacer lo siguiente:
+\begin{enumerate}
+\item Describir sistemáticamente las \emph{definiciones} de las funciones
+  computables. Por ejemplo, puede pensarse que las especificaciones de
+  máquinas de Turing, las definiciones recursivas o los programas en un
+  lenguaje de programación proporcionan estas definiciones.
+\item Describir el registro completo de la computación de una función dada por
+  cierta definición para una entrada dada. Por ejemplo, la computación de una
+  máquina de Turing puede describirse mediante la secuencia de
+  configuraciones (estado de la máquina, contenido de la cinta y posición
+  del cabezal) de cada
+  paso de la computación.
+\item Comprobar si un supuesto registro de una computación es en realidad el
+  registro del modo en que se computaría una función con una definición
+  dada para una entrada en la que está definida, es decir, para la que
+  la computación se detiene.
+\item Extraer de una descripción de este tipo del registro completo de una
+  computación el valor de la función para una entrada dada. Por ejemplo, el
+  contenido de la cinta en el último paso de una computación de una
+  máquina de Turing que se detiene es el valor.
+\end{enumerate}
+
+Mediante codificación es posible asignar a cada descripción de una función
+computable un \emph{índice} numérico de tal manera que las instrucciones
+puedan recuperarse computablemente a partir del índice. De forma análoga,
+el registro completo de una computación también puede codificarse mediante un
+solo número. La relación aritmética resultante «$s$~codifica el registro
+de la computación de la función de índice~$e$ para la entrada~$x$» y la función
+«salida de la secuencia de computación con código~$s$» son entonces
+computables; de hecho, son recursivas primitivas.
+
+Este hecho fundamental es muy potente y nos permite demostrar varios
+resultados sorprendentes e importantes sobre la computabilidad, con
+independencia del modelo de computación elegido.
+
+\end{document}

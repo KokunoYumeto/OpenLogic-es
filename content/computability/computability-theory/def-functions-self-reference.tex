@@ -1,0 +1,57 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: def-functions-self-reference
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{slf}
+\olsection{Definición de funciones mediante autorreferencia}
+
+En general, resulta útil poder definir funciones a partir de sí mismas.
+Por ejemplo, dadas funciones computables $k$, $l$ y~$m$, el lema del punto
+fijo nos dice que existe una función computable parcial~$f$ que satisface
+la ecuación siguiente para todo~$y$:
+\[
+f(y) \simeq
+\begin{cases}
+k(y) & \text{si $l(y) = 0$} \\
+f(m(y)) & \text{en caso contrario.}
+\end{cases}
+\]
+De nuevo, más concretamente, $f$~se obtiene tomando
+\[
+g(x,y) \simeq
+\begin{cases}
+k(y) & \text{si $l(y) = 0$} \\
+\cfind{x}(m(y)) & \text{en caso contrario}
+\end{cases}
+\]
+y usando después el lema del punto fijo para encontrar un índice~$e$ tal
+que $\cfind{e}(y) \simeq g(e,y)$.
+
+Como ejemplo concreto, la función «máximo común divisor» $\fn{gcd}(u,v)$
+puede definirse mediante
+\[
+\fn{gcd}(u,v) \simeq
+\begin{cases}
+v & \text{si $u = 0$} \\
+\fn{gcd}(\fn{mod}(v, u), u) & \text{en caso contrario}
+\end{cases}
+\]
+donde $\fn{mod}(v, u)$ denota el resto de dividir $v$ entre~$u$. Una
+apelación al lema del punto fijo demuestra que $\fn{gcd}$ es computable
+parcial. (De hecho, esto puede expresarse en el formato anterior haciendo
+que $y$ codifique el par $\tuple{u, v}$.) Una inducción posterior sobre~$u$
+demuestra entonces que, de hecho, $\fn{gcd}$ es total.
+
+Por supuesto, pueden elaborarse definiciones autorreferenciales mucho más
+sofisticadas que los ejemplos que acabamos de tratar. La mayoría de los
+lenguajes de programación admiten, de un modo u otro, definiciones de
+funciones a partir de sí mismas. Obsérvese que esto es algo menos llamativo
+que poder definir una función a partir de un \emph{índice} de un algoritmo
+que computa las funciones, que es lo que, con plena generalidad, permite
+hacer el teorema del punto fijo.
+
+\end{document}

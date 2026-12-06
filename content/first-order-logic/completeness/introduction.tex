@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{com}{int}}
+      {\olfileid[es]{pl}{com}{int}}
+
+\olsection{Introducción}
+
+El teorema de completitud es uno de los resultados más fundamentales acerca
+de la lógica. Tiene dos formulaciones cuya equivalencia demostraremos. En su
+primera formulación afirma algo fundamental sobre la relación entre la
+consecuencia lógica y nuestro sistema de !!{derivation}: si !!a{sentence}~$!A$ se sigue de ciertas !!{sentence}s $\Gamma$, entonces existe también
+!!a{derivation} que establece $\Gamma \Proves !A$. Así, el sistema de !!{derivation} es todo lo fuerte que puede ser sin demostrar cosas que en
+realidad no se siguen.
+
+En su segunda formulación puede enunciarse como un resultado de existencia
+de modelos: todo conjunto consistente de !!{sentence}s es satisfacible. La
+consistencia es una noción de teoría de la demostración: afirma que nuestro
+sistema de !!{derivation} no puede producir ciertas !!{derivation}s. Pero
+¿quién garantiza que, simplemente porque no existan !!{derivation}s de
+cierta clase a partir de~$\Gamma$, exista
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+con $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$? Antes de que se demostrara por
+primera vez el teorema de completitud ---de hecho, antes de que dispusiéramos
+de los sistemas de !!{derivation} actuales---, el gran matemático alemán
+David Hilbert sostenía que la consistencia de las teorías matemáticas
+garantiza la existencia de los objetos de los que tratan. Lo expresó así en
+una carta a Gottlob Frege:
+\begin{quote}
+  Si los axiomas dados arbitrariamente no se contradicen entre sí junto con
+  todas sus consecuencias, entonces son verdaderos y existen las cosas
+  definidas por los axiomas. Este es para mí el criterio de verdad y de
+  existencia.
+\end{quote}
+Frege discrepó con vehemencia. La segunda formulación del teorema de
+completitud muestra que Hilbert tenía razón, al menos en el sentido de que,
+si los axiomas son consistentes, existe \emph{alguna}
+\iftag{FOL}{!!{structure}}{!!{valuation}} que los hace a todos verdaderos.
+
+Estas no son las únicas razones por las que el teorema de completitud ---o,
+más bien, su demostración--- es importante. Tiene varias consecuencias
+importantes, algunas de las cuales examinaremos por separado. Por ejemplo,
+como toda !!{derivation} que muestra $\Gamma \Proves !A$ es finita y, por
+tanto, solo puede utilizar un número finito de las !!{sentence}s
+de~$\Gamma$, del teorema de completitud se sigue que, si $!A$ es consecuencia lógica
+de~$\Gamma$, ya es consecuencia lógica de algún subconjunto finito de~$\Gamma$.
+Esto se denomina \emph{compacidad}. De manera equivalente, si todo
+subconjunto finito de $\Gamma$ es consistente, entonces el propio $\Gamma$
+debe ser consistente.
+
+Aunque el teorema de compacidad se sigue del teorema de completitud mediante
+el rodeo por las !!{derivation}s, también es posible utilizar
+\emph{la demostración} del teorema de completitud para establecerlo
+directamente. Lo que hace la demostración es tomar un conjunto de
+!!{sentence}s con cierta propiedad ---la consistencia--- y construir a
+partir de él \iftag{FOL}{!!a{structure}}{!!a{valuation}} que posee ciertas propiedades (en este caso,
+que satisface el conjunto). Casi la misma construcción puede utilizarse para
+establecer directamente la compacidad, comenzando con conjuntos de
+!!{sentence}s «finitamente satisfacibles» en lugar de conjuntos
+consistentes.
+\iftag{FOL}{La construcción produce además otras consecuencias; por ejemplo,
+  que todo conjunto satisfacible de !!{sentence}s tiene un modelo finito o
+  !!{denumerable}. (Este resultado se denomina teorema de
+  L\"owenheim--Skolem.) En general, la construcción de !!{structure}s a
+  partir de conjuntos de !!{sentence}s se utiliza con frecuencia en lógica,
+  y a veces incluso en filosofía.}{}
+
+\end{document}

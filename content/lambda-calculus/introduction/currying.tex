@@ -1,0 +1,68 @@
+% Part: lambda-calculus
+% Chapter: representability
+% Section: currying
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{rep}{cur} 
+\olsection{Currificación}
+
+Una abstracción~$\lambd$, $\lambd[x][M]$, representa una función unaria, lo cual resulta bastante restrictivo cuando queremos definir una
+función que acepte varios argumentos. Una manera de hacerlo sería extender
+el cálculo~$\lambd$ para permitir la formación de pares, ternas, etc.; en
+tal caso, por ejemplo, una función ternaria $\lambd[x][M]$
+esperaría que su argumento fuera una terna. Sin embargo, es más conveniente
+hacerlo mediante la \emph{currificación}.
+
+Consideremos un ejemplo. Supongamos por un momento que disponemos de una
+operación $+$ en el cálculo~$\lambd$. La función suma tiene $2$ argumentos.
+Pero una abstracción~$\lambd$ solo nos da funciones unarias: la
+sintaxis no permite expresiones como $\lambd[(x,y)][(x+y)]$. Sin embargo,
+podemos considerar la función unaria~$f_x(y)$ dada por
+$\lambd[y][(x+y)]$, que suma $x$ a su único argumento~$y$. En realidad, no
+se trata de una sola función, sino de una familia de funciones diferentes
+«sumar $x$», una para cada número~$x$. Ahora podemos definir otra función
+unaria~$g$ como $\lambd[x][f_x]$. Aplicada al argumento $x$, $g(x)$ devuelve
+la función~$f_x$; por tanto, sus valores son otras funciones. Si ahora
+aplicamos $g$ a $x$ y luego el resultado a~$y$, obtenemos
+$(g(x))y = f_x(y) = x+y$. De este modo, la función unaria~$g$ puede realizar
+el mismo cometido que la función suma binaria. «Currificación» se refiere
+simplemente a este recurso para transformar funciones binarias en funciones
+unarias (cuyos valores son funciones unarias).
+
+Veamos un ejemplo formulado propiamente en la sintaxis del cálculo~$\lambd$.
+¿Cómo representamos la función $f(x,y) = x$? Si queremos definir una función
+que acepte dos argumentos y devuelva el primero, podemos escribir
+$\lambd[x][\lambd[y][x]]$, que literalmente es una función que acepta un
+argumento~$x$ y devuelve la función~$\lambd[y][x]$. La función
+$\lambd[y][x]$ acepta otro argumento~$y$, pero lo descarta y siempre
+devuelve~$x$. Veamos qué ocurre cuando aplicamos
+$\lambd[x][\lambd[y][x]]$ a dos argumentos:
+\begin{align*}
+  (\lambd[x][\lambd[y][x]])MN 
+  \bredone & (\lambd[y][M])N \\
+  \bredone & M
+\end{align*}
+
+En general, para escribir una función con parámetros $x_1$, \dots,~$x_n$
+definida por algún término~$N$, podemos escribir
+$\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$. Si le aplicamos $n$
+argumentos, obtenemos:
+\begin{multline*}
+  (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n \bredone\\
+  \begin{aligned}
+  \bredone {} & (\Subst{(\lambd[x_2][\ldots\lambd[x_n][N]])}{M_1}{x_1}) M_2
+  \dots M_n\\
+   \eqs {} & (\lambd[x_2][\ldots\lambd[x_n][\Subst{N}{M_1}{x_1}]]) M_2
+            \dots M_n \\
+  \vdots & \\
+  \bredone {} &\Subst{\Subst{N}{M_1}{x_1}\ldots}{M_n}{x_n}
+  \end{aligned}
+\end{multline*}
+La última línea significa literalmente introducir $M_i$ en lugar de $x_i$ en el
+cuerpo de la definición de la función, que es exactamente lo que queremos al
+aplicar varios argumentos a una función.
+\end{document}
+

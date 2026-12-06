@@ -1,0 +1,237 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: unary-numbers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{una}
+\olsection{Representación unaria de números}
+
+\begin{explain}
+Las máquinas de Turing trabajan sobre secuencias de símbolos escritos en
+su cinta. Según el alfabeto que use una máquina de Turing, estas secuencias
+de símbolos pueden representar diversas entradas y salidas. Por supuesto,
+revisten especial interés las máquinas de Turing que computan funciones
+\emph{aritméticas}, es decir, funciones de números naturales. Una manera
+sencilla de representar enteros positivos consiste en codificarlos como
+secuencias de un único símbolo~$\TMstroke$. Si $n \in \Nat$, sea
+$\TMstroke^n$ la secuencia vacía si $n = 0$ y, en caso contrario, la
+secuencia que consta exactamente de $n$ $\TMstroke$.
+\end{explain}
+
+\begin{defn}[Computación]
+Una máquina de Turing~$M$ \emph{computa} la función $f\colon \Nat^k \to
+\Nat$ si y solo si $M$~se detiene para la entrada
+\[
+\TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
+\]
+con salida $\TMstroke^{f(n_1, \dots, n_k)}$.
+\end{defn}
+
+\begin{prob}
+  Dé una definición de cuándo una máquina de Turing~$M$ computa la función
+  $f\colon \Nat^k \to \Nat^m$.
+\end{prob}
+
+\begin{ex}\ollabel{ex:adder}
+\emph{Suma:}
+Construyamos una máquina que compute la función $f(n,m) = n + m$. Esto
+requiere una máquina que comience con dos bloques de $\TMstroke$ de
+longitudes $n$ y~$m$ en la cinta y se detenga con un bloque formado por
+$n+m$~$\TMstroke$. Los dos bloques de entrada de~$\TMstroke$ están
+separados por un~$\TMblank$, por lo que un método consistiría en escribir
+una marca en la casilla que contiene el $\TMblank$ y borrar el último
+~$\TMstroke$.
+\begin{figure}\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]\caption{Una máquina que computa $f(x,y) = x+y$}
+\ollabel{fig:adder}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+Recorra las configuraciones de la máquina de
+\olref[tur][mac][una]{ex:adder} para la entrada~$\tuple{3,2}$. ¿Qué ocurre
+si la máquina computa $0+0$?
+\end{prob}
+
+\begin{explain}
+En \olref[rep]{ex:doubler} dimos un ejemplo de una máquina de Turing que
+recibe como entrada una secuencia de~$\TMstroke$ y se detiene con una
+secuencia que contiene el doble de~$\TMstroke$ en la cinta: la máquina
+duplicadora. Sin embargo, como la salida contiene $\TMblank$ a la izquierda
+del bloque duplicado de~$\TMstroke$, en realidad no computa la función
+$f(x) = 2x$, como podría suponerse. Describiremos dos maneras de corregirla.
+\end{explain}
+
+\begin{ex}
+La máquina de \olref{fig:doubler-disc} computa la función $f(x) = 2x$. En
+lugar de borrar la entrada y escribir dos $\TMstroke$ en el extremo
+derecho por cada $\TMstroke$ de la entrada, como hace la máquina de
+\olref[rep]{ex:doubler}, esta máquina añade un solo~$\TMstroke$ a la derecha
+por cada~$\TMstroke$ de la entrada. Tiene que llevar la cuenta de dónde
+termina la entrada, por lo que deja un~$\TMblank$ entre la entrada y las
+marcas añadidas, que rellena con un~$\TMstroke$ al final. Además, debemos
+«recordar» dónde nos encontramos en la entrada, por lo que sustituimos
+temporalmente un~$\TMstroke$ del bloque de entrada por un~$\TMblank$.
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (0)              {$q_0$};
+  \node[state]         (1) [above of=0] {$q_1$};
+  \node[state]         (2) [above of=1] {$q_2$};
+  \node[state]         (3) [right of=2] {$q_3$};
+  \node[state]         (4) [below of=3] {$q_4$};
+  \node[state]         (5) [below of=4] {$q_5$};
+  \node[state]         (6) [above right of=4] {$q_6$};
+  \node[state]         (7) [below of=6] {$q_7$};
+  \node[state]         (8) [below of=7] {$q_8$};
+
+  \path (0) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (1)
+%    (0) edge node {\TMtrans{\TMblank}{\TMblank}{\TMstay}} (h)
+    (1) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (1)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (3)
+        edge node[left] {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (4)
+    (4) edge        node[left] {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (0)
+    (4) edge      node[sloped] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (6)
+    (6) edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (7)
+    (7) edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (7)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (8)
+    (8) edge [loop right] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (8);
+    \end{tikzpicture}
+\]
+\caption{Una máquina que computa $f(x) = 2x$}
+\ollabel{fig:doubler-disc}
+\end{figure}
+\end{ex}
+
+\begin{ex}\ollabel{ex:mover}
+Una segunda posibilidad para computar $f(x) = 2x$ consiste en conservar la
+máquina duplicadora original, pero añadir al final estados e instrucciones
+que desplacen el bloque duplicado de marcas hasta el extremo izquierdo de
+la cinta. La máquina de \olref{fig:mover} hace precisamente esta última
+parte: cuando se inicia sobre una cinta formada por un bloque de
+~$\TMblank$ seguido por un bloque de~$\TMstroke$ (y con el cabezal situado
+en cualquier punto del bloque de~$\TMblank$), borra los $\TMstroke$ uno a
+uno y los escribe al comienzo de la cinta. Para poder saber cuándo ha
+terminado, marca primero el final del bloque de $\TMstroke$ con un símbolo
+~$\TMendtape$, que se elimina al final. Hemos comenzado a numerar los
+estados en~$q_6$ para que puedan añadirse a la máquina duplicadora. Solo se
+necesita una instrucción adicional $\delta(q_0, \TMblank) =
+\tuple{q_6,\TMblank,\TMstay}$, es decir, una flecha de~$q_0$ a~$q_6$
+etiquetada~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$. (Hay un problema
+sutil: la máquina resultante no funciona para la entrada~$x=0$. Lo dejamos
+como ejercicio.)
+\begin{figure}
+  \[
+  \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                      semithick]
+    \tikzstyle{every state}=[fill=none,draw=black,text=black]
+    \node[initial,state] (6)              {$q_6$};
+    \node[state]         (7) [right of=6] {$q_7$};
+    \node[state]         (8) [right of=7] {$q_8$};
+    \node[state]         (9) [below of=8] {$q_9$};
+    \node[state]         (10) [left of=9] {$q_{10}$};
+    \node[state]         (11) [left of=10]  {$q_{11}$};
+    \node[state]         (12) [below of=11]  {$q_{12}$};
+    \node[state]         (13) [right of=12] {$q_{13}$};
+    \node[state]         (14) [right of=13] {$q_{14}$};
+    \path
+    (6)  edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+    (7)  edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+         edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+    (8)  edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+         edge node {\TMtrans{\TMblank}{\TMendtape}{\TMleft}} (9)
+    (9)  edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (9)
+         edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (10)
+    (10) edge node[above] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (11) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (11)
+         edge node[left] {\begin{tabular}{@{}l@{}}
+          \TMtrans{\TMendtape}{\TMendtape}{\TMright}\\
+          \TMtrans{\TMstroke}{\TMstroke}{\TMright}
+         \end{tabular}} (12)
+    (12) edge node[] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (13)
+    (13) edge [loop below] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (13)
+         edge node[sloped] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (13) edge node {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
+  \end{tikzpicture}
+  \]
+  \caption{Desplazamiento de un bloque de $\TMstroke$ hacia la izquierda}
+  \ollabel{fig:mover}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+En \olref[tur][mac][una]{ex:mover} describimos una máquina formada por una
+combinación de la máquina duplicadora de
+\olref[tur][mac][rep]{ex:doubler} y la máquina desplazadora de
+\olref[tur][mac][una]{fig:mover}. ¿Qué ocurre si se inicia esta máquina
+combinada con la entrada~$x=0$, es decir, sobre una cinta vacía? ¿Cómo se
+corregiría la máquina para que, en este caso, se detenga con salida~$2x=0$?
+(Debería ser posible hacerlo añadiendo un estado y una transición.)
+\end{prob}
+
+\begin{prob}
+\emph{Resta:} Diseñe una máquina de Turing que, dada una entrada formada
+por dos cadenas no vacías de marcas de longitudes $n$ y~$m$, donde $n > m$,
+compute la función $f(n,m) = n - m$.
+\end{prob}
+
+\begin{prob}
+\emph{Igualdad:} Diseñe una máquina de Turing que compute la función
+siguiente:
+\[
+\fn{equality}(n,m) = 
+\begin{cases}
+  \text{1} & \text{si~$n = m$} \\
+  \text{0} & \text{si~$n \neq m$}
+\end{cases}
+\]
+donde~$n$ y~$m \in \PosInt$.
+\end{prob}
+
+\begin{prob}
+Diseñe una máquina de Turing que compute la función $\min(x,y)$, donde $x$
+e $y$ son enteros positivos representados en la cinta por cadenas de
+$\TMstroke$ separadas por un $\TMblank$. Puede usar símbolos adicionales
+en el alfabeto de la máquina.
+
+La función $\min$ selecciona el menor de sus argumentos, de modo que
+$\min(3,5)=3$, $\min(20,16)=16$, $\min(4,4)=4$, etc.
+\end{prob}
+
+\begin{defn}
+  Una máquina de Turing~$M$ computa la función parcial $f\colon \Nat^k
+  \pto \Nat$ si y solo si
+  \begin{enumerate}
+    \item $M$ se detiene para la entrada $\TMstroke^{n_1}\concat\TMblank\concat
+    \dots \concat\TMblank\concat\TMstroke^{n_k}$ con salida $\TMstroke^{m}$ si $f(n_1, \dots, n_k) = m$.
+    \item $M$ no se detiene en absoluto, o lo hace con una salida que no es
+    un único bloque de~$\TMstroke$, si $f(n_1, \dots, n_k)$ no está definida.
+  \end{enumerate}
+\end{defn}
+
+\end{document}

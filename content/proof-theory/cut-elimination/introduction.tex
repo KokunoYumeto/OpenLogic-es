@@ -1,0 +1,107 @@
+% Parte: teoría de la demostración
+% Capítulo: eliminación del corte
+% Sección: introducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{cut}{int}[es]
+
+\olsection{Introducción}
+
+La regla \Cut{} es la regla
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+(La !!{formula}~$!A$ se denomina \emph{fórmula de corte}.)
+
+\Cut{} estaba incluida en el cálculo de secuentes original de Gentzen~\Log{LK}.
+El \emph{Hauptsatz} de Gentzen («teorema principal») afirma que todo
+secuente !!{provable} en~\Log{LK} también es !!{provable} sin usar
+la regla \Cut{}, es decir, que \Cut{} puede «eliminarse» de las
+demostraciones de \Log{LK}. Nuestros sistemas \Log{G1c} y \Log{G3c} no contienen
+\Cut, pero la misma pregunta puede plantearse para ellos: ¿puede eliminarse \Cut{}
+de las !!{proof}s que usan \Cut{} junto con las demás reglas de
+\Log{G1c} (o las de \Log{G3c})? Con nuestra terminología establecida,
+puede preguntarse de forma equivalente: ¿es \Cut{} una regla admisible de
+\Log{G1c} (o \Log{G3c})?
+
+El teorema de eliminación del corte es quizá el resultado más importante y
+célebre de la teoría de la demostración. En primer lugar, establece que
+\Log{G1c} y \Log{G3c} no necesitan una regla que, a primera
+vista, podría parecer claramente necesaria. En efecto, al intentar formalizar
+demostraciones reales, se advierte que hace falta un modo de tratar el uso de
+lemas. A los matemáticos les gusta demostrar resultados y luego invocarlos
+en las demostraciones de otros resultados. Así, podría formalizarse primero una
+demostración del resultado $L$ (el lema) como la !!{proof} de un secuente
+$\Sequent L$. Después se formaliza la demostración del segundo resultado~$R$,
+cuya demostración usa~$L$, como la !!{proof} de un secuente $L \Sequent
+R$. ¿Cómo sabemos que existe una demostración de~$R$, es decir, !!a{proof} de
+simplemente $\Sequent R$? Necesitamos una manera de combinar las dos !!{proof}s, y
+la regla \Cut{} permitiría hacerlo.
+
+Mencionamos que \Log{G1c} y \Log{G3c} son completos y, por tanto,
+demuestran cualquier secuente que cabría esperar poder demostrar---todos los secuentes
+válidos. Esto puede demostrarse directamente. Pero cuando Gentzen
+escribía, solo se sabía que eran completos los sistemas de derivación axiomáticos.
+Para mostrar que \Log{LK} era completo, Gentzen proporcionó una traducción de las
+!!{derivation}s del sistema axiomático a !!{proof}s de \Log{LK}. Esta
+traducción usaba \Cut{} de manera esencial. La eliminación del corte no es solo un
+resultado importante para la lógica clásica: muchas otras lógicas tienen cálculos de
+secuentes. Para algunas lógicas, una demostración directa de la completitud de sus
+cálculos de secuentes es difícil o imposible, de modo que las traducciones desde otros
+sistemas (que usan \Cut) son la única forma de mostrar la completitud. Entonces,
+demostrar la eliminación del corte en términos de teoría de la demostración es necesario para establecer
+que \Cut{} es superflua y que el sistema sin \Cut{} es
+completo.
+
+La eliminación del corte también es importante porque puede aplicarse para obtener
+otros resultados interesantes en sí mismos. Dos casos que consideraremos son
+el lema de interpolación de Craig y el teorema de Herbrand.
+
+Las ideas usadas para demostrar la eliminación del corte suelen consistir en mostrar cómo
+!!a{proof} que usa \Cut{} puede transformarse en otra que no la usa. Estas
+transformaciones suelen ser «locales», es decir, tomamos una parte de !!a{proof} (normalmente una subdemostración que termina en una inferencia \Cut{}) y
+la reemplazamos por otra subdemostración del mismo secuente, pero en la que
+la inferencia \Cut{} se ha eliminado o reemplazado por otras. Tales
+argumentos proporcionan algoritmos paso a paso para transformar !!{proof}s
+con \Cut{} en otras sin ella. Esto proporciona más información cuando los procedimientos de
+eliminación del corte se usan en aplicaciones. Por ejemplo, existen demostraciones
+teórico-modelísticas del lema de interpolación de la forma «si
+$!A \lif !B$» es válida, entonces existe un interpolante (no importa por el momento sea un interpolante). Un argumento teórico-demostrativo que use
+la eliminación del corte proporciona un algoritmo que toma !!a{proof} de $!A
+\lif !B$ y devuelve un interpolante. A diferencia del argumento
+teórico-modelístico, el argumento teórico-demostrativo es
+\emph{constructivo}.
+
+Hay dos maneras habituales de demostrar el teorema de eliminación del corte. Una
+(que se remonta a Gentzen) muestra que pueden eliminarse los cortes superiores de una
+demostración, y después simplemente elimina cortes superiores hasta que no queda ninguno. La
+otra (debida originalmente a Sch\"utte y Tait) se centra en los cortes más
+complejos de !!a{proof} y elimina sucesivamente cortes que son
+máximos en el sentido de que ningún otro corte tiene una !!{formula} de corte de mayor
+profundidad. Cada método tiene sus ventajas e inconvenientes. Para algunos
+sistemas, un enfoque funciona mientras que el otro es difícil de aplicar o incluso
+imposible. Por tanto, describimos ambos enfoques. Demostraremos la eliminación del
+corte para~\Log{G3c}. De hecho, no mostraremos que pueda eliminarse \Cut{},
+sino el \emph{corte con contexto compartido}~\CutCS:
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Si un cálculo de secuentes permite debilitamiento y contracción (ya sea como
+reglas propiamente dichas, como en \Log{G1c}, o como reglas admisibles, como en
+\Log{G3c}), \Cut{} puede simular \CutCS, y viceversa. Elegimos
+\CutCS{} en lugar de \Cut porque la primera estrategia de eliminación del corte es
+más fácil de describir para~\CutCS, y la segunda estrategia solo funciona
+para~\CutCS.
+
+\end{document}

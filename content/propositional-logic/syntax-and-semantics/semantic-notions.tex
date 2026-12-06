@@ -1,0 +1,37 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pl}{syn}{sem}
+
+\olsection{Nociones semánticas}
+
+Definimos las siguientes nociones semánticas:
+
+\begin{defn} \begin{enumerate} \item !!^a{formula}~$!A$ es \emph{satisfacible} si para alguna~$\pAssign{v}$ se cumple $\pSat{v}{!A}$; es \emph{insatisfacible} si no hay ninguna $\pAssign{v}$ para la cual se cumpla $\pSat{v}{!A}$; \item !!^a{formula}~$!A$ es una \emph{tautología} si $\pSat{v}{!A}$ para todas las !!{valuation}s~$\pAssign{v}$; \item !!^a{formula}~$!A$ es \emph{contingente} si es satisfacible pero no una tautología; \item Si $\Gamma$ es un conjunto de !!{formula}s, $\Gamma \Entails !A$ («$!A$ es consecuencia lógica de $\Gamma$») si y solo si $\pSat{v}{!A}$ para cada !!{valuation}~$\pAssign{v}$ para la cual $\pSat{v}{\Gamma}$. \item Si $\Gamma$ es un conjunto de !!{formula}s, $\Gamma$ es \emph{satisfacible} si hay !!a{valuation}~$\pAssign{v}$ para la cual $\pSat{v}{\Gamma}$, y $\Gamma$ es \emph{insatisfacible} en caso contrario. \end{enumerate} \end{defn}
+
+\begin{prob} Para cada una de las siguientes cuatro !!{formula}s determine si es (a)~satisfacible, (b)~una tautología y (c)~contingente. \begin{enumerate} \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \).   \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \).   \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \).   \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \). \end{enumerate} \end{prob}
+
+\begin{prop} \ollabel{prop:semanticalfacts} \begin{enumerate} \item $!A$ es una tautología si y solo si $\emptyset \Entails !A$;  \item Si $\Gamma \Entails !A$ y $\Gamma \Entails !A \lif !B$ entonces $\Gamma \Entails !B$; \item Si $\Gamma$ es satisfacible entonces cada subconjunto finito de $\Gamma$ también es satisfacible;  \item \ollabel{def:monotonicity} Monotonía: si $\Gamma \subseteq \Delta$ y $\Gamma \Entails !A$ entonces también $\Delta \Entails !A$; \item \ollabel{def:Cut} Transitividad: si $\Gamma \Entails !A$ y $\Delta \cup \{ !A\} \Entails !B$ entonces $\Gamma \cup \Delta \Entails
+  !B$. \end{enumerate} \end{prop}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\begin{prob} Demuestre \olref[pl][syn][sem]{prop:semanticalfacts} \end{prob}
+
+\begin{prop}\ollabel{prop:entails-unsat} $\Gamma \Entails !A$ si y solo si $\Gamma \cup \{\lnot !A\}$ es insatisfacible. \end{prop}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\begin{prob} Demuestre \olref[pl][syn][sem]{prop:entails-unsat} \end{prob}
+
+\begin{thm}[Teorema de deducción semántica] \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ si y solo si $\Gamma \cup \{!A\} \Entails !B$. \end{thm}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\begin{prob} Demuestre \olref[pl][syn][sem]{thm:sem-deduction} \end{prob}
+
+\end{document}

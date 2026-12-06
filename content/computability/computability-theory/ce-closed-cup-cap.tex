@@ -1,0 +1,99 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: ce-closed-cup-cap
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{clo}
+
+\olsection[Unión e intersección de conjuntos c.e.]{Los conjuntos
+  computablemente enumerables son cerrados bajo unión e intersección}
+
+El teorema siguiente proporciona algunas propiedades de cierre del
+conjunto de los conjuntos computablemente enumerables.
+
+\begin{thm}
+Supóngase que $A$ y $B$ son computablemente enumerables. Entonces también
+lo son $A \cap B$ y $A \cup B$.
+\end{thm}
+
+\begin{proof}
+El \olref[eqc]{thm:ce-equiv} nos permite usar diversas caracterizaciones
+de los conjuntos computablemente enumerables. A modo de ilustración,
+daremos varias demostraciones diferentes.
+
+Si uno de los conjuntos es vacío, su intersección es vacía y su unión
+es el otro conjunto, por lo que la conclusión es inmediata. Para las
+dos primeras demostraciones podemos suponer, por tanto, que ambos
+conjuntos son no vacíos.
+
+Para la primera demostración, supóngase que $A$ es enumerado por una
+función computable~$f$, y que $B$ es enumerado por una función
+computable~$g$. Sean
+\begin{align*}
+h(x) & = \umin{y}{(f(y) = x \lor g(y) = x)} \text{ y}\\
+j(x) & = \umin{y}{(f((y)_0) = x \land g((y)_1) = x)}.
+\end{align*}
+Entonces $A \cup B$ es el dominio de $h$, y $A \cap B$ es el dominio
+de~$j$.
+
+\begin{explain}
+En términos computacionales, esto es lo que ocurre: dados procedimientos
+que enumeran $A$ y $B$, podemos semidecidir si un elemento $x$ pertenece a
+$A \cup B$ buscando $x$ en cualquiera de las dos enumeraciones; y podemos
+semidecidir si un elemento $x$ pertenece a $A \cap B$ buscando $x$ en
+ambas enumeraciones al mismo tiempo.
+\end{explain}
+
+Para la segunda demostración, supóngase de nuevo que $A$ es enumerado
+por~$f$ y $B$ por~$g$. Sea
+\[
+k(x) = \begin{cases}
+f(x/2) & \text{si $x$ es par} \\
+g((x-1)/2) & \text{si $x$ es impar.}
+\end{cases}
+\]
+Entonces $k$ enumera $A \cup B$; la idea es que $k$ simplemente alterna
+entre las enumeraciones proporcionadas por $f$ y~$g$. Enumerar $A \cap B$
+es más difícil. Si $A \cap B$ es vacío, es trivialmente computablemente
+enumerable. En caso contrario, sea $c$ un elemento cualquiera de
+$A \cap B$, y defínase $l$ mediante
+\[
+l(x) = \begin{cases}
+f((x)_0) & \text{si $f((x)_0) = g((x)_1)$} \\
+c & \text{en caso contrario.}
+\end{cases}
+\]
+En términos computacionales, $l$ recorre pares de elementos de las
+enumeraciones de $f$ y $g$ y devuelve toda coincidencia que encuentra; en
+caso contrario, devuelve el valor fijo $c$.
+
+Para la última demostración, supóngase que $A$ es el \emph{dominio} de la
+función computable parcial $m(x)$ y que $B$ es el dominio de la función
+computable parcial $n(x)$. Entonces $A \cap B$ es el dominio de la función parcial $m(x) +
+n(x)$.
+
+\begin{explain}
+En términos computacionales, si $A$ es el conjunto de valores para los que
+$m$ se detiene y $B$ es el conjunto de valores para los que $n$ se
+detiene, $A \cap B$ es el conjunto de valores para los que ambos
+procedimientos se detienen.
+\end{explain}
+
+Expresar $A \cup B$ como un conjunto de valores de parada es más difícil,
+pues hay que simular $m$ y $n$ en paralelo. Sea $d$ un índice de $m$ y sea
+$e$ un índice de $n$; en otras palabras, $m = \cfind{d}$ y $n =
+\cfind{e}$. Entonces $A \cup B$ es el dominio de la función
+\[
+p(x) = \umin{y}{(T(d,x,y) \lor T(e,x,y))}.
+\]
+\begin{explain}
+En términos computacionales, para la entrada $x$, $p$ busca una computación de
+$m$ que se detenga o una computación de $n$ que se detenga, y se detiene
+si encuentra cualquiera de las dos.
+\end{explain}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,72 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{syn}
+\olsection{La sintaxis del cálculo lambda}
+
+Se parte de una secuencia de variables $x$, $y$, $z$,~\dots y de algunos
+símbolos de constante $a$, $b$, $c$,~\dots. El conjunto de términos se
+define inductivamente como sigue:
+\begin{enumerate}
+\item Toda variable es un término.
+\item Todo símbolo de constante es un término.
+\item Si $M$ y $N$ son términos, entonces $(MN)$ también lo es.
+\item Si $M$ es un término y $x$ es una variable, entonces
+  $(\lambd[x][M])$ es un término.
+\end{enumerate}
+Los términos de la forma $(MN)$ se denominan \emph{aplicaciones}, y los de
+la forma $(\lambd[x][M])$, \emph{abstracciones}.
+
+El sistema que no contiene ningún símbolo de constante se denomina cálculo lambda
+\emph{puro}. Trabajaremos principalmente en el cálculo~$\lambd$ puro, por
+lo que todas las letras minúsculas representarán variables. Utilizamos
+letras mayúsculas ($M$, $N$, etc.) para representar términos del
+cálculo~$\lambd$.
+
+Seguiremos algunas convenciones de notación:
+
+\begin{conv}
+\begin{enumerate}
+\item Cuando se omiten los paréntesis, la aplicación se efectúa de izquierda
+  a derecha. Por ejemplo, si $M$, $N$, $P$ y $Q$ son términos, entonces
+  $MNPQ$ abrevia $(((MN)P)Q)$.
+\item Asimismo, cuando se omiten los paréntesis, se da a la abstracción
+  lambda el alcance más amplio posible. Por ejemplo, $\lambd[x][MNP]$ se
+  lee $(\lambd[x][((MN)P)])$.
+\item Puede usarse una lambda para abstraer varias variables. Por
+  ejemplo, $\lambd[xyz][M]$ es una abreviatura de
+  $\lambd[x][\lambd[y][\lambd[z][M]]]$.
+\end{enumerate}
+\end{conv}
+
+Por ejemplo,
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+abrevia
+\[
+\lambd[x][\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))]].
+\]
+Conviene memorizar estas convenciones. Al principio lo volverán loco, pero se
+acostumbrará a ellas y, al cabo de un tiempo, lo volverán menos loco que tener
+que lidiar con una maraña de paréntesis.
+
+Dos términos que solo difieren en los nombres de las variables ligadas se
+denominan $\alpha$-equivalentes; por ejemplo, $\lambd[x][x]$ y
+$\lambd[y][y]$. Será conveniente considerarlos como el «mismo» término; en
+otras palabras, cuando digamos que $M$ y $N$ son iguales, también
+entenderemos «salvo renombramiento de las variables ligadas». Las ocurrencias de una variable que están en el alcance de una
+abstracción $\lambd$ que liga esa misma variable se denominan «ligadas»;
+las demás se denominan «libres». No hay variables libres en el ejemplo
+anterior; pero en
+\[
+(\lambd[z][yz])x
+\]
+$y$ y $x$ son libres, y $z$ está ligada.
+
+\end{document}

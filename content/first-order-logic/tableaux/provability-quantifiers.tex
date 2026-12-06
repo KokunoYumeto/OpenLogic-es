@@ -1,0 +1,89 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{tab}{qpr}
+\olsection{\usetoken{S}{derivability} y cuantificadores}
+
+\begin{explain}
+  El teorema de completitud también exige que las reglas de tableaux
+  proporcionen los hechos sobre~$\Proves$ establecidos en esta sección.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} Si $c$ es una constante que no aparece
+en $\Gamma$ ni en~$!A(x)$ y $\Gamma \Proves !A(c)$, entonces $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{thm}
+
+\begin{proof}
+Supongamos que $\Gamma \Proves !A(c)$, es decir, que existen $!B_1$, \dots,
+$!B_n \in \Gamma$ y un !!{tableau} cerrado para
+\begin{align*}
+\{ \sFmla{\False}{!A(c)}, &
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
+\intertext{Debemos demostrar que también existe un !!{tableau} cerrado para}
+\{ \sFmla{\False}{\lforall[x][!A(x)]}, &
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
+\end{align*}
+Tómese el !!{tableau} cerrado, sustitúyase el primer supuesto por
+$\sFmla{\False}{\lforall[x][!A(x)]}$ e insértese
+$\sFmla{\False}{!A(c)}$ después de los supuestos.
+\begin{center}
+\begin{tableau}{not line numbering}
+  [\sFmla{\False}{\formula{A}(c)}
+    [\sFmla{\True}{\formula{B}_1}
+      [\vdots
+      [\sFmla{\True}{\formula{B}_n}, 
+        [][][]]]]]
+\end{tableau}\qquad
+\begin{tableau}{not line numbering}
+  [\sFmla{\False}{\lforall[x][\formula{A}(x)]}
+    [\sFmla{\True}{\formula{B}_1}
+      [\vdots
+        [\sFmla{\True}{\formula{B}_n},
+          [\sFmla{\False}{\formula{A}(c)}
+        [][][]]]]]]
+\end{tableau}
+\end{center}
+El tableau sigue cerrado, pues todas las !!{sentence}s que antes estaban
+disponibles como supuestos siguen disponibles en la parte superior del
+!!{tableau}. La línea insertada es el resultado de una aplicación correcta de
+$\TRule{\False}{\lforall}$, ya que el !!{constant}~$c$ no aparece en $!B_1$,
+\dots, $!B_n$ ni en $\lforall[x][!A(x)]$; es decir, no aparece por encima de
+la línea insertada en el nuevo !!{tableau}.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+Sea $t$ un término cerrado y sea $!A(x)$ una fórmula cuya única variable libre posible sea $x$. Entonces:
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Un !!{tableau} cerrado para
+  $\sFmla{\False}{\lexists[x][!A(x)]}, \sFmla{\True}{!A(t)}$ es:
+  \begin{oltableau}
+    [\sFmla{\False}{\lexists[x][\formula{A}(x)]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(t)}, just = \TAss
+        [\sFmla{\False}{\formula{A}(t)}, just = {\TRule{\False}{\lexists}[1]}, close]]]
+    \end{oltableau}}{}
+\tagitem{prvAll}{Un !!{tableau} cerrado para
+  $\sFmla{\False}{\formula{A}(t)}, \sFmla{\True}{\lforall[x][!A(x)]}$ es:
+  \begin{oltableau}
+    [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+      [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just = {\TRule{\True}{\lforall}[2]}, close]]]
+    \end{oltableau}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

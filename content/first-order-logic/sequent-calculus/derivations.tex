@@ -1,0 +1,68 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: derivations
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{seq}{der}} {\olfileid[es]{pl}{seq}{der}}
+
+\olsection{\usetoken{P}{derivation}}
+
+\begin{explain} Hemos dicho cómo es un secuente inicial y hemos dado las reglas de inferencia.  Las !!{derivation}s en el cálculo de secuentes se generan inductivamente a partir de estos: cada !!{derivation} es un secuente inicial por sí solo o consta de una o dos !!{derivation}s seguidas de una inferencia. \end{explain}
+
+\begin{defn}[!!^{derivation} en $\Log{LK}$] Una \emph{!!{derivation} en $\Log{LK}$} de un secuente~$S$ es un árbol finito de secuentes que satisface las siguientes condiciones: \begin{enumerate} \item Los secuentes superiores del árbol son secuentes iniciales. \item El secuente inferior del árbol es~$S$. \item Cada secuente del árbol, excepto $S$, es premisa de una aplicación correcta de una regla de inferencia cuya conclusión se encuentra directamente debajo de ese secuente. \end{enumerate} Decimos entonces que $S$ es el \emph{secuente final} de la !!{derivation} y que $S$ es \emph{!!{derivable} en $\Log{LK}$} (o $\Log{LK}$-!!{derivable}). \end{defn}
+
+\begin{ex} Cada secuente inicial, por ejemplo, $!C \Sequent !C$ es !!a{derivation}. Podemos obtener una nueva !!{derivation} a partir de esto aplicando, digamos, la regla $\LeftR{\Weakening}$, \begin{prooftree}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\end{prooftree} La regla, sin embargo, pretende ser general: podemos reemplazar el $!A$ en la regla con cualquier !!{sentence}, por ejemplo, también con~$!D$. Si la premisa coincide con nuestro secuente inicial $!C \Sequent !C$, eso significa que tanto $\Gamma$ como $\Delta$ son simplemente~$!C$, y la conclusión sería entonces $!D, !C \Sequent !C$. Entonces, lo siguiente es !!a{derivation}: \begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\end{prooftree} Ahora podemos aplicar otra regla, digamos $\LeftR{\Exchange}$, que nos permite intercambiar dos !!{sentence}s a la izquierda. Entonces, lo siguiente también es una !!{derivation} correcta: \begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\end{prooftree} En esta aplicación de la regla, que se dio como \begin{prooftree}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
+\end{prooftree} tanto $\Gamma$ como $\Pi$ estaban vacías, $\Delta$ es $!C$, y los roles de $!A$ y $!B$ los desempeñan $!D$ y~$!C$, respectivamente. De la misma manera, también vemos que \begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\end{prooftree} es !!a{derivation}. Ahora podemos tomar estas dos !!{derivation}s y combinarlas usando $\RightR{\land}$. Esa regla era \begin{prooftree}
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\end{prooftree} En nuestro caso, las premisas deben coincidir con los últimos secuentes de las !!{derivation}s que terminan en ellas. Eso significa que $\Gamma$ es $!C, !D$, $\Delta$ está vacía, $!A$ es $!C$ y $!B$ es $!D$. Entonces, para que la inferencia sea correcta, la conclusión debe ser $!C, !D \Sequent !C
+\land !D$. \begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !C \land !D $
+\end{prooftree} Por supuesto, también podemos invertir las premisas; entonces $!A$ sería $!D$ y $!B$ sería~$!C$.  \begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !D \land !C $
+\end{prooftree} \end{ex}
+
+\end{document}

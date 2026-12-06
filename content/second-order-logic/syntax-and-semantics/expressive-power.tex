@@ -1,0 +1,97 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: expressive-power
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{exp}
+\olsection{Poder expresivo}
+
+\begin{explain}
+La cuantificación sobre variables de segundo orden produce un aumento
+inmenso del poder expresivo del lenguaje con respecto al de la lógica de
+primer orden. La cuantificación existencial de segundo orden nos permite
+afirmar que existen funciones o relaciones con determinadas propiedades.
+En la lógica de primer orden, la única manera de hacerlo es especificar un
+símbolo no lógico (es decir, !!a{function} o !!{predicate}) con este fin. La
+cuantificación universal de segundo orden nos permite afirmar que todos los
+subconjuntos del dominio, todas las relaciones sobre él o todas las
+funciones del !!{domain} en el !!{domain} tienen una propiedad. En la lógica
+de primer orden, solo podemos afirmar que tienen una propiedad los
+subconjuntos, relaciones o funciones asignados a uno de los símbolos no
+lógicos del lenguaje. Y, cuando afirmamos que existen subconjuntos,
+relaciones o funciones que tienen una propiedad, o que todos ellos la
+tienen, también podemos usar cuantificación de segundo orden para
+especificar esa propiedad. Esto nos permite definir relaciones que no son
+definibles en la lógica de primer orden y expresar propiedades del dominio
+que no son expresables en la lógica de primer orden.
+\end{explain}
+
+\begin{defn}
+Si $\Struct{M}$ es !!a{structure} para un lenguaje~$\Lang{L}$, una
+relación~$R \subseteq \Domain{M}^2$ es \emph{definible} en~$\Lang{L}$ si
+existe alguna !!{formula}~$!A_R(x, y)$ cuyas únicas variables libres son
+$x$ e~$y$, tal que $R(a, b)$ se cumple (es decir, $\tuple{a,b} \in R$) si y
+solo si $\Sat{M}{!A_R(x, y)}[s]$ para $s(x) = a$ y $s(y) = b$.
+\end{defn}
+
+\begin{ex}
+En la lógica de primer orden podemos definir la relación de
+identidad~$\Id{\Domain{M}}$ (es decir, $\Setabs{\tuple{a,a}}{a \in
+  \Domain{M}}$) mediante la fórmula $\eq[x][y]$. En la lógica de segundo
+orden podemos definir esta relación \emph{sin~$\eq$}. En efecto, si $a$ y
+$b$ son el mismo !!{element} de~$\Domain{M}$, entonces son !!{element}s de
+los mismos subconjuntos de~$\Domain{M}$ (pues los conjuntos están
+determinados por sus !!{element}s). A la inversa, si $a$ y $b$ son
+distintos, no son !!{element}s de los mismos subconjuntos: por ejemplo,
+$a \in \{a\}$ pero $b \notin \{a\}$ si $a \neq b$. Por tanto, «ser
+!!{element}s de los mismos subconjuntos de~$\Domain{M}$» es una relación
+que se cumple de $a$ y $b$ si y solo si $a = b$. Es una relación que puede
+expresarse en la lógica de segundo orden, pues podemos cuantificar sobre
+todos los subconjuntos de~$\Domain{M}$. Por consiguiente, la siguiente
+!!{formula} define $\Id{\Domain{M}}$:
+\[
+\lforall[X][(X(x) \liff X(y))]
+\]
+\end{ex}
+
+\begin{prob}
+Demuestre que $\lforall[X][(X(x) \lif X(y))]$ (obsérvese: ¡$\lif$, no
+$\liff$!) define $\Id{\Domain{M}}$.
+\end{prob}
+
+\begin{ex}
+Si $R$ es un !!{predicate} binario, $\Assign{R}{M}$ es una
+relación binaria sobre~$\Domain{M}$. Aunque pueda resultar algo
+confuso, usaremos $R$ como !!{predicate} para~$R$ y también para la propia
+relación~$\Assign{R}{M}$. La \emph{clausura transitiva}~$R^*$ de~$R$ es la
+relación que se cumple entre $a$ y $b$ si y solo si, para algunos $c_1$,
+\dots, $c_k$, se cumplen $R(a,c_1)$, $R(c_1, c_2)$, \dots, $R(c_k,b)$.
+Esto incluye el caso en que $k = 0$; es decir, si se cumple $R(a,b)$,
+también se cumple $R^*(a,b)$. Esto significa que $R \subseteq R^*$. De
+hecho, $R^*$ es la relación más pequeña que incluye a~$R$ y es transitiva.
+En la lógica de segundo orden podemos afirmar que $X$ es una relación
+transitiva que incluye a~$R$:
+\begin{multline*}
+  !B_R(X) \ident \lforall[x][\lforall[y][(R(x,y) \lif X(x, y))]] \land {}\\
+\lforall[x][\lforall[y][\lforall[z][((X(x,y) \land X(y,z)) \lif X(x,
+      z))]]].
+\end{multline*}
+El primer miembro de la conjunción afirma que $R \subseteq X$ y el segundo,
+que $X$ es transitiva.
+
+Afirmar que $X$ es la relación más pequeña de este tipo equivale a afirmar
+que ella misma está incluida en toda relación que incluye a $R$ y es
+transitiva. Por tanto, podemos definir la clausura transitiva de~$R$
+mediante la !!{formula}
+\[
+R^*(X) \ident !B_R(X) \land \lforall[Y][(!B_R(Y) \lif
+  \lforall[x][\lforall[y][(X(x, y) \lif Y(x,y))]])].
+\]
+Tenemos $\Sat{M}{R^*(X)}[s]$ si y solo si $s(X) = R^*$. La clausura
+transitiva de~$R$ no puede expresarse en la lógica de primer orden.
+\end{ex}
+
+\end{document}

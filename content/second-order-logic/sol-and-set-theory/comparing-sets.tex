@@ -1,0 +1,82 @@
+% Part: second-order-logic
+% Chapter: sol-and-sets
+% Section: comparing-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{set}{cmp}
+
+\olsection{Comparación de conjuntos}
+
+\begin{prop}
+La !!{formula} $\lforall[x][(X(x) \lif Y(x))]$ define la relación de
+subconjunto; es decir, $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$ si y
+solo si $s(X) \subseteq s(Y)$.
+\end{prop}
+
+\begin{prop}
+La !!{formula} $\lforall[x][(X(x) \liff Y(x))]$ define la relación de
+identidad entre conjuntos; es decir,
+$\Sat{M}{\lforall[x][(X(x) \liff Y(x))]}[s]$ si y solo si $s(X) = s(Y)$.
+\end{prop}
+
+\begin{prop}
+La !!{formula} $\lexists[x][X(x)]$ define la propiedad de no ser vacío; es
+decir, $\Sat{M}{\lexists[x][X(x)]}[s]$ si y solo si
+$s(X) \neq \emptyset$.
+\end{prop}
+
+Un conjunto~$X$ no es mayor que un conjunto~$Y$, $\cardle{X}{Y}$, si y solo
+si existe una función !!{injective} $f\colon X \to Y$. Puesto que podemos
+expresar que, para argumentos de~$X$, una función es inyectiva y sus
+valores están en~$Y$, podemos definir asimismo la relación de no
+ser mayor que entre subconjuntos del dominio.
+
+\begin{prop}
+La fórmula
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
+      \eq[x][y])]])]
+\end{multline*}
+define la relación de no ser mayor que.
+\end{prop}
+
+Dos conjuntos tienen el mismo tamaño, o son «equinumerosos»,
+$\cardeq{X}{Y}$, si y solo si existe una función !!{bijective}~$f\colon X \to Y$.
+
+\begin{prop}
+La fórmula
+\begin{multline*}
+  \lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+    \lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif \eq[x][y])]]
+  \land {} \\\lforall[y][(Y(y) \lif \lexists[x][(X(x)
+      \land \eq[y][u(x)])])])]
+\end{multline*}
+define la relación de equinumerosidad.
+\end{prop}
+
+Abreviaremos estas !!{formula}s, respectivamente, como $X \subseteq Y$,
+$X = Y$, $X \neq \emptyset$, $\cardle{X}{Y}$ y $\cardeq{X}{Y}$. (Esto puede
+resultar algo confuso, pues usamos la misma notación cuando hablamos
+informalmente de los conjuntos $X$ y $Y$---pero aquí la notación es una
+abreviatura de !!{formula}s de la lógica de segundo orden que contienen las
+variables de relación unaria $X$ y~$Y$.)
+
+\begin{prop}
+La !!{sentence} $\lforall[X][\lforall[Y][((\cardle{X}{Y} \land
+    \cardle{Y}{X}) \lif \cardeq{X}{Y})]]$ es válida.
+\end{prop}
+
+\begin{proof}
+La !!{sentence} se satisface en !!a{structure}~$\Struct{M}$ si, para
+cualesquiera subconjuntos $X \subseteq \Domain{M}$ y
+$Y \subseteq \Domain{M}$, de $\cardle{X}{Y}$ y $\cardle{Y}{X}$ se sigue
+$\cardeq{X}{Y}$. Pero esto se cumple para \emph{cualesquiera} conjuntos $X$
+e $Y$---es el teorema de Schr\"oder-Bernstein.
+\end{proof}
+
+
+\end{document}

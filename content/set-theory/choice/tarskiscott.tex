@@ -1,0 +1,75 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{tarskiscott}
+\olsection{El truco de Tarski--Scott}
+
+En \olref[cardinals][cardsasords]{defcardinalasordinal}, definimos los
+cardinales como ordinales. Para ello supusimos el axioma del buen orden.
+Lo hicimos únicamente porque es el ``convención habitual''.
+
+Antes de tratar cualquiera de las cuestiones filosóficas que rodean al
+buen orden, es importante dejar claro que \emph{podemos} apartarnos del
+convención habitual y desarrollar una teoría de los cardinales
+\emph{sin} suponer el buen orden. Podemos seguir utilizando las
+definiciones de $\cardeq{A}{B}$, $\cardle{A}{B}$ y $\cardless{A}{B}$,
+tal como aparecieron en \olref[sfr][siz][]{chap}. Solo necesitaremos una
+nueva noción de \emph{cardinal}.
+
+Una idea ingenua consistiría en intentar definir así la cardinalidad de
+$A$:% se conserva la forma ortográfica de la fuente: na\"ive
+\[
+	\Setabs{x}{\cardeq{A}{x}}.
+\]
+Conviene comparar esto con la definición de $\# x Fx$ de Frege,
+esbozada al final de \olref[cardinals][hp]{sec}. Por las razones que
+allí indicamos, esta definición falla. Todo conjunto unitario es
+equinumeroso con $\{\emptyset\}$. Pero en cada etapa sucesora de la
+jerarquía se forman nuevos conjuntos unitarios (basta considerar el
+conjunto unitario de la etapa anterior). Por tanto, cuando $A=\{\emptyset\}$,
+$\Setabs{x}{\cardeq{A}{x}}$ no existe, pues no puede tener rango.
+
+Para sortear este problema usamos un truco debido a Tarski y Scott:\footnote{Recordatorio: todas las fórmulas pueden tener parámetros (salvo que se indique explícitamente lo contrario).}
+
+\begin{defn}[Tarski--Scott]
+Para cualquier fórmula $\phi(x)$, sea
+$[ x : \phi(x)] $ el conjunto de todos los $x$ de menor rango posible
+tales que $\phi(x)$ (o $\emptyset$, si ningún objeto satisface $\phi$).
+\end{defn}
+
+Debemos comprobar que esta definición es legítima. Trabajando en $\ZF$,
+\olref[spine][foundation]{zfentailsregularity} garantiza que
+$\setrank{x}$ existe para todo $x$. Ahora bien, si hay entidades que
+satisfacen $\phi$, podemos tomar $\alpha$ como el menor rango tal que
+$(\exists x\subseteq V_\alpha)\phi(x)$, es decir, $(\forall \beta
+\in \alpha)(\forall x \subseteq V_\beta)\lnot \phi(x)$. Entonces podemos
+definir $[x : \phi(x)]$ mediante separación como $\Setabs{x \in
+V_{\alpha+1}}{\phi(x)}$. 
+
+Una vez justificado el truco de Tarski--Scott, podemos usarlo para
+definir una noción de cardinalidad:
+
+\begin{defn}
+La cardinalidad-\textsc{ts} de $A$ es $\text{tsc}(A) = [x :
+\cardeq{A}{x}]$.
+\end{defn}
+
+La definición de un cardinal-\textsc{ts} no utiliza el buen orden.
+Pero, incluso sin ese axioma, podemos demostrar que los
+\emph{cardinales-\textsc{ts}} se comportan de manera muy semejante a
+los \emph{cardinales} definidos en
+\olref[cardinals][cardsasords]{defcardinalasordinal}. Por ejemplo, si
+reformulamos \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} y
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} en términos de
+cardinales-\textsc{ts}, las demostraciones funcionan sin cambios en
+$\ZF$, sin suponer el buen orden. 
+
+Ya que tratamos este tema, cabe señalar que también podemos desarrollar
+una teoría de ordinales mediante el truco de Tarski--Scott. Si
+$\tuple{A, <}$ es un buen orden, sea $\text{tso}(A, <) = [\tuple{X,
+R} : \ordeq{\tuple{A, <}}{\tuple{X, R}}]$. Para más información sobre
+este tratamiento de los cardinales y los ordinales, véase
+\citet[caps.~9--12]{Potter2004}.
+
+\end{document}

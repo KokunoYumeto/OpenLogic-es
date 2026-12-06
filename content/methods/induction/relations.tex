@@ -1,0 +1,180 @@
+% Part: methods
+% Chapter: induction
+% Section: relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{ind}{rel}
+
+\olsection{Relaciones y funciones}
+
+Cuando se ha definido inductivamente un conjunto de objetos (como los números
+naturales o los términos admisibles), también pueden definirse por inducción
+\emph{relaciones sobre} esos objetos. Por ejemplo, considérese la idea
+siguiente: un término admisible~$t_1$ es un subtérmino de un término
+admisible~$t_2$ si aparece como parte de él. Utilícese el símbolo $t_1
+\sqsubseteq t_2$. Naturalmente, todo término admisible es subtérmino de sí
+mismo: $t \sqsubseteq t$. Puede darse la siguiente definición inductiva de esta
+relación:
+
+\begin{defn}
+  La relación que expresa que un término admisible~$t_1$ es subtérmino de~$t_2$,
+  $t_1 \sqsubseteq t_2$, se define por inducción sobre~$t_2$ como sigue:
+  \begin{enumerate}
+  \item Si $t_2$ es una letra, entonces $t_1 \sqsubseteq t_2$ si y solo si $t_1 = t_2$.
+  \item Si $t_2$ es $[s_1 \circ s_2]$, entonces $t_1 \sqsubseteq t_2$ si y solo si $t_1 =
+    t_2$, $t_1 \sqsubseteq s_1$ o $t_1 \sqsubseteq s_2$.
+  \end{enumerate}
+\end{defn}
+
+Esta definición dirá, por ejemplo, que $\mathrm{a} \sqsubseteq [\mathrm{b}
+\circ \mathrm{a}]$. En efecto, (2) dice que $\mathrm{a} \sqsubseteq
+[\mathrm{b} \circ \mathrm{a}]$ si y solo si $\mathrm{a} = [\mathrm{b} \circ
+\mathrm{a}]$, o $\mathrm{a} \sqsubseteq \mathrm{b}$, o $\mathrm{a} \sqsubseteq
+\mathrm{a}$. Las dos primeras afirmaciones son falsas: claramente
+$\mathrm{a}$ no es idéntica a $[\mathrm{b} \circ \mathrm{a}]$, y por~(1),
+$\mathrm{a} \sqsubseteq \mathrm{b}$ si y solo si $\mathrm{a} = \mathrm{b}$,
+lo cual también es falso. Sin embargo, también por~(1), $\mathrm{a}
+\sqsubseteq \mathrm{a}$ si y solo si $\mathrm{a} = \mathrm{a}$, lo cual es verdadero.
+
+Es importante observar que el éxito de esta definición depende de un hecho que
+aún no se ha demostrado: todo término admisible~$t$ es una letra aislada, o
+bien existen términos admisibles $s_1$ y $s_2$ \emph{determinados de manera
+única} tales que $t = [s_1 \circ s_2]$. Aquí, ``determinados de manera única''
+significa que, si $t = [s_1 \circ s_2]$, no es \emph{también} $= [r_1 \circ
+r_2]$ con $s_1 \neq r_1$ o $s_2 \neq r_2$. Si así fuera, la cláusula~(2)
+podría entrar en conflicto consigo misma: leyendo $t_2$ como $[s_1 \circ s_2]$
+podría obtenerse $t_1 \sqsubseteq t_2$, mientras que al leer $t_2$ como $[r_1
+\circ r_2]$ podría obtenerse que no $t_1 \sqsubseteq t_2$. Antes de demostrar
+que esto no puede ocurrir, considérese un ejemplo en el que \emph{sí} puede ocurrir.
+
+\begin{defn}
+  Defínanse inductivamente los \emph{términos sin corchetes} mediante
+  \begin{enumerate}
+  \item Toda letra es un término sin corchetes.
+    \item Si $s_1$ y $s_2$ son términos sin corchetes, entonces $s_1 \circ s_2$
+      es un término sin corchetes.
+    \item Ninguna otra cosa es un término sin corchetes.
+  \end{enumerate}
+\end{defn}
+
+Son términos sin corchetes, por ejemplo, $\mathrm{a}$, $\mathrm{b} \circ
+\mathrm{d}$ y $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$. Si se definiera
+``subtérmino'' para los términos sin corchetes como se hizo antes, la segunda
+cláusula diría
+\begin{center}
+  Si $t_2 = s_1 \circ s_2$, entonces $t_1 \sqsubseteq t_2$ si y solo si $t_1 = t_2$, $t_1
+  \sqsubseteq s_1$ o $t_1 \sqsubseteq s_2$.
+\end{center}
+
+Ahora $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$ tiene la forma $s_1
+\circ s_2$ con 
+\begin{align*}
+  s_1 & = \mathrm{b} \text{ y} & s_2 & = \mathrm{a} \circ \mathrm{b}.
+\intertext{También tiene la forma $r_1 \circ r_2$ con}
+  r_1 & = \mathrm{b} \circ \mathrm{a} \text{ y} & r_2 &= \mathrm{b}.
+\end{align*}
+Ahora bien, ¿es $\mathrm{a} \circ \mathrm{b}$ un subtérmino de $\mathrm{b}
+\circ \mathrm{a} \circ \mathrm{b}$? La respuesta es afirmativa según la
+primera lectura y negativa según la segunda.
+
+La propiedad de que la manera de construir un término admisible a partir de
+otros términos admisibles sea única se denomina \emph{lectura única}. Como las
+definiciones inductivas de relaciones sobre tales objetos definidos
+inductivamente son importantes, hay que demostrar que esta propiedad se cumple.
+
+\begin{prop}
+  Supóngase que $t$ es un término admisible. Entonces $t$ es una letra aislada,
+  o bien existen términos admisibles $s_1$, $s_2$ determinados de manera única tales que~$t =
+  [s_1 \circ s_2]$.
+\end{prop}
+
+\begin{proof}
+  Si $t$ es una letra aislada, se satisface la condición. Supóngase, pues, que
+  $t$ no es una letra aislada. De la definición inductiva se desprende que $t$
+  debe tener entonces la forma $[s_1 \circ s_2]$ para ciertos términos
+  admisibles $s_1$ y~$s_2$. Queda mostrar que estos están determinados de
+  manera única, es decir, que, si $t = [r_1 \circ r_2]$, entonces $s_1 = r_1$ y $s_2 = r_2$.
+
+  Supóngase entonces que $t = [s_1 \circ s_2]$ y también $t = [r_1 \circ r_2]$
+  para términos admisibles $s_1$, $s_2$, $r_1$, $r_2$. Hay que mostrar que
+  $s_1 = r_1$ y $s_2 = r_2$. Primero, $s_1$ y $r_1$ deben ser idénticos, pues
+  de lo contrario uno sería un segmento inicial propio del otro. Pero, por
+  \olref[sti]{prop:initial}, esto es imposible si $s_1$ y~$r_1$ son ambos
+  términos admisibles. Y, si $s_1 = r_1$, entonces claramente también $s_2 = r_2$.
+\end{proof}
+
+También pueden definirse funciones inductivamente. Por ejemplo, puede definirse
+como sigue la función~$f$ que asigna a cada término admisible la profundidad
+máxima de los $[\dots]$ anidados que contiene:
+
+\begin{defn}
+  \ollabel{defn:depth} La \emph{profundidad} de un término admisible, $f(t)$,
+  se define inductivamente como sigue:
+  \[
+  f(t) = \begin{cases}
+    0 & \text{ si $t$ es una letra}\\
+    \max(f(s_1), f(s_2)) + 1 & \text{ si $t = [s_1 \circ s_2]$.}
+  \end{cases}
+  \]
+\end{defn}
+
+Por ejemplo,
+\begin{align*}
+  f([\mathrm{a} \circ \mathrm{b}]) & = 
+    \max(f(\mathrm{a}),f(\mathrm{b})) + 1 = \\ 
+  &= \max(0, 0) + 1 = 1, \text{ y}\\
+  f([[\mathrm{a} \circ \mathrm{b}] \circ \mathrm{c}]) & = 
+    \max(f([\mathrm{a} \circ \mathrm{b}]), f(\mathrm{c})) + 1 = \\ 
+  & = \max(1,0) + 1 = 2.
+\end{align*}
+
+Aquí se supone, por supuesto, que $s_1$ y $s_2$ son términos admisibles, y se
+utiliza el hecho de que todo término admisible es una letra o tiene la forma
+$[s_1 \circ s_2]$. Una vez más, es importante que solo pueda tener esta forma
+de una manera. Para ver por qué, considérense de nuevo los términos sin
+corchetes definidos antes. La ``definición'' correspondiente sería:
+\[
+  g(t) = 
+  \begin{cases}
+    0 & \text{ si $t$ es una letra}\\
+   \max(g(s_1), g(s_2)) + 1 & \text{ si $t = s_1 \circ s_2$.}
+  \end{cases}
+\]
+Considérese ahora el término sin corchetes $\mathrm{a} \circ \mathrm{b} \circ
+\mathrm{c} \circ \mathrm{d}$. Puede leerse de más de una manera, por ejemplo,
+como $s_1 \circ s_2$ con 
+\begin{align*}
+  s_1 & = \mathrm{a} \text{ y} & 
+  s_2 & = \mathrm{b} \circ \mathrm{c} \circ \mathrm{d},
+\intertext{o como $r_1 \circ r_2$ con}
+  r_1 & = \mathrm{a} \circ \mathrm{b} \text{ y} & 
+  r_2 &= \mathrm{c} \circ \mathrm{d}.
+\end{align*}
+Calcular $g$ según la primera lectura daría
+\begin{align*}
+  g(s_1 \circ s_2) & =
+  \max(g(\mathrm{a}), g(\mathrm{b} \circ \mathrm{c} \circ \mathrm{d})) + 1 =\\ & =
+  \max(0,2) + 1 = 3
+  \intertext{mientras que según la otra lectura se obtiene}
+  g(r_1 \circ r_2) & =
+  \max(g(\mathrm{a} \circ \mathrm{b}), g(\mathrm{c} \circ \mathrm{d})) + 1=\\ &
+  = \max(1,1) + 1 = 2
+\end{align*}
+Pero una función siempre debe producir un valor único; por tanto, la
+``definición'' de~$g$ no define ninguna función.
+
+\begin{prob}
+  Dé una definición inductiva de la función $l$, donde $l(t)$ es el número de
+  símbolos del término admisible~$t$.
+\end{prob}
+
+\begin{prob}
+  Demuestre por inducción estructural sobre los términos admisibles $t$ que
+  $f(t) < l(t)$ (donde $l(t)$ es el número de símbolos de~$t$ y $f(t)$ es la
+  profundidad de $t$ definida en \olref[mth][ind][rel]{defn:depth}).
+\end{prob}
+
+\end{document}

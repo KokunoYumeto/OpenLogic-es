@@ -1,0 +1,90 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{story}{approach}
+\olsection{El enfoque acumulativo-iterativo}
+
+He aquí una exposición algo más completa de cómo estratificaremos los conjuntos en
+etapas:
+\begin{quote}
+	Los conjuntos se forman en \emph{etapas}. Para cada etapa $S$, hay
+	ciertas etapas que son \emph{anteriores} a $S$. En la etapa $S$, cada
+	colección compuesta por conjuntos formados en etapas anteriores a $S$ se
+	convierte en un conjunto. No hay más conjuntos que los que se
+	forman en etapas. \citep[p.~323]{Shoenfield:AST}
+\end{quote} 
+Este es un esbozo de la \emph{concepción acumulativa-iterativa de
+los conjuntos}. Servirá de fundamento a la teoría de conjuntos formal que presentamos en
+\olref[sth][][]{part}. 
+
+Exploremos esto con algo más de detalle. Tal como Shoenfield describe
+el proceso, en cada etapa formamos conjuntos nuevos a partir de los {conjuntos} que
+estaban a nuestra disposición desde etapas anteriores. Así, según la descripción de Shoenfield,
+en la etapa inicial, la etapa $0$, no hay etapas \emph{anteriores}
+y, por tanto, \emph{a fortiori} no tenemos a nuestra disposición ningún conjunto procedente de
+etapas anteriores.\footnote{¿Por qué deberíamos suponer que \emph{hay} una
+primera etapa? Véase la nota al pie sobre \stagesord{} en
+\olref[z][story]{sec}.} Así que formamos un solo conjunto: el conjunto
+sin !!{element}s, $\emptyset$. En la etapa $1$, exactamente un conjunto está
+a nuestra disposición desde etapas anteriores, por lo que el único conjunto nuevo es
+$\{\emptyset\}$. En la etapa $2$, tenemos a nuestra disposición dos conjuntos de
+etapas anteriores y formamos dos conjuntos nuevos: $\{\{\emptyset\}\}$ y
+$\{\emptyset, \{\emptyset\}\}$. En la etapa $3$, tenemos a nuestra disposición cuatro conjuntos
+de etapas anteriores, por lo que formamos doce conjuntos nuevos\ldots. De este modo,
+la imagen acumulativa-iterativa de los conjuntos se parecerá un poco a
+esto (los números indican las etapas):
+\begin{center}
+	\begin{tikzpicture}[scale=0.6]
+	\tikzset{cut_here/.style={densely dotted}}
+	\draw (-4,6) -- (-1, 0)-- (2,6); 
+	\draw[cut_here] (-5,8)--(-4,6);
+	\draw[cut_here] (2,6)--(3,8);
+	\draw(-1.5, 1)--(-0.5, 1);
+	\draw(-2, 2)--(0, 2);
+	\draw(-2.5, 3)--(0.5,3);
+	\draw(-3, 4)--(1, 4);
+	\draw(-3.5, 5)--(1.5, 5);
+	\draw(-4, 6)--(2, 6);
+	\node[label] at (0, 0) {\small 0};
+	\node[label] at (0.5, 1) {\small 1};
+	\node[label] at (1, 2) {\small 2};
+	\node[label] at (1.5, 3) {\small 3};
+	\node[label] at (2, 4) {\small 4};
+	\node[label] at (2.5, 5) {\small 5};
+	\node[label] at (3, 6) {\small 6};
+	\end{tikzpicture}
+\end{center}
+Entonces, ¿por qué deberíamos adoptar este relato? 
+
+Una razón es que se trata de un relato agradable y manejable. Tras el fracaso del
+relato más obvio, esto es, la comprensión ingenua, necesitamos
+algo satisfactorio. 
+
+Pero el relato no es \emph{solo} satisfactorio. Tenemos buenas razones para
+creer que cualquier teoría de conjuntos basada en este relato será
+\emph{consistente}. Veamos por qué. 
+
+Según la concepción acumulativa-iterativa de los conjuntos, formamos conjuntos en
+etapas, y sus !!{element}s deben ser objetos que ya estaban disponibles
+\emph{de antemano}. Por tanto, para cualquier etapa~$S$, podemos formar el conjunto 
+\[
+	R_S = \Setabs{x}{x \notin x \text{ y $x$ estaba disponible antes de $S$}}
+\]
+El razonamiento empleado para demostrar la paradoja de Russell establece ahora
+que el propio $R_S$ no está disponible antes de la etapa $S$. Y eso no es una
+contradicción. Además, si adoptamos la concepción acumulativa-iterativa
+de los conjuntos, ni siquiera deberíamos haber \emph{esperado} poder
+formar el propio conjunto de Russell. Pues este sería el conjunto de todos los
+conjuntos que no se pertenecen a sí mismos y que ``llegarán a estar disponibles alguna vez''. En resumen: el
+hecho de que (como puede demostrarse) no podamos formar el conjunto de Russell no es
+\emph{sorprendente} a la luz del relato acumulativo-iterativo; es lo que
+\emph{predeciríamos}.
+
+%In one sense, then, the cumulative-iterative conception of set yields a response to Russell's Paradox which is rather like the \emph{predicativist}'s response. After all, the predicativist said that the collection of all non-self-membered sets$_n$ is a set$_{n+1}$, and this set$_n$ will not be self-membered. (Indeed, most predicativists will treat it as \emph{ungrammatical} to try to ask whether a set is self-membered.)
+%
+%But there is an important difference between the cumulative-iterative approach and the predicativist approach: the cumulative-iterative approach treats all of our entities as being \emph{of the same kind}. The predicativist will presumably have an empty set$_0$ (i.e., a set$_0$ with no !!{element}s), and an empty set$_1$ (i.e., a set$_1$ with no !!{element}s), and these will be \emph{different entities}. But on the cumulative-iterative approach, there is just one empty set, $\emptyset$, and it will be available at every stage of the hierarchy. 
+
+%Indeed, the Axiom of Extensionality, stated at the start of this chapter, will hold true of the elements in this hierarchy (so that there can be \emph{only one} ``empty'' set). But I do not intend to use the cumulative-iterative conception to justify Extensionality (see \cite{Boolos1971}). Again: I suggest that we should accept Extensionality, just because we are interested in extensional collections. 
+
+\end{document}

@@ -1,0 +1,240 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{tab}{sou}}
+      {\olfileid[es]{pl}{tab}{sou}}
+      
+\olsection{Corrección}
+
+\begin{explain}
+Un sistema de !!{derivation}, como el de tableaux, es \emph{correcto} si no
+puede !!{derive} cosas que en realidad no se cumplen. La corrección es, por
+tanto, una especie de propiedad de seguridad garantizada para los
+sistemas de !!{derivation}. Según qué propiedad de teoría de la demostración
+se considere, querríamos saber, por ejemplo, que
+\begin{enumerate}
+\item toda !!{sentence} !!{derivable}~$!A$ es \iftag{FOL}{válida}{una tautología};
+\item si !!a{sentence} es !!{derivable} de otras, también es consecuencia lógica de
+  ellas;
+\item si un conjunto de !!{sentence}s es inconsistente, es insatisfacible.
+\end{enumerate}
+Estas son propiedades importantes de un sistema de !!{derivation}. Si alguna de
+ellas no se cumple, el sistema de !!{derivation} sería deficiente: permitiría !!{derive}
+demasiado. Por consiguiente, establecer la corrección de un sistema de !!{derivation} es de la máxima importancia.
+
+Como todas estas propiedades de teoría de la demostración se definen mediante
+!!{tableau}s cerrados de uno u otro tipo, demostrar los puntos (1)--(3)
+anteriores exige demostrar algo acerca de las propiedades semánticas de los
+!!{tableau}s cerrados. Primero definiremos qué significa que !!a{signed
+  formula} sea satisfecha en \iftag{FOL}{!!a{structure}}{!!a{valuation}} y después demostraremos que, si un
+!!{tableau} está cerrado, ninguna \iftag{FOL}{!!{structure}}{!!{valuation}} satisface todos sus supuestos.
+Los puntos (1)--(3) se siguen entonces como corolarios de este resultado.
+\end{explain}
+
+\begin{defn}
+\iftag{FOL}{!!^a{structure}}{!!^a{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+\emph{satisface} !!a{signed formula} $\sFmla{\True}{!A}$ si y solo si
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, y satisface
+$\sFmla{\False}{!A}$ si y solo si
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+satisface un conjunto de !!{signed formula}s~$\Gamma$ si y solo si
+satisface cada $\sFmla{S}{!A} \in \Gamma$. $\Gamma$~es \emph{satisfacible}
+si existe \iftag{FOL}{!!a{structure}}{!!a{valuation}} que lo satisface, e
+\emph{insatisfacible} en caso contrario.
+\end{defn}
+
+\begin{thm}[Corrección]
+  \ollabel{thm:tableau-soundness}
+  Si $\Gamma$ tiene un !!{tableau} cerrado, $\Gamma$ es insatisfacible.
+\end{thm}
+
+\begin{proof}
+Llamemos satisfacible a una rama de !!a{tableau} si y solo si el conjunto de
+!!{signed formula}s que contiene es satisfacible, y llamemos satisfacible a
+!!a{tableau} si contiene al menos una rama satisfacible.
+
+Demostramos lo siguiente: extender un !!{tableau} satisfacible mediante una de
+las reglas de inferencia siempre produce un !!{tableau} satisfacible. Esto
+demostrará el teorema: todo !!{tableau} cerrado se obtiene aplicando reglas de
+inferencia al !!{tableau} que consta únicamente de supuestos de~$\Gamma$.
+Por tanto, si $\Gamma$ fuera satisfacible, cualquier !!{tableau} para él sería
+satisfacible. Sin embargo, un !!{tableau} cerrado no es satisfacible: cada rama
+contiene tanto $\sFmla{\True}{!A}$ como $\sFmla{\False}{!A}$, y ninguna
+\iftag{FOL}{!!{structure}}{!!{valuation}} puede satisfacer y no satisfacer~$!A$ al mismo tiempo.
+
+Supongamos que tenemos un !!{tableau} satisfacible, es decir, !!a{tableau} con
+al menos una rama satisfacible. Aplicar una regla de inferencia añade
+!!{signed formula}s a una rama o divide una rama en dos. Si el !!{tableau}
+tiene una rama satisfacible que no se extiende mediante la aplicación de la
+regla en cuestión, esta sigue siendo una rama satisfacible en el !!{tableau}
+extendido, por lo que este último es satisfacible. Solo debemos considerar,
+pues, el caso en que se aplica una regla a una rama satisfacible.
+
+Sea $\Gamma$ el conjunto de !!{signed formula}s de esa rama y, cuando la regla no sea la de corte, sea
+$\sFmla{S}{!A} \in \Gamma$ la !!{signed formula} a la que se aplica la
+regla. Si la regla no divide la rama, debemos demostrar que la rama extendida,
+es decir, $\Gamma$ junto con las conclusiones de la regla, sigue siendo
+satisfacible. Si la regla divide la rama, debemos demostrar que al menos una
+de las dos ramas resultantes es satisfacible.
+  
+Primero consideramos las posibles inferencias que no dividen una rama.
+\begin{enumerate}
+\item La rama se extiende aplicando $\TRule{\True}{\lnot}$ a
+  $\sFmla{\True}{\lnot !B} \in \Gamma$. La rama extendida contiene entonces
+  las !!{signed formula}s $\Gamma \cup
+  \{\sFmla{\False}{!B}\}$. Supongamos que
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. En particular,
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$. Por tanto,
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, es decir,
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ satisface
+  $\sFmla{\False}{!B}$.
+\item La rama se extiende aplicando $\TRule{\False}{\lnot}$ a
+  $\sFmla{\False}{\lnot !B} \in \Gamma$: ejercicio.
+\item La rama se extiende aplicando $\TRule{\True}{\land}$ a
+  $\sFmla{\True}{!B \land !C} \in \Gamma$, lo que produce dos nuevas
+  !!{signed formula}s en la rama: $\sFmla{\True}{!B}$ y
+  $\sFmla{\True}{!C}$. Supongamos que
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, en particular
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B \land !C}$. Entonces
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ y
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. Esto significa que
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ satisface tanto
+  $\sFmla{\True}{!B}$ como $\sFmla{\True}{!C}$.
+\item La rama se extiende aplicando $\TRule{\False}{\lor}$ a
+  $\sFmla{\False}{!B \lor !C} \in \Gamma$: ejercicio.
+\item La rama se extiende aplicando $\TRule{\False}{\lif}$ a
+  $\sFmla{\False}{!B \lif !C} \in \Gamma$. Esto produce dos nuevas
+  !!{signed formula}s en la rama: $\sFmla{\True}{!B}$ y
+  $\sFmla{\False}{!C}$. Supongamos que
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, en particular
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \lif !C}$. Entonces
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ y
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. Esto significa que
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ satisface tanto
+  $\sFmla{\True}{!B}$ como $\sFmla{\False}{!C}$.
+
+\iftag{FOL}{%
+\item La rama se extiende aplicando $\TRule{\True}{\lforall}$ a
+  $\sFmla{\True}{\lforall[x][!A(x)]} \in \Gamma$. Esto produce una nueva
+  !!{signed formula}~$\sFmla{\True}{!A(t)}$ en la rama.
+  Supongamos que $\Sat{M}{\Gamma}$, en particular,
+  $\Sat{M}{\lforall[x][!A(x)]}$. Por
+  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!A(t)}$. En consecuencia,
+  $\Struct{M}$ satisface $\sFmla{\True}{!A(t)}$.
+
+\item La rama se extiende aplicando $\TRule{\False}{\lforall}$ a
+  $\sFmla{\False}{\lforall[x][!A(x)]} \in \Gamma$. Esto produce una nueva
+  !!{signed formula}~$\sFmla{\False}{!A(a)}$, donde $a$ es
+  !!a{constant} que no aparece en~$\Gamma$. Como $\Gamma$ es satisfacible,
+  existe una $\Struct{M}$ tal que $\Sat{M}{\Gamma}$, en particular
+  $\Sat/{M}{\lforall[x][!A(x)]}$. Debemos demostrar que
+  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ es satisfacible. Para ello,
+  definimos una~$\Struct{M'}$ adecuada como sigue.
+
+  Por \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!A(x)]}$
+  si y solo si, para algún $s$, $\Sat/{M}{!A(x)}[s]$. Sea ahora
+  $\Struct{M'}$ igual que $\Struct{M}$, salvo que $\Assign{a}{M'} = s(x)$.
+  Por \olref[syn][ext]{cor:extensionality-sent}, para todo
+  $\sFmla{\True}{!C} \in \Gamma$, $\Sat{M'}{!C}$, y para todo
+  $\sFmla{\False}{!C} \in \Gamma$, $\Sat/{M'}{!C}$, ya que $a$ no aparece
+  en~$\Gamma$.
+
+  Por \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!A(x)}[s]$. Por
+  \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!A(a)}[s]$. Como
+  $!A(a)$ es !!a{sentence}, por
+  \olref[syn][ass]{prop:sentence-sat-true}, $\Sat/{M'}{!A(a)}$, es decir,
+  $\Struct{M'}$ satisface $\sFmla{\False}{!A(a)}$.
+\item La rama se extiende aplicando $\TRule{\True}{\lexists}$ a
+  $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$: ejercicio.
+\item La rama se extiende aplicando $\TRule{\False}{\lexists}$ a
+  $\sFmla{\False}{\lexists[x][!B(x)]} \in \Gamma$: ejercicio.}{}
+\end{enumerate}
+Consideremos ahora las posibles inferencias que dividen una rama.
+\begin{enumerate}
+\item La rama se extiende aplicando $\TRule{\False}{\land}$ a
+  $\sFmla{\False}{!B \land !C} \in \Gamma$, lo que produce dos ramas: una
+  izquierda que continúa por $\sFmla{\False}{!B}$ y una derecha que continúa
+  por $\sFmla{\False}{!C}$. Supongamos que
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, en particular
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \land !C}$. Entonces
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ o
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. En el primer caso,
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ satisface
+  $\sFmla{\False}{!B}$, es decir, $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  satisface las fórmulas de la rama izquierda. En el segundo,
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ satisface
+  $\sFmla{\False}{!C}$, es decir, $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  satisface las fórmulas de la rama derecha.
+\item La rama se extiende aplicando $\TRule{\True}{\lor}$ a
+  $\sFmla{\True}{!B \lor !C} \in \Gamma$: ejercicio.
+\item La rama se extiende aplicando $\TRule{\True}{\lif}$ a
+  $\sFmla{\True}{!B \lif !C} \in \Gamma$: ejercicio.
+\item La rama se extiende mediante \Cut. Esto produce dos ramas, una que
+  contiene $\sFmla{\True}{!B}$ y otra que contiene
+  $\sFmla{\False}{!B}$. Como $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ y se
+  cumple $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ o bien
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$,
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ satisface la rama izquierda o la
+  derecha.
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Complete la demostración de \olref[fol][tab][sou]{thm:tableau-soundness}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Complete la demostración de \olref[pl][tab][sou]{thm:tableau-soundness}.
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+Si $\Proves !A$, entonces $!A$ es \iftag{FOL}{válida}{una tautología}.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
+\end{cor}
+
+\begin{proof}
+  Si $\Gamma \Proves !A$, entonces, para ciertos $!B_1$, \dots, $!B_n \in
+  \Gamma$, el conjunto
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}\}
+  \]
+  tiene un !!{tableau} cerrado. Por
+  \olref{thm:tableau-soundness}, toda
+  \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  hace falsa alguna $!B_i$ o hace verdadera $!A$. Por tanto, si
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, entonces también
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+Si $\Gamma$ es satisfacible, entonces es consistente.
+\end{cor}
+
+\begin{proof}
+Demostramos la contraposición. Supongamos que $\Gamma$ no es consistente.
+Entonces existen $!B_1$, \dots, $!B_n \in \Gamma$ y un !!{tableau} cerrado
+para $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$. Por
+\olref{thm:tableau-soundness}, no existe
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ tal que
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ para todo $i=1$, \dots,~$n$. Pero
+entonces $\Gamma$ no es satisfacible.
+\end{proof}
+
+\end{document}

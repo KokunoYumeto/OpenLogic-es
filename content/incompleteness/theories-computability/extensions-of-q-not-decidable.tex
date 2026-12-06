@@ -1,0 +1,88 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: extensions-of-q-not-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{cqn}
+
+\olsection{Las extensiones consistentes de $\Th{Q}$ son indecidibles}
+
+\begin{explain}
+Recuérdese que una teoría es \emph{consistente} si no demuestra a la vez $!A$
+y $\lnot !A$ para ninguna fórmula~$!A$. Puesto que de una contradicción se
+sigue cualquier cosa, una teoría inconsistente es trivial: toda oración es
+demostrable. Claramente, si una teoría es $\omega$-consistente, entonces es
+consistente. Pero ser consistente es un requisito más débil (es decir, hay
+teorías consistentes que no son $\omega$-consistentes). Podemos debilitar el
+supuesto de \olref[oqn]{thm:oconsis-q} a la consistencia ordinaria para obtener un
+teorema más fuerte.
+\end{explain}
+
+\begin{lem}
+No existe una ``relación computable universal''. Es decir, no existe ninguna
+relación computable binaria $R(x,y)$ con la propiedad siguiente: siempre que
+$S(y)$ sea una relación computable unaria, existe algún $k$ tal que, para todo
+$y$, $S(y)$ es verdadera si y solo si $R(k,y)$ es verdadera.
+\end{lem}
+
+\begin{proof}
+Supongamos que $R(x,y)$ es una relación computable universal. Sea $S(y)$ la
+relación $\lnot R(y,y)$. Puesto que $S(y)$ es computable, para algún $k$,
+$S(y)$ es equivalente a $R(k,y)$. Pero entonces tenemos que $S(k)$ es
+equivalente tanto a $R(k,k)$ como a $\lnot R(k,k)$, lo que constituye una
+contradicción.
+\end{proof}
+
+
+\begin{thm}
+Sea $\Th{T}$ cualquier teoría consistente que incluya $\Th{Q}$. Entonces
+$\Th{T}$ no es decidible.
+\end{thm}
+
+
+\begin{proof}
+Supongamos que $\Th{T}$ es una extensión consistente y decidible de $\Th{Q}$.
+Obtendremos una contradicción usando $\Th{T}$ para definir una relación
+computable universal.
+
+Sea $R(x,y)$ la relación que se cumple si y solo si
+\begin{quote}
+$x$ codifica una fórmula $!D(u)$ cuya única variable libre posible es $u$, y $\Th{T}$ demuestra $!D(\num y)$.
+\end{quote}
+Puesto que suponemos que $\Th{T}$ es decidible, $R$ es computable. Mostremos que
+$R$ es universal. Si $S(y)$ es una relación computable cualquiera, entonces es
+representable en $\Th{Q}$ (y, por tanto, en $\Th{T}$) por una fórmula
+$!D_S(u)$. Entonces, para todo $n$, tenemos
+\begin{eqnarray*}
+S(n) & \lif & T \vdash !D_S(n) \\
+& \lif & R(\Gn{!D_S(u)}, n)
+\end{eqnarray*}
+y
+\begin{eqnarray*}
+\lnot S(n) & \lif & T \vdash \lnot !D_S(n) \\
+& \lif & T \not\vdash !D_S(n) \quad \text{(pues $\Th{T}$ es
+  consistente)} \\
+& \lif & \lnot R(\Gn{!D_S(u)}, n).
+\end{eqnarray*}
+Es decir, para todo $y$, $S(y)$ es verdadera si y solo si lo es
+$R(\Gn{!D_S(u)}, y)$. Por tanto, $R$ es universal y tenemos la contradicción
+que buscábamos.
+\end{proof}
+
+Sea la ``aritmética verdadera'' la teoría $\Setabs{!A}{ \Sat{\Nat}{!A}}$, es
+decir, el conjunto de oraciones del lenguaje de la aritmética que son
+verdaderas en la interpretación estándar.
+
+\begin{cor}
+La aritmética verdadera no es decidible.
+\end{cor}
+
+%In Section~\olref{undefinability:truth:section} we will state a stronger
+%result, due to Tarski.
+
+\end{document}
+

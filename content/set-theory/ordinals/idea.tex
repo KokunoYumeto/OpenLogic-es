@@ -1,0 +1,68 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{idea}	
+\olsection{La idea general de un ordinal}
+
+Consideremos los números naturales en su orden habitual:
+\begin{center}
+	\begin{tikzpicture}
+	\foreach \x/\xtext in {0, 1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+En la terminología habitual, llamamos a esto una secuencia de tipo
+$\omega$. Y, en efecto, este orden general se refleja en nuestra
+construcción inicial de las etapas de la jerarquía de conjuntos. Pero
+supongamos ahora que trasladamos $0$ al final de esta secuencia, de modo
+que aparezca después de todos los demás números:
+\begin{center}
+	\begin{tikzpicture}
+	\foreach \x/\xtext in {1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\node (bea) at (6.5, 1) {\small{$<$}};
+	\node (noa) at (7, 1) {\small{$0$}};
+	\end{tikzpicture}
+\end{center}
+Tenemos aquí las mismas entidades, pero ordenadas de una manera
+fundamentalmente distinta: nuestro primer orden no tenía último elemento;
+el nuevo sí lo tiene. En efecto, el nuevo orden consta de una secuencia de
+tipo $\omega$ de entidades ($1, 2, 3, 4, 5, \ldots$), seguida de otra
+entidad. Será una secuencia de tipo $\omega+1$.
+
+Podemos generar aún más tipos de orden usando solo estas entidades. Por
+ejemplo, consideremos todos los números pares (en su orden natural),
+seguidos de todos los números impares (en su orden natural):
+\begin{center}
+	\begin{tikzpicture}
+	\node(a1) at (1,1) {\small{$0$}};
+	\node(a2) at (1.5,1) {\small{$<$}};
+	\node(a3) at (2,1) {\small{$2$}};
+	\node(a4) at (2.5,1) {\small{$<$}};
+	\node(a5) at (3,1) {\small{$4$}};
+	\node(a6) at (3.5,1) {\small{$<$}};
+	\node(dots) at (4,1) {\small{$\ldots$}};
+	\node(aaoe) at (4.5,1) {\small{$<$}};
+	\node(b1) at (5,1) {\small{$1$}};
+	\node(b2) at (5.5,1) {\small{$<$}};
+	\node(b3) at (6,1) {\small{$3$}};
+	\node(b4) at (6.5,1) {\small{$<$}};
+	\node(b5) at (7,1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+Esta es una secuencia de tipo $\omega$ seguida de otra secuencia de tipo
+$\omega$; una secuencia de tipo $\omega+\omega$.
+
+Podemos continuar de este modo. Sin embargo, lo que buscamos es una
+manera general de entender este discurso sobre los \emph{órdenes}.
+
+\end{document}

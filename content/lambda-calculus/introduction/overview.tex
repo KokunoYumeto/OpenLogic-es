@@ -1,0 +1,72 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: overview
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{ovr}
+\olsection{Panorama general}
+
+El cálculo lambda fue concebido originalmente por Alonzo Church a
+principios de la década de 1930 como base para la lógica constructiva, y
+\emph{no} como modelo de las funciones computables. Sin embargo, pronto se
+demostró que era equivalente a otras definiciones de computabilidad, como
+las funciones computables por Turing y las funciones recursivas parciales.
+El hecho de que esto resultara inicialmente un tanto sorprendente hace que
+la caracterización sea aún más interesante.
+
+La notación lambda permite referirse cómodamente a una función de forma
+directa mediante una expresión simbólica que la define, en lugar de
+definir un nombre para ella. En vez de decir «sea $f$ la función definida
+por $f(x) = x + 3$», se puede decir «sea $f$ la función
+$\lambd[x][(x + 3)]$». En otras palabras, $\lambd[x][(x+3)]$ es simplemente
+un \emph{nombre} para la función que suma tres a su argumento. En esta
+expresión, $x$ es una variable muda, o un marcador de posición: la misma
+función puede denotarse igualmente por $\lambd[y][(y + 3)]$. La notación
+funciona incluso cuando hay otros parámetros. Por ejemplo, supóngase que
+$g(x, y)$ es una función de dos variables y que $k$ es un número natural.
+Entonces $\lambd[x][g(x,k)]$ es la función que envía cada~$x$ a~$g(x, k)$.
+
+Esta forma de definir una función a partir de una expresión simbólica se
+denomina \emph{abstracción lambda}. La operación complementaria de la
+abstracción lambda es la \emph{aplicación}: si se tiene una función $f$
+(por ejemplo, definida sobre los números naturales), se la puede
+\emph{aplicar} a cualquier valor, como 2. En la notación habitual, por
+supuesto, escribimos~$f(2)$ para el resultado.
+
+¿Qué ocurre cuando se combina la abstracción lambda con la aplicación?
+La expresión resultante puede simplificarse «sustituyendo» la variable
+abstraída por el aplicando. Por ejemplo,
+\[
+(\lambd[x][(x + 3)])(2)
+\]
+puede simplificarse a~$2 + 3$.
+
+Hasta aquí no hemos hecho más que introducir nuevas notaciones para nociones
+convencionales. Sin embargo, el cálculo lambda representa un alejamiento más
+radical del punto de vista conjuntista. En este marco:
+\begin{enumerate}
+\item Todo denota una función.
+\item Las funciones pueden definirse mediante abstracción lambda.
+\item Cualquier cosa puede aplicarse a cualquier otra.
+\end{enumerate}
+Por ejemplo, si $F$ es un término del cálculo lambda, siempre se supone que
+$F(F)$ tiene sentido. Este marco flexible se denomina cálculo lambda
+\emph{sin tipos}, donde «sin tipos» significa «sin restricciones sobre qué
+puede aplicarse a qué».
+
+\begin{digress}
+También existe un cálculo lambda \emph{tipado}, que es una variante
+importante de la versión sin tipos. Aunque en muchos aspectos el cálculo
+lambda tipado se parece al cálculo sin tipos, es mucho más fácil conciliarlo
+con un marco conjuntista clásico y posee algunas propiedades muy diferentes.
+
+La investigación sobre el cálculo lambda ha resultado fundamental para la
+informática teórica y para el diseño de lenguajes de programación. LISP,
+diseñado por John McCarthy en la década de 1950, es un ejemplo temprano de
+un lenguaje influido por estas ideas.
+\end{digress}
+
+\end{document}

@@ -1,0 +1,212 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{basic}
+\olsection{Propiedades básicas de los ordinales}
+
+Se observó que los primeros ordinales son los números naturales. La razón
+principal para desarrollar una teoría de ordinales es extender el principio de
+inducción que se cumple en los números naturales. Se llegará a ello mediante
+una secuencia de resultados elementales.
+
+\begin{lem}\ollabel{ordmemberord}
+Todo !!{element} de un ordinal es un ordinal.
+\end{lem}
+
+\begin{proof}
+Sea $\alpha$ un ordinal con $b \in \alpha$. Como $\alpha$ es transitivo, $b
+\subseteq \alpha$. Por tanto, $\in$ ordena bien $b$, pues $\in$ ordena bien
+$\alpha$.
+
+Para ver que $b$ es transitivo, supóngase $x \in c \in b$. Entonces $c \in
+\alpha$, pues $b \subseteq \alpha$. De nuevo, como $\alpha$ es transitivo, $c
+\subseteq \alpha$, de modo que $x \in \alpha$. Por tanto, $x, c, b \in
+\alpha$. Pero $\in$ ordena bien $\alpha$, así que $\in$ es una relación
+transitiva sobre $\alpha$ por \olref[sth][ordinals][wo]{wo:strictorder}. Por
+tanto, como $x \in c \in b$, se tiene $x \in b$. Generalizando, $c \subseteq b$.
+\end{proof}
+
+\begin{cor}\ollabel{ordissetofsmallerord}
+$\alpha = \Setabs{\beta \in \alpha}{\beta \text{ es un ordinal}}$, para
+cualquier ordinal~$\alpha$.
+\end{cor}
+
+\begin{proof}
+Es inmediato por \olref{ordmemberord}.
+\end{proof}
+
+La idea general de los dos resultados principales siguientes,
+\olref{ordinductionschema} y \olref{ordtrichotomy}, es que los propios ordinales
+están ordena biendos por la pertenencia:
+
+\begin{thm}[Inducción transfinita]\ollabel{ordinductionschema}
+Para cualquier fórmula $\phi(x)$: 	
+\[
+	\text{si }\exists \alpha \phi(\alpha)\text{, entonces }\exists \alpha(\phi(\alpha)
+	\land  (\forall \beta \in \alpha) \lnot \phi(\beta))
+\]
+donde los cuantificadores mostrados están restringidos implícitamente a los
+ordinales.
+\end{thm}
+
+\begin{proof}
+%\olref{ordinductionschema1}. 
+Supóngase $\phi(\alpha)$ para algún ordinal $\alpha$. Si $ (\forall \beta \in
+\alpha) \lnot \phi(\beta)$, se ha terminado. En caso contrario, como $\alpha$
+es un ordinal, tiene algún !!{element} mínimo según $\in$ que satisface $\phi$, y este
+es un ordinal por \olref{ordmemberord}.
+%	\olref{ordinductionschema2}. Suppose there is some ordinal
+%	$\gamma$ such that $\lnot\phi(\gamma)$. Then by
+%	\olref{ordinductionschema1}, there is an $\in$-minimal ordinal
+%	$\alpha$ for which $\lnot\phi(\alpha)$. So $(\forall \beta <
+%	\alpha) \phi(\beta)$, rendering the antecedent of the conditional
+%	false.
+\end{proof}
+\noindent
+Obsérvese que \olref{ordinductionschema} puede expresarse igualmente mediante
+el esquema:
+\[
+\text{si }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
+\phi(\alpha))\text{, entonces }\forall \alpha\phi(\alpha)
+\]
+simplemente tomando $\lnot\phi(\alpha)$ en \olref{ordinductionschema} y
+realizando después manipulaciones lógicas elementales.
+
+\begin{thm}[Tricotomía]\ollabel{ordtrichotomy} 
+$\alpha \in \beta \lor \alpha = \beta \lor \beta \in \alpha$, para cualesquiera
+ordinales $\alpha$ y $\beta$. 
+\end{thm}
+
+\begin{proof}
+La demostración procede por doble inducción, es decir, utilizando dos veces
+\olref{ordinductionschema}. Se dice que $x$ es \emph{comparable} con $y$ si y
+solo si $x \in y \lor x = y \lor y \in x$. 
+
+Para la inducción, supóngase que todo ordinal de~$\alpha$ es comparable con
+\emph{todo} ordinal. Para una segunda inducción, supóngase que $\alpha$ es
+comparable con todo ordinal de~$\beta$. Se mostrará que $\alpha$ es comparable
+con~$\beta$. Por inducción sobre~$\beta$, se seguirá que $\alpha$ es comparable
+con todo ordinal; y así, por inducción sobre~$\alpha$, \emph{todo} ordinal es
+comparable con \emph{todo} ordinal, como se requiere. Basta suponer que $\alpha
+\notin \beta$ y $\beta \notin \alpha$ y mostrar que $\alpha = \beta$. 
+
+Para mostrar que $\alpha \subseteq \beta$, fíjese $\gamma \in \alpha$; este es
+un ordinal por \olref{ordmemberord}. Por tanto, según la primera hipótesis de
+inducción, $\gamma$ es comparable con $\beta$. Pero, si $\gamma = \beta$ o
+$\beta \in \gamma$, entonces $\beta \in \alpha$ (invocando, si es necesario,
+el hecho de que $\alpha$ es transitivo), en contra del supuesto; por tanto,
+$\gamma \in \beta$. Generalizando, $\alpha \subseteq \beta$.
+
+Un razonamiento exactamente semejante, utilizando la segunda hipótesis de
+inducción, muestra que $\beta \subseteq \alpha$. Por tanto, $\alpha = \beta$.
+\end{proof}\noindent Así, a veces se escribirá $\alpha <\beta$ en lugar de
+$\alpha \in \beta$, pues $\in$ se comporta como una relación de orden. No hay
+ninguna razón profunda para ello, más allá de la familiaridad y de que es más
+fácil escribir $\alpha \leq \beta$ que $\alpha \in \beta \lor \alpha =
+\beta$.\footnote{Podría escribirse $\alpha \mathrel{\underline{\in}} \beta$,
+pero sería totalmente ajeno al uso estándar.}
+
+He aquí dos consecuencias inmediatas de los últimos resultados; la primera
+pone en práctica la nueva notación:
+
+\begin{cor}\ollabel{ordordered}
+Si $\exists \alpha\phi(\alpha)$, entonces $\exists \alpha(\phi(\alpha)
+\land \forall \beta(\phi(\beta) \lif \alpha \leq \beta))$.
+Además, para cualesquiera ordinales $\alpha, \beta, \gamma$, se cumplen tanto
+$\alpha \notin \alpha$ como $\alpha \in \beta \in \gamma \lif \alpha \in
+\gamma$. 
+\end{cor}
+
+\begin{proof}
+Al igual que \olref[wo]{wo:strictorder}.
+\end{proof}
+
+\begin{prob}
+Complete el ``razonamiento exactamente semejante'' de la demostración de
+\olref[sth][ordinals][basic]{ordtrichotomy}.
+\end{prob}
+
+\begin{cor}\ollabel{corordtransitiveord}
+$A$ es un ordinal si y solo si $A$ es un conjunto transitivo de ordinales.
+\end{cor}
+
+\begin{proof}
+\emph{De izquierda a derecha.} Por \olref{ordmemberord}. \emph{De derecha a
+izquierda.} Si $A$ es un conjunto transitivo de ordinales, entonces $\in$ ordena
+bien $A$ por \olref{ordinductionschema} y \olref{ordtrichotomy}.
+\end{proof}
+
+Ahora bien, se resumieron \olref{ordinductionschema} y \olref{ordtrichotomy}
+diciendo que $\in$ ordena bien los ordinales. Sin embargo, debe tenerse
+\emph{mucho cuidado} con este tipo de afirmación, debido al resultado
+siguiente:
+
+\begin{thm}[Paradoja de Burali-Forti]\ollabel{buraliforti}
+No existe el conjunto de todos los ordinales.
+\end{thm}
+
+\begin{proof}
+Por reducción al absurdo, supóngase que $O$ es el conjunto de todos los
+ordinales. Si $\alpha \in \beta \in O$, entonces $\alpha$ es un ordinal por
+\olref{ordmemberord}, de modo que $\alpha \in O$. Por tanto, $O$ es transitivo
+y, en consecuencia, $O$ es un ordinal por \olref{corordtransitiveord}. Así,
+$O \in O$, lo cual contradice \olref{ordordered}. 
+\end{proof}
+\noindent
+Este resultado lleva el nombre de \citeauthor{Burali-Forti1897}. Pero fue Cantor
+quien, en 1899---en una carta a Dedekind---, vio claramente por primera vez la
+\emph{contradicción} que entraña suponer que existe un conjunto de todos los
+ordinales. Como explica van Heijenoort:
+\begin{quote}
+  El propio Burali-Forti consideró que la contradicción establecía, por
+  \emph{reductio ad absurdum}, el resultado de que la ordenación natural de los
+  ordinales no es más que una ordenación parcial.
+  \citep[p.~105]{Heijenoort1967}
+\end{quote}
+Dejando de lado el error de Burali-Forti, lo anterior puede resumirse como
+sigue. Los ordinales son conjuntos que, individualmente, están ordena biendos
+por la pertenencia y que, colectivamente, están ordena biendos por la
+pertenencia (sin constituir colectivamente un conjunto). 
+
+Para concluir, se presentan algunas propiedades básicas más de los ordinales
+que se siguen de \olref{ordinductionschema} y \olref{ordtrichotomy}. 
+
+\begin{prop}
+Toda secuencia estrictamente decreciente de ordinales es finita.
+\end{prop}
+
+\begin{proof}
+Toda secuencia infinita estrictamente decreciente de ordinales $\alpha_0 >
+\alpha_1 > \alpha_2 > \ldots$ carece de miembro mínimo según $<$, lo cual
+contradice \olref{ordinductionschema}.
+\end{proof}
+
+\begin{prop}\ollabel{ordinalsaresubsets}
+$\alpha \subseteq \beta \lor \beta \subseteq \alpha$, para cualesquiera ordinales
+$\alpha, \beta$.
+\end{prop}
+
+\begin{proof}
+Si $\alpha \in \beta$, entonces $\alpha \subseteq \beta$, pues $\beta$ es
+transitivo. De manera análoga, si $\beta \in \alpha$, entonces $\beta
+\subseteq \alpha$. Y si $\alpha = \beta$, entonces $\alpha \subseteq \beta$ y
+$\beta \subseteq \alpha$. Por tanto, se concluye por \olref{ordtrichotomy}.
+\end{proof}
+
+\begin{prop}\ollabel{ordisoidentity}
+$\alpha = \beta$ si y solo si $\ordeq{\alpha}{\beta}$, para cualesquiera ordinales
+$\alpha, \beta$.
+\end{prop}
+
+\begin{proof}
+Los ordinales son buenos órdenes, por lo que esto se sigue inmediatamente de
+la tricotomía (\olref[basic]{ordtrichotomy}) y de
+\olref[iso]{wellordnotinitial}. 
+\end{proof}
+
+\begin{prob}\ollabel{probunionordinalsordinal}
+Demuestre que, si todo miembro de $X$ es un ordinal, entonces $\bigcup X$ es un ordinal.
+\end{prob}
+
+\end{document}

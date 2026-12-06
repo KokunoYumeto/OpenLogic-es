@@ -1,0 +1,174 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: unions-and-intersections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{uni}
+\olsection{Uniones e intersecciones}
+
+\begin{explain}
+En \olref[sfr][set][bas]{sec} introdujimos definiciones de conjuntos por
+abstracción, es decir, definiciones de la forma $\Setabs{x}{\phi(x)}$. En
+ellas recurrimos a alguna propiedad~$\phi$, que puede mencionar conjuntos ya
+definidos. Por ejemplo, si $A$ y~$B$ son conjuntos, el conjunto
+$\Setabs{x}{x \in A \lor x \in B}$ consta de todos los objetos que son
+!!{element}s de $A$ o de~$B$; es decir, es el conjunto que reúne los
+!!{element}s de $A$ y~$B$. Podemos representarlo como en
+\olref{fig:union}, donde la zona resaltada indica conjuntamente los
+!!{element}s de los dos conjuntos $A$ y~$B$.
+
+\begin{figure}
+  \olasset{assets/diagrams/union.tikz}
+  \caption{La unión $A \cup B$ de dos conjuntos es el conjunto formado por
+   los !!{element}s de $A$ junto con los de~$B$.}
+  \ollabel{fig:union} 
+\end{figure}
+
+Esta operación con conjuntos---reunirlos---es muy útil y habitual; por ello le
+damos un nombre formal y un símbolo.
+\end{explain}
+
+\begin{defn}[Unión]
+La \emph{unión} de dos conjuntos $A$ y $B$, escrita $A \cup B$, es el conjunto
+de todas las cosas que son !!{element}s de $A$, de $B$ o de ambos.
+\[
+A \cup B = \Setabs{x}{x \in A \lor x \in B}
+\]
+\end{defn}
+
+\begin{ex}
+Como la multiplicidad de los !!{element}s no importa, la unión de dos
+conjuntos que tienen !!a{element} en común contiene ese !!{element} una sola
+vez; por ejemplo, $\{ a, b, c\} \cup \{ a, 0, 1\} = \{a, b, c, 0, 1\}$.
+
+La unión de un conjunto y uno de sus subconjuntos es simplemente el conjunto
+mayor: $\{a, b, c \} \cup \{a \} = \{a, b, c\}$.
+
+La unión de un conjunto con el conjunto vacío es idéntica al conjunto:
+$\{a, b, c \} \cup \emptyset = \{a, b, c \}$.
+\end{ex}
+
+\begin{prob}
+Demuestre que, si $A \subseteq B$, entonces $A \cup B = B$.
+\end{prob}
+
+\begin{explain}
+También podemos considerar una operación ``dual'' de la unión: la operación
+que forma el conjunto de todos los !!{element}s que son !!{element}s de~$A$
+y también !!{element}s de~$B$. Esta operación se llama \emph{intersección} y
+puede representarse como en \olref{fig:intersection}.
+\begin{figure}
+  \olasset{assets/diagrams/intersection.tikz}
+  \caption{La intersección $A \cap B$ de dos conjuntos es el conjunto de los
+    !!{element}s que tienen en común.}
+  \ollabel{fig:intersection}
+\end{figure}
+\end{explain}
+
+\begin{defn}[Intersección]
+La \emph{intersección} de dos conjuntos $A$ y $B$, escrita $A \cap B$, es el
+conjunto de todas las cosas que son !!{element}s tanto de $A$ como de~$B$.
+\[
+A \cap B = \Setabs{x}{x \in A \land x \in B}
+\]
+Dos conjuntos se llaman \emph{disjuntos} si su intersección es vacía. Esto
+significa que no tienen !!{element}s en común.
+\end{defn}
+
+\begin{ex}
+Si dos conjuntos no tienen !!{element}s en común, su intersección es vacía:
+$\{ a, b, c\} \cap \{ 0, 1\} = \emptyset$.
+
+Si dos conjuntos tienen !!{element}s en común, su intersección es el conjunto
+de todos ellos: $\{a, b, c \} \cap \{a, b, d \} = \{a, b\}$.
+
+La intersección de un conjunto con uno de sus subconjuntos es simplemente el
+conjunto menor: $\{a, b, c\} \cap \{a, b\} = \{a, b\}$.
+
+La intersección de cualquier conjunto con el conjunto vacío es vacía:
+$\{a, b, c \} \cap \emptyset = \emptyset$.
+\end{ex}
+
+\begin{prob}
+Demuestre rigurosamente que, si $A \subseteq B$, entonces $A \cap B = A$.
+\end{prob}
+
+\begin{explain}
+También podemos formar la unión o la intersección de más de dos conjuntos.
+Una forma elegante de tratar el caso general es la siguiente: supongamos que
+reunimos en un solo conjunto todos los conjuntos cuya unión (o intersección)
+queremos formar. Podemos definir entonces la unión de todos los conjuntos
+originales como el conjunto de los objetos que pertenecen al menos a un
+!!{element} de ese conjunto, y la intersección como el conjunto de los
+objetos que pertenecen a todos sus !!{element}s.
+\end{explain}
+
+\begin{defn}
+Si $A$ es un conjunto de conjuntos, entonces $\bigcup A$ es el conjunto de los
+!!{element}s de los !!{element}s de~$A$:
+\begin{align*}
+\bigcup A & = \Setabs{x}{x \text{ pertenece a !!a{element} de } A},
+\text{ es decir,}\\
+& = \Setabs{x}{\text{existe un } B \in A
+  \text{ tal que } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{defn}
+Si $A$ es un conjunto no vacío de conjuntos, entonces $\bigcap A$ es el conjunto de
+objetos que todos los elementos de~$A$ tienen en común:
+\begin{align*}
+\bigcap A & = \Setabs{x}{x \text{ pertenece a todo !!{element} de } A},
+\text{ es decir,}\\
+ & = \Setabs{x}{\text{para todo } B \in A, x \in B}
+\end{align*}
+\end{defn}
+
+\begin{ex}
+Supongamos que $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$.
+Entonces $\bigcup A = \{ a, b, d, e \}$ y $\bigcap A = \{ a \}$.
+\end{ex}
+\begin{prob}
+	Demuestre que, si $A$ es un conjunto y $A \in B$, entonces $A \subseteq \bigcup B$.
+\end{prob}
+
+Podemos hacer lo mismo para una secuencia de conjuntos $A_1$, $A_2$, \dots
+\begin{align*}
+\bigcup_i A_i & = \Setabs{x}{x \text{ pertenece a alguno de los } A_i}\\
+\bigcap_i A_i & = \Setabs{x}{x \text{ pertenece a todos los } A_i}.
+\end{align*}
+
+Cuando tenemos un \emph{conjunto de índices}, es decir, un conjunto $I$ tal
+que consideramos $A_i$ para cada $i \in I$, también podemos usar estas
+abreviaturas:
+\begin{align*}
+	\bigcup_{i \in I} A_i & = \bigcup \Setabs{A_i }{i \in I}\\
+	\bigcap_{i \in I} A_i & = \bigcap\Setabs{A_i}{i \in I}
+\end{align*}
+
+Por último, puede interesarnos el conjunto de todos los !!{element}s de~$A$
+que no están en~$B$. Podemos representarlo como en \olref{difference}.
+
+\begin{figure}
+  \olasset{assets/diagrams/difference.tikz}
+  \caption{La diferencia $A \setminus B$ de dos conjuntos es el conjunto de
+    los !!{element}s de~$A$ que no son también !!{element}s de~$B$.}
+  \ollabel{difference}
+\end{figure}
+
+\begin{defn}[Diferencia]
+La \emph{diferencia de conjuntos}~$A \setminus B$ es el conjunto de todos los
+!!{element}s de $A$ que no son también !!{element}s de~$B$; es decir,
+\[
+A\setminus B = \Setabs{x}{x\in A \text{ y } x \notin B}.
+\]
+\end{defn}
+
+\begin{prob}
+	Demuestre que, si $A \subsetneq B$, entonces $B \setminus A \neq \emptyset$.
+\end{prob}
+
+\end{document}

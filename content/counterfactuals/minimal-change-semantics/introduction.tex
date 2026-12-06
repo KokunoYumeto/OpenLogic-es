@@ -1,0 +1,68 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{min}{int}
+
+\olsection{Introducción}
+
+Stalnaker y Lewis propusieron explicaciones de condicionales contrafácticos
+como ``Si se frotara la cerilla, se encendería''. Sus explicaciones
+eran propuestas acerca de cómo entender correctamente las condiciones de verdad de
+tales oraciones. La idea que subyace a ambas propuestas es la siguiente: para evaluar
+si un condicional contrafáctico es verdadero, debemos considerar
+los mundos posibles que difieren mínimamente de la manera en que el
+mundo es de hecho, pero que hacen verdadero el antecedente. Si el consecuente es
+verdadero en esos mundos posibles, entonces el contrafáctico es verdadero. Por
+ejemplo, supongamos que sostengo en una mano una cerilla y una carterita de cerillas. En el
+mundo actual me limito a mirarlas y a pensar qué ocurriría si
+frotara la cerilla. El cambio mínimo respecto del mundo actual
+en el que froto la cerilla es aquel en el que decido actuar y la
+froto. Es mínimo en el sentido de que nada más cambia: no salto además
+por los aires, frotar la cerilla no hace también que se me incendie el cabello, no
+pierdo de repente toda la fuerza de los dedos ni, al mismo tiempo,
+me empapan con agua en una emboscada con una SuperSoaker, etc. En esa
+posibilidad alternativa, la cerilla se enciende. Por tanto, es verdadero que, si yo
+frotara la cerilla, esta se encendería.
+
+Esta explicación intuitiva puede combinarse con una semántica formal para las lógicas
+de los contrafácticos. Lewis introdujo el símbolo ``$\boxright$'' para
+el contrafáctico, mientras que Stalnaker empleó el símbolo~``$>$''. Nosotros
+usaremos~$\cif$ y lo añadiremos como conectiva binaria a la lógica
+proposicional. Así, además de !!{formula}s de la forma $!A \lif
+!B$, tenemos también !!{formula}s de la forma~$!A \cif !B$. La semántica formal,
+como la semántica relacional de la lógica modal, se basa en modelos en
+los que las !!{formula}s se evalúan en mundos, y la condición de satisfacción
+que define $\mSat{M}{!A \cif !B}[w]$ se formula en términos de
+$\mSat{M}{!A}[w']$ y $\mSat{M}{!B}[w']$ para ciertos (otros)
+mundos~$w'$. ¿Qué $w'$? Intuitivamente, el que esté (o los que estén) más cerca de~$w$ entre
+aquellos para los cuales se cumple~$\mSat{M}{!A}[w']$. Esto exige incluir
+también en el modelo una relación de ``cercanía''.
+
+Lewis introdujo una manera instructiva de representar gráficamente las situaciones
+contrafácticas. Cada mundo posible está en el centro de un conjunto
+de esferas anidadas que contienen otros mundos; representamos estas esferas como
+círculos concéntricos. Los mundos situados entre dos esferas consecutivas de la representación están tan cerca
+del mundo central como los demás mundos situados entre ellas; los contenidos en una esfera
+interior están más cerca, y los situados en una esfera exterior, más lejos.
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\end{center}
+En la figura, los mundos $!A$ más cercanos son aquellos mundos $w'$ en los que
+se satisface~$!A$ y que se encuentran en la esfera más pequeña que contiene
+algún mundo $!A$ alrededor del mundo central~$w$ (la zona gris). Intuitivamente, $!A \cif !B$ se satisface en~$w$ si $!B$ es verdadero
+en todos los mundos $!A$ más cercanos, cuando estos existen.
+
+\end{document}

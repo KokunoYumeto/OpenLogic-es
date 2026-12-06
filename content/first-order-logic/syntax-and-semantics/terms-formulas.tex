@@ -1,0 +1,236 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: terms-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{frm}
+
+\olsection{Términos y \printtoken{p}{formula}}
+
+Una vez dado un lenguaje de primer orden~$\Lang L$, podemos definir
+expresiones construidas a partir del vocabulario básico de~$\Lang L$. Entre
+ellas se encuentran, en particular, los \emph{términos} y las
+\emph{!!{formula}s}.
+
+\begin{defn}[Términos]
+\ollabel{defn:terms}
+El conjunto de \emph{términos}~$\Trm[L]$ de~$\Lang L$ se define
+inductivamente mediante las cláusulas siguientes:
+\begin{enumerate}
+\item Toda !!{variable} es un término.
+\item Todo !!{constant} de~$\Lang L$ es un término.
+\item Si $f$ es un !!{function} de $n$ lugares y $t_1$, \dots, $t_n$ son
+  términos, entonces $\Atom{f}{t_1, \ldots, t_n}$ es un término.
+\tagitem{limitClause}{
+  Ninguna otra expresión es un término.}{}
+\end{enumerate}
+Un término que no contiene !!{variable}s es un \emph{término cerrado}.
+\end{defn}
+
+\begin{explain}
+Los !!{constant}s aparecen como una categoría separada de símbolos en
+nuestra especificación del lenguaje y de los términos, pero también podrían
+haberse incluido como !!{function}s de cero lugares. Entonces podríamos prescindir
+de la segunda cláusula de la definición de término. Solo tendríamos que
+entender $\Atom{f}{t_1, \ldots, t_n}$ como el propio $f$ si $n = 0$.
+\end{explain}
+
+\begin{defn}[Fórmulas]
+\ollabel{defn:formulas}
+El conjunto de \emph{!!{formula}s}~$\Frm[L]$ del lenguaje~$\Lang L$ se
+define inductivamente del modo siguiente:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ es una !!{formula} atómica.}{}
+
+\tagitem{prvTrue}{$\ltrue$ es una !!{formula} atómica.}{}
+
+\item Si $R$ es un !!{predicate} de $n$ lugares de~$\Lang L$ y $t_1$, \dots,
+  $t_n$ son términos de~$\Lang L$, entonces $\Atom{R}{t_1,\ldots, t_n}$ es
+  una !!{formula} atómica.
+
+\item Si $t_1$ y $t_2$ son términos de~$\Lang L$, entonces
+  $\Atom{\eq}{t_1, t_2}$ es una !!{formula} atómica.
+
+\tagitem{prvNot}{Si $!A$ es !!a{formula}, entonces $\lnot !A$ es
+  !!a{formula}.}{}
+
+\tagitem{prvAnd}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \land
+  !B)$ es !!a{formula}.}{}
+
+\tagitem{prvOr}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lor !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvIf}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lif !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvIff}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \liff !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvAll}{Si $!A$ es !!a{formula} y $x$ es !!a{variable},
+  entonces $\lforall[x][!A]$ es !!a{formula}.}{}
+
+\tagitem{prvEx}{Si $!A$ es !!a{formula} y $x$ es !!a{variable},
+  entonces $\lexists[x][!A]$ es !!a{formula}.}{}
+
+\tagitem{limitClause}{Ninguna otra expresión es !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Las definiciones del conjunto de términos y del conjunto de !!{formula}s
+son \emph{definiciones inductivas}. En esencia, construimos el conjunto de
+!!{formula}s en una cantidad infinita de etapas. En la etapa inicial,
+declaramos que todas las fórmulas atómicas son fórmulas; esto corresponde a
+los primeros casos de la definición, es decir, los casos de
+\iftag{prvTrue}{$\ltrue$, }{}%
+\iftag{prvFalse}{$\lfalse$, }{}%
+$\Atom{R}{t_1,\dots,t_n}$ y $\Atom{\eq}{t_1,t_2}$. Por tanto, «!!{formula}
+atómica» significa cualquier !!{formula} de una de estas formas.
+
+Los demás casos de la definición proporcionan reglas para construir nuevas
+!!{formula}s a partir de !!{formula}s ya construidas. En la segunda etapa
+podemos utilizarlas para construir !!{formula}s a partir de !!{formula}s
+atómicas. En la tercera etapa construimos nuevas fórmulas a partir de las
+fórmulas atómicas y de las obtenidas en la segunda etapa, y así
+sucesivamente. Una !!{formula} es cualquier expresión que acaba por
+construirse en alguna de esas etapas, y ninguna otra.
+\end{explain}
+
+Por convención, escribimos $\eq$ entre sus argumentos y omitimos los
+paréntesis: $\eq[t_1][t_2]$ es una abreviatura de
+$\Atom{\eq}{t_1,t_2}$. Además, $\lnot \Atom{\eq}{t_1,t_2}$ se abrevia como
+$\eq/[t_1][t_2]$. Al escribir una fórmula $(!B \ast !C)$ construida a
+partir de $!B$ y $!C$ mediante una conectiva binaria~$\ast$, a menudo
+omitiremos el par exterior de paréntesis y escribiremos simplemente~$!B
+\ast !C$.
+
+\begin{intro}
+Algunos textos de lógica exigen que la !!{variable}~$x$ aparezca en~$!A$
+para que
+\iftag{prvEx}{$\lexists[x][!A]$ }{}%
+\iftag{notprvEx,notprvAll}{}{y }%
+\iftag{prvAll}{$\lforall[x][!A]$ }{}%
+\iftag{notprvEx,notprvAll}{cuente como !!a{formula}}{cuenten como !!{formula}s}.
+No ocurre nada malo si no se impone este requisito, y así se simplifican las
+cosas.
+\end{intro}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{defn}
+Las fórmulas construidas mediante los operadores definidos deben entenderse
+del modo siguiente:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defEx,defAll}
+
+\tagitem{defTrue}{$\ltrue$ abrevia
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ para alguna
+    oración fija~$!A$}.}{}
+
+\tagitem{defFalse}{$\lfalse$ abrevia
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ para alguna
+    oración fija~$!A$}.}{}
+
+\tagitem{defNot}{$\lnot !A$ abrevia $!A \lif \lfalse$.}{}
+
+\tagitem{defOr}{$!A \lor !B$ abrevia
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$}.}{}
+
+\tagitem{defAnd}{$!A \land !B$ abrevia
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$}.}{}
+
+\tagitem{defIf}{$!A \lif !B$ abrevia
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+
+\tagitem{defIff}{$!A \liff !B$ abrevia $(!A \lif !B) \land (!B
+  \lif !A)$.}{}
+
+\tagitem{defAll}{$\lforall[x][!A]$ abrevia $\lnot\lexists[x][\lnot !A]$.}{}
+
+\tagitem{defEx}{$\lexists[x][!A]$ abrevia $\lnot\lforall[x][\lnot !A]$.}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+Si trabajamos en un lenguaje para una aplicación específica, a menudo
+escribiremos los !!{predicate}s binarios y los !!{function}s binarios entre los
+términos correspondientes; por ejemplo, $t_1 < t_2$ y $(t_1 + t_2)$ en el
+lenguaje de la aritmética, y $t_1 \in t_2$ en el lenguaje de la teoría de
+conjuntos. La función sucesor del lenguaje de la aritmética se escribe
+incluso, por convención, \emph{después} de su argumento:~$t'$. Sin embargo,
+oficialmente estas expresiones son solo abreviaturas convencionales de
+$\Atom{\Obj A^2_0}{t_1, t_2}$, $\Obj f^2_0(t_1, t_2)$,
+$\Atom{\Obj A^2_0}{t_1, t_2}$ y $f^1_0(t)$, respectivamente.
+
+\begin{defn}[Identidad sintáctica]
+El símbolo $\ident$ expresa la identidad sintáctica entre cadenas de
+símbolos; es decir, $!A \ident !B$ si y solo si $!A$ y $!B$ son cadenas de símbolos
+de la misma longitud que contienen el mismo símbolo en cada posición.
+\end{defn}
+
+A ambos lados del símbolo $\ident$ pueden aparecer cadenas obtenidas por
+concatenación. Por ejemplo, $!A \ident (!B \lor !C)$ significa que la cadena
+de símbolos~$!A$ es la misma cadena que se obtiene concatenando, en este
+orden, un paréntesis de apertura, la cadena $!B$, el símbolo $\lor$, la
+cadena~$!C$ y un paréntesis de cierre. Si este es el caso, sabemos que el
+primer símbolo de~$!A$ es un paréntesis de apertura, que $!A$ contiene $!B$
+como subcadena (a partir del segundo símbolo), que dicha subcadena va seguida
+de~$\lor$, etc.
+
+Como los términos y las !!{formula}s se construyen a partir de elementos
+básicos mediante definiciones inductivas, podemos utilizar los siguientes
+principios de inducción para demostrar propiedades acerca de ellos.
+
+\begin{lem}[\emph{Principio de inducción sobre términos}]
+    \ollabel{lem:trmind}
+    Sea $\Lang L$ un lenguaje de primer orden.
+    Si una propiedad~$P$ es tal que
+    %
+    \begin{enumerate}
+        \item se cumple para toda !!{variable}~$v$,
+        %
+        \item se cumple para todo !!{constant}~$a$ de~$\Lang L$, y
+        %
+        \item se cumple para $f(t_1,\dotsc,t_n)$ siempre que se cumpla para
+        $t_1$,~\dots, $t_n$ y $f$ sea un !!{function} de $n$ lugares
+            de~$\Lang L$
+    \end{enumerate}
+    (suponiendo que $t_1$,~\dots, $t_n$ son términos de~$\Lang{L}$),
+    entonces $P$ se cumple para todo término de~$\Trm[L]$.
+\end{lem}
+
+\begin{prob}
+    Demuestre \olref[fol][syn][frm]{lem:trmind}.
+\end{prob}
+
+\begin{lem}[\emph{Principio de inducción sobre !!{formula}s}]
+    \ollabel{thm:frmind}
+    Sea $\Lang L$ un lenguaje de primer orden.
+    Si una propiedad~$P$ se cumple para todas las !!{formula}s atómicas
+    y es tal que
+    %
+    \begin{enumerate}
+        \tagitem{prvNot}{se cumple para $\lnot !A$ siempre que se
+            cumpla para~$!A$;}{}
+        \tagitem{prvAnd}{se cumple para $(!A \land !B)$
+            siempre que se cumpla para $!A$ y~$!B$;}{}
+        \tagitem{prvOr}{se cumple para $(!A \lor !B)$
+            siempre que se cumpla para $!A$ y~$!B$;}{}
+        \tagitem{prvIf}{se cumple para $(!A \lif !B)$
+            siempre que se cumpla para $!A$ y~$!B$;}{}
+        \tagitem{prvIff}{se cumple para $(!A \liff !B)$
+            siempre que se cumpla para $!A$ y~$!B$;}{}
+        \tagitem{prvEx}{se cumple para $\lexists[x][!A]$
+            siempre que se cumpla para~$!A$;}{}
+        \tagitem{prvAll}{se cumple para $\lforall[x][!A]$
+            siempre que se cumpla para~$!A$;}{}
+  \end{enumerate}
+  (suponiendo que $!A$ y $!B$ son !!{formula}s de~$\Lang{L}$),
+  entonces $P$ se cumple para todas las fórmulas de~$\Frm[L]$.
+\end{lem}
+
+\end{document}

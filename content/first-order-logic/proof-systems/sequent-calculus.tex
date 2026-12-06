@@ -1,0 +1,30 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: seqeunt-calculus
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{prf}{seq}} {\olfileid[es]{pl}{prf}{seq}}
+
+\olsection{El cálculo de secuentes}
+
+Mientras que muchos sistemas de !!{derivation} operan con disposiciones de !!{sentence}s, el cálculo de secuentes opera con \emph{secuentes}. Un secuente es una expresión de la forma \[
+!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_n,
+\] que es un par de secuencias de !!{sentence}s, separadas por el símbolo de secuente~$\Sequent$. Cualquiera de las dos secuencias puede estar vacía. !!^a{derivation} en el cálculo de secuentes es un árbol de secuentes cuyas hojas tienen una forma especial (se denominan ``secuentes iniciales'' o ``axiomas'') y cuyos demás secuentes se obtienen de los inmediatamente superiores mediante una regla de inferencia. Las reglas de inferencia manipulan las !!{sentence}s de los secuentes (añadiéndolas, eliminándolas o reordenándolas a izquierda o derecha), o introducen una !!{formula} compleja en la conclusión de la regla. Por ejemplo, la regla $\LeftR{\land}$ permite pasar de $!A,
+\Gamma \Sequent \Delta$ a $!A \land !B, \Gamma \Sequent \Delta$, y la regla $\RightR{\lif}$ permite la inferencia de $!A, \Gamma \Sequent
+\Delta, !B$ a $\Gamma \Sequent \Delta, !A \lif !B$, para cualquier $\Gamma$, $\Delta$, $!A$ y~$!B$. (En particular, $\Gamma$ y~$\Delta$ pueden estar vacíos).
+
+La relación $\Proves$ basada en el cálculo de secuentes se define de la siguiente manera: $\Gamma \Proves !A$ si y solo si existe alguna secuencia $\Gamma_0$ tal que cada $!A$ en $\Gamma_0$ esté en~$\Gamma$ y existe una !!{derivation} con el secuente~$\Gamma_0 \Sequent !A$ en su raíz. $!A$ es un teorema en el cálculo de secuentes si el secuente~$\Sequent !A$ tiene !!a{derivation}. Por ejemplo, aquí está !!a{derivation} que muestra que $\Proves (!A \land !B) \lif !A$: \begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B \fCenter !A$
+  \RightLabel{\RightR{\lif}}
+  \UnaryInf$\fCenter (!A \land !B) \lif !A$
+\end{prooftree}
+
+Un conjunto $\Gamma$ es inconsistente en el cálculo de secuentes si hay !!a{derivation} de $\Gamma_0 \Sequent$ (donde cada $!A \in \Gamma_0$ está en~$\Gamma$ y el lado derecho del secuente está vacío).  Usando la regla \RightR{\Weakening}, de un conjunto inconsistente se puede !!{derive} cualquier !!{sentence}.
+
+El cálculo de secuentes fue inventado en la década de 1930 por Gerhard Gentzen. Por su diseño sistemático y simétrico, es un formalismo muy útil para desarrollar una teoría de !!{derivation}s. Resulta relativamente fácil encontrar !!{derivation}s en el cálculo de secuentes, aunque estas !!{derivation}s a menudo sean difíciles de leer y su relación con las demostraciones no siempre sea evidente. Con todo, constituye un enfoque muy elegante para los sistemas de !!{derivation}, y muchas lógicas cuentan con sistemas de cálculo de secuentes.
+
+\end{document}

@@ -1,0 +1,191 @@
+% Part: normal-modal-logic
+% Chapter: frame-correspondence
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{frd}{acc}
+
+\olsection{Propiedades de las relaciones de accesibilidad}
+
+Muchas !!{formula}s modales resultan características de propiedades
+sencillas, e incluso familiares, de la relación de accesibilidad. En una
+dirección, esto significa que todo modelo que tenga una propiedad dada
+hace verdadera una !!{formula} correspondiente (y todas sus instancias de
+sustitución). Comenzamos con cinco ejemplos clásicos de tipos de
+relaciones de accesibilidad y las fórmulas cuya verdad garantizan.
+
+\begin{thm}\ollabel{thm:soundschemas}
+  Sea $\mModel{M} = \tuple{W, R, V}$ un modelo. Si $R$ tiene la propiedad
+  que figura en el lado izquierdo de \olref{tab:five}, toda instancia
+  de la !!{formula} del lado derecho es verdadera en~$\mModel{M}$.
+\end{thm}
+
+\begin{table}[t]
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots es verdadera en~$\mModel{M}$:}} \\
+      \hline \hline
+      \emph{serial}: $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{reflexiva}: $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{simétrica}: &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{transitiva}: & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{euclidiana}: & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{Cinco hechos de correspondencia.}
+    \ollabel{tab:five}
+  \end{table} 
+
+
+\begin{proof}
+  Veamos el caso de \Ax{B}. Para mostrar que el esquema es verdadero en
+  un modelo, debemos mostrar que todas sus instancias son verdaderas en
+  todos los mundos del modelo. Sea, pues, $!A \lif \Box\Diamond !A$ una
+  instancia dada de \Ax{B}, y sea $w \in W$ un mundo arbitrario.
+  Supongamos que el antecedente $!A$ es verdadero en $w$, con el fin de
+  mostrar que $\Box \Diamond !A$ es verdadera en $w$. Debemos mostrar,
+  por tanto, que $\Diamond !A$ es verdadera en todo $w'$ accesible
+  desde $w$. Ahora bien, para cualquier $w'$ tal que $Rww'$, la hipótesis
+  de simetría da también $Rw'w$ (véase \olref{fig:Bsymm}). Como
+  $\mSat{M}{!A}[w]$, se tiene $\mSat{M}{\Diamond !A}[w']$. Dado que $w'$
+  era un mundo arbitrario tal que $Rww'$, tenemos
+  $\mSat{M}{\Box\Diamond!A}[w]$.
+
+  Dejamos los demás casos como ejercicios.
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[nml][frd][acc]{thm:soundschemas}.
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{El argumento a partir de la simetría.}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+Obsérvese que las implicaciones recíprocas de \olref{thm:soundschemas}
+no se cumplen: no es cierto que, si un modelo verifica un esquema, la
+relación de accesibilidad de ese modelo tenga la propiedad
+correspondiente. En el caso de \Ax{T} y los modelos reflexivos, es fácil
+dar un ejemplo de un modelo en el que falle el propio \Ax{T}: sean
+$W = \{w\}$, $R = \emptyset$ y $V(p) = \emptyset$. Entonces $R$ no es reflexiva, pero
+$\mSat{M}{\Box p}[w]$ y $\mSat/{M}{p}[w]$. Aquí, sin embargo, solo
+tenemos una instancia de \Ax{T} que falla en~$\mModel{M}$; otras
+instancias, por ejemplo $\Box \lnot p \lif \lnot p$, son verdaderas. Es
+más difícil dar ejemplos en los que \emph{toda instancia de sustitución}
+de~\Ax{T} sea verdadera en~$\mModel{M}$ y $\mModel{M}$ no sea reflexivo.
+Pero también existen tales modelos:
+
+\begin{prop}\ollabel{prop:reflexive}
+  Sea $\mModel{M} = \tuple{W, R, V}$ un modelo con dos mundos distintos, $W = \{u, v\}$,
+  relacionados exactamente por $R = \{\tuple{u, v}, \tuple{v, u}\}$. Supongamos que, para todo $p$,
+  $u \in V(p) \Leftrightarrow v \in V(p)$. Entonces:
+  \begin{enumerate}
+  \item Para toda fórmula $!A$, $\mSat{M}{!A}[u]$ si y solo si
+    $\mSat{M}{!A}[v]$ (utilice inducción sobre $!A$).
+  \item Toda instancia de~\Ax{T} es verdadera en $\mModel{M}$.
+  \end{enumerate}
+  Como $\mModel{M}$ no es reflexivo (de hecho, es \emph{irreflexivo}),
+  la recíproca de \olref{thm:soundschemas} falla en el caso de \Ax{T}
+  (pueden darse argumentos similares para algunos, aunque no todos, de
+  los demás esquemas mencionados en \olref{thm:soundschemas}).
+\end{prop}
+
+\begin{prob}
+  Demuestre las afirmaciones de \olref[nml][frd][acc]{prop:reflexive}.
+\end{prob}
+
+Aunque nos centraremos en las cinco !!{formula}s clásicas \Ax{D},
+\Ax{T}, \Ax{B}, \Ax{4} y \Ax{5}, recogemos en
+\olref{tab:anotherfive} algunas propiedades adicionales de las
+relaciones de accesibilidad. La relación de accesibilidad~$R$ es
+parcialmente funcional si desde cada mundo es accesible, a lo sumo, un
+mundo. Si desde cada mundo es accesible exactamente un mundo, la
+llamamos funcional. (Por tanto, las relaciones funcionales son
+precisamente las que son a la vez seriales y parcialmente funcionales.)
+Se denominan «funcionales» porque la relación de accesibilidad opera
+como una función (parcial). Una relación es débilmente densa si, siempre
+que $Ruv$, existe un~$w$ «entre» $u$ y~$v$. Así, en cierto sentido, las
+relaciones débilmente densas son lo opuesto de las transitivas: en una
+relación transitiva, cuando se puede llegar a $v$ desde~$u$ dando un
+rodeo por~$w$, se puede llegar a $v$ directamente desde $u$; en una
+relación débilmente densa, cuando se puede llegar directamente a $v$
+desde~$u$, también se puede llegar dando un rodeo por algún~$w$. Una
+relación es débilmente dirigida si, siempre que se pueda llegar a los
+mundos $u$ y~$v$ desde algún mundo~$w$, se puede llegar a un mismo
+mundo~$t$ tanto desde $u$ como desde~$v$; esto se denomina a veces
+«propiedad del diamante» o «confluencia».
+
+\begin{table}[t]
+    \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots es verdadera en~$\mModel{M}$:}} \\
+      \hline \hline
+      \emph{parcialmente funcional}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{funcional}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{débilmente densa}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{débilmente conexa}: &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{débilmente dirigida}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{Otros cinco hechos de correspondencia.}
+    \ollabel{tab:anotherfive}
+  \end{table} 
+
+\begin{prob}
+  Sea $\mModel{M} = \tuple{W, R, V}$ un modelo. Muestre que, si $R$
+  satisface las propiedades del lado izquierdo de
+  \olref[nml][frd][acc]{tab:anotherfive}, toda instancia de la fórmula
+  correspondiente del lado derecho es verdadera en~$\mModel{M}$.
+\end{prob}
+
+
+
+\end{document}

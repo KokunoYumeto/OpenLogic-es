@@ -1,0 +1,122 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{thr}{god}
+
+\olsection{Lógicas de G\"odel}
+
+Kurt G\"odel introdujo una secuencia de lógicas de $n$ valores, cada una de
+las cuales contiene todas las !!{formula}s válidas en la lógica
+intuicionista y está contenida en la lógica clásica. Esta es la primera de
+ellas que resulta interesante:
+
+\begin{defn}\ollabel{defn:goedel}
+La \emph{lógica de G\"odel de $3$ valores}~$\LogGod$ se define mediante la
+matriz:
+\begin{enumerate}
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+  \item $\True$ es el único valor designado, es decir,
+  $V^+ = \{\True\}$.
+  \item Para $\lfalse$, tenemos $\tf{\lfalse} = \False$. Las funciones de
+  verdad de las conectivas restantes vienen dadas por las tablas siguientes:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+Obsérvese que las tablas de verdad de $\land$ y~$\lor$ son las mismas que
+en la lógica de \L ukasiewicz y en la lógica fuerte de Kleene, pero las
+tablas de verdad de $\lnot$ y~$\lif$ de G\"odel difieren de las de esas lógicas. En la lógica de
+G\"odel, $\tf{\lnot}(\Undef) = \False$. A diferencia de la lógica de
+\L ukasiewicz y de la lógica de Kleene,
+$\tf{\lif}(\Undef, \False) = \False$; a diferencia de la lógica de Kleene
+(pero al igual que en la lógica de \L ukasiewicz),
+$\tf{\lif}(\Undef, \Undef) = \True$.
+
+Como sugiere la conexión con la lógica intuicionista antes mencionada,
+$\LogGod[3]$ es cercana a la lógica intuicionista. Todas las verdades
+intuicionistas son tautologías de~$\LogGod[3]$, y muchas tautologías clásicas
+que no son válidas intuicionísticamente tampoco son tautologías
+de~$\LogGod[3]$. Por ejemplo, las siguientes no son tautologías:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+Sin embargo, no toda tautología de $\LogGod[3]$ es también válida
+intuicionísticamente; por ejemplo, $\lnot\lnot p \lor \lnot p$ o
+$(p \lif q) \lor (q \lif p)$.
+
+\begin{prob}
+  Proporcione tablas de verdad que muestren que las siguientes son tautologías
+  de~$\LogGod[3]$:
+  \begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  Proporcione tablas de verdad que muestren que las siguientes no son
+  tautologías de~$\LogGod[3]$
+  \begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  ¿Cuáles de las relaciones siguientes son válidas en la lógica de G\"odel?
+  Proporcione una tabla de verdad para cada una.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

@@ -1,0 +1,55 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{int}
+\olsection{Introducción}
+
+Para desarrollar una teoría matemática de la computabilidad es preciso, ante
+todo, desarrollar un \emph{modelo} de computabilidad. Hoy pensamos en la
+computabilidad como la clase de actividad que realizan las computadoras, y
+las computadoras trabajan con símbolos. Sin embargo, al comienzo del
+desarrollo de las teorías de la computabilidad, el ejemplo paradigmático de
+computación era la computación \emph{numérica}. Los matemáticos siempre estuvieron
+interesados en las funciones de teoría de números, es decir, en las
+funciones $f\colon \Nat^n \to \Nat$ que pueden computarse. No sorprende,
+por tanto, que al comienzo de la teoría de la computabilidad fueran tales
+funciones las que se estudiaran. Los ejemplos más conocidos de funciones
+numéricas computables, como la suma, la multiplicación y la exponenciación
+(de números naturales), comparten una característica interesante: pueden
+definirse \emph{recursivamente}. Por ello resulta muy natural intentar una
+definición general de \emph{función computable} basada en definiciones
+recursivas. Entre las muchas maneras posibles de definir recursivamente
+funciones de teoría de números, aquí adquiere un papel central un esquema de
+definición especialmente sencillo: la denominada \emph{recursión primitiva}.
+
+Además de las funciones computables, pueden interesarnos los conjuntos y las
+relaciones computables. Un conjunto es computable si podemos computar la
+respuesta a la pregunta de si un número dado es o no !!a{element} del
+conjunto, y una relación es computable si y solo si podemos computar si una
+tupla $\tuple{n_1, \dots, n_k}$ es o no !!a{element} de la relación.
+Mediante la \emph{función característica} de un conjunto o una relación, el
+estudio de los conjuntos y relaciones computables puede incluirse en el de
+las funciones computables. Así, también podemos definir relaciones
+recursivas primitivas; por ejemplo, la relación «$n$ divide exactamente a
+$m$» es una relación recursiva primitiva.
+
+No obstante, las funciones recursivas primitivas ---aquellas que pueden
+definirse utilizando únicamente recursión primitiva--- no son las únicas
+funciones computables de teoría de números. Se han considerado muchas
+generalizaciones de la recursión primitiva, pero la manera adicional de
+computar funciones más potente y ampliamente aceptada es la búsqueda no
+acotada. Esto conduce a la definición de \emph{funciones recursivas
+  parciales} y a la definición relacionada de \emph{funciones recursivas
+  generales}. Las funciones recursivas generales son computables y totales,
+y la definición caracteriza exactamente las funciones recursivas parciales
+que resultan ser totales. Las funciones recursivas pueden simular cualquier
+otro modelo de computación (máquinas de Turing, cálculo lambda, etcétera) y,
+por tanto, representan uno de los muchos modelos de computación aceptados.
+
+
+\end{document}

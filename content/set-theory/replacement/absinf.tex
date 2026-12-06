@@ -1,0 +1,108 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{replacement}{absinf}
+\olsection{Reemplazo e ``infinito absoluto''}
+
+Se dejará ahora atrás \limofsize{} para explorar otra familia de intentos
+(intrínsecos) de justificar el reemplazo, que sí toman en serio la idea de que los
+conjuntos se forman por etapas.
+
+Cuando se esbozó por primera vez el proceso iterativo, se ofrecieron algunos
+principios que explicaban qué ocurre en cada etapa. Eran \stageshier,
+\stagesord y \stagesacc. Más tarde se añadieron algunos principios que
+indicaban algo sobre el número de etapas: \stagessucc{} decía que el proceso de
+formación de conjuntos nunca termina, y \stagesinf{} decía que el proceso pasa
+por una etapa de índice infinito. 
+
+Es razonable sugerir que estos dos últimos principios se desprenden de algún
+principio más amplio, como el siguiente:
+\begin{enumerate}
+	\item[] \stagesinex. Hay una cantidad absolutamente infinita de etapas; la
+	jerarquía es tan alta como le es posible ser.
+\end{enumerate}
+Evidentemente, este es un principio informal. Pero, aunque no sea una
+\emph{consecuencia} inmediata de la concepción acumulativa e iterativa de
+conjunto, parece sin duda \emph{consonante} con ella. Como mínimo, y a
+diferencia de \limofsize, conserva la idea de que los conjuntos se forman etapa
+por etapa. 
+
+La esperanza es ahora aprovechar \stagesinex{} para justificar el reemplazo. Véase
+cómo podría hacerse. 
+
+En \olref[ordinals][idea]{sec} se vio que es fácil construir un buen orden que
+(intuitivamente) debería ser isomorfo a $\omega+\omega$. Dicho de otro modo, puede
+imaginarse fácilmente un proceso iterativo etapa por etapa cuyo tipo de orden
+(intuitivamente) sea $\omega+\omega$. Por ello, si se ha aceptado \stagesinex,
+seguramente debe aceptarse que existe al menos una etapa $\omega+\omega$ de la
+jerarquía, es decir, $V_{\omega+\omega}$, pues la jerarquía sin duda
+\emph{podría} continuar hasta allí. 
+
+Esta idea se generaliza como sigue: para cualquier buen orden, el proceso de
+construcción de la jerarquía iterativa debería llegar al menos tan lejos como
+ese buen orden. Esto podría garantizarse tratando
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} como un \emph{axioma}. Así
+se afirmaría que todo buen orden es isomorfo a un ordinal de von Neumann. Como
+cada ordinal de von Neumann será igual a su propio rango,
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} dirá entonces que, siempre
+que pueda describirse un buen orden en la teoría de conjuntos, el proceso
+iterativo de construcción de conjuntos debe sobrepasarlo. 
+
+Esta idea parece sin duda un corolario de \stagesinex. Por desgracia, si el
+objetivo es obtener el reemplazo de esta idea, se presenta una barrera técnica
+sencilla: el reemplazo es estrictamente más fuerte que
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}. (Esta observación se debe
+a \citet[\S13.2]{Potter2004}; se demostrará en
+\olref[sth][replacement][finiteaxiomatizability]{sec}.)
+
+La conclusión es que, si se quiere entender \stagesinex{} de modo que permita obtener
+el reemplazo, no puede \emph{limitarse} a decir que la jerarquía sobrepasa todo
+buen orden. Debe formular una afirmación más fuerte. Con este fin,
+\cite{Shoenfield:AST} propuso el siguiente fortalecimiento, muy natural, de la
+idea: la jerarquía no es \emph{cofinal} con ningún conjunto.\footnote{G\"odel
+parece haber propuesto una idea semejante; véase \citet[p.~223]{Potter2004}.
+Para una discusión de G\"odel y \citeauthor{Shoenfield:AST}, véase
+\citet[90--5]{Incurvati2020}.} Con algo más de detalle: si $\tau$ es una
+aplicación que lleva conjuntos a etapas de la jerarquía, la imagen de cualquier
+conjunto $A$ bajo $\tau$ no agota la jerarquía. Dicho de otro modo
+(esquemáticamente): 
+\begin{enumerate}
+	\item[] \stagescofin. Si $A$ es un conjunto y $\tau(x)$ es una etapa para
+	todo $x \in A$, entonces existe una etapa posterior a cada $\tau(x)$ para
+	$x \in A$.
+\end{enumerate}
+Es evidente que $\ZF$ demuestra una versión adecuadamente formalizada de
+\stagescofin. Recíprocamente, puede argumentarse informalmente que
+\stagescofin{} justifica el reemplazo.\footnote{Sería más difícil demostrar
+el reemplazo mediante alguna formalización de \stagescofin, pues $\Z$ por sí sola
+no es lo bastante fuerte para definir las etapas, de modo que no está claro
+cómo se formalizaría \stagescofin. Una posibilidad, sin embargo, es trabajar en
+alguna extensión de $\LT$, como se explicó en
+\olref[sth][replacement][extrinsic]{sec}.} Supóngase $(\forall x \in
+A)\lexists![y][\phi(x,y)]$. Entonces, para cada $x \in A$, sea $\sigma(x)$ el
+$y$ tal que $\phi(x,y)$, y sea $\tau(x)$ la etapa en la que se forma por primera
+vez $\sigma(x)$. Por \stagescofin, existe una etapa $V$ tal que $(\forall x \in
+A)\tau(x)\in V$. Ahora, como cada $\tau(x) \in V$ y $\sigma(x) \subseteq
+\tau(x)$, mediante separación puede obtenerse $\Setabs{y \in V}{(\exists x \in
+A)\sigma(x) = y} = \Setabs{y}{(\exists x \in A)\phi(x,y)}$.
+
+\begin{prob}
+	Formalice \stagescofin{} dentro de $\ZF$.
+\end{prob}
+
+Así, \stagescofin{} justifica el reemplazo. Y es al menos plausible que
+\stagesinex{} justifique \stagescofin. Supóngase que \stagescofin{} falla.
+Entonces la jerarquía es cofinal con algún conjunto~$A$; es decir, existe una
+aplicación $\tau$ tal que, para cualquier etapa~$S$, hay algún $x \in A$ tal que
+$S \in \tau(x)$. En ese caso sí hay una manera de abarcar el supuesto
+``infinito absoluto'' de la jerarquía: este queda \emph{agotado} por la imagen de
+$\tau$ aplicado a $A$. Y eso compromete la idea de que la jerarquía es
+``absolutamente infinita''. Por contraposición: \stagesinex{} implica
+\stagescofin, que a su vez justifica el reemplazo.
+
+Esto representa un intento verdaderamente prometedor de ofrecer una
+justificación intrínseca del reemplazo. Pero se deja al lector decidir si, en
+última instancia, funciona o no.
+
+\end{document}

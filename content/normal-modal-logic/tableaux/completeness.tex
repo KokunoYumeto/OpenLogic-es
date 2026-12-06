@@ -1,0 +1,268 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{tab}{cpl}
+
+\olsection{Completitud para \Log{K}}
+
+\begin{explain}
+  Para mostrar que el método de los !!{tableau}s es completo, debe mostrarse
+  que, siempre que no haya un !!{tableau} cerrado que muestre $\Gamma
+  \Proves !A$, se tiene $\Gamma \Entails/ !A$, es decir, hay un contramodelo.
+  Pero «no hay un !!{tableau} cerrado» significa que toda manera en que se
+  podría intentar construir uno debe fracasar en cerrarse. El recurso
+  consiste en observar que, si toda manera de ese tipo fracasa en cerrarse,
+  entonces una manera concreta, \emph{sistemática y exhaustiva}, también
+  fracasa en cerrarse. Y esta manera sistemática y exhaustiva se cerraría si
+  existiera un !!{tableau} cerrado. Este único tableau contendrá, entre sus
+  ramas abiertas, toda la información necesaria para definir un contramodelo.
+  El contramodelo proporcionado por una rama abierta de este tableau contendrá
+  como mundos todos los prefijos usados en esa rama, y !!a{propositional
+    variable}~$p$ será verdadera en $\sigma$ si y solo si
+  $\sFmla{\True}{p}[\sigma]$ aparece en la rama.
+\end{explain}
+
+\begin{defn}
+  Una rama de !!a{tableau} se denomina completa si, siempre que contiene una
+  !!{formula} con prefijo $\sFmla{S}{!A}[\sigma]$ a la que puede aplicarse una
+  regla, también contiene
+  \begin{enumerate}
+    \item las !!{formula}s con prefijo que son las conclusiones
+      correspondientes de la regla, en el caso de reglas proposicionales de
+      acumulación;
+    \item todas las !!{formula}s de una de las ramas de conclusión correspondientes,
+      en el caso de reglas proposicionales de ramificación;
+    \item al menos una conclusión posible, en el caso de reglas modales que
+      requieren un prefijo nuevo;
+    \item la conclusión correspondiente para cada prefijo usado de la forma exigida por la regla que aparece en la
+      rama, en el caso de reglas modales que requieren un prefijo usado.
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+Por ejemplo, una rama completa contiene $\sFmla{\True}{!B}[\sigma]$ y
+$\sFmla{\True}{!C}[\sigma]$ siempre que contiene $\sFmla{\True}{!B
+  \land !C}[\sigma]$. Si contiene $\sFmla{\True}{!B \lor !C}[\sigma]$, contiene al
+menos una de $\sFmla{\True}{!B}[\sigma]$ y
+$\sFmla{\True}{!C}[\sigma]$. Si contiene \iftag{prvBox}
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$},
+también contiene \iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} para al menos un~$n$. Y siempre que
+contiene \iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$}, también contiene \iftag{prvBox}
+{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} para cada~$n$ tal que $\sigma.n$
+está usado en la rama.
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  Todo conjunto finito $\Gamma$ de supuestos con el prefijo $1$ tiene
+  !!a{tableau} finito en el que cada rama está cerrada o es completa.
+\end{prop}
+
+\begin{proof}
+  Considérese una rama abierta de !!a{tableau} para~$\Gamma$. Hay un número
+  finito de !!{formula}s con prefijo en la rama a las que podría aplicarse una
+  regla. En algún orden fijo (por ejemplo, de arriba abajo), para cada una de
+  estas !!{formula}s con prefijo para la que aún no se cumplen las condiciones
+  (1)--(4), aplíquense las reglas que se le pueden aplicar para extender la
+  rama. En algunos casos esto producirá una ramificación; aplíquese la regla
+  al extremo de cada rama resultante para todas las !!{formula}s con prefijo
+  restantes. Puesto que el número de !!{formula}s con prefijo es finito y el
+  número de prefijos usados en la rama es finito, este procedimiento produce
+  finalmente (quizá muchas) ramas que extienden la rama original. Aplíquese el
+  procedimiento a cada una y repítase. Para las reglas de \Log{K}, el
+proceso termina. En efecto, en cada prefijo solo pueden aparecer las
+subfórmulas de los supuestos iniciales, con uno de los dos signos. Cada
+fórmula modal que requiere un testigo introduce a lo sumo un prefijo hijo,
+pues después ya satisface la condición (3). El número de hijos de cada
+prefijo queda así acotado por el número finito de subfórmulas iniciales.
+Además, al pasar a un prefijo hijo se elimina un operador modal, por lo
+que la longitud de los prefijos queda acotada por la profundidad modal
+máxima de los supuestos. Hay, por tanto, solo un número finito de
+fórmulas con prefijo posibles en cada rama. Las expansiones que faltan se
+agotan y cada rama queda cerrada o completa.
+\end{proof}
+
+\begin{thm}[Completitud]
+  \ollabel{thm:tableau-completeness}
+  Sea $\Gamma$ un conjunto de supuestos con el prefijo $1$. Si no tiene
+  un !!{tableau} cerrado, es satisfacible.
+\end{thm}
+
+\begin{proof}
+Si $\Gamma$ es vacío, cualquier modelo de un mundo lo satisface, con
+la interpretación vacía. Supongamos, pues, que no es vacío. Si es finito,
+la proposición proporciona un tableau cuyas ramas abiertas son completas;
+como no hay un tableau cerrado, alguna de esas ramas está abierta.
+
+Para un conjunto infinito $\Gamma$, enumeramos sus supuestos y hacemos
+la construcción por etapas finitas. En cada etapa añadimos el siguiente
+supuesto a todas las ramas abiertas y atendemos, en orden, todas las
+expansiones pendientes de las fórmulas y los prefijos presentes al inicio
+de esa etapa. Si una regla ramifica, atendemos las tareas restantes en
+cada rama resultante. Cada etapa es finita y, por la hipótesis, deja al
+menos una rama abierta: de otro modo daría un tableau cerrado que usa
+solo un subconjunto finito de $\Gamma$. La unión de las etapas es un
+árbol infinito de ramificación finita. Por el lema de K\H{o}nig, tiene una
+rama infinita. Esta rama es abierta, porque las ramas cerradas no se
+extienden, y es completa: contiene todos los supuestos, y cada tarea que
+aparece en ella se atiende en alguna etapa posterior.
+
+En ambos casos, sea $\Delta$ el conjunto de !!{formula}s con prefijo de
+una rama abierta y completa, y sea $P(\Delta)$ el conjunto de prefijos
+que aparecen en ella.
+
+Se define un modelo~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$ en el que
+los mundos son los prefijos que aparecen en~$\Delta$, y la relación de
+accesibilidad está dada por:
+\[
+R\sigma\sigma' \quad \text{si y solo si} \quad
+\sigma'=\sigma.n \quad \text{para algún~$n$}
+\]
+y
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+Se muestra por inducción sobre~$!A$ que, si $\sFmla{\True}{!A}[\sigma] \in
+\Delta$, entonces $\mSat{M(\Delta)}{!A}[\sigma]$, y si
+$\sFmla{\False}{!A}[\sigma] \in \Delta$, entonces
+$\mSat/{M(\Delta)}{!A}[\sigma]$.
+
+\begin{enumerate}
+
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{El signo verdadero no puede
+    aparecer en una rama abierta. El signo falso se satisface porque
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{El signo falso no puede
+    aparecer en una rama abierta. El signo verdadero se satisface porque
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$.}}{}
+  \item \indcase{!A}{p}{Si $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
+    entonces $\sigma \in V(p)$ (por definición de~$V$), y por tanto
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+    Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$, pues de otro modo la
+    rama estaría cerrada. Por tanto, $\sigma \notin V(p)$, y así
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{Ejercicio.}{Si
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ porque la rama es completa.
+      Por la hipótesis de inducción, $\mSat/{M(\Delta)}{!B}[\sigma]$, y por
+      tanto $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ porque la rama es completa. Por
+      la hipótesis de inducción, $\mSat{M(\Delta)}{!B}[\sigma]$, y por tanto
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{Ejercicio.}{Si
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces tanto
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ como
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, porque la rama es completa.
+      Por la hipótesis de inducción, $\mSat{M(\Delta)}{!B}[\sigma]$ y
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Por tanto,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces o bien
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$, o bien
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, porque la rama es completa.
+      Por la hipótesis de inducción, o bien
+      $\mSat/{M(\Delta)}{!B}[\sigma]$, o bien
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Por tanto,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Ejercicio.}{Si
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces o bien
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$, o bien
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, porque la rama es completa.
+      Por la hipótesis de inducción, o bien
+      $\mSat{M(\Delta)}{!B}[\sigma]$, o bien
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Por tanto,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces tanto
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ como
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, porque la rama es completa.
+      Por la hipótesis de inducción, tanto
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ como
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Por tanto,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Ejercicio.}{Si
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces o bien
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$, o bien
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, porque la rama es completa.
+      Por la hipótesis de inducción, o bien
+      $\mSat/{M(\Delta)}{!B}[\sigma]$, o bien
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Por tanto,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces tanto
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ como
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, porque la rama es completa.
+      Por la hipótesis de inducción, tanto
+      $\mSat{M(\Delta)}{!B}[\sigma]$ como
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Por tanto,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+
+  \tagitem{prvIff}{\indcase{!A}{!B\liff!C}{Si el bicondicional tiene
+      signo verdadero en la rama, la completitud de esta garantiza que
+      ambos miembros aparecen con signo verdadero o ambos con signo
+      falso, siempre en el mismo prefijo. Por la hipótesis de inducción
+      tienen el mismo valor de verdad en ese mundo, y el bicondicional
+      es verdadero. Si tiene signo falso, aparecen sus miembros con
+      signos opuestos; la hipótesis de inducción da valores de verdad
+      distintos, y el bicondicional es falso.}}{}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{Ejercicio.}{Si
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces, puesto que la
+      rama es completa, $\sFmla{\True}{!B}[\sigma.n] \in \Delta$ para cada
+      $\sigma.n$ usado en la rama, es decir, para cada $\sigma' \in
+      P(\Delta)$ tal que $R\sigma\sigma'$. Por la hipótesis de inducción,
+      $\mSat{M(\Delta)}{!B}[\sigma']$ para cada $\sigma'$ tal que
+      $R\sigma\sigma'$. Por tanto,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces, para algún
+      $\sigma.n$, $\sFmla{\False}{!B}[\sigma.n] \in \Delta$ porque la rama
+      es completa. Por la hipótesis de inducción,
+      $\mSat/{M(\Delta)}{!B}[\sigma.n]$. Puesto que $R\sigma(\sigma.n)$, hay
+      un~$\sigma'$ tal que $\mSat/{M(\Delta)}{!B}[\sigma']$. Por tanto,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{Ejercicio.}{Si
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces, para algún
+      $\sigma.n$, $\sFmla{\True}{!B}[\sigma.n] \in \Delta$ porque la rama
+      es completa. Por la hipótesis de inducción,
+      $\mSat{M(\Delta)}{!B}[\sigma.n]$. Puesto que $R\sigma(\sigma.n)$, hay
+      un~$\sigma'$ tal que $\mSat{M(\Delta)}{!B}[\sigma']$. Por tanto,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Si $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, entonces, puesto que
+      la rama es completa, $\sFmla{\False}{!B}[\sigma.n] \in \Delta$ para
+      cada $\sigma.n$ usado en la rama, es decir, para cada $\sigma' \in
+      P(\Delta)$ tal que $R\sigma\sigma'$. Por la hipótesis de inducción,
+      $\mSat/{M(\Delta)}{!B}[\sigma']$ para cada $\sigma'$ tal que
+      $R\sigma\sigma'$. Por tanto,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+\end{enumerate}
+La función identidad $f(\sigma)=\sigma$ interpreta los prefijos en este
+modelo. Puesto que $\Gamma \subseteq \Delta$, $\mSat{M(\Delta)}{\Gamma}[f]$.
+\end{proof}
+
+\begin{prob}
+Complete la demostración de \olref[nml][tab][cpl]{thm:tableau-completeness}.
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+Si $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+Si $!A$ es verdadera en todos los modelos, entonces $\Proves !A$.
+\end{cor}
+
+\end{document}

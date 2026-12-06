@@ -1,0 +1,90 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: simple-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{tab}{s5}
+
+\olsection{\usetoken{P}{tableau} simples para \Log{S5}}
+
+\Log{S5} es correcta y completa con respecto a la clase de los modelos
+universales, es decir, aquellos modelos en los que todo mundo es accesible
+desde cualquier mundo. En los modelos universales, la relación de
+accesibilidad no importa: ``hay un mundo~$w$ en el que
+$\mSat{M}{!A}[w]$'' es verdadero si y solo si existe un~$w$ de ese tipo
+que sea accesible desde~$u$. Por tanto, en \Log{S5} podemos definir un
+modelo simplemente como un conjunto de mundos y una valuación~$V$. Esto
+sugiere que también deberíamos poder simplificar las reglas de
+!!{tableau}. En el caso general, tomamos como prefijos secuencias de
+enteros positivos, de modo que podamos llevar registro de cuáles de esos
+prefijos nombran mundos accesibles desde otros: $\sigma.n$ nombra un mundo
+accesible desde~$\sigma$. Pero en los modelos universales de \Log{S5} cualquier mundo es accesible
+desde cualquier mundo, por lo que no hace falta llevar ese registro. En su
+lugar, podemos usar enteros positivos como prefijos. Las reglas
+simplificadas se presentan en \olref{tab:rules-S5}.
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+    \begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[n]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[n]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ ya se usa & $m$ es nuevo
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ es nuevo & $m$ ya se usa
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{Reglas simplificadas para \Log{S5}.}
+  \ollabel{tab:rules-S5}
+\end{table}
+
+\begin{ex}
+  Presentamos un tableau cerrado simplificado que muestra que
+  $\Log{S5} \Proves \Ax{5}$, es decir,
+  $\Diamond!A \lif \Box\Diamond!A$.
+  \begin{oltableau}
+    [\pFmla{\False}{\Diamond\formula{A} \lif \Box\Diamond \formula{A}}{1},
+      just = \TAss
+      [\pFmla{\True}{\Diamond \formula{A}}{1}, just = {\TRule{\False}{\lif}[1]}
+        [\pFmla{\False}{\Box\Diamond \formula{A}}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\False}{\Diamond \formula{A}}{2},
+            just = {\TRule{\False}{\Box}[3]}
+            [\pFmla{\True}{\formula{A}}{3},
+              just = {\TRule{\True}{\Diamond}[2]}
+                [\pFmla{\False}{\formula{A}}{3},
+                  just = {\TRule{\False}{\Diamond}[4]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+\end{ex}
+
+\end{document}

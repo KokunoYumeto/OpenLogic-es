@@ -1,0 +1,141 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: fixed-point-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{fix}
+
+\olsection{El lema del punto fijo}
+
+\begin{explain}
+El lema del punto fijo afirma que, para toda !!{formula}~$!B(x)$ cuya única variable libre posible sea $x$, existe
+!!a{sentence}~$!A$ tal que $\Th{T} \Proves !A \liff !B(\gn{!A})$,
+siempre que $\Th{T}$ extienda a~$\Th{Q}$. En el caso de la oración del
+mentiroso, querríamos que $!A$ fuera equivalente (de manera demostrable
+en~$\Th{T}$) a~«$\gn{!A}$ es falsa», es decir, a la afirmación de que
+$\Gn{!A}$ es el número de G\"odel de una !!{sentence} falsa. Para comprender
+la idea de la demostración, será útil compararla con la glosa informal de
+Quine de~$!A$: «{}`produce una falsedad cuando va precedida por su propia
+cita' produce una falsedad cuando va precedida por su propia cita». La
+operación de tomar una expresión y formar después una oración anteponiendo a
+esa expresión su propia cita puede denominarse \emph{diagonalizar} la
+expresión, y el resultado, su diagonalización. Así, la diagonalización de
+`produce una falsedad cuando va precedida por su propia cita' es «{}`produce
+una falsedad cuando va precedida por su propia cita' produce una falsedad
+cuando va precedida por su propia cita». Obsérvese ahora que la oración del
+mentiroso de Quine no es la diagonalización de `produce una falsedad', sino
+de `produce una falsedad cuando va precedida por su propia cita'. ¡Por tanto,
+la propiedad que se diagonaliza para producir la propia oración del mentiroso
+incluye a su vez la diagonalización!{}
+
+En el lenguaje de la aritmética, formamos citas de !!a{formula} con una
+variable libre posible, previamente fijada, calculando su número de G\"odel y sustituyendo después la
+variable libre por el numeral estándar de ese número de G\"odel. La
+diagonalización de~$!E(x)$ es $!E(\num{n})$, donde $n = \Gn{!E(x)}$. (En
+adelante, abreviaremos $\num{\Gn{!E(x)}}$ como $\gn{!E(x)}$.) Así, si
+$!B(x)$ es «es una falsedad», entonces «produce una falsedad si va precedida
+por su propia cita» sería «produce una falsedad cuando se aplica al número de
+G\"odel de su diagonalización». Si tuviéramos un símbolo~$\Obj{diag}$ para la
+función $\fn{diag}(n)$ que calcula el número de G\"odel de la diagonalización
+de la !!{formula} con número de G\"odel~$n$, podríamos escribir $!E(x)$ como
+$!B(\Obj{diag}(x))$. Y la versión de Quine de la oración del mentiroso sería
+entonces su diagonalización, es decir, $!E(\gn{!E(x)})$ o
+$!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))$. Por supuesto, $!B(x)$ podría ser
+ahora cualquier otra propiedad, y la misma construcción funcionaría. Para el
+teorema de incompletitud, tomaremos $!B(x)$ como «$x$~no es !!{derivable}
+en~$\Th{T}$». Entonces $!E(x)$ sería «produce !!a{sentence} no
+!!{derivable} en~$\Th{T}$ cuando se aplica al número de G\"odel de su
+diagonalización».
+
+Para formalizar esto en~$\Th{T}$, tenemos que encontrar una manera de
+formalizar $\fn{diag}$. La función $\fn{diag}(n)$ es computable; de hecho, es
+recursiva primitiva: fijada la variable $x$, si $n$ es el número de G\"odel de una fórmula~$!E(x)$,
+$\fn{diag}(n)$ devuelve el número de G\"odel de~$!E(\gn{!E(x)})$, sustituyendo solo las apariciones libres de $x$. Si $n$ no codifica una fórmula, definimos $\fn{diag}(n)=0$.
+(Recuérdese que $\gn{!E(x)}$ es el numeral estándar del número de G\"odel
+de~$!E(x)$, es decir, $\num{\Gn{!E(x)}}$.) Si $\Obj{diag}$ fuera un símbolo
+de función de $\Th{T}$ que representara la función $\fn{diag}$, podríamos
+tomar como $!A$ la fórmula $!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))$.
+Obsérvese que
+\begin{align*}
+\fn{diag}(\Gn{!B(\Obj{diag}(x))}) & = 
+\Gn{!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))} \\
+& = \Gn{!A}.
+\end{align*}
+Suponiendo que $\Th{T}$ pueda !!{derive}
+\[
+\Obj{diag}(\gn{!B(\Obj{diag}(x))}) = \gn{!A},
+\]
+puede !!{derive} $!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))
+\liff !B(\gn{!A})$. Pero el lado izquierdo es, por definición,~$!A$.
+
+Por supuesto, en general $\Obj{diag}$ no será un símbolo de función de
+$\Th{T}$, y ciertamente no es uno de~$\Th{Q}$. Pero, como $\fn{diag}$ es
+computable, es \emph{representable} en~$\Th{Q}$ mediante alguna fórmula
+$!D_{\fn{diag}}(x,y)$. Por tanto, en lugar de escribir
+$!B(\Obj{diag}(x))$, podemos escribir
+$\lexists[y][(!D_{\fn{diag}}(x,y) \land !B(y))]$. Por lo demás, la
+demostración esbozada anteriormente funciona y, de hecho, funciona ya
+en~$\Th{Q}$.
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:fixed-point} Sea $!B(x)$ cualquier fórmula cuya única variable
+libre posible sea~$x$. Entonces existe una oración~$!A$ tal que $\Th{Q} \Proves
+!A \liff !B(\gn{!A})$.
+\end{lem}
+
+
+\begin{proof}
+Dada $!B(x)$, elegimos una variable $y$ distinta de $x$ que no aparezca en $!B(x)$ y renombramos las variables ligadas cuando sea necesario para evitar capturas. Sea $!E(x)$ la fórmula
+$\lexists[y][(!D_{\fn{diag}}(x,y) \land !B(y))]$ y sea $!A$~su
+diagonalización, es decir, la fórmula $!E(\gn{!E(x)})$.
+
+Como $!D_{\fn{diag}}$ representa $\fn{diag}$, y
+$\fn{diag}(\Gn{!E(x)}) = \Gn{!A}$, $\Th{Q}$ puede !!{derive}
+\begin{align}
+  & !D_{\fn{diag}}(\gn{!E(x)}, \gn{!A}) \ollabel{repdiag1} \\
+  & \lforall[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \lif
+  \eq[y][\gn{!A}])]. \ollabel{repdiag2}
+\end{align}
+Ahora demostramos que $\Th{Q} \Proves !A \liff !B(\gn{!A})$.
+Argumentamos informalmente, usando solo la lógica y hechos !!{derivable}s
+en~$\Th{Q}$.
+
+Supongamos primero~$!A$, es decir, $!E(\gn{!E(x)})$. Al volver a la
+definición de $!E(x)$, vemos que $!E(\gn{!E(x)})$ es simplemente
+\[
+\lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \land !B(y))].
+\]
+Considérese un~$y$ de ese tipo. Puesto que
+$!D_{\fn{diag}}(\gn{!E(x)},y)$, por \olref{repdiag2}, $y = \gn{!A}$.
+Por tanto, de $!B(y)$ obtenemos~$!B(\gn{!A})$.
+
+Supongamos ahora $!B(\gn{!A})$. Por \olref{repdiag1}, tenemos
+\begin{align*}
+& !D_{\fn{diag}}(\gn{!E(x)}, \gn{!A}) \land !B(\gn{!A}).
+\intertext{De ello se sigue
+que}
+& \lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \land !B(y))].
+\end{align*}
+Pero esto es precisamente $!E(\gn{!E(x)})$, es decir,~$!A$.
+\end{proof}
+
+\begin{digress}
+Conviene comparar esto con la demostración del lema del punto fijo en teoría
+de la computabilidad. La diferencia es que aquí queremos definir una
+\emph{afirmación} en términos de sí misma, mientras que allí queríamos definir
+una \emph{función} en términos de sí misma; aparte de esta diferencia, se
+trata realmente de la misma idea.
+\end{digress}
+
+\begin{prob} 
+  !!^a{formula}~$!A(x)$ cuya única variable libre posible sea $x$ es una \emph{definición de verdad} si $\Th{Q}
+  \Proves !B \liff !A(\gn{!B})$ para todas las !!{sentence}s~$!B$.
+  Demuestre, usando el lema del punto fijo, que ninguna !!{formula} es una
+  definición de verdad.
+\end{prob}
+
+\end{document}

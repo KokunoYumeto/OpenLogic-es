@@ -1,0 +1,78 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-consistency
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{prv}} {\olfileid[es]{pl}{ntd}{prv}} \olsection{\usetoken{S}{derivability} y consistencia}
+
+Ahora estableceremos una serie de propiedades de la relación de !!{derivability}.  Son interesantes por sí mismas, pero cada una desempeñará un papel en la demostración del teorema de completitud.
+
+\begin{prop}\ollabel{prop:provability-contr} Si $\Gamma \Proves !A$ y $\Gamma \cup \{!A\}$ es inconsistente, entonces $\Gamma$ es inconsistente. \end{prop}
+
+\begin{proof} Sea la !!{derivation} de~$!A$ a partir de~$\Gamma$ denotada por~$\delta_1$ y la !!{derivation} de~$\lfalse$ a partir de $\Gamma \cup \{!A\}$ denotada por~$\delta_2$. Entonces podemos !!{derive}: \begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\AxiomC{$\Gamma$}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree} En la nueva !!{derivation}, el supuesto~$!A$ es !!{discharged}, por lo que es !!a{derivation} de~$\Gamma$. \end{proof}
+
+\begin{prop} \ollabel{prop:prov-incons} $\Gamma \Proves !A$ si y solo si $\Gamma \cup \{\lnot !A\}$ es inconsistente. \end{prop}
+
+\begin{proof} Primero supongamos que $\Gamma \Proves !A$, es decir, hay !!a{derivation}~$\delta_0$ de~$!A$ a partir de los supuestos !!{undischarged}s~$\Gamma$. Obtenemos !!a{derivation} de $\lfalse$ a partir de $\Gamma \cup \{\lnot !A\}$ de la siguiente manera: \begin{prooftree}
+  \AxiomC{$\lnot !A$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+Ahora supongamos que $\Gamma \cup \{\lnot !A\}$ es inconsistente y sea $\delta_1$ la !!{derivation} correspondiente de~$\lfalse$ a partir de los supuestos !!{undischarged}s en~$\Gamma \cup \{\lnot !A\}$. Obtenemos !!a{derivation} de~$!A$ a partir únicamente de~$\Gamma$, usando~$\FalseCl$: \begin{prooftree}
+  \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{\FalseCl}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A$}
+\end{prooftree} \end{proof}
+
+\begin{prob} Demuestre que $\Gamma \Proves \lnot !A$ si y solo si $\Gamma \cup \{!A\}$ es inconsistente. \end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc} Si $\Gamma \Proves !A$ y $\lnot !A \in \Gamma$, entonces $\Gamma$ es inconsistente. \end{prop}
+
+\begin{proof} Supongamos que $\Gamma \Proves !A$ y $\lnot !A \in \Gamma$.  Entonces hay !!a{derivation}~$\delta$ de~$!A$ a partir de~$\Gamma$. Considere esta sencilla aplicación de la regla $\Elim{\lnot}$: \begin{prooftree}
+    \AxiomC{$\lnot !A$}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lnot}}
+    \BinaryInfC{$\lfalse$}
+  \end{prooftree} Dado que $\lnot !A \in \Gamma$, todos los supuestos !!{undischarged}s están en~$\Gamma$; esto muestra que $\Gamma \Proves \lfalse$. \end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive} Si $\Gamma \cup \{!A\}$ y $\Gamma \cup \{\lnot !A\}$ son inconsistentes, entonces $\Gamma$ es inconsistente. \end{prop}
+
+\begin{proof} Hay !!{derivation}s $\delta_1$ y $\delta_2$ de~$\lfalse$ a partir de $\Gamma \cup \{ !A \}$ y de $\lfalse$ a partir de $\Gamma \cup \{ \lnot !A
+  \}$, respectivamente. Entonces podemos !!{derive} \begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{2}
+\UnaryInfC{$\lnot \lnot !A$}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_1$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree} Dado que los supuestos $!A$ y $\lnot !A$ son !!{discharged}s, esta es !!a{derivation} de~$\lfalse$ a partir únicamente de~$\Gamma$. Por tanto, $\Gamma$ es inconsistente. \end{proof}
+
+\end{document}

@@ -1,0 +1,129 @@
+% V2 supplemental closure regenerated from the observed main-reader input set.
+% Source units reached by the current main reader are not loaded a second time.
+% Namespace compatibility and genuinely orphaned fragments are retained.
+\providecommand*{\olReaderClosureHeading}{OLP-0643--OLP-0722}
+\newcommand*{\olReaderNoImport}[2][]{}
+% Some retained Spanish source units use the historical trailing locale form
+% \olfileid{part}{chapter}{section}[es], while current Open Logic expects the
+% locale option first.  Normalize both spellings inside this reader-only
+% closure so a file recorded as loaded is also actually typeset.
+% Locale compatibility is installed globally by the V2 driver.
+\NewDocumentCommand{\olReaderNamespacedChapter}{o m m m}{%
+  \IfNoValueTF{#1}
+    {\olReaderBaseChapter{#2}{#3-r722}{#4}}
+    {\olReaderBaseChapter[#1]{#2}{#3-r722}{#4}}%
+}
+\NewDocumentCommand{\olReaderNamespacedPart}{o m m}{%
+  \IfNoValueTF{#1}
+    {\olReaderBasePart{#2-r722}{#3}}
+    {\olReaderBasePart[#1]{#2-r722}{#3}}%
+}
+\NewDocumentCommand{\olReaderNamespacedFileId}{o m m m o}{%
+  \IfNoValueTF{#1}
+    {\IfNoValueTF{#5}
+       {\olReaderOriginalFileId{#2}{#3}{#4-r722-\olReaderNamespace}}
+       {\olReaderOriginalFileId[#5]{#2}{#3}{#4-r722-\olReaderNamespace}}}
+    {\olReaderOriginalFileId[#1]{#2}{#3}{#4-r722-\olReaderNamespace}}%
+}
+\newcommand*{\olReaderDriverOnly}[1]{%
+  \begingroup
+  \let\olimport\olReaderNoImport
+  \let\olReaderBaseChapter\olchapter
+  \let\olReaderBasePart\olpart
+  \let\olchapter\olReaderNamespacedChapter
+  \let\olpart\olReaderNamespacedPart
+  \subfile{#1}%
+  \endgroup
+}
+\newcommand*{\olReaderSubfile}[2]{%
+  \begingroup
+  \def\olReaderNamespace{#1}%
+  \let\olfileid\olReaderNamespacedFileId
+  \subfile{#2}%
+  \endgroup
+}
+\newcommand*{\olReaderExplicitFileId}[3]{%
+  \ifdefined\ollangid
+    \olfileid[\ollangid]{#1}{#2}{#3}%
+  \else
+    \olfileid{#1}{#2}{#3}%
+  \fi
+}
+\newcommand*{\olReaderOrphanSubfile}[4]{%
+  \begingroup
+  \olReaderExplicitFileId{#1}{#2}{#3}%
+  \subfile{#4}%
+  \endgroup
+}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{\olReaderClosureHeading}
+\begin{center}
+  \Large\sffamily\bfseries \olReaderClosureHeading
+\end{center}
+\vspace{1.25\baselineskip}
+
+\begingroup
+\let\olfileid\olReaderCompatFileId
+
+% First-order logic: isolated sections and the retained syntax driver.
+\olReaderSubfile{provability}{content/first-order-logic/axiomatic-deduction/provability}
+\subfile{content/first-order-logic/completeness/maximally-consistent-sets}
+\olReaderDriverOnly{content/first-order-logic/syntax-and-semantics/syntax-and-semantics}
+\subfile{content/first-order-logic/syntax-and-semantics/introduction}
+
+% Isolated translated sections retained outside their configured chapters.
+\subfile{content/incompleteness/representability-in-q/c-representable}
+\subfile{content/incompleteness/representability-in-q/c}
+\subfile{content/intuitionistic-logic/semantics/propositions}
+\subfile{content/lambda-calculus/lambda-definability/lists}
+\subfile{content/lambda-calculus/syntax/conversion}
+\subfile{content/many-valued-logic/sequent-calculus/proof-theoretic-notions}
+\subfile{content/model-theory/basics/nonstandard-arithmetic}
+\subfile{content/normal-modal-logic/syntax-and-semantics/normal-modal-logics}
+
+% Proof theory part and chapter drivers, followed only by the translated units
+% omitted from the configured reader.
+
+
+% Four rule tables have no active owner in the source driver.
+\clearpage\subsection*{G1i}\olReaderOrphanSubfile{pt}{seq}{g1i-r722}{content/proof-theory/sequent-calculus/rules-G1i}
+\clearpage\subsection*{G3i}\olReaderOrphanSubfile{pt}{seq}{g3i-r722}{content/proof-theory/sequent-calculus/rules-G3i}
+\clearpage\subsection*{LK}\olReaderOrphanSubfile{pt}{seq}{lk-r722}{content/proof-theory/sequent-calculus/rules-LK}
+\clearpage\subsection*{mG3i}\olReaderOrphanSubfile{pt}{seq}{mg3i-r722}{content/proof-theory/sequent-calculus/rules-mG3i}
+
+
+% This source fragment has no subfiles wrapper and is not called by any active
+% driver; retain it verbatim under a stable, descriptive source heading.
+\clearpage
+\subsection*{\texttt{intuitionistic.tex}}
+\begingroup
+  \olReaderExplicitFileId{pt}{cel}{intuitionistic-r722}
+  \input{content/proof-theory/cut-elimination/intuitionistic}
+\endgroup
+
+
+
+\olReaderDriverOnly{content/proof-theory/proof-search/proof-search}
+\subfile{content/proof-theory/proof-search/introduction}
+\subfile{content/proof-theory/proof-search/search-algorithm}
+\subfile{content/proof-theory/proof-search/completeness}
+\subfile{content/proof-theory/proof-search/tableaux}
+
+\subfile{content/proof-theory/propositions-as-types/sequent-natural-deduction}
+
+% Other retained logic sections.
+\subfile{content/propositional-logic/syntax-and-semantics/soundness}
+\subfile{content/propositional-logic/syntax-and-semantics/completeness}
+\subfile{content/second-order-logic/syntax-and-semantics/language-of-sol}
+
+% Sets, relations, and functions structural drivers and omitted sections.
+\olReaderDriverOnly{content/sets-functions-relations/sets-functions-relations}
+\olReaderDriverOnly{content/sets-functions-relations/relations/relations}
+\subfile{content/sets-functions-relations/functions/isomorphic-functions}
+\subfile{content/sets-functions-relations/inductive-defs-proofs/introduction}
+\subfile{content/sets-functions-relations/sets/proofs-about-sets}
+\olReaderDriverOnly{content/sets-functions-relations/size-of-sets/size-of-sets}
+
+\endgroup

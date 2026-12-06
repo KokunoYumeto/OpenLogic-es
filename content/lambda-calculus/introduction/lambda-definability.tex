@@ -1,0 +1,54 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: lambda-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{rep}
+\olsection{Funciones aritméticas \usetoken{p}{lambda definable}}
+
+¿Cómo puede servir el cálculo lambda como modelo de computación? En un
+principio, ni siquiera está claro cómo interpretar esta afirmación. Para
+hablar de computabilidad sobre los números naturales, necesitamos encontrar
+una representación adecuada de tales números. La siguiente funciona
+sorprendentemente bien.
+
+\begin{defn}
+Para cada número natural~$n$, se define el \emph{numeral de Church}
+$\num{n}$ como el término lambda $\lambd[x][\lambd[y][(x(x(x(\dots
+x(y)))))]]$, donde hay en total $n$ apariciones de $x$.
+\end{defn}
+
+Los términos $\num{n}$ son «iteradores»: con entrada $f$, $\num{n}$ devuelve
+la función que envía $y$ a $f^n(y)$. Obsérvese que cada numeral está en forma
+normal. Ahora podemos precisar qué significa que un término lambda «compute»
+una función sobre los números naturales.
+
+\begin{defn}
+Sea $f(x_0, \dots, x_{k-1})$ una función parcial de $k$ lugares de $\Nat$ en
+$\Nat$. Decimos que un término~$\lambd$~$F$ \emph{!!{lambda define}s}~$f$ si y
+solo si, para toda secuencia de números naturales $n_0$, \dots,~$n_{k-1}$,
+\[
+F\, \num{n_0}\, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
+  n_{k-1})}
+\]
+si $f(n_0, \dots, n_{k-1})$ está definida, mientras que $F\, \num{n_0}\,
+\num{n_1} \dots \num{n_{k-1}}$ no tiene forma normal en caso contrario.
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:lambda-def}
+Una función $f$ es una función computable parcial si y solo si es
+$\lambd$-definida por un término lambda.
+\end{thm}
+
+\begin{explain}
+Este teorema resulta bastante sorprendente. Como modelo de computación, el
+cálculo lambda es un cálculo bastante sencillo: ¡sus únicas operaciones son
+la abstracción lambda y la aplicación!{} Sin embargo, a partir de estos
+escasos recursos es posible implementar cualquier procedimiento de computación.
+\end{explain}
+
+\end{document}

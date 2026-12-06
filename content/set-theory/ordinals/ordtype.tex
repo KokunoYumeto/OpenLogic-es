@@ -1,0 +1,81 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{ordtype}
+\olsection{Los ordinales como tipos de orden}
+
+Con el reemplazo disponible, y trabajando ahora en $\ZFminus$, por fin
+podemos demostrar el resultado que buscábamos:
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+Todo buen orden es isomorfo a un único ordinal.
+\end{thm}
+
+\begin{proof}
+Sea $\tuple{A, <}$ un buen orden. Por
+\olref[basic]{ordisoidentity}, es isomorfo a lo sumo a un ordinal. Así, por
+reducción al absurdo, supongamos que $\tuple{A, <}$ no es isomorfo a
+\emph{ningún} ordinal. Primero haremos ``$\tuple{A, <}$ tan pequeño como
+sea posible''. En detalle: si algún segmento inicial propio $\tuple{A_a,
+<_a}$ no es isomorfo a ningún ordinal, existe un elemento mínimo $a \in A$ con esa
+propiedad; entonces sean $B = A_a$ y $\mathord{\lessdot} =
+\mathord{<_a}$. En caso contrario, sean $B = A$ y $\mathord{\lessdot} =
+\mathord{<}$.
+
+Por definición, todo segmento inicial propio de $B$ es isomorfo a algún
+ordinal, que es único por lo anterior. Por tanto, mediante reemplazo,
+existe el conjunto siguiente, que es una función:
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ y }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+Para completar la reducción al absurdo, mostraremos que $f$ es un
+isomorfismo $\alpha \to B$, para algún ordinal $\alpha$.
+
+Es evidente que $\ran{f}
+= B$. Y, por \olref[iso]{lemordsegments}, $f$ preserva el orden, es decir,
+$\gamma \in \beta$ si y solo si $f(\gamma) \lessdot f(\beta)$. Para
+demostrar que $\dom{f}$ es un ordinal, por
+\olref[basic]{corordtransitiveord} basta demostrar que $\dom{f}$ es
+transitivo. Fijemos, pues, $\beta \in \dom{f}$, es decir,
+$\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$ para algún $b$. Si $\gamma \in
+\beta$, entonces $\gamma \in \dom{f}$ por
+\olref[iso]{wellordinitialsegment}; generalizando, $\beta \subseteq
+\dom{f}$.
+\end{proof}
+
+Este resultado permite formular la siguiente definición, que queríamos
+ofrecer desde \olref[vn]{sec}:
+
+\begin{defn}
+Si $\tuple{A, <}$ es un buen orden, entonces su tipo de orden,
+$\ordtype{A, <}$, es el único ordinal $\alpha$ tal que
+$\ordeq{\tuple{A, < }}{\alpha}$.
+\end{defn}
+
+Además, esta definición permite formular dos principios útiles:
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+Si $\tuple{A, <}$ y $\tuple{B, \lessdot}$ son buenos órdenes:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ para algún }b \in B
+\end{align*}
+\end{cor}
+
+\begin{proof}
+La primera identidad se cumple por \olref[basic]{ordisoidentity}. Para
+demostrar la segunda afirmación, sean $\ordtype{A, <} = \alpha$ y
+$\ordtype{B, \lessdot} = \beta$, y sea $f \colon \beta \to \tuple {B, \lessdot}$
+nuestro isomorfismo. Entonces:
+\begin{align*}
+	\alpha \in \beta&\text{ si y solo si }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ es un isomorfismo}\\
+	&\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ para algún $b \in B$}
+\end{align*}
+por \olref[iso]{ordisounique},
+\olref[iso]{wellordinitialsegment} y
+\olref[basic]{ordissetofsmallerord}.
+\end{proof}
+
+\end{document}

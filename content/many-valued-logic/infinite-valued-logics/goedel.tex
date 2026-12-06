@@ -1,0 +1,135 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{inf}{god}
+
+\olsection{Lógicas de G\"odel}
+
+\begin{editorial}
+  Este es un breve esbozo de una sección sobre la lógica de G\"odel de
+  infinitos valores.
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel} La lógica de G\"odel de infinitos
+valores~$\LogGod[\infty]$ se define mediante la matriz:
+\begin{enumerate}
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V_\infty$.
+  \item $1$ es el único valor designado, es decir, $V^+ = \{1\}$.
+  \item Las funciones de verdad vienen dadas por las funciones siguientes:
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{si } x =0\\
+      0 & \text{en caso contrario}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{si } x \le y\\
+      y & \text{en caso contrario.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+La lógica de G\"odel de $m$ valores se define del mismo modo, salvo que
+$V = V_m$.
+\end{defn}
+
+\begin{prop}
+  La lógica $\LogGod[3]$ definida por \olref[thr][god]{defn:goedel} es la
+  misma que $\LogGod[3]$ definida por \olref{def:goedel}.
+\end{prop}
+
+\begin{proof}
+  Esto se observa comparando las tablas de verdad de las conectivas dadas en
+  \olref[thr][god]{defn:goedel} con las tablas de verdad determinadas por las
+  ecuaciones de \olref{def:goedel}:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center} 
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  Si $\Gamma \Entails[\LogGod[\infty]] !B$, entonces $\Gamma
+  \Entails[\LogGod[m]] !B$ para todo~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[mvl][inf][god]{prop:god-infty-m}.
+\end{prob}
+
+El recíproco también es válido cuando $\Gamma$ es finito. En efecto,
+una valuación racional que satisface $\Gamma$ y no satisface $!B$ utiliza
+solo un número finito de valores en las variables de esas fórmulas.
+Tomando un denominador común $d$, todos esos valores pertenecen a
+$V_{d+1}$; las funciones de verdad les asignan los mismos resultados en
+esa matriz finita. Por tanto, esa valuación también refuta la consecuencia
+en una de las lógicas finitas.
+
+Al igual que $\LogGod[3]$, $\LogGod[\infty]$ tiene como tautologías todas
+las !!{formula}s válidas intuicionísticamente, y los mismos ejemplos de no
+tautologías son no tautologías de~$\LogGod[\infty]$:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+El ejemplo de una !!{formula} intuicionísticamente inválida que, no obstante,
+es una tautología de~$\LogGod[3]$, $(p \lif q) \lor (q \lif p)$, también es
+una tautología de~$\LogGod[\infty]$. De hecho, $\LogGod[\infty]$ puede
+caracterizarse como la lógica intuicionista a la que se añade el esquema
+$(!A \lif !B) \lor (!B \lif !A)$. Michael Dummett demostró este resultado,
+por lo que $\LogGod[\infty]$ suele denominarse lógica de
+G\"odel--Dummett~$\Log{LC}$.
+
+\begin{prob}
+  Muestre que $(p \lif q) \lor (q \lif p)$ es una tautología
+  de~$\LogGod[\infty]$.
+\end{prob}
+
+\begin{prob}
+  Muestre que $(p \lif q) \lor (q \lif r) \lor (r \lif s)$, que es una
+  tautología de $\LogGod[3]$, no es una tautología de~$\LogGod[\infty]$.
+\end{prob}
+
+\end{document}

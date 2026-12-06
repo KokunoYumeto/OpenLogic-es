@@ -1,0 +1,137 @@
+% Part:sets-functions-relations
+% Chapter: sets
+% Section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{red}
+
+\olsection{Reducción}
+
+\begin{editorial}
+  Esta sección demuestra la no numerabilidad por reducción, de acuerdo con
+  los resultados de \olref[nen]{sec}. En \olref[red-alt]{sec} se ofrece una
+  versión alternativa algo más condensada, correspondiente a los resultados
+  de \olref[nen-alt]{sec}.
+\end{editorial}
+
+Demostramos que $\Pow{\PosInt}$ es !!{nonenumerable} mediante un argumento de
+diagonalización. Ya teníamos una demostración de que $\Bin^\omega$, el
+conjunto de todas las secuencias infinitas de ceros y unos, es
+!!{nonenumerable}. He aquí otra manera de demostrar que $\Pow{\PosInt}$ es
+!!{nonenumerable}: mostrar que \emph{si $\Pow{\PosInt}$ es !!{enumerable},
+entonces $\Bin^\omega$ también es !!{enumerable}}. Como sabemos que
+$\Bin^\omega$ no es !!{enumerable}, $\Pow{\PosInt}$ tampoco puede serlo. Esto
+se denomina \emph{reducir} un problema a otro: en este caso reducimos el
+problema de enumerar $\Bin^\omega$ al problema de enumerar
+$\Pow{\PosInt}$. Una solución de este último ---una enumeración de
+$\Pow{\PosInt}$--- produciría una solución del primero ---una enumeración de
+$\Bin^\omega$---.
+
+¿Cómo reducimos el problema de enumerar un conjunto~$B$ al de enumerar un
+conjunto~$A$? Proporcionamos una manera de convertir una enumeración de~$A$
+en una enumeración de~$B$. La forma más sencilla consiste en definir
+una función !!{surjective} $f\colon A \to B$. Si $x_1$, $x_2$, \dots{}
+enumera~$A$, entonces $f(x_1)$, $f(x_2)$, \dots{} enumeraría~$B$. En nuestro
+caso buscamos una función sobreyectiva $f\colon \Pow{\PosInt} \to
+\Bin^\omega$.
+
+\begin{prob}
+Demuestre que, si existe una función !!{injective} $g\colon B \to A$ y $B$ es
+!!{nonenumerable}, entonces $A$ también lo es. Hágalo mostrando cómo puede
+utilizarse~$g$ para convertir una enumeración de~$A$ en una de~$B$.
+\end{prob}
+
+\begin{proof}[Demostración de {\olref[nen]{thm:nonenum-pownat}} por reducción]
+Supongamos que $\Pow{\PosInt}$ fuera !!{enumerable} y, por tanto, que
+existiera una enumeración suya, $Z_{1}$, $Z_{2}$, $Z_{3}$, \dots
+
+Definimos la función $f \colon \Pow{\PosInt} \to \Bin^\omega$ haciendo que
+$f(Z)$ sea la secuencia $s$ tal que $s(n) = 1$ si y solo si $n \in
+Z$, y $s(n) = 0$ en caso contrario. Esto define claramente una función,
+pues, siempre que $Z \subseteq \PosInt$, todo $n \in \PosInt$ o bien es
+!!a{element} de $Z$ o bien no lo es. Por ejemplo, el conjunto $2\PosInt =
+\{2, 4, 6, \dots\}$ de los números positivos pares se aplica a la secuencia
+$010101\dots$; el conjunto vacío se aplica a $0000\dots$ y el propio
+conjunto $\PosInt$, a $1111\dots$.
+
+También es !!{surjective}: cada secuencia de ceros y unos corresponde a
+algún conjunto de enteros positivos, a saber, el que tiene por miembros los
+enteros correspondientes a las posiciones donde la secuencia contiene unos.
+Con mayor precisión, supongamos que $s \in \Bin^\omega$. Definimos $Z
+\subseteq \PosInt$ por:
+\[
+Z = \Setabs{n \in \PosInt}{s(n) = 1}
+\]
+Entonces $f(Z) = s$, como puede comprobarse consultando la definición de~$f$.
+
+Consideremos ahora la lista
+\[
+f(Z_1), f(Z_2), f(Z_3), \dots
+\]
+Como $f$ es !!{surjective}, cada miembro de $\Bin^\omega$ debe aparecer
+como valor de~$f$ para algún argumento y, por tanto, debe aparecer en la
+lista. Así pues, esta lista debe enumerar todo~$\Bin^\omega$.
+
+Por consiguiente, si $\Pow{\PosInt}$ fuera !!{enumerable}, $\Bin^\omega$
+sería !!{enumerable}. Pero $\Bin^\omega$ es !!{nonenumerable}
+(\olref[nen]{thm:nonenum-bin-omega}). En consecuencia, $\Pow{\PosInt}$ es
+!!{nonenumerable}.
+\end{proof}
+
+\begin{explain}
+Es fácil confundirse acerca de la dirección de la reducción. Por ejemplo,
+una función !!{surjective} $g \colon \Bin^\omega \to B$ \emph{no} establece
+que $B$ sea !!{nonenumerable}. (Considérese $g \colon \Bin^\omega \to \Bin$
+definida por $g(s) = s(1)$, la función que aplica una secuencia de ceros y
+unos a su primer !!{element}. Es !!{surjective}, pues algunas secuencias
+comienzan con $0$ y otras con $1$. Pero $\Bin$ es finito.) Obsérvese también
+que la función~$f$ debe ser !!{surjective}; de lo contrario, el argumento
+no funciona: no estaría garantizado que $f(x_1)$, $f(x_2)$, \dots{}
+incluyera todos los !!{element}s de~$B$. Por ejemplo,
+\[
+h(n) = \underbrace{000\dots0}_{\text{$n$ ceros}}111\dots
+\]
+define una función $h\colon \PosInt \to \Bin^\omega$, pero $\PosInt$ es
+!!{enumerable}.
+\end{explain}
+
+\begin{prob}
+Demuestre mediante un argumento de reducción que el conjunto de todos los
+\emph{conjuntos de} pares de enteros positivos es !!{nonenumerable}.
+\end{prob}
+
+\begin{prob}\label{sfr:siz:red:prob:nat-nat}
+  Demuestre mediante un argumento de reducción que el conjunto~$X$ de todas
+  las funciones $f\colon \Nat \to \Nat$ es !!{nonenumerable}. (Sugerencia:
+  proporcione una función sobreyectiva de $X$ a~$\Bin^\omega$.)
+\end{prob}
+
+\begin{prob}
+Demuestre mediante un argumento de reducción que $\Nat^\omega$, el conjunto
+de las secuencias infinitas de números naturales, es !!{nonenumerable}.
+\end{prob}
+
+\begin{prob}
+Sea $P$ el conjunto de funciones del conjunto de los enteros positivos al
+conjunto $\{0\}$, y sea $Q$ el conjunto de las funciones \emph{parciales}
+del conjunto de los enteros positivos al conjunto $\{0\}$. Demuestre que
+$P$ es !!{enumerable} y que $Q$ no lo es. (Sugerencia: reduzca el problema de
+enumerar $\Bin^\omega$ al de enumerar~$Q$.)
+\end{prob}
+
+\begin{prob}
+Sea $S$ el conjunto de todas las funciones !!{surjective}s del conjunto de
+los enteros positivos al conjunto \{0,1\}; es decir, $S$ consta de todas las
+funciones !!{surjective}s~$f\colon \PosInt \to \Bin$. Demuestre que $S$
+es !!{nonenumerable}.
+\end{prob}
+
+\begin{prob}
+Demuestre que el conjunto~$\Real$ de todos los números reales es
+!!{nonenumerable}.
+\end{prob}
+
+\end{document}

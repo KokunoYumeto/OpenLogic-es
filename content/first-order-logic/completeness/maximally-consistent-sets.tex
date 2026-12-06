@@ -1,0 +1,170 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: maximally-consistent-sets
+
+% Definition of maximally consistent sets. Properties of mcs required
+% for completeness proved are in maximally-consistent-sets.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{com}{mcs}
+\olsection{Conjuntos maximalmente consistentes de \usetoken{p}{sentence}}
+
+En esta sección se fija un lenguaje: todos los conjuntos considerados contienen oraciones de ese mismo lenguaje, y $!A$ y $!B$ representan oraciones de él.
+
+\begin{defn}[Conjunto maximalmente consistente]
+\ollabel{mcs}
+Un conjunto~$\Gamma$ de !!{sentence}s es \emph{maximalmente consistente} si y solo si
+\begin{enumerate}
+\item $\Gamma$ es consistente, y
+\item si $\Gamma \subsetneq \Gamma'$, entonces $\Gamma'$ es inconsistente.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Una definición alternativa equivalente a la anterior es la siguiente: un
+conjunto $\Gamma$ de oraciones es \emph{maximalmente consistente} si y solo si
+\begin{enumerate}
+\item $\Gamma$ es consistente, y
+\item si $\Gamma \cup \{ !A \}$ es consistente, entonces $!A \in \Gamma$.
+\end{enumerate}
+En otras palabras, no se pueden añadir !!{sentence}s que aún no estén
+en~$\Gamma$ a un conjunto maximalmente consistente~$\Gamma$ sin hacer
+inconsistente el conjunto mayor resultante.
+\end{explain}
+
+\begin{explain}
+Los conjuntos maximalmente consistentes son importantes en la demostración
+de completitud, pues podemos garantizar que todo conjunto consistente de
+!!{sentence}s~$\Gamma$ está contenido en un conjunto maximalmente
+consistente~$\Gamma^*$, y un conjunto maximalmente consistente contiene, para cada
+!!{sentence}~$!A$, o bien $!A$, o bien su negación $\lnot !A$. Esto vale, en
+particular, para las !!{sentence}s atómicas; por tanto, a partir de un
+conjunto maximalmente consistente en un lenguaje ampliado adecuadamente
+mediante !!{constant}s y provisto además de los testigos de Henkin necesarios, podemos construir !!a{structure} en la que la
+interpretación de los !!{predicate}s se define de acuerdo con cuáles
+!!{sentence}s atómicas pertenecen a~$\Gamma^*$. Puede demostrarse entonces
+que esta !!{structure} hace verdaderas todas las !!{sentence}s de~$\Gamma^*$
+(y, por ello, también las de $\Gamma$). La demostración de este último hecho
+requiere que $\lnot !A \in \Gamma^*$ si y solo si $!A \notin \Gamma^*$, que
+$(!A \lor !B) \in \Gamma^*$ si y solo si $!A \in \Gamma^*$ o $!B \in
+\Gamma^*$, etc.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:mcs}
+Supongamos que $\Gamma$ es maximalmente consistente. Entonces:
+\begin{enumerate}
+\item \ollabel{prop:mcs-prov-in} Si $\Gamma \Proves !A$, entonces $!A \in
+  \Gamma$.
+
+\item \ollabel{prop:mcs-either-or} Para cualquier $!A$, o bien $!A \in
+  \Gamma$, o bien $\lnot !A \in \Gamma$.
+
+\tagitem{prvAnd}{\ollabel{prop:mcs-and} $(!A \land !B) \in \Gamma$
+  si y solo si tanto $!A \in \Gamma$ como $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:mcs-or} $(!A \lor !B) \in \Gamma$ si y solo si
+  $!A \in \Gamma$ o $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:mcs-if} $(!A \lif !B) \in \Gamma$ si y solo si
+  $!A \notin \Gamma$ o $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Supongamos en todo lo que sigue que $\Gamma$ es maximalmente consistente.
+\begin{enumerate}
+\item Si $\Gamma \Proves !A$, entonces $!A \in \Gamma$.
+
+Supongamos que $\Gamma \Proves !A$. Supongamos, por reducción al absurdo, que
+$!A \notin \Gamma$: entonces, como $\Gamma$ es maximalmente consistente,
+$\Gamma \cup \{!A\}$ es inconsistente y, por tanto, $\Gamma \cup \{!A\}
+\Proves \lfalse$. Por
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr},prfAX/{fol:axd:prv:prop:provability-contr},prfTab/{fol:tab:prv:prop:provability-contr}},
+$\Gamma$ es inconsistente. Esto contradice el supuesto de que $\Gamma$ es
+consistente. Por consiguiente, no puede ocurrir que $!A \notin \Gamma$, de
+modo que $!A \in \Gamma$.
+
+\item Para cualquier $!A$, o bien $!A \in \Gamma$, o bien $\lnot !A \in \Gamma$.
+
+Supongamos, por reducción al absurdo, que para algún~$!A$ se cumplen tanto
+$!A \notin \Gamma$ como $\lnot !A \notin \Gamma$. Como $\Gamma$ es
+maximalmente consistente, $\Gamma \cup \{!A\}$ y $\Gamma \cup \{\lnot !A\}$
+son ambos inconsistentes, de modo que $\Gamma \cup \{!A\} \Proves \lfalse$
+y $\Gamma \cup \{\lnot !A\} \Proves \lfalse$. Por
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive},prfAX/{fol:axd:prv:prop:provability-exhaustive},prfTab/{fol:tab:prv:prop:provability-exhaustive}},
+$\Gamma$ es inconsistente, lo cual es una contradicción. Por consiguiente, no
+puede existir !!a{sentence}~$!A$ con esas propiedades y, para toda oración $!A$, $!A \in \Gamma$ o
+$\lnot !A \in \Gamma$.
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{Ejercicio.}{%
+$(!A \land !B) \in \Gamma$ si y solo si tanto $!A \in \Gamma$ como $!B \in \Gamma$:
+
+Para la implicación de izquierda a derecha, supongamos que
+$(!A \land !B) \in \Gamma$. Entonces $\Gamma \Proves !A \land !B$. Por
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left},prfAX/{fol:axd:ppr:prop:provability-land-left},prfTab/{fol:tab:ppr:prop:provability-land-left}},
+$\Gamma \Proves !A$ y $\Gamma \Proves !B$. Por
+\olref{prop:mcs-prov-in}, $!A \in \Gamma$ y $!B \in \Gamma$, como se
+requería.
+
+Para la implicación recíproca, sean $!A \in \Gamma$ y $!B \in
+\Gamma$. Entonces $\Gamma \Proves !A$ y $\Gamma \Proves !B$. Por
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right},prfAX/{fol:axd:ppr:prop:provability-land-right},prfTab/{fol:tab:ppr:prop:provability-land-right}},
+$\Gamma \Proves !A \land !B$. Por \olref{prop:mcs-prov-in}, $(!A \land
+!B) \in \Gamma$.}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{Ejercicio.}{%
+$(!A \lor !B) \in \Gamma$ si y solo si $!A \in \Gamma$ o $!B \in \Gamma$.
+
+Para la contrapositiva de la implicación de izquierda a derecha, supongamos
+que $!A \notin \Gamma$ y $!B \notin \Gamma$. Queremos mostrar que
+$(!A \lor !B) \notin \Gamma$. Como $\Gamma$ es maximalmente consistente,
+$\Gamma \cup \{!A\} \Proves \lfalse$ y $\Gamma \cup \{!B\} \Proves \lfalse$. Además, por \olref{prop:mcs-either-or}, $\lnot !A$ y $\lnot !B$ pertenecen a $\Gamma$. Por el primer apartado de
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor},prfAX/{fol:axd:ppr:prop:provability-lor},prfTab/{fol:tab:ppr:prop:provability-lor}},
+$\Gamma \cup \{(!A \lor !B)\}$ es inconsistente. Por tanto,
+$(!A \lor !B) \notin \Gamma$, como se requería.
+
+Para la implicación recíproca, supongamos que $!A \in \Gamma$ o $!B \in
+\Gamma$. Entonces $\Gamma \Proves !A$ o $\Gamma \Proves !B$. Por
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor},prfAX/{fol:axd:ppr:prop:provability-lor},prfTab/{fol:tab:ppr:prop:provability-lor}},
+$\Gamma \Proves !A \lor !B$. Por \olref{prop:mcs-prov-in},
+$(!A \lor !B) \in \Gamma$, como se requería.}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{Ejercicio.}{%
+$(!A \lif !B) \in \Gamma$ si y solo si $!A \notin \Gamma$ o $!B \in \Gamma$:
+
+Para la implicación de izquierda a derecha, sea $(!A \lif !B) \in \Gamma$,
+y supongamos, por reducción al absurdo, que $!A \in \Gamma$ y
+$!B \notin \Gamma$. Bajo estos supuestos, $\Gamma \Proves !A \lif !B$ y
+$\Gamma \Proves !A$. Por
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left},prfAX/{fol:axd:ppr:prop:provability-lif-left},prfTab/{fol:tab:ppr:prop:provability-lif-left}},
+$\Gamma \Proves !B$. Pero entonces, por \olref{prop:mcs-prov-in},
+$!B \in \Gamma$, lo cual contradice el supuesto de que $!B \notin \Gamma$.
+
+Para la implicación recíproca, considérese primero el caso en el que
+$!A \notin \Gamma$. Por \olref{prop:mcs-either-or}, $\lnot !A \in \Gamma$ y,
+por tanto, $\Gamma \Proves \lnot !A$. Por
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right},prfAX/{fol:axd:ppr:prop:provability-lif-right},prfTab/{fol:tab:ppr:prop:provability-lif-right}},
+$\Gamma \Proves !A \lif !B$. De nuevo por \olref{prop:mcs-prov-in}, obtenemos
+que $(!A \lif !B) \in \Gamma$, como se requería.
+
+Considérese ahora el caso en el que $!B \in \Gamma$. Entonces
+$\Gamma \Proves !B$ y, por
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right},prfAX/{fol:axd:ppr:prop:provability-lif-right},prfTab/{fol:tab:ppr:prop:provability-lif-right}},
+$\Gamma \Proves !A \lif !B$. Por \olref{prop:mcs-prov-in},
+$(!A \lif !B) \in \Gamma$.}}
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Complete la demostración de \olref[fol][com][mcs]{prop:mcs}.
+\end{prob}
+
+\end{document}

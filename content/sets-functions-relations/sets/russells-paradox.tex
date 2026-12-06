@@ -1,0 +1,91 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: russells-paradox
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{rus}
+\olsection{La paradoja de Russell}
+
+La extensionalidad justifica la notación $\Setabs{x}{\phi(x)}$ para
+\emph{el} conjunto de los $x$ tales que~$\phi(x)$. Sin embargo, lo único que
+la extensionalidad justifica \emph{realmente} es la siguiente idea: \emph{si}
+existe un conjunto cuyos miembros son todos y solo los objetos que cumplen
+$\phi$, \emph{entonces} existe un único conjunto así. Dicho de otro modo: una
+vez fijada~$\phi$, el conjunto $\Setabs{x}{\phi(x)}$ es único \emph{si
+existe}.
+
+Pero este condicional es importante. No toda propiedad admite
+\emph{comprensión}: algunas propiedades \emph{no} definen conjuntos. Si todas
+lo hicieran, llegaríamos a contradicciones manifiestas. El ejemplo más famoso
+es la paradoja de Russell.
+
+Los conjuntos pueden ser !!{element}s de otros conjuntos; por ejemplo, el
+conjunto potencia de un conjunto~$A$ está formado por conjuntos. Por tanto,
+tiene sentido preguntar o investigar si un conjunto es !!a{element} de otro.
+¿Puede un conjunto ser miembro de sí mismo? Nada en la idea de conjunto
+parece excluirlo. Por ejemplo, si \emph{todos} los conjuntos forman una
+colección de objetos, podría pensarse que se pueden reunir en un único
+conjunto: el conjunto de todos los conjuntos. Y este, por ser un conjunto,
+sería !!a{element} del conjunto de todos los conjuntos.
+
+La paradoja de Russell surge cuando consideramos la propiedad de no tenerse a
+sí mismo como !!a{element}, es decir, de \emph{no pertenecerse a sí mismo}.
+¿Qué ocurre si suponemos que existe el conjunto de todos los conjuntos que no
+se tienen a sí mismos como !!a{element}? Consideremos
+\[
+R = \Setabs{x}{x \notin x}
+\]
+¿Existe este conjunto? Resulta que podemos demostrar que no existe.
+
+\begin{thm}[Paradoja de Russell]\ollabel{thm:russells-paradox}
+	No existe ningún conjunto $R = \Setabs{x}{x \notin x}$.
+\end{thm}
+
+\begin{proof}
+Si existe $R = \Setabs{x}{x \notin x}$, entonces
+$R \in R$ si y solo si $R \notin R$, lo cual es una contradicción.
+\end{proof}
+
+\begin{tagblock}{novice}
+\begin{explain}
+Repasemos esta demostración más despacio. Si $R$ existe, tiene sentido
+preguntar si $R \in R$. Supongamos que, en efecto, $R \in R$. Ahora bien,
+$R$~se definió como el conjunto de todos los conjuntos que no son
+!!{element}s de sí mismos. Por tanto, si $R \in R$, entonces $R$ no posee la
+propiedad que define a~$R$. Pero solo los conjuntos que poseen esa propiedad
+pertenecen a~$R$; por consiguiente, $R$ no puede ser !!a{element} de~$R$, es
+decir, $R \notin R$. Como $R$ no puede ser y no ser a la vez !!a{element}
+de~$R$, hemos llegado a una contradicción.
+
+Puesto que la suposición $R \in R$ conduce a una contradicción, tenemos $R
+\notin R$. Pero esto también conduce a una contradicción. En efecto, si $R
+\notin R$, entonces $R$ sí posee la propiedad que define a~$R$, de modo que
+$R$ sería !!a{element} de $R$, como todos los demás conjuntos que no se
+pertenecen a sí mismos. De nuevo, no puede no ser y ser a la vez !!a{element}
+de~$R$.
+\end{explain}
+\end{tagblock}
+
+\begin{digress}
+¿Cómo podemos formular una teoría de conjuntos que evite caer en la paradoja
+de Russell, es decir, que evite la afirmación \emph{inconsistente} de que
+existe $R = \Setabs{x}{x \notin x}$? Tendríamos que establecer axiomas que
+proporcionaran condiciones muy precisas para determinar cuándo existen los
+conjuntos (y cuándo no).
+	
+La teoría de conjuntos esbozada en este capítulo no hace tal cosa. Es
+\emph{genuinamente ingenua}: solo nos dice que los conjuntos obedecen la % Comando tipográfico conservado: \"
+extensionalidad y que, dados ciertos conjuntos, podemos formar su unión, su
+intersección, etc. Es posible desarrollar la teoría de conjuntos con mayor
+rigor. \oliflabeldef{cumul:::part}{Ese rigor se reservará para la Parte
+\olref[cumul][][]{part}. Por ahora procederemos de manera ingenua % Comando tipográfico conservado: \"
+ y trataremos
+cuidadosamente de eludir las contradicciones.}{}
+\end{digress}
+
+
+\end{document}

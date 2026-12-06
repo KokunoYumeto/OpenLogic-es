@@ -1,0 +1,74 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: undecidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{und}
+\olsection{Indecidibilidad}
+
+Una teoría $\Th{T}$ se llama \emph{indecidible} si no existe ningún
+procedimiento computacional que, al cabo de un número finito de pasos y sin
+fallar, proporcione una respuesta correcta a la pregunta ``¿demuestra
+$\Th{T}$~$!A$?'' para cualquier oración~$!A$ del lenguaje de~$\Th{T}$. Por
+tanto, $\Th{Q}$ sería decidible si y solo si existiera un procedimiento
+computacional que decidiera, dada una oración~$!A$ del lenguaje de la
+aritmética, si $\Th{Q} \Proves !A$ o no. Podemos precisarlo preguntando: ¿es
+recursiva la relación~$\Prov[\Th{Q}](y)$, que se cumple para~$y$ si y solo si
+$y$ es el número de G\"odel de una oración demostrable en~$\Th{Q}$? La
+respuesta es negativa.
+
+\begin{thm}
+$\Th{Q}$ es indecidible, es decir, la relación
+\[
+\Prov[\Th{Q}](y) \defiff \fn{Sent}(y) \land
+\lexists[x][\Prf[\Th{Q}](x, y)]
+\]
+no es recursiva.
+\end{thm}
+
+\begin{proof}
+Supongamos que lo fuera. Entonces podríamos resolver el problema de la parada
+como sigue: dados $e$ y $n$, sabemos que $\cfind{e}(n) \fdefined$ si y solo si
+existe un~$s$ tal que $T(e, n, s)$, donde $T$ es el predicado de Kleene de
+\olref[cmp][rec][nft]{thm:kleene-nf}. Puesto que $T$ es recursivo primitivo,
+es representable en~$\Th{Q}$ por una fórmula $!B_T$, es decir, $\Th{Q}
+\Proves !B_T(\num{e}, \num{n}, \num{s})$ si y solo si $T(e, n, s)$. Si
+$\Th{Q} \Proves !B_T(\num{e}, \num{n}, \num{s})$, entonces también
+$ \Th{Q} \Proves \lexists[y][!B_T(\num{e}, \num{n}, y)]$. Si no existe tal
+$s$, entonces $\Th{Q} \Proves \lnot !B_T(\num{e}, \num{n}, \num{s})$ para
+todo~$s$. Pero $\Th{Q}$ es $\omega$-consistente, es decir, si $\Th{Q}
+\Proves \lnot !A(\num{n})$ para todo~$n \in \Nat$, entonces $\Th{Q}
+\Proves/ \lexists[y][!A(y)]$. Lo sabemos porque los axiomas de $\Th{Q}$ son
+verdaderos en el modelo estándar~$\Struct{N}$. Por tanto, $\Th{Q}
+\Proves/ \lexists[y][!B_T(\num{e}, \num{n}, y)]$. En otras palabras,
+$\Th{Q} \Proves \lexists[y][!B_T(\num{e}, \num{n}, y)]$ si y solo si existe
+un $s$ tal que $T(e, n, s)$, es decir, si y solo si $\cfind{e}(n) \fdefined$.
+A partir de $e$ y~$n$ podemos computar $\Gn{\lexists[y][!B_T(\num{e},
+    \num{n}, y)]}$; sea $g(e, n)$ la función recursiva primitiva que lo hace.
+Así,
+\[
+h(e, n) =
+\begin{cases}
+1 & \text{si $\Prov[\Th{Q}](g(e, n))$}\\
+0 & \text{en caso contrario}.
+\end{cases}
+\]
+Esto mostraría que $h$ es recursiva si $\Prov[\Th{Q}]$ lo fuera. Pero~$h$ no
+es recursiva, por \olref[cmp][rec][hlt]{thm:halting-problem}, por lo que
+$\Prov[\Th{Q}]$ tampoco puede serlo.
+\end{proof}
+
+\begin{cor}
+La lógica de primer orden es indecidible.
+\end{cor}
+
+\begin{proof}
+Si la lógica de primer orden fuera decidible, la demostrabilidad en~$\Th{Q}$
+también lo sería, pues $\Th{Q} \Proves !A$ si y solo si $\Proves !T \lif !A$,
+donde $!T$ es la conjunción de los axiomas de~$\Th{Q}$.
+\end{proof}
+
+\end{document}

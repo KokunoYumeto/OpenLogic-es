@@ -1,0 +1,117 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{trm}
+\olsection{Codificación de términos}
+
+\begin{explain}
+Un término es simplemente una clase determinada de secuencia de símbolos: se
+construye inductivamente a partir de símbolos de constante y variables de acuerdo con las
+reglas de formación de términos. Puesto que las secuencias de símbolos pueden
+codificarse como números ---mediante un esquema de codificación para los
+símbolos y una manera de codificar secuencias de números---, asignar números de
+G\"odel a los términos no es difícil. La dificultad consiste más bien en
+mostrar que la propiedad que tiene un número si es el número de G\"odel de un
+término correctamente formado es computable o, de hecho, recursiva primitiva.
+\end{explain}
+
+Las !!{variable}s y los !!{constant}s son los términos más sencillos, y
+comprobar si $x$ es el número de G\"odel de un término de este tipo es fácil:
+$\fn{Var}(x)$ se cumple si $x$ es $\Gn{\Obj v_i}$ para algún~$i$. En otras
+palabras, $x$~es una secuencia de longitud~$1$ y su único elemento $(x)_0$ es
+el código de alguna !!{variable}~$\Obj v_i$, es decir, $x$ es
+$\tuple{\tuple{1, i}}$ para algún~$i$. De manera análoga, $\fn{Const}(x)$ se
+cumple si $x$ es $\Gn{\Obj c_i}$ para algún~$i$. Ambas relaciones son
+recursivas primitivas, pues, si tal $i$ existe, debe ser $< x$:
+\begin{align*}
+  \fn{Var}(x) & \defiff \bexists{i<x}{x = \tuple{\tuple{1, i}}}\\
+  \fn{Const}(x) & \defiff \bexists{i<x}{x = \tuple{\tuple{2, i}}}
+\end{align*}
+
+\begin{prop}
+\ollabel{prop:term-primrec}
+Las relaciones $\fn{Term}(x)$ y $\fn{ClTerm}(x)$, que se cumplen si y solo si
+$x$ es el número de G\"odel de un término o de un término cerrado,
+respectivamente, son recursivas primitivas.
+\end{prop}
+
+\begin{proof}
+Una secuencia de símbolos~$s$ es un término si y solo si existe una secuencia
+de términos~$s_0$, \dots, $s_{k-1} = s$ que registra cómo se formó el
+término~$s$ a partir de !!{constant}s y !!{variable}s de acuerdo con las reglas
+de formación de términos. Para expresar que tal supuesta secuencia de
+formación sigue las reglas de formación, debe cumplirse que, para cada $i < k$,
+ocurre una de las alternativas siguientes:
+\begin{enumerate}
+\item $s_i$ es !!a{variable}~$\Obj v_j$, o
+\item $s_i$ es !!a{constant}~$\Obj c_j$, o
+\item $s_i$ se construye a partir de $n$ términos $t_1$, \dots, $t_n$ que
+  aparecen antes de la posición~$i$, mediante un !!{function} de $n$ lugares~$\Obj
+  f^n_j$.
+\end{enumerate}
+Para mostrar que la relación correspondiente entre números de G\"odel es
+recursiva primitiva, debemos expresar esta condición de manera recursiva
+primitiva, es decir, mediante funciones y relaciones recursivas primitivas y
+cuantificación acotada.
+
+Supongamos que $y$ es el número que codifica la secuencia $s_0$, \dots,
+$s_{k-1}$, es decir, $y = \tuple{\Gn{s_0}, \dots, \Gn{s_{k-1}}}$. Codifica una
+secuencia de formación para el término con número de G\"odel~$x$ si y solo si,
+para todo $i < k$:
+\begin{enumerate}
+\item $\fn{Var}((y)_i)$, o
+\item $\fn{Const}((y)_i)$, o
+\item existen $n$, $j$ y un número~$z = \tuple{z_1, \dots, z_n}$ tales que cada
+  $z_l$ es igual a algún $(y)_{i'}$ para $i' < i$ y
+\[
+(y)_i = \Gn{\Obj f^n_j(} \concat \fn{flatten}(z) \concat \Gn{)},
+\]
+\end{enumerate}
+y, además, $(y)_{k-1} = x$. (La función $\fn{flatten}(z)$ transforma la
+secuencia $\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ en $\Gn{t_1, \dots, t_n}$ y es
+recursiva primitiva).
+
+Los índices $j$, $n$, los números de G\"odel $z_l$ de los términos $t_l$ y el
+código~$z$ de la secuencia~$\tuple{z_1, \dots, z_n}$ de (3) son todos menores
+que~$y$. Podemos sustituir el $k$ anterior por $\len{y}$. Por tanto, podemos
+expresar ``$y$ es el código de una secuencia de formación del término con
+número de G\"odel~$x$'' de una manera que muestra que esta relación es
+recursiva primitiva.
+
+Ahora solo debemos convencernos de que existe una cota recursiva primitiva
+para~$y$. Pero, si $x$ es el número de G\"odel de un término, debe tener una
+secuencia de formación con a lo sumo $\len{x}$ términos: basta tomar los
+subtérminos de~$s$ en un orden compatible con su formación. Cada uno comienza
+en alguna posición de~$s$, y dos subtérminos distintos no pueden comenzar en
+la misma posición. El número de G\"odel de
+cada subtérmino de~$s$ es, por supuesto, $\le x$. Por consiguiente, siempre
+existe una secuencia de formación con código $\le p_{k-1}^{k(x+1)}$, donde
+$k=\len{x}$.
+
+Para $\fn{ClTerm}$, basta omitir la cláusula de las !!{variable}s.
+\end{proof}
+
+\begin{prob}
+Muestre que la función $\fn{flatten}(z)$, que transforma la secuencia
+$\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ en $\Gn{t_1, \dots, t_n}$, es recursiva
+primitiva.
+\end{prob}
+
+\begin{prop}\ollabel{prop:num-primrec}
+  La función $\fn{num}(n) = \Gn{\num{n}}$ es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Definimos $\fn{num}(n)$ por recursión primitiva:
+  \begin{align*}
+    \fn{num}(0) & = \Gn{\Obj 0}\\
+    \fn{num}(n+1) & = \Gn{\prime(} \concat \fn{num}(n) \concat \Gn{)}.
+  \end{align*}
+\end{proof}
+
+\end{document}

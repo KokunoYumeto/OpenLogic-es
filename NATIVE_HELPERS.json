@@ -1,0 +1,246 @@
+{
+  "language": "es",
+  "bindings": [
+    {
+      "helper": "stageshier",
+      "english": "Stages-are-key",
+      "translation": "Las etapas son fundamentales",
+      "macro_body": "\\emph{Las etapas son fundamentales}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/story.tex",
+        "sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7",
+        "line": 13,
+        "excerpt": "\\item[] \\stageshier. Todo conjunto se forma en alguna etapa.\n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/z/story.tex",
+        "origin_sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); foundational role in the displayed account of set formation",
+        "native_label": "Las etapas son fundamentales"
+      },
+      "mapping": "The same \\stageshier control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesord",
+      "english": "Stages-are-ordered",
+      "translation": "Las etapas están ordenadas",
+      "macro_body": "\\emph{Las etapas están ordenadas}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/story.tex",
+        "sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7",
+        "line": 14,
+        "excerpt": "\\item[] \\stagesord. Las etapas están ordenadas: algunas vienen \\emph{antes} que\notras.\\footnote{En realidad supondremos ---tácitamente--- que las etapas\nestán \\emph{bien ordenadas}. En \\olref[ordinals][]{chap} se explica\nqué significa esto. Se trata de un supuesto sustancial. De hecho,\nmediante una técnica muy ingeniosa debida a \\citet{Scott1974}, este\nsupuesto puede \\emph{evitarse} y luego \\emph{derivarse}. (Esto\nexplicará también por qué debemos pensar que hay una etapa inicial.) No podemos desarrollar aquí esta cuestión; para más detalles, véase \\citet{ButtonLT1}.} \n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/z/story.tex",
+        "origin_sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); ordered, with the displayed before/after relation",
+        "native_label": "Las etapas están ordenadas"
+      },
+      "mapping": "The same \\stagesord control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesacc",
+      "english": "Stages-accumulate",
+      "translation": "Las etapas acumulan",
+      "macro_body": "\\emph{Las etapas acumulan}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/story.tex",
+        "sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7",
+        "line": 21,
+        "excerpt": "\\item[] \\stagesacc. Para cualquier etapa $S$ y para cualesquiera conjuntos que se hayan\nformado \\emph{antes} de la etapa~$S$, en la etapa~$S$ se forma un conjunto cuyos\nmiembros son exactamente esos conjuntos. No se forma nada más en la etapa~$S$.\n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/z/story.tex",
+        "origin_sha256": "1109cdfe14aa908281d33e8ad40b5f6bb47808481677b5f5104f52508cd6a2c7"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); accumulation of the displayed collections of earlier sets",
+        "native_label": "Las etapas acumulan"
+      },
+      "mapping": "The same \\stagesacc control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagessucc",
+      "english": "Stages-keep-going",
+      "translation": "Las etapas continúan",
+      "macro_body": "\\emph{Las etapas continúan}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/pairs.tex",
+        "sha256": "fee10c1d10d6e7ed62cb0c3916b457c0078dcb17da847eaf5aab74ab7e0168c8",
+        "line": 21,
+        "excerpt": "\\item[] \\stagessucc. No hay una última etapa.\n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/z/pairs.tex",
+        "origin_sha256": "fee10c1d10d6e7ed62cb0c3916b457c0078dcb17da847eaf5aab74ab7e0168c8"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); continuation, expressed by the source as absence of a last stage",
+        "native_label": "Las etapas continúan"
+      },
+      "mapping": "The same \\stagessucc control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesinf",
+      "english": "Stages-hit-infinity",
+      "translation": "Las etapas alcanzan el infinito",
+      "macro_body": "\\emph{Las etapas alcanzan el infinito}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/infinity-again.tex",
+        "sha256": "3b915ad4e1b53287f209716c63bc2614efd049bf8b85b3f76996e3b90f32c4d3",
+        "line": 112,
+        "excerpt": "\\item[] \\stagesinf. Hay una etapa infinita. Es decir, hay una etapa que (a) no es la primera y que (b) tiene algunas etapas anteriores, pero que (c) no tiene predecesora inmediata.\n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/z/infinity-again.tex",
+        "origin_sha256": "3b915ad4e1b53287f209716c63bc2614efd049bf8b85b3f76996e3b90f32c4d3"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); reaching infinity, with the displayed definition of an infinite stage",
+        "native_label": "Las etapas alcanzan el infinito"
+      },
+      "mapping": "The same \\stagesinf control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "limofsize",
+      "english": "Limitation-of-size",
+      "translation": "Limitación de tamaño",
+      "macro_body": "\\emph{Limitación de tamaño}",
+      "status": "exact_native_section_title",
+      "source": {
+        "path": "content/set-theory/replacement/limofsize.tex",
+        "sha256": "4684040bfe15ab4e11160d827814960c0cf3d9bd7ca9a83dcaea6f91339a8702",
+        "line": 6,
+        "excerpt": "\\olsection{Limitación de tamaño}",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/replacement/limofsize.tex",
+        "origin_sha256": "4684040bfe15ab4e11160d827814960c0cf3d9bd7ca9a83dcaea6f91339a8702"
+      },
+      "definition": {
+        "path": "content/set-theory/replacement/limofsize.tex",
+        "sha256": "4684040bfe15ab4e11160d827814960c0cf3d9bd7ca9a83dcaea6f91339a8702",
+        "line": 6,
+        "excerpt": "\\olsection{Limitación de tamaño}",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/replacement/limofsize.tex",
+        "origin_sha256": "4684040bfe15ab4e11160d827814960c0cf3d9bd7ca9a83dcaea6f91339a8702"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "size; limitation; exact native section heading",
+        "native_label": "Limitación de tamaño"
+      },
+      "mapping": "The same \\limofsize control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesinex",
+      "english": "Stages-are-inexhaustible",
+      "translation": "Las etapas son inagotables",
+      "macro_body": "\\emph{Las etapas son inagotables}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/replacement/absinf.tex",
+        "sha256": "4399659f7e3e7c207a70d08ab2190505b7710e8f35da4dab21bec5398df5d509",
+        "line": 22,
+        "excerpt": "\\item[] \\stagesinex. Hay una cantidad absolutamente infinita de etapas; la\n\tjerarquía es tan alta como le es posible ser.\n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/replacement/absinf.tex",
+        "origin_sha256": "4399659f7e3e7c207a70d08ab2190505b7710e8f35da4dab21bec5398df5d509"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); inexhaustibility, retaining the source statement about absolute infinity",
+        "native_label": "Las etapas son inagotables"
+      },
+      "mapping": "The same \\stagesinex control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagescofin",
+      "english": "Stages-are-super-cofinal",
+      "translation": "Las etapas superan toda familia de etapas indexada por un conjunto",
+      "macro_body": "\\emph{Las etapas superan toda familia de etapas indexada por un conjunto}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/replacement/absinf.tex",
+        "sha256": "4399659f7e3e7c207a70d08ab2190505b7710e8f35da4dab21bec5398df5d509",
+        "line": 71,
+        "excerpt": "\\item[] \\stagescofin. Si $A$ es un conjunto y $\\tau(x)$ es una etapa para\n\ttodo $x \\in A$, entonces existe una etapa posterior a cada $\\tau(x)$ para\n\t$x \\in A$.\n",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/set-theory/replacement/absinf.tex",
+        "origin_sha256": "4399659f7e3e7c207a70d08ab2190505b7710e8f35da4dab21bec5398df5d509"
+      },
+      "components": {
+        "stage_noun": "etapa",
+        "source_phrase_components": "stage(s); beyond every family of stages indexed by a set, retaining the exact displayed A/tau(x) statement",
+        "native_label": "Las etapas superan toda familia de etapas indexada por un conjunto"
+      },
+      "mapping": "The same \\stagescofin control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "indcase*",
+      "english": "is atomic",
+      "translation": "$#3$ es atómica: ",
+      "status": "exact_source_phrase_parameterized",
+      "source": {
+        "path": "content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex",
+        "sha256": "a49ba6552593a5fa8244f50cfb7313c6dc2c7f51c30a103561af349937ec492a",
+        "line": 18,
+        "excerpt": "\\indcase*{!A}{$!A$ es atómica}",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/first-order-logic/syntax-and-semantics/free-vars-sentences.tex",
+        "origin_sha256": "a49ba6552593a5fa8244f50cfb7313c6dc2c7f51c30a103561af349937ec492a"
+      },
+      "components": "The one exact !A occurrence in the supplied unused atomic-case argument maps to #3. All other phrase characters are retained; colon and space match the inherited interface."
+    },
+    {
+      "helper": "indcase!",
+      "english": "exercise.",
+      "translation": "problema.",
+      "status": "native_reference_name_with_punctuation",
+      "source": {
+        "path": "open-logic-reference-ui.sty",
+        "sha256": "db5c85c69fc6816141d12fb07148683cd23b9437249fc140c7c6e2e35baa1365",
+        "line": 1,
+        "excerpt": "",
+        "origin": "new",
+        "origin_sha256": null
+      },
+      "components": "Exact native lowercase prob reference name problema plus punctuation .. The original #2 boolean selects it and #5 remains the ordinary body."
+    },
+    {
+      "helper": "equation",
+      "english": "equation",
+      "translation": "ecuación",
+      "forms": {
+        "singular": "ecuación",
+        "plural": "ecuaciones",
+        "capital_singular": "Ecuación",
+        "capital_plural": "Ecuaciones"
+      },
+      "status": "attested_noun_with_editorial_reference_forms",
+      "source": {
+        "path": "content/methods/proofs/using-definitions.tex",
+        "sha256": "4c80aa089cfad211db2ec68a015c6d462670e095cf8fd130e46f61b11f7e0914",
+        "line": 33,
+        "excerpt": "para conjuntos en esa ecuación. Se define que dos conjuntos son idénticos",
+        "origin": "es/source_tree/editions/open-logic-es/locale/es/content/methods/proofs/using-definitions.tex",
+        "origin_sha256": "4c80aa089cfad211db2ec68a015c6d462670e095cf8fd130e46f61b11f7e0914"
+      },
+      "components": "ecuación; plural ecuaciones with written stress adjustment",
+      "mapping": "Only cleveref equation name strings change. Existing equation labels, equation counter values and reference targets retain their exact bytes."
+    }
+  ],
+  "indcase_signature": "s t{!} m m +m",
+  "content_files": 722,
+  "content_hash_mapping_identity": true,
+  "content_manifest_sha256": "53a67fd61a4c60a25b928fa2e2ebe0aace46ce9bd5c8cbeed03d96ce873b5cc0",
+  "scope": "Configuration-only bindings. Native labels are preserved where supplied. Newly authored labels are identified individually and map to the exact same displayed source principle and macro. No assertion about a different theorem or about unexecuted native rendering is made.",
+  "validation": "Pending native fixture execution; this report records construction and exact source evidence."
+}

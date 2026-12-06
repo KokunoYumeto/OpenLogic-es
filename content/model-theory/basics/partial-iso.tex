@@ -1,0 +1,229 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: partial-iso
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{pis}
+\section{Isomorfismos parciales}
+
+\begin{defn}
+  Dadas dos !!{structure}s $\Struct{M}$ y $\Struct{N}$, un
+  \emph{isomorfismo parcial} de $\Struct{M}$ en $\Struct{N}$ es una función
+  parcial finita $p$ que toma argumentos de $\Domain M$ y devuelve valores
+  de $\Domain N$, y que satisface en su dominio las condiciones de
+  isomorfismo de \olref[iso]{defn:isomorphism}:
+  \begin{enumerate}
+  \item $p$ es !!{injective};
+  \item para todo !!{constant}~$c$: si $p(\Assign{c}{M})$ está definida,
+    entonces $p(\Assign{c}{M}) = \Assign{c}{N}$;
+  \item para todo !!{predicate} de $n$ lugares $P$: si $a_1$, \dots, $a_n$
+    pertenecen al dominio de $p$, entonces $\langle a_1, \dots, a_n\rangle
+    \in \Assign P M$ si y solo si $\langle p(a_1), \dots, p(a_n) \rangle
+    \in \Assign P N$;
+  \item para todo !!{function} de $n$ lugares $f$: si $a_1$, \dots, $a_n$
+    y $\Assign f M (a_1, \dots,a_n)$ pertenecen al dominio de $p$, entonces $p(\Assign f M (a_1, \dots,a_n))
+    = \Assign f N (p(a_1), \dots, p(a_n))$.
+  \end{enumerate}
+  Que $p$ sea finita significa que $\dom{p}$ es finito.
+\end{defn}
+
+Obsérvese que la función vacía~$\emptyset$ siempre es un isomorfismo parcial
+entre dos !!{structure}s cualesquiera.
+
+\begin{defn}\ollabel{defn:partialisom}
+  Dos !!{structure}s $\Struct{M}$ y $\Struct{N}$ son
+  \emph{parcialmente isomorfas}, lo que se escribe $\Struct{M} \iso[p]
+  \Struct{N}$, si y solo si existe un conjunto no vacío $I$ de isomorfismos
+  parciales entre $\Struct{M}$ y $\Struct{N}$ que satisface la propiedad de
+  \emph{ida y vuelta}:
+  \begin{enumerate}
+  \item (\emph{Ida}) Para todo $p \in I$ y todo $a \in \Domain M$ existe
+    $q \in I$ tal que $p \subseteq q$ y $a$ pertenece al dominio de $q$;
+  \item (\emph{Vuelta}) Para todo $p \in I$ y todo $b \in \Domain N$ existe
+    $q \in I$ tal que $p \subseteq q$ y $b$ pertenece a la imagen de $q$.
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:p-isom1}
+  Si $\Struct{M} \iso[p] \Struct{N}$ y $\Struct{M}$ y $\Struct{N}$ son
+  !!{enumerable}s, entonces $\Struct{M} \iso \Struct{N}$.
+\end{thm}
+
+\begin{proof}
+  Como $\Struct{M}$ y $\Struct{N}$ son !!{enumerable}s, sean $\Domain{M} =
+  \{a_0, a_1, \ldots \}$ y $\Domain{N} = \{b_0, b_1, \ldots \}$. A partir
+  de un $p_0 \in I$ arbitrario, definimos una secuencia creciente de
+  isomorfismos parciales $p_0 \subseteq p_1 \subseteq p_2 \subseteq
+  \cdots$ del modo siguiente:
+  \begin{enumerate}
+  \item si $n+1$ es impar, digamos $n = 2r$, utilizamos la propiedad de ida
+    para encontrar un $p_{n+1} \in I$ tal que $p_n \subseteq p_{n+1}$ y
+    $a_r$ pertenezca al dominio de $p_{n+1}$;
+  \item si $n+1$ es par, digamos $n+1 =2r$, utilizamos la propiedad de
+    vuelta para encontrar un $p_{n+1} \in I$ tal que $p_n \subseteq
+    p_{n+1}$ y $b_{r-1}$ pertenezca a la imagen de $p_{n+1}$.
+  \end{enumerate}
+Si definimos ahora
+\[
+p = \bigcup_{n\ge 0} p_n,
+\]
+tenemos que $p$ es un isomorfismo entre $\Struct{M}$ y $\Struct{N}$.
+\end{proof}
+
+\begin{prob}
+  Demuestre en detalle que $p$, tal como se define en
+  \olref[mod][bas][pis]{thm:p-isom1}, es efectivamente un isomorfismo.
+\end{prob}
+
+\begin{thm}\ollabel{thm:p-isom2}
+  Supongamos que $\Struct{M}$ y $\Struct{N}$ son !!{structure}s para un
+  !!{language} puramente relacional (!!a{language} que contiene únicamente
+  !!{predicate}s, sin !!{function}s ni símbolos de constante). Entonces, si
+  $\Struct{M} \iso[p] \Struct{N}$, también $\Struct{M} \elemequiv
+  \Struct{N}$.
+\end{thm}
+
+\begin{proof}
+  Mediante inducción sobre las !!{formula}s se muestra que, si $a_1$,
+  \dots, $a_n$ y $b_1$, \dots, $b_n$ son tales que existe un isomorfismo
+  parcial $p\in I$, donde $I$ es una familia como en
+  \olref{defn:partialisom}, que aplica cada $a_i$ a $b_i$, y $s_1(x_i) =a_i$ y
+  $s_2(x_i) =b_i$ (para $i =1$, \dots,~$n$), y todas las variables libres
+  de $!A$ están entre $x_1$, \dots, $x_n$, entonces
+  $\Sat{M}{!A}[s_1]$ si y solo si $\Sat{N}{!A}[s_2]$. El caso $n=0$
+  proporciona $\Struct{M} \elemequiv \Struct{N}$.
+\end{proof}
+
+\begin{rem}
+Si hay !!{function}s, el resultado anterior sigue siendo verdadero, pero
+hay que considerar el isomorfismo inducido por $p$ entre la
+sub!!{structure} de $\Struct{M}$ generada por $a_1$, \dots, $a_n$ y la
+sub!!{structure} de $\Struct{N}$ generada por $b_1$, \dots, $b_n$.
+\end{rem}
+
+El resultado anterior puede «descomponerse» en etapas estableciendo una
+conexión entre el número de cuantificadores anidados en !!a{formula} y el
+número de veces que pueden extenderse los isomorfismos parciales
+pertinentes.
+
+\begin{defn}
+  Para toda !!{formula}~$!A$, el \emph{rango de cuantificadores} de $!A$,
+  denotado por $\QuantRank{!A} \in \Nat$, se define recursivamente como el
+  mayor número de cuantificadores anidados en $!A$. Dos !!{structure}s
+  $\Struct{M}$ y $\Struct{N}$ son \emph{$n$-equivalentes}, lo que se escribe
+  $\Struct{M} \elemequiv[n] \Struct{N}$, si coinciden en todas las oraciones
+  cuyo rango de cuantificadores es menor o igual que~$n$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:qr-finite}
+  Sea $\Lang{L}$ un !!{language} finito sin símbolos de función, es decir, un
+  !!{language} que contiene una cantidad finita de !!{predicate}s y
+  !!{constant}s, y ningún !!{function}. Entonces, para cada $n \in \Nat$,
+  solo hay una cantidad finita de !!{sentence}s de primer orden del
+  !!{language} $\Lang{L}$ cuyo rango de cuantificadores no supera $n$,
+  salvo equivalencia lógica.
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre $n$, para !!{formula}s cuyas variables libres
+  pertenecen a un conjunto finito fijo de variables.
+\end{proof}
+
+\begin{defn}
+  Dada !!a{structure}~$\Struct{M}$, sea $\Domain M^{<\omega}$ el conjunto de
+  todas las secuencias finitas sobre $\Domain{M}$. Usamos $\mathbf{a},
+  \mathbf{b}, \mathbf{c}, \ldots$ para representar secuencias finitas de
+  elementos. Si $\mathbf{a} \in \Domain{M}^{<\omega}$ y $a \in \Domain{M}$,
+  entonces $\mathbf{a}a$ representa la \emph{concatenación} de $\mathbf{a}$
+  con $a$.
+\end{defn}
+
+\begin{defn}
+  Dadas unas !!{structure}s $\Struct{M}$ y $\Struct{N}$, definimos las
+  relaciones $I_n \subseteq \Domain M^{<\omega} \times \Domain N^{<\omega}$
+  entre secuencias de igual longitud, por recursión sobre $n$ del modo
+  siguiente:
+   \begin{enumerate}
+   \item $I_0(\mathbf{a},\mathbf{b})$ si y solo si $\mathbf{a}$ y
+     $\mathbf{b}$ satisfacen las mismas !!{formula}s atómicas en
+     $\Struct{M}$ y $\Struct{N}$; es decir, si $s_1(x_i) = a_i$ y
+     $s_2(x_i) = b_i$, y $!A$ es atómica y todas sus !!{variable}s están
+     entre $x_1$, \dots,~$x_k$, donde $k$ es la longitud de
+     $\mathbf{a}$ y $\mathbf{b}$, entonces $\Sat{M}{!A}[s_1]$ si y solo
+     si~$\Sat{N}{!A}[s_2]$.
+   \item $I_{n+1} (\mathbf{a},\mathbf{b})$ si y solo si para todo
+     $a\in \Domain M$ existe un $b\in \Domain N$ tal que $I_n
+     (\mathbf{a}a,\mathbf{b}b)$, y viceversa.
+   \end{enumerate}
+\end{defn}
+
+
+\begin{defn}
+  Escribimos $\Struct{M} \approx_n \Struct{N}$ si
+  $I_n(\emptyseq,\emptyseq)$ se cumple en $\Struct{M}$ y $\Struct{N}$
+  (donde $\emptyseq$ es la secuencia vacía).
+\end{defn}
+
+\begin{thm}\ollabel{thm:b-n-f}
+  Sea $\Lang{L}$ un !!{language} puramente relacional. Entonces $I_n
+  (\mathbf{a},\mathbf{b})$ implica que, para todo $!A$ cuyas variables
+  libres estén entre $x_1$, \dots, $x_k$, donde $k$ es la longitud de las
+  secuencias, y tal que $\QuantRank{!A} \le n$, tenemos $\Sat{M}{!A}[\mathbf{a}]$ si y solo si
+  $\Sat{N}{!A}[\mathbf{b}]$ (donde, de nuevo, $\mathbf{a}$ satisface $!A$ si
+  cualquier $s$ tal que $s(x_i) = a_i$ satisface $!A$). Además, si
+  $\Lang{L}$ es finito, el recíproco también se cumple.
+\end{thm}
+
+\begin{proof}
+  La demostración de que $I_n(\mathbf{a},\mathbf{b})$ implica que
+  $\mathbf{a}$ y $\mathbf{b}$ satisfacen las mismas !!{formula}s de rango de
+  cuantificadores no superior a $n$ es una inducción sencilla sobre $!A$.
+  Para el recíproco procedemos por inducción sobre $n$, utilizando
+  \olref{prop:qr-finite}, que garantiza que, para cada $n$, hay a lo sumo una
+  cantidad finita de !!{formula}s no equivalentes de ese rango de
+  cuantificadores y con variables libres en un conjunto finito fijo.
+
+  Para $n=0$, la hipótesis de que $\mathbf{a}$ y $\mathbf{b}$ satisfacen las
+  mismas !!{formula}s sin cuantificadores implica que satisfacen las mismas
+  fórmulas atómicas, de modo que $I_0(\mathbf{a},\mathbf{b})$.
+
+  Para el caso $n+1$, supongamos que $\mathbf{a}$ y $\mathbf{b}$ satisfacen
+  las mismas !!{formula}s de rango de cuantificadores no superior a $n+1$;
+  para mostrar que $I_{n+1}(\mathbf{a},\mathbf{b})$, basta probar la
+  condición de ida y su análoga de vuelta. Para la primera, mostramos que, para
+  cada $a \in \Domain M$, existe un $b \in \Domain N$ tal que
+  $I_n(\mathbf{a}a,\mathbf{b}b)$, y, por la hipótesis de inducción, basta a
+  su vez mostrar que para cada $a \in \Domain M$ existe un $b \in \Domain N$
+  tal que $\mathbf{a}a$ y $\mathbf{b}b$ satisfacen las mismas !!{formula}s
+  de rango de cuantificadores no superior a $n$.
+
+  Dado $a \in \Domain M$, sea $!T^a_n$ el conjunto de !!{formula}s
+  $!B(x,\mathbf{y})$ de rango no superior a $n$ que $\mathbf{a}a$ satisface
+  en $\Struct{M}$, con variables libres entre $x$ y las de $\mathbf{y}$.
+  Por \olref{prop:qr-finite}, este conjunto es finito salvo equivalencia
+  lógica. Elegimos un representante de cada clase y llamamos también
+  $!T^a_n$ a la conjunción finita de esos representantes, que es una
+  única !!{formula} de primer orden. Se sigue que $\mathbf{a}$ satisface
+  $\lexists[x][!T^a_n(x,\mathbf{y})]$, cuyo rango de cuantificadores no
+  supera $n+1$. Por hipótesis, $\mathbf{b}$ satisface la misma !!{formula}
+  en $\Struct{N}$, de modo que existe un $b \in \Domain N$ tal que
+  $\mathbf{b}b$ satisface $!T^a_n$; en particular, $\mathbf{b}b$ satisface
+  las mismas !!{formula}s de rango de cuantificadores no superior a $n$ que
+  $\mathbf{a}a$. Análogamente, se muestra que para todo $b \in \Domain N$
+  existe un $a\in \Domain M$ tal que $\mathbf{a}a$ y $\mathbf{b}b$
+  satisfacen las mismas !!{formula}s de rango de cuantificadores no superior
+  a $n$, lo que completa la demostración.
+\end{proof}
+
+\begin{cor}\ollabel{cor:b-n-f}
+  Si $\Struct{M}$ y $\Struct{N}$ son !!{structure}s puramente relacionales
+  en un !!{language} finito, entonces $\Struct{M} \approx_n\Struct{N}$ si y
+  solo si $\Struct{M} \elemequiv[n] \Struct{N}$. En particular,
+  $\Struct{M} \elemequiv \Struct{N}$ si y solo si, para cada $n$,
+  $\Struct{M} \approx_n \Struct{N}$.
+\end{cor}
+
+\end{document}

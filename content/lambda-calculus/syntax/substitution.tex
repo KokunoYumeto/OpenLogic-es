@@ -1,0 +1,179 @@
+% Parte: lambda-calculus
+% Capítulo: syntax
+% Sección: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{sub}
+\olsection{Sustitución}
+
+\begin{explain}
+Las variables libres son referencias a variables del entorno, por lo que tiene
+sentido usar efectivamente un valor específico en lugar de una variable libre.
+Por ejemplo, podríamos querer reemplazar $f$ en $\lambd[x][f x]$ por un
+término específico, como la función identidad $\lambd[y][y]$. El resultado
+es $\lambd[x][(\lambd[y][y]) x]$. El proceso de reemplazar variables libres
+por términos lambda se denomina sustitución.
+\end{explain}
+
+\begin{defn}[Sustitución] \ollabel{defn:substitution}
+  La \emph{sustitución} de una variable $x$ por un término $N$ en un término
+  $M$, $\Subst{M}{N}{x}$, se define inductivamente mediante:
+  \begin{enumerate}
+    \item $\Subst{x}{N}{x} = N$. \ollabel{defn:substitution-1} 
+    \item $\Subst{y}{N}{x}  = y$ si $x \neq y$. \ollabel{defn:substitution-2} 
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
+      \ollabel{def:substitution-3}
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$,
+      si $x \neq y$ e $y \notin \FV{N}$; en caso contrario, no está definida.
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+En \olref{defn:substitution}\olref{defn:substitution-4}, exigimos $x
+\neq y$ porque no queremos reemplazar las apariciones \emph{ligadas} de la
+variable~$x$ en~$M$ por~$N$. Por ejemplo, si calculamos la
+sustitución $\Subst{\lambd[x][x]}{y}{x}$, la definición anterior la deja
+sin definir. Intuitivamente, el resultado que se busca no es
+$\lambd[x][y]$, sino el término original $\lambd[x][x]$.
+
+Al sustituir $x$ por~$N$ en $\lambd[y][P]$, también exigimos que
+$y \notin \FV{N}$. Por ejemplo, no podemos sustituir $x$ por $y$ en
+$\lambd[y][x]$, es decir, $\Subst{\lambd[y][x]}{y}{x}$, porque el
+resultado sería $\lambd[y][y]$, un término que representa la función que
+acepta un argumento y lo devuelve directamente. Sin embargo, el término
+$\lambd[y][x]$ representa una función que siempre devuelve el término~$x$
+(o aquello a lo que $x$ haga referencia). Por tanto, el resultado que en
+realidad queremos es una función que acepte un argumento, lo descarte y
+devuelva la variable de entorno~$y$. Para hacerlo correctamente, primero
+tendríamos que ``renombrar'' la variable ligada~$y$.
+\end{explain}
+
+\begin{prob}
+  ¿Cuál es el resultado de las siguientes sustituciones?
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  Si $x \notin \FV{M}$, entonces $\FV{\Subst{M}{N}{x}} = \FV{M}$, siempre
+  que el miembro izquierdo esté definido.
+\end{thm}
+
+\begin{proof}
+  Por inducción sobre la formación de $M$.
+  \begin{enumerate}
+  \item $M$ es una variable: ejercicio.
+  \item $M$ es de la forma $(PQ)$: ejercicio.
+  \item $M$ es de la forma $\lambd[y][P]$ y, dado que
+    $\Subst{\lambd[y][P]}{N}{x}$ está definida, debe ser
+    $\lambd[y][\Subst{P}{N}{x}]$. Entonces $\Subst{P}{N}{x}$ debe estar
+    definida; además, $x \neq y$ y $x \notin \FV{P}$. Por tanto:
+    \begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{por \olref{defn:substitution-4}}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{por \olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
+      & = \FV{P} \setminus \{y\} && \text{por la hipótesis de inducción} \\
+      & = \FV{\lambd[y][P]} && \text{por \olref[fv]{def:fv}\olref[fv]{def:fv2}}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][syn][sub]{thm:notinfv}.
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  Si $x \in \FV{M}$, entonces $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  \{x\}) \cup \FV{N}$, siempre que el miembro izquierdo esté definido.
+\end{thm}
+
+\begin{proof}
+  Por inducción sobre la formación de $M$.
+  \begin{enumerate}
+  \item $M$ es una variable: ejercicio.
+  \item $M$ es de la forma $PQ$: como $\Subst{(PQ)}{N}{x}$ está definida,
+    debe ser $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$, con ambas sustituciones
+    definidas. Además, como $x \in \FV{PQ}$, se tiene $x \in \FV{P}$ o
+    $x \in \FV{Q}$, o ambas cosas. El resto queda como ejercicio.
+  \item $M$ es de la forma $\lambd[y][P]$. Como
+    $\Subst{\lambd[y][P]}{N}{x}$ está definida, debe ser
+    $\lambd[y][\Subst{P}{N}{x}]$, con $\Subst{P}{N}{x}$
+    definida, $x \neq y$ e $y \notin \FV{N}$; además, como $x \in
+    \FV{\lambd[y][P]}$, también se tiene $x \in \FV{P}$. Ahora:
+    \begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} = \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
+       && \text{por la hipótesis de inducción} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && y \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][syn][sub]{thm:infv}.
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  $x \notin \FV{\Subst{M}{N}{x}}$, siempre que el miembro derecho esté
+  definido y $x \notin \FV{N}$.
+\end{thm}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[lam][syn][sub]{thm:clr}.
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  Si $\Subst{M}{y}{x}$ está definida e $y \notin \FV{M}$, entonces
+  $\Subst{\Subst{M}{y}{x}}{x}{y} = M$.
+\end{thm}
+
+\begin{proof}
+  Por inducción sobre la formación de $M$.
+  \begin{enumerate}
+  \item $M$ es una variable $z$: ejercicio.
+  \item $M$ es de la forma $(PQ)$. Entonces:
+    \begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{ por la hipótesis de inducción}
+    \end{align*}
+  \item $M$ es de la forma $\lambd[z][N]$. Como
+    $\Subst{\lambd[z][N]}{y}{x}$ está definida, sabemos
+    que $z \neq x$ y $z \neq y$. Por tanto:
+    \begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{ por la hipótesis de inducción} 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][syn][sub]{thm:inv}.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,293 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: normalization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{nor}
+
+\olsection{Normalización}
+
+En esta sección se demuestra que, mediante cierto orden de reducción, toda
+deducción puede reducirse a una deducción normal. Esto se denomina
+\emph{propiedad de normalización}. Se utilizará la correspondencia entre
+proposiciones y tipos: se demuestra que todo término de demostración bien tipado puede
+reducirse a una forma normal; de ello se sigue la normalización de las
+!!{derivation}s de deducción natural.
+
+Primero se definen algunas funciones que miden la complejidad de los términos.
+La \emph{longitud}~$\len{!A}$ de !!a{formula} se define mediante
+\begin{align*}
+  \len{p} &= 0\\
+  \len{\lfalse} &= 0\\
+  \len{!A \land !B} &= \len{!A} + \len{!B} + 1\\
+  \len{!A \lor !B} &= \len{!A} + \len{!B} + 1 \\
+  \len{!A \lif !B} &= \len{!A} + \len{!B} + 1.
+\end{align*}
+En los dos lemas siguientes se consideran términos bien tipados,
+sustituciones que evitan la captura y solo redexes beta. La complejidad
+de un redex beta~$M$ se mide mediante su \emph{rango de
+  corte}~$\cutrank{M}$:
+\begin{align*}
+  \cutrank{(\lambd[\typeof{x}{!A}][\typeof{N}{!B}])Q} &=
+  \len{!A} + \len{!B} + 1 \\
+  \cutrank{\ande{i}{\andi{\typeof{M}{!A}}{\typeof{N}{!B}}}} &=
+  \len{!A} + \len{!B} + 1 \\
+  \cutrank{\ore{\ori{i}{!A_{3-i}}{\typeof{M}{!A_i}}}
+    {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+    {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}} &=
+  \len{!A_1} + \len{!A_2} + 1
+\end{align*}
+La complejidad de un término de demostración se mide mediante el redex más
+complejo que contiene, y es $0$ si no contiene ningún redex beta:
+\[
+  \maxrank{M} = \max \bigl(\{0\} \cup \{\cutrank{N} | N \text{ es un subtérmino de } M \text{
+    y es un redex beta}\}\bigr)
+\]
+
+\begin{lem}\ollabel{lem:subst}
+  Si $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ es un redex y $M
+  \not\ident x$, se da uno de los casos siguientes:
+  \begin{enumerate}
+  \item $M$ es a su vez un redex, o
+  \item $M$ es de la forma $\ande{i}{x}$ y $N$ es de la forma
+    $\andi{P_1}{P_2}$
+  \item $M$ es de la forma $\ore{x}{x_1}{P_1}{x_2}{P_2}$ y $N$ es de la
+    forma $\ori{i}{}{Q}$
+  \item $M$ es de la forma $x Q$ y $N$ es de la forma
+    $\lambd[y][P]$
+  \end{enumerate}
+  En el primer caso, $\cutrank{\Subst{M}{N}{x}} = \cutrank{M}$; en los demás,
+  $\cutrank{\Subst{M}{N}{x}} = \len{!A}$.
+\end{lem}
+\begin{proof}
+  Demostración por inducción sobre~$M$.
+  \begin{enumerate}
+  \item Si $M$ es una sola variable $y$ y $y \not\ident x$, entonces
+    $\Subst{y}{N}{x}$ es $y$ y, por tanto, no es un redex.
+  \item Si $M$ es de la forma $\andi{N_1}{N_2}$, $\lambd[x][N]$ o
+    $\ori{i}{!A}{N}$, o si es de la forma $\abort{!B}{P}$, entonces $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$
+    también tiene esa forma y, por tanto, no es un redex.
+  \item Si $M$ es de la forma $\ande{i}{P}$, se consideran dos casos.
+    \begin{enumerate}
+      \item Si $P$ es de la forma $\andi{P_1}{P_2}$, entonces $M \ident
+        \ande{i}{\andi{P_1}{P_2}}$ es un redex y, claramente,
+        \[
+        \Subst{M}{N}{x} \ident
+        \ande{i}{\andi{\Subst{P_1}{N}{x}}{\Subst{P_2}{N}{x}}}
+        \]
+        también es un redex. Los rangos de corte son iguales.
+      \item Si $P$ es una sola variable, debe ser $x$ para que la sustitución
+        sea un redex, y $N$ debe ser de la forma $\andi{P_1}{P_2}$.
+        Considérese ahora
+        \[
+        \Subst{M}{N}{x} \ident \Subst{\ande{i}{x}}{\andi{P_1}{P_2}}{x},
+        \]
+        que es $\ande{i}{\andi{P_1}{P_2}}$. Su rango de corte es $\len{!A}$, la longitud del tipo de la
+        variable sustituida.
+    \end{enumerate}
+  \end{enumerate}
+  Los casos de $\ore{N}{x_1}{N_1}{x_2}{N_2}$ y $P Q$ son semejantes.
+\end{proof}
+
+\begin{lem}
+  Si $M$ se contrae a $M'$ y $\cutrank{M} > \cutrank{N}$ para todo
+  subtérmino propio $N$ de $M$ que sea un redex, entonces $\cutrank{M} >
+  \maxrank{M'}$.
+\end{lem}
+
+\begin{proof}
+  Demostración por casos.
+  \begin{enumerate}
+  \item Si $M$ es de la forma $\ande{i}{\andi{M_1}{M_2}}$, entonces $M'$ es
+    $M_i$; como todo subtérmino de $M_i$ también es un subtérmino propio de
+    $M$, se cumple la afirmación.
+  \item Si $M$ es de la forma
+    $(\lambd[\typeof{x}{!A}][N])\typeof{Q}{!A}$, entonces $M'$ es
+    $\Subst{N}{\typeof{Q}{!A}}{\typeof{x}{!A}}$.  Considérese un redex de
+    $M'$. O bien procede de un redex de $N$ o de una copia de un redex de
+    $Q$, con el mismo rango de corte, menor que $\cutrank{M}$ por hipótesis,
+    o bien es un redex nuevo cuyo rango de corte es
+    igual a $\len{!A}$, que por definición es menor que
+    $\cutrank{(\lambd[x^{!A}][N])Q}$.
+  \item Si $M$ es de la forma
+    \[
+    \ore{\ori{i}{}{\typeof{N}{!A_i}}}
+        {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+        {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}},
+    \]
+    entonces $M' \ident \Subst{N_i}{N}{\typeof{x_i}{!A_i}}$.  Considérese un
+    redex en~$M'$. O bien procede de un redex de $N_i$ o de una copia de
+    un redex de $N$, con el mismo rango de corte, menor que $\cutrank{M}$
+    por hipótesis, o bien es un redex nuevo cuyo rango de corte es igual a $\len{!A_i}$, que por definición es menor que
+    $\cutrank{\ore{\ori{i}{}{\typeof{N}{!A_i}}}
+      {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+      {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{thm}
+  Todos los términos de demostración bien tipados se reducen a una forma
+  normal; todas las !!{derivation}s proposicionales intuicionistas
+  correspondientes se reducen a !!{derivation}s normales.
+\end{thm}
+
+\begin{proof}
+  Para el caso general, convertimos el término bien tipado en una
+  !!{derivation} proposicional de \Log{N2i}, normalizamos esta mediante
+  \olref[pt][nor][thm]{thm:normalization-N2i} y volvemos a asignarle términos
+  de demostración. Cada conversión de la !!{derivation} corresponde a una
+  conversión del término. El término final está en forma normal. La misma
+  correspondencia da la afirmación sobre las !!{derivation}s.
+
+  En el fragmento que solo tiene tipos función y producto puede darse además
+  una demostración directa con los rangos anteriores. Se procede por
+  inducción completa sobre $m=\maxrank{M}$ y, para un $m$ fijo, sobre el
+  número $n$ de redexes de rango~$m$.
+  \begin{enumerate}
+  \item Si $m=0$, $M$ ya está en forma normal respecto de la reducción beta.
+  \item Si $m>0$, se elige un redex $N$ de rango~$m$ que no contenga ningún
+    redex propio de ese rango. Existe porque el término tiene un número
+    finito de subtérminos. Si $N'$ es su reducto, el lema anterior da
+    $\maxrank{N'}<m$. Además, cualquier redex nuevo que aparezca en el
+    contexto que rodea a $N'$ tiene como fórmula de corte el tipo de $N'$,
+    que es una subfórmula propia de la fórmula de corte de~$N$; por tanto,
+    también tiene rango menor que~$m$.
+    \begin{enumerate}
+    \item Si $n=1$, desaparece el único redex de rango~$m$ y disminuye el
+      rango máximo. Se aplica la hipótesis de inducción para~$m$.
+    \item Si $n>1$, disminuye el número de redexes de rango~$m$. Si aún queda
+      alguno, se aplica la hipótesis de inducción para~$n$; si no queda ninguno,
+      se aplica la hipótesis para~$m$.
+    \end{enumerate}
+  \end{enumerate}
+  Esta última inducción no basta para los tipos suma: el tipo del resultado
+  de una eliminación de disyunción no tiene por qué ser una subfórmula de
+  la disyunción eliminada. El argumento general mediante la normalización
+  de \Log{N2i} cubre también los tipos suma y el tipo vacío.
+\end{proof}
+
+En el resto de esta sección, $\redone$ y $\red$ designan la reducción
+beta y su clausura reflexiva y transitiva; «forma normal» significa forma
+normal respecto de esa reducción.
+
+El hecho de que los términos~$\lambd$ tipados se normalicen significa que cada
+uno de ellos \emph{tiene una forma normal}. Si se entiende la $\beta$-reducción
+de términos~$\lambd$ a su forma normal como la ejecución de una computación, y
+la forma normal como el valor de esa computación, esto significa que existe una estrategia de reducción que termina
+y produce un valor para cada término bien tipado.
+Además, la preservación de tipos garantiza que el valor tenga el tipo correcto.
+Por ejemplo, si $N$ tiene tipo $!A \lif !B$ (es decir, es una función que debe
+operar con argumentos de tipo~$!A$ y producir valores de tipo~$!B$) y se aplica
+a un término~$M$ de tipo~$!A$ (la entrada), $(NM)$ se reduce a un término $N'$
+(la salida), y se garantiza que esa salida es de tipo~$!B$.
+
+De hecho, los términos del cálculo~$\lambd$ tipado no solo se reducen a formas
+normales según una manera de aplicar $\beta$-reducciones a subtérminos, sino
+que \emph{cualquier} manera de aplicar $\beta$-reducciones termina finalmente en una forma
+normal. Esta propiedad se denomina \emph{normalización fuerte}. Significa que
+no solo hay una manera de garantizar que una computación acabe por detenerse y
+producir un valor, sino que \emph{cualquier} manera de ejecutar la computación
+produce finalmente un valor.
+
+¿Cómo se sabe que distintas maneras de ejecutar una computación producen el
+\emph{mismo} valor? Hasta ahora solo se sabe (por la preservación de tipos) que
+todos los valores producidos tienen el mismo tipo. El cálculo~$\lambd$ tipado
+tiene otra propiedad importante: considerando los términos salvo
+renombramiento de variables ligadas, es \emph{confluente} o
+\emph{Church-Rosser}. Si $N \red N_1$ y $N \red
+N_2$, existe algún término~$N'$
+tal que $N_1 \red N'$ y $N_2 \red
+N'$. Recuérdese que $N \red N'$ significa
+que $N'$ se obtiene mediante cero o más pasos de reducción $\redone$. Si $N_1$
+está en forma normal, el único término $N'$ tal que $N_1 \red N'$ es el propio
+$N_1$ (mediante cero pasos de reducción $\redone$). Se sigue que, si $N_1$ y
+$N_2$ están ambos en forma normal, entonces $N_1 = N' = N_2$. En otras
+palabras, como $\redone$ es fuertemente normalizante, toda manera de reducir un
+término acaba produciendo una forma normal. Como $\red$ es Church-Rosser,
+cualesquiera dos formas normales son iguales. Por tanto, la computación en el
+cálculo~$\lambd$ tipado siempre termina y el valor (la forma normal) es el
+mismo con independencia de cómo proceda la computación.
+
+Demostrar que una relación es confluente suele ser difícil. Sin embargo, puede
+establecerse fácilmente la siguiente condición más débil:
+
+\begin{prop}[Propiedad débil de Church-Rosser]
+Si $N \redone N_1$ y $N \redone N_2$, existe un término $N'$ tal que
+$N_1 \red N'$ y $N_2 \red N'$.
+\end{prop}
+
+\begin{proof}
+  Los dos términos $N_1$ y $N_2$ se obtienen de $N$ sustituyendo,
+  respectivamente, un redex $M_1$ o $M_2$ por su reducto. Si se trata de la
+  misma aparición, los reductos coinciden. En otro caso, las apariciones
+  son disjuntas o una está contenida en la otra: no pueden solaparse
+  parcialmente.
+
+  En el caso disjunto, escribimos $N(M_1,M_2)$ para el término con ambas
+  apariciones señaladas. Las dos reducciones producen $N(M_1',M_2)$ y
+  $N(M_1,M_2')$, y ambos términos se reducen a $N(M_1',M_2')$.
+
+  Para el caso anidado, supóngase que $M_2$ está propiamente contenido
+  en~$M_1$; el otro orden es simétrico. Si
+  $M_1 \ident \proj{1}{\pair{O_1}{O_2}}$, su reducto es $O_1$.
+  Si $M_2$ está en $O_1$ y lo transforma en $O_1'$, reducir primero el
+  redex exterior y después el interior produce $O_1'$. Reducir primero
+  el interior produce $\proj{1}{\pair{O_1'}{O_2}}$, que también se reduce
+  a~$O_1'$. Si $M_2$ está en $O_2$, la reducción exterior elimina esa
+  aparición y ambos caminos llegan a $O_1$. La segunda proyección es
+  análoga.
+
+  Si $M_1 \ident (\lambd[x][P]Q)$, una reducción interior en $P$ hasta
+  $P'$ conmuta con la sustitución: ambos caminos llegan a
+  $\Subst{P'}{Q}{x}$. Si la reducción interior está en $Q$ y produce $Q'$,
+  después de contraer el redex exterior se reducen todas las copias de
+  esa aparición que la sustitución haya introducido; ambos caminos
+  llegan a $\Subst{P}{Q'}{x}$. Si no se introduce ninguna copia, los
+  reductos ya coinciden.
+
+  Para un redex de eliminación de suma, una reducción interior en la
+  rama elegida conmuta con la sustitución del argumento de la inyección;
+  una reducción en ese argumento se reproduce en todas sus copias, y una
+  reducción en la rama descartada desaparece. Son los mismos casos de
+  sustitución y descarte anteriores. Todas las sustituciones evitan la
+  captura, y los términos se consideran salvo renombramiento de variables
+  ligadas. Estos casos cubren las formas de redex beta.
+\end{proof}
+
+\begin{lem}[Lema de Newman]
+Si $\redone$ es fuertemente normalizante y tiene la propiedad débil de
+Church-Rosser, su clausura $\red$ es confluente.
+\end{lem}
+
+\begin{proof}
+  Como $\redone$ es fuertemente normalizante, toda secuencia de reducción produce
+  una forma normal. Las formas normales son únicas si y solo si $\red$ es
+  confluente. Supóngase, pues, que algún término $N$ tiene dos formas normales
+  distintas $N'$ y $N''$, resultado de las secuencias de reducción
+  \begin{align*}
+  N & = N_1' \redone N_2' \redone \dots \redone N_k' = N' \text{ y}\\
+  N & = N_1'' \redone N_2'' \redone \dots \redone N_l'' = N''
+  \end{align*}
+  (La secuencia de reducción debe tener longitud $>0$, pues, de lo contrario,
+  $N$ ya estaría en forma normal.)
+
+  Los primeros reductos son $N_2'$ y $N_2''$, ya que
+  $N_1'=N_1''=N$. Si $N_2'=N_2''$, este término tiene las dos formas
+  normales distintas $N'$ y $N''$. Si $N_2'\neq N_2''$, la propiedad
+  débil de Church-Rosser proporciona un término $N'''$ tal que
+  $N_2'\red N'''$ y $N_2''\red N'''$. Por normalización fuerte,
+  $N'''$ se reduce a alguna forma normal $P$. Como $N'\neq N''$,
+  $P$ difiere de al menos una de ellas. En consecuencia, al menos uno
+  de $N_2'$ y $N_2''$ tiene dos formas normales distintas.
+
+  Así, si un término tiene dos formas normales distintas, alguno de sus
+  reductos inmediatos también las tiene. Al repetir el argumento se
+  obtendría una secuencia infinita $N\redone M_1\redone M_2\redone\dots$,
+  en contradicción con la normalización fuerte de $\redone$.
+\end{proof}
+
+
+\end{document}

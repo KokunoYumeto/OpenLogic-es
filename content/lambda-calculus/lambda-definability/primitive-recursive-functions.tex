@@ -1,0 +1,152 @@
+% Parte: lambda-calculus
+% Capítulo: lambda-definability
+% Sección: primitive-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{prf}
+\olsection{Las funciones recursivas primitivas son \usetoken{p}{lambda definable}} 
+
+Recuérdese que las funciones recursivas primitivas son aquellas que pueden
+definirse a partir de las funciones básicas $\Zero$, $\Succ$ y $\Proj{n}{i}$
+mediante composición y recursión primitiva.
+
+\begin{lem}
+  \ollabel{lem:basic}
+  Las funciones recursivas primitivas básicas $\Zero$, $\Succ$ y las
+  proyecciones~$\Proj{n}{i}$ son !!{lambda definable}s.
+\end{lem}
+
+\begin{proof}
+Están $\lambd$-definidas por los siguientes términos:
+\begin{align*}
+  \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
+  \fn{Proj}^n_i & \ident \lambd[x_0\dots x_{n-1}][x_i]
+\end{align*}
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:comp} Supóngase que la función total de $k$ lugares $f$ y las funciones
+  totales de $n$ lugares $g_0, \dots, g_{k-1}$ son !!{lambda definable}s por los términos
+  $F$, $G_0$, \dots, $G_{k-1}$, y que $h$ se define a partir de ellas mediante
+  composición. Entonces $h$ es !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+  $h$ puede ser $\lambd$-definida por el término
+  \[
+  H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
+    x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
+  \]
+  Dejamos como ejercicio la verificación de este hecho.
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][ldf][prf]{lem:comp} mostrando que
+  $H\num{n_0}\dots\num{n_{n-1}} \red \num{h(n_0, \dots,
+    n_{n-1})}$.
+\end{prob}
+
+Obsérvese que \olref{lem:comp} no exigía que $f$ y $g_0$,
+\dots,~$g_{k-1}$ fueran recursivas primitivas; solo se exige que sean
+totales y !!{lambda definable}s.
+
+\begin{lem}\ollabel{lem:prim}
+  Supóngase que $f$ es una función total de $n$ lugares y que~$g$ es una función
+  total de $n+2$ lugares, que son !!{lambda definable}s por los términos $F$ y~$G$, y
+  que la función~$h$ se define a partir de $f$ y $g$ mediante recursión
+  primitiva. Entonces $h$ también es !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+  Recuérdese que $h$ se define mediante
+  \begin{align*}
+    h(x_1, \dots, x_n, 0) &= f(x_1, \dots, x_n)\\
+    h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
+  \end{align*}
+  En términos informales, la definición recursiva primitiva itera la
+  aplicación de la función $g$ $y$ veces y la aplica a
+  $f(x_1, \dots, x_n)$. Esto recuerda a la definición de los numerales de
+  Church, que también se definen como iteradores.
+
+  Para simplificar, damos la definición y la demostración para un único
+  argumento adicional~$x$. La función $h$ está $\lambd$-definida por:
+  \begin{align*}
+    H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
+        D \tuple{\num{0}, F x})]]
+    \intertext{donde }
+    D \ident & \lambd[p][\tuple{\fn{Succ} (\fn{Fst}\, p), (G x
+          (\fn{Fst}\, p) (\fn{Snd}\, p))}]
+  \end{align*}
+  El estado de iteración que mantenemos es un par cuyo primer componente es el
+  $y$ actual y cuyo segundo componente es el valor correspondiente de~$h$. En
+  cada paso de la iteración creamos un par de nuevos valores de $y$ y $h$;
+  cuando termina la iteración, devolvemos el segundo componente del par, que es
+  el valor final de $h$. Demostremos ahora que esto es efectivamente una
+  representación de la recursión primitiva.
+
+  Queremos demostrar que, para cualesquiera $n$ y $m$,
+  $H\,\num{n}\,\num{m} \red \num{h(n,m)}$. Para ello, mostramos primero que,
+  si $D_n \ident \Subst{D}{\num{n}}{x}$, entonces
+  $D_n^m \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m}, \num{h(n, m)}}$. Procedemos por inducción sobre~$m$.
+
+  Si $m=0$, queremos $D_n^0 \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{0}, \num{h(n, 0)}}$. Pero $D_n^0 \tuple{\num{0}, F\,
+    \num{n}}$ es simplemente $\tuple{\num{0}, F\, \num{n}}$. Como $F$
+  !!{lambda define}s~$f$, esto se reduce a $\tuple{\num{0},
+    \num{f(n)}}$, y como $f(n) = h(n, 0)$, esto es $\tuple{\num{0},
+    \num{h(n,0)}}$.
+
+  Supóngase ahora que $D_n^m \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m}, \num{h(n, m)}}$. Queremos mostrar que
+  $D_n^{m+1} \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m+1}, \num{h(n, m+1)}}$.
+  \begin{align*}
+    D_n^{m+1} \tuple{\num{0}, F\, \num{n}}
+    & \ident D_n(D_n^{m} \tuple{\num{0}, F\, \num{n}})\\
+    & \red D_n\,\tuple{\num{m}, \num{h(n, m)}} \text{\qquad (por HI)}\\
+    & \ident (\lambd[p][
+      \tuple{
+        \fn{Succ} (\fn{Fst}\, p), (G \, \num{n} (\fn{Fst}\, p) (\fn{Snd}\, p))
+    }]) \tuple{\num{m}, \num{h(n,m)}}\\
+    & \redone
+    \tuple{\fn{Succ} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}),\\
+      & \qquad (G \, \num{n} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}) (\fn{Snd}\, \tuple{\num{m}, \num{h(n,m)}}))}\\
+    & \red 
+    \tuple{\fn{Succ}\, \num{m}, (G \, \num{n} \,\num{m} \, \num{h(n,m)})}\\
+    & \red \tuple{\num{m+1}, \num{g(n, m, h(n, m))}}
+  \end{align*}
+  Como $g(n, m, h(n, m)) = h(n, m+1)$, hemos terminado.
+
+  Finalmente, considérese
+  \begin{align*}
+    H\,\num n\,\num m &\ident \lambd[x][\lambd[y][\fn{Snd} (y
+        (\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G\, x\,
+          (\fn{Fst}\, p)\, (\fn{Snd}\, p))}) \tuple{\num{0}, F x})]]\\
+    & \qquad\,\num n\, \num m\\
+    & \red \fn{Snd} (\num m \,
+    \underbrace{(\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G \,\num n\,
+      (\fn{Fst}\, p) (\fn{Snd}\, p))})}_{D_n} \tuple{\num{0}, F \num n})\\
+    & \ident \fn{Snd} (\num m \, D_n\, \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,(D_n^m  \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,\tuple{\num{m}, \num{h(n, m)}} \\
+    & \red \num{h(n,m)}. 
+  \end{align*}  
+\end{proof}
+
+
+\begin{prop}
+  Toda función recursiva primitiva es !!{lambda definable}.
+\end{prop}
+
+\begin{proof}
+  Por \olref{lem:basic}, todas las funciones básicas son !!{lambda definable}s,
+  y por \olref{lem:comp} y \olref{lem:prim}, las funciones
+  !!{lambda definable}s son cerradas bajo composición y recursión primitiva.
+\end{proof}
+
+\end{document}

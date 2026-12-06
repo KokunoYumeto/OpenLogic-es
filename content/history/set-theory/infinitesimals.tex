@@ -1,0 +1,95 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{his}{set}{infinitesimals}
+\olsection{Infinitesimales y diferenciación}
+
+Newton y Leibniz descubrieron el cálculo (de manera independiente) a finales
+del siglo XVII. Una aplicación particularmente importante del cálculo fue la
+\emph{diferenciación}. En términos aproximados, la diferenciación pretende
+proporcionar una noción de la «razón de cambio», o pendiente, de una función
+en un punto.
+
+He aquí una manera gráfica de ilustrar la idea. Consideremos la función
+$f(x) = \nicefrac{x^2}{4} + \nicefrac{1}{2}$, representada en negro a
+continuación:
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-1,0) -- (4.25,0) node[right] {$x$};
+	\draw[->, gray] (0,-0.25) -- (0,5.25) node[above] {$f(x)$};
+	
+	\foreach \x/\xtext in {1/1, 2/2, 3/3, 4/4}
+	\draw[shift={(\x,0)}, gray] (0pt,2pt) -- (0pt,-2pt) node[below] {$\xtext$};
+	
+	\foreach \y/\ytext in {1/1, 2/2, 3/3, 4/4, 5/5}
+	\draw[shift={(0,\y)}, gray] (2pt,0pt) -- (-2pt,0pt) node[left] {$\ytext$};
+	
+	\draw[oldiagcolorC] (0.5, 9/16) -- (3.5, 57/16) -- (3.5, 9/16)--cycle;
+	\draw[oldiagcolorD] (.5, 9/16) -- (2.5, 33/16) -- (2.5, 9/16) -- cycle;
+	\draw[oldiagcolorE] (.5, 9/16) -- (1.5, 17/16) -- (1.5, 9/16) -- cycle;
+	\draw[thick] (-1,.75) parabola bend (0,0.5) (4,4.5);
+	\end{tikzpicture}
+\end{center}
+Supongamos que queremos hallar la pendiente de la función en $c =
+\nicefrac{1}{2}$. Comenzamos dibujando un triángulo cuya hipotenusa aproxima
+la pendiente en ese punto, por ejemplo, el triángulo rojo de la figura.
+Cuando $\beta$ es la longitud de la base del triángulo, su altura es
+$f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})$, de modo que la pendiente
+de la hipotenusa es:
+\[
+\frac{f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})}{\beta}.
+\]
+Así, la pendiente de nuestro triángulo !!{colorC}, cuya base tiene
+longitud~$3$, es exactamente~$1$. La hipotenusa de un triángulo más pequeño,
+el triángulo !!{colorD} cuya base tiene longitud~$2$, proporciona una
+aproximación mejor; su pendiente es $\nicefrac{3}{4}$. Un triángulo aún más
+pequeño, el triángulo !!{colorE} cuya base tiene longitud~$1$, proporciona
+una aproximación todavía mejor, con pendiente $\nicefrac{1}{2}$.
+
+Triángulos cada vez más pequeños nos dan aproximaciones cada vez mejores.
+Por ello, podríamos decir lo siguiente: la hipotenusa de un triángulo con una
+base de longitud \emph{infinitesimal} nos da la propia pendiente en $c =
+\nicefrac{1}{2}$. De esta manera obtendríamos una fórmula para la (primera)
+derivada de la función $f$ en el punto $c$:
+\[
+{f'}(c) = \frac{f(c+\beta) - f(c)}{\beta} \text{ donde $\beta$ es infinitesimal.}
+\]
+Y esto es, aproximadamente, lo que dijeron Newton y Leibniz.
+
+Sin embargo, puesto que dijeron esto, debemos preguntarles: ¿qué es un
+\emph{infinitesimal}? Surge un dilema serio. Si $\beta = 0$, entonces
+$f'$ no está bien definida, pues implica dividir entre $0$. Pero si $\beta >
+0$, solo obtenemos una \emph{aproximación} a la pendiente, y no la pendiente
+misma.
+
+No se trata de una inquietud anacrónica. Así criticaba Berkeley a los
+seguidores de Newton:
+\begin{quote}
+Admito que puede hacerse que los signos denoten alguna cosa o ninguna; y, por
+consiguiente, que en la notación original $c + \beta$, $\beta$ pudiera haber
+significado o bien un incremento o bien nada. Pero entonces, sea cual sea lo
+que se haga significar, se debe argumentar de manera coherente con tal
+significación y no proceder sobre la base de un doble sentido: hacerlo sería
+un sofisma manifiesto. (\citealt[\S{}XIII]{Berkeley1734}, variables
+modificadas para ajustarse al texto precedente)
+\end{quote}
+Para defender el cálculo infinitesimal frente a Berkeley, se podría responder
+que hablar de «infinitesimales» es meramente figurado. Se podría decir que,
+siempre que tomemos un triángulo \emph{realmente pequeño}, obtendremos una
+aproximación \emph{suficientemente buena} a la tangente. Berkeley también
+tenía una respuesta para esto: aunque pudiera ser suficientemente buena para
+la ingeniería, socava el \emph{estatus} de las matemáticas, pues
+\begin{quote}
+se nos dice que \emph{in rebus mathematicis errores qu\`{a}m minimi
+non sunt contemnendi}. [En las matemáticas, ni siquiera los errores más
+pequeños deben desdeñarse.] \citep[\S{}IX]{Berkeley1734}
+\end{quote}
+El pasaje en cursiva es una cita casi literal de la propia obra de Newton
+\emph{Quadrature of Curves} (1704).
+
+Las objeciones filosóficas de Berkeley son profundamente incisivas. No
+obstante, el cálculo fue una empresa de enorme éxito, y los matemáticos
+continuaron utilizándolo sin incurrir en errores.
+
+\end{document}

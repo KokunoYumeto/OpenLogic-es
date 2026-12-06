@@ -1,0 +1,309 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-lk
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{plk}
+\olsection{\usetoken{P}{derivation} en $\Log{LK}$}
+
+\begin{explain}
+Para aritmetizar las !!{derivation}s, debemos representar las !!{derivation}s
+como números. Puesto que las !!{derivation}s son árboles de secuentes en los que cada
+inferencia lleva además una etiqueta, el enfoque más evidente es una
+representación recursiva: representamos una !!{derivation} como una tupla cuyos
+componentes son el secuente final, la etiqueta y las representaciones de las
+subderivaciones que conducen a las premisas de la última inferencia.
+\end{explain}
+
+\begin{defn}
+Si $\Gamma$ es una secuencia finita de !!{sentence}s, $\Gamma =
+\tuple{!A_1, \dots, !A_n}$, entonces $\Gn{\Gamma} = \tuple{\Gn{!A_1},
+  \dots, \Gn{!A_n}}$.
+
+Si $\Gamma \Sequent \Delta$ es un secuente, entonces un número de G\"odel de
+$\Gamma \Sequent \Delta$ es
+\[
+\Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}
+\]
+
+Si $\pi$ es !!a{derivation} en $\Log{LK}$, entonces $\Gn{\pi}$ se define como
+sigue:
+\begin{enumerate}
+\item Si $\pi$ consta únicamente del secuente inicial $\Gamma \Sequent
+  \Delta$, entonces $\Gn{\pi}$ es
+  \[
+    \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
+  \]
+\item Si $\pi$ termina en una inferencia con una o dos premisas, tiene
+  $\Gamma \Sequent \Delta$ como conclusión, y $\pi_1$ y $\pi_2$ son las
+  subdemostraciones inmediatas que terminan en las premisas de la última
+  inferencia, entonces $\Gn{\pi}$ es
+  \begin{align*}
+    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ o}\\ 
+    & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}, 
+  \end{align*}
+  respectivamente, donde $k$ viene dado por la tabla siguiente según la regla
+  utilizada en la última inferencia:
+
+  \begin{tabular}{lccccccc}
+    \text{Regla:} & \LeftR{\Weakening} & \RightR{\Weakening} &
+    \LeftR{\Contraction} & \RightR{\Contraction} &
+    \LeftR{\Exchange} & \RightR{\Exchange} \\
+    $k$: & 1 & 2 & 3 & 4 & 5 & 6 \\[2ex]
+    \text{Regla:} & \LeftR{\lnot} & \RightR{\lnot} &
+    \LeftR{\land} & \RightR{\land} & 
+    \LeftR{\lor} & \RightR{\lor} \\
+    $k$: & 7 & 8 & 9 & 10 & 11 & 12 \\[2ex]
+    \text{Regla:} & \LeftR{\lif} & \RightR{\lif} &
+    \LeftR{\lforall} & \RightR{\lforall} &
+    \LeftR{\lexists} & \RightR{\lexists} \\
+    $k$: & 13 & 14 & 15 & 16 & 17 & 18 \\[2ex]
+    \text{Regla:} & \Cut & = \\
+    $k$: & 19 & 20
+  \end{tabular}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+  Considérese la siguiente !!{derivation} sencilla
+  \begin{prooftree}
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B \fCenter !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\fCenter (!A \land !B) \lif !A$
+  \end{prooftree}
+  El número de G\"odel de la derivación que consta solo del secuente inicial sería $p_0 = \tuple{0,
+    \Gn{!A \Sequent !A}}$. El número de G\"odel de la !!{derivation}
+    que termina en la conclusión de~$\LeftR{\land}$ sería $p_1 =
+    \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ ($1$ porque
+    $\LeftR{\land}$ tiene una premisa, el número de G\"odel de la
+    conclusión~$!A \land !B \Sequent !A$, y $9$ es el número que codifica
+    $\LeftR{\land}$). El número de G\"odel de la !!{derivation} completa es
+    entonces $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$, es
+    decir,
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
+    \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
+  \]
+\end{ex}
+
+\begin{explain}
+Una vez fijada una representación de las !!{derivation}s, también debemos
+mostrar que podemos manipular mediante funciones recursivas primitivas tales
+!!{derivation}s y expresar del mismo modo sus propiedades y relaciones
+esenciales. Algunas operaciones son sencillas: por ejemplo, dado un número de
+G\"odel~$p$ de !!a{derivation}, $\fn{EndSequent}(p) = (p)_{(p)_0+1}$ nos da el
+número de G\"odel de su secuente final y $\fn{LastRule}(p) = (p)_{(p)_0+2}$ el
+código de su última regla. Escribiremos $\fn{Seq}(u)$ para expresar que
+$u$ es el código canónico de una secuencia. Esta propiedad es recursiva
+primitiva: partimos de $\emptyseq$, añadimos sucesivamente los $\len{u}$
+elementos extraídos de $u$ y comprobamos que el código reconstruido sea $u$.
+Así se excluyen los números que no codifican una secuencia.
+
+La propiedad $\fn{Sequent}(s)$ definida por
+\begin{multline*}
+  \fn{Seq}(s) \land \len{s} = 2 \land
+  \fn{Seq}((s)_0) \land \fn{Seq}((s)_1) \land {}\\
+  \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\end{multline*}
+se cumple para $s$ si y solo si $s$ es el número de G\"odel de un secuente
+formado por !!{sentence}s. También usaremos $\fn{Node}(p)$ para comprobar
+que $\fn{Seq}(p)$ y que la longitud del código sea exactamente $2$, $4$ o
+$5$ cuando $(p)_0$ sea $0$, $1$ o $2$, respectivamente; ningún otro valor
+de $(p)_0$ se admite. Esta propiedad reconoce la forma de un nodo candidato
+y es recursiva primitiva.
+
+Otras operaciones son mucho más difíciles. Al menos esbozaremos cómo
+realizarlas. El objetivo es mostrar que, si $\Gamma$ es un conjunto
+recursivo primitivo de !!{sentence}s, la relación ``$\pi$ es
+!!a{derivation} de~$!A$ a partir de~$\Gamma$'' es una relación recursiva
+primitiva entre los números de G\"odel de $\pi$ y~$!A$.
+\end{explain}
+
+\begin{prop}\ollabel{prop:followsby}
+  La propiedad $\fn{Correct}(p)$, que se cumple si y solo si la última
+  inferencia de la !!{derivation}~$\pi$ con número de G\"odel~$p$ es correcta,
+  es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  $\Gamma \Sequent \Delta$ es un secuente inicial si existe
+  !!a{sentence}~$!A$ tal que $\Gamma \Sequent \Delta$ es $!A \Sequent !A$, o
+  si existe un término cerrado~$t$ tal que $\Gamma \Sequent \Delta$ es
+  $\emptyset \Sequent \eq[t][t]$.
+  \iftag{prvTrue}{También es inicial $\Sequent \ltrue$.}{}
+  \iftag{prvFalse}{También es inicial $\lfalse \Sequent$.}{}
+  En términos de números de G\"odel, $\fn{InitSeq}(s)$ se cumple si y solo si
+  \begin{align*}
+  \bexists{x < s}{} (\fn{Sent}(x) & \land
+  s = \tuple{\tuple{x},\tuple{x}})
+  \lor {}\\
+  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
+  \end{align*}
+  \iftag{prvTrue}{o bien $s=\tuple{0,\tuple{\Gn{\ltrue}}}$}{}
+  \iftag{prvFalse}{o bien $s=\tuple{\tuple{\Gn{\lfalse}},0}$}{}.
+
+  También debemos mostrar que, para cada regla de inferencia~$R$, la relación
+  $\fn{FollowsBy}_R(p)$ es recursiva primitiva, donde
+  $\fn{FollowsBy}_R(p)$ se cumple si y solo si $p$ es el número de G\"odel de
+  una !!{derivation}~$\pi$ y el secuente final de~$\pi$ se sigue, mediante una
+  aplicación correcta de~$R$, de las subderivaciones inmediatas de~$\pi$.
+
+  Un caso sencillo es el de la regla \RightR{\land}. Si $\pi$ termina en
+  una inferencia correcta de $\RightR{\land}$, tiene este aspecto:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+
+    \RightLabel{\RightR\land}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  Así pues, la última inferencia de la !!{derivation} $\pi$ es una aplicación
+  correcta de $\RightR{\land}$ si y solo si existen secuencias de
+  !!{sentence}s $\Gamma$ y $\Delta$, así como dos !!{sentence}s $!A$ y~$!B$,
+  tales que el secuente final de $\pi_1$ es $\Gamma \Sequent \Delta, !A$, el
+  secuente final de $\pi_2$ es $\Gamma \Sequent \Delta, !B$, y el secuente
+  final de $\pi$ es $\Gamma \Sequent \Delta, !A \land !B$. Solo debemos
+  traducir esto a números de G\"odel. Si $s = \Gn{\Gamma \Sequent \Delta}$,
+  entonces $(s)_0 = \Gn{\Gamma}$ y $(s)_1 = \Gn{\Delta}$. Por tanto,
+  $\fn{FollowsBy}_{\RightR{\land}}(p)$ se cumple si y solo si
+\begin{align*}
+& \fn{Node}(p) \land \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
+& \fn{Sequent}(\fn{EndSequent}((p)_1)) \land
+  \fn{Sequent}(\fn{EndSequent}((p)_2)) \land {}\\
+& \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{EndSequent}(p) = 
+  \tuple{g, d \concat 
+    \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
+& \qquad \fn{EndSequent}((p)_1) = \tuple{g, d \concat \tuple{a}} \land {}\\
+& \qquad \fn{EndSequent}((p)_2) = \tuple{g, d \concat \tuple{b}} \land {}\\
+& \qquad (p)_0 = 2 \land \fn{LastRule}(p) = 10.
+\end{align*}
+Las líneas individuales expresan, respectivamente, ``existe una
+secuencia~($\Gamma$) con número de G\"odel~$g$, existe una secuencia~($\Delta$)
+con número de G\"odel~$d$, !!a{formula}~($!A$) con número de G\"odel~$a$ y
+!!a{formula}~($!B$) con número de G\"odel~$b$'', tales que ``el secuente final
+de $\pi$ es $\Gamma \Sequent \Delta, !A \land !B$'', ``el secuente final de
+$\pi_1$ es $\Gamma \Sequent \Delta, !A$'', ``el secuente final de $\pi_2$ es
+$\Gamma \Sequent \Delta, !B$'' y ``$\pi$ tiene dos subderivaciones
+inmediatas y la última regla de inferencia es $\RightR\land$ (con el
+número~$10$)''.
+
+La última inferencia de~$\pi$ es una aplicación correcta de
+$\RightR\lexists$ si y solo si existen secuencias $\Gamma$ y $\Delta$,
+!!a{formula}~$!A$, una variable~$x$ y un término cerrado~$t$ libre para~$x$
+en~$!A$ tales que el secuente
+final de $\pi$ es $\Gamma \Sequent \Delta, \lexists[x][!A]$ y el secuente
+final de $\pi_1$ es $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$. Así pues, en
+términos de números de G\"odel, tenemos $\fn{FollowsBy}_{\RightR\lexists}(p)$
+si y solo si
+\begin{align*}
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\  & \fn{Node}(p) \land \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
+  & \fn{Sequent}(\fn{EndSequent}((p)_1)) \land {}\\
+  & \qquad \fn{Frm}(a) \land \fn{Var}(x) \land \fn{ClTerm}(t) \land
+    \fn{FreeFor}(a,t,x) \land {}\\
+  & \qquad \fn{EndSequent}(p) = 
+  \tuple{
+    g,
+    d \concat \tuple{\Gn{\lexists} \concat x \concat a}
+  } \land {}\\
+  & \qquad \fn{EndSequent}((p)_1) = 
+  \tuple{
+    g,
+    d \concat \tuple{\fn{Subst}(a, t, x)}
+  } \land {}\\
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+\end{align*}
+Definimos entonces $\fn{Correct}(p)$ como
+\begin{multline*}
+  \fn{Node}(p) \land \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
+  [(\fn{LastRule}(p) = 1 \land 
+  \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
+  (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
+\end{multline*}
+La primera línea garantiza que el secuente final de~$p$ sea efectivamente un
+secuente formado por !!{sentence}s. La última línea cubre el caso en el que
+$p$ es tan solo un secuente inicial.
+\end{proof}
+
+\begin{prob}
+  Defina las propiedades siguientes como en
+  \olref[inc][art][plk]{prop:followsby}:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Cut}(p)$,
+  \item $\fn{FollowsBy}_{\LeftR\lif}(p)$,
+  \item $\fn{FollowsBy}_{\eq}(p)$,
+  \item $\fn{FollowsBy}_{\RightR{\lforall}}(p)$.
+  \end{enumerate}
+  Para la última, también tendrá que mostrar que puede comprobarse
+  mediante un procedimiento recursivo primitivo si la última inferencia de la
+  !!{derivation} con número de G\"odel~$p$ satisface la condición de
+  variable propia, es decir, que la variable propia~$a$ de
+  $\RightR{\lforall}$ no aparece en el secuente final.
+  \end{prob}
+  
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  La relación $\fn{Deriv}(p)$, que se cumple si $p$ es el número de G\"odel de
+  una !!{derivation} correcta~$\pi$, es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\pi$ es correcta si cada una de sus inferencias es una
+  aplicación correcta de una regla, es decir, si cada una de sus
+  subderivaciones termina en una inferencia correcta. Por tanto,
+  $\fn{Deriv}(p)$ si y solo si
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
+  \]
+\end{proof}
+
+
+\begin{prop}
+Supongamos que $\Gamma$ es un conjunto recursivo primitivo de !!{sentence}s.
+Entonces la relación $\Prf[\Gamma](x, y)$ que expresa ``$x$ es el código de
+!!a{derivation}~$\pi$ de $\Gamma_0 \Sequent !A$ para algún
+$\Gamma_0 \subseteq \Gamma$ finito, e $y$ es el número de G\"odel de~$!A$''
+es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+Supongamos que ``$y \in \Gamma$'' viene dado por el predicado recursivo
+primitivo~$R_\Gamma(y)$. Debemos mostrar que $\Prf[\Gamma](x, y)$, que se
+cumple si y solo si $y$ es el número de G\"odel de una oración~$!A$ y $x$~es
+el código de una !!{derivation} de $\Log{LK}$ con secuente final $\Gamma_0
+\Sequent !A$, es recursiva primitiva.
+
+Por la proposición anterior, la propiedad $\fn{Deriv}(x)$, que se cumple si y
+solo si $x$ es el código de una !!{derivation} correcta~$\pi$ en $\Log{LK}$,
+es recursiva primitiva. Si $x$ es tal código, entonces $\fn{EndSequent}(x)$ es
+el código del secuente final de~$\pi$, de modo que
+$(\fn{EndSequent}(x))_0$ es el código del lado izquierdo del secuente final y
+$(\fn{EndSequent}(x))_1$ el del lado derecho. Así, podemos expresar ``el lado
+derecho del secuente final de~$\pi$ es~$!A$'' como
+$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y$. El
+lado izquierdo del secuente final de $\pi$ es, por supuesto, automáticamente
+finito; solo debemos expresar que cada oración que contiene pertenece
+a~$\Gamma$. Por tanto, podemos definir $\Prf[\Gamma](x, y)$ mediante
+\begin{align*}
+&
+\fn{Deriv}(x) \land {} \\
+& \bforall{i <
+  \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+& \len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y.
+\end{align*}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,159 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{card-arithmetic}{ch}
+
+\olsection{La hipótesis del continuo}
+
+El resultado anterior sugiere (correctamente) que la exponenciación
+cardinal sería bastante \emph{fácil} si estuviera garantizado que los
+cardinales infinitos «se comportan de manera sencilla» con las
+potencias de $2$, es decir, por
+\olref[opps]{lem:SizePowerset2Exp}, con la formación de conjuntos
+potencia. Pero no podemos suponer que los cardinales infinitos
+\emph{se comporten} de manera sencilla con los conjuntos potencia.
+
+Para comenzar a explicar esto, introducimos una notación conveniente.
+
+\begin{defn}
+Si $\cardsucc{\cardfont{a}}$ es el menor cardinal estrictamente mayor
+que $\cardfont{a}$, definimos dos secuencias infinitas:
+\begin{align*}
+	\aleph_{0} &\defis \omega &
+	\beth_{0} &\defis \omega\\
+	\aleph_{\alpha \ordplus 1} &\defis \cardsucc{(\aleph_{\alpha})} &
+	\beth_{\alpha+1} &\defis \cardexpo{2}{\beth_{\alpha}}\\
+	\aleph_{\alpha} &\defis \bigcup_{\beta< \alpha} \aleph_{\beta} &
+	\beth_{\alpha} &\defis \bigcup_{\beta < \alpha}\beth_{\beta} & \text{cuando $\alpha$ es un ordinal límite}.
+	\end{align*}
+\end{defn}
+
+La definición de $\cardsucc{\cardfont{a}}$ es correcta, pues
+\olref[cardinals][classing]{lem:NoLargestCardinal} nos dice que para
+cada cardinal $\cardfont{a}$ existe algún cardinal mayor que
+$\cardfont{a}$, y la inducción transfinita garantiza que existe un
+cardinal \emph{mínimo} entre los que son mayores que $\cardfont{a}$.
+El resto de la definición de las secuencias de álef y bet viene dado por
+recursión transfinita.
+
+Cantor introdujo esta notación «$\aleph$»: se trata de \emph{álef},
+la primera letra del alfabeto hebreo y la primera de la palabra hebrea
+para «infinito». Peirce introdujo la notación «$\beth$»:
+\emph{bet}, la segunda letra del alfabeto hebreo.
+\footnote{Peirce empleó esta notación en una carta a Cantor de
+diciembre de 1900. Por desgracia, también dio allí un argumento
+incorrecto según el cual $\beth_\alpha$ no existe para $\alpha
+\geq \omega$.} Estas notaciones nos proporcionan cardinales
+infinitos.
+
+\begin{prop}
+$\aleph_\alpha$ y $\beth_\alpha$ son cardinales, para todo ordinal
+$\alpha$.
+\end{prop}
+
+\begin{proof}
+Ambos resultados se obtienen por inducción transfinita simple.
+$\aleph_0 = \beth_0 = \omega$ es un cardinal por
+\olref[cardinals][classing]{omegaisacardinal}. Si suponemos que
+$\aleph_\alpha$ y $\beth_\alpha$ son cardinales,
+$\aleph_{\alpha+1}$ y $\beth_{\alpha+1}$ están definidos
+explícitamente como cardinales. Además, la unión de un conjunto de
+cardinales es un cardinal, por
+\olref[cardinals][classing]{unioncardinalscardinal}.
+\end{proof}
+\noindent
+Además, todo cardinal infinito es un $\aleph$:
+
+\begin{prop}
+Si $\cardfont{a}$ es un cardinal infinito, entonces
+$\cardfont{a} = \aleph_\gamma$ para algún $\gamma$ único.
+\end{prop}
+
+\begin{proof}
+Por inducción transfinita sobre cardinales infinitos. Para el paso inductivo,
+supongamos que, si $\omega \leq \cardfont{b} < \cardfont{a}$, entonces
+$\cardfont{b} = \aleph_{\gamma_\cardfont{b}}$. Si $\cardfont{a}=\omega$,
+entonces $\cardfont{a}=\aleph_0$. Si
+$\cardfont{a}=\cardsucc{\cardfont{b}}$ para algún $\cardfont{b}$, entonces
+$\cardfont{b}$ es infinito y $\cardfont{a}=
+\cardsucc{(\aleph_{\gamma_\cardfont{b}})}=\aleph_{\gamma_\cardfont{b}+1}$.
+En el caso restante, $\omega<\cardfont{a}$ y $\cardfont{a}$ no es el sucesor
+de ningún cardinal. Como los cardinales son ordinales,
+$\cardfont{a}=\bigcup_{\omega\leq\cardfont{b}<\cardfont{a}}\cardfont{b}
+=\bigcup_{\omega\leq\cardfont{b}<\cardfont{a}}\aleph_{\gamma_\cardfont{b}}$,
+de modo que $\cardfont{a}=\aleph_\gamma$, donde
+$\gamma=\bigcup_{\omega\leq\cardfont{b}<\cardfont{a}}\gamma_\cardfont{b}$.
+\end{proof}
+
+Como todo cardinal infinito es un $\aleph$, surge la pregunta: ¿es
+todo cardinal infinito un~$\beth$? Si así \emph{fuera}, los
+cardinales infinitos se comportarían de manera sencilla con la
+operación de formar conjuntos potencia. En efecto, tendríamos:
+
+\begin{defish}
+\emph{Hipótesis generalizada del continuo} (HGC).
+$\aleph_\alpha = \beth_\alpha$, para todo $\alpha$.
+\end{defish}
+
+Además, si la HGC fuera cierta, podríamos simplificar
+considerablemente la exponenciación cardinal. En particular, podríamos
+demostrar que, cuando $\cardfont{a}$ es infinito y $0 < \cardfont{b} < \cardfont{a}$, el valor de
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ está acotado por
+$\cardfont{a}\leq \cardexpo{\cardfont{a}}{\cardfont{b}} \leq
+\cardsucc{\cardfont{a}}$. Después podríamos dar condiciones precisas
+que determinan cuál de las dos posibilidades se da (es decir, si
+$\cardfont{a} = \cardexpo{\cardfont{a}}{\cardfont{b}}$ o
+$\cardexpo{\cardfont{a}}{\cardfont{b}} =
+\cardsucc{\cardfont{a}}$).\footnote{La condición viene dictada por
+la \emph{cofinalidad}.}
+
+Pero la HGC es una \emph{hipótesis}, no un \emph{teorema}. De hecho,
+\citet{Godel1938} demostró que, si $\ZFC$ es consistente, entonces
+también lo es $\ZFC + \text{HGC}$. Más tarde se descubrió que también
+podemos añadir $\lnot$HGC a $\ZFC$. Consideremos, en efecto, el
+\emph{caso} no trivial más sencillo de la HGC:
+
+\begin{defish}
+\emph{Hipótesis del continuo} (HC). $\aleph_1 = \beth_1$.
+\end{defish}
+
+\citet{Cohen1963} demostró que, si $\ZFC$ es consistente, también lo
+es $\ZFC + \lnot\text{HC}$. Por tanto, la hipótesis del continuo es
+independiente de $\ZFC$.
+
+La hipótesis del continuo recibe este nombre porque «el continuo» es
+otra denominación de la recta real, $\Real$.
+\olref[opps]{continuumis2aleph0} nos dice que $\card{\Real} =
+\beth_1$. Así, la hipótesis del continuo afirma que no hay ningún
+cardinal entre la cardinalidad de los números naturales,
+$\aleph_0 = \beth_0$, y la cardinalidad del continuo, $\beth_1$.
+
+Dada la \emph{independencia} de la HC y la HGC respecto de $\ZFC$, ¿qué
+debemos decir sobre su \emph{verdad}? Hay \emph{mucho} que decir.
+En efecto, buena parte del fructífero trabajo reciente en teoría de
+conjuntos se ha dedicado a investigar estas cuestiones. Sin embargo,
+merece la pena subrayar dos observaciones muy breves.
+
+Primera: de estos resultados formales de independencia no se sigue
+\emph{inmediatamente} que el valor de verdad de la HGC o la HC sea
+\emph{indeterminado}. Quizá solo necesitemos añadir más axiomas que
+nos parezcan naturales y que decidan la cuestión en uno u otro
+sentido. El propio G\"odel sugirió que esta era la respuesta adecuada.
+
+Segunda: la independencia de la HC respecto de $\ZFC$ es sin duda
+\emph{sorprendente}, pero no es en absoluto \emph{increíble} (en
+sentido literal). La cuestión es simplemente que, según todo lo que
+$\ZFC$ nos dice, pasar de los cardinales a sus sucesores puede exigir
+una herramienta menos burda que la mera formación de conjuntos
+potencia.
+ %The operation of taking powersets moves us from one stage of the
+ %hierarchy to its successor stage (from $V_{\alpha}$ to
+ %$V_{\alpha+1}$).
+
+Hechas estas dos observaciones, quien desee saber más tendrá que acudir
+a los diversos filósofos y matemáticos que han tomado partido en el
+debate.\footnote{Puede ser buena idea comenzar por
+\citet[\S15.6]{Potter2004}.}
+
+\end{document}

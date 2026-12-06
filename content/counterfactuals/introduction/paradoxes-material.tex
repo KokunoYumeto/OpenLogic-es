@@ -1,0 +1,57 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: paradoxes-material
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{int}{par}
+
+\olsection{Paradojas del condicional material}
+
+Uno de los primeros en criticar el uso de $!A \lif !B$ como forma de
+simbolizar enunciados ingleses de tipo ``si \dots, entonces \dots'' fue
+C.~I. Lewis. Lewis criticaba el uso del condicional material en los
+\emph{Principia Mathematica} de Whitehead y Russell, quienes pronunciaban
+$\lif$ como ``implica''. Lewis objetó, con razón, que, si $\lif$ significara
+``implica'', entonces cualquier proposición falsa~$p$ implica que $p$
+implica~$q$, pues $p \lif (p \lif q)$ es verdadero si~$p$ es falso, y que
+cualquier proposición verdadera~$q$ implica que $p$ implica~$q$, pues
+$q \lif (p \lif q)$ es verdadero si $q$~es verdadero.
+
+Los lógicos saben, por supuesto, que la \emph{implicación}, es decir, la
+consecuencia lógica, no es una conectiva, sino una relación entre
+!!{formula}s o enunciados. Por tanto, para evitar confusiones, sencillamente
+no deberíamos leer $\lif$ como ``implica''.
+\footnote{La lectura de ``$\lif$'' como ``implica'' sigue siendo habitual
+  entre matemáticos e informáticos, aunque los filósofos intentan evitar las
+  confusiones señaladas por Lewis pronunciándolo como ``solo si''.} Mientras
+no lo hagamos, la preocupación concreta de Lewis sencillamente no surge:
+$p$ no ``implica'' $q$ aunque interpretemos $p$ como representación de una
+oración española falsa. Para determinar si $p \Entails q$ debemos considerar
+\emph{todas} las !!{valuation}s, y $p \Entails/ q$ incluso cuando usamos $p$
+para simbolizar una oración que de hecho es falsa.
+
+Pero sigue habiendo algo extraño en enunciados de tipo ``si \dots, entonces
+\dots'' como el de Lewis:
+\begin{quote}
+Si la luna es de queso verde, entonces $2+2=4$.
+\end{quote}
+y en inferencias como las siguientes:
+\begin{quote}
+  La luna no es de queso verde. Por tanto, si la luna es de queso verde,
+  entonces $2+2=4$.
+
+  $2+2 = 4$. Por tanto, si la luna es de queso verde, entonces $2+2=4$.
+\end{quote}
+Sin embargo, si ``si \dots, entonces \dots'' no fuera más que $\lif$, la
+oración sería verdadera y las inferencias serían válidas sin que ello
+planteara ningún problema.
+
+Otra fuente de preocupación es la tautología $(!A \lif !B) \lor (!B \lif
+!A)$. Esto sugeriría que, si se toman al azar dos oraciones en indicativo~$S$
+y $T$ de un periódico, la oración ``Si $S$, entonces $T$, o si $T$,
+entonces~$S$'' debería ser verdadera.
+
+\end{document}

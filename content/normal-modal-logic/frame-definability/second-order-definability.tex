@@ -1,0 +1,162 @@
+% Part: normal-modal-logic
+% Chapter: frame-correspondence
+% Section: standard-translation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{frd}{st}
+
+\olsection{Definibilidad de segundo orden}
+
+No toda propiedad de marcos definible mediante fórmulas modales es
+definible en primer orden. Sin embargo, si permitimos cuantificar sobre
+predicados unarios (es decir, cuantificación monádica de segundo orden),
+podemos definir todas las propiedades de marcos definibles modalmente.
+La clave consiste en aprovechar la relación sistemática entre las
+condiciones bajo las cuales una !!{formula} modal es verdadera en un
+mundo y ciertas !!{formula}s de primer orden. Se trata de la llamada
+traducción estándar de fórmulas modales a fórmulas de primer orden en un
+lenguaje que contiene no solo un !!{predicate} binario~$Q$ para la
+relación de accesibilidad, sino también un !!{predicate} unario~$P_i$
+para las !!{propositional variable}s~$\Obj p_i$ que aparecen en~$!A$.
+
+\begin{defn}
+  La \emph{traducción estándar}~$\ST_x(!A)$ se define inductivamente
+  como sigue; en cada cláusula modal se elige una variable ligada nueva,
+  distinta de la variable que indica el subíndice, para evitar capturas:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \land \ST_x(!C))$.}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lor \ST_x(!C))$.}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lif \ST_x(!C))$.}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \liff \ST_x(!C))$.}}{}
+  \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
+      \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$.}}{}
+  \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
+      \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$.}}{}
+  \end{enumerate}
+\end{defn}
+
+Por ejemplo, $\ST_x(\Box p \lif p)$ es $\lforall[y][(\Atom{Q}{x,y}
+  \lif \Atom{P}{y})] \lif \Atom{P}{x}$. Toda !!{structure} para el
+lenguaje de~$\ST_x(!A)$ requiere un dominio, una relación binaria
+asignada a~$Q$ y subconjuntos del dominio asignados a los
+!!{predicate}s unarios~$P_i$. En otras palabras, los componentes de tal
+!!a{structure} son exactamente los de un modelo para~$!A$: el dominio
+es el conjunto de mundos, la relación binaria asignada a~$Q$ es la
+relación de accesibilidad y los subconjuntos asignados a~$P_i$ son
+precisamente las asignaciones~$V(\Obj p_i)$. No sorprende que la
+satisfacción de $!A$ en un modelo modal coincida con la de $\ST_x(!A)$
+en la !!{structure} correspondiente:
+
+\begin{prop}\ollabel{prop:st}
+  Sean $\mModel{M} = \tuple{W, R, V}$ y $\Struct{M'}$ la !!{structure}
+  de primer orden con $\Domain{M'} = W$, $\Assign{Q}{M'} = R$ y
+  $\Assign{P_i}{M'} = V(\Obj p_i)$, y sea $s(x) = w$. Entonces
+  \[
+  \mSat{M}{!A}[w] \text{ si y solo si } \Sat{M'}{\ST_x(!A)}[s]
+  \]
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre~$!A$.
+\end{proof}
+
+\begin{prop}
+  Supongamos que $!A$ es una !!{formula} modal y que $\mModel{F} =
+  \tuple{W, R}$ es un marco. Sea $\Struct{F'}$ la !!{structure} de
+  primer orden con $\Domain{F'} = W$ y $\Assign{Q}{F'} = R$, y sea
+  $!A'$ la fórmula de segundo orden
+  \[
+  \lforall[X_1][\dots\lforall[X_n][\lforall[x][
+        \SSubst{\ST_x(!A)}{\subst{X_1}{P_1}, \dots,
+          \subst{X_n}{P_n}}]]],
+  \]
+  donde $P_1$, \dots, $P_n$ son todos los !!{predicate}s unarios
+  de~$\ST_x(!A)$. Entonces
+  \[
+  \mModel{F} \Entails !A \text{ si y solo si } \Sat{F'}{!A'}
+  \]
+\end{prop}
+
+\begin{proof}
+  $\Sat{F'}{!A'}$ si y solo si, para toda !!{structure}~$\Struct{M'}$
+  que expanda $\Struct{F'}$ y donde $\Assign{P_i}{M'} \subseteq W$ para $i = 1$, \dots,~$n$, y
+  para todo $s$ con $s(x) \in W$, $\Sat{M'}{\ST_x(!A)}[s]$. Por
+  \olref{prop:st}, esto ocurre si y solo si, para todos los modelos
+  $\mModel{M}$ basados en~$\mModel{F}$ y todo mundo~$w \in W$,
+  $\mSat{M}{!A}[w]$, es decir, $\mModel{F} \Entails !A$.
+\end{proof}
+
+\begin{defn}
+  Una clase de marcos~$\mClass{F}$ es \emph{definible en segundo orden}
+  si existe !!a{sentence}~$!A$ en el lenguaje de segundo orden con un
+  único !!{predicate} binario~$P$ y cuyos cuantificadores de segundo orden recorren únicamente
+  variables monádicas de conjuntos, tal que $\mModel{F} = \tuple{W, R}
+  \in \mClass{F}$ si y solo si $\Sat{M}{!A}$ en la !!{structure}
+  $\Struct{M}$ con $\Domain{M} = W$ y $\Assign{P}{M} = R$.
+\end{defn}
+
+\begin{cor}
+  Si una clase de marcos es definible mediante !!a{formula}~$!A$, la
+  clase correspondiente de relaciones de accesibilidad es definible
+  mediante una oración monádica de segundo orden.
+\end{cor}
+
+\begin{proof}
+  La oración monádica de segundo orden~$!A'$ de la demostración
+  anterior tiene la propiedad requerida.
+\end{proof}
+
+Como ejemplo, considérese de nuevo la !!{formula}~$\Box p \lif p$. Esta
+define la reflexividad. Naturalmente, la reflexividad es definible en
+primer orden mediante la !!{sentence}~$\lforall[x][\Atom{Q}{x,x}]$.
+Pero también es definible mediante la !!{sentence} monádica de segundo
+orden
+\[
+\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})]
+    \lif \Atom{X}{x})]].
+\]
+Esto significa, naturalmente, que las dos oracións son equivalentes.
+Puede comprobarse directamente del siguiente modo. Supongamos primero
+que la oración de segundo orden es verdadera en !!a{structure}
+$\Struct{M}$. Como $x$ y $X$ están cuantificadas universalmente, el
+resto debe cumplirse para cualquier mundo $w \in W$ y cualquier conjunto
+$X \subseteq W$, por ejemplo, el conjunto $\Setabs{z}{Rwz}$, donde
+$R = \Assign{Q}{M}$. Así, para cualquier~$s$ con $s(x) = w$ y
+$s(X) = \Setabs{z}{Rwz}$, tenemos
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})] \lif
+\Atom{X}{x}}[s]$. Pero, por la manera en que elegimos $s(X)$, esto
+significa $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+\Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$, que equivale a
+$\Atom{Q}{x,x}$ porque el antecedente es válido. Como $s(x)$ es
+un mundo arbitrario, se tiene $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$.
+
+Supongamos ahora que $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$ y mostremos que
+\[
+\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif
+\Atom{X}{y})] \lif \Atom{X}{x})]]}.
+\]
+Elijamos una asignación~$s$ cualquiera y supongamos
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+\Atom{X}{y})]}[s]$. Sea $s'$ la variante en $y$ de~$s$ con $s'(y) =
+s(x)$; tenemos $\Sat{M}{\Atom{Q}{x,y} \lif \Atom{X}{y}}[s']$, es
+decir, $\Sat{M}{\Atom{Q}{x,x} \lif \Atom{X}{x}}[s]$. Como
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$, el antecedente es verdadero, y
+tenemos $\Sat{M}{\Atom{X}{x}}[s]$, que es lo que debíamos mostrar.
+
+Como algunas clases definibles de marcos no son definibles en primer
+orden, no toda !!{sentence} monádica de segundo orden de la forma~$!A'$
+es equivalente a una !!{sentence} de primer orden. No existe ningún
+método efectivo para decidir cuáles lo son.
+
+\end{document}

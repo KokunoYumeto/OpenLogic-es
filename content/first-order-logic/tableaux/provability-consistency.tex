@@ -1,0 +1,152 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+{\olfileid[es]{fol}{tab}{prv}}
+{\olfileid[es]{pl}{tab}{prv}}
+
+\olsection{\usetoken{S}{derivability} y consistencia}
+
+Estableceremos ahora varias propiedades de la relación de !!{derivability}.
+Son interesantes por sí mismas, pero cada una desempeñará un papel en la
+demostración del teorema de completitud.
+
+\begin{prop}\ollabel{prop:provability-contr}
+  Si $\Gamma \Proves !A$ y $\Gamma \cup \{!A\}$ es inconsistente, entonces
+  $\Gamma$ es inconsistente.
+\end{prop}
+
+\begin{proof}
+Existen conjuntos finitos $\Gamma_0,\Gamma_1 \subseteq \Gamma$ dados por
+  \begin{align*}
+    \Gamma_0 &= \{!B_1, \dots, !B_n\}, \\
+    \Gamma_1 &= \{!C_1, \dots, !C_m\},
+  \end{align*}
+  tales que
+  \begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  tienen !!{tableau}s cerrados. Usando la regla \Cut{} sobre $!A$, podemos
+  combinarlos en un solo !!{tableau} cerrado que demuestra que $\Gamma_0
+  \cup \Gamma_1$ es inconsistente. Como $\Gamma_0 \subseteq \Gamma$ y
+  $\Gamma_1 \subseteq \Gamma$, se tiene $\Gamma_0 \cup \Gamma_1 \subseteq
+  \Gamma$; por tanto, $\Gamma$~es inconsistente.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ si y solo si $\Gamma \cup \{\lnot !A\}$ es
+inconsistente.
+\end{prop}
+
+\begin{proof}
+Supongamos primero que $\Gamma \Proves !A$, es decir, que existe un
+!!{tableau} cerrado para
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+\]
+Mediante la regla $\TRule{\True}{\lnot}$, este puede transformarse en un
+!!{tableau} cerrado para
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+Recíprocamente, si existe un !!{tableau} cerrado para el segundo conjunto,
+podemos transformarlo en un !!{tableau} cerrado para el primero eliminando toda fórmula
+que resulte de aplicar \TRule{\True}{\lnot} al primer supuesto~$\sFmla{\True}{\lnot !A}$, así como ese mismo supuesto, y añadiendo el
+supuesto $\sFmla{\False}{!A}$. En efecto, si una rama estaba cerrada porque
+contenía la conclusión de aplicar \TRule{\True}{\lnot} a
+$\sFmla{\True}{\lnot !A}$, es decir, $\sFmla{\False}{!A}$, la rama
+correspondiente del nuevo !!{tableau} también está cerrada. Si una rama del
+tableau anterior estaba cerrada porque contenía tanto el supuesto
+$\sFmla{\True}{\lnot !A}$ como $\sFmla{\False}{\lnot !A}$, podemos
+convertirla en una rama cerrada aplicando $\TRule{\False}{\lnot}$ a
+$\sFmla{\False}{\lnot !A}$ para obtener $\sFmla{\True}{!A}$. Esto cierra la
+rama, pues añadimos $\sFmla{\False}{!A}$ como supuesto.
+\end{proof}
+
+\begin{prob}
+Demuestre que $\Gamma \Proves \lnot !A$ si y solo si $\Gamma \cup \{!A\}$ es
+inconsistente.
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  Si $\Gamma \Proves !A$ y $\lnot !A \in \Gamma$, entonces $\Gamma$ es
+  inconsistente.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $\Gamma \Proves !A$ y $\lnot !A \in \Gamma$. Entonces
+  existen $!B_1$, \dots, $!B_n \in \Gamma$ tales que \
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+  \]
+  tiene un tableau cerrado. Sustitúyase el supuesto
+  \sFmla{\False}{!A} por \sFmla{\True}{\lnot !A}, e insértese después de los
+  supuestos la conclusión de aplicar \TRule{\True}{\lnot} a
+  \sFmla{\True}{\lnot !A}. Toda !!{sentence} del !!{tableau} que se justificaba por
+  referencia a la línea~$1$ del !!{tableau} anterior queda ahora justificada
+  por referencia a la línea~$n+2$. Por tanto, si el !!{tableau} anterior era
+  cerrado, el nuevo también lo es. Este demuestra que $\Gamma$ es
+  inconsistente, pues las oraciones de todos los supuestos pertenecen a~$\Gamma$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  Si $\Gamma \cup \{!A\}$ y $\Gamma \cup \{\lnot !A\}$ son ambos
+  inconsistentes, entonces $\Gamma$ es inconsistente.
+\end{prop}
+
+\begin{proof}
+  Si existen $!B_1$, \dots, $!B_n \in \Gamma$ y $!C_1$, \dots,
+  $!C_m \in \Gamma$ tales que
+  \begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{ y}\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  tienen ambos !!{tableau}s cerrados, podemos construir un único
+  !!{tableau} combinado que demuestra que $\Gamma$ es inconsistente usando
+  como supuestos $\sFmla{\True}{!B_1}$, \dots,
+  $\sFmla{\True}{!B_n}$ junto con $\sFmla{\True}{!C_1}$, \dots,
+  $\sFmla{\True}{!C_m}$, seguidas de una aplicación de la regla \Cut{}. Esto
+  produce dos ramas: una comienza con $\sFmla{\True}{!A}$ y la otra con
+  $\sFmla{\False}{!A}$.
+  
+  En el lado izquierdo, añádase la parte del primer !!{tableau} situada
+  debajo de sus supuestos. Aquí toda aplicación de una regla sigue siendo
+  correcta, pues están disponibles todos los supuestos del primer
+  !!{tableau}, incluido $\sFmla{\True}{!A}$. Por tanto, toda rama situada
+  debajo de $\sFmla{\True}{!A}$ se cierra.
+  
+  En el lado derecho, añádase la parte del segundo !!{tableau} situada debajo
+  de sus supuestos, eliminando los resultados de toda aplicación de~$\TRule{\True}{\lnot}$ a $\sFmla{\True}{\lnot !A}$. La conclusión de
+  aplicar $\TRule{\True}{\lnot}$ a $\sFmla{\True}{\lnot !A}$ es
+  $\sFmla{\False}{!A}$, que no obstante está disponible, pues es la
+  conclusión de la regla \Cut{} en el lado derecho del !!{tableau} combinado.
+
+  Si una rama del segundo tableau estaba cerrada porque contenía el
+  supuesto $\sFmla{\True}{\lnot !A}$ (que ya no aparece como supuesto en
+  el !!{tableau} combinado), así como $\sFmla{\False}{\lnot !A}$, podemos
+  aplicar $\TRule{\False}{\lnot}$ a $\sFmla{\False}{\lnot !A}$ para obtener
+  $\sFmla{\True}{!A}$. La rama correspondiente del !!{tableau} combinado
+  también se cierra ahora, pues contiene la conclusión derecha de la regla
+  \Cut{}, $\sFmla{\False}{!A}$. Si una rama del segundo !!{tableau} se cerró
+  por cualquier otro motivo, la rama correspondiente del !!{tableau}
+  combinado también se cierra, pues toda !!{signed formula} distinta de
+  $\sFmla{\True}{\lnot !A}$ que aparece en la rama del segundo !!{tableau}
+  anterior también aparece en la rama correspondiente del !!{tableau}
+  combinado.
+  \end{proof}
+
+\end{document}

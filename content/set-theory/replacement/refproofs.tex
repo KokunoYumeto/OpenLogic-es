@@ -1,0 +1,177 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{replacement}{refproofs}
+\olsection{Apéndice: Resultados en torno al reemplazo}
+
+En esta sección se demostrará la reflexión dentro de $\ZF$. También se demostrará
+un sentido en el que la reflexión es equivalente al reemplazo. Y se demostrará una
+consecuencia interesante de todo ello, relativa a la fuerza de
+reflexión/reemplazo. \emph{Advertencia: esta es, con diferencia, la parte de
+matemáticas más avanzada de este manual.} 
+
+Se comenzará con un lema que, por brevedad, emplea el recurso notacional de la
+\emph{barra superior} para tratar secuencias de variables u objetos. Así,
+``$\overline{a}_k$'' abrevia ``$a_{k_1}$, \dots, $a_{k_n}$'', donde el contexto
+determina $n$.
+
+\begin{lem}\ollabel{lemreflection}
+Para cada $1 \leq i \leq k$, sea $\phi_i(\overline{v}_i, x)$ una fórmula.
+Entonces, para cada $\alpha$, existe algún $\beta > \alpha$ tal que, para
+cualesquiera $\overline{a}_1, \ldots, \overline{a}_k \in V_\beta$ y cada $1
+\leq i \leq k$:
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+Se define un término $\mu$ como sigue: $\mu(\overline{a}_1, \ldots,
+\overline{a}_k)$ es la menor etapa, $V$, que satisface todos los condicionales
+siguientes, para $1 \leq i \leq k$:
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+Es fácil comprobar que $\mu(\overline{a}_1, \ldots, \overline{a}_k)$ existe para
+todos $\overline{a}_1, \ldots, \overline{a}_k$. Ahora, utilizando el reemplazo y el
+teorema de recursión, defínase:
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{n < \omega} S_n.
+\end{align*}
+Cada $S_n$, y por tanto el propio $S$, es una etapa posterior a $V_\alpha$.
+Fíjense ahora $\overline{a}_1$, \dots,~$\overline{a}_k \in S$; existe, pues,
+algún $n < \omega$ tal que $\overline{a}_1$, \dots, $\overline{a}_k \in S_n$.
+Fíjese algún $1 \leq i \leq k$ y supóngase que $\exists x
+\phi_i(\overline{a}_i,x)$. Entonces, por construcción, $(\exists x \in
+\mu(\overline{a}_1, \ldots, \overline{a}_k))\phi_i(\overline{a}_i, x)$, por lo
+que $(\exists x \in S_{n+1})\phi_i(\overline{a}_i, x)$ y, en consecuencia,
+$(\exists x \in S)\phi_i(\overline{a}_i, x)$. Así, $S$ es el $V_\beta$ buscado.
+\end{proof}
+\noindent 
+Ahora puede demostrarse \olref[sth][replacement][ref]{reflectionschema} de
+manera bastante directa:
+
+\begin{proof}[Demostración] 
+Fíjese $\alpha$. Sin pérdida de generalidad, puede suponerse que los únicos
+operadores lógicos de $\phi$ son $\exists$, $\lnot$ y $\land$ (pues son expresivamente
+adecuadas). Sean $\psi_1, \ldots, \psi_k$ una enumeración de las subfórmulas de
+$\phi$ por orden de complejidad, de modo que $\psi_k = \phi$. Por
+\olref{lemreflection}, existe un $\beta > \alpha$ tal que, para cualquier
+$\overline{a}_i \in V_\beta$ y cada $1 \leq i \leq k$:
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+Por inducción sobre la complejidad de $\psi_i$, se mostrará que
+$\psi_i(\overline{a}_i) \leftrightarrow \psi_i^{V_\beta}(\overline{a}_i)$ para
+cualquier $\overline{a}_i \in V_\beta$. 	Si $\psi_i$ es atómica, esto es
+trivial. El bicondicional también establece que, cuando $\psi_i$ es una
+negación o conjunción de subfórmulas que satisfacen esta propiedad, la propia
+$\psi_i$ la satisface. Por tanto, el único caso interesante concierne a la
+cuantificación. Fíjese $\overline{a}_i \in V_\beta$; entonces:
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ si y solo si }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{por definición}\\
+	&\text{ si y solo si }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{por hipótesis}\\
+	&\text{ si y solo si }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{por \eqref{reflectionnicelybehaved}}
+\end{align*}
+Esto completa la inducción; el resultado se sigue porque $\psi_k = \phi$.
+\end{proof}
+
+Se ha demostrado la reflexión en $\ZF$. La demostración sigue esencialmente a
+\citet{Montague1961}. Ahora se desea demostrar en $\Z$ que la reflexión implica
+el reemplazo. La demostración sigue a \citet{Levy1960}, pero con una
+simplificación. 
+
+Como se trabaja en $\Z$, no puede presentarse la reflexión exactamente en la forma
+anterior. Al fin y al cabo, la reflexión se formuló mediante la notación
+``$V_\alpha$'', que no puede definirse en $\Z$ (véase
+\olref[sth][spine][zf]{sec}). Por ello se ofrecerá en su lugar la siguiente
+formulación aparentemente más débil de reflexión:
+
+\begin{defish}
+\emph{Reflexión débil.} Para cualquier fórmula $\phi$, existe un conjunto
+transitivo $S$ tal que $0$, $1$ y todos los parámetros de $\phi$ son
+!!{element}s de $S$, y $(\forall \overline{x} \in S)(\phi \liff \phi^S)$.
+\end{defish}
+
+Para utilizar esto con el fin de demostrar el reemplazo, se seguirá primero a
+\citet[primera parte del Teorema 2]{Levy1960} y se mostrará que pueden
+``reflejarse'' dos fórmulas a la vez:
+
+\begin{lem}[en $\Z + \text{Reflexión débil}$.]\ollabel{lem:reflect}
+Para cualesquiera fórmulas $\psi, \chi$, existe un conjunto transitivo $S$ tal
+que $0$ y $1$ (y todos los parámetros de las fórmulas) son !!{element}s de $S$,
+y $(\forall \overline{x} \in S)((\psi \liff \psi^S) \land (\chi \liff
+\chi^S))$.
+\end{lem}
+
+\begin{proof}
+Sea $\phi$ la fórmula $(z = 0 \land \psi) \lor (z = 1 \land \chi)$. 
+
+Aquí se utiliza una abreviatura; debería desarrollarse ``$z = 0$'' como
+``$\forall t\, t \notin z$'' y ``$z =1$'' como ``$\forall s(s \in z \liff
+\forall t\, t \notin s)$''. Pero, como $0, 1 \in S$ y $S$ es transitivo, estas
+fórmulas son \emph{absolutas} para $S$; es decir, se aplican al mismo objeto se
+restrinjan o no sus cuantificadores a $S$.\footnote{Más formalmente, si $\xi$ es
+cualquiera de estas fórmulas, $\xi(z) \liff \xi^S(z)$.}
+
+Por Reflexión débil, existe algún $S$ adecuado tal que:
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{es decir, }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{es decir, }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{es decir, }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\end{align*}
+La segunda afirmación implica la tercera porque ``$z = 0$'' y ``$z=1$'' son
+absolutas para $S$; la cuarta se sigue de que $0 \neq 1$.
+\end{proof}\noindent Ahora puede obtenerse el reemplazo simplemente siguiendo y
+simplificando a \citet[Teorema 6]{Levy1960}:
+
+\begin{thm}[en $\Z$ + Reflexión débil]\label{thm:replacement} 
+Para cualquier fórmula $\phi(v,w)$ y cualquier $A$, si $(\forall x \in
+A)\lexists![y][\phi(x,y)]$, entonces existe $\Setabs{y}{(\exists x \in A)\phi(x,y)}$.
+\end{thm}
+
+\begin{proof}
+Fíjese $A$ tal que $(\forall x \in A)\lexists![y][\phi(x,y)]$, y defínanse las
+fórmulas:
+\begin{align*}
+	\psi &\text{ es } (\phi(x, z) \land A = A)\\
+	\chi &\text{ es } \lexists[y][\phi(x, y)]
+\end{align*}
+Utilizando \olref{lem:reflect}, como $A$ es un parámetro de $\psi$, existe un
+conjunto transitivo~$S$ tal que $0, 1, A \in S$ (junto con cualesquiera otros
+parámetros), y tal que:
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+Por tanto, en particular:
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+Combinando estas afirmaciones y observando que $A \subseteq S$, pues $A \in S$
+y $S$ es transitivo:
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+Ahora $(\forall x \in A)(\lexists![y \in S])\phi(x, y)$, porque $(\forall x \in
+A)\lexists![y][\phi(x, y)]$. Entonces separación proporciona $\Setabs{y \in
+S}{(\exists x \in A) \phi(x, y)} = \Setabs{y}{(\exists x \in A) \phi(x, y)}$.
+\end{proof}
+
+\end{document}

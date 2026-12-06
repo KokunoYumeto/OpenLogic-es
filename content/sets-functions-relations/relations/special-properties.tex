@@ -1,0 +1,83 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: special-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{prp}
+\olsection{Propiedades especiales de las relaciones}
+
+\begin{intro}
+Algunas clases de relaciones son tan frecuentes que han recibido nombres
+especiales. Por ejemplo, $\le$ y~$\subseteq$ relacionan sus respectivos
+dominios (digamos, $\Nat$ en el caso de~$\le$ y $\Pow{A}$ en el caso
+de~$\subseteq$) de maneras semejantes. Para precisar en qué se parecen y en
+qué difieren estas relaciones, las clasificamos según ciertas propiedades
+especiales que pueden poseer. Algunas de estas propiedades, o sus
+combinaciones, resultan especialmente importantes: los órdenes y las
+relaciones de equivalencia.
+\end{intro}
+
+\begin{defn}[Reflexividad]
+Una relación $R \subseteq A^2$ es \emph{reflexiva} si y solo si, para todo $x
+\in A$, se cumple $Rxx$.
+\end{defn}
+
+\begin{defn}[Transitividad]
+Una relación $R \subseteq A^2$ es \emph{transitiva} si y solo si, siempre que
+se cumplen $Rxy$ y $Ryz$, también se cumple $Rxz$.
+\end{defn}
+
+\begin{defn}[Simetría]
+Una relación~$R \subseteq A^2$ es \emph{simétrica} si y solo si, siempre que
+se cumple $Rxy$, también se cumple~$Ryx$.
+\end{defn}
+
+\begin{defn}[Antisimetría]
+Una relación~$R \subseteq A^2$ es \emph{anti\-simé\-trica} si y solo si, siempre
+que se cumplen tanto $Rxy$ como $Ryx$, se tiene $x=y$ (o, dicho de otro modo:
+si $x\neq y$, entonces $\lnot Rxy$ o $\lnot Ryx$).
+\end{defn}
+
+\begin{explain}
+En una relación simétrica, $Rxy$ y $Ryx$ se cumplen siempre a la vez, o no se
+cumple ninguno. En una relación antisimétrica, la única manera de que $Rxy$ y
+$Ryx$ se cumplan a la vez es que $x = y$. Obsérvese que esto no \emph{exige}
+que $Rxy$ y $Ryx$ se cumplan cuando $x = y$, sino únicamente que no lo
+excluye. Por ello, una relación antisimétrica puede ser reflexiva, pero no toda
+relación antisimétrica es reflexiva. Obsérvese también que ser antisimétrica y
+no ser simétrica son condiciones distintas. De hecho, una relación puede ser
+simétrica y antisimétrica al mismo tiempo (por ejemplo, la relación identidad).
+\end{explain}
+
+\begin{defn}[Conexidad]
+Una relación $R \subseteq A^2$ es \emph{conexa} si, para todos $x,y\in A$, si
+$x \neq y$, entonces se cumple $Rxy$ o~$Ryx$.
+\end{defn}
+
+\begin{prob}
+Dé ejemplos de relaciones que sean (a) reflexivas y simétricas, pero no
+transitivas; (b) reflexivas y antisimétricas; (c) antisimétricas y transitivas,
+pero no reflexivas; y (d) reflexivas, simétricas y transitivas. No use
+relaciones sobre números ni conjuntos.
+\end{prob} 
+ 
+\begin{defn}[Irreflexividad]
+Una relación $R \subseteq A^2$ se llama \emph{irreflexiva} si, para todo $x
+\in A$, no se cumple $Rxx$.
+\end{defn}
+
+\begin{defn}[Asimetría]
+Una relación $R \subseteq A^2$ se llama \emph{asimétrica} si no hay ningún par
+$x,y\in A$ para el cual se cumplan a la vez $Rxy$ y~$Ryx$.
+\end{defn}
+
+Obsérvese que, si $A \neq \emptyset$, ninguna relación irreflexiva sobre~$A$
+es reflexiva, y toda relación asimétrica sobre~$A$ es también antisimétrica.
+Sin embargo, si $A$ tiene al menos dos !!{element}s, existen relaciones
+$R \subseteq A^2$ que no son reflexivas ni
+irreflexivas, y existen relaciones antisimétricas que no son asimétricas.
+
+\end{document}

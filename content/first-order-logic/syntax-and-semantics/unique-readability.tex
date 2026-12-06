@@ -1,0 +1,204 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{unq}
+
+\olsection{Lectura única}
+
+\begin{explain}
+La manera en que definimos las !!{formula}s garantiza que toda !!{formula}
+tiene una \emph{lectura única}; es decir, en esencia solo hay una manera de
+construirla conforme a nuestras reglas de formación de !!{formula}s y una
+sola manera de «interpretarla». Si no fuera así, tendríamos !!{formula}s
+ambiguas, esto es, !!{formula}s con más de una lectura o interpretación, y
+está claro que queremos evitarlo. Pero, aún más importante, sin esta
+propiedad la mayoría de las definiciones y demostraciones que presentaremos
+no funcionarían.
+
+Quizá la mejor manera de aclararlo sea ver qué ocurriría si hubiéramos dado
+reglas deficientes para formar !!{formula}s, incapaces de garantizar la
+lectura única. Por ejemplo, podríamos haber olvidado los paréntesis en las
+reglas de formación de las conectivas y haber permitido lo siguiente:
+\begin{quote}
+Si $!A$ y $!B$ son !!{formula}s, entonces $!A \lif !B$ también lo es.
+\end{quote}
+Partiendo de una fórmula atómica $!D$, esto nos permitiría formar $!D \lif
+!D$. A partir de esta y de $!D$, obtendríamos $!D \lif !D \lif !D$. Pero
+hay dos maneras de hacerlo:
+\begin{enumerate}
+\item Tomamos $!D$ como $!A$ y $!D \lif !D$ como $!B$.
+\item Tomamos $!A$ como $!D \lif !D$ y $!B$ como~$!D$.
+\end{enumerate}
+En correspondencia con ello, hay dos maneras de «leer» la
+!!{formula}~$!D \lif !D \lif !D$. Tiene la forma $!B \lif !C$, donde $!B$
+es $!D$ y $!C$ es $!D \lif !D$, pero \emph{también} tiene la forma $!B
+\lif !C$, con $!B$ igual a $!D \lif !D$ y $!C$ igual a~$!D$.
+
+Si esto ocurre, nuestras definiciones no siempre funcionarán. Por ejemplo,
+cuando definimos el !!{main operator} de una fórmula, decimos: en una
+fórmula de la forma $!B \lif !C$, el !!{main operator} es la aparición
+indicada de~$\lif$. Pero, si podemos hacer corresponder la fórmula $!D \lif
+!D \lif !D$ con $!B \lif !C$ de las dos maneras mencionadas, en un caso
+obtenemos como !!{main operator} la primera aparición de $\lif$ y, en
+el otro, la segunda. Sin embargo, pretendemos que el !!{main operator}
+sea una \emph{función} de las fórmulas no atómicas; es decir, toda !!{formula} no atómica debe
+tener exactamente una aparición del !!{main
+  operator}.
+\end{explain}
+
+\begin{lem}
+El número de paréntesis izquierdos y derechos de !!a{formula}~$!A$ es el
+mismo.
+\end{lem}
+
+\begin{proof}
+Lo demostramos por inducción sobre la manera en que se construye $!A$. Esto
+requiere dos cosas: (a) primero debemos demostrar que todas las fórmulas
+atómicas poseen la propiedad en cuestión (la base de inducción); (b) después
+debemos demostrar que, cuando construimos fórmulas nuevas a partir de otras
+dadas, las nuevas poseen la propiedad siempre que las antiguas la posean.
+
+Sea $l(!A)$ el número de paréntesis izquierdos y $r(!A)$ el número de
+paréntesis derechos de~$!A$; de modo análogo, sean $l(t)$ y $r(t)$ los
+números de paréntesis izquierdos y derechos de un término~$t$.
+
+\begin{prob}
+    Demuestre que, para todo término~$t$, $l(t) = r(t)$.
+\end{prob}
+
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\indfrm$ tiene $0$ paréntesis
+    izquierdos y $0$ paréntesis derechos.}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\indfrm$ tiene $0$ paréntesis
+    izquierdos y $0$ paréntesis derechos.}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1,\dots,t_n}}{$l(\indfrm) = 1 + l(t_1) +
+  \dots + l(t_n) = 1 + r(t_1) + \dots + r(t_n) = r(\indfrm)$. Aquí
+  utilizamos el hecho, dejado como ejercicio, de que $l(t) = r(t)$ para todo
+  término~$t$.}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$l(\indfrm) = l(t_1) + l(t_2) =
+  r(t_1) + r(t_2) = r(\indfrm)$.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{Por la hipótesis de inducción,
+    $l(!B) = r(!B)$. Por tanto, $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$.}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{Por la hipótesis de inducción, $l(!B) =
+  r(!B)$ y $l(!C) = r(!C)$. Por tanto, $l(\indfrm) = 1 + l(!B) + l(!C) =
+  1 + r(!B) + r(!C) = r(\indfrm)$.}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{Por la hipótesis de
+    inducción, $l(!B) = r(!B)$. Por tanto, $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$.}}{}
+
+% Print case for \lexists if prvEx and not prvAll
+\tagitem{prvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{Por la hipótesis
+    de inducción, $l(!B) = r(!B)$. Por tanto, $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$.}}
+
+% Just say similarly if prvEx and prvAll
+\tagitem{notprvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{De modo análogo.}}
+\end{enumerate}
+\end{proof}
+
+\begin{defn}[Segmento inicial propio]
+Una cadena de símbolos $!B$ es un \emph{segmento inicial propio} de una cadena de
+símbolos~$!A$ si al concatenar $!B$ con una cadena no vacía de símbolos se
+obtiene~$!A$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:no-prefix}
+Si $!A$ es !!a{formula} y $!B$ es un segmento inicial propio de $!A$, entonces $!B$
+no es !!a{formula}.
+\end{lem}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][unq]{lem:no-prefix}.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:unique-atomic}
+Si $!A$ es una !!{formula} atómica, entonces satisface una y solo una de las
+condiciones siguientes.
+\begin{enumerate}
+\tagitem{prvFalse}{$!A \ident \lfalse$.}{}
+\tagitem{prvTrue}{$!A \ident \ltrue$.}{}
+\item $!A \ident \Atom{R}{t_1,\dots,t_n}$, donde $R$ es un !!{predicate}
+  de $n$ lugares, $t_1$, \dots, $t_n$ son términos y cada uno de $R$, $t_1$,
+  \dots, $t_n$ queda determinado de manera única.
+\item $!A \ident \eq[t_1][t_2]$, donde $t_1$ y $t_2$ son términos
+  determinados de manera única.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][unq]{prop:unique-atomic} (sugerencia: formule y
+demuestre una versión de \olref[fol][syn][unq]{lem:no-prefix} para términos).
+\end{prob}
+
+\begin{prop}[Lectura única]
+Toda !!{formula} satisface una y solo una de las condiciones siguientes.
+\begin{enumerate}
+\item $!A$ es atómica.
+
+\tagitem{prvNot}{$!A$ tiene la forma $\lnot !B$.}{}
+
+\tagitem{prvAnd}{$!A$ tiene la forma $(!B \land !C)$.}{}
+
+\tagitem{prvOr}{$!A$ tiene la forma $(!B \lor !C)$.}{}
+
+\tagitem{prvIf}{$!A$ tiene la forma $(!B \lif !C)$.}{}
+
+\tagitem{prvIff}{$!A$ tiene la forma $(!B \liff !C)$.}{}
+
+\tagitem{prvAll}{$!A$ tiene la forma $\lforall[x][!B]$.}{}
+
+\tagitem{prvEx}{$!A$ tiene la forma $\lexists[x][!B]$.}{}
+\end{enumerate}
+Además, en cada caso $!B$, o bien $!B$ y $!C$, quedan determinados de manera
+única. Esto significa, por ejemplo, que no hay pares distintos $!B$, $!C$ y
+$!B'$, $!C'$ tales que $!A$ tenga a la vez la forma
+\iftag{prvIf}{$(!B \lif !C)$ y $(!B' \lif !C')$.}{
+    \iftag{prvOr}{$(!B \lor !C)$ y $(!B' \lor !C')$.}{
+      \iftag{prvAnd}{$(!B \land !C)$ y $(!B' \land !C')$.}{}}}
+\end{prop}
+
+\begin{proof}
+Las reglas de formación exigen que, si !!a{formula} no es atómica, comience
+con un paréntesis de apertura~(, 
+\iftag{prvNot}{$\lnot$,}{} o un cuantificador. Por otra parte, toda
+!!{formula} que comience con uno de los símbolos siguientes debe ser
+atómica: !!a{predicate}, !!a{function}, !!a{constant}, !!a{variable}
+\iftag{prvFalse}{, $\lfalse$}{}\iftag{prvTrue}{, $\ltrue$}{}.
+
+Por tanto, solo debemos mostrar que, si $!A$ tiene la forma $(!B \ast !C)$ y
+también la forma $(!B' \mathbin{\ast'} !C')$, entonces $!B \ident !B'$,
+$!C \ident !C'$ y $\ast = {\ast'}$.
+
+Supongamos, pues, que se dan tanto $!A \ident (!B \ast !C)$ como $!A \ident
+(!B' \mathbin{\ast'} !C')$. Entonces, o bien $!B \ident !B'$, o bien no. En
+el primer caso, es evidente que $\ast = {\ast'}$ y $!C \ident !C'$, pues
+entonces son subcadenas de $!A$ que comienzan en el mismo lugar y tienen la
+misma longitud. El otro caso es $!B \not\ident !B'$. Como $!B$ y $!B'$ son
+ambas subcadenas de $!A$ que comienzan en el mismo lugar, una debe ser un
+segmento inicial propio de la otra. Pero esto es imposible por
+\olref{lem:no-prefix}.
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,68 @@
+% Part: second-order-logic
+% Chapter: sol-and-sets
+% Section: cardinalities
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{set}{crd}
+
+\olsection{Cardinalidades de conjuntos}
+
+\begin{explain}
+Así como podemos expresar que el dominio es finito o infinito,
+!!{enumerable} o !!{nonenumerable}, podemos definir la propiedad de que un
+subconjunto de~$\Domain{M}$ sea finito o infinito, !!{enumerable} o
+!!{nonenumerable}.
+\end{explain}
+
+\begin{prop}
+La fórmula $\fn{Inf}(X) \ident$
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
+      \eq[x][y])]] \land {} \\
+\lexists[y][(X(y) \land \lforall[x][(X(x) \lif \eq/[y][u(x)])])])]
+\end{multline*}
+se satisface con respecto a una asignación de variables~$s$ si y solo si
+$s(X)$ es infinito.
+\end{prop}
+
+\begin{prop}
+La fórmula $\fn{Count}(X) \ident $
+\begin{multline*}
+\lnot \lexists[z][X(z)] \lor
+\lexists[z][\lexists[u][(X(z) \land
+    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\
+\lforall[Y][((Y(z) \land
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
+\end{multline*}
+se satisface con respecto a una asignación de variables~$s$ si y solo si
+$s(X)$ es !!{enumerable}.
+\end{prop}
+
+Por el teorema de Cantor sabemos que existen conjuntos !!{nonenumerable}s y,
+de hecho, que hay infinitos niveles distintos de tamaños infinitos. La
+teoría de conjuntos desarrolla toda una aritmética de tamaños de conjuntos
+y asigna números cardinales infinitos a los conjuntos. Los números naturales
+sirven como números cardinales que miden los tamaños de los conjuntos
+finitos. La cardinalidad de los conjuntos !!{denumerable}s es la primera
+cardinalidad infinita, denominada~$\aleph_0$ (``álef subcero'' o
+``álef cero''). El siguiente tamaño infinito es~$\aleph_1$. Es el menor
+tamaño que puede tener un conjunto sin ser numerable (es decir, de
+tamaño~$\aleph_0$). Podemos definir «$X$ tiene tamaño $\aleph_0$» como
+$\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. $X$ tiene tamaño
+$\aleph_1$ si y solo si no es numerable y todos sus subconjuntos de
+cardinalidad estrictamente menor son numerables. Por tanto, podemos
+expresarlo mediante la fórmula
+$\fn{Aleph}_1(X) \ident \lnot\fn{Count}(X) \land
+\lforall[Y][(Y \subseteq X \lif (\fn{Count}(Y) \lor \cardeq{X}{Y}))]$.
+Tener tamaño $\aleph_2$ se define de manera análoga, etc.
+
+Hay un tamaño de especial interés, la llamada cardinalidad del continuo. Es
+el tamaño de $\Pow{\Nat}$ o, de manera equivalente, el tamaño de~$\Real$.
+Que un conjunto tenga el tamaño del continuo también puede expresarse en la
+lógica de segundo orden, pero requiere algo más de trabajo.
+
+\end{document}

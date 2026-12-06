@@ -1,0 +1,40 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{sem}
+\olsection{Nociones semánticas}
+
+\begin{explain}
+Las nociones lógicas centrales de \emph{validez}, \emph{consecuencia} y
+\emph{satisfacibilidad} se definen del mismo modo para la lógica de segundo
+orden que para la lógica de primer orden, salvo que la relación de
+satisfacción subyacente es ahora la correspondiente a las !!{formula}s de
+segundo orden. Por supuesto, una !!{sentence} de segundo orden es
+!!a{formula} en la que todas las variables, incluidas las variables de
+predicado y de función, están ligadas.
+\end{explain}
+
+\begin{defn}[Validez]
+Una oración $!A$ es \emph{válida}, $\Entails !A$, si y solo si
+$\Sat{M}{!A}$ para toda !!{structure}~$\Struct M$.
+\end{defn}
+
+\begin{defn}[Consecuencia]
+Un conjunto de oraciones~$\Gamma$ \emph{tiene como consecuencia} una
+oración~$!A$, $\Gamma \Entails !A$, si y solo si, para toda
+!!{structure}~$\Struct M$ con $\Sat{M}{\Gamma}$, se cumple
+$\Sat{M}{!A}$.
+\end{defn}
+
+\begin{defn}[Satisfacibilidad]
+Un conjunto de oraciones~$\Gamma$ es \emph{satisfacible} si
+$\Sat{M}{\Gamma}$ para alguna !!{structure}~$\Struct M$. Si $\Gamma$ no es
+satisfacible, se denomina \emph{insatisfacible}.
+\end{defn}
+
+\end{document}

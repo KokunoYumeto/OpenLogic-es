@@ -1,0 +1,55 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: pairs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{pai}
+\olsection{Pares y predecesor}
+
+\begin{defn}
+El par de $M$ y $N$ (que se escribe $\tuple{M,N}$) se define como sigue:
+\[
+\tuple{M,N} \ident \lambd[f][fMN].
+\]
+Aquí se elige $f$ de modo que $f \notin FV(MN)$.
+\end{defn}
+  
+Intuitivamente, es una función que acepta una función y la aplica a los dos
+elementos del par. Siguiendo esta idea, tenemos el siguiente constructor,
+que toma dos términos y devuelve el par que los contiene:
+\[
+  \fn{Pair} \ident \lambd[mn][\lambd[f][fmn]]
+\]
+Dado un par, también queremos recuperar sus elementos. Para ello necesitamos
+dos funciones de acceso, que aceptan un par como argumento y devuelven su
+primer o su segundo elemento:
+\begin{align*}
+  \fn{Fst} & \ident \lambd[p][p(\lambd[mn][m])]\\
+  \fn{Snd} & \ident \lambd[p][p(\lambd[mn][n])]
+\end{align*}
+
+\begin{prob}
+  Explique por qué funcionan las funciones de acceso $\fn{Fst}$ y
+  $\fn{Snd}$.
+\end{prob}
+
+Ahora podemos usar pares para !!{lambda define} la función predecesor:
+\[
+  \fn{Pred} \ident \lambd[n][\fn{Fst}(n (\lambd[p][\tuple{\fn{Snd}\, {p}, \fn{Succ}(\fn{Snd}\, {p})}]) \tuple{\num 0, \num 0})]
+\]
+Recuérdese que $\num n\, f x$ se reduce a $f^{n}(x)$; en este caso, $f$ es
+una función que acepta un par $p$ y devuelve un nuevo par que contiene el
+segundo componente de $p$ y el sucesor del segundo componente; $x$ es el par
+$\tuple{0,0}$. Por lo tanto, el resultado es $\tuple{0,0}$ cuando $n=0$, y
+$\tuple{\num{n-1}, \num n}$ en caso contrario. Entonces, $\fn{Pred}$
+devuelve el primer componente del resultado.
+
+La resta puede definirse aplicando $\fn{Pred}$ a $a$ un total de $b$ veces:
+\[
+\fn{Sub} \ident \lambd[ab][b \fn{Pred}\, a].
+\]
+    
+\end{document}

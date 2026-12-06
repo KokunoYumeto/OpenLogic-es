@@ -1,0 +1,142 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{int}
+
+\olsection{Introducción}
+
+El cálculo lambda es un modelo sencillo de computación. Opera con términos
+construidos a partir de variables. Si $N$ y $M$ son términos, entonces $(NM)$
+también es un término (``$N$ aplicado a~$M$''). Si $N$ es un término,
+$\lambd[x][N]$ también lo es. Si $N$ contiene la variable~$x$, las apariciones que eran libres en~$N$
+quedan ligadas en $\lambd[x][N]$ por el operador
+$\lambd[x]$ y, por tanto, dejan de ser libres. Se dice que un término de la
+forma $(\lambd[x][N]M)$ se $\beta$-contrae a $\Subst{N}{M}{x}$ (el resultado de
+sustituir cada aparición libre de $x$ en~$N$ por $M$, renombrando antes
+las variables ligadas cuando sea necesario para evitar la captura). Un término $N$ se
+$\beta$-convierte en~$N'$ si $N'$ se obtiene de $N$ mediante la
+$\beta$-contracción de un subtérmino, y se escribe $N \redone N'$. Una
+computación en el cálculo~$\lambd$ es una secuencia $N \redone N_1
+\redone N_2 \redone \dots$. Si esta secuencia termina en un término $N_k$ en el que ningún
+subtérmino puede $\beta$-contraerse, se lo denomina \emph{normal} o una forma
+normal de~$N$. Puede entenderse la computación en el cálculo~$\lambd$ como una
+secuencia de este tipo. La computación se detiene si produce una forma normal,
+y esa forma normal es el resultado de la computación. Este modelo sencillo de
+computación resulta ser Turing completo: toda función recursiva parcial puede
+ser computada por un término del cálculo~$\lambd$.
+
+Haskell Curry y William Howard descubrieron de manera independiente una
+estrecha semejanza entre la deducción natural y el cálculo~$\lambd$.
+Intuitivamente, un término $\lambd[x][N]$ es una función: $x$ es el argumento;
+$N$ indica cómo calcular el valor dado~$x$. El término $(\lambd[x][N]M)$
+representa entonces la aplicación de la función $\lambd[x][N]$ al argumento~$M$,
+y la $\beta$-contracción indica cómo evaluarlo: se sustituye $x$ en $N$ por~$M$
+(y se continúa evaluando el término resultante). Considérense ahora estas
+expresiones como funciones con dominio y codominio fijos. Si el dominio de
+$\lambd[x][N]$ es $A$ y su codominio es~$B$, la variable~$x$ debe tomar solo
+argumentos de~$A$ y $N$ debe producir valores de~$B$. En consecuencia,
+$(\lambd[x][N]M)$ solo debe tener sentido si $\lambd[x][N]$ es una función
+$A \to B$ y $M \in A$. Al añadir esta información al cálculo~$\lambd$ se
+obtiene una versión \emph{tipada} del cálculo~$\lambd$. En el cálculo~$\lambd$ tipado no toda expresión
+$(\lambd[x][N]M)$ es admisible, sino solo aquellas en las que los ``tipos'' de
+$\lambd[x][N]$ y $M$ encajan entre sí, es decir, $\lambd[x][N]$ tiene tipo
+$A \lif B$ y $M$ tiene tipo~$A$. El tipo de $\lambd[x][N]$ es $A \to B$ solo si
+el tipo de $x$ es $A$ y el de $N$ es~$B$. En general, no toda expresión
+$(M_1M_2)$ es admisible. Solo lo son los términos $(M_1M_2)$ en los que $M_1$
+tiene tipo $A \to B$ y $M_2$ tiene tipo~$A$; en tal caso, $(M_1M_2)$ tiene
+tipo~$B$. 
+
+Estas reglas de tipado se corresponden claramente con !!{derivation}s de
+deducción natural, donde los tipos están representados por !!{formula}s y las
+propias !!{derivation}s por términos~$\lambd$. Por ejemplo, !!a{derivation} de
+$!A \lif !B$ que termine en \Intro{\lif} corresponde a un término $\lambd[\typeof{x}{!A}][N]$, que tiene
+el tipo función $!A \lif !B$. Las reglas de inferencia de la deducción natural
+corresponden a reglas de tipado del cálculo lambda tipado; por ejemplo,
+\begin{prooftree}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof\bottomAlignProof
+  \quad\text{corresponde a}\quad
+  \Axiom$x: !A \fCenter N: !B$
+  \UnaryInf$ \fCenter \lambd[\typeof{x}{!A}][N] : !A \lif !B$
+\end{prooftree}
+donde la regla de la derecha significa que, si $x$ tiene tipo~$!A$ y $N$
+tiene tipo~$!B$, entonces $\lambd[\typeof{x}{!A}][N]$ tiene tipo~$!A \lif
+!B$.
+
+La regla $\Elim\lif$ corresponde a la regla de tipado de los términos de
+aplicación, es decir,
+\[
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\text{corresponde a}\quad
+  \Axiom$\fCenter M_1: !A \lif !B$
+  \Axiom$\fCenter M_2: !A$
+  \BinaryInf$ \fCenter (M_1M_2) : !B$
+  \DisplayProof
+\]
+Si una regla \Intro\lif{} va seguida inmediatamente de una regla \Elim\lif{},
+la !!{derivation} puede simplificarse:
+\begin{gather*}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\redone\quad
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+lo cual corresponde a la $\beta$-contracción de términos lambda
+\[
+(\lambd[\typeof{x}{!A}][N]M) \quad\redone\quad
+\Subst{N}{M}{x}.
+\]
+
+Existen correspondencias semejantes entre las reglas de $\land$ y los tipos
+``producto'', y entre las reglas de $\lor$ y los tipos ``suma''.
+
+Esta correspondencia entre términos del cálculo lambda simplemente tipado y
+!!{derivation}s de deducción natural se denomina correspondencia
+``Curry--Howard'', ``demostraciones como programas'' o ``proposiciones como
+tipos''. Además de la correspondencia entre !!{formula}s (proposiciones) y
+tipos, y entre demostraciones y términos, las correspondencias pueden
+resumirse así:
+\begin{center}
+  \begin{tabular}{c c c}
+    lógica & programa \\
+    \hline
+    proposición/!!{formula} & tipo \\
+    demostración & término \\
+    supuesto & variable \\
+    supuesto descargado & variable ligada \\
+    supuesto no descargado & variable libre \\
+    $!A \lif !B$ & tipo función \\
+    $!A \land !B$ & tipo producto \\
+    $!A \lor !B$ & tipo suma \\
+    $\lfalse$ & tipo vacío \\
+    \hline
+  \end{tabular}
+\end{center}
+
+La correspondencia Curry--Howard es uno de los fundamentos de los asistentes
+de demostración automatizados y de los verificadores de tipos para programas,
+ya que comprobar una demostración que atestigua una proposición (como se hizo
+antes) equivale a comprobar si un programa (término) tiene el tipo declarado.
+\end{document}

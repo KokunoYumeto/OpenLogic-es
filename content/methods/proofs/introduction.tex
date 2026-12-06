@@ -1,0 +1,70 @@
+% Parte: métodos
+% Capítulo: demostraciones
+% Sección: introducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{prf}{int}
+
+\olsection{Introducción}
+
+Por su experiencia en cursos introductorios de lógica, quizá se sienta
+cómodo con un sistema de !!{derivation}, probablemente un sistema de
+!!{derivation} de deducción natural o de estilo Fitch, o tal vez un sistema
+de árboles de demostración. Seguramente recuerda haber hecho demostraciones
+en esos sistemas, ya fuera para demostrar !!a{formula} o para mostrar que un
+argumento dado es válido. Para ello, aplicaba las reglas del sistema hasta
+obtener el resultado final deseado. Al razonar \emph{sobre} la lógica también
+demostramos cosas, pero en la mayoría de los casos no usamos un sistema de !!{derivation}. De hecho, la mayoría de las demostraciones que consideramos se
+redactan en español (quizá intercalando algún lenguaje simbólico), en lugar
+de formularse por completo en el lenguaje de la lógica de primer orden. Al
+construir tales demostraciones, al principio podría no saber cómo proceder:
+¿cómo se demuestra algo sin un sistema de !!{derivation}? ¿Cómo se empieza? ¿Cómo
+se sabe si la demostración es correcta?
+
+Antes de intentar una demostración, es importante saber qué es y cómo se
+construye. Como indica su nombre, una \emph{demostración} pretende mostrar
+que algo es verdadero. Puede pensarlo en forma de diálogo: alguien le
+pregunta si algo es verdadero, por ejemplo, si todo número primo distinto de
+dos es impar. No basta con responder «sí»; quizá quiera saber \emph{por qué}.
+En tal caso, usted le daría una demostración.
+
+En el discurso cotidiano puede bastar con esbozar una respuesta o dar una
+respuesta incompleta. En lógica y matemáticas, sin embargo, queremos una
+demostración rigurosa: queremos mostrar que algo es verdadero más allá de
+\emph{toda} duda. Esto significa que cada paso de la demostración debe estar
+justificado y que la justificación debe ser sólida (es decir, el supuesto que
+se usa debe figurar realmente entre los supuestos del enunciado del teorema
+que se demuestra, las definiciones deben aplicarse correctamente, las
+inferencias invocadas como justificación deben ser correctas, etc.).
+
+Por lo general, demostramos algún enunciado. Damos diversos nombres a los
+enunciados que demostramos: proposiciones, teoremas, lemas o corolarios. Una
+proposición es un enunciado básico que merece demostrarse: lo bastante
+importante como para registrarlo, aunque quizá no sea particularmente
+profundo ni se aplique con frecuencia. Un teorema es una proposición
+significativa e importante. Su demostración suele dividirse en varios pasos
+y, a veces, recibe el nombre de quien lo demostró por primera vez (por
+ejemplo, el teorema de Cantor o el teorema de L\"owenheim--Skolem) o del hecho
+al que se refiere (por ejemplo, el teorema de completitud). Un lema es una
+proposición o un teorema que se usa en la demostración de un resultado más
+importante. Para mayor confusión, algunos lemas son resultados importantes
+por derecho propio y también llevan el nombre de quien los introdujo (por
+ejemplo, el lema de Zorn). Un corolario es un resultado que se sigue
+fácilmente de otro.
+
+Un enunciado que debe demostrarse suele contener supuestos que aclaran sobre
+qué tipo de objetos se quiere demostrar algo. Puede comenzar con «Sea $!A$
+!!a{formula} de la forma $!B \lif !C$» o «Supóngase $\Gamma \Proves !A$», o
+con algo semejante. Estas son las \emph{hipótesis} de la proposición, el
+teorema o el lema, y en la demostración se puede suponer que son verdaderas.
+Restringen lo que se demuestra y también introducen nombres para los objetos
+de los que se habla. Por ejemplo, si la proposición comienza con «Sea $!A$
+!!a{formula} de la forma $!B \lif !C$», se está demostrando algo únicamente
+sobre todas las fórmulas de cierto tipo (a saber, los condicionales), y se
+entiende que $!B \lif !C$ es un condicional arbitrario del que tratará la
+demostración.
+
+\end{document}

@@ -1,0 +1,59 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: sentences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{snt}
+
+\olsection{\usetoken{P}{sentence}}
+
+Bien, ahora tenemos un esbozo de definición de la satisfacción («verdadera
+en») para !!{structure}s y !!{formula}s. Pero necesita este componente
+adicional ---una asignación de variables---, mientras que lo que queríamos
+era una definición de las !!{sentence}s. ¿Cómo nos deshacemos de las
+asignaciones y qué son las !!{sentence}s?
+
+Probablemente se recuerde de una primera introducción a la lógica formal una
+discusión acerca de la relación entre las !!{variable}s y los
+cuantificadores. Un cuantificador siempre va seguido de !!a{variable}; en la
+parte de la !!{sentence} a la que se aplica ese cuantificador (su «alcance»),
+entendemos que la !!{variable} está «ligada» por dicho cuantificador. En las
+!!{formula}s no se exigía que toda !!{variable} tuviera un cuantificador
+correspondiente, y las !!{variable}s sin cuantificadores correspondientes se
+denominan «libres» o «no ligadas». Consideraremos !!{sentence}s todas
+aquellas !!{formula}s que no tienen !!{variable}s libres.
+
+Una vez más, no resulta difícil captar la idea intuitiva de cuándo una
+aparición de !!a{variable} en !!a{formula}~$!A$ está ligada, qué
+cuantificador la liga y cuándo está libre. Tal vez se haya aprendido algún
+método para comprobarlo, quizá mediante el recuento de paréntesis. Debemos
+insistir en una definición precisa y, dado que hemos definido las
+!!{formula}s por inducción, también podemos definir por inducción las
+apariciones libres y ligadas de !!a{variable}~$x$ en !!a{formula}~$!A$. Por
+ejemplo, para nuestro lenguaje simplificado, la definición podría ser la
+siguiente:
+\begin{enumerate}
+  \item Si $!A$ es atómica, todas las apariciones de $x$ en ella son libres
+  (es decir, la aparición de $x$ en~$\Atom{\Obj P}{x}$ es libre).
+  \item Si $!A$ tiene la forma $\lnot !B$, entonces una aparición de~$x$
+  en~$\lnot !B$ es libre si y solo si la aparición correspondiente de~$x$ es libre
+  en~$!B$ (es decir, las apariciones libres de variables en~$!B$ son
+  exactamente las apariciones correspondientes en~$\lnot !B$).
+  \item Si $!A$ tiene la forma $(!B \land !C)$, entonces una aparición
+  de~$x$ en~$(!B \land !C)$ es libre si y solo si la aparición correspondiente
+  de~$x$ es libre en~$!B$ o en~$!C$.
+  \item Si $!A$ tiene la forma $\lexists[x][!B]$, ninguna aparición de $x$
+  en~$!A$ es libre; si tiene la forma $\lexists[y][!B]$, donde $y$ es una
+  !!{variable} distinta de~$x$, entonces una aparición de~$x$ en
+  $\lexists[y][!B]$ es libre si y solo si la aparición correspondiente de~$x$ es
+  libre en~$!B$.
+\end{enumerate}
+
+Una vez que dispongamos de una definición precisa de las apariciones libres
+y ligadas de las variables, podremos decir simplemente: !!a{sentence} es
+cualquier !!{formula} sin apariciones libres de !!{variable}s.
+
+\end{document}

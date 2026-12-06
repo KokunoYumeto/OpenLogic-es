@@ -1,0 +1,106 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: normal-form
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{nfm}
+\olsection{El teorema de la forma normal}
+
+Supongamos que podemos describir definiciones de funciones computables y
+comprobar si cierta supuesta descripción del registro completo de la computación
+de esa función para alguna entrada es correcta. Entonces cabe esperar que,
+con independencia del modelo de computación, podamos determinar el valor
+de cualquier función computable~$f$ para cualquier entrada~$x$ del modo
+siguiente:
+\begin{enumerate}
+  \item Recorrer todas las descripciones posibles de registros de computación.
+  \item Comprobar si un registro dado es el registro de una computación
+  de~$f(x)$.
+  \item Extraer el valor de~$f(x)$ del registro correcto si lo hemos
+  encontrado.
+\end{enumerate}
+El teorema de la forma normal de Kleene afirma que esto es efectivamente
+cierto.
+
+\begin{thm}[Teorema de la forma normal de Kleene]
+\ollabel{thm:normal-form}
+Existe una relación recursiva primitiva~$T(e, x, s)$ y una función
+recursiva primitiva~$U(s)$ con la propiedad siguiente: si $f$ es cualquier
+función computable parcial unaria, entonces, para algún~$e$,
+\[
+f(x) \simeq U(\umin{s}{T(e, x, s)})
+\]
+para todo~$x$.
+\end{thm}
+
+\begin{proof}[Esbozo de demostración]
+Para cualquier modelo de computación se puede definir rigurosamente una
+descripción de la función computable~$f$ y codificar dicha descripción
+mediante un número natural~$e$. También se puede definir rigurosamente una
+noción de «secuencia de computación» que registre el proceso de computar la
+función de índice~$e$ para la entrada~$x$. Del mismo modo, tal secuencia de
+computación puede codificarse mediante un número~$s$. Esto puede hacerse de
+forma que
+\begin{enumerate}
+  \item la relación $T(e, x, s)$, que se cumple si y solo si un número~$s$
+  codifica la secuencia de computación de la función de índice~$e$ para la
+  entrada~$x$, y
+  \item la función $U(s)$, que aplica una secuencia de computación codificada
+  por~$s$ al resultado final de esa computación,
+\end{enumerate}
+sean ambas computables. De hecho, la relación~$T$ y la función~$U$ son
+recursivas primitivas.
+\end{proof}
+
+\begin{explain}
+Para dar una demostración rigurosa del teorema de la forma normal,
+tendríamos que fijar un modelo de computación, llevar a cabo en detalle la
+codificación de las descripciones de funciones computables y de las
+secuencias de computación, y verificar que la relación~$T$ y la función~$U$ son
+recursivas primitivas. Para la mayoría de las aplicaciones basta con que
+$T$ y~$U$ sean computables y que $U$~sea total.
+
+Probablemente, la mejor manera de recordar la demostración del teorema de
+la forma normal sea mediante una frase: $\umin{s}{T(e, x, s)}$ busca una secuencia
+de computación de la función de índice~$e$ para la entrada~$x$, y $U$ devuelve
+la salida de la secuencia de computación si puede encontrarse una.
+\end{explain}
+
+Si el modelo de computación es el de las funciones recursivas parciales
+(que es el que Kleene usó originalmente), el teorema demuestra que solo se
+necesita un único uso de la búsqueda no acotada, es decir, un único
+operador $\umin{y}{f(\vec x, y)}$, para definir cualquier función recursiva parcial. En este
+sentido, demuestra que toda función recursiva parcial tiene una forma
+normal.
+
+$T$ y $U$ pueden usarse para definir la enumeración $\cfind{0}$,
+$\cfind{1}$, $\cfind{2}$, \dots. A partir de ahora supondremos que hemos
+fijado una elección adecuada de $T$ y~$U$, y tomaremos la ecuación
+\[
+\cfind{e}(x) \simeq U(\umin{s}{T(e,x,s)})
+\]
+como \emph{definición} de $\cfind{e}$. Para funciones de varios lugares,
+codificamos las tuplas de argumentos. Elegimos $T$ de modo que sea falsa
+cuando $e$ no codifique un programa admisible; esos números representan
+la función indefinida en todos los argumentos.
+
+He aquí otro hecho útil:
+
+\begin{thm}
+Toda función computable parcial tiene infinitos índices.
+\end{thm}
+
+También esto resulta intuitivamente claro. Dada cualquier descripción de
+una función computable, puede elaborarse otra descripción que compute la
+misma función (el mismo par entrada-salida), pero que lo haga, por ejemplo,
+realizando antes algo que no afecte a la computación (como comprobar si $0 = 0$,
+contar hasta $5$, etc.). El índice de la descripción modificada siempre
+será distinto del índice original. Ambos son índices de la misma función,
+solo que computada de maneras ligeramente distintas. Anteponiendo
+cantidades arbitrariamente grandes de pasos inocuos obtenemos infinitas
+descripciones distintas y, por tanto, infinitos índices.
+
+\end{document}

@@ -1,0 +1,15 @@
+% Spanish standalone Kleene implication frame reserve. New code MIT.
+% The sixth defish in the exact mvl:seq:prl unit ends at source line163,
+% where both actual standalone builds emitted the same7.83347pt vbox error.
+% Count only the seven original frames in that unit, preserving their bodies.
+\newcount\OLPEsPropositionalRuleFrame
+\AddToHook{begindocument/end}{%
+ \AtBeginEnvironment{defish}{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{mvl}} and
+   test {\ifdefstring{\theolchapter}{seq}} and
+   test {\ifdefstring{\theolsection}{prl}}}{%
+   \global\advance\OLPEsPropositionalRuleFrame by1
+   \ifnum\OLPEsPropositionalRuleFrame=6 \Needspace{20\baselineskip}\fi
+  }{}%
+ }%
+}

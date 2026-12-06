@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{story}{urelements}
+\olsection{¿Urelementos o no?}
+
+En los próximos capítulos intentaremos extraer axiomas de la
+concepción acumulativa-iterativa de los conjuntos. Pero, antes de avanzar,
+debemos decir algo más acerca de los \emph{urelementos}. 
+
+La imagen de \olref[approach]{sec} solo nos permitía formar nuevos conjuntos
+a partir de \emph{conjuntos} anteriores. Sin embargo, quizá queramos admitir que ciertos
+\emph{no conjuntos} ---vacas, cerdos, granos de arena o cualquier otra cosa--- puedan ser
+!!{element}s de conjuntos. En ese caso, comenzaríamos con ciertos elementos básicos,
+los \emph{urelementos}, y diríamos después que en cada etapa $S$
+formaríamos ``todos los conjuntos posibles'' compuestos por urelementos o por conjuntos
+formados en etapas anteriores a $S$ (en cualquier combinación). La
+imagen resultante se parecería más a esta:
+\begin{center}
+	\begin{tikzpicture}[scale=0.6]
+	\tikzset{cut_here/.style={densely dotted}}
+	\draw (-4,6) -- (-1, 0) -- (1,0) -- (4,6); 
+	\draw[cut_here] (-5,8)--(-4,6);
+	\draw[cut_here] (5,8)--(4,6);
+	\draw(-1.5, 1)--(1.5, 1);
+	\draw(-2, 2)--(2, 2);
+	\draw(-2.5, 3)--(2.5,3);
+	\draw(-3, 4)--(3, 4);
+	\draw(-3.5, 5)--(3.5, 5);
+	\draw(-4, 6)--(4, 6);
+	\node[label] at (2, 0) {\small 0};
+	\node[label] at (2.5, 1) {\small 1};
+	\node[label] at (3, 2) {\small 2};
+	\node[label] at (3.5, 3) {\small 3};
+	\node[label] at (4, 4) {\small 4};
+	\node[label] at (4.5, 5) {\small 5};
+	\node[label] at (5, 6) {\small 6};
+	\end{tikzpicture}
+\end{center}
+Así que debemos tomar una decisión: \emph{¿Debemos admitir urelementos?}
+
+Desde el punto de vista filosófico, tiene sentido incluir urelementos en nuestra
+teorización. La razón principal es hacer que nuestra teoría de conjuntos sea
+\emph{aplicable}. Para ilustrar esta idea, recuérdese lo dicho en
+\olref[sfr][siz][]{chap}: dos conjuntos $A$ y~$B$ tienen
+el mismo tamaño, es decir, $\cardeq{A}{B}$, si y solo si hay una biyección entre
+ellos. Ahora bien, si tanto las vacas del campo como los cerdos de la pocilga forman
+conjuntos, podemos ofrecer un tratamiento conjuntista de la afirmación ``hay
+tantas vacas como cerdos''. Pero, si prohibimos los urelementos, de manera que las vacas
+y los cerdos \emph{no} formen conjuntos, ese tratamiento conjuntista
+no estará disponible. De hecho, no tendremos ninguna manera directa
+de aplicar la teoría de conjuntos a algo que no sean los propios conjuntos.
+(Para más razones a favor de incluir urelementos, véase \citealt[pp.~vi, 24,
+50--1]{Potter2004}.)
+
+Sin embargo, desde el punto de vista matemático es bastante infrecuente admitir urelementos. En
+parte, esto se debe a que es \emph{ligerísimamente} más fácil formular
+la teoría de conjuntos sin urelementos. Pero, en ocasiones, se encuentran
+justificaciones más interesantes para excluir los urelementos de la teoría de conjuntos:
+\begin{quote}
+	De acuerdo con la creencia de que la teoría de conjuntos constituye el fundamento de
+	las matemáticas, deberíamos poder abarcar todas las matemáticas
+	hablando únicamente de conjuntos; por ello, nuestra variable no debería recorrer
+	objetos como vacas y cerdos. 
+	%But if $C$ is a cow, $\{C\}$ is a set, but not a legitimate mathematical object. 
+	\citep[p.~8]{Kunen1980}
+\end{quote}
+Así pues, centrarse en la aplicabilidad sugeriría \emph{incluir}
+urelementos; centrarse en un objetivo fundacional reductivo (reducir
+las matemáticas a la teoría pura de conjuntos) podría sugerir \emph{excluirlos}.
+También una pereza moderada apunta hacia la exclusión de los urelementos. 
+
+Seguiremos el camino más perezoso. Con todo, hay en parte una
+justificación pedagógica. Nuestro objetivo es presentar los elementos
+de la teoría de conjuntos que se necesitan para iniciarse en la
+filosofía de la teoría de conjuntos. Y la mayor parte de esa bibliografía filosófica
+trata teorías de conjuntos formuladas \emph{sin} urelementos. Por ello, este
+libro quizá resulte más útil si se mantiene razonablemente próximo a esa
+bibliografía.
+
+\end{document}

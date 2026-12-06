@@ -1,0 +1,62 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{rel}
+
+\olsection{Representación de relaciones}
+
+Precisemos qué significa que una \emph{relación} sea representable.
+
+\begin{defn}
+\ollabel{defn:representing-relations} Una relación $R(x_0,\dots,x_k)$ sobre los
+números naturales es {\em representable en $\Th{Q}$} si existe una fórmula
+$!A_R(x_0,\dots,x_k)$ tal que, siempre que $R(n_0,\dots,n_k)$ sea verdadera,
+$\Th{Q}$ demuestra $!A_R(\num{n_0},\dots,\num{n_k})$, y, siempre que
+$R(n_0,\dots,n_k)$ sea falsa, $\Th{Q}$ demuestra $\lnot !A_R(\num{n_0},
+\dots, \num{n_k})$.
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:representing-rels} Una relación es representable en $\Th{Q}$ si y
+solo si es computable.
+\end{thm}
+
+\begin{proof}
+Para la dirección de izquierda a derecha, supongamos que $R(x_0,\dots,x_k)$
+está representada por la fórmula $!A_R(x_0,\dots,x_k)$. He aquí un algoritmo
+para computar $R$: con entrada $n_0$, \dots,~$n_k$, busque simultáneamente una
+demostración de $!A_R(\num{n_0}, \dots, \num{n_k})$ y una demostración de
+$\lnot !A_R(\num{n_0}, \dots, \num{n_k})$. Por nuestra hipótesis, la búsqueda
+encontrará necesariamente una u otra; si encuentra la primera, responda ``sí''
+y, en caso contrario, responda ``no''.
+
+En la otra dirección, supongamos que $R(x_0, \dots, x_k)$ es computable. Por
+definición, esto significa que la función $\Char{R}(x_0, \dots, x_k)$ es
+computable. Por \olref[int]{thm:representable-iff-comp}, $\Char{R}$ está
+representada por una fórmula, digamos $!A_{\Char{R}}(x_0, \dots, x_k,
+y)$. Sea $!A_R(x_0, \dots, x_k)$ la fórmula $!A_{\Char{R}}(x_0,
+\dots, x_k, \num{1})$. Entonces, para cualesquiera $n_0$, \dots,~$n_k$, si
+$R(n_0, \dots, n_k)$ es verdadera, entonces $\Char{R}(n_0, \dots, n_k) = 1$,
+en cuyo caso $\Th{Q}$ demuestra $!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k},
+\num{1})$ y, por tanto, $\Th{Q}$ demuestra $!A_R(\num{n_0}, \dots,
+\num{n_k})$. Por otra parte, si $R(n_0, \dots, n_k)$ es falsa, entonces
+$\Char{R}(n_0, \dots, n_k) = 0$. Esto significa que $\Th{Q}$ demuestra
+\[
+\lforall[y][(!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, y) \lif y =
+  \num{0})].
+\]
+Puesto que $\Th{Q}$ demuestra $\eq/[\num{0}][\num{1}]$, $\Th{Q}$ demuestra
+$\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$ y, por tanto,
+demuestra $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$.
+\end{proof}
+
+\begin{prob}
+Muestre que, si $R$ es representable en~$\Th{Q}$, también lo es~$\Char{R}$.
+\end{prob}
+
+\end{document}

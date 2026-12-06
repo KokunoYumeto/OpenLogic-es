@@ -1,0 +1,109 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{z}{sep}
+\olsection{Separación}
+
+Comenzamos con un principio que sustituye a la comprensión ingenua:
+
+\begin{axiom}[Esquema de separación] Para cada fórmula $\phi(x)$, lo siguiente es un
+axioma: para cualquier $A$, existe el conjunto $\Setabs{x \in A}{\phi(x)}$.
+\end{axiom}
+
+Obsérvese que este no es un único axioma. Es un \emph{esquema} de axiomas.
+Hay \emph{infinitos} axiomas de separación: uno para cada
+fórmula $\phi(x)$. El esquema también puede escribirse (y normalmente se
+escribe) de la siguiente manera:
+
+\begin{defish}
+Para cualquier fórmula $\phi(x)$ que no contenga ``$S$'', lo siguiente es un
+axioma:
+\[
+	\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)).
+\]
+\end{defish}
+
+De acuerdo con la convención señalada al comienzo de
+\olref[sth][][]{part}, las fórmulas~$\phi$ de los axiomas de separación
+pueden tener parámetros.\footnote{Para una explicación de lo que esto significa,
+véase la discusión que aparece inmediatamente después de
+\olref[sfr][infinite][induction]{natinductionschema}.}
+
+La separación queda justificada inmediatamente por la concepción acumulativa-iterativa
+de los conjuntos que hemos venido exponiendo. Para ver por qué, sea $A$ un conjunto.
+Entonces $A$ se forma en alguna etapa~$S$ (por \stageshier). Puesto que $A$ se
+formó en la etapa~$S$, todos los miembros de $A$ se formaron antes de la etapa $S$
+(por \stagesacc). Consideremos ahora, en particular, todos los conjuntos que son
+miembros de $A$ y que además satisfacen $\phi$; evidentemente, todos estos
+conjuntos también se formaron antes de la etapa~$S$. Por tanto, también se convierten en un conjunto
+$\Setabs{x \in A}{\phi(x)}$ en la etapa~$S$ (por \stagesacc).
+
+A diferencia de la comprensión ingenua, esto evita la paradoja de Russell. Pues
+no podemos afirmar sin más la existencia del conjunto $\Setabs{x}{x \notin
+x}$. Más bien, \emph{dado} algún conjunto~$A$, podemos afirmar la existencia del
+conjunto $R_A = \Setabs{x \in A}{x \notin x}$. Pero todo lo que esto demuestra es
+que $R_A \notin R_A$ y $R_A \notin A$, y ninguna de estas dos cosas resulta muy
+preocupante.
+
+Sin embargo, la separación tiene una consecuencia inmediata y sorprendente:
+
+\begin{thm}\ollabel{thm:NoUniversalSet}
+No existe ningún conjunto \emph{universal}; es decir, $\Setabs{x}{x = x}$ no existe.
+\end{thm}
+
+\begin{proof}
+Por reducción al absurdo, supongamos que $V$ es un conjunto universal. Entonces, por separación, existe $R =
+\Setabs{x \in V}{x \notin x} = \Setabs{x}{x \notin x}$,
+lo cual contradice la paradoja de Russell.
+\end{proof}
+
+La ausencia de un conjunto universal ---en realidad, el carácter abierto de la
+jerarquía de conjuntos--- es una de las ideas más fundamentales que subyacen a la
+concepción acumulativa-iterativa. Por ello, conviene ver que,
+intuitivamente, podríamos llegar a ella por otra vía. Un conjunto universal
+debe ser !!a{element} de sí mismo. Pero, según nuestra concepción acumulativa-iterativa,
+cada conjunto aparece (por primera vez) en la jerarquía en la primera etapa
+inmediatamente posterior a todos sus !!{element}s. Pero esto implica que \emph{ningún}
+conjunto se pertenece a sí mismo. Pues cualquier conjunto que se perteneciera a sí mismo
+tendría que aparecer por primera vez inmediatamente después de la etapa en la que apareció
+por primera vez, lo cual es absurdo. (Veremos en
+\olref[sth][spine][rank]{defnsetrank} cómo hacer más rigurosa esta explicación
+mediante la noción de ``rango'' de un conjunto. Sin embargo,
+para ello tendremos que contar con algunos axiomas más.)
+
+He aquí algunas consecuencias más de la separación y la extensionalidad.
+
+\begin{prop}\ollabel{prop:emptyexists}
+Si existe algún conjunto, entonces existe $\emptyset$.
+\end{prop}
+
+\begin{proof}
+Si $A$ es un conjunto, $\emptyset = \Setabs{x \in A}{x \neq x}$ existe por separación.
+\end{proof}
+
+\begin{prop}
+$A \setminus B$ existe para cualesquiera conjuntos $A$ y $B$
+\end{prop}
+
+\begin{proof}
+$A \setminus B = \Setabs{x \in A}{x \notin B}$ existe por separación.
+\end{proof}
+
+También resulta que existen intersecciones (casi) arbitrarias:
+
+\begin{prop}\ollabel{prop:intersectionsexist}
+Si $A \neq \emptyset$, entonces existe $\bigcap A = \Setabs{x}{(\forall y \in A)x \in y}$.
+\end{prop}
+
+\begin{proof}
+Sea $A \neq \emptyset$, de modo que hay algún $c \in A$. Entonces $\bigcap A =
+\Setabs{x}{(\forall y \in A)x \in y} = \Setabs{x \in c}{(\forall y \in
+A)x \in y}$, que existe por separación.
+\end{proof}
+
+Nótese, no obstante, la condición de que $A \neq \emptyset$; pues $\bigcap
+\emptyset$ sería el conjunto universal, vacuamente, en contradicción con
+\olref{thm:NoUniversalSet}.
+
+\end{document}

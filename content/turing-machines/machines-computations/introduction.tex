@@ -1,0 +1,132 @@
+% Part: turing-machines 
+% Chapter: machines-computations 
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{int}
+\olsection{Introducción}
+
+¿Qué significa que una función, por ejemplo de $\Nat$ en $\Nat$, sea
+\emph{computable}? Una de las primeras respuestas, y la más conocida, es
+que una función es computable si puede ser computada por una máquina de
+Turing. Alan Turing formuló esta noción en 1936. Las máquinas de Turing son
+un ejemplo de \emph{modelo de computación}: constituyen una manera
+matemáticamente precisa de definir la idea de «procedimiento
+computacional». Se discute qué significa exactamente esto, pero hay amplio
+acuerdo en que las máquinas de Turing son una manera de especificar
+procedimientos computacionales. Aunque el término «máquina de Turing»
+evoca la imagen de una máquina física con piezas móviles, en sentido
+estricto una máquina de Turing es un constructo puramente matemático y,
+como tal, idealiza la idea de procedimiento computacional. Por ejemplo, no
+imponemos restricción alguna a los requisitos de tiempo o memoria de una
+máquina de Turing: estas máquinas pueden computar algo incluso si la
+computación requiriera más espacio de almacenamiento o más pasos que átomos
+hay en el universo.
+
+\begin{explain}
+Quizá la mejor manera de concebir una máquina de Turing sea como un
+programa para un tipo especial de mecanismo imaginario. Este mecanismo
+consta de una \emph{cinta} y un \emph{cabezal de lectura y escritura}. En
+nuestra versión de las máquinas de Turing, la cinta es infinita en una
+dirección (hacia la derecha) y está dividida en \emph{casillas}, cada una
+de las cuales puede contener un símbolo de un \emph{alfabeto} finito. Estos
+alfabetos pueden contener cualquier número de símbolos distintos, pero usaremos
+principalmente tres: $\TMendtape$, $\TMblank$ y
+$\TMstroke$. Cuando se pone en marcha el mecanismo, la cinta está vacía
+(es decir, cada casilla contiene el símbolo $\TMblank$), salvo la casilla
+del extremo izquierdo, que contiene $\TMendtape$, y un número finito de
+casillas que contienen la \emph{entrada}. En cualquier momento, el
+mecanismo se encuentra en uno de los finitos \emph{estados} posibles. Al
+comienzo, el cabezal examina la casilla más a la izquierda de la entrada y
+el mecanismo se encuentra en un \emph{estado inicial} especificado. En cada paso de la
+ejecución del mecanismo, el contenido de la casilla examinada en ese
+momento, junto con el estado en el que se encuentra el mecanismo y el
+programa de la máquina de Turing, determinan qué ocurre después. El
+programa de la máquina de Turing viene dado por una función parcial que
+recibe como entrada un estado~$q$ y un símbolo~$\sigma$, y devuelve una
+terna~$\tuple{q', \sigma', D}$. Siempre que el mecanismo se encuentra en
+el estado $q$ y lee el símbolo $\sigma$, sustituye el símbolo de la casilla
+actual por $\sigma'$; el cabezal se desplaza a la izquierda, a la derecha o
+permanece inmóvil según que $D$ sea $\TMleft$, $\TMright$ o $\TMstay$; y
+el mecanismo pasa al estado~$q'$.
+
+Por ejemplo, considérese la situación de \olref{fig:tm}.
+\begin{figure}
+  \olasset{\olpath/assets/diagrams/turing-machine.tikz}
+  \caption{Una máquina de Turing que ejecuta su programa.}
+  \ollabel{fig:tm}
+\end{figure}
+La parte visible de la cinta de la máquina de Turing contiene el símbolo
+de fin de cinta $\TMendtape$ en la casilla del extremo izquierdo, seguido
+de tres $1$, un $0$ y otros cuatro $1$. El cabezal está leyendo la tercera
+casilla desde la izquierda, que contiene un~$1$, y se encuentra en el
+estado~$q_1$: decimos «la máquina lee un $1$ en el estado~$q_1$». Si el
+programa de la máquina de Turing devuelve, para la entrada $\tuple{q_1,
+1}$, la terna $\tuple{q_2, 0, \TMstay}$, la máquina sustituye ahora el~$1$
+de la tercera casilla por un~$0$, deja el cabezal de lectura y escritura
+donde está y pasa al estado~$q_2$. Si después el programa devuelve
+$\tuple{q_3, 0, \TMright}$ para la entrada $\tuple{q_2, 0}$, la máquina
+sobrescribe ahora el~$0$ con otro~$0$ (con lo que, en la práctica, deja
+inalterado el contenido de la cinta bajo el cabezal de lectura y
+escritura), se desplaza una casilla a la derecha y entra en el estado~$q_3$.
+Y así sucesivamente.
+
+Decimos que la máquina \emph{se detiene} cuando encuentra un estado,
+$q_n$, y un símbolo, $\sigma$, tales que no hay instrucción para
+$\tuple{q_n, \sigma}$, es decir, que la función de transición no está
+definida para la entrada $\tuple{q_n,\sigma}$. En otras palabras, la
+máquina no tiene ninguna instrucción que ejecutar y, en ese momento, cesa
+su funcionamiento. La parada se representa a veces mediante un estado de
+parada específico~$h$. Esto se mostrará con más detalle más adelante.
+\end{explain}
+
+\begin{digress}
+La belleza del artículo de Turing, «Sobre los números computables», reside
+en que no solo presenta una definición formal, sino también un argumento
+de que la definición capta la noción intuitiva de computabilidad. A partir
+de la definición, debería quedar claro que toda función computable por una
+máquina de Turing es computable en el sentido intuitivo. Turing ofrece tres
+tipos de argumentos a favor de que el recíproco es verdadero, es decir, de
+que toda función que consideraríamos naturalmente computable es computable
+por una máquina de este tipo. Son (en palabras de Turing):
+\begin{enumerate}
+\item Una apelación directa a la intuición.
+\item Una demostración de la equivalencia de dos definiciones (en caso de
+  que la nueva definición resulte intuitivamente más atractiva).
+\item La presentación de ejemplos de grandes clases de números que son
+  computables.
+\end{enumerate}
+Nuestro objetivo es tratar de definir la noción de computabilidad «en
+principio», es decir, sin tener en cuenta limitaciones prácticas de tiempo
+y espacio. Por supuesto, una vez establecida la definición más amplia de
+computabilidad, se puede pasar a considerar la computación con recursos
+acotados; esto constituye el núcleo de la materia conocida como
+«complejidad computacional».
+\end{digress}
+
+\begin{history}
+Alan Turing inventó las máquinas de Turing en 1936. Aunque su interés en
+aquel momento era la decidibilidad de la lógica de primer orden, el
+artículo ha sido descrito como un trabajo definitivo sobre los fundamentos
+del diseño de computadoras. En él, Turing se centra en los números reales
+computables, es decir, números reales cuyas expansiones decimales son
+computables; pero señala que no es difícil adaptar sus nociones a funciones
+computables sobre los números naturales, etc. Obsérvese que esto ocurrió
+cinco años completos antes de que se construyera la primera computadora de
+propósito general funcional, en 1941 (por el alemán Konrad Zuse en la sala
+de estar de sus padres); siete años antes de que Tommy Flowers construyera
+para Bletchley Park la Colossus, destinada a descifrar códigos (1943);
+nueve años antes de la ENIAC estadounidense (1945); doce años antes de que
+se construyera en Mánchester la primera computadora británica de propósito
+general ---la Manchester Small-Scale Experimental Machine--- (1948); y
+trece años antes de que los estadounidenses probaran por primera vez la
+BINAC (1949). La Manchester SSEM tiene la distinción de ser la primera
+computadora de programa almacenado: las máquinas anteriores leían
+sus programas de cintas perforadas o tenían que recablearse manualmente
+para cada tarea nueva.
+\end{history}
+
+\end{document}

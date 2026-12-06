@@ -1,0 +1,127 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{int}{sep}
+
+\olsection{Separación de \printtoken{P}{sentence}}
+
+Necesitamos algunos preliminares antes de abordar la demostración del
+teorema de interpolación. La separación se considera respecto de un
+lenguaje fijado, al que debe pertenecer la oración separadora. Para la
+interpolación, este es el lenguaje común de $!A$ y $!B$. Un interpolante
+para $!A$ y $!B$ es !!a{sentence} de ese lenguaje
+~$!C$ tal que $!A \Entails !C$ y $!C \Entails !B$. Por contraposición, esto
+último es verdadero si y solo si $\lnot !B \Entails \lnot !C$. Se dice que
+!!a{sentence}~$!C$ con esta propiedad \emph{separa} $!A$ y $\lnot !B$. Por
+tanto, encontrar un interpolante para $!A$ y $!B$ equivale a encontrar
+!!a{sentence} que separe $!A$ y $\lnot !B$. Como ocurre a menudo, será útil
+considerar una generalización: una oración que separe dos \emph{conjuntos}
+de !!{sentence}s.
+
+\begin{defn}
+Una oración $!C$ del lenguaje fijado \emph{separa} los conjuntos de oraciones $\Gamma$ y
+$\Delta$ si y solo si $\Gamma \Entails !C$ y $\Delta \Entails \lnot !C$.
+Si no existe tal !!{sentence}, entonces $\Gamma$ y $\Delta$ son
+\emph{inseparables}.
+\end{defn}
+
+Las relaciones de inclusión entre las clases de modelos de $\Gamma$,
+$\Delta$ y $!C$ se representan a continuación:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$}; 
+    \path node at (4.5,1.5) {\Large $\Delta$}; 
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{$!C$ separa $\Gamma$ y $\Delta$}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+Supongamos que $\Lang{L}_0$ es el lenguaje que contiene todo
+!!{constant}, !!{function} y !!{predicate} (distinto de $\doteq$) que
+aparece \emph{tanto} en $\Gamma$ como en $\Delta$, y sea $\Lang{L}'_0$ el lenguaje
+obtenido añadiendo infinitos !!{constant}s nuevos $\Obj c_n$ para $n \ge 0$,
+que no aparecen en $\Gamma$ ni en $\Delta$.
+Entonces, si $\Gamma$ y $\Delta$ son inseparables en $\Lang{L}_0$, también
+son inseparables en $\Lang{L}'_0$.
+\end{lem}
+
+\begin{proof}
+Procedemos indirectamente: supongamos, para obtener una contradicción, que
+$\Gamma$ y $\Delta$ están separados en $\Lang{L}'_0$. Entonces
+$\Gamma \Entails \Subst{!C}{c}{x}$ y
+$\Delta \Entails \lnot \Subst{!C}{c}{x}$ para alguna fórmula $!C$ de $\Lang{L}_0$ cuya única posible variable libre
+es $x$ (donde $c$ es un !!{constant} nuevo; el caso en que la oración
+separadora contiene más de un !!{constant} nuevo semejante es análogo). Por compacidad, existen
+subconjuntos \emph{finitos} $\Gamma_0$ de $\Gamma$ y $\Delta_0$ de $\Delta$
+tales que $\Gamma_0 \Entails \Subst{!C}{c}{x}$ y
+$\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$. Sea $!G$ la conjunción de todas
+las !!{formula}s de $\Gamma_0$ y $!H$ la conjunción de todas las
+!!{formula}s de $\Delta_0$. Entonces
+\begin{align*}
+  !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+De la primera relación, por generalización, obtenemos
+$!G \Entails \lforall[x][!C]$; y de la segunda, por contraposición,
+$\Subst{!C}{c}{x} \Entails \lnot !H$, de donde también
+$\lforall[x][!C] \Entails \lnot !H$. Una nueva contraposición da
+$!H \Entails \lnot \lforall[x][!C]$. Por monotonía,
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], & 
+  \Delta & \Entails \lnot \lforall[x][!C],
+\end{align*}
+de modo que $\lforall[x][!C]$ separa $\Gamma$ y $\Delta$ en
+$\Lang{L}_0$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+Supongamos que $\Gamma \cup \{ \lexists[x][!S] \}$ y $\Delta$ son
+inseparables, y que $c$ es un !!{constant} nuevo que no aparece en
+$\Gamma$, $\Delta$ ni $!S$. Entonces
+$\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ y $\Delta$ también
+son inseparables.
+\end{lem}
+
+\begin{proof}
+Supongamos, para obtener una contradicción, que $!C$ separa
+$\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\}$ y $\Delta$, mientras
+que $\Gamma \cup \{\lexists[x][!S] \}$ y $\Delta$ son inseparables.
+Distinguimos dos casos:
+\begin{enumerate}
+\item $c$ no aparece en $!C$: en este caso,
+  $\Gamma \cup \{\lexists[x][!S], \lnot!C \}$ es satisfacible (de lo
+  contrario, $!C$ separaría $\Gamma \cup \{\lexists[x][!S] \}$ y
+  $\Delta$). Sigue siéndolo al añadir $\Subst{!S}{c}{x}$, por lo que, después
+  de todo, $!C$ no separa
+  $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ y $\Delta$.
+\item $c$ aparece en $!C$. Tras renombrar las variables ligadas para
+  evitar la captura, escribimos $!C=\Subst{!D}{c}{x}$, donde $!D$ no
+  contiene $c$ y su única posible variable libre es $x$. Entonces tenemos
+  \[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!D}{c}{x},
+  \]
+  de donde, por el teorema de deducción y la generalización,
+  $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !D)]$, y
+  finalmente
+  $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!D]$. Por otra
+  parte, $\Delta \Entails \lnot \Subst{!D}{c}{x}$ y, por tanto, por
+  generalización, $\Delta \Entails \lnot \lexists[x][!D]$. Así,
+  $\Gamma \cup \{\lexists[x][!S] \}$ y $\Delta$ son separables, lo cual es
+  una contradicción.
+\end{enumerate}
+\end{proof}
+
+\end{document}

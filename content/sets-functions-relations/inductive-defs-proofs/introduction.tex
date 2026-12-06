@@ -1,0 +1,134 @@
+% Part: sets-functions-relations
+% Chapter: induction
+% Section: induction
+
+\documentclass[../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{ind}{int}
+
+\olsection{Introducción}
+
+\begin{explain}
+La inducción es una técnica de demostración muy utilizada en las matemáticas y
+la lógica. Quizá resulte familiar por las matemáticas, donde se realiza
+inducción sobre los números naturales. Resulta que muchos tipos distintos de
+conjuntos de objetos matemáticos y lógicos se prestan a la inducción.
+
+En general, la inducción permite demostrar una afirmación universal, es decir,
+mostrar que todo objeto de cierto tipo tiene alguna propiedad. En particular,
+suele ser útil cuando un método de demostración por ``introducción universal''
+resulta demasiado complicado. La inducción solo funciona sobre objetos
+matemáticos construidos de maneras especiales: si todo elemento del conjunto
+es básico o está construido a partir de elementos básicos, puede realizarse
+inducción sobre él. Más precisamente:
+\end{explain}
+
+\begin{defn}
+Un conjunto $S$ es \emph{cerrado} bajo una función $f$ si y solo si, siempre
+que $x \in S$, se tiene $f(x) \in S$.
+\end{defn}
+
+\begin{explain}
+Por ejemplo, los números naturales ($\mathbb{N}$) son cerrados bajo la función
+sucesor $f(x) = x+1$. Si $x$ es un número natural, $x+1$ también lo es. Sin
+embargo, los números naturales no son cerrados bajo la función predecesor
+$f(x) = x-1$, pues $0$ es un número natural, pero $-1$ no lo es.
+\end{explain}
+
+\begin{defn}
+Se dice que una propiedad $P$ se \emph{preserva bajo} una función $f(x)$
+cuando, para todo objeto $a$ del dominio de $f$, $P(a)$ implica $P(f(a))$ (si
+$a$ tiene la propiedad $P$, entonces $f(a)$ también la tiene).
+\end{defn}
+
+\begin{explain}
+La propiedad de ``ser un número par'' se preserva bajo la función $f(x) = x+2$,
+pues, si $x$ es par, $x+2$ también lo es. La propiedad de ser un número par no
+se preserva bajo la función sucesor, ya que, si $x$ es par, $x+1$ es impar.
+
+La inducción funciona sobre los números naturales porque todo número natural
+puede alcanzarse desde 0 aplicando la función sucesor un número finito de veces.
+Esta generación en un número finito de pasos es característica del tipo
+de inducción que aquí se presenta.
+\end{explain}
+
+\begin{defn}[Inducción sobre $\Nat$]
+Si 0 tiene cierta propiedad $P$ y $P$ se preserva bajo la función sucesor,
+entonces todo número natural tiene la propiedad $P$.
+\end{defn}
+
+\begin{ex} La suma de los números naturales hasta~$n$ es $\frac{n(n+1)}{2}$. \\
+
+\textbf{Caso base.} La suma de los números naturales hasta~$0$ es $0=
+\frac{0\cdot 1}{2}$.\\
+
+\textbf{Paso inductivo.} Supóngase que la propiedad se cumple para $k$. Se
+mostrará que se cumple para $k+1$. En otras palabras, supóngase que se cumple
+$P(k)$, es decir,
+\[ 0 + 1 + \ldots + k = \frac{k(k+1)}{2} \]
+Se mostrará que se cumple $P(k+1)$, es decir, que
+\[ 0 + 1 + \ldots + k + (k+1) = \frac{(k+1)(k+2)}{2} \]
+utilizando el supuesto de que $P(k)$.
+
+\begin{align*}
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Supuesto} \\
+0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
+\tag{Súmese $k+1$ a ambos lados} \\
+&= \frac{k(k+1) + 2(k+1)}{2} \\
+&= \frac{k^2 + k + 2k +2}{2} \\
+&=\frac{(k+1)(k+2)}{2}
+\end{align*}
+Por tanto, el paso inductivo funciona y se ha demostrado la afirmación.
+\end{ex}
+
+\begin{explain}
+Para las !!{formula}s, los elementos básicos son las !!{formula}s atómicas. Las
+!!{formula}s más complejas se obtienen uniendo !!{formula}s menos complejas
+mediante operadores. Puede considerarse que cada operador corresponde a una
+función que construye una nueva !!{formula} a partir de una o dos
+!!{formula}s, según el operador; para los cuantificadores se fija además
+la variable cuantificada. Por ejemplo, la función que une dos !!{formula}s $!A$
+y $!B$ en una conjunción puede escribirse $\mathcal E _\land (!A,
+!B) = !A \land !B$. Estas pueden denominarse \emph{funciones constructoras
+  de fórmulas}. El conjunto de !!{formula}s es cerrado bajo estas funciones:
+siempre que $!A$ y $!B$ son !!{formula}s, también lo son $\lnot !A$, $!A
+\land !B$, etc.
+\end{explain}
+
+\begin{defn}[Inducción sobre !!{formula}s]
+Si toda !!{formula} atómica tiene la propiedad $P$ y $P$ se preserva bajo las
+funciones constructoras de !!{formula}s, entonces toda !!{formula} tiene la
+propiedad $P$.
+\end{defn}
+
+\begin{explain}
+Esta definición sugiere una ``receta'' para las demostraciones inductivas sobre
+!!{formula}s. Si se pide mostrar que toda !!{formula} tiene la propiedad $P$,
+síganse estos pasos:\\
+
+\textbf{Caso base.} Sea $!A$ una !!{formula} atómica. [\ldots]
+Por tanto, $!A$ tiene la propiedad $P$.
+
+\textbf{Paso inductivo.} Sean $!A$ y $!B$ !!{formula}s que tienen ambas la
+propiedad $P$.
+
+Caso $\lnot$: [\ldots] Por tanto, $\lnot !A$ tiene la propiedad $P$.
+
+Caso $\land$: [\ldots] Por tanto, $!A \land !B$ tiene la propiedad $P$.
+
+Caso $\lor$: [\ldots] Por tanto, $!A \lor !B$ tiene la propiedad $P$.
+
+Caso $\lif$: [\ldots] Por tanto, $!A \lif !B$ tiene la propiedad $P$.
+
+Caso $\liff$: [\ldots] Por tanto, $!A \liff !B$ tiene la propiedad $P$.
+
+Caso $\lforall[]$: [\ldots] Por tanto, $\lforall[x] !A$ tiene la propiedad $P$.
+
+Caso $\lexists[]$: [\ldots] Por tanto, $\lexists[x] !A$ tiene la propiedad $P$. \\
+
+Por tanto, toda !!{formula} tiene la propiedad $P$.
+\end{explain}
+
+\end{document}

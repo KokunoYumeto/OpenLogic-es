@@ -1,0 +1,221 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: intuitionistic-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{byd}{il}
+
+\olsection{Lógica intuicionista}
+
+A diferencia de la lógica de segundo orden y la de órdenes superiores, la
+lógica intuicionista de primer orden constituye una restricción de la
+versión clásica, concebida para modelar una clase de razonamiento más
+«constructiva». Los ejemplos siguientes pueden servir para ilustrar algunas
+de las motivaciones subyacentes.
+
+Supongamos que un día alguien se acerca y anuncia que ha determinado un
+número natural~$x>1$ con la propiedad de que, si $x$ es primo, la hipótesis de
+Riemann es verdadera y, si $x$ es compuesto, la hipótesis de Riemann es
+falsa. ¡Magníficas noticias!{} Saber si la hipótesis de Riemann es verdadera
+es uno de los grandes problemas abiertos de las matemáticas, y parece que
+esa persona ha reducido el problema a un cálculo: determinar si cierto
+número concreto es primo.
+
+¿Cuál es el valor mágico de $x$? Lo describe del modo siguiente: $x$ es el
+número natural igual a $7$ si la hipótesis de Riemann es verdadera, e igual
+a $9$ en caso contrario.
+
+Con enojo, usted exige que le devuelvan su dinero. Desde un punto de vista
+clásico, la descripción anterior sí determina un valor único de $x$; pero lo
+que en realidad se desea es un valor de $x$ dado \emph{explícitamente}.
+
+Veamos otro ejemplo, quizá menos artificioso. Sabemos que es posible elevar
+un número irracional a una potencia racional y obtener un resultado
+racional. Por ejemplo, $\sqrt{2}^2 = 2$. Lo que no está tan claro es si es
+posible elevar un número irracional a una potencia \emph{irracional} y
+obtener un resultado racional. El teorema siguiente responde
+afirmativamente:
+
+\begin{thm}
+Existen números irracionales $a$ y $b$ tales que $a^b$ es racional.
+\end{thm}
+
+\begin{proof}
+Considérese $\sqrt{2}^{\sqrt{2}}$. Si es racional, hemos terminado: podemos
+tomar $a = b = \sqrt{2}$. En caso contrario, es irracional. Entonces tenemos
+\[
+(\sqrt{2}^{\sqrt{2}})^{\sqrt{2}} = \sqrt{2}^{\sqrt{2} \cdot
+  \sqrt{2}} = \sqrt{2}^2 = 2,
+\]
+que ciertamente es racional. En este caso, por tanto, sea $a$ igual a
+$\sqrt{2}^{\sqrt{2}}$ y sea $b$ igual a~$\sqrt 2$.
+\end{proof}
+
+¿Constituye esto una demostración válida? La mayoría de los matemáticos
+considera que sí. Sin embargo, de nuevo hay algo un tanto insatisfactorio:
+hemos demostrado la existencia de un par de números reales con cierta
+propiedad sin que esa demostración determine \emph{cuál} de los dos pares sirve. El mismo resultado puede
+demostrarse de una manera en que el par $a$, $b$ \emph{sí} aparezca dado en
+la demostración: tómense $a = \sqrt{3}$ y $b = \log_3 4$. Ambos son irracionales: la irracionalidad de $\sqrt{3}$ se obtiene comparando la paridad del exponente de $3$ en una supuesta igualdad $p^2=3q^2$; y, si $\log_3 4=m/n$ con $m,n$ enteros positivos, tendríamos $3^m=4^n$, imposible por la unicidad de la factorización en primos. Entonces
+\[
+a^b = \sqrt{3}^{\log_3 4} = 3^{1/2 \cdot \log_3 4} = (3^{\log_3
+  4})^{1/2} = 4^{1/2}= 2,
+\]
+pues $3^{\log_3 x} = x$.
+
+La lógica intuicionista está concebida para modelar una clase de razonamiento
+en la que no se permiten pasos como el de la primera demostración. Demostrar
+la existencia de un $x$ que satisfaga~$!A(x)$ significa que hay que dar un
+$x$ concreto y una demostración de que satisface $!A$, como en la segunda
+demostración. Demostrar que se cumple $!A$ o $!B$ exige poder demostrar uno
+de los dos.
+
+En términos formales, la lógica intuicionista de primer orden es lo que se
+obtiene al restringir de cierto modo un sistema de !!{derivation} para la
+lógica de primer orden. Análogamente, existen versiones intuicionistas de la
+lógica de segundo orden o de órdenes superiores. Desde el punto de vista
+matemático, no son más que sistemas deductivos formales, pero, como ya se ha
+señalado, pretenden modelar una clase de razonamiento matemático. Puede
+entenderse como la clase de razonamiento justificada por determinada
+concepción filosófica de las matemáticas (como el intuicionismo de Brouwer);
+puede entenderse como una clase de razonamiento matemático más «concreto» y
+satisfactorio (en la línea del constructivismo de Bishop); y puede discutirse
+si la descripción formal capta la motivación informal. Pero, sean cuales
+sean nuestras posiciones filosóficas, podemos estudiar la lógica
+intuicionista como una lógica presentada formalmente; y, por las razones que
+sean, a muchos lógicos matemáticos les resulta interesante hacerlo.
+
+Existe una interpretación constructiva informal de las conectivas
+intuicionistas, conocida habitualmente como interpretación BHK (por Brouwer,
+Heyting y Kolmogórov). Es la siguiente: una demostración de $!A \land !B$
+consta de una demostración de $!A$ emparejada con una demostración de $!B$;
+una demostración de $!A \lor !B$ consta de una demostración de $!A$ o de una
+demostración de $!B$, con información explícita sobre cuál de los dos casos
+se da; una demostración de $!A \lif !B$ consta de un procedimiento que
+transforma una demostración de $!A$ en una demostración de~$!B$; una
+demostración de $\lforall[x][!A(x)]$ consta de un procedimiento que devuelve
+una demostración de $!A(x)$ para cualquier valor de~$x$; y una demostración
+de $\lexists[x][!A(x)]$ consta de un valor de~$x$, junto con una demostración
+de que ese valor satisface~$!A$. La interpretación puede describirse en
+términos computacionales mediante lo que se conoce como «isomorfismo de
+Curry--Howard» o «paradigma de las !!{formula}s como tipos»: considérese
+!!a{formula} como la especificación de cierta clase de tipo de datos, y las
+demostraciones como objetos computacionales de esos tipos de datos que nos
+permiten ver que la !!{formula} correspondiente es verdadera.
+
+La lógica intuicionista suele concebirse como la lógica clásica «menos» el
+principio del tercero excluido. El teorema siguiente precisa esta idea.
+\begin{thm}
+Intuicionistamente, los esquemas axiomáticos siguientes son equivalentes:
+\begin{enumerate}
+\item $(\lnot !A \lif \lfalse) \lif !A$.
+\item $!A \lor \lnot !A$
+\item $\lnot \lnot !A \lif !A$
+\end{enumerate}
+\end{thm}
+Obtener instancias de un esquema a partir de cualquiera de los otros es un
+buen ejercicio de lógica intuicionista.
+
+Los primeros sistemas deductivos para la lógica proposicional intuicionista,
+propuestos como formalizaciones del intuicionismo de Brouwer, se deben de
+manera independiente a Kolmogórov, Glivenko y Heyting. La primera
+formalización de la lógica intuicionista de primer orden (y de partes de las
+matemáticas intuicionistas) se debe a Heyting. Aunque varios esquemas válidos
+clásicamente no lo son intuicionistamente, muchos sí lo son.
+
+La \emph{traducción por doble negación} describe una relación importante
+entre la lógica clásica y la intuicionista. Se define inductivamente como
+sigue (piénsese en $!A^N$ como la traducción «intuicionista» de la
+!!{formula} clásica~$!A$). Para esta definición usamos $\lnot !A$ como abreviatura de $!A \lif \lfalse$; las demás conectivas definidas también se expanden antes de traducir:
+\begin{align*}
+(\lfalse)^N & \ident \lfalse \\
+!A^N & \ident \lnot\lnot !A \quad \text{para !!{formula}s atómicas $!A$} \\
+(!A \land !B)^N & \ident (!A^N \land !B^N) \\
+(!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
+(!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
+(\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
+\end{align*}
+Kolmogórov y Glivenko tenían versiones de esta traducción para la lógica
+proposicional; para la lógica de predicados, se debe de manera independiente
+a G\"odel y Gentzen. Tenemos:
+
+\begin{thm}
+\begin{enumerate}
+\item $!A \liff !A^N$ es demostrable clásicamente.
+\item Si $!A$ es demostrable clásicamente, entonces $!A^N$ es demostrable
+  intuicionistamente.
+\end{enumerate}
+\end{thm}
+
+Podemos imaginar ahora el diálogo siguiente. Matemático clásico: «¡He
+demostrado $!A$!». Matemático intuicionista: «Su demostración no es válida.
+Lo que en realidad ha demostrado es $!A^N$». Matemático clásico: «¡Por mí,
+perfecto!». Desde la perspectiva del matemático clásico, el intuicionista
+solo está buscando una distinción innecesaria, pues las dos son
+equivalentes. Pero el intuicionista insiste en que hay una diferencia.
+
+Obsérvese que la traducción anterior solo concierne a la lógica pura; no
+aborda cuáles son los axiomas \emph{no lógicos} apropiados para las
+matemáticas clásicas e intuicionistas, ni qué relación existe entre ellos.
+Sin embargo, la siguiente ampliación ligera del teorema anterior aporta
+información útil:
+
+\begin{thm}
+Si $\Gamma$ demuestra $!A$ clásicamente, $\Gamma^N$ demuestra $!A^N$
+intuicionistamente.
+\end{thm}
+
+En otras palabras, si $!A$ es demostrable clásicamente a partir de ciertas
+hipótesis, entonces $!A^N$ es demostrable a partir de sus traducciones por
+doble negación.
+
+Para mostrar que una oración o !!{formula} proposicional es válida
+intuicionistamente, basta proporcionar una demostración. Pero ¿cómo se
+muestra que no es válida? Para ello necesitamos una semántica correcta y,
+preferiblemente, completa. Una semántica debida a Kripke cumple muy bien
+esta función.
+
+Podemos hacer lo mismo que hicimos para la lógica clásica: definir la
+semántica y demostrar su corrección y completitud. Conviene, no obstante,
+señalar la distinción siguiente. En el caso de la lógica clásica, la
+semántica era la «obvia», en cierto sentido implícita en el significado de
+las conectivas. Aunque puede darse cierta motivación intuitiva para la
+semántica de Kripke, esta no ofrece la misma sensación de inevitabilidad.
+Además, la noción de !!{structure} clásica es una noción matemática natural,
+de modo que podemos tomar la noción de !!a{structure} como herramienta para
+estudiar la lógica clásica de primer orden, o tomar la lógica clásica de
+primer orden como herramienta para estudiar !!{structure}s matemáticas. En
+cambio, las !!{structure}s de Kripke solo pueden verse como una construcción
+lógica; no parecen tener interés matemático independiente.
+
+Una !!{structure} de Kripke~$\mModel M = \tuple{W, R, V}$ para un lenguaje
+proposicional consta de un conjunto~$W$, un orden parcial~$R$ sobre~$W$ con
+un !!{element} mínimo y una asignación «monótona» de variables
+proposicionales a los !!{element}s de~$W$: $V(w)$ es el conjunto de variables asignadas a $w$, y $V(w)\subseteq V(w')$ siempre que $w\leq w'$. La intuición es que los
+!!{element}s de $W$ representan «mundos» o «estados de conocimiento»; un
+elemento $v \geq u$ representa un «posible estado futuro» de~$u$; y las
+variables proposicionales asignadas a~$u$ son las proposiciones que se sabe
+que son verdaderas en el estado~$u$. La relación de forzamiento
+$\mSat{M}{!A}[w]$ extiende entonces esta relación a !!{formula}s arbitrarias
+del lenguaje; léase $\mSat{M}{!A}[w]$ como «$!A$ es verdadera en el
+estado~$w$». La relación se define inductivamente del modo siguiente:
+\begin{enumerate}
+\item $\mSat{M}{\Obj p_i}[w]$ si y solo si $\Obj p_i$ es una de las
+  variables proposicionales asignadas a~$w$.
+\item $\mSat/{M}{\lfalse}[w]$.
+\item $\mSat{M}{(!A \land !B)}[w]$ si y solo si $\mSat{M}{!A}[w]$ y
+  $\mSat{M}{!B}[w]$.
+\item $\mSat{M}{(!A \lor !B)}[w]$ si y solo si $\mSat{M}{!A}[w]$ o
+  $\mSat{M}{!B}[w]$.
+\item $\mSat{M}{(!A \lif !B)}[w]$ si y solo si, siempre que $w' \geq w$ y
+  $\mSat{M}{!A}[w']$, se cumple $\mSat{M}{!B}[w']$.
+\end{enumerate}
+Es un buen ejercicio intentar mostrar que $\lnot (p \land q) \lif
+(\lnot p \lor \lnot q)$ no es válida intuicionistamente construyendo una
+!!{structure} de Kripke que proporcione un contraejemplo.
+
+\end{document}

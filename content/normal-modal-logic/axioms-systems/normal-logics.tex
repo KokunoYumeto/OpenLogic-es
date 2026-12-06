@@ -1,0 +1,130 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: normal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{nor}
+
+\olsection{Lógicas modales normales}
+
+No todo conjunto de !!{formula}s modales puede caracterizarse fácilmente
+como el conjunto de !!{formula}s derivables de ciertos axiomas. Queremos
+que las lógicas modales se comporten adecuadamente. Ante todo, todo lo
+que podamos !!{derive} en la lógica proposicional clásica debe seguir
+siendo !!{derivable}, teniendo en cuenta, naturalmente, que las
+!!{formula}s pueden contener ahora también
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{
+    y~}{}}{}\iftag{prvDiamond}{$\Diamond$}{}. Para ello, exigimos que una
+lógica modal contenga todas las instancias tautológicas y esté cerrada
+bajo modus ponens.
+
+\begin{defn}
+  Una \emph{lógica modal} es un conjunto~$\Sigma$ de !!{formula}s modales que
+  \begin{enumerate}
+  \item contiene todas las tautologías, y
+  \item es cerrado bajo sustitución, es decir, si $!A \in \Sigma$ y
+    $!D_1$, \dots, $!D_n$ son !!{formula}s, entonces
+    \[
+    \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
+    \]
+    \item es cerrado bajo \emph{modus ponens}, es decir, si $!A$ y $!A
+      \lif !B \in \Sigma$, entonces $!B \in \Sigma$.
+  \end{enumerate}
+\end{defn}
+
+Para usar la semántica relacional de las lógicas modales, debemos exigir
+además que estén incluidas todas las !!{formula}s válidas en todos los
+modelos modales. Resulta que esta exigencia se cumple en cuanto todas
+las instancias de \Ax{K}\iftag{prvDiamond}{ y~\Dual{}}{} son
+!!{derivable}s, y siempre que, si !!a{formula}~$!A$ es !!{derivable},
+también lo es~$\Box !A$. Una lógica modal que satisface estas condiciones
+se denomina \emph{normal}. (Naturalmente, también existen lógicas modales
+no normales, pero los modelos relacionales usuales no son adecuados
+para ellas.)
+
+\begin{defn}
+  Una lógica modal $\Sigma$ es \emph{normal} si contiene
+  \begin{align*}
+    \tag{\Ax{K}} & \Box(p \lif q) \lif (\Box p \lif \Box q),
+    \iftag{prvDiamond}{\\
+      \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
+  \end{align*}
+  y es cerrada bajo \emph{necesitación}, es decir, si $!A \in
+  \Sigma$, entonces $\Box !A \in \Sigma$.
+\end{defn}
+
+Obsérvese que, mientras que la implicación tautológica es lo bastante
+precisa para preservar la \emph{verdad en un mundo}, la regla
+\Nec{} solo preserva la \emph{verdad en un modelo} (y, por tanto, también
+la validez en un marco o en una clase de marcos).
+
+\begin{prop}\ollabel{prop:rk}
+  Toda lógica modal normal es cerrada bajo la regla \RK,
+  \begin{prooftree}
+    \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
+    \RightLabel{\RK}
+    \UnaryInfC{$\Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+      \lif \Box!A_n)\cdots).$}
+  \end{prooftree}
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre~$n$. Si $n = 1$, la regla es simplemente \Nec, y
+  toda lógica modal normal es cerrada bajo \Nec.
+
+  Supongamos ahora que el resultado vale para $n-1$; mostraremos que
+  vale para~$n$.
+
+  Supongamos
+  \begin{align*}
+  & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
+  \intertext{Por la hipótesis de inducción, tenemos}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
+  \in \Sigma
+  \intertext{Como $\Sigma$ es una lógica modal normal, contiene todas
+    las instancias de~$\Ax{K}$; en particular,}
+  & \Box(!A_{n-1} \lif !A_n) \lif (\Box!A_{n-1} \lif \Box!A_n) \in \Sigma
+  \intertext{Mediante modus ponens e instancias tautológicas adecuadas obtenemos}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+  \lif \Box!A_n)\cdots) \in \Sigma. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:notDiamondBot}
+  Toda lógica modal normal $\Sigma$ contiene~$\lnot\Diamond\lfalse$.
+\end{prop}
+
+\begin{prob}
+  Demuestre \olref[nml][prf][nor]{prop:notDiamondBot}.
+\end{prob}
+
+\begin{prop}
+  Sean $!A_1$, \dots, $!A_n$ !!{formula}s. Entonces existe una lógica
+  modal mínima $\Sigma$ que contiene todas las instancias de $!A_1$,
+  \dots, $!A_n$. También existe una lógica modal normal mínima con esa propiedad.
+\end{prop}
+
+\begin{proof}
+  Dadas $!A_1$, \dots, $!A_n$, definamos $\Sigma$ como la intersección
+  de todas las lógicas modales que contienen todas sus instancias.
+  Esta familia no es vacía, pues contiene $\Frm[L]$, el conjunto de
+  todas las !!{formula}s. La intersección contiene todas las tautologías
+  y las instancias indicadas; además, hereda el cierre bajo sustitución
+  y modus ponens. Es, por tanto, la menor lógica modal requerida.
+
+  Si tomamos la intersección de todas las lógicas modales normales con
+  esa propiedad, la familia sigue siendo no vacía por la misma razón.
+  La intersección hereda además los axiomas y el cierre bajo necesitación
+  que definen la normalidad. Así obtenemos la lógica modal normal mínima.
+\end{proof}
+
+\begin{defn}
+La lógica modal normal mínima que contiene $!A_1$, \dots, $!A_n$ se
+denomina \emph{sistema modal} y se denota por $\Log{K} !A_1 \dots
+!A_n$. La lógica modal normal mínima se denota por~\Log{K}.
+\end{defn}
+
+\end{document}

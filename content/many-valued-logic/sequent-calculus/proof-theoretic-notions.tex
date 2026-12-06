@@ -1,0 +1,166 @@
+% Part: many-valued-logics
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{seq}{prf}[es]
+
+\olsection{Nociones de teoría de la demostración}
+
+\begin{explain}
+Así como hemos definido varias nociones semánticas importantes
+(validez, consecuencia lógica, satisfacibilidad), definimos ahora las
+\emph{nociones de teoría de la demostración} correspondientes. Estas no se
+definen apelando a la satisfacción de !!{sentence}s en !!{structure}s, sino
+apelando a la !!{derivability} o !!{nonderivability} de ciertos secuentes. Fue
+un descubrimiento importante que estas nociones coinciden. Que lo hagan es el
+contenido de los teoremas de \emph{corrección} y \emph{completitud}.
+\end{explain}
+
+\begin{defn}[Teoremas]
+!!^a{sentence}~$!A$ es un \emph{teorema} si existe !!a{derivation}
+en~$\Log{LK}$ del secuente $
+\quad \Sequent !A$. Escribimos $\Proves !A$ si $!A$ es un teorema y
+$\Proves/ !A$ si no lo es.
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^a{sentence}~$!A$ es \emph{!!{derivable} a partir de} un conjunto de
+!!{sentence}s~$\Gamma$, $
+\Gamma \Proves !A$, si y solo si existe un subconjunto finito~
+$\Gamma_0 \subseteq \Gamma$ y una secuencia $\Gamma_0'$ de las
+!!{sentence}s de~$\Gamma_0$ tales que $\Log{LK}$ deriva
+$\Gamma_0' \Sequent !A$. Si $!A$ no es !!{derivable} a partir de $\Gamma$,
+escribimos $\Gamma \Proves/ !A$.
+\end{defn}
+
+Debido a las reglas de contracción, debilitamiento e intercambio, el orden y
+el número de !!{sentence}s de~$\Gamma_0'$ no importan: si un secuente
+$\Gamma_0' \Sequent !A$ es !!{derivable}, también lo es
+$\Gamma_0'' \Sequent !A$ para cualquier $\Gamma_0''$ que contenga las mismas
+!!{sentence}s que~$\Gamma_0'$. Por ejemplo, si $\Gamma_0 = \{!B, !C\}$,
+entonces tanto $\Gamma_0' = \tuple{!B, !B, !C}$ como $\Gamma_0'' =
+\tuple{!C, !C, !B}$ son secuencias que contienen precisamente las
+!!{sentence}s de~$\Gamma_0$. Si un secuente que contiene una de ellas es
+!!{derivable}, también lo es el que contiene la otra, por ejemplo:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+En adelante diremos que, si $\Gamma_0$ es un conjunto finito de
+!!{sentence}s, entonces $\Gamma_0 \Sequent !A$ es cualquier secuente cuyo
+antecedente sea una secuencia que contenga exactamente las !!{sentence}s de~$\Gamma_0$, e incluiremos
+tácitamente contracciones, intercambios y debilitamientos cuando sea necesario.
+
+\begin{defn}[Consistencia]
+Un conjunto de oraciones~$\Gamma$ es \emph{inconsistente} si y solo si existe
+un subconjunto finito~$\Gamma_0 \subseteq \Gamma$ tal que $\Log{LK}$
+deriva $\Gamma_0 \Sequent \quad$. Si $\Gamma$ no es inconsistente, es
+decir, si para todo $\Gamma_0 \subseteq \Gamma$ finito, $\Log{LK}$ no
+deriva $\Gamma_0 \Sequent \quad$, decimos que es
+\emph{consistente}.
+\end{defn}
+
+\begin{prop}[Reflexividad]
+\ollabel{prop:reflexivity}
+Si $!A \in \Gamma$, entonces $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+El secuente inicial $!A \Sequent !A$ es !!{derivable}, y $\{!A\}
+\subseteq \Gamma$.
+\end{proof}
+
+\begin{prop}[Monotonía]
+\ollabel{prop:monotonicity}
+Si $\Gamma \subseteq \Delta$ y $\Gamma \Proves !A$, entonces $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Supongamos que $\Gamma \Proves !A$, es decir, que existe un conjunto finito
+$\Gamma_0 \subseteq \Gamma$ tal que $\Gamma_0 \Sequent !A$ es
+!!{derivable}. Como $\Gamma \subseteq \Delta$, $\Gamma_0$ es también un
+subconjunto finito de~$\Delta$. Por tanto, la !!{derivation} de
+$\Gamma_0 \Sequent !A$ muestra también que $\Delta \Proves !A$.
+\end{proof}
+
+\begin{prop}[Transitividad]
+\ollabel{prop:transitivity}
+Si $\Gamma \Proves !A$ y $\{!A\} \cup \Delta \Proves
+!B$, entonces $\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+Si $\Gamma \Proves !A$, existe un conjunto finito
+$\Gamma_0 \subseteq \Gamma$ y !!a{derivation}~$\pi_0$ de
+$\Gamma_0 \Sequent !A$. Si $\{!A\} \cup \Delta \Proves !B$, entonces,
+para algún subconjunto finito $\Delta_0 \subseteq \Delta$, existe
+!!a{derivation}~$\pi_1$ de $!A, \Delta_0 \Sequent !B$. Consideremos la
+siguiente !!{derivation}:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+Como $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, esto muestra que
+$\Gamma \cup \Delta \Proves !B$.
+\end{proof}
+
+Obsérvese que esto significa, en particular, que si $\Gamma \Proves !A$ y
+$!A \Proves !B$, entonces $\Gamma \Proves !B$. También se sigue que, si
+$!A_1, \dots, !A_n \Proves !B$ y $\Gamma \Proves !A_i$ para cada~$i$,
+entonces $\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ es inconsistente si y solo si $\Gamma \Proves {!A}$ para toda
+  oración~$!A$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref{prop:incons}
+\end{prob}
+
+\begin{prop}[Compacidad]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Si $\Gamma \Proves !A$, entonces existe un subconjunto finito
+    $\Gamma_0 \subseteq \Gamma$ tal que $\Gamma_0 \Proves !A$.
+  \item Si todo subconjunto finito de~$\Gamma$ es
+    consistente, entonces $\Gamma$ es consistente.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Si $\Gamma \Proves !A$, entonces existe un subconjunto finito
+      $\Gamma_0 \subseteq \Gamma$ tal que el secuente $\Gamma_0
+      \Sequent !A$ tiene !!a{derivation}. Por consiguiente, $\Gamma_0
+      \Proves !A$.
+    \item Si $\Gamma$ es inconsistente, existe un subconjunto finito~
+      $\Gamma_0 \subseteq \Gamma$ tal que $\Log{LK}$
+      deriva $\Gamma_0 \Sequent \quad$. Pero entonces $\Gamma_0$ es un
+      subconjunto finito de~$\Gamma$ que es inconsistente.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

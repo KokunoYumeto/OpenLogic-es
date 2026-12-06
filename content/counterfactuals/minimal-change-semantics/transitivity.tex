@@ -1,0 +1,81 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: transitivity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{min}{tra}
+
+\olsection{Transitividad}
+
+Para el condicional material se cumple la regla de la cadena: $!A \lif !B, !B
+\lif !C \Entails !A \lif !C$. En otras palabras, el condicional material
+es transitivo. ¿Ocurre lo mismo con los contrafácticos? Considérese el
+siguiente ejemplo, debido a Stalnaker.
+\begin{quote}
+  Si J.~Edgar Hoover hubiera nacido ruso, habría sido comunista.
+
+  Si J.~Edgar Hoover fuera comunista, habría sido un traidor.
+
+  Por lo tanto, si J.~Edgar Hoover hubiera nacido ruso, habría
+  sido un traidor.
+\end{quote}
+Si Hoover hubiera nacido (en el mismo momento en que de hecho nació), no en
+Estados Unidos, sino en Rusia, habría crecido en la Unión Soviética
+y se habría convertido en comunista (supongámoslo). Por tanto, la primera premisa es
+verdadera. Del mismo modo, la segunda premisa, considerada aisladamente, es
+verdadera. Sin embargo, la conclusión es falsa: con toda probabilidad, Hoover
+habría sido un comunista ferviente si hubiera nacido en Rusia,
+y no habría sido un traidor (a su país). La asignación intuitiva de
+valores de verdad queda respaldada por la explicación de Stalnaker--Lewis. El mundo
+posible más cercano al nuestro cuyo único cambio es el lugar de
+nacimiento de Hoover es aquel en el que Hoover crece hasta convertirse en un buen ciudadano de la
+URSS. Este es el mundo posible más cercano en el que el antecedente de la
+primera premisa y el de la conclusión es verdadero, y en ese mundo Hoover
+es un miembro leal del Partido Comunista y, por tanto, no es un traidor. Para
+evaluar la segunda premisa, sin embargo, debemos considerar un mundo
+distinto: el mundo más cercano en el que Hoover es comunista, que es uno
+en el que nació en Estados Unidos, cambió de bando y, por ello, se convirtió en
+traidor.\footnote{Por supuesto, para apreciar la fuerza del ejemplo
+  debemos aceptar algunos supuestos metafísicos y políticos;
+  por ejemplo, que es posible que Hoover hubiera podido nacer de
+  padres rusos, o que los comunistas de Estados Unidos de la década de 1950 fueran
+  traidores a su país.}
+
+\begin{prob}
+  Encuentre un ejemplo convincente e intuitivo del fracaso de la transitividad
+  de los contrafácticos.
+\end{prob}
+
+\begin{ex}\ollabel{ex:trans-counterex}
+  La semántica de esferas invalida la inferencia; es decir, tenemos $p
+  \cif q, q \cif r \Entails/ p \cif r$. Considérese el modelo $\mModel{M}
+  = \tuple{W, O, V}$ donde $W = \{w, w_1, w_2\}$, $O_w = \{\{w\}, \{w,
+  w_1\}, \{w, w_1, w_2\}\}$, $V(p) = \{w_2\}$, $V(q) = \{w_1, w_2\}$,
+  y $V(r) = \{w_1\}$. Hay una esfera que admite $p$, $S = \{w, w_1,
+  w_2\}$, y $p \lif q$ es verdadera en todos los mundos que contiene, de modo que $\mSat{M}{p
+    \cif q}[w]$. También hay una esfera que admite $q$, $S' = \{w,
+  w_1\}$, y $q \lif r$ es verdadera en todos los mundos que contiene, de modo que
+  $\mSat{M}{q \cif r}[w]$. Sin embargo, la única esfera que admite $p$, $\{w,
+  w_1, w_2\}$, contiene un mundo, a saber,~$w_2$, en el que $\mSat/{M}{p \lif
+    r}[w_2]$.
+\end{ex}
+
+\begin{prob}
+Dibuje el diagrama de esferas correspondiente al contraejemplo de
+\olref[cnt][min][tra]{ex:trans-counterex}.
+\end{prob}
+
+\begin{prob}
+  En \olref[cnt][min][tra]{ex:trans-counterex}, el mundo $w_2$ es aquel en el que
+  Hoover nace en Rusia, es comunista y no es traidor, y
+  $w_1$ es el mundo en el que Hoover nace en Estados Unidos, es comunista
+  y es traidor. En este modelo, $w_1$ está más cerca de~$w$ que $w_2$.
+  ¿Es esto necesario? ¿Puede dar un contraejemplo que no
+  presuponga que el hecho de que Hoover nazca en Rusia es una posibilidad más remota
+  que el hecho de que sea comunista?
+\end{prob}
+
+\end{document}

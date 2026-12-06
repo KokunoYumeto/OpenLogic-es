@@ -1,0 +1,225 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: historical-background
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{int}{bgr}
+
+\olsection{Antecedentes históricos}
+
+En esta sección examinaremos brevemente algunos desarrollos históricos que
+ayudarán a situar en contexto los teoremas de incompletitud. En particular,
+daremos un panorama muy esquemático de la historia de la lógica matemática y,
+después, diremos unas palabras sobre la historia de los fundamentos de las
+matemáticas.
+
+\begin{digress}
+  La expresión ``lógica matemática'' es ambigua. La palabra ``matemática''
+puede interpretarse como una descripción del objeto de estudio, como en ``la
+lógica de las matemáticas'', que designa los principios del razonamiento
+matemático; o como una descripción de los métodos, como en ``las matemáticas
+de la lógica'', que designa un estudio matemático de los principios del
+razonamiento. El relato que sigue trata de la lógica matemática en ambos
+sentidos, a menudo al mismo tiempo.
+\end{digress}
+
+El estudio de la lógica comenzó, en esencia, con Aristóteles, que vivió
+aproximadamente entre 384 y 322 \textsc{a. n. e.} Sus \emph{Categorías},
+\emph{Analíticos primeros} y \emph{Analíticos posteriores} incluyen estudios
+sistemáticos de los principios del razonamiento científico, entre ellos un
+estudio minucioso y sistemático del silogismo.
+
+La lógica de Aristóteles dominó la filosofía escolástica durante la Edad
+Media; de hecho, todavía en el siglo XVIII Kant sostenía que la lógica de
+Aristóteles era perfecta y no necesitaba revisión alguna. Pero la teoría del
+silogismo es demasiado limitada para modelar algo más que los aspectos más
+superficiales del razonamiento matemático. Un siglo antes, Leibniz,
+contemporáneo de Newton, había imaginado un ``cálculo'' completo para el
+razonamiento lógico y había dado algunos pasos rudimentarios hacia el diseño
+de tal cálculo, describiendo en esencia una versión de la lógica
+proposicional.
+
+El siglo XIX marcó un punto de inflexión para la lógica. En 1854, George Boole
+escribió \emph{Las leyes del pensamiento}, un estudio algebraico minucioso de
+la lógica proposicional que no dista mucho de las exposiciones modernas. En
+1879, Gottlob Frege publicó su \emph{Begriffsschrift} (Escritura conceptual),
+que amplía la lógica proposicional con cuantificadores y relaciones y, por
+tanto, incluye la lógica de primer orden. De hecho, los sistemas lógicos de
+Frege incluían también lógica de orden superior, y más. En sus \emph{Leyes
+  fundamentales de la aritmética}, Frege se propuso mostrar que toda la
+aritmética podía derivarse en su Begriffsschrift a partir de supuestos
+puramente lógicos. Por desgracia, estos supuestos resultaron ser
+inconsistentes, como mostró Russell en 1902. Pero, dejando de lado el axioma
+inconsistente, Frege inventó por sí solo, en mayor o menor medida, la lógica
+moderna: un logro asombroso. La lógica cuantificacional también fue
+desarrollada de manera independiente por pensadores de orientación algebraica
+posteriores a Boole, entre ellos Peirce y Schr\"oder.
+
+Pasemos ahora a los desarrollos en los fundamentos de las matemáticas. Por
+supuesto, dado que la lógica desempeña un papel importante en las matemáticas,
+existe una interacción considerable con los desarrollos que acabamos de
+describir. Por ejemplo, Frege desarrolló su lógica con el propósito explícito
+de mostrar que la aritmética podía basarse únicamente en su marco lógico;
+en particular, deseaba mostrar que sus verdades son \emph{analíticas} a priori,
+en lugar de \emph{sintéticas} a priori, como había sostenido Kant. En cambio,
+Frege aceptaba la caracterización kantiana de las verdades geométricas como
+sintéticas a priori.
+
+Muchos consideran que el nacimiento de las matemáticas propiamente dichas se
+produjo entre los griegos. Los \emph{Elementos} de Euclides, escritos alrededor
+del 300 a. n. e., son ya un representante maduro de las matemáticas griegas,
+con su énfasis en el rigor y la precisión. Las definiciones y demostraciones
+de los \emph{Elementos} de Euclides perviven más o menos intactas en los libros
+de texto actuales de geometría de enseñanza secundaria (en la medida en que
+la geometría siga enseñándose en ella). Este modelo de razonamiento matemático
+se ha considerado un paradigma de argumentación rigurosa no solo en las
+matemáticas, sino también en ramas de la filosofía. (¡Spinoza llegó incluso a
+presentar argumentos morales y religiosos al estilo euclidiano, algo extraño
+de ver!).
+
+El cálculo fue inventado por Newton y Leibniz en el siglo XVII. (Durante
+siglos se libró una encarnizada disputa de prioridad, pero hoy la mayoría de
+los especialistas sostienen que ambos desarrollos fueron en gran medida
+independientes). El cálculo implica razonar, por ejemplo, sobre sumas infinitas
+de cantidades infinitamente pequeñas; estas características alimentaron las
+críticas del obispo Berkeley, quien argumentó que creer en Dios no era menos
+racional que las matemáticas de su tiempo. Los métodos del cálculo se usaron
+ampliamente en el siglo XVIII, por ejemplo por Leonhard Euler, quien obtuvo
+resultados espectaculares mediante cálculos con sumas infinitas.
+
+En el siglo XIX, los matemáticos intentaron responder a las críticas de
+Berkeley dotando al cálculo de fundamentos más firmes. Los esfuerzos de
+Cauchy, Weierstrass, Bolzano y otros condujeron a nuestras definiciones
+contemporáneas de límite, continuidad, diferenciación e integración en
+términos de ``épsilons y deltas'', es decir, sin referencia alguna a
+infinitesimales. Más adelante en el mismo siglo, los matemáticos intentaron ir
+más lejos y explicar todos los aspectos del cálculo, incluidos los propios
+números reales, en términos de los números naturales. (Kronecker: ``Dios creó
+los números enteros; todo lo demás es obra del ser humano''). En 1872, Dedekind
+escribió ``Continuidad y los números irracionales'', donde mostró cómo
+``construir'' los números reales como conjuntos de números racionales (que,
+como sabemos, pueden verse como pares de números naturales); en 1888 escribió
+``Was sind und was sollen die Zahlen'' (aproximadamente, ``¿Qué son los números
+naturales y qué deben ser?''), cuyo objetivo era explicar los números
+naturales en términos puramente ``lógicos''. En 1887, Kronecker escribió
+``\"Uber den Zahlbegriff'' (``Sobre el concepto de número''), donde habló de
+representar todos los objetos matemáticos en términos de los enteros; en 1889,
+Giuseppe Peano dio axiomas formales y simbólicos para los números naturales.
+
+El final del siglo XIX trajo también una nueva audacia en el tratamiento del
+infinito. Antes, los objetos y estructuras infinitarios (como el conjunto de
+los números naturales) se trataban con cautela; ``infinitos'' se entendía como
+``tantos como se quiera'', y ``se aproxima en el límite'' se entendía como
+``se acerca tanto como se quiera''. Pero Georg Cantor mostró que era posible
+tomar el infinito al pie de la letra. Los trabajos de Cantor, Dedekind y otros
+contribuyeron a introducir la comprensión conjuntista general de las
+matemáticas que hoy goza de amplia aceptación.
+
+Esto nos lleva a los desarrollos del siglo XX en lógica y fundamentos. En 1902,
+Russell comunicó a Frege la paradoja de su sistema lógico, que había
+descubierto en 1901. En 1904, Zermelo
+demostró el principio de buena ordenación de Cantor mediante el denominado
+``axioma de elección''; la legitimidad de este axioma suscitó un considerable
+debate. Entre 1910 y 1913 aparecieron los tres volúmenes de los \emph{Principia
+Mathematica} de Russell y Whitehead, que ampliaban el programa fregeano de
+fundamentar las matemáticas sobre bases lógicas. Por desgracia, Russell y
+Whitehead se vieron obligados a adoptar dos principios que parecían difíciles
+de justificar como puramente lógicos: un axioma de infinito y un axioma de
+``reducibilidad''. En la primera década del siglo XX, Poincar\'e criticó el uso
+de ``definiciones impredicativas'' en las matemáticas y, en la década de 1910,
+Brouwer comenzó a proponer que todas las matemáticas se refundaran sobre una
+base ``intuicionista'', evitando el uso de la ley del tercero excluido ($!A
+\lor \lnot !A$).
+
+¡Eran, en efecto, tiempos extraños!{} El programa de reducir todas las
+matemáticas a la lógica se conoce hoy como ``logicismo'' y suele considerarse
+fracasado debido a las dificultades mencionadas. El programa de desarrollar
+las matemáticas en términos de construcciones mentales intuicionistas se
+denomina ``intuicionismo'' y se considera que impone restricciones demasiado
+severas a las matemáticas cotidianas. Hacia el cambio de siglo, David Hilbert,
+uno de los matemáticos más influyentes de todos los tiempos, era un firme
+partidario de los nuevos métodos abstractos introducidos por Cantor y Dedekind:
+``nadie nos expulsará del paraíso que Cantor ha creado para nosotros''. Al
+mismo tiempo, era sensible a las críticas fundacionales dirigidas a estos
+nuevos métodos (que, curiosamente, hoy se denominan ``clásicos''). Propuso una
+manera de conciliar ambas cosas:
+\begin{enumerate}
+\item Representar los métodos clásicos mediante axiomas y reglas formales;
+  representar las cuestiones matemáticas como !!{formula}s de un sistema
+  axiomático.
+\item Usar métodos seguros, ``finitarios'', para demostrar que estos sistemas
+  deductivos formales son consistentes.
+\end{enumerate}
+
+La obra de Hilbert avanzó mucho hacia la consecución del primer objetivo. En
+1899, había hecho esto para la geometría en su célebre libro \emph{Fundamentos
+de la geometría}. En los años siguientes, él y varios de sus estudiantes y
+colaboradores trabajaron en otras áreas de las matemáticas para hacer lo que
+Hilbert había hecho con la geometría. El propio Hilbert dio sistemas de axiomas
+para la aritmética y el análisis. Zermelo dio una axiomatización de la teoría
+de conjuntos, que fue ampliada por Fraenkel, Skolem, von Neumann y otros. A
+mediados de la década de 1920, había dos enfoques que reclamaban para sí el
+título de axiomatización de ``todas'' las matemáticas: los \emph{Principia
+mathematica} de Russell y Whitehead y lo que llegó a conocerse como teoría de
+conjuntos de Zermelo--Fraenkel.
+
+En 1921, Hilbert emprendió un proyecto de investigación destinado a alcanzar
+el objetivo de demostrar la consistencia de estos sistemas. Contó en este
+proyecto con la ayuda de varios de sus estudiantes, en particular Bernays,
+Ackermann y, más tarde, Gentzen. La idea básica para alcanzar este objetivo era
+plantear la cuestión de la posibilidad de !!{derivation} de una inconsistencia
+en las matemáticas como un problema combinatorio sobre posibles secuencias de
+símbolos, a saber, posibles secuencias de oraciones que cumplan el criterio de
+ser una !!{derivation} correcta de, por ejemplo, $!A \land \lnot !A$ a partir
+de los axiomas de un sistema axiomático para la aritmética, el análisis o la
+teoría de conjuntos. Una demostración de la imposibilidad de tal secuencia de
+símbolos, puesto que ella misma es una demostración matemática, sería
+formalizable en estos sistemas axiomáticos. En otras palabras, habría alguna
+oración $\OCon$ que afirmara que, por ejemplo, la aritmética es consistente.
+Además, esta oración debería ser demostrable en los sistemas en cuestión,
+especialmente si su demostración solo requiere medios muy restringidos,
+``finitarios''.
+
+Otro objetivo, que los sistemas de axiomas desarrollados resolvieran
+toda cuestión matemática, puede precisarse de dos maneras. Una consiste en
+formularlo así: para toda oración~$!A$ del lenguaje de un sistema axiomático
+para las matemáticas, o bien $!A$ o bien $\lnot !A$ es demostrable a partir de
+los axiomas. Si esto fuera cierto, no habría oraciones que no pudieran ni
+demostrarse ni refutarse a partir de los axiomas, ni cuestiones que los axiomas
+no resolvieran. Un sistema axiomático con esta propiedad se denomina
+\emph{completo}. Por supuesto, para una oración dada todavía podría resultar
+difícil determinar cuál de las dos alternativas se cumple. Pero, en principio,
+debería haber un método para hacerlo. De hecho, para los sistemas de axiomas y
+!!{derivation} considerados por Hilbert, la completitud implicaría que tal
+método existe, aunque Hilbert no se dio cuenta de ello. La segunda manera de
+interpretar la cuestión sería imponer este requisito más fuerte: que exista un
+método mecánico, computacional, que determine, para una oración~$!A$ dada, si
+es derivable de los axiomas o no.
+
+En 1931, G\"odel demostró los dos ``teoremas de incompletitud'', que mostraron
+que este programa no podía tener éxito. Ningún sistema axiomático consistente
+y efectivamente axiomatizado que contenga suficiente aritmética puede ser
+completo. Además, una teoría consistente y efectivamente axiomatizada que
+extienda la aritmética de Peano no puede demostrar la oración usual que
+expresa su propia consistencia. Si, además, todos sus teoremas aritméticos
+son verdaderos, tampoco puede refutar esa oración.
+
+Esto asestó un golpe mortal al programa original de Hilbert. Sin embargo, como
+sucede tan a menudo en matemáticas, también abrió nuevas y estimulantes vías de
+investigación. Si no existe un único sistema formal efectivo y consistente que abarque
+todas las matemáticas, tiene sentido desarrollar sistemas más acotados e investigar qué
+puede demostrarse en ellos. También tiene sentido desarrollar métodos de
+demostración menos restringidos para establecer la consistencia de estos
+sistemas y encontrar maneras de medir cuán difícil es demostrar su
+consistencia. Puesto que G\"odel mostró que todo sistema formal consistente,
+efectivamente axiomatizado y con suficiente aritmética tiene cuestiones que
+no puede resolver, tiene sentido buscar cuestiones
+``interesantes'' que un sistema formal dado no pueda resolver y averiguar cuán
+fuerte debe ser un sistema formal para resolverlas. Hasta nuestros días, los
+lógicos han seguido investigando estas cuestiones en una nueva disciplina
+matemática: la teoría de la demostración.
+
+\end{document}

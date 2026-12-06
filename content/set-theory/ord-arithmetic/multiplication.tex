@@ -1,0 +1,112 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ord-arithmetic}{mult}
+
+\olsection{Multiplicación ordinal}
+
+Pasemos ahora a la multiplicación ordinal, que abordaremos de manera muy
+similar a la suma ordinal. Supongamos, pues, que queremos multiplicar $\alpha$
+por~$\beta$. Para ello, podemos imaginar una cuadrícula rectangular, de ancho
+$\alpha$ y alto $\beta$; el producto de $\alpha$ y $\beta$ es entonces el
+resultado de recorrer cada fila y pasar después a la
+siguiente\ldots hasta haber recorrido la cuadrícula entera. Dicho de otro modo,
+el producto de $\alpha$ y $\beta$ se obtiene sustituyendo \emph{cada}
+elemento de $\beta$ por una copia de $\alpha$.  
+
+Para formalizarlo, simplemente usamos el orden lexicográfico inverso
+sobre el producto cartesiano de $\alpha$ y $\beta$:
+
+\begin{defn}
+Para cualesquiera ordinales $\alpha, \beta$, su producto es $\alpha \ordtimes \beta = \ordtype{\alpha \times \beta, \rlexless}$.
+\end{defn}
+\noindent
+Debemos confirmar de nuevo que la operación está bien definida:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+$\tuple{\alpha \times \beta, \rlexless}$ es un buen orden, para cualesquiera
+ordinales $\alpha$ y $\beta$.
+\end{lem}
+
+\begin{proof}
+Exactamente como en \olref[add]{ordsumlessiswo}.
+\end{proof}
+\noindent
+Y no es difícil demostrar que la multiplicación se comporta de la siguiente
+manera:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+Para cualesquiera ordinales $\alpha, \beta$:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\bigcup_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{cuando $\beta$ es un ordinal límite}.
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Se deja como ejercicio.
+\end{proof}
+
+En efecto, al igual que en el caso de la suma, podríamos haber definido la
+multiplicación ordinal mediante estas ecuaciones de recursión, en lugar de
+ofrecer una definición directa. Del mismo modo que con la suma, cierto
+comportamiento resulta familiar:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+Si $\alpha, \beta, \gamma$ son ordinales, entonces:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} si $\alpha \neq 0$ y $\beta < \gamma$,
+	entonces $\alpha \ordtimes \beta < \alpha \ordtimes \gamma$;
+	\item\ollabel{ordtimes2} si $\alpha \neq 0$ y $\alpha \ordtimes
+	\beta = \alpha\ordtimes\gamma$, entonces $\beta = \gamma$;
+	\item\ollabel{ordtimes3}  $\alpha \ordtimes (\beta \ordtimes
+	\gamma) = (\alpha \ordtimes \beta) \ordtimes \gamma$;
+	\item\ollabel{ordtimes4}  Si $\alpha \leq \beta$, entonces $\alpha
+	\ordtimes \gamma \leq \beta \ordtimes \gamma$;
+	\item\ollabel{ordtimes5}  $\alpha \ordtimes (\beta \ordplus
+	\gamma) = (\alpha \ordtimes \beta )\ordplus (\alpha\ordtimes
+	\gamma)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Se deja como ejercicio.
+\end{proof}
+
+Puede demostrar (o consultar) tantos otros resultados como desee.
+Pero, dado
+\olref[ord-arithmetic][add]{ordsumnotcommute}, lo
+siguiente no debería resultar sorprendente:
+
+\begin{prop}
+La multiplicación ordinal no es conmutativa: $2 \ordtimes \omega  =
+\omega < \omega \ordtimes 2$
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega \ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$.
+\end{proof}
+\noindent 
+Una vez más, la justificación intuitiva es bastante directa. Para calcular $2
+\ordtimes \omega$, se sustituye cada número natural por dos entidades.
+Se obtendría el mismo tipo de orden si sencillamente se insertaran todos los
+números «medios» entre los números naturales, es decir, si se considerara el
+orden natural sobre $\Setabs{\nicefrac{n}{2}}{n \in \omega}$. Formulado así,
+el tipo de orden es claramente el mismo que el de $\omega$
+mismo. Pero, para calcular $\omega \ordtimes 2$, se colocan dos
+copias de $\omega$, una a continuación de la otra. 
+
+\begin{prob}
+Demuestre
+\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion},
+y
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice}.
+\end{prob}
+
+\end{document}

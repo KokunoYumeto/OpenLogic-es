@@ -1,0 +1,192 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: c-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{cre}
+\olsection{Las funciones de $C$ son representables en $\Th{Q}$}
+
+Debemos mostrar que toda función de $C$ es representable en
+$\Th{Q}$. Al final, tenemos que mostrar cómo asignar a cada función
+de $k$ lugares $f(x_0,\dots,x_{k-1})$ de $C$ una fórmula
+$!A_f(x_0,\dots,x_{k-1},y)$ que la represente.
+
+\begin{lem}
+Dados números naturales $n$ y $m$, si $n \neq m$, entonces $Q \Proves \num
+n \neq \num m$.
+\end{lem}
+
+\begin{proof}
+Usamos inducción sobre $n$ para mostrar que, para todo $m$, si $n \neq m$,
+entonces $Q \Proves \eq/[\num n][\num m]$.
+
+En el caso base, $n = 0$. Si $m$ no es igual a $0$, entonces $m = k +
+1$ para algún número natural $k$. Tenemos un axioma que dice
+$\lforall[x][\eq/[0][x']]$. Mediante un axioma de cuantificadores, sustituyendo
+$x$ por $\num k$, podemos concluir $\eq/[0][\num k']$. Pero $\num k'$ es
+simplemente $\num m$.
+
+En el paso de inducción, podemos suponer que la afirmación es verdadera para
+$n$ y considerar $n+1$. Sea $m$ un número natural cualquiera. Hay dos
+posibilidades: o bien $m = 0$, o bien, para algún $k$, tenemos $m = k+1$. El
+primer caso se trata como antes. En el segundo, supongamos que $n+1 \neq
+k+1$. Entonces $n \neq k$. Por la hipótesis de inducción para $n$, tenemos
+$\Th{Q} \Proves \eq/[\num n][\num k]$. Tenemos un axioma que dice
+$\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$. Mediante un
+axioma de cuantificadores, tenemos $\eq[\num n'][\num k'] \lif \eq[\num n][\num
+  k]$. Usando la lógica proposicional podemos concluir, en $\Th{Q}$,
+$\eq/[\num n][\num k] \lif \eq/[\num n'][\num k']$. Por modus ponens,
+podemos concluir $\eq/[\num n'][\num k']$, que es lo que queríamos, pues
+$\num k'$ es $\num m$.
+\end{proof}
+
+Obsérvese que el lema no dice gran cosa: en esencia, afirma que $\Th{Q}$ puede
+demostrar que numerales distintos denotan objetos distintos. Por ejemplo,
+$\Th{Q}$ demuestra $0'' \neq 0'''$. Pero mostrar que esto se cumple en general
+requiere cierto cuidado. Obsérvese también que, aunque usamos inducción, es
+inducción \emph{fuera} de $\Th{Q}$.
+
+Podremos representar cero, sucesor, suma, multiplicación, la función
+característica de la igualdad y las proyecciones. En cada caso, la fórmula
+que representa la función es muy sencilla; por ejemplo, la función cero está
+representada por la fórmula
+\[
+y = 0,
+\]
+la función sucesor está representada por la fórmula
+\[
+x_0' = y,
+\]
+y la suma está representada por la fórmula
+\[
+x_0 + x_1 = y.
+\]
+El trabajo consiste en mostrar que $\Th{Q}$ puede demostrar los enunciados
+pertinentes; por ejemplo, decir que la suma está representada por la fórmula
+anterior supone mostrar que, para todo par de números naturales $m$ y $n$,
+$\Th{Q}$ demuestra
+\[
+\eq[\num n + \num m][\num {n+m}]
+\]
+y
+\[
+\lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num {n+m}])].
+\]
+
+¿Qué ocurre con la composición? Supongamos que $h$ se define mediante
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+donde ya hemos encontrado fórmulas $!A_f, !A_{g_0}, \dots,
+!A_{g_{k-1}}$ que representan las funciones $f,g_0,\dots,g_{k-1}$,
+respectivamente. Podemos entonces definir una fórmula $!A_h$ que represente
+$h$, definiendo $!A_h(x_0,\dots,x_{l-1},y)$ como
+\begin{multline*}
+  \lexists[z_0\dots][\lexists[z_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},z_0) \land
+  \dots \land !A_{g_{k-1}}(x_0,\dots,x_{l-1},z_{k-1}) \land]]\\
+  !A_f(z_0,\dots,z_{k-1},y)).
+\end{multline*}
+
+Por último, consideremos la búsqueda no acotada. Supongamos que
+$g(x,\vec z)$ es regular y representable en $\Th{Q}$, digamos mediante la
+fórmula $!A_g(x,\vec z,y)$. Sea $f$ definida por $f(\vec z) = \mu x \;
+g(x,\vec z)$. Queremos encontrar una fórmula $!A_f(\vec z,y)$ que represente
+$f$. Esta es una elección natural:
+\[
+!A_f(\vec z,y) \ident !A_g(y,\vec z,0) \land \lforall[w][(w < y
+\lif \lnot !A_g(w,\vec z,0))].
+\]
+
+Puede demostrarse que esto funciona usando algunos lemas adicionales, por
+ejemplo:
+
+\begin{lem}
+  Para toda variable $x$ y todo número natural $n$, $\Th{Q}$ demuestra $\eq[(x'
+  + \num n)][(x + \num n)']$.
+\end{lem}
+
+Conviene mencionar de nuevo que esto es más débil que afirmar que $\Th{Q}$
+demuestra $\lforall[x][\lforall[y][(x' + y) = (x +y)']]$ (lo cual es falso).
+
+\begin{proof}
+La demostración procede, como de costumbre, por inducción sobre $n$. En el
+caso base, $n = 0$, debemos mostrar que $\Th{Q}$ demuestra
+$\eq[(x'+0)][(x+0)']$. Pero tenemos:
+\begin{eqnarray*}
+& & \eq[(x' + 0)][x'] \quad \text{por el axioma 4} \\
+& & \eq[(x + 0)][x] \quad \text{por el axioma 4} \\
+& & \eq[(x+0)'][x'] \quad \text{por la línea 2} \\
+& & \eq[(x' + 0)][(x + 0)'] \quad \text{por las líneas 1 y 3}
+\end{eqnarray*}
+En el paso de inducción, podemos suponer que hemos derivado $\eq[(x' +
+  \num n)][(x + \num n)']$ en $\Th{Q}$. Como $\num{n+1}$ es $\num
+n'$, debemos mostrar que $\Th{Q}$ demuestra $\eq[(x' + \num n')][(x + \num
+n')']$. La siguiente cadena de igualdades puede derivarse en $\Th{Q}$:
+\begin{eqnarray*}
+(x' + \num n') & \eq & (x' + \num n)' \quad \text{axioma 5} \\
+& \eq & (x + \num n')' \quad \text{por la hipótesis de inducción y el axioma 5}
+\end{eqnarray*}
+\end{proof}
+
+\begin{lem}
+\begin{enumerate}
+\item $\Th{Q}$ demuestra $\lnot (x < \num 0)$.
+\item Para todo número natural $n$, $\Th{Q}$ demuestra
+\[
+x < \num {n+1} \lif (\eq[x][\num 0] \lor \dots \lor \eq[x][\num n]).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Hagamos informalmente el apartado 1 y parte del 2 (es decir, dando solo
+indicaciones sobre cómo construir la !!{derivation} formal).
+
+Para el apartado 1, por la definición de $<$, debemos demostrar $\lnot
+\lexists[y][\eq[(y'+x)][0]]$ en $\Th{Q}$, lo cual equivale (usando los
+axiomas y reglas de la lógica de primer orden) a $\lforall[y][\eq/[(y' +
+    x)][0]]$. Esta es la idea: supongamos $\eq[(y'+x)][0]$. Si $x$ es 0,
+tenemos $\eq[(y' + 0)][0]$. Pero, por el axioma 4 de $\Th{Q}$, tenemos
+$\eq[(y' + 0)][y']$, y por el axioma 2 tenemos $\eq/[y'][0]$, una
+contradicción. Si $x$ no es $0$,
+por el axioma 3 existe un $z$ tal que $\eq[x][z']$. Pero entonces tenemos
+$\eq[(y' + z')][0]$. Por el axioma~5, tenemos $\eq[(y' + z)'][0]$, lo cual
+vuelve a contradecir el axioma~2. Por tanto, $\lforall[y][\eq/[(y' +x)][0]]$.
+
+Para el apartado 2, usamos inducción sobre $n$. Consideremos el caso base, en el
+que $n =0$. En ese caso, debemos mostrar $x < \num 1 \lif \eq[x][\num
+  0]$. Supongamos $x < \num 1$. Entonces, por el axioma que define $<$,
+tenemos $\lexists[y][\eq[(y'+x)][0']]$. Supongamos que $y$ tiene esa
+propiedad; así pues, tenemos $\eq[y'+x][0']$.
+
+Debemos mostrar $\eq[x][0]$. Por el axioma 3, si $x$ no es 0, es igual a
+$z'$ para algún $z$. Entonces tenemos $\eq[(y' + z')][0']$. Por el axioma~5
+de $\Th{Q}$, tenemos $\eq[(y'+z)'][0']$. Por el axioma 1, tenemos $\eq[(y' +
+    z)][0]$. Pero esto significa, por definición, $z < 0$, lo cual contradice
+el apartado~1.
+\end{proof}
+
+\begin{explain}
+Hemos mostrado que el conjunto de las funciones computables puede
+caracterizarse como el conjunto de las funciones representables en
+$\Th{Q}$. De hecho, la demostración es más general. A partir de la definición
+de representabilidad no es difícil ver que cualquier teoría que extienda
+$\Th{Q}$ (o en la que pueda interpretarse $\Th{Q}$) puede representar las
+funciones computables; pero, a la inversa, en cualquier sistema de
+!!{derivation} en el que la noción de demostración sea computable, toda
+función representable en una teoría consistente es computable. Así, por ejemplo, el conjunto de las
+funciones computables puede caracterizarse como el conjunto de las funciones
+representadas en la aritmética de Peano, o incluso en la teoría de conjuntos
+de Zermelo--Fraenkel, siempre que estas teorías sean consistentes. Como señaló G\"odel, esto es un tanto sorprendente.
+Veremos que, en lo que respecta a la demostrabilidad, las preguntas son muy
+sensibles a la teoría que se considere; en términos aproximados, cuanto más
+fuertes sean los axiomas, más se puede demostrar. Sin embargo, en una amplia
+variedad de teorías axiomáticas consistentes, las funciones representables son exactamente
+las computables.
+\end{explain}
+
+\end{document}

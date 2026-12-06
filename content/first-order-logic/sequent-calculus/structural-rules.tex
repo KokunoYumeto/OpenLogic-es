@@ -1,0 +1,36 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: structural-rules
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{seq}{srl}} {\olfileid[es]{pl}{seq}{srl}}
+
+\olsection{Reglas estructurales}
+
+También necesitamos algunas reglas que nos permitan reorganizar !!{sentence}s en los lados izquierdo y derecho de un secuente.  Dado que las reglas lógicas requieren que las !!{sentence}s de la premisa sobre las que actúa la regla estén en el extremo izquierdo o en el extremo derecho, necesitamos una regla de «intercambio» que nos permita mover !!{sentence}s a la posición correcta.  A veces también es importante poder combinar dos !!{sentence}s idénticas en una y agregar !!a{sentence} en cualquiera de los dos lados.
+
+\subsection{Debilitamiento}
+
+\begin{defish} \Axiom$ \Gamma \fCenter \Delta $ \RightLabel{\LeftR{\Weakening}} \UnaryInf$ !A, \Gamma \fCenter \Delta$ \DisplayProof \hfill \Axiom$ \Gamma \fCenter \Delta$ \RightLabel{\RightR{\Weakening}} \UnaryInf$ \Gamma \fCenter \Delta, !A$ \DisplayProof \end{defish}
+
+\subsection{Contracción}
+
+\begin{defish} \Axiom$ !A, !A, \Gamma \fCenter \Delta $ \RightLabel{\LeftR{\Contraction}} \UnaryInf$ !A, \Gamma \fCenter \Delta$ \DisplayProof \hfill \Axiom$ \Gamma \fCenter \Delta, !A, !A$ \RightLabel{\RightR{\Contraction}} \UnaryInf$ \Gamma \fCenter \Delta, !A$ \DisplayProof \end{defish}
+
+\subsection{Intercambio}
+
+\begin{defish} \Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $ \RightLabel{\LeftR{\Exchange}} \UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta$ \DisplayProof \hfill \Axiom$ \Gamma \fCenter \Delta, !A, !B, \Lambda$ \RightLabel{\RightR{\Exchange}} \UnaryInf$ \Gamma \fCenter \Delta, !B, !A, \Lambda$ \DisplayProof \end{defish}
+
+Una serie de inferencias de debilitamiento, contracción e intercambio a menudo estará indicada por líneas de inferencia dobles.
+
+La siguiente regla, llamada «corte», no es estrictamente necesaria, pero facilita mucho reutilizar y combinar !!{derivation}s. \begin{defish} \[
+\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !A, \Pi \fCenter \Lambda $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\] \end{defish}
+
+\end{document}

@@ -1,0 +1,79 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{hal}
+\olsection{Estados de parada}
+
+\begin{explain}
+Aunque hemos definido nuestras máquinas de modo que solo se detengan cuando
+no haya ninguna instrucción que ejecutar, las representaciones habituales
+de las máquinas de Turing tienen un \emph{estado de parada}~$h$ específico,
+tal que $h \in Q$.
+
+La idea que subyace a un estado de parada es sencilla: cuando la máquina ha
+terminado su funcionamiento (está lista para aceptar la entrada o ha
+terminado de escribir la salida), entra en un estado~$h$ en el que se
+detiene. Algunas máquinas tienen dos estados de parada, uno que acepta la
+entrada y otro que la rechaza.
+\end{explain}
+
+\begin{ex}\emph{Estados de parada}.
+Para aclarar este concepto, comencemos con una modificación de la máquina
+de paridad. En lugar de hacer que la máquina se detenga en el estado~$q_0$
+si la entrada es par, podemos añadir una instrucción que envíe la máquina a
+un estado de parada.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+Ampliemos un poco más el ejemplo. Cuando la máquina determina que la
+entrada es impar, nunca se detiene. Podemos modificarla para que incluya un
+estado de \emph{rechazo}, sustituyendo la instrucción de bucle por una
+instrucción que pase a un estado de rechazo~$r$.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+Añadir un estado de parada específico puede resultar ventajoso en casos
+como este, pues hace explícito cuándo la máquina acepta o rechaza ciertas
+entradas. Sin embargo, es importante señalar que añadir un estado de parada
+específico no aumenta la potencia de computación. Del mismo modo, una noción
+menos formal de parada tiene sus propias ventajas. La definición de parada
+que hemos usado hasta ahora en este capítulo hace que la demostración de la indecidibilidad del
+\emph{problema de la parada} sea intuitiva y fácil de exponer. Por esta
+razón, seguimos usando nuestra definición original.
+\end{explain}
+
+\end{document}

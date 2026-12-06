@@ -1,0 +1,24 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: rules-and-proofs
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{rul}} {\olfileid[es]{pl}{ntd}{rul}}
+
+\olsection{Reglas y \usetoken{p}{derivation}}
+
+\begin{explain} Los sistemas de deducción natural pretenden reflejar de cerca el razonamiento informal empleado en las demostraciones matemáticas (de ahí que sean ``naturales''). Las demostraciones por deducción natural comienzan con supuestos y continúan aplicando reglas de inferencia. Los supuestos son ``!!{discharged}s'' por las reglas \Intro{\lnot}, \Intro{\lif} y \iftag{FOL}{\Elim{\lor} y \Elim{\lexists}}{\Elim{\lor}}; para mayor claridad, la etiqueta del supuesto !!{discharged} se coloca junto a la inferencia correspondiente. \end{explain}
+
+\begin{defn}[Supuesto] Un \emph{supuesto} es cualquier !!{sentence} en la posición más alta de cualquier rama. \end{defn}
+
+Las !!{derivation}s de la deducción natural son ciertos árboles de !!{sentence}s cuyas hojas superiores son supuestos. Si !!a{sentence} aparece debajo de una, dos o tres !!{sentence}s, debe seguirse correctamente de ellas mediante una regla de inferencia. Las !!{sentence}s situadas encima de la línea de inferencia se denominan \emph{premisas}, y la !!{sentence} situada debajo, \emph{conclusión}. Las reglas vienen por pares: una regla de introducción y otra de eliminación para cada !!{operator}. La primera introduce !!a{operator} en la conclusión; la segunda elimina !!a{operator} de una premisa. Algunas reglas permiten \emph{descargar} un supuesto de cierto tipo. Para indicar qué supuesto queda !!{discharged} por cada inferencia, asignamos etiquetas tanto al supuesto como a la inferencia. Esto se representa escribiendo el supuesto como ``$\Discharge{!A}{n}$''.
+
+% Only include this sentence is on of \land, lor, lif or lnot is defined.
+ \iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}%
+ {Es costumbre considerar reglas para todos los !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ y $\lfalse$, incluso si algunos de ellos están definidos.}
+
+
+
+\end{document}

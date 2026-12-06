@@ -1,0 +1,133 @@
+% Part: applied-modal-logics
+% Chapter: temporal-logic
+% Section: language-epistemic-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{tl}{sem}
+
+\olsection{Semántica de la lógica temporal}
+
+\begin{defn}
+El lenguaje básico de la lógica temporal contiene
+\begin{enumerate}
+  \tagitem{prvFalse}{La constante proposicional para la !!{falsity}~$\lfalse$.}{}
+  \tagitem{prvTrue}{La constante proposicional para la !!{truth}~$\ltrue$.}{}
+  \item Un conjunto !!{denumerable} de !!{propositional variable}s: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item Las conectivas proposicionales: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negación)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (conjunción)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (disyunción)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}.
+  \item Los operadores de pasado $\Ptemp$ y $\Htemp$.
+  \item Los operadores de futuro $\Ftemp$ y $\Gtemp$.
+\end{enumerate}
+\end{defn}
+
+Más adelante se analizará la posible adición de otros tipos de operadores
+modales.
+
+\begin{defn}
+Las \emph{!!{formula}s} del lenguaje temporal se definen inductivamente como
+sigue:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ es una !!{formula} atómica.}{}
+
+\tagitem{prvTrue}{$\ltrue$ es una !!{formula} atómica.}{}
+
+\item Cada variable proposicional $\Obj p_i$ es una !!{formula} (atómica).
+
+\tagitem{prvNot}{Si $!A$ es !!a{formula}, entonces $\lnot !A$ es
+  !!a{formula}.}{}
+
+\tagitem{prvAnd}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \land
+  !B)$ es !!a{formula}.}{}
+
+\tagitem{prvOr}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lor !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvIf}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lif !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvIff}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \liff !B)$
+  es !!a{formula}.}{}
+
+\item Si $!A$ es !!a{formula}, entonces $\Ptemp  !A$, $\Htemp  !A$, $\Ftemp !A$, $\Gtemp  !A$ son todas
+  !!{formula}s.
+
+\tagitem{limitClause}{Nada más es !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+La semántica de las lógicas temporales se da en términos de modelos
+relacionales, como para otros tipos de lógicas intensionales. 
+
+\begin{defn}
+  Un \emph{modelo} para el lenguaje temporal es una terna
+  $\mModel{M} = \tuple{T, \prec, V}$, donde
+  \begin{enumerate}
+  \item $T$ es un conjunto no vacío, interpretado como puntos en el tiempo.
+  \item $\prec$ es una relación binaria sobre $T$.
+  \item $V$ es una función que asigna a cada !!{propositional
+    variable}~$p$ un conjunto $V(p)$ de puntos en el tiempo.
+  \end{enumerate}
+  Cuando se cumple $t \prec t'$, se dice que $t$ \emph{precede a}~$t'$. 
+  Cuando $t \in V(p)$, se dice que $p$ es \emph{verdadera en}~$t$.
+\end{defn}
+
+Por ahora, obsérvese que no se impone condición alguna sobre la relación de
+precedencia $\prec$. Esto significa que, por el momento, no hay restricciones
+sobre la estructura de los modelos temporales; por tanto, podría haber
+modelos en los que el tiempo sea lineal, ramificado, circular o tenga
+cualquier estructura. 
+
+Exactamente como en la lógica modal normal, cada modelo temporal determina
+qué !!{formula}s cuentan como verdaderas en qué puntos de él. Se usa la misma
+notación «el modelo $\mModel{M}$ hace verdadera la !!{formula}~$!A$ en el
+punto~$t$» para la noción básica de la semántica relacional. La relación se
+define inductivamente y es idéntica al caso modal normal para todos los
+operadores no modales.
+
+\begin{defn}\ollabel{defn:tmodels}
+  La \emph{verdad de !!a{formula}~$!A$ en~$t$} en un~$\mModel M$, en símbolos:
+  $\mSat{M}{!A}[t]$, se define inductivamente como sigue:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Nunca $\mSat{M}{\lfalse}[t]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Siempre $\mSat{M}{\ltrue}[t]$}.}{}
+  \item $\mSat{M}{p}[t]$ si y solo si $t \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat/{M}{!B}[t]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat{M}{!B}[t]$ y $\mSat{M}{!C}[t]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat{M}{!B}[t]$ o $\mSat{M}{!C}[t]$} (o ambas).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat/{M}{!B}[t]$ o $\mSat{M}{!C}[t]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    o bien se cumplen tanto $\mSat{M}{!B}[t]$ como $\mSat{M}{!C}[t]$, o bien
+    no se cumple ni $\mSat{M}{!B}[t]$ ni $\mSat{M}{!C}[t]$}.}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat{M}{!B}[t']$ para algún $t' \in T$ con $t' \prec t$}
+\item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat{M}{!B}[t']$ para todo $t' \in T$ con $t' \prec t$}
+   \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat{M}{!B}[t']$ para algún $t' \in T$ con $t \prec t'$}
+\item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ si y solo si
+    $\mSat{M}{!B}[t']$ para todo $t' \in T$ con $t \prec t'$}
+  \end{enumerate} 
+\end{defn}
+
+A partir de la semántica puede verse que los operadores $\Ptemp$
+y~$\Htemp$ son duales, al igual que los operadores $\Ftemp$ y $\Gtemp$, de
+modo que podría definirse $\Htemp  !A$ como $\lnot \Ptemp \lnot !A$, y lo
+mismo para $\Gtemp$ y~$\Ftemp$.
+
+\end{document}

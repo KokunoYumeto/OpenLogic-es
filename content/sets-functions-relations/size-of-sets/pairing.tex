@@ -1,0 +1,114 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: pairing
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{pai}
+\olsection{Funciones de emparejamiento y códigos}
+
+\begin{explain}
+El método en zigzag de Cantor hace visualmente evidente la numerabilidad de
+$\Nat^n$. Pero centrémonos en la tabla que representa $\Nat^2$. Si seguimos
+la línea en zigzag de la tabla y contamos los lugares, podemos comprobar que
+$\tuple{1,2}$ está asociado con el número~$7$. Sin embargo, sería conveniente
+poder calcularlo de manera más directa. Es decir, sería conveniente disponer
+de la \emph{inversa} de la enumeración en zigzag, $g\colon \Nat^2 \to \Nat$,
+tal que
+\[
+g(\tuple{0,0}) = 0, \;
+g(\tuple{0,1}) = 1, \;
+g(\tuple{1,0}) = 2, \; \dots,
+g(\tuple{1,2}) = 7, \; \dots
+\]
+Esto nos permitiría calcular exactamente dónde aparece $\tuple{n, m}$ en
+nuestra enumeración.
+
+De hecho, podemos definir $g$ directamente a partir de dos observaciones.
+Primera: si $m>0$ y la fila $n$ y la columna $m$ contienen el valor~$v$, entonces la
+fila $(n+1)$ y la columna $(m-1)$ contienen el valor $v + 1$. Segunda: la
+primera fila de nuestra enumeración está formada por los números triangulares,
+comenzando por $0$, $1$, $3$, $6$, etc. El $k$-ésimo número triangular es la
+suma de los números naturales $\le k$, que puede calcularse como $k(k+1)/2$.
+Reuniendo estas dos observaciones, consideremos la función:
+\[
+  g(n,m) = \frac{(n+m+1)(n+m)}{2} + n
+\]
+A menudo escribimos simplemente $g(n, m)$ en lugar de $g(\tuple{n, m})$,
+porque resulta más cómodo a la vista. Esto indica que primero se debe
+determinar el número triangular $(n+m)^\text{-ésimo}$ y luego sumarle $n$.
+Así se llena la tabla exactamente de la manera deseada. En particular, el
+par $\tuple{1, 2}$ se envía a $\frac{4 \times 3}{2} + 1 = 7$.
+
+Esta función $g$ es la \emph{inversa} de una enumeración de un conjunto de
+pares. Tales funciones se denominan \emph{funciones de emparejamiento}.
+\end{explain}
+
+\begin{defn}[Función de emparejamiento]
+  Una función $f\colon A \times B \to \Nat$ es una \emph{función aritmética
+  de emparejamiento} si $f$ es inyectiva. También decimos que $f$
+  \emph{codifica} $A \times B$ y que $f(x,y)$ es el \emph{código} de
+  $\tuple{x,y}$.
+\end{defn}
+
+\begin{explain}
+Podemos utilizar funciones de emparejamiento para codificar, por ejemplo,
+pares de números naturales; dicho de otro modo, podemos representar cada
+\emph{par} de elementos mediante un \emph{solo} número. Mediante la inversa
+de la función de emparejamiento podemos \emph{decodificar} el número, es
+decir, averiguar qué par representa.
+\end{explain}
+
+\begin{prob}
+Proporcione una enumeración del conjunto de todos los números racionales no
+negativos.
+\end{prob}
+
+\begin{prob}
+Demuestre que $\Rat$ es !!{enumerable}. Recuerde que cualquier número racional
+puede escribirse como una fracción $z/m$, con $z \in \Int$ y $m \in \Nat^+$.
+\end{prob}
+
+\begin{prob}
+Defina una enumeración de $\Bin^*$.
+\end{prob}
+
+\begin{prob}
+Recuerde de su curso introductorio de lógica que cada tabla de verdad posible
+expresa una función de verdad. En otras palabras, las funciones de verdad son
+todas las funciones de $\Bin^k \to \Bin$ para algún~$k$. Demuestre que el
+conjunto de todas las funciones de verdad es numerable.
+\end{prob}
+
+\begin{prob}
+Demuestre que el conjunto de todos los subconjuntos finitos de un conjunto
+infinito !!{enumerable} arbitrario es !!{enumerable}.
+\end{prob}
+
+\begin{prob}
+Se dice que un subconjunto de $\Nat$ es \emph{cofinito} si y solo si es el
+complemento en $\Nat$ de un conjunto finito; es decir, $A \subseteq \Nat$ es
+cofinito si y solo si $\Nat\setminus A$ es finito. Sea $I$ el conjunto cuyos
+!!{element}s son exactamente los subconjuntos finitos y cofinitos de $\Nat$.
+Demuestre que $I$ es !!{enumerable}.
+\end{prob}
+
+\begin{prob}
+Demuestre que la unión !!{enumerable} de conjuntos !!{enumerable}s es
+!!{enumerable}. Es decir, siempre que $A_1$, $A_2$, \dots{} sean conjuntos y
+cada $A_i$ sea !!{enumerable}, la unión $\bigcup_{i=1}^\infty A_i$ de todos
+ellos también es !!{enumerable}. [Nota: ¡esto es difícil!]
+\end{prob}
+
+\begin{prob}
+Sea $f \colon A \times B \to \Nat$ una función de emparejamiento arbitraria.
+Use la inversa de~$f$ para demostrar que $A \times B$ es !!{enumerable}.
+\end{prob}
+
+\begin{prob}
+Especifique una función que codifique $\Nat^3$.
+\end{prob}
+
+\end{document}

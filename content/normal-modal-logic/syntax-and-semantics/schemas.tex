@@ -1,0 +1,186 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{sch}
+
+\olsection{Esquemas y validez}
+
+\begin{defn}
+  Un \emph{esquema} es un conjunto de !!{formula}s que comprende todas
+  y solo las instancias de sustitución de alguna !!{formula} modal~$!C$,
+  es decir,
+  \[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  La !!{formula}~$!C$ se denomina !!{formula} \emph{característica} del
+  esquema, y es única salvo por un cambio de nombre de las
+  !!{propositional
+  variable}s. !!^a{formula}~$!A$ es una \emph{instancia}
+  de un esquema si pertenece al conjunto.
+\end{defn}
+
+Conviene denotar un esquema mediante la expresión metalingüística que
+se obtiene al sustituir los componentes atómicos de~$!C$ por
+`$!A$', `$!B$',~\dots. Así, por ejemplo, las expresiones `$!A$', `$!A \lif
+\Box!A$' y `$!A \lif (!B \lif !A)$' denotan esquemas. Corresponden a las
+!!{formula}s características $p$, $p \lif \Box p$ y $p \lif (q \lif p)$.
+El esquema `$!A$' denota el conjunto de \emph{todas} las !!{formula}s.
+
+\begin{defn}
+  Un esquema es \emph{verdadero} en un modelo si y solo si lo son todas
+  sus instancias; y un esquema es \emph{válido} si y solo si es verdadero
+  en todo modelo.
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  El siguiente esquema \Ax{K} es válido:
+  \begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  Debemos mostrar que todas las instancias del esquema son verdaderas
+  en todo mundo de todo modelo. Sean, pues, $\mModel{M} = \tuple{W,R,V}$
+  y $w \in W$ arbitrarios. Para mostrar que un condicional es verdadero
+  en un mundo, suponemos verdadero el antecedente y mostramos que también
+  lo es el consecuente. En este caso, supongamos
+  $\mSat{M}{\Box(!A \lif !B)}[w]$ y $\mSat{M}{\Box !A}[w]$. Debemos
+  mostrar que $\mSat{M}{\Box !B}[w]$. Sea $w'$ arbitrario tal que
+  $Rww'$. Por la primera hipótesis, $\mSat{M}{!A \lif !B}[w']$, y por la
+  segunda, $\mSat{M}{!A}[w']$. Se sigue que $\mSat{M}{!B}[w']$. Como
+  $w'$ era arbitrario, $\mSat{M}{\Box !B}[w]$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  El siguiente esquema \Dual{} es válido:
+  \begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[nml][syn][sch]{prop:Dual-valid}.
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  Si $!A$ y $!A \lif !B$ son verdaderas en un mundo de un modelo,
+  entonces $!B$ también lo es. Por tanto, el conjunto de las !!{formula}s válidas es
+  cerrado bajo modus ponens.
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  !!^a{formula}~$!A$ es válida si y solo si lo son todas sus instancias
+  de sustitución. En otras palabras, un esquema es válido si y solo si
+  lo es su !!{formula} característica.
+\end{prop}
+
+\begin{proof}
+  La dirección «si» es inmediata, pues $!A$ es una instancia de
+  sustitución de sí misma.
+
+  Para demostrar la dirección «solo si», mostramos lo siguiente.
+  Supongamos que $\mModel{M} = \tuple{W, R, V}$ es un modelo modal y que
+  $!B \ident \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$ es
+  una instancia de sustitución de~$!A$. Definamos $\mModel{M'} =
+  \tuple{W, R, V'}$ mediante $V'(p_i) =
+  \Setabs{w}{\mSat{M}{!D_i}[w]}$, y haciendo $V'(q)=V(q)$ para las demás variables proposicionales. Entonces $\mSat{M}{!B}[w]$ si y solo
+  si $\mSat{M'}{!A}[w]$, para todo~$w \in W$. (Dejamos la demostración
+  como ejercicio.) Supongamos ahora que $!A$ fuera válida, pero que
+  alguna instancia de sustitución $!B$ de~$!A$ no lo fuera. Entonces,
+  para algún $\mModel{M} = \tuple{W, R, V}$ y algún $w \in W$,
+  $\mSat/{M}{!B}[w]$. Pero, por la afirmación anterior,
+  $\mSat/{M'}{!A}[w]$, de modo que $!A$ no es válida: una contradicción.
+\end{proof}
+
+\begin{prob}
+  Demuestre la afirmación de la parte «solo si» de la demostración de
+  \olref[nml][syn][sch]{prop:valid-instances}. (Sugerencia: utilice
+  inducción sobre~$!A$.)
+\end{prob}
+
+Obsérvese, sin embargo, que no es cierto que un esquema sea verdadero en
+un modelo si y solo si lo es su fórmula característica. Naturalmente,
+la dirección «solo si» se cumple: si toda instancia de $!A$ es verdadera
+en~$\mModel{M}$, la propia $!A$ es verdadera en~$\mModel{M}$. Pero puede
+ocurrir que $!A$ sea verdadera en~$\mModel{M}$ y que alguna instancia
+de~$!A$ sea falsa en algún mundo de~$\mModel{M}$. Como contraejemplo muy
+sencillo, considérese~$p$ en un modelo con un único mundo~$w$ y
+$V(p) = \{w\}$, de modo que $p$ es verdadera en~$w$. Sin embargo,
+$\lfalse$ es una instancia de~$p$ y no es verdadera en~$w$.
+
+\begin{prob}
+  Muestre que ninguna de las siguientes !!{formula}s es válida:
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$.
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{Esquemas válidos}} & {\emph{Esquemas inválidos}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
+      \hline
+    \end{tabular}
+    \caption{Esquemas válidos e (¿o?) inválidos.}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}%\ollabel{ex:in/validSchemas}
+  Demuestre que los esquemas de la primera columna de
+  \olref[nml][syn][sch]{tab:valid-invalidSchemas} son válidos y que los
+  de la segunda columna no lo son.
+\end{prob}
+
+\begin{prob}
+  Decida si los siguientes esquemas son válidos o inválidos:
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$;
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Para cada uno de los siguientes esquemas, encuentre un modelo
+  $\mModel{M}$ tal que toda instancia de la !!{formula} sea verdadera en
+  $\mModel{M}$:
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$;
+  \item $\Diamond p \lif \Box p$.
+  \end{enumerate}
+\end{prob}
+
+\end{document}

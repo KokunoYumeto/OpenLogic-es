@@ -1,0 +1,72 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{wo}
+\olsection{Buenos órdenes}
+
+La noción fundamental es la siguiente:
+
+\begin{defn}
+La relación $<$ \emph{ordena bien} $A$ si y solo si satisface estas dos
+condiciones:
+\begin{enumerate}
+	\item $<$ es conexa, es decir, para todo $a, b \in A$, o bien $a < b$,
+	o bien $a = b$, o bien $b < a$;
+	\item todo subconjunto no vacío de $A$ tiene un !!{element} $<$-minimal,
+	es decir, si $\emptyset \neq X \subseteq A$, entonces $(\exists m \in
+	X)(\forall z \in X)z \nless m$
+\end{enumerate}
+\end{defn}
+
+Es fácil ver que los tres ejemplos que acabamos de considerar eran, en
+efecto, relaciones de buen orden.
+
+\begin{prob}
+\Olref[sth][ordinals][idea]{sec} presentó tres órdenes de ejemplo sobre los
+números naturales. Compruebe que cada uno es un buen orden.
+\end{prob}
+
+A continuación se presentan algunas observaciones elementales, pero de
+extrema importancia, sobre los buenos órdenes.
+
+\begin{prop}\ollabel{wo:strictorder}
+Si $<$ ordena bien $A$, entonces todo subconjunto no vacío de $A$ tiene un
+único elemento mínimo respecto de $<$, y $<$ es irreflexiva, asimétrica y
+transitiva.
+\end{prop}
+
+\begin{proof}
+Si $X$ es un subconjunto no vacío de $A$, tiene un !!{element} $<$-minimal
+$m$, es decir, $(\forall z \in X)z \nless m$. Como $<$ es conexa,
+$(\forall z \in X)m \leq z$. Por tanto, $m$ es, respecto de $<$, el !!{element} mínimo
+de $X$.
+
+Para demostrar la irreflexividad, fijemos $a \in A$; con respecto a $<$, el
+!!{element} mínimo de $\{a\}$ es $a$, por lo que $a \nless a$. Para demostrar la
+transitividad, si $a < b < c$, entonces, como $\{a, b, c\}$ tiene
+un !!{element} mínimo respecto de $<$, se cumple $a < c$. La asimetría se
+deduce de la irreflexividad y la transitividad.
+\end{proof}
+
+\begin{prop}\ollabel{propwoinduction}
+Si $<$ ordena bien $A$, entonces, para cualquier fórmula $\phi(x)$:
+\[
+	\text{si }(\forall a \in A)((\forall b < a)\phi(b) \lif
+		\phi(a))\text{, entonces }(\forall a \in A)\phi(a).
+\]
+\end{prop}
+
+\begin{proof}
+Demostraremos la contrapositiva. Supongamos que $\lnot(\forall a \in
+A)\phi(a)$, es decir, que $X = \Setabs{x \in A}{\lnot\phi(x)} \neq
+\emptyset$. Entonces $X$ tiene un !!{element} $<$-minimal, $a$. Por tanto,
+$(\forall b < a)\phi(b)$, pero $\lnot \phi(a)$. \end{proof}\noindent Esta
+última propiedad debería recordar al principio de inducción fuerte sobre
+los naturales, a saber: si $(\forall n \in \omega)((\forall m < n)\phi(m)
+\lif \phi(n))$, entonces $(\forall n \in \omega)\phi(n)$. Y esta propiedad
+hace del buen orden una noción muy \emph{robusta}.\footnote{Recordatorio:
+todas las fórmulas pueden contener parámetros (a menos que se indique
+explícitamente lo contrario).}
+
+\end{document}

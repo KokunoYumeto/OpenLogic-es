@@ -1,0 +1,58 @@
+% Part: first-order logic
+
+\documentclass[../../include/open-logic-part]{subfiles}
+
+\begin{document}
+
+\olpart{fol}{Lógica de primer orden}
+
+\begin{editorial}
+  Esta parte estudia la metateoría de la lógica de primer orden hasta la
+  completitud. Actualmente no depende de un tratamiento separado de la
+  lógica proposicional: se demuestra todo. Los archivos fuente excluyen el
+  material sobre cuantificadores (y sustituyen «!!{structure}» por
+  «!!{valuation}», $\Struct{M}$ por $\pAssign{v}$, etc.) si la etiqueta «FOL»
+  es falsa. De hecho, la mayor parte del material de la parte sobre lógica
+  proposicional es simplemente el material de primer orden con la etiqueta
+  «FOL» desactivada.
+
+  Si se incluye la parte sobre lógica proposicional, se produce mucha
+  repetición. Sin embargo, se prevé hacer posible que esta parte tenga en
+  cuenta el material sobre lógica proposicional (y excluya el material ya
+  tratado, además de abreviar las demostraciones mediante referencias a los
+  lugares correspondientes de la parte proposicional).
+\end{editorial}
+
+\olimport[introduction]{introduction}
+
+\olimport[syntax-and-semantics]{syntax}
+
+\olimport[syntax-and-semantics]{semantics}
+
+\olimport[models-theories]{models-theories}
+
+\olimport[proof-systems]{proof-systems}
+
+\iftag{prfSC}{%
+  \olimport[sequent-calculus]{sequent-calculus}
+}{}
+
+\iftag{prfND}{%
+  \olimport[natural-deduction]{natural-deduction}
+}{}
+
+\iftag{prfTab}{%
+  \olimport[tableaux]{tableaux}
+}{}
+
+\iftag{prfAX}{%
+  \olimport[axiomatic-deduction]{axiomatic-deduction}
+}{}
+
+\olimport[completeness]{completeness}
+
+\olimport[beyond]{beyond}
+
+\OLEndPartHook
+
+\end{document}

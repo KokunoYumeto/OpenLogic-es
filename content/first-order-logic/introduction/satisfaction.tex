@@ -1,0 +1,115 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{sat}
+
+\olsection{Satisfacción}
+
+Una vez que sabemos qué son las !!{formula}s, ya podemos adelantarnos hasta
+la semántica de la lógica de primer orden. Aquí, la definición básica es la
+de !!a{structure}. Para nuestro lenguaje simple, !!a{structure}~$\Struct M$
+tiene solo tres componentes: un conjunto no vacío $\Domain{M}$ denominado
+\emph{!!{domain}}, aquello que $\Obj a$ designa en~$\Struct M$ y aquello de
+lo que $\Obj P$ es verdadero en~$\Struct M$. El objeto designado por~$\Obj a$
+se denota mediante~$\Assign{\Obj a}{M}$, y el conjunto de objetos de los que
+$\Obj P$ es verdadero, mediante~$\Assign{\Obj P}{M}$.
+!!^a{structure}~$\Struct{M}$ consta precisamente de estas tres cosas:
+$\Domain{M}$, $\Assign{\Obj a}{M} \in \Domain{M}$ y
+$\Assign{\Obj P}{M} \subseteq \Domain{M}$. El caso general será más
+complicado, pues habrá muchos !!{predicate}s y !!{constant}s, los
+!!{predicate}s podrán tener más de un lugar y también habrá
+!!{function}s.
+
+Esto basta para dar una definición de satisfacción de las !!{formula}s que
+no contienen !!{variable}s. La idea consiste en ofrecer una definición
+inductiva que refleje la manera en que hemos definido las !!{formula}s.
+Especificamos cuándo se satisface una fórmula atómica en~$\Struct{M}$ y,
+después, cuándo se satisface, por ejemplo, $\lnot !A$ en~$\Struct{M}$ en
+función de si $!A$ se satisface o no en~$\Struct{M}$. Por ejemplo, podríamos
+definir:
+\begin{enumerate}
+  \item $\Atom{\Obj P}{\Obj a}$ se satisface en~$\Struct{M}$ si y solo si
+  $\Assign{\Obj a}{M} \in \Assign{\Obj P}{M}$.
+  \item $\lnot !A$ se satisface en~$\Struct{M}$ si y solo si $!A$ no se satisface
+  en~$\Struct{M}$.
+  \item $(!A \land !B)$ se satisface en~$\Struct{M}$ si y solo si $!A$ se satisface
+  en~$\Struct{M}$ y $!B$ también se satisface en~$\Struct{M}$.
+\end{enumerate}
+Supongamos que $\Domain{M} = \{0, 1, 2\}$, $\Assign{\Obj a}{M} = 1$ y
+$\Assign{\Obj P}{M} = \{1, 2\}$. Esta definición nos diría que
+$\Atom{\Obj P}{\Obj a}$ se satisface en~$\Struct{M}$ (pues
+$\Assign{\Obj a}{M} =  1 \in \{1,2\} = \Assign{\Obj P}{M}$). Además, nos
+dice que $\lnot \Atom{\Obj P}{\Obj a}$ no se satisface en~$\Struct{M}$ y,
+a su vez, que $\lnot\lnot \Atom{\Obj P}{\Obj a}$ sí se satisface, mientras
+que $(\lnot \Atom{\Obj P}{\Obj a} \land \Atom{\Obj P}{\Obj a})$ no se
+satisface, y así sucesivamente.
+
+La dificultad surge al querer dar una definición para los cuantificadores:
+querríamos decir algo como «$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$
+se satisface si y solo si $\Atom{\Obj P}{\Obj v_0}$ se satisface». Pero la
+!!{structure}~$\Struct{M}$ no nos dice qué hacer con las !!{variable}s. Lo
+que realmente queremos decir es que $\Atom{\Obj P}{\Obj v_0}$ se satisface
+\emph{para algún valor de~$\Obj v_0$}. Para precisarlo, necesitamos una
+manera de asignar !!{element}s de~$\Domain{M}$ no solo a $\Obj a$, sino
+también a~$\Obj v_0$. Con este fin introducimos las \emph{asignaciones} de
+!!{variable}s. Una asignación de variables es simplemente una función~$s$
+que hace corresponder !!{variable}s con !!{element}s de~$\Domain{M}$ (en
+nuestro ejemplo, con uno de $0$, $1$ o~$2$). Como no sabemos de antemano qué
+!!{variable}s pueden aparecer en !!a{formula}, no podemos limitar las
+!!{variable}s a las que $s$ asigna valores. La solución sencilla consiste en
+exigir que $s$ asigne valores a \emph{todas} las !!{variable}s~$\Obj v_0$,
+$\Obj v_1$, \dots\@ Solo utilizaremos aquellas que necesitemos.
+
+En vez de definir la satisfacción de las !!{formula}s únicamente con
+respecto a !!a{structure}, la definiremos con respecto a
+!!a{structure}~$\Struct{M}$ \emph{y} una asignación de variables~$s$, y
+escribiremos abreviadamente $\Sat{M}{!A}[s]$. Nuestra definición incluirá
+ahora una cláusula adicional para tratar las !!{formula}s atómicas que
+contienen !!{variable}s:
+\begin{enumerate}
+  \item $\Sat{M}{\Atom{\Obj P}{\Obj a}}[s]$ si y solo si
+  $\Assign{\Obj a}{M} \in \Assign{\Obj P}{M}$.
+  \item $\Sat{M}{\Atom{\Obj P}{\Obj v_i}}[s]$ si y solo si
+  $s(\Obj v_i) \in \Assign{\Obj P}{M}$.
+  \item $\Sat{M}{\lnot !A}[s]$ si y solo si no se da $\Sat{M}{!A}[s]$.
+  \item $\Sat{M}{(!A \land !B)}[s]$ si y solo si $\Sat{M}{!A}[s]$ y
+  $\Sat{M}{!B}[s]$.
+\end{enumerate}
+Bien, esto resuelve un problema: ahora podemos decir cuándo $\Struct{M}$
+satisface $\Atom{\Obj P}{\Obj v_0}$ para el valor~$s(\Obj v_0)$. Para que
+la definición sea correcta en el caso de $\lexists[\Obj v_0][\Atom{\Obj
+P}{\Obj v_0}]$, debemos hacer algo más. Queremos que
+$\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ se dé si y solo si
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s']$ se dé para \emph{alguna} manera
+$s'$ de asignar un valor a~$\Obj v_0$. Pero el valor asignado a~$\Obj v_0$
+no tiene que ser necesariamente el valor que selecciona $s(\Obj v_0)$.
+Introduciremos una notación para ello: si $m \in \Domain{M}$, entonces
+$\Subst{s}{m}{\Obj v_0}$ será la asignación que coincide con~$s$ (para todas
+las !!{variable}s distintas de~$\Obj v_0$), salvo en que a~$\Obj v_0$ le
+asigna~$m$. Ahora nuestra definición puede ser:
+\begin{enumerate}\setcounter{enumi}{4}
+  \item $\Sat{M}{\lexists[\Obj v_i][!A]}[s]$ si y solo si
+  $\Sat{M}{!A}[\Subst{s}{m}{\Obj v_i}]$ para algún~$m \in \Domain{M}$.
+\end{enumerate}
+¿Funciona? Supongamos que hacemos $s(\Obj v_i) = 0$ para todo~$i \in
+\Nat$. Se da $\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$
+si y solo si existe un $m \in \Domain{M}$ tal que
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{m}{\Obj v_0}]$. Y tal valor
+existe: podemos elegir $m = 1$ o $m = 2$. Obsérvese que esto es verdadero
+aunque el valor~$s(\Obj v_0)$ asignado a~$\Obj v_0$ por la propia $s$ ---en
+este caso, $0$--- no sirva. Se da
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{1}{\Obj v_0}]$, pero no
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s]$.
+
+Si todo esto parece confuso y aparatoso, es porque lo es. Sin embargo, la
+complejidad añadida es necesaria para dar una definición precisa e inductiva
+de la satisfacción de todas las !!{formula}s, y necesitamos algo de este
+tipo para definir con precisión las nociones semánticas. Hay otras maneras de
+hacerlo, pero todas son igual de (poco) elegantes.
+
+\end{document}

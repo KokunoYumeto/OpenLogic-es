@@ -1,0 +1,67 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: other-recursions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{ore}
+\olsection{Otras formas de recursión}
+
+Mediante emparejamientos y secuencias podemos justificar formas más
+exóticas (y útiles) de recursión primitiva. Por ejemplo, suele ser útil
+definir dos funciones simultáneamente, como en la definición siguiente:
+\begin{align*}
+h_0(\vec x, 0) & = f_0(\vec x) \\
+h_1(\vec x, 0) & = f_1(\vec x) \\
+h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
+h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
+\end{align*}
+Este es un caso de \emph{recursión simultánea}. Otro modo útil de definir
+funciones consiste en expresar el valor de $h(\vec x, y+1)$ en función de
+\emph{todos} los valores $h(\vec x, 0)$, \dots,~$h(\vec x, y)$, como en la
+definición siguiente:
+\begin{align*}
+h(\vec x, 0) & = f(\vec x) \\
+h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
+\end{align*}
+El esquema siguiente expresa esta idea de manera más sucinta:
+\[
+h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
+\]
+entendiendo que el último argumento de $g$ es simplemente la secuencia
+vacía cuando $y$ es $0$. En ambas formulaciones, la idea es que, al
+computar el «paso sucesor», la función $h$ puede utilizar toda la secuencia
+de valores computados hasta ese momento. Esto se conoce como
+\emph{recursión sobre el curso de valores}. En particular, puede usarse
+para justificar el siguiente tipo de definición:
+\begin{align*}
+h(\vec x, y) & = \begin{cases}
+  g(\vec x, y, h(\vec x, k(\vec x, y))) & \text{si $k(\vec x, y) < y$} \\
+  f(\vec x) & \text{en caso contrario}
+\end{cases}
+\end{align*}
+En otras palabras, el valor de $h$ en $y$ puede computarse a partir del
+valor de $h$ en \emph{cualquier} valor anterior, dado por~$k$.
+
+
+\begin{prob}
+  Defina la función resto $r(x,y)$ mediante recursión sobre el curso de
+  valores. (Si $x$, $y$ son números naturales e $y > 0$, $r(x,y)$ es el
+  número menor que~$y$ tal que $x = z\times y + r(x,y)$ para algún~$z$.
+  Para fijar un criterio, digamos que, si $y=0$, $r(x,0) = 0$.)
+\end{prob}
+
+Conviene pensar cómo obtener estas funciones mediante recursión primitiva
+ordinaria. Una última versión de la recursión primitiva es más flexible,
+pues en ella se permite modificar los \emph{parámetros} (valores
+laterales) a lo largo del proceso:
+\begin{align*}
+h(\vec x, 0) & = f(\vec x) \\
+h(\vec x, y+1) & = g(\vec x, y, h(k(\vec x), y))
+\end{align*}
+Esta también puede simularse mediante recursión primitiva ordinaria.
+(Hacerlo es difícil. Como pista, trate de desarrollar la computación a mano.)
+
+\end{document}

@@ -1,0 +1,100 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proofs-to-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{pt}
+
+\olsection{Conversión de \usetoken{P}{derivation} en términos de demostración}
+
+El proceso de convertir !!{proof}s proposicionales de deducción natural en términos de
+demostración, es decir, de traducir !!{proof}s de~\Log{N2i} a !!{proof}s
+de~\Log{tN2i}, es sumamente directo. Consiste simplemente en escribir un
+término de demostración a la izquierda de cada !!{formula} situada a la derecha
+de un secuente en la !!{derivation}, lo que produce secuentes de la forma
+$\Gamma \Sequent M :
+!A$. Diremos entonces que $M$ \emph{atestigua}~$!A$ en el
+contexto~$\Gamma$. Las reglas de \Log{tN2i} determinan por completo qué término
+de demostración debe escribirse.
+
+\begin{prop}
+Cada !!{proof}~$\delta$ de $\Gamma \Sequent !A$ en el fragmento proposicional de \Log{N2i}
+corresponde a !!a{proof}~$\delta'$ de $\Gamma \Sequent N : !A$ en
+\Log{tN2i}. El término de demostración $N$ está determinado de manera única
+por~$\delta$.
+\end{prop}
+
+\begin{proof}
+Procedemos por inducción sobre la altura de~$\delta$. Si $\delta$ es el axioma
+$x:!A \Sequent !A$, entonces $\delta'$ es el axioma~$x:!A \Sequent
+x:!A$. Si $\delta$ termina en una regla de inferencia, la hipótesis de inducción
+proporciona términos de demostración para cada premisa y !!{proof}s de
+\Log{tN2i} de secuentes que incluyen esos términos de demostración
+correspondientes a cada premisa. Aplicamos la regla correspondiente de
+\Log{tN2i}; el término de demostración correspondiente está determinado por la
+regla de inferencia de \Log{tN2i}.
+\end{proof}
+
+\begin{ex}
+  Consideremos la sencillísima !!{proof} de \Log{N1i} de $(!A \land !B)
+  \lif (!B \land !A)$:
+  \[
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[2]}
+  \UnaryInfC{$!B$}
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[1]}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$!B \land !A$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+  \DisplayProof
+  \]
+  En \Log{N2i} tiene este aspecto:
+  \[
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter !B$
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+  Asignamos términos de demostración de arriba abajo. Los términos de
+  demostración de los axiomas son simplemente los mismos que la variable del
+  contexto,~$x$. Los términos de demostración asociados a $\Elim\land[i]$
+  quedan determinados entonces como $\proj{2}{x}$ y~$\proj{1}{x}$. Cuando
+  aplicamos \Intro{\land}, combinamos estos dos términos de demostración:
+  $\pair{\proj{2}{x}}{\proj{1}{x}}$. Por último, la regla \Intro{\lif} aplica una
+  abstracción~$\lambd$, que liga~$x$ y registra que $x$ etiquetaba el
+  supuesto~$!A \land
+  !B$: $\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$.
+  La !!{proof} de \Log{tN2i} es entonces:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+\end{ex}
+
+
+\end{document}

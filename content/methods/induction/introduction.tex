@@ -1,0 +1,52 @@
+% Parte: métodos
+% Capítulo: inducción
+% Sección: introducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{ind}{int}
+
+\olsection{Introducción}
+
+La inducción es una técnica de demostración importante que, en distintas
+formas, se utiliza en casi todas las áreas de la lógica, la informática
+teórica y las matemáticas. Es necesaria para demostrar muchos de los
+resultados de la lógica.
+
+La inducción suele contraponerse a la deducción y caracterizarse como la
+inferencia que va de lo particular a lo general. Por ejemplo, si observamos
+muchas esmeraldas verdes y ninguna cosa que llamemos esmeralda que no sea
+verde, podríamos concluir que todas las esmeraldas son verdes. Esta es una
+inferencia inductiva, pues avanza desde muchos casos particulares (esta
+esmeralda es verde, aquella esmeralda es verde, etc.) hasta una afirmación
+general (todas las esmeraldas son verdes). La inducción \emph{matemática}
+también es una inferencia que concluye una afirmación general, pero es de un
+tipo muy distinto de esta «inducción simple».
+
+Dicho de manera muy aproximada, una demostración inductiva en matemáticas
+concluye que todos los objetos matemáticos de cierto tipo poseen determinada
+propiedad. En el caso más sencillo, los objetos matemáticos de los que se
+ocupa son los números naturales. En ese caso, una demostración inductiva se
+usa para establecer que todos los números naturales tienen cierta propiedad,
+y lo hace mostrando que
+\begin{enumerate}
+    \item $0$ tiene la propiedad, y
+    \item siempre que un número~$k$ tiene la propiedad, $k+1$ también la tiene.
+\end{enumerate}
+La inducción sobre los números naturales también puede usarse a menudo para
+demostrar afirmaciones generales sobre objetos matemáticos a los que pueden
+asignarse números. Por ejemplo, cada conjunto finito tiene un número
+finito~$n$ de elementos; si mediante inducción mostramos que todo número~$n$
+tiene la propiedad «todos los conjuntos finitos de tamaño~$n$ son \dots»,
+habremos mostrado algo acerca de todos los conjuntos finitos.
+
+La inducción también puede generalizarse a objetos matemáticos que están
+\emph{definidos inductivamente}. Por ejemplo, las expresiones de un lenguaje
+formal, como las de la lógica de primer orden, se definen inductivamente. La
+\emph{inducción estructural} es una manera de demostrar resultados sobre
+todas esas expresiones. En particular, la inducción estructural es muy útil
+y se emplea ampliamente en lógica.
+
+\end{document}

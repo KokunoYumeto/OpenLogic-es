@@ -1,0 +1,351 @@
+% Parte: teoría de la demostración
+% Capítulo: normalización
+% Sección: reducciones
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nor}{red}[es]
+
+\olsection{Conversiones de reducción}
+
+Si un corte de !!a{proof} en \Log{N1i} tiene longitud~$1$, es un segmento
+que consta de una sola ocurrencia de !!{formula}, y esa !!{formula} es
+a la vez la conclusión de una regla de !!{introduction} o de~\FalseInt
+y la premisa mayor de una regla de !!{elimination}. Consideremos primero
+el caso de una regla de introducción. En la demostración de normalización,
+tales cortes se «reducen» reemplazando la subdemostración que termina en
+tal par de !!{introduction}/!!{elimination} por una nueva !!{proof} en
+la que se ha eliminado el par de inferencias. Tal reemplazo
+puede producir nuevos cortes. Sin embargo, podemos convencernos de que los
+nuevos cortes tienen rango menor que el corte que se reduce. Si elegimos el corte con las precauciones que se explican a continuación,
+la nueva !!{proof} o bien tiene una longitud de corte menor (porque se ha eliminado un corte máximo de
+longitud~$1$), o bien se ha reducido el rango de corte de la !!{proof}
+(si el corte máximo en cuestión era el único corte máximo).
+
+Por ejemplo, si las inferencias implicadas son \Intro{\lif} y
+\Elim{\lif}, $!A \ident !B \lif !C$ y hay una
+subdemostración~$\delta_1$ que termina en:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+Para eliminar este corte,
+reemplazamos la subdemostración~$\delta_1$ de~$\delta$ por la siguiente:
+\[
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\DeduceC{$!C$}
+\DisplayProof
+\]
+Por $\Subst{\delta_2}{\delta_3}{!B^x}$ entendemos la !!{proof} que
+resulta de~$\delta_2$ al reemplazar cada supuesto abierto~$!B$ etiquetado
+con~$x$ por la !!{proof} completa~$\delta_3$. Antes renombramos las
+etiquetas internas de descarga para evitar la captura de supuestos de
+$\delta_3$ y elegimos~$x$ de modo que no aparezca en~$\delta_3$. Esta !!{proof} ya no
+tiene supuestos abiertos de la forma~$!B$ con etiqueta~$x$. No tiene
+ningún otro supuesto etiquetado con~$x$, pues suponemos, como de costumbre, que dos
+!!{formula}s distintas no aparecen como supuestos con la misma etiqueta. Por tanto, la nueva
+!!{proof} no tiene más supuestos abiertos que~$\delta_1$ (puede tener
+menos si la descarga original era vacua); cada inferencia
+de~$\delta_2$ que descarga supuestos descarga los mismos
+supuestos en~$\Subst{\delta_2}{\delta_3}{!B^x}$, y cada inferencia
+de~$\delta_3$ que descarga supuestos da lugar a posiblemente varias
+copias, que descargan los supuestos correspondientes
+en~$\Subst{\delta_2}{\delta_3}{!B^x}$.
+
+Cada copia conservada de un corte que esté enteramente dentro de $\delta_2$
+o $\delta_3$, o enteramente fuera de~$\delta_1$ en~$\delta$, permanece
+inalterada:
+sigue involucrando las mismas !!{formula}s y pasa por las mismas
+inferencias, por lo que, en particular, tiene el mismo rango y longitud que el
+corte correspondiente en~$\delta$. Hemos eliminado un corte máximo de
+longitud~$1$. Para concluir que disminuye la longitud o el rango de corte,
+debemos controlar también los efectos siguientes.
+
+Sin embargo, pueden ocurrir dos cosas:
+\begin{enumerate}
+  \item Al reemplazar todos los supuestos $!B^x$ por $\delta_3$, hemos
+  multiplicado todos los cortes de~$\delta_3$. Si algunos de ellos eran cortes
+  máximos, la longitud de corte de la nueva !!{proof} puede ser mayor que la longitud de corte
+  de la antigua !!{proof}. Debemos garantizar que esto no
+  ocurra. Lo hacemos aplicando conversiones de reducción solo a
+  cortes máximos situados lo más arriba posible y, entre los elegibles,
+\emph{lo más a la derecha posible}. La primera condición evita cortes
+máximos en las subdemostraciones que se copian; la segunda exige que
+  ningún corte máximo se encuentre en una rama que atraviese~$\delta$ a la derecha del
+  corte que se reduce. Si hubiera un corte máximo en~$\delta_3$, estaría a
+  la derecha del corte que se reduce aquí, de modo que no estaríamos
+  trabajando sobre un corte situado lo más a la derecha posible. Al seleccionar siempre estos cortes,
+  garantizamos que o bien disminuye la longitud de corte de la !!{proof},
+  o incluso se reduce el rango de corte.
+  \item Si un supuesto $!B^x$ de $\delta_2$ es la premisa mayor de
+  una inferencia de !!{elimination}, y la última inferencia de~$\delta_3$ es
+  \Elim{\lor}, \Elim{\lexists}, una inferencia de !!{introduction} o~\FalseInt, hemos
+  generado un nuevo corte al injertar~$\delta_3$ en $\delta_2$ en
+  tal supuesto. Lo que era solo un supuesto en~$\delta_2$ es ahora
+  un corte de longitud~$1$ (la conclusión de una inferencia de !!{introduction}
+  o de~\FalseInt y premisa mayor de una inferencia de !!{elimination}) o la última
+  ocurrencia de !!{formula} de un segmento de corte (premisa mayor de
+  una inferencia de !!{elimination} y conclusión de~\Elim{\lor} o
+  \Elim{\lexists}). Si $!B^x$ era una premisa menor de \Elim{\lor} o
+  \Elim{\lexists}, ya era la primera ocurrencia de !!{formula} de
+  un segmento, y posiblemente de un segmento de corte. En la nueva !!{proof}, ese
+  segmento puede ser ahora más largo. Sin embargo, obsérvese que la !!{formula}
+  que constituye este nuevo corte o segmento de corte existente es~$!B$, y
+  $\depth{!B} < \depth{!B \lif !C}$. Por tanto, aunque posiblemente hayamos
+  añadido cortes o aumentado su longitud, ninguno de
+  ellos es un corte máximo. Así, o bien hemos disminuido el rango de corte,
+  o bien, si quedan cortes del mismo rango, hemos disminuido la
+  longitud de corte.
+\end{enumerate}
+
+El proceso de reducir un corte de longitud~$1$ se denomina \emph{conversión de
+reducción} (o \emph{conversión de rodeo}). Los
+patrones de algunos de los pares de reglas se dan en
+\olref{tab:reduction-conversions}. (Los restantes se dejan como
+ejercicios.) 
+
+\begin{table}
+\begin{multline*}
+\bottomAlignProof
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\DisplayProof}\qquad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_3}{\delta_2}{!B^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\\[2ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(c)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\Subst{\delta_2}{t}{c}$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\DisplayProof}
+\\[4ex]
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{$\Subst{\Subst{\delta_3}{t}{c}}{\delta_2}{!B(t)^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\end{multline*}
+\caption{Algunas conversiones de reducción para \Log{N1i}.}
+\ollabel{tab:reduction-conversions}
+\end{table}
+
+\begin{prob}
+Dé la conversión de reducción para \Intro{\lnot} seguida de
+\Elim{\lnot}.
+\end{prob}
+
+Queda un caso por considerar. La definición de corte
+incluye el caso en que la longitud del corte es~$1$ y $!A$ es la
+conclusión de~\FalseInt{} además de la premisa mayor de una
+inferencia que constituye una !!{elimination}. Este caso se trata de manera similar
+al caso en que $!A$ es la conclusión de una regla de !!{introduction}. Por
+ejemplo, reemplácese
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{por}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]
+Debemos tener un poco de cuidado en los casos en que $!A \ident (!B \lor
+!C)$ o $!A \ident \lexists[x][!B(x)]$. Por ejemplo, si reemplazáramos
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad\text{por}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!D$}
+\DisplayProof
+\]
+podríamos introducir un nuevo corte con !!{formula} de corte~$!D$, y
+¡no hay ninguna garantía de que $\depth{!D} < \depth{!B \lor !C}$!{} Por ello debemos
+proceder aquí de la misma manera que en una reducción \Intro{\lor}/\Elim{\lor}
+y reemplazar por
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\DisplayProof
+\quad\text{o}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DisplayProof
+\]
+
+\end{document}

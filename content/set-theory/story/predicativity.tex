@@ -1,0 +1,108 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{story}{predicative}	
+
+\olsection{Predicativo e impredicativo}
+
+El conjunto de Russell, $R$, se definió mediante $\Setabs{x}{x \notin
+x}$. Dicho de manera más explícita, $R$ sería el conjunto que contiene todos
+y solo aquellos conjuntos que no se pertenecen a sí mismos. Por tanto, al definir
+$R$, cuantificamos sobre el dominio que contendría a $R$ (si
+existiera).
+
+Esta es una definición \emph{impredicativa}. En términos más generales, podríamos
+decir que una definición es impredicativa si y solo si cuantifica sobre un dominio
+que contiene el objeto que se está definiendo.  
+	
+Tras las paradojas, Whitehead, Russell, Poincar\'{e} y
+Weyl rechazaron tales definiciones impredicativas por ser ``viciosamente
+circulares'':
+\begin{quote}
+	Un análisis de las paradojas que deben evitarse muestra que todas ellas
+	resultan de una especie de círculo vicioso. Los círculos viciosos en
+	cuestión surgen de suponer que una colección de objetos puede
+	contener miembros que solo pueden definirse por medio de la
+	colección en su totalidad[\ldots. \textparagraph]
+
+	El principio que nos permite evitar totalidades ilegítimas
+	puede formularse así: `Todo aquello que implique \emph{la totalidad} de una
+	colección no debe ser uno de los miembros de la colección'; o, a la inversa:
+	`Si, suponiendo que cierta colección formara una totalidad, esta tuviera
+	miembros que solo pudieran definirse en términos de dicha totalidad, entonces la
+	colección en cuestión no forma una totalidad'. Llamaremos a esto el `principio del círculo
+	vicioso', porque nos permite evitar los círculos viciosos
+	implicados en la suposición de totalidades ilegítimas.
+	\citep[p.~37]{WhiteheadRussell1910}
+\end{quote}
+Si los seguimos en la aceptación del \emph{principio del círculo vicioso},
+podríamos intentar sustituir el desastroso esquema de comprensión ingenua
+(de \olref[sth][story][rus]{sec}) por algo como lo siguiente: 
+
+\begin{defish}
+\emph{Comprensión predicativa.} Para toda fórmula $\phi$ que cuantifique únicamente sobre conjuntos: existe el conjunto$^\prime$ $\Setabs{x}{\phi(x)}$.
+\end{defish}
+
+Mientras los conjuntos$^{\prime}$ no sean conjuntos, no se producirá ninguna contradicción.  
+
+Por desgracia, la comprensión predicativa no resulta muy
+\emph{abarcadora}. Al fin y al cabo, nos presenta nuevas entidades:
+los conjuntos$^\prime$. Por ello, tendremos que considerar fórmulas que cuantifiquen
+sobre conjuntos$^\prime$. Si siempre producen un conjunto$^\prime$, entonces
+la paradoja de Russell volverá a surgir, con solo considerar el
+conjunto$^\prime$ de todos los conjuntos$^\prime$ que no se pertenecen a sí mismos. Así pues, siguiendo el
+mismo razonamiento, debemos decir que una fórmula que cuantifica sobre
+conjuntos$^\prime$ produce el correspondiente conjunto$^{\prime\prime}$. Y entonces
+necesitaremos conjuntos$^{\prime\prime\prime}$,
+conjuntos$^{\prime\prime\prime\prime}$, etc. Para evitar una proliferación de signos prima,
+será más fácil concebirlos como conjuntos$_0$, conjuntos$_1$, conjuntos$_2$,
+conjuntos$_3$, conjuntos$_4$,\ldots. Y esto nos abriría una vía hacia la
+teoría (simple) de tipos. 
+
+Hay algunas objeciones obvias contra una teoría de este tipo (aunque
+no es obvio que sean objeciones \emph{decisivas}). En resumen:
+la teoría resultante es engorrosa de usar; es pródiga al
+postular distintas clases de objetos; y, a fin de cuentas, no está claro que
+las definiciones impredicativas sean siquiera \emph{tan malas}. 
+	
+Para poner de relieve este último punto, considérese la siguiente observación de
+\citeauthor{Ramsey1925}:
+\begin{quote}
+	podemos referirnos a un hombre como el más alto de un grupo, identificándolo así
+	por medio de una totalidad de la cual él mismo es miembro, sin
+	que haya círculo vicioso alguno. \citep{Ramsey1925}
+\end{quote}
+La observación de Ramsey es que ``el hombre más alto del grupo'' \emph{es} una
+definición impredicativa; pero evidentemente es del todo legítima. 
+
+Se podría responder que, en este caso, podríamos identificar a la persona más alta
+por medios \emph{predicativos}. Por ejemplo, quizá podríamos simplemente
+señalar al hombre en cuestión. La objeción contra las definiciones impredicativas
+tendría entonces que limitarse claramente a entidades que \emph{solo}
+pueden identificarse impredicativamente. Pero incluso entonces necesitaríamos
+saber más acerca de por qué tal ``impredicatividad esencial'' sería
+tan mala.\footnote{Para más detalles, véase \citet{Linnebo2010}.}
+
+Es cierto que las definiciones impredicativas son sumamente problemáticas si
+queremos que nuestras definiciones nos proporcionen algo parecido a una receta para
+\emph{crear} un objeto. En efecto, dada una definición impredicativa, se
+caería realmente en un círculo vicioso: para crear el
+objeto especificado impredicativamente, sería necesario crear \emph{primero}
+todos los objetos (incluido el objeto especificado impredicativamente), ya que
+el objeto especificado impredicativamente se especifica en términos de todos los
+objetos; por tanto, habría que crear el objeto especificado
+impredicativamente antes de haberlo creado. Pero,
+una vez más, esta solo es una objeción seria contra los conjuntos especificados
+``esencialmente de manera impredicativa'' si concebimos los conjuntos como cosas que
+\emph{creamos}. Y (probablemente) no los concebimos así.
+
+Por ello ---para bien o para mal---, el enfoque que acabó siendo habitual no
+consiste en adoptar una postura intransigente respecto de la (im)\-pre\-di\-ca\-ti\-vidad.
+Consiste, más bien, en lo que hoy se considera el enfoque acumulativo-iterativo.
+En último término, este nos permitirá estratificar nuestros conjuntos en
+``etapas'' ---de manera \emph{un poco} semejante a como el enfoque predicativo estratifica
+las entidades en conjuntos$_0$, conjuntos$_1$, conjuntos$_2$, \ldots---, pero no
+postularemos entre ellos diferencia de naturaleza alguna. 
+
+\end{document}

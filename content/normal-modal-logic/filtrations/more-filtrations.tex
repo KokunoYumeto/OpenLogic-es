@@ -1,0 +1,36 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: more-filtrations
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{fil}{acc}
+
+\olsection{Filtraciones y propiedades de accesibilidad}
+
+Como se señaló, las filtraciones de modelos universales, seriales y reflexivos son siempre también universales, seriales o reflexivas. Pero no toda filtración de un modelo simétrico o transitivo es, respectivamente, simétrica o transitiva. En algunos casos, sin embargo, es posible definir las filtraciones de modo que esto se cumpla. Para ello procedemos como en la definición de la filtración más gruesa, pero añadimos condiciones a la definición de~$R^*$.  Sea $\Gamma$ cerrado bajo !!{subformula}s. Considere las relaciones~$C_i(u,v)$ de \olref{tab:Cn-filtrations} entre los mundos $u$, $v$ de un modelo $\mModel{M} =\tuple{W, R, V}$. Podemos definir $R^*[u][v]$ mediante combinaciones de estas condiciones. Por ejemplo, si estipulamos que $R^*[u][v]$ si y solo si se cumple la condición $C_1(u,v)$, obtenemos exactamente la filtración más gruesa. Si el modelo original es simétrico y estipulamos que $R^*[u][v]$ si y solo si se cumplen tanto $C_1(u,v)$ como $C_2(u, v)$, obtenemos una filtración que puede ser diferente. Esta es al menos tan fina como la más gruesa, pues los pares de mundos que satisfacen $C_1(u,v)$ y $C_2(u,v)$ forman un subconjunto de los que satisfacen $C_1(u,v)$ por sí sola.
+
+\begin{table}[ht] \centering \begin{tabular}{|ll|} \hline \multirow{2}{*}{$C_1(u,v)$:} \iftag{prvBox}{& si $\Box!A \in \Gamma$ y $\mSat{M}{\Box!A}[u]$ entonces $\mSat{M}{!A}[v]$;\iftag{prvDiamond}{ y}{}\\}{} \iftag{prvDiamond}{& si $\Diamond!A \in \Gamma$ y $\mSat{M}{!A}[v]$ entonces $\mSat{M}{\Diamond!A}[u]$; \\}{} \hline \multirow{2}{*}{$C_2(u,v)$:} \iftag{prvBox}{& si $\Box!A \in \Gamma$ y $\mSat{M}{\Box!A}[v]$ entonces $\mSat{M}{!A}[u]$;\iftag{prvDiamond}{ y}{}\\}{} \iftag{prvDiamond}{& si $\Diamond!A \in \Gamma$ y $\mSat{M}{!A}[u]$ entonces $\mSat{M}{\Diamond!A}[v]$; \\}{} \hline \multirow{2}{*}{$C_3(u,v)$:} \iftag{prvBox}{& si $\Box!A \in \Gamma$ y $\mSat{M}{\Box!A}[u]$ entonces $\mSat{M}{\Box!A}[v]$;\iftag{prvDiamond}{ y}{}\\}{} \iftag{prvDiamond}{& si $\Diamond!A \in \Gamma$ y $\mSat{M}{\Diamond!A}[v]$ entonces $\mSat{M}{\Diamond!A}[u]$; \\}{} \hline \multirow{2}{*}{$C_4(u,v)$:} \iftag{prvBox}{& si $\Box!A \in \Gamma$ y $\mSat{M}{\Box!A}[v]$ entonces $\mSat{M}{\Box!A}[u]$;\iftag{prvDiamond}{ y}{}\\}{} \iftag{prvDiamond}{& si $\Diamond!A \in \Gamma$ y $\mSat{M}{\Diamond!A}[u]$ entonces $\mSat{M}{\Diamond!A}[v]$; \\}{} \hline \end{tabular} \caption{Condiciones sobre mundos posibles para definir filtraciones.} \ollabel{tab:Cn-filtrations} \end{table}
+
+\begin{thm}\ollabel{thm:more-filtrations} Sea $\mModel{M} =\tuple{W,R,V}$ un modelo, $\Gamma$ cerrado bajo !!{subformula}s. Definamos $W^*$ y $V^*$ como en \olref[fil]{defn:filtration}. Entonces: \begin{enumerate} \item Supongamos $R^*[u][v]$ si y solo si $C_1(u, v) \land
+    C_2(u,v)$. Entonces la relación $R^*$ es simétrica y $\mModel{M^*} =
+    \tuple{W^*,R^*,V^*}$ es una filtración si $\mModel{M}$ es simétrico.   \item Supongamos $R^*[u][v]$ si y solo si $C_1(u, v)
+    \land C_3(u,v)$. Entonces la relación $R^*$ es transitiva y $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ es una filtración si $\mModel{M}$ es transitivo.   \item Supongamos $R^*[u][v]$ si y solo si $C_1(u, v) \land C_2(u,v)
+    \land C_3(u,v) \land C_4(u,v)$. Entonces la relación $R^*$ es simétrica y transitiva, y $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ es una filtración si $\mModel{M}$ es simétrico y transitivo.   \item Supongamos que $R^*$ se define como $R^*[u][v]$ si y solo si $C_1(u,
+    v) \land C_3(u,v) \land C_4(u,v)$. Entonces la relación $R^*$ es transitiva y euclidiana, y $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ es una filtración si $\mModel{M}$ es transitivo y euclidiano.   \end{enumerate} \end{thm}
+
+\begin{proof} \begin{enumerate} \item Es inmediato que la relación $R^*$ es simétrica, ya que $C_1(u,v)
+      \Leftrightarrow C_2(v,u)$ y $C_2(u,v) \Leftrightarrow
+      C_1(v,u)$. Así que queda por demostrar que, si $\mModel{M}$ es simétrico, $\mModel{M^*}$ es una filtración respecto de~$\Gamma$. La condición $C_1(u,v)$ garantiza que \iftag{prvBox}{%
+ \iftag{prvDiamond}{%
+ se satisfacen \olref[fil]{defn:filtration-R2} y \olref[fil]{defn:filtration-R3} de \olref[fil]{defn:filtration}}{%
+ se satisface \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R2}}}{%
+ se satisface \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R3}}. Entonces solo tenemos que verificar \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1}, es decir, que $Ruv$ implica $R^*[u][v]$.
+
+      Supongamos $Ruv$. Para mostrar $R^*[u][v]$ necesitamos establecer que $C_1(u,v)$ y $C_2(u,v)$. Para $C_1$: \iftag{prvBox}{si $\Box!A
+        \in\Gamma$ y $\mSat{M}{\Box!A}[u]$, entonces también $\mSat{M}{!A}[v]$ (ya que $Ruv$).\iftag{prvDiamond}{ De manera similar, }{}}{}\iftag{prvDiamond}{si $\Diamond!A \in \Gamma$ y $\mSat{M}{!A}[v]$, entonces $\mSat{M}{\Diamond!A}[u]$ por $Ruv$.}{} Para $C_2$: \iftag{prvBox}{si $\Box!A \in \Gamma$ y $\mSat{M}{\Box!A}[v]$, entonces $Ruv$ implica $Rvu$ por simetría, y por ello $\mSat{M}{!A}[u]$.\iftag{prvDiamond}{ De manera similar, }{}}{}\iftag{prvDiamond}{si $\Diamond!A \in\Gamma$ y $\mSat{M}{!A}[u]$, entonces $\mSat{M}{\Diamond!A}[v]$ (ya que $Rvu$ por simetría).}{} \item Ejercicio.     \item Ejercicio.     \item Ejercicio.   \end{enumerate} \end{proof}
+
+\begin{prob} Complete la demostración de \olref[nml][fil][acc]{thm:more-filtrations}. \end{prob}
+
+\end{document}

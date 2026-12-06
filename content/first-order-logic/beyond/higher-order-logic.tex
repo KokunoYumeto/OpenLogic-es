@@ -1,0 +1,132 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: higher-order-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{byd}{hol}
+
+\olsection{Lógica de orden superior}
+
+El paso de la lógica de primer orden a la de segundo orden nos permitió
+hablar, dentro del lenguaje formal, de conjuntos de objetos del
+!!{domain} de primer orden. ¿Por qué detenernos ahí? Por ejemplo, la lógica
+de tercer orden debería permitirnos tratar con conjuntos de conjuntos de
+objetos, o quizá incluso con conjuntos que contengan a la vez objetos y
+conjuntos de objetos. La lógica de cuarto orden nos permitirá hablar de
+conjuntos de objetos de esa clase. Como habrá supuesto, esta idea puede
+iterarse indefinidamente.
+
+En la práctica, la lógica de orden superior suele formularse en términos de
+funciones en vez de relaciones. (Si se hacen las identificaciones naturales, esta
+diferencia es inesencial.) Dados ciertos «clases» básicas $A$, $B$,
+$C$,~\dots (que a partir de ahora llamaremos «tipos»), podemos crear otros
+nuevos estipulando lo siguiente:
+\begin{quote}
+Si $\sigma$ y $\tau$ son tipos finitos, entonces $\sigma \to \tau$ también
+lo es.
+\end{quote}
+Concíbanse los tipos como «etiquetas» sintácticas que clasifican los objetos
+que queremos en nuestro !!{domain}; $\sigma \to \tau$ describe aquellos
+objetos que son funciones que llevan objetos de tipo~$\sigma$ a objetos de
+tipo~$\tau$. Por ejemplo, quizá queramos tener un tipo $\Omega$ de valores
+de verdad, «verdadero» y «falso», y un tipo $\Nat$ de números naturales. En
+ese caso, los objetos de tipo $\Nat \to \Omega$ pueden concebirse como
+relaciones unarias o subconjuntos de $\Nat$; los objetos de tipo $\Nat \to
+\Nat$ son funciones de los números naturales en los números naturales; y
+los objetos de tipo $(\Nat \to \Nat) \to \Nat$ son «funcionales», es decir,
+funciones de tipo superior que toman funciones y devuelven números.
+
+Como en el caso de la lógica de segundo orden, la lógica de orden superior
+puede concebirse como una clase de lógica multiclase, con una clase para
+cada tipo de objeto que queramos considerar. No obstante, suele ser más
+claro definir desde cero la sintaxis de la lógica de tipos superiores. Por
+ejemplo, podemos definir inductivamente un conjunto de tipos finitos del
+modo siguiente:
+\begin{enumerate}
+\item $\Nat$ es un tipo finito.
+\item Si $\sigma$ y $\tau$ son tipos finitos, entonces $\sigma
+  \to \tau$ también lo es.
+\item Si $\sigma$ y $\tau$ son tipos finitos, entonces $\sigma \times
+  \tau$ también lo es.
+\end{enumerate}
+Intuitivamente, $\Nat$ denota el tipo de los números naturales,
+$\sigma \to \tau$ denota el tipo de las funciones de $\sigma$ en
+$\tau$, y $\sigma \times \tau$ denota el tipo de los pares de objetos,
+uno de $\sigma$ y otro de $\tau$. Podemos definir entonces inductivamente
+un conjunto de términos del modo siguiente:
+\begin{enumerate}
+\item Para cada tipo $\sigma$, hay una reserva de variables $x$, $y$,
+  $z$, \dots de tipo $\sigma$.
+\item $\Obj 0$ es un término de tipo $\Nat$.
+\item $\Obj S$ (sucesor) es un término de tipo $\Nat \to \Nat$.
+\item Si $s$ es un término de tipo $\sigma$ y $t$ es un término de tipo
+  $\Nat \to (\sigma \to \sigma)$, entonces $\Obj{R}_{st}$ es un término de
+  tipo $\Nat \to \sigma$.
+\item Si $s$ es un término de tipo $\tau \to \sigma$ y $t$ es un
+  término de tipo~$\tau$, entonces $s(t)$ es un término de tipo $\sigma$.
+\item Si $s$ es un término de tipo~$\sigma$ y $x$ es una variable de
+  tipo~$\tau$, entonces $\lambd[x][s]$ es un término de tipo $\tau \to
+  \sigma$.
+\item Si $s$ es un término de tipo~$\sigma$ y $t$ es un término de
+  tipo~$\tau$, entonces $\tuple{s, t}$ es un término de tipo $\sigma \times
+  \tau$.
+\item Si $s$ es un término de tipo~$\sigma \times \tau$, entonces $p_1(s)$
+  es un término de tipo~$\sigma$ y $p_2(s)$ es un término de tipo~$\tau$.
+\end{enumerate}
+Intuitivamente, $\Obj{R}_{st}$ denota la función definida recursivamente por
+\begin{align*}
+\Obj{R}_{st}(0) & = s \\
+\Obj{R}_{st}(x+1) & = t(x, R_{st}(x)),
+\end{align*}
+donde $t(x, R_{st}(x))$ abrevia $t(x)(R_{st}(x))$, de acuerdo con el tipo de $t$. Además,
+$\tuple{s, t}$ denota el par cuya primera componente es~$s$ y cuya segunda
+componente es~$t$, y $p_1(s)$ y~$p_2(s)$ denotan el primer y el segundo
+elemento (las «proyecciones») de~$s$. Por último, $\lambd[x][s]$ denota la
+función~$f$ definida por
+\[
+f(x) = s
+\]
+para todo~$x$ de tipo~$\tau$; así, el punto (6) nos proporciona una forma
+de comprensión que permite definir funciones mediante términos. Las
+!!{formula}s se construyen a partir de enunciados de !!{identity}
+$\eq[s][t]$ entre términos del mismo tipo, las conectivas proposicionales
+usuales y la cuantificación sobre tipos superiores. Se pueden tomar como
+axiomas del sistema las ecuaciones básicas que rigen los términos definidos
+anteriormente, junto con las reglas usuales de la lógica con cuantificadores
+e !!{identity}.
+
+Si se amplía el sistema de tipos finitos con un tipo $\Omega$ de valores de
+verdad, también hay que incluir axiomas que rijan su uso. De hecho, ¡con
+suficiente ingenio pueden eliminarse por completo las !!{formula}s complejas
+y sustituirse por términos de tipo $\Omega$!{} El sistema de demostración
+puede modificarse en consecuencia. El resultado es, en esencia, la
+\emph{teoría simple de tipos} formulada por Alonzo Church en
+1940.
+
+Como en el caso de la lógica de segundo orden, pueden interesarnos distintas
+versiones de la semántica de tipos superiores. En la versión plena, las
+variables de tipo $\sigma \to \tau$ recorren el conjunto de \emph{todas} las
+funciones de los objetos de tipo~$\sigma$ en objetos de tipo~$\tau$. Como
+es de esperar, esta semántica es demasiado fuerte para admitir un sistema
+de !!{derivation} efectivo que sea a la vez correcto y completo. Sin embargo, puede considerarse una
+semántica más débil, en la que !!a{structure} consta de conjuntos de
+elementos $T_\tau$ para cada tipo $\tau$, junto con operaciones apropiadas
+de aplicación, proyección, etcétera. Si los detalles se desarrollan
+correctamente, pueden obtenerse teoremas de completitud para las clases de
+sistemas de !!{derivation} descritas anteriormente.
+
+La lógica de tipos superiores resulta atractiva porque proporciona un marco
+en el que podemos incrustar de manera natural una parte considerable de
+las matemáticas: partiendo de $\Nat$, se pueden definir los números reales,
+las funciones continuas, etcétera. También resulta especialmente atractiva
+en el contexto de la lógica intuicionista, puesto que los tipos tienen
+interpretaciones «constructivas» claras. De hecho, pueden desarrollarse
+versiones constructivas de la semántica de tipos superiores (basadas en la
+lógica intuicionista, y no en la clásica) que aclaran muy bien estas
+interpretaciones constructivas y que, en muchos sentidos, son más
+interesantes que sus contrapartes clásicas.
+
+\end{document}

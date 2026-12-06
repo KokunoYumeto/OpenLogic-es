@@ -1,0 +1,35 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: completeness-K
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{cmk}
+
+\olsection{Determinación y completitud para \Log{K}}
+
+Ahora estamos preparados para utilizar el modelo canónico para establecer la completitud. La completitud se deriva del hecho de que las !!{formula}s verdaderas en el modelo canónico para un sistema consistente~$\Sigma$ son exactamente las que, en~$\Sigma$, son !!{derivable}s. Se dice que los modelos con esta propiedad \emph{determinan} a~$\Sigma$.
+
+\begin{defn} Un modelo $\mModel{M}$ \emph{determina} una lógica modal normal~$\Sigma$ precisamente cuando $\mSat{M}{!A}$ si y solo si $\Sigma
+  \Proves !A$, para todas las !!{formula}s~$!A$. \end{defn}
+
+\begin{thm}[Determinación]\ollabel{thm:determination} $\mSat{M^\Sigma}{!A}$ si y solo si $\Sigma \Proves !A$. \end{thm}
+
+\begin{proof} Si $\mSat{M^\Sigma}{!A}$, entonces para cada conjunto $\Sigma$-consistente completo $\Delta$, tenemos $\mSat{M^\Sigma}{!A}[\Delta]$. Por lo tanto, por el lema de verdad, $!A \in
+  \Delta$ para cada conjunto $\Sigma$-consistente completo $\Delta$, de donde, por \olref[lin]{cor:provability-characterization} (con $\Gamma =
+  \emptyset$), $\Sigma \Proves !A$.
+
+  Recíprocamente, si $\Sigma \Proves !A$, entonces, por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed}, cada conjunto $\Sigma$-consistente completo $\Delta$ contiene~$!A$ y, por lo tanto, según el lema de verdad, $\mSat{M^\Sigma}{!A}[\Delta]$ para cada~$\Delta \in
+  W^\Sigma$, es decir, $\mSat{M^\Sigma}{!A}$. \end{proof}
+
+Dado que el modelo canónico para \Log{K} determina~\Log{K}, obtenemos inmediatamente la completitud de~\Log{K} como corolario:
+
+\begin{cor}\ollabel{cor:Kcomplete} La lógica modal básica \Log{K} es completa con respecto a la clase de todos los modelos, es decir, si $\Entails !A$ entonces $\Log{K}
+  \Proves !A$. \end{cor}
+
+\begin{proof} Contrapositivamente, si $\Log{K} \Proves/ !A$ entonces, por el teorema de determinación, $\mSat/{M^{\Log{K}}}{!A}$ y por ende $!A$ no es válida. \end{proof}
+
+Para el caso general de completitud de un sistema $\Sigma$ con respecto a una clase de modelos, por ejemplo, de \Log{KTB4} con respecto a la clase de modelos reflexivos, simétricos y transitivos, la determinación por sí sola no es suficiente.  También debemos demostrar que el modelo canónico para el sistema $\Sigma$ es un miembro de la clase, lo que no se sigue de forma inmediata de la construcción del modelo canónico --- ¡ni siempre es cierto!
+
+\end{document}

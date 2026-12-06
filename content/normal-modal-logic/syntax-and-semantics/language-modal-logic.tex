@@ -1,0 +1,108 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: language-modal-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{lan}
+
+\olsection{El lenguaje de la lógica modal básica}
+
+\begin{defn}
+El lenguaje básico de la lógica modal contiene
+\begin{enumerate}
+  \tagitem{prvFalse}{La constante proposicional para la !!{falsity}~$\lfalse$.}{}
+  \tagitem{prvTrue}{La constante proposicional para la !!{truth}~$\ltrue$.}{}
+  \item Un conjunto !!{denumerable} de !!{propositional variable}s: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item Las conectivas proposicionales: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negación)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (conjunción)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (disyunción)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}.
+  \tagitem{prvBox}{El operador modal $\Box$.}{}
+  \tagitem{prvDiamond}{El operador modal $\Diamond$.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Las \emph{!!{formula}s} del lenguaje modal básico se definen inductivamente
+  del modo siguiente:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ es una !!{formula} atómica.}{}
+
+\tagitem{prvTrue}{$\ltrue$ es una !!{formula} atómica.}{}
+
+\item Toda !!{propositional variable} $\Obj p_i$ es una !!{formula}
+  (atómica).
+
+\tagitem{prvNot}{Si $!A$ es !!a{formula}, entonces $\lnot !A$ es
+  !!a{formula}.}{}
+
+\tagitem{prvAnd}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \land
+  !B)$ es !!a{formula}.}{}
+
+\tagitem{prvOr}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lor !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvIf}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lif !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvIff}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \liff !B)$
+  es !!a{formula}.}{}
+
+\tagitem{prvBox}{Si $!A$ es !!a{formula}, entonces $\Box !A$ es
+  !!a{formula}.}{}
+
+\tagitem{prvDiamond}{Si $!A$ es !!a{formula}, entonces $\Diamond !A$ es
+  !!a{formula}.}{}
+
+\tagitem{limitClause}{Nada más es !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defBox,defDiamond}
+\begin{defn}
+Las fórmulas construidas mediante los operadores definidos deben entenderse
+del modo siguiente:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defBox,defDiamond}
+
+\tagitem{defTrue}{$\ltrue$ abrevia
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ para alguna
+    !!{formula} atómica fija~$!A$}.}{}
+
+\tagitem{defFalse}{$\lfalse$ abrevia
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ para alguna
+    !!{formula} atómica fija~$!A$}.}{}
+
+\tagitem{defNot}{$\lnot !A$ abrevia $!A \lif \lfalse$.}{}
+
+\tagitem{defOr}{$!A \lor !B$ abrevia
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$}.}{}
+
+\tagitem{defAnd}{$!A \land !B$ abrevia
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$}.}{}
+
+\tagitem{defIf}{$!A \lif !B$ abrevia
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+
+\tagitem{defIff}{$!A \liff !B$ abrevia $(!A \lif !B) \land (!B
+  \lif !A)$.}{}
+
+\tagitem{defBox}{$\Box !A$ abrevia $\lnot\Diamond\lnot !A$. }{}
+
+\tagitem{defDiamond}{$\Diamond !A$ abrevia $\lnot\Box\lnot !A$.}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+Si !!a{formula}~$!A$ no contiene $\Box$ ni $\Diamond$, decimos que es una fórmula
+\emph{sin operadores modales}.
+
+\end{document}

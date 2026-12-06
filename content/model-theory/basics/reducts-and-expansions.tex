@@ -1,0 +1,68 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: reducts-and-expansions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{red}
+\section{Reductos y expansiones}
+
+A menudo resulta útil o necesario comparar lenguajes que tienen símbolos en
+común, así como las !!{structure}s para esos lenguajes. El caso más habitual
+se da cuando todos los símbolos de !!a{language}~$\Lang{L}$ forman también
+parte de !!a{language}~$\Lang{L'}$, es decir, $\Lang{L} \subseteq
+\Lang{L'}$. Una $\Lang{L}$-!!{structure}~$\Struct{M}$ siempre puede
+expandirse entonces a una $\Lang{L'}$-!!{structure} añadiendo
+interpretaciones de los símbolos adicionales y dejando iguales las
+interpretaciones de los símbolos comunes. En sentido inverso, a partir de
+una $\Lang{L'}$-estructura~$\Struct{M'}$ podemos obtener una
+$\Lang{L}$-estructura simplemente «olvidando» las interpretaciones de los
+símbolos que no aparecen en~$\Lang{L}$.
+
+\begin{defn}
+\ollabel{defn:reduct}
+Supongamos que $\Lang L \subseteq \Lang L'$, que $\Struct M$ es una
+$\Lang L$-!!{structure} y que $\Struct M'$ es una
+$\Lang L'$-!!{structure}. Decimos que $\Struct M$ es el \emph{reducto} de
+$\Struct M'$ a $\Lang L$, y que $\Struct M'$ es una \emph{expansión} de
+$\Struct M$ a $\Lang L'$, si y solo si
+\begin{enumerate}
+\item $\Domain{M} = \Domain{M'}$
+\item Para todo !!{constant}~$c \in \Lang L$, $\Assign{c}{M} =
+  \Assign{c}{M'}$.
+\item Para todo !!{function}~$f \in \Lang L$, $\Assign{f}{M} =
+  \Assign{f}{M'}$.
+\item Para todo !!{predicate}~$P \in \Lang L$, $\Assign{P}{M} =
+  \Assign{P}{M'}$.
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:reduct}
+Si una $\Lang{L}$-!!{structure}~$\Struct{M}$ es un reducto de una
+$\Lang{L'}$-!!{structure}~$\Struct{M'}$, entonces, para todas las
+$\Lang{L}$-!!{sentence}s~$!A$,
+\[
+\Sat{M}{!A} \text{ si y solo si } \Sat{M'}{!A}.
+\]
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[mod][bas][red]{prop:reduct}.
+\end{prob}
+
+\begin{defn}
+Cuando tenemos una $\Lang{L}$-estructura $\Struct{M}$, cuando $\Lang{L'} =
+\Lang{L} \cup \{P\}$ es la expansión de $\Lang{L}$ obtenida añadiendo un
+solo !!{predicate} de $n$ lugares~$P$ y cuando $R \subseteq \Domain{M}^n$
+es una relación de $n$ lugares, escribimos $\Expan{M}{R}$ para la
+expansión~$\Struct{M'}$ de~$\Struct{M}$ tal que $\Assign{P}{M'} = R$.
+\end{defn}
+
+\end{document}

@@ -1,0 +1,60 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: deduction-theorem-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{axd}{ddq}
+
+\olsection{El teorema de deducción con cuantificadores}
+
+\begin{thm}[Teorema de deducción]
+\ollabel{thm:deduction-thm-q} Si $\Gamma \cup \{!A\} \Proves !B$, entonces
+$\Gamma \Proves !A \lif !B$.
+\end{thm}
+
+\begin{proof}
+Basta demostrar el resultado cuando $\Gamma$ es el conjunto finito de hipótesis usadas realmente, distintas de $!A$; el caso general se sigue de la convención de soporte finito y de la monotonía. Si $!A$ no se usa como hipótesis, ya tenemos $\Gamma\Proves !B$; una instancia de \olref[prp]{ax:lif1} y modus ponens dan directamente $\Gamma\Proves !A\lif !B$. En el otro caso, $!A$ forma parte del soporte de hipótesis, de modo que las constantes propias de las reglas \QR{} no aparecen en ella.
+
+Procedemos de nuevo por inducción sobre la longitud de la !!{derivation} de
+$!B$ a partir de $\Gamma \cup \{!A\}$.
+
+La demostración de la base de la inducción es idéntica a la de
+\olref[ded]{thm:deduction-thm}. El mismo argumento cubre cualquier derivación cuyo último paso sea un axioma o una hipótesis, con independencia de su longitud.
+
+Para el paso inductivo, supongamos de nuevo que la !!{derivation} de $!B$ a
+partir de $\Gamma \cup \{!A\}$ termina con un paso~$!B$ justificado por una
+regla de inferencia. Si la regla de inferencia es modus ponens, procedemos
+como en la demostración de \olref[ded]{thm:deduction-thm}. Si la regla de
+inferencia es \QR{} y $!B \ident !C \lif \lforall[x][!D(x)]$, entonces
+!!a{formula} de la forma $!C \lif !D(a)$ aparece antes en la !!{derivation},
+donde $a$ no aparece en~$!C$, en~$!A$, en~$!D(x)$ ni en~$\Gamma$. Tenemos entonces que
+\begin{align*}
+  \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
+  \intertext{y se aplica la hipótesis de inducción; es decir, tenemos que}
+    \Gamma & \Proves !A \lif (!C \lif !D(a)).\\
+  \intertext{Por}
+  & \Proves (!A \lif (!C \lif !D(a))) \lif ((!A \land !C) \lif !D(a))\\
+  \intertext{y modus ponens obtenemos}
+  \Gamma & \Proves (!A \land !C) \lif !D(a).\\
+  \intertext{Como la condición de variable propia sigue cumpliéndose, podemos añadir a esta !!{derivation} un paso justificado por \QR{} y obtener}
+    \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
+    \intertext{También tenemos}
+    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)])),\\
+    \intertext{por lo que, mediante modus ponens,}
+    \Gamma & \Proves !A \lif (!C \lif \lforall[x][!D(x)]),
+\end{align*}
+es decir, $\Gamma \Proves !A \lif !B$.
+
+Dejamos como ejercicio el caso en que $!B$ está justificada por la regla
+\QR{}, pero tiene la forma $\lexists[x][!D(x)] \lif !C$.
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de
+  \olref[fol][axd][ddq]{thm:deduction-thm-q}.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,65 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-props-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{mat}{exs}
+
+\olsection{Expresión de propiedades de las \printtoken{p}{structure}}
+
+\begin{explain}
+A menudo resulta útil e importante expresar condiciones acerca de funciones
+y relaciones o, de manera más general, expresar que las funciones y
+relaciones de una estructura satisfacen dichas condiciones. Por ejemplo,
+querríamos disponer de maneras de distinguir aquellas !!{structure}s de un
+lenguaje que «captan» lo que queremos que «signifiquen» los !!{predicate}s de
+aquellas que no lo hacen. Por supuesto, tenemos completa libertad para
+especificar qué !!{structure}s «pretendemos»; por ejemplo, podemos
+especificar que la interpretación del !!{predicate}~$\le$ debe ser un orden,
+o que solo nos interesan interpretaciones de~$\Lang L$ cuyo dominio consta
+de conjuntos y en las que $\Obj \in$ se interpreta mediante la relación «es
+!!a{element} de». Pero ¿podemos hacerlo con !!{sentence}s del lenguaje? En
+otras palabras, ¿qué condiciones sobre !!a{structure}~$\Struct M$ podemos
+expresar mediante !!a{sentence} (o quizá un conjunto de !!{sentence}s) en el
+lenguaje de~$\Struct M$? Hay algunas condiciones que no podremos expresar.
+Por ejemplo, no hay ninguna oración satisfacible de~$\Lang L_A$ que sea verdadera en una
+!!{structure}~$\Struct M$ únicamente si $\Domain M = \Nat$. No podemos
+expresar «el dominio solo contiene números naturales». Sin embargo, quizá
+podamos expresar «propiedades estructurales» de las !!{structure}s. ¿Qué
+propiedades de las !!{structure}s podemos expresar mediante !!{sentence}s?
+O, dicho de otro modo, ¿qué colecciones de !!{structure}s podemos describir
+como aquellas que hacen verdadera !!a{sentence} (o un conjunto de
+!!{sentence}s)?
+\end{explain}
+
+\begin{defn}[Modelo de un conjunto]
+Sea $\Gamma$ un conjunto de !!{sentence}s de un lenguaje~$\Lang L$. Decimos
+que !!a{structure}~$\Struct M$ \emph{es un modelo de}~$\Gamma$ si
+$\Sat{M}{!A}$ para todo $!A \in \Gamma$.
+\end{defn}
+
+\begin{ex}
+La oración $\lforall[x][x \le x]$ es verdadera en~$\Struct M$ si y solo si
+$\Assign{\le}{M}$ es una relación reflexiva. La oración
+$\lforall[x][\lforall[y][((x \le y \land y \le x) \lif x = y)]]$ es
+verdadera en~$\Struct M$ si y solo si $\Assign{\le}{M}$ es antisimétrica. La oración
+$\lforall[x][\lforall[y][\lforall[z][((x \le y \land y \le z)
+      \lif x \le z)]]]$ es verdadera en~$\Struct M$ si y solo si
+$\Assign{\le}{M}$ es transitiva. Por tanto, los modelos de
+\begin{align*}
+\{\quad &\lforall[x][x \le x], \\
+   & \lforall[x][\lforall[y][((x \le y \land y \le
+    x) \lif x = y)]], \\
+   &\lforall[x][\lforall[y][\lforall[z][((x \le y
+      \land y \le z) \lif x \le z)]]] \quad \}
+\end{align*}
+son exactamente aquellas estructuras en las que~$\Assign{\le}{M}$ es
+reflexiva, antisimétrica y transitiva, es decir, un orden parcial. Por ello,
+podemos tomar estas tres oraciones como axiomas de la \emph{teoría de primer orden de los
+órdenes parciales}.
+\end{ex}
+
+\end{document}

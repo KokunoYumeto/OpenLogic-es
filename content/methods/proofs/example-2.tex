@@ -1,0 +1,103 @@
+% Part: methods
+% Chapter: proofs
+% Section: example-2
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{prf}{ex2}
+
+\olsection{Otro ejemplo}
+
+\begin{prop}
+Si $A \subseteq C$, entonces $A \cup (C \setminus A) = C$.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $A \subseteq C$. Queremos demostrar que $A \cup (C
+  \setminus A) = C$.
+  \begin{quote}
+    Comenzamos por observar que este es un enunciado condicional. Está
+    universalmente cuantificado de manera tácita: la proposición vale para
+    todos los conjuntos $A$ y $C$. Por tanto, $A$ y $C$ son variables que
+    representan conjuntos arbitrarios. Para demostrar un enunciado de este
+    tipo, suponemos el antecedente y demostramos el consecuente.
+
+    Continuamos utilizando el supuesto de que $A \subseteq C$. Despleguemos
+    la definición de~$\subseteq$: el supuesto significa que todos los
+    !!{element}s de~$A$ son también !!{element}s de~$C$. Escribámoslo: es un
+    hecho importante que utilizaremos a lo largo de toda la demostración.
+  \end{quote}
+  Por la definición de~$\subseteq$, puesto que $A \subseteq C$, para todo
+  $z$, si $z \in A$, entonces $z \in C$.
+  \begin{quote}
+    Hemos desplegado todas las definiciones que aparecen en el supuesto.
+    Ahora podemos pasar a la conclusión. Queremos demostrar que
+    $A \cup (C \setminus A) = C$, así que planteamos una demostración
+    semejante a la del ejemplo anterior: mostramos que todo !!{element} de
+    $A \cup (C \setminus A)$ es también !!a{element} de~$C$ y, a la inversa,
+    que todo !!{element} de $C$ es !!a{element} de $A \cup (C
+    \setminus A)$. Podemos abreviar esto así: $A \cup (C \setminus A)
+    \subseteq C$ y $C \subseteq A \cup (C \setminus A)$. (Aquí hacemos lo
+    contrario de desplegar una definición, pero esto facilita un poco la
+    lectura de la demostración.) Como se trata de una conjunción, debemos
+    demostrar ambas partes. Para demostrar la primera, es decir, que todo
+    !!{element} de $A \cup (C \setminus A)$ es también !!a{element}
+    de~$C$, suponemos que $z \in A \cup (C \setminus A)$ para un~$z$
+    arbitrario y demostramos que $z \in C$. Por la definición de
+    $\cup$, podemos concluir que $z \in A$ o $z \in C \setminus A$ a partir
+    de $z \in A \cup (C \setminus A)$. A estas alturas, la idea ya debería
+    resultar familiar.
+    \end{quote}
+  $A \cup (C \setminus A) = C$ si y solo si $A \cup (C \setminus A) \subseteq
+  C$ y $C \subseteq A \cup (C \setminus A)$. Primero demostramos que
+  $A \cup (C \setminus A) \subseteq C$. Sea $z \in A \cup (C
+  \setminus A)$. Entonces, o bien $z \in A$, o bien $z \in (C \setminus A)$.
+  \begin{quote}
+    Hemos llegado a una disyunción, y a partir de ella queremos demostrar que
+    $z \in C$. Lo hacemos mediante una demostración por casos.
+  \end{quote}
+  Caso 1: $z \in A$. Puesto que, para todo $z$, si $z \in A$, entonces
+  $z \in C$, tenemos que $z \in C$.
+  \begin{quote}
+    Aquí hemos utilizado el hecho registrado anteriormente, que se seguía de
+    la hipótesis de la proposición de que $A \subseteq C$. El primer caso está
+    completo, y pasamos al segundo, $z \in (C \setminus A)$. Recordemos que
+    $C \setminus A$ denota la \emph{diferencia} de los dos conjuntos, es decir,
+    el conjunto de todos los !!{element}s de~$C$ que no son !!{element}s
+    de~$A$. Pero cualquier !!{element} de $C$ que no esté en~$A$ es, en
+    particular, !!a{element} de~$C$.
+  \end{quote}
+  Caso 2: $z \in (C \setminus A)$. Esto significa que $z \in C$ y $z
+  \notin A$. Por tanto, en particular, $z \in C$.
+  \begin{quote}
+    Muy bien, hemos demostrado la primera dirección. Pasemos a la segunda.
+    Aquí demostramos que $C \subseteq A \cup (C \setminus A)$. Así pues,
+    suponemos que $z \in C$ y demostramos que $z \in A \cup (C
+    \setminus A)$.
+  \end{quote}
+  Sea ahora $z \in C$. Queremos demostrar que $z \in A$ o $z \in C
+  \setminus A$.
+  \begin{quote}
+    Como todos los !!{element}s de $A$ son también !!{element}s de $C$, y
+    $C \setminus A$ es el conjunto de todas las cosas que son !!{element}s de
+    $C$ pero no de $A$, se sigue que $z$ está en $A$ o en $C
+    \setminus A$. Esto puede resultar poco claro si no se sabe ya por qué el
+    resultado es verdadero. Sería mejor demostrarlo paso a paso. Nos ayudará
+    utilizar un hecho sencillo que podemos enunciar sin demostración:
+    $z \in A$ o $z \notin A$. Esto se denomina «principio del tercero
+    excluido»: para cualquier enunciado~$p$, o bien $p$ es verdadero, o bien
+    su negación es verdadera. (Aquí, $p$ es el enunciado de que $z \in A$.)
+    Como se trata de una disyunción, podemos volver a utilizar una
+    demostración por casos.
+  \end{quote}
+  O bien $z \in A$, o bien $z \notin A$. En el primer caso, $z \in A \cup
+  (C \setminus A)$. En el segundo, $z \in C$ y $z \notin A$, por lo que
+  $z \in C \setminus A$. Pero entonces $z \in A \cup (C \setminus A)$.
+  \begin{quote}
+    Nuestra demostración está completa: hemos mostrado que $A \cup (C \setminus A) = C$.
+  \end{quote}
+\end{proof}
+
+\end{document}

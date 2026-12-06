@@ -1,0 +1,162 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{card-arithmetic}{fix}
+\olsection{Puntos fijos de $\aleph$}
+
+En \olref[spine][]{chap} se sugirió que el reemplazo requiere una
+justificación, porque obliga a que la jerarquía sea bastante alta.
+Tras estudiar algo de aritmética cardinal, puede ofrecerse una pequeña
+ilustración de la altura de la jerarquía. 
+
+Evidentemente, $0 < \aleph_0$, $1 < \aleph_1$ y $2 < \aleph_2$\ldots
+y, de hecho, la diferencia de tamaño no hace sino volverse \emph{mayor} a
+cada paso. Por ello resulta tentador conjeturar que $\kappa< \aleph_\kappa$
+para todo ordinal $\kappa$. 
+
+Pero esta conjetura es \emph{falsa} en $\ZFC$. De hecho, puede
+demostrarse que existen \emph{puntos fijos de $\aleph$}, es decir,
+cardinales $\kappa$ tales que $\kappa=\aleph_\kappa$. 
+
+\begin{prop}\ollabel{alephfixed}
+Existe un punto fijo de $\aleph$.
+\end{prop}
+
+\begin{proof}
+Por recursión, defínase:
+\begin{align*}
+	\kappa_0 &= 0\\
+	\kappa_{n+1} &= \aleph_{\kappa_n}\\
+	\kappa&= \bigcup_{n < \omega}\kappa_n
+\end{align*}
+Ahora $\kappa$ es un cardinal por
+\olref[cardinals][classing]{unioncardinalscardinal}. Pero entonces:
+\[
+	\kappa= \bigcup_{n < \omega} \kappa_{n+1} = 
+	\bigcup_{n < \omega}\aleph_{\kappa_n} = 
+	\bigcup_{\alpha < \kappa}\aleph_\alpha = \aleph_\kappa
+\]
+%	By construction, $\kappa$ is the least cardinal greater than each
+%	$\kappa_n$. So $\aleph_\kappa$ is the least cardinal greater than
+%	each $\aleph_{\kappa_n}$, and hence greater than each
+%	$\kappa_{n+1}$. But equally $\kappa$ is the least cardinal greater
+%	than each $\kappa_{n+1} = \aleph_{\kappa_n}$. So $\kappa=
+%	\aleph_\kappa$.
+\end{proof}
+
+Boolos escribió en una ocasión un artículo precisamente sobre el punto fijo de
+$\aleph$ que acaba de construirse. Tras señalar la existencia de $\kappa$, al
+comienzo de su artículo afirmó:
+\begin{quote}
+	[$\kappa$ es] un número \emph{bastante grande}, a juicio de quienes
+	no han tenido contacto previo con la teoría de conjuntos; tan grande, me
+	parece, que pone en duda la verdad de cualquier teoría entre cuyas
+	afirmaciones se encuentre que hay al menos $\kappa$ objetos.
+	\citep[p.~257]{Boolos2000}
+\end{quote}
+Y terminó su artículo preguntando:
+\begin{quote}
+	[¿sospechamos] que, fuera como fuese al comienzo de la historia, para
+	cuando hemos llegado hasta aquí las ruedas giran en el vacío y ya no
+	estamos escuchando una descripción de nada que sea el caso?
+	\citep[p.~268]{Boolos2000}
+\end{quote}
+Si, en efecto, se ha dejado atrás ``todo lo que sea el caso'', entonces debe
+señalarse directamente al reemplazo como culpable, pues es este axioma el que
+permite que funcione la demostración. En tal caso, cabe suponer que Boolos
+tendría que reconsiderar la afirmación que hizo unas décadas antes de que
+el reemplazo no tiene consecuencias ``indeseables'' (véase
+\olref[replacement][extrinsic]{sec}).
+
+Pero ¿es tan mala la existencia de $\kappa$? Puede ser útil considerar aquí la
+\emph{paradoja de Tristram Shandy} de Russell. Tristram Shandy documenta su
+vida en un diario, pero tarda un año en registrar un solo día. Con cada año que
+pasa, Tristram se retrasa más y más: después de un año solo ha registrado un
+día y ha vivido 364 días sin registrar; después de dos años solo ha registrado
+dos días y ha vivido 728 días sin registrar; después de tres años solo ha
+registrado tres días y ha vivido 1092 días sin registrar
+\dots\footnote{Sin tener en cuenta los años bisiestos.} Sin embargo, si
+Tristram es \emph{inmortal}, logrará registrar todos los días, pues registrará
+el día $n$-ésimo en el año $n$-ésimo de su vida. Así, ``al final de los
+tiempos'', Tristram tendrá un diario completo. 
+
+Ahora bien: ¿por qué es esto tan distinto de pensar que $\alpha$ es menor que
+$\aleph_\alpha$---y, de hecho, cada vez desesperadamente menor---hasta llegar
+a $\kappa$, punto en el que se recupera el terreno y $\kappa =
+\aleph_\kappa$?
+
+Dejando esto a un lado y suponiendo que se acepta $\ZFC$, concluyamos con algo
+más de diversión en torno a las construcciones de puntos fijos. Los tres
+resultados siguientes establecen, intuitivamente, que existe un punto (no
+trivial) en el que la jerarquía es tan ancha como alta:
+
+\begin{prop}\ollabel{bethfixed}
+Existe un punto fijo de $\beth$, es decir, un $\kappa$ tal que $\kappa=
+\beth_\kappa$.
+\end{prop}
+
+\begin{proof}
+Como en \olref{alephfixed}, utilizando ``$\beth$'' en lugar de ``$\aleph$''. 
+\end{proof}
+
+\begin{prop}\ollabel{stagesize}
+$\card{V_{\omega+\alpha}} = \beth_{\alpha}$. Si $\omega \ordtimes
+\omega \leq \alpha$, entonces $\card{V_\alpha} = \beth_\alpha$.
+\end{prop}
+
+\begin{proof}
+La primera afirmación se cumple por una sencilla inducción transfinita. La
+segunda se sigue porque, si $\omega \ordtimes \omega \leq \alpha$, entonces
+$\omega + \alpha = \alpha$. Para establecerlo se utilizan hechos sobre
+aritmética ordinal de \olref[ord-arithmetic][]{chap}. Obsérvese primero
+que $\omega \ordtimes \omega = \omega \ordtimes (1 \ordplus \omega) =
+(\omega  \ordtimes 1) \ordplus (\omega\ordtimes\omega) = \omega
+\ordplus (\omega \ordtimes \omega)$. Ahora, si $\omega \ordtimes \omega
+\leq \alpha$, es decir, $\alpha = (\omega\ordtimes\omega) \ordplus \beta$
+para algún $\beta$, entonces $\omega \ordplus \alpha = \omega \ordplus
+((\omega \ordtimes \omega) \ordplus \beta) = (\omega \ordplus (\omega
+\ordtimes \omega)) \ordplus \beta = (\omega \ordtimes \omega) \ordplus
+\beta = \alpha$. 
+\end{proof}
+
+\begin{cor}
+Existe un $\kappa$ tal que $\card{V_\kappa} = \kappa$.
+\end{cor}
+
+\begin{proof}
+Sea $\kappa$ un punto fijo de $\beth$, como en \olref{bethfixed}.
+Claramente, $\omega \ordtimes \omega < \kappa$. Por tanto, $\card{V_\kappa} =
+\beth_\kappa= \kappa$ por \olref{stagesize}.
+\end{proof}
+
+Hay tantas etapas por debajo de $V_\kappa$ como !!{element}s de $V_\kappa$.
+Intuitivamente, pues, $V_\kappa$ es tan ancho como alto. Esto recuerda mucho a
+Tristram Shandy: se pasa de una etapa a la siguiente tomando \emph{conjuntos
+potencia}, con lo que la jerarquía se vuelve \emph{mucho} mayor a cada paso.
+Pero, ``al final'', es decir, en la etapa $\kappa$, la anchura de la jerarquía
+alcanza su altura. 
+
+Cabe preguntar: \emph{¿Con qué frecuencia coincide la anchura de la jerarquía
+con su altura?} La respuesta es: \emph{Con tanta frecuencia como ordinales
+hay.} Pero esto requiere alguna explicación. 
+
+Se define un término $\tau$ como sigue. Para todo $A$, sea:
+\begin{align*}
+	\tau_0(A) & \defis \card{A} \ordplus 1\\
+	\tau_{n+1}(A) & \defis \beth_{\tau_n(A)}\\
+	\tau(A) & \defis \bigcup_{n < \omega}\tau_n(A)
+\intertext{Como en \olref{bethfixed}, $\tau(A)$ es un punto fijo de
+$\beth$ para todo $A$, y trivialmente $\card{A} < \tau(A)$.
+Considérese ahora esta definición recursiva:}
+	W_0 &\defis 0\\
+	W_{\alpha + 1} & \defis \tau(W_\alpha)\\
+	W_\alpha & \defis \bigcup_{\beta < \alpha} W_\beta
+	\text{, cuando $\alpha$ es límite}
+\end{align*}
+La construcción está definida para todos los ordinales. Intuitivamente,
+entonces, $W$ es ``!!a{injection}'' de los ordinales en los puntos fijos de
+$\beth$ (salvo $W_0 = 0$). Y, exactamente como antes, $V_{W_\alpha}$ es tan ancho como alto para
+todo $\alpha$.
+
+\end{document}

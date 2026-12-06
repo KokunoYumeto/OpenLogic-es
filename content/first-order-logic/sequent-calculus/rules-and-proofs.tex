@@ -1,0 +1,33 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{seq}{rul}} {\olfileid[es]{pl}{seq}{rul}}
+
+\olsection{Reglas y \usetoken{p}{derivation}}
+
+En lo que sigue, $\Gamma, \Delta, \Pi, \Lambda$ representan secuencias finitas de !!{sentence}s.
+
+\begin{defn}[Secuente] Un \emph{secuente} es una expresión de la forma \[
+\Gamma \Sequent \Delta
+\] donde $\Gamma$ y $\Delta$ son secuencias finitas (posiblemente vacías) de !!{sentence}s del lenguaje $\Lang L$. $\Gamma$ se denomina \emph{antecedente}, mientras que $\Delta$ es el \emph{sucedente}. \end{defn}
+
+\begin{explain} La idea intuitiva detrás de un secuente es: si todas las !!{sentence}s del antecedente se cumplen, entonces al menos una de las !!{sentence}s del sucedente se cumple. Es decir, si $\Gamma = \tuple{!A_1, \dots, !A_m}$ y $\Delta = \tuple{!B_1, \dots, !B_n}$, entonces $\Gamma \Sequent \Delta$ se cumple si y solo si se cumple la fórmula: \[
+(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
+!B_n)
+\] Hay dos casos especiales: cuando $\Gamma$ está vacía y cuando $\Delta$~está vacía. Cuando $\Gamma$ está vacía, es decir, $m = 0$, $\quad
+\Sequent \Delta$ se cumple si y solo si se cumple $!B_1 \lor \dots \lor !B_n$. Cuando $\Delta$ está vacía, es decir, $n = 0$, $\Gamma \Sequent \quad$ se cumple si y solo si se cumple $\lnot(!A_1 \land \dots \land !A_m)$.  Decimos que un secuente es válido si y solo si la !!{sentence} correspondiente es válida. \end{explain}
+
+Si $\Gamma$ es una secuencia de !!{sentence}s, escribimos $\Gamma, !A$ para el resultado de agregar $!A$ al extremo derecho de~$\Gamma$ (y $!A,
+\Gamma$ para el resultado de agregar $!A$ al extremo izquierdo de~$\Gamma$). Si $\Delta$ también es una secuencia de !!{sentence}s, entonces $\Gamma,
+\Delta$ es la concatenación de las dos secuencias.
+
+\begin{defn}[Secuente inicial] Un \emph{secuente inicial} es un secuente \iftag{prvFalse,prvTrue}{de una de las siguientes formas: \begin{enumerate} \item $!A \Sequent !A$ \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{} \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{} \end{enumerate}} {de la forma $!A \Sequent !A$} para cualquier !!{sentence} $!A$ del lenguaje. \end{defn}
+
+Las !!{derivation}s del cálculo de secuentes son ciertos árboles de secuentes: los secuentes superiores son secuentes iniciales y, si un secuente aparece debajo de uno o dos secuentes, debe seguirse correctamente de ellos mediante una regla de inferencia. Las reglas de $\Log{LK}$ se dividen en dos clases principales: reglas \emph{lógicas} y reglas \emph{estructurales}. Las reglas lógicas reciben el nombre del !!{main
+  operator} de la !!{sentence} que contiene $!A$ y/o $!B$ en el secuente inferior. Cada una tiene dos versiones: una permite inferir un secuente con una !!{sentence} que contiene el !!{operator} a la izquierda, y la otra con la !!{sentence} a la derecha.
+
+\end{document}

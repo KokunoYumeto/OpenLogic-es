@@ -1,0 +1,156 @@
+% Parte: lambda-calculus
+% Capítulo: church-rosser
+% Sección: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{cr}{pb}
+
+\olsection{Reducción-$\beta$ paralela}
+
+Introducimos la noción de \emph{reducción-$\beta$ paralela} y demostramos
+que tiene la propiedad de Church--Rosser.
+
+\begin{defn}[Reducción-$\beta$ paralela, $\bredpar$] \ollabel{defn:bredpar}
+  La reducción paralela ($\bredpar$) de términos se define inductivamente como sigue:
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$.
+    \item \ollabel{defn:bredpar2} Si $N \bredpar N'$, entonces
+      $\lambd[x][N] \bredpar \lambd[x][N']$.
+    \item \ollabel{defn:bredpar3} Si $P \bredpar P'$ y $Q \bredpar Q'$,
+      entonces $PQ \bredpar P'Q'$.
+    \item \ollabel{defn:bredpar4} Si $N \bredpar N'$ y $Q \bredpar Q'$,
+      entonces $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$.
+  \end{enumerate}
+\end{defn}
+
+La reducción-$\beta$ paralela nos permite reducir cualquier número de
+redexes de un término en un solo paso. Se diferencia de la reducción-$\beta$
+en que solo podemos contraer los redexes presentes en el término original,
+pero no los que surjan de la reducción-$\beta$ paralela. Por ejemplo, el
+término $(\lambd[f][fx])(\lambd[y][y])$ solo puede reducirse por $\beta$ en
+paralelo a sí mismo o a $(\lambd[y][y])x$, pero no puede reducirse aún más
+a~$x$, aunque se reduce por $\beta$ a~$x$, porque este redex solo surge
+después de un paso de reducción-$\beta$ paralela. No obstante, un segundo
+paso de reducción-$\beta$ paralela produce~$x$.
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$.
+\end{thm}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[lam][cr][pb]{thm:refl}.
+\end{prob}
+
+\begin{defn}[Desarrollo-$\beta$ completo]\ollabel{defn:bcd}
+  El \emph{desarrollo-$\beta$ completo}~$\bcd{M}$ de $M$ se define
+  inductivamente como sigue:
+  \begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{si $P$ no es una abstracción-$\lambd$} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+El desarrollo-$\beta$ completo de un término es, como su nombre indica, una
+``reducción paralela completa''. Mientras que en la reducción-$\beta$ paralela
+aún podemos optar por no contraer un redex, en el desarrollo completo no
+tenemos más opción que contraerlos todos. Por tanto, el desarrollo completo de
+$(\lambd[f][fx])(\lambd[y][y])$ es $(\lambd[y][y])x$, no el término mismo.
+
+\begin{editorial}
+  Esta definición presenta el problema de que no hemos explicado cómo definir
+  recursivamente funciones sobre términos ($\lambd$). Se corregirá en el futuro.
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  Si $M \bredpar M'$ y $R \bredpar R'$, entonces $\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  Por inducción sobre la !!{derivation} de $M \bredpar M'$.
+  \begin{enumerate}
+    \item El último paso es \olref{defn:bredpar1}: ejercicio.
+    \item El último paso es \olref{defn:bredpar2}: entonces $M$ es
+      $\lambd[x][N]$ y $M'$ es $\lambd[x][N']$,
+      donde $N \bredpar N'$. Queremos demostrar que
+      $\Subst{(\lambd[x][N])}{R}{y} \bredpar
+      \Subst{(\lambd[x][N'])}{R'}{y}$, es decir,
+      $\lambd[x][\Subst{N}{R}{y}] \bredpar
+      \lambd[x][\Subst{N'}{R'}{y}]$. Esto se sigue inmediatamente de
+      \olref{defn:bredpar2} y de la hipótesis de inducción.
+    \item El último paso es \olref{defn:bredpar3}: ejercicio.
+    \item El último paso es \olref{defn:bredpar4}: $M$ es
+      $(\lambd[x][N])Q$ y $M'$ es $\Subst{N'}{Q'}{x}$. Queremos demostrar que
+      $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar
+      \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$, es decir,
+      $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar
+      \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$. Esto se sigue
+      de \olref{defn:bredpar4} y de la hipótesis de inducción.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][cr][pb]{lem:comp}.
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  Si $M \bredpar M'$, entonces $M' \bredpar \bcd{M}$.
+\end{lem}
+\begin{proof}
+  Por inducción sobre la !!{derivation} de $M \bredpar M'$.
+  \begin{enumerate}
+    \item La última regla es \olref{defn:bredpar1}: ejercicio.
+    \item La última regla es \olref{defn:bredpar2}: $M$ es
+      $\lambd[x][N]$ y $M'$ es $\lambd[x][N']$, con
+      $N \bredpar N'$. Queremos mostrar que $\lambd[x][N'] \bredpar
+      \bcd{(\lambd[x][N])}$, es decir, $\lambd[x][N'] \bredpar
+      \lambd[x][\bcd{N}]$ por \olref{defn:bcd2}. Esto se sigue de
+      \olref{defn:bredpar2} y de la hipótesis de inducción.
+    \item La última regla es \olref{defn:bredpar3}: $M$ es $PQ$ y $M'$ es
+      $P'Q'$ para algunos $P$, $Q$, $P'$ y $Q'$, con $P \bredpar P'$ y
+      $Q \bredpar Q'$. Por hipótesis de inducción, tenemos $P'
+      \bredpar \bcd{P}$ y $Q' \bredpar \bcd{Q}$.
+      \begin{enumerate}
+        \item Si $P$ es $\lambd[x][N]$ para ciertos $x$ y $N$, entonces
+          $P'$ debe ser $\lambd[x][N']$ para algún $N'$ con
+          $N \bredpar N'$. Por hipótesis de inducción tenemos
+          $N' \bredpar \bcd{N}$ y $Q' \bredpar \bcd{Q}$. Entonces
+          $(\lambd[x][N'])Q' \bredpar
+          \Subst{\bcd{N}}{\bcd{Q}}{x}$ por \olref{defn:bredpar4}.
+        \item Si $P$ no es una abstracción-$\lambd$, entonces
+          $P'Q' \bredpar \bcd{P}\bcd{Q}$ por \olref{defn:bredpar3}, y el
+          miembro derecho es $\bcd{PQ}$ por \olref{defn:bcd3}.
+      \end{enumerate}
+    \item La última regla es \olref{defn:bredpar4}: $M$ es
+      $(\lambd[x][N])Q$ y $M'$ es $\Subst{N'}{Q'}{x}$ para ciertos $x$,
+      $N$, $Q$, $N'$ y~$Q'$, con $N \bredpar N'$ y $Q \bredpar Q'$.
+      Por hipótesis de inducción sabemos que $N' \bredpar \bcd{N}$ y
+      $Q' \bredpar \bcd{Q}$. Por \olref{lem:comp} tenemos
+      $\Subst{N'}{Q'}{x} \bredpar \Subst{\bcd{N}}{\bcd{Q}}{x}$, cuyo
+      miembro derecho es exactamente $\bcd{((\lambd[x][N])Q)}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][cr][pb]{lem:cont}.
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  $\bredpar$ tiene la propiedad de Church--Rosser.
+\end{thm}
+
+\begin{proof}
+  Es inmediato a partir de \olref{lem:cont}.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,75 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: graphs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{grp}
+\olsection{Grafos}
+
+Un \emph{grafo} es un diagrama en el que ciertos puntos---llamados ``nodos'' o
+``vértices'' (plural de ``vértice'')---están conectados por aristas. Los grafos son una herramienta
+omnipresente en matemática discreta y en informática. Resultan sumamente
+útiles para representar y visualizar relaciones y estructuras, desde objetos
+concretos como redes de distintas clases hasta estructuras abstractas como
+los posibles resultados de una decisión. En la bibliografía aparecen muchas
+clases de grafos, que difieren, por ejemplo, según si las aristas están
+dirigidas, si llevan etiquetas, si puede haber una arista de un nodo a sí
+mismo, si puede haber varias aristas entre los mismos nodos, etc. Los
+\emph{grafos dirigidos} guardan una relación especial con las relaciones.
+
+\begin{defn}[Grafo dirigido]
+Un \emph{grafo dirigido} $G = \tuple{V, E}$ consta de un conjunto de
+\emph{vértices}~$V$ y un conjunto de \emph{aristas}~$E \subseteq V^2$.
+\end{defn}
+
+\begin{explain}
+Según nuestra definición, un grafo es simplemente un conjunto junto con una
+relación sobre ese conjunto. Por supuesto, al hablar de grafos es natural
+esperar una representación gráfica: podemos dibujar un grafo conectando dos
+vértices~$v_1$ y $v_2$ mediante una flecha si y solo si $\tuple{v_1, v_2} \in
+E$. La única diferencia entre una relación por sí sola y un grafo es que el
+grafo especifica el conjunto de vértices; es decir, un grafo puede tener
+vértices aislados. Lo importante, sin embargo, es que toda relación~$R$ sobre
+un conjunto~$X$ puede verse como un grafo dirigido $\tuple{X, R}$ y, a la
+inversa, un grafo dirigido~$\tuple{V, E}$ puede verse como una relación $E
+\subseteq V^2$ en la que el conjunto $V$ se especifica explícitamente.
+\end{explain}
+
+\begin{ex}
+El grafo $\tuple{V, E}$ con $V = \{1, 2, 3, 4\}$ y $E = \{\tuple{1,1},
+\allowbreak \tuple{1, 2}, \allowbreak \tuple{1, 3}, \allowbreak \tuple{2,
+3}\}$ tiene este aspecto:
+\begin{align*}
+& \begin{tikzpicture}[->,node distance=2cm]
+  \node[draw,circle] (A) {$1$};
+  \node[draw,circle] (B) [right of=A] {$2$};
+  \node[draw,circle] (C) [below of=B] {$3$};
+  \node[draw,circle] (D) [right of=B] {$4$};
+  \draw (A) to [loop above]  (A);
+  \draw (A) to  (B);
+  \draw (A) to  (C);
+  \draw (B) to  (C);
+  \end{tikzpicture}
+\intertext{Este grafo es distinto de $\tuple{V', E}$ con $V' =
+  \{1, 2, 3\}$, que tiene este aspecto:}
+& \begin{tikzpicture}[->,node distance=2cm]
+  \node[draw,circle] (A) {$1$};
+  \node[draw,circle] (B) [right of=A] {$2$};
+  \node[draw,circle] (C) [below of=B] {$3$};
+  \draw (A) to [loop above]  (A);
+  \draw (A) to  (B);
+  \draw (A) to  (C);
+  \draw (B) to  (C);
+  \end{tikzpicture}
+\end{align*}
+\end{ex}
+
+\begin{prob}
+  Considere como grafo la relación menor o igual que~$\le$ sobre el conjunto
+  $\{1, 2, 3, 4\}$ y dibuje el diagrama correspondiente.
+\end{prob}
+
+\end{document}

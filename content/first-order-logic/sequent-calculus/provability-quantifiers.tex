@@ -1,0 +1,31 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-quantifiers
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{seq}{qpr} \olsection{\usetoken{S}{derivability} y los cuantificadores}
+
+\begin{explain} El teorema de completitud también requiere que las reglas del cálculo de secuentes produzcan los hechos sobre~$\Proves$ establecidos en esta sección. \end{explain}
+
+\begin{thm} \ollabel{thm:strong-generalization} Si $c$ es una constante que no ocurre en $\Gamma$ ni en $!A(x)$ y $\Gamma \Proves !A(c)$, entonces $\Gamma
+\Proves \lforall[x][!A(x)]$. \end{thm}
+
+\begin{proof} Sea $\pi_0$ una !!{derivation} de $\Log{LK}$ de $\Gamma_0 \Sequent !A(c)$ para algún $\Gamma_0 \subseteq \Gamma$ finito.  Al agregar una inferencia $\RightR{\lforall}$, obtenemos !!a{derivation} de $\Gamma_0 \Sequent
+\lforall[x][!A(x)]$, ya que $c$ no ocurre en $\Gamma$ ni en $!A(x)$ y por lo tanto se satisface la condición de variable propia. \end{proof}
+
+\begin{prop} \ollabel{prop:provability-quantifiers} Sea $t$ un término cerrado y sea $!A(x)$ una fórmula cuya única variable libre posible sea $x$. Entonces: \begin{tagenumerate}{prvEx,prvAll} \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{} \tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{} \end{tagenumerate} \end{prop}
+
+\begin{proof} \begin{tagenumerate}{prvEx,prvAll} \tagitem{prvEx}{El secuente $!A(t) \Sequent \lexists[x][!A(x)]$ es !!{derivable}: \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}}{} \tagitem{prvAll}{El secuente $\lforall[x][!A(x)] \Sequent !A(t)$ es !!{derivable}: \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}}{} \end{tagenumerate} \end{proof}
+
+\end{document}
+

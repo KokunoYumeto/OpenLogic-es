@@ -1,0 +1,70 @@
+% Finite third control for the fourteen observed Spanish debug boundaries.
+% New code MIT. Every original source byte and command argument is retained.
+\ProvidesFile{es-debug-continuation-v3.sty}[2026/12/02 OLP Spanish debug continuation reserve V3]
+\makeatletter
+\newcount\OLPEsContAlphaDefinition
+\newcount\OLPEsContModalDerivation
+\newcount\OLPEsContMoreRulesExample
+\newcount\OLPEsContCountableProof
+\newcount\OLPEsContVitaliProof
+\newcommand*\OLPEsContReserve[2]{%
+ \typeout{OLP-ES-CONTINUATION #1 page=\thepage}%
+ \Needspace{#2\baselineskip}}
+\newcommand*\OLPEsContParagraph[6]{%
+ \OLPEsDebugUnitTF{#1}{#2}{#3}{%
+  \ifnum\inputlineno=#4\relax
+   \ifcsname OLPEsContParagraphDone:#5\endcsname\else
+    \expandafter\gdef\csname OLPEsContParagraphDone:#5\endcsname{1}%
+    \typeout{OLP-ES-CONTINUATION #5 page=\thepage}%
+    \vadjust pre{\Needspace{#6\baselineskip}}%
+   \fi
+  \fi}{}% 
+}
+\AddToHook{begindocument/end}[olp-es-debug-continuation-reserve-v3]{%
+ \@ifpackageloaded{marginnote}{%
+  \NewCommandCopy\OLPEsContOriginalSection\olsection
+  \RenewDocumentCommand\olsection{o m}{%
+   \OLPEsDebugUnitTF{cmp}{rec}{nft}{\OLPEsContReserve{cmp:rec:nft:section}{10}}{}%
+   \OLPEsDebugUnitTF{cmp}{thy}{cps}{\OLPEsContReserve{cmp:thy:cps:section}{14}}{}%
+   \IfNoValueTF{#1}{\OLPEsContOriginalSection{#2}}{\OLPEsContOriginalSection[#1]{#2}}}%
+  \BeforeBeginEnvironment{lem}{%
+   \OLPEsDebugUnitTF{cmp}{thy}{fix}{\OLPEsContReserve{cmp:thy:fix:lem}{12}}{}%
+  }%
+  \BeforeBeginEnvironment{defn}{%
+   \OLPEsDebugUnitTF{lam}{syn}{alp}{%
+    \global\advance\OLPEsContAlphaDefinition by1
+    \ifnum\OLPEsContAlphaDefinition=4 \OLPEsContReserve{lam:syn:alp:defn:4}{12}\fi}{}%
+   \OLPEsDebugUnitTF{mth}{ind}{idf}{\OLPEsContReserve{mth:ind:idf:defn}{10}}{}%
+  }%
+  \BeforeBeginEnvironment{prop}{%
+   \OLPEsDebugUnitTF{nml}{com}{ccs}{\OLPEsContReserve{nml:com:ccs:prop}{10}}{}%
+  }%
+  \BeforeBeginEnvironment{ex}{%
+   \OLPEsDebugUnitTF{nml}{seq}{mru}{%
+    \global\advance\OLPEsContMoreRulesExample by1
+    \ifnum\OLPEsContMoreRulesExample=3 \OLPEsContReserve{nml:seq:mru:ex:3}{14}\fi}{}%
+  }%
+  \AfterEndEnvironment{derivation}{%
+   \OLPEsDebugUnitTF{nml}{prf}{prs}{%
+    \global\advance\OLPEsContModalDerivation by1
+    \ifnum\OLPEsContModalDerivation=5 \OLPEsContReserve{nml:prf:prs:derivation:5:after}{8}\fi}{}%
+  }%
+  \AfterEndEnvironment{proof}{%
+   \OLPEsDebugUnitTF{sth}{choice}{countablechoice}{%
+    \global\advance\OLPEsContCountableProof by1
+    \ifnum\OLPEsContCountableProof=3 \OLPEsContReserve{sth:choice:countablechoice:proof:3:after}{12}\fi}{}%
+   \OLPEsDebugUnitTF{sth}{choice}{vitali}{%
+    \global\advance\OLPEsContVitaliProof by1
+    \ifnum\OLPEsContVitaliProof=1 \OLPEsContReserve{sth:choice:vitali:proof:1:after}{9}\fi}{}%
+  }%
+  \AddToHook{para/begin}[olp-es-finite-source-paragraphs]{%
+   \OLPEsContParagraph{aml}{el}{psm}{43}{aml:el:psm:paragraph:43}{9}%
+   \OLPEsContParagraph{sth}{z}{sep}{49}{sth:z:sep:paragraph:49}{7}%
+   \OLPEsContParagraph{sth}{z}{power}{25}{sth:z:power:paragraph:25}{7}%
+  }%
+  \BeforeBeginEnvironment{center}{%
+   \OLPEsDebugUnitTF{pt}{cut}{top}{\OLPEsContReserve{pt:cut:top:center}{8}}{}%
+  }%
+ }{}%
+}
+\makeatother

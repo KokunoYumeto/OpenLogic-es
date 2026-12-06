@@ -1,0 +1,76 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{int}{syn}
+
+\olsection{Sintaxis de la lógica intuicionista}
+
+La sintaxis de la lógica intuicionista es la misma que la de la lógica
+proposicional. En la lógica proposicional clásica es posible definir unas
+conectivas mediante otras; por ejemplo, se puede definir $!A \lif !B$ mediante
+$\lnot !A \lor !B$, o $!A \lor !B$ mediante $\lnot(\lnot !A \land \lnot
+!B)$. Por ello, las presentaciones de la lógica clásica suelen introducir
+algunas conectivas como abreviaturas de estas definiciones. Esto no sucede en
+la lógica intuicionista, con dos excepciones: $\lnot !A$ puede definirse---y a
+menudo se define---como abreviatura de $!A \lif \lfalse$. Entonces, por
+supuesto, ¡$\lfalse$ no debe definirse a su vez!{} Además, $!A \liff !B$
+puede definirse, como en la lógica clásica, mediante $(!A \lif !B) \land (!B \lif
+!A)$.
+
+Las !!{formula}s de la lógica proposicional intuicionista se construyen a
+partir de \emph{!!{propositional variable}s} y de la constante
+proposicional~$\lfalse$ mediante \emph{conectivas lógicas}. Tenemos:
+
+\begin{enumerate}
+\item Un conjunto !!{denumerable}~$\PVar$ de !!{propositional variable}s $\Obj p_0$,
+  $\Obj p_1$, \dots
+\item La constante proposicional para la !!{falsity}~$\lfalse$.
+\item Las conectivas lógicas: $\land$
+  (conjunción), $\lor$ (disyunción), $\lif$ (condicional)
+\item Signos de puntuación: (, ) y la coma.
+\end{enumerate}
+
+\begin{defn}[Fórmula]
+\ollabel{defn:formulas} El conjunto~$\Frm[L_0]$ de \emph{!!{formula}s} de la
+lógica proposicional intuicionista se define inductivamente como sigue:
+\begin{enumerate}
+\item $\lfalse$ es una !!{formula} atómica.
+
+\item Toda !!{propositional variable}~$\Obj p_i$ es una !!{formula}
+  atómica.
+
+\item Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \land
+  !B)$ es !!a{formula}.
+
+\item Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lor !B)$
+  es !!a{formula}.
+
+\item Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \lif !B)$
+  es !!a{formula}.
+
+\tagitem{limitClause}{Nada más es !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+Además de las conectivas primitivas introducidas anteriormente, también
+usamos los siguientes símbolos \emph{definidos}: $\lnot$ (negación) y $\liff$
+(!!{biconditional}). Las fórmulas construidas mediante los operadores definidos
+deben entenderse como sigue:
+\begin{enumerate}
+\item $\lnot !A$ abrevia $!A \lif \lfalse$.
+
+\item $!A \liff !B$ abrevia $(!A \lif !B) \land (!B
+  \lif !A)$.
+\end{enumerate}
+
+Aunque oficialmente se trata $\lnot$ como una abreviatura, a veces daremos
+reglas y cláusulas explícitas para~$\lnot$ en las definiciones, como si fuera
+primitivo. Esto se hace principalmente para poder formular ejercicios
+prácticos.
+
+\end{document}

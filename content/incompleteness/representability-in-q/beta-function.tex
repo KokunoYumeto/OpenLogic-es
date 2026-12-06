@@ -1,0 +1,180 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: beta-function
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{bet}
+\olsection{Lema de la función beta}
+
+
+Para mostrar que podemos realizar la recursión primitiva si están disponibles
+la suma, la multiplicación y $\Char{=}$, necesitamos desarrollar funciones que
+manejen secuencias. (Si dispusiéramos también de la exponenciación, nuestra
+tarea sería más sencilla). Cuando disponíamos de recursión primitiva, podíamos
+definir cosas como el ``$n$-ésimo primo'' y elegir una codificación bastante
+directa. Pero aquí no disponemos de recursión primitiva ---de hecho, queremos
+mostrar que podemos realizar la recursión primitiva usando minimización---, por
+lo que debemos proceder con mayor ingenio.
+
+\begin{lem}
+\ollabel{lem:beta}
+Existe una función $\beta(d,i)$ tal que, para toda secuencia $a_0$,
+\dots,~$a_n$, existe un número~$d$ tal que, para todo $i \le n$,
+$\beta(d,i) = a_i$. Además, $\beta$ puede definirse a partir de las funciones
+básicas usando únicamente composición y minimización regular.
+\end{lem}
+
+Piénsese en $d$ como una codificación de la secuencia $\tuple{a_0, \dots,
+a_n}$ y en $\beta(d,i)$ como la función que devuelve el $i$-ésimo elemento. (Obsérvese
+que esta ``codificación'' \emph{no} utiliza la codificación por potencias de
+primos que ya conocemos). El lema es bastante modesto; no afirma que podamos
+concatenar secuencias o añadir elementos, ni siquiera que podamos
+\emph{computar}~$d$ a partir de $a_0$, \dots,~$a_n$ mediante funciones
+definibles por composición y minimización regular. Solo afirma que existe una
+función de ``decodificación'' tal que toda secuencia está ``codificada''.
+
+El uso de la notación $\beta$ se debe a G\"odel. Una vez más, la parte difícil
+de la demostración del lema es definir una~$\beta$ adecuada usando estos
+recursos aparentemente restringidos, es decir, solo composición y
+minimización; sin embargo, se nos permite utilizar la suma, la multiplicación
+y~$\Char{=}$. Hay varias maneras de demostrar este lema, pero una de las más
+elegantes sigue siendo el método original de G\"odel, que utilizaba un hecho de
+teoría de números llamado teorema de Sunzi (tradicionalmente, ``teorema chino
+del resto'').
+
+\begin{defn}
+Dos números naturales $a$ y $b$ son \emph{primos entre sí} si y solo si su
+máximo común divisor es~$1$; en otras palabras, no tienen ningún otro divisor
+en común.
+\end{defn}
+
+\begin{defn}
+Para un módulo positivo~$c$, los números naturales $a$ y $b$ son
+\emph{congruentes módulo~$c$},
+$a \equiv b \mod c$, si y solo si $c \mid (a-b)$, es decir, si $a$ y $b$
+tienen el mismo resto al dividirlos por~$c$.
+\end{defn}
+
+He aquí el teorema de Sunzi:
+\begin{thm}
+Supongamos que $x_0$, \dots,~$x_n$ son números positivos y primos entre sí
+dos a dos. Sean
+$y_0$, \dots,~$y_n$ números cualesquiera. Entonces existe un número $z$ tal que
+\begin{align*}
+z & \equiv y_0 \mod x_0 \\
+z & \equiv y_1 \mod x_1 \\
+& \vdots  \\
+z & \equiv y_n \mod x_n.
+\end{align*}
+\end{thm}
+
+Usaremos el teorema de Sunzi del modo siguiente: si $x_0$, \dots,~$x_n$ son
+mayores que $y_0$, \dots,~$y_n$, respectivamente, podemos tomar $z$ como
+código de la secuencia $\tuple{y_0, \dots,y_n}$. Para recuperar~$y_i$, solo
+debemos dividir $z$ por~$x_i$ y tomar el resto. Para usar esta codificación,
+necesitaremos encontrar valores adecuados de $x_0$, \dots,~$x_n$.
+
+Un par de observaciones nos ayudarán a ello. Dados $y_0$, \dots,~$y_n$, sean
+\begin{align*}
+j &= \max(n, y_0 + 1, \dots, y_n + 1), \\
+m &= \lcm(1,\dots,j),
+\end{align*}
+y sean
+\begin{align*}
+x_0 & = 1 + m \\
+x_1 & = 1 + 2 \cdot m \\
+x_2 & = 1 + 3 \cdot m \\
+& \vdots  \\
+x_n & = 1 + (n+1) \cdot m
+\end{align*}
+Entonces se cumplen dos cosas:
+\begin{enumerate}
+\item\ollabel{rel-prime} $x_0,\dots,x_n$ son primos entre sí dos a dos.
+\item\ollabel{less} Para cada $i$, $y_i < x_i$.
+\end{enumerate}
+Para ver que \olref{rel-prime} es verdadera, obsérvese que, si $p$ es un número
+primo, $i\ne k$, y $p \mid x_i$ y $p \mid x_k$, entonces $p \mid 1 + (i+1) m$ y
+$p \mid 1 + (k+1) m$. Pero entonces $p$ divide su diferencia,
+\[
+(1 + (i+1)m) - (1+ (k+1)m) = (i-k) m.
+\]
+Puesto que $p$ divide $1 + (i+1)m$, no puede dividir también $m$ (de lo
+contrario, la primera división dejaría un resto de~$1$). Por tanto, $p$ divide
+$i-k$, ya que $p$ divide $(i-k)m$. Pero $\left|i-k\right|$ es a lo sumo~$n$ y
+hemos elegido $j \geq n$, por lo que esto implica que $p \mid m$, de nuevo una
+contradicción. Por tanto, no existe ningún número primo que divida tanto $x_i$
+como $x_k$. La cláusula~\olref{less} es sencilla: tenemos $y_i < j \leq m <
+x_i$.
+
+Demostremos ahora el lema de la función $\beta$. Recuérdese que podemos usar
+$0$, sucesor, suma, multiplicación, $\Char{=}$, proyecciones y cualquier
+función definida a partir de ellas usando composición y minimización aplicada
+a funciones regulares. También podemos usar una relación si su función
+característica es definible de este modo. Como antes, podemos mostrar que estas
+relaciones están cerradas bajo combinaciones booleanas y cuantificación
+acotada; por ejemplo:
+\begin{align*}
+\fn{not}(x) & \defis \Char{=}(x,0)\\
+\bmin{x \leq z}{R(x,y)} & \defis \umin{x}{(R(x,y) \lor x = z)}\\
+\bexists{x \leq z}{R(x,y)} & \defiff R(\bmin{x \leq z}{R(x,y)}, y)
+\end{align*}
+Podemos mostrar entonces que todo lo siguiente también es definible sin
+recursión primitiva:
+\begin{enumerate}
+\item La función de emparejamiento, $J(x,y) = \frac{1}{2}[(x+y)(x+y+1)] + x$;
+% maybe explain more what is going on here, a bit confusing.
+\item las funciones de proyección
+\begin{align*}
+K(z) & = \bmin{x \leq z}{\bexists{y \leq z}{z = J(x,y)}},\\
+L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
+\end{align*}
+\item la relación menor que $x < y$;
+\item la relación de divisibilidad $x \mid y$;
+% \item $x \tsub y$
+% \item $\fn{Prime}(x)$
+% \item Assuming $p$ is prime, the relation ``$x$ is a power of $p$'':
+% \[
+% \bforall{y \leq x}{(y \mid x \lif y = 1 \lor y = x)}.
+% \]
+\item la función $\fn{rem}(x,y)$ que devuelve el resto de dividir $y$ por~$x$ cuando
+  $x>0$; para que sea total, fijamos $\fn{rem}(0,y)=0$.
+\end{enumerate}
+Definimos ahora
+\begin{align*}
+\beta^*(d_0,d_1,i) & = \fn{rem}(1+(i+1) d_1,d_0) \text{ y}\\
+\beta(d,i) & = \beta^*(K(d),L(d),i).
+\end{align*}
+Esta es la función que buscamos. Dados $a_0,\dots,a_n$ como antes, sea
+\[
+j = \max(n,a_0+1,\dots,a_n+1),
+\]
+y sea $d_1 = \lcm(1,\dots,j)$. Por \olref{rel-prime}, sabemos que
+$1+d_1$, $1+2 d_1$, \dots, $1+(n+1) d_1$ son primos entre sí dos a dos y, por~\olref{less}, que todos son mayores que $a_0,\dots,a_n$. Por el teorema de
+Sunzi, existe un valor~$d_0$ tal que, para cada~$i$,
+\[
+d_0 \equiv a_i \mod (1+(i+1)d_1)
+\]
+y, por tanto (puesto que $d_1$ es mayor que~$a_i$),
+\[
+a_i = \fn{rem}(1+(i+1)d_1,d_0).
+\]
+Sea $d = J(d_0,d_1)$. Entonces, para cada $i \le n$, tenemos
+\begin{align*}
+\beta(d,i) & =  \beta^*(d_0,d_1,i) \\
+& =  \fn{rem}(1+(i+1) d_1,d_0) \\
+& =  a_i
+\end{align*}
+que es lo que necesitábamos. Esto completa la demostración del lema de la
+función $\beta$.
+
+\begin{prob}
+  Muestre que las relaciones $x < y$, $x \mid y$ y la función~$\fn{rem}(x,y)$
+  pueden definirse sin recursión primitiva. Puede utilizar $0$, sucesor, suma,
+  multiplicación, $\Char{=}$, proyecciones, minimización acotada y
+  cuantificación acotada.
+\end{prob}
+
+\end{document}

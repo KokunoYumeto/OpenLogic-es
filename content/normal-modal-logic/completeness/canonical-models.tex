@@ -1,0 +1,20 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: canonical-models
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{cmd}
+
+\olsection{Modelos canónicos}
+
+El \emph{modelo canónico} para un sistema modal consistente~$\Sigma$ es un modelo específico~$\mModel{M^\Sigma}$ en el que todos los mundos son conjuntos $\Sigma$-consistentes completos. Su relación de accesibilidad~$R^\Sigma$ y su valuación $V^\Sigma$ se definen para garantizar que las !!{formula}s verdaderas en un mundo~$\Delta$ sean exactamente las !!{formula}s que pertenecen a~$\Delta$.
+
+\begin{defn} Sea $\Sigma$ una lógica modal normal consistente. El \emph{modelo canónico} para $\Sigma$ es $\mModel{M}^\Sigma = \tuple{W^\Sigma, R^\Sigma,
+    V^\Sigma}$, donde: \begin{enumerate} \item $W^\Sigma = \Setabs{ \Delta }{\Delta \text{
+      es completo y $\Sigma$-consistente} }$.   \item $R^\Sigma \Delta\Delta'$ se cumple si y solo si \iftag{prvBox}{$\Box^{-1}\Delta \subseteq
+      \Delta'$}{$\Diamond\Delta' \subseteq \Delta$}.   \item $V^\Sigma(p) = \Setabs{\Delta \in W^\Sigma}{p \in \Delta}$.   \end{enumerate} Por el lema de Lindenbaum, la consistencia de $\Sigma$ garantiza que $W^\Sigma$ no es vacío. En lo que sigue, las referencias al modelo canónico presuponen esta consistencia; si el sistema es inconsistente, no hay conjuntos consistentes que deban realizarse. \end{defn}
+
+
+\end{document}

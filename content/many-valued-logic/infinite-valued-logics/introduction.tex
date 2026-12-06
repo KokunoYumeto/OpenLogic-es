@@ -1,0 +1,37 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{inf}{int}
+
+\olsection{Introducción}
+
+El número de valores de verdad de una matriz no tiene por qué ser finito.
+Una elección natural para un conjunto de infinitos valores de verdad es el
+conjunto de los números racionales entre $0$ y~$1$,
+$V_\infty = [0,1] \cap \Rat$, es decir,
+\begin{align*}
+    V_\infty & = \Setabs{\frac{n}{m}}{n,m \in \Nat,\ m>0 \text{ y } n\le m}.
+\intertext{Al considerar este conjunto infinito de valores de verdad, suele
+ser útil considerar también, para $m \ge 2$, los subconjuntos}
+V_m & = \Setabs{\frac{n}{m-1}}{n \in \Nat \text{ y } n\le m-1}
+\intertext{Por ejemplo, $V_5$ es el conjunto con $5$ valores de verdad equidistantes,}
+V_5 & = \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}.
+\end{align*}
+En las lógicas basadas en estos conjuntos de valores de verdad, normalmente
+solo se designa $1$, es decir, $V^+ = \{1\}$. En otras palabras, hacemos que
+$1$ desempeñe el papel de la verdad (absoluta) y $0$ el de la falsedad
+absoluta, pero las !!{formula}s pueden tomar cualquier valor intermedio
+de~$V$.
+
+También se puede considerar el conjunto $V_{[0,1]} = [0,1]$ de todos los
+números \emph{reales} entre $0$ y~$1$, u otros subconjuntos infinitos de
+$[0,1]$. Las lógicas con este conjunto de valores de verdad suelen llamarse
+\emph{difusas}.
+
+
+\end{document}

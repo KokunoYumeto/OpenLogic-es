@@ -1,0 +1,120 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: non-standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{mar}{nst}
+\section{Modelos no estándar}
+
+\begin{explain}
+Llamamos estándar a !!a{structure} para $\Lang{L_A}$ si es isomorfa
+a~$\Struct{N}$. Si !!a{structure} no es isomorfa a~$\Struct{N}$, se
+denomina no estándar.
+\end{explain}
+
+\begin{defn}
+Una !!{structure}~$\Struct{M}$ para $\Lang{L_A}$ es \emph{no estándar} si no
+es isomorfa a~$\Struct{N}$. Los !!{element}s $x \in \Domain{M}$ que son
+iguales a $\Value{\num{n}}{M}$ para algún $n \in \Nat$ se denominan
+\emph{números estándar} (de $\Struct{M}$), y los que no lo son, \emph{números
+no estándar}.
+\end{defn}
+
+\begin{explain}
+Por \olref[stm]{prop:standard-domain}, toda !!{structure} estándar
+para~$\Lang{L_A}$ contiene únicamente !!{element}s estándar. En
+consecuencia, la existencia de un !!{element} no estándar garantiza que
+la !!{structure} es no estándar. Recíprocamente, por
+\olref[stm]{prop:thq-standard}, todo modelo no estándar de $\Th{Q}$
+debe contener al menos un elemento no estándar; esto no vale para
+!!{structure}s arbitrarias.
+\end{explain}
+
+\begin{prop}
+Si !!a{structure}~$\Struct{M}$ para $\Lang{L_A}$ contiene un número no
+estándar, $\Struct{M}$ es no estándar.
+\end{prop}
+
+\begin{proof}
+Supongamos lo contrario; es decir, supongamos que $\Struct{M}$ es estándar,
+pero contiene un número no estándar~$x$. Sea $g\colon \Nat \to \Domain{M}$
+un isomorfismo. Es fácil ver (por inducción sobre~$n$) que
+$g(\Value{\num{n}}{N}) = \Value{\num{n}}{M}$. En otras palabras, $g$ envía
+los números estándar de~$\Struct{N}$ a números estándar de~$\Struct{M}$.
+Si $\Struct{M}$ contiene un número no estándar, $g$ no puede ser
+!!{surjective}, en contra de la hipótesis.
+\end{proof}
+
+\begin{prob}
+Recuérdese que $\Th{Q}$ contiene los axiomas
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}
+\end{align*}
+Proporcione !!{structure}s~$\Struct{M_1}$, $\Struct{M_2}$, $\Struct{M_3}$
+tales que
+\begin{enumerate}
+\item $\Sat{M_1}{!Q_1}$, $\Sat{M_1}{!Q_2}$, $\Sat/{M_1}{!Q_3}$;
+\item $\Sat{M_2}{!Q_1}$, $\Sat/{M_2}{!Q_2}$, $\Sat{M_2}{!Q_3}$; y
+\item $\Sat/{M_3}{!Q_1}$, $\Sat{M_3}{!Q_2}$, $\Sat{M_3}{!Q_3}$;
+\end{enumerate}
+Naturalmente, solo hay que especificar~$\Assign{\Obj{0}}{M_i}$ y
+$\Assign{\prime}{M_i}$ para cada una.
+\end{prob}
+
+\begin{explain}
+Es bastante fácil especificar !!{structure}s no estándar para
+$\Lang{L_A}$. Por ejemplo, tómese la estructura con !!{domain}~$\Int$ e
+interprétense todos los símbolos no lógicos del modo habitual. Como los
+números negativos no son valores de $\num{n}$ para ningún~$n$, esta
+estructura es no estándar. Por supuesto, no será un \emph{modelo} de la
+aritmética en el sentido de que haga verdaderas las mismas oraciones
+que~$\Struct{N}$. Por ejemplo, $\lforall[x][\eq/[x'][\Obj{0}]]$ es falso.
+Sin embargo, podemos demostrar con bastante facilidad que existen modelos no
+estándar de la aritmética mediante el teorema de compacidad.
+\end{explain}
+
+\begin{prop}
+Sea $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ la teoría de~$\Struct{N}$.
+$\Th{TA}$ tiene un modelo !!{enumerable} no estándar.
+\end{prop}
+
+\begin{proof}
+Ampliemos $\Lang{L_A}$ con un nuevo !!{constant}~$c$ y consideremos el
+conjunto de !!{sentence}s
+\[
+\Gamma = \Th{TA} \cup \{\eq/[c][\num{0}], \eq/[c][\num{1}],
+\eq/[c][\num{2}], \dots\}
+\]
+Todo modelo~$\Struct{M^c}$ de~$\Gamma$ contendría !!a{element}~$x =
+\Assign{c}{M^c}$ que sería no estándar, puesto que $x \neq
+\Value{\num{n}}{M^c}$ para todo $n \in \Nat$. Además, evidentemente,
+$\Sat{M^c}{\Th{TA}}$, ya que $\Th{TA} \subseteq \Gamma$. Si convertimos
+$\Struct{M^c}$ en !!a{structure}~$\Struct{M}$ para $\Lang{L_A}$ simplemente
+olvidando~$c$, su dominio sigue conteniendo al elemento no estándar~$x$ y
+también~$\Sat{M}{\Th{TA}}$. Esto último está garantizado porque $c$ no
+aparece en~$\Th{TA}$. Por tanto, basta con mostrar que $\Gamma$ tiene un
+modelo: como su lenguaje es numerable, por el teorema de L\"owenheim--Skolem
+también tendrá un modelo !!{enumerable}.
+
+Utilizamos el teorema de compacidad para mostrar que~$\Gamma$ tiene un
+modelo. Si todo subconjunto finito de~$\Gamma$ es satisfacible, también lo
+es~$\Gamma$. Considérese un subconjunto finito cualquiera
+$\Gamma_0 \subseteq \Gamma$. $\Gamma_0$ incluye algunas !!{sentence}s
+de~$\Th{TA}$ y algunas de la forma~$\eq/[c][\num{n}]$, pero solo un número
+finito de ellas. Sea $k$ el mayor número tal que
+$\eq/[c][\num{k}] \in \Gamma_0$; si no hay ninguna oración de esa forma
+en $\Gamma_0$, tómese $k=0$. Definamos $\Struct{N_k}$
+ampliando~$\Struct{N}$ para incluir la interpretación~$\Assign{c}{N_k} = k+1$.
+$\Sat{N_k}{\Gamma_0}$: si $!A \in \Th{TA}$, entonces $\Sat{N_k}{!A}$, pues
+$\Struct{N_k}$ es exactamente como~$\Struct{N}$ en todos los aspectos salvo
+por~$c$, y $c$ no aparece en~$!A$. Y $\Sat{N_k}{\eq/[c][\num{n}]}$, puesto
+que $n \le k$ y $\Value{c}{N_k} = k+1$. Por tanto, todo subconjunto finito
+de~$\Gamma$ es satisfacible.
+\end{proof}
+
+\end{document}

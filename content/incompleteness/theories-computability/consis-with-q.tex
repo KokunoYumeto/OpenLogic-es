@@ -1,0 +1,64 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: consis-with-q
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{con}
+
+\olsection{Las teorías consistentes con $\Th{Q}$ son indecidibles}
+
+El teorema siguiente afirma no solo que $\Th{Q}$ es indecidible, sino que, de
+hecho, toda teoría que no esté en desacuerdo con $\Th{Q}$ es indecidible.
+
+\begin{thm}
+Sea $\Th{T}$ cualquier teoría en el lenguaje de la aritmética que sea
+consistente con $\Th{Q}$ (es decir, $\Th{T} \cup \Th{Q}$ es consistente).
+Entonces $\Th{T}$ es indecidible.
+\end{thm}
+
+\begin{proof}
+Recuérdese que $\Th{Q}$ tiene un conjunto finito de axiomas, $!Q_1$, \dots,
+$!Q_8$. Podemos incluso sustituirlos por un solo axioma, $!E = !Q_1 \land
+\dots \land !Q_8$.
+
+Supongamos que $\Th{T}$ es una teoría decidible consistente con~$\Th{Q}$. Sea
+\[
+C = \Setabs{!A}{\Th{T} \Proves !E \lif !A}.
+\]
+Aquí $!A$ recorre las oraciones del lenguaje. El conjunto $C$ es computable: se rechazan los números que no codifican oraciones y, para una oración $!A$, se decide si $!E \lif !A$ pertenece a la teoría decidible $\Th{T}$. Mostramos que $C$ sería una separación computable de $\Th{Q}$ y
+$\Th{\bar Q}$, una contradicción. Primero, si $!A$ pertenece a $\Th{Q}$,
+entonces $!A$ es demostrable a partir de los axiomas de $\Th{Q}$; por el
+teorema de deducción, existe !!a{derivation} de $!E \lif !A$ en lógica de
+primer orden. Por tanto, $!A$ pertenece a~$C$.
+
+Por otra parte, si $!A$ pertenece a $\Th{\bar Q}$, entonces existe una
+demostración de $!E \lif \lnot !A$ en lógica de primer orden. Si $\Th{T}$
+también demuestra $!E \lif !A$, entonces $\Th{T}$ demuestra $\lnot !E$, en
+cuyo caso $\Th{T} \cup \Th{Q}$ es inconsistente. Pero suponemos que
+$\Th{T} \cup \Th{Q}$ es consistente, por lo que $\Th{T}$ no demuestra
+$!E \lif !A$ y, por tanto, $!A$ no pertenece a~$C$.
+
+Hemos mostrado que, si $!A$ pertenece a $\Th{Q}$, entonces pertenece a $C$, y,
+si $!A$ pertenece a $\Th{\bar Q}$, entonces pertenece a $\Complement{C}$. Por
+tanto, $C$ es una separación computable, que es la contradicción que
+buscábamos.
+\end{proof}
+
+Este teorema es muy potente. Por ejemplo, implica:
+
+\begin{cor}
+  La lógica de primer orden para el lenguaje de la aritmética (es decir, el
+  conjunto de oraciones $\Setabs{!A}{\text{$!A$ es demostrable en la lógica de primer orden}}$)
+  es indecidible.
+\end{cor}
+
+\begin{proof}
+El conjunto de oraciones demostrables en lógica de primer orden es el conjunto de consecuencias oracionales de $\emptyset$,
+que es consistente con~$\Th{Q}$.
+\end{proof}
+
+\end{document}

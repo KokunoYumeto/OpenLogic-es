@@ -1,0 +1,37 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: propositional-rules
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{prl}} {\olfileid[es]{pl}{ntd}{prl}}
+
+\olsection{Reglas proposicionales}
+
+
+\subsection{Reglas para $\land$}
+
+\begin{defish} \AxiomC{$!A$} \AxiomC{$!B$} \RightLabel{\Intro{\land}} \BinaryInfC{$!A \land !B$} \DisplayProof \hfill \begin{tabular}{r} \AxiomC{$!A \land !B$} \RightLabel{\Elim{\land}} \UnaryInfC{$!A$} \DisplayProof \\[3ex] \AxiomC{$!A \land !B$} \RightLabel{\Elim{\land}} \UnaryInfC{$!B$} \DisplayProof \end{tabular} \end{defish}
+
+\subsection{Reglas para $\lor$}
+
+\begin{defish} \begin{tabular}{r} \AxiomC{$!A$} \RightLabel{\Intro{\lor}} \UnaryInfC{$!A \lor !B$} \DisplayProof \\[3ex] \AxiomC{$!B$} \RightLabel{\Intro{\lor}} \UnaryInfC{$!A \lor !B$} \DisplayProof \end{tabular} \hfill \AxiomC{$!A \lor !B$} \AxiomC{$\Discharge{!A}{n}$} \DeduceC{$!C$} \AxiomC{$\Discharge{!B}{n}$} \DeduceC{$!C$} \DischargeRule{\Elim{\lor}}{n} \TrinaryInfC{$!C$} \DisplayProof \end{defish}
+
+\subsection{Reglas para $\lif$}
+
+\begin{defish} \AxiomC{$\Discharge{!A}{n}$} \DeduceC{$!B$} \DischargeRule{\Intro{\lif}}{n} \UnaryInfC{$!A \lif !B$} \DisplayProof \hfill \AxiomC{$!A \lif !B$} \AxiomC{$!A$} \RightLabel{\Elim{\lif}} \BinaryInfC{$!B$} \DisplayProof \end{defish}
+
+\subsection{Reglas para $\lnot$}
+
+\begin{defish} \AxiomC{$\Discharge{!A}{n}$} \noLine \DeduceC{$\lfalse$} \DischargeRule{\Intro{\lnot}}{n} \UnaryInfC{$\lnot !A$} \DisplayProof \hfill \AxiomC{$\lnot !A$} \AxiomC{$!A$} \RightLabel{\Elim{\lnot}} \BinaryInfC{$\lfalse$} \DisplayProof \end{defish}
+
+\subsection{Reglas para $\lfalse$}
+
+\begin{defish} \AxiomC{$\lfalse$} \RightLabel{\FalseInt} \UnaryInfC{$!A$} \DisplayProof \hfill \AxiomC{$\Discharge{\lnot !A}{n}$} \DeduceC{$\lfalse$} \DischargeRule{\FalseCl}{n} \UnaryInfC{$!A$} \DisplayProof \end{defish}
+
+Tenga en cuenta que $\Intro{\lnot}$ y $\FalseCl$ son muy similares: la diferencia es que $\Intro{\lnot}$ deriva una !!{sentence}~$\lnot !A$ negada, pero $\FalseCl$ una !!{sentence}~$!A$ positiva.
+
+Siempre que una regla indica que se puede descargar algún supuesto, lo consideramos un permiso, pero no un requisito. Por ejemplo, en la regla $\Intro{\lif}$, podemos descargar cualquier número de supuestos de la forma~$!A$ en la !!{derivation} de la premisa~$!B$, incluido cero.
+
+\end{document}

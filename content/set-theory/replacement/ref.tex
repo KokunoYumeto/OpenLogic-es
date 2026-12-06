@@ -1,0 +1,43 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{replacement}{ref}
+\olsection{Reemplazo y reflexión}
+
+Nuestro último intento de justificar el reemplazo, mediante \stagesinex,
+comienza con un resultado profundo y bello:\footnote{Recordatorio: todas las fórmulas pueden tener parámetros (a menos que se indique explícitamente lo contrario).}
+%In this, I will use overlining, such as $x_1, \ldots, x_n$, to
+%abbreviate ``$x_1, \ldots, x_n$'': 
+\begin{thm}[Esquema de reflexión]\ollabel{reflectionschema}
+Para toda fórmula $\phi$:
+\[
+\forall \alpha \exists \beta > \alpha (\forall x_1 \ldots, x_n \in
+V_\beta)(\phi(x_1, \ldots, x_n) \liff \phi^{V_\beta}(x_1, \ldots, x_n))
+\]
+\end{thm}
+\noindent 
+Como en \olref[sth][replacement][strength]{formularelativization},
+$\phi^{V_\beta}$ es el resultado de restringir cada cuantificador de $\phi$ al
+conjunto~$V_\beta$. Así, intuitivamente, el principio de reflexión dice lo siguiente: si
+$\phi$ es verdadera en toda la jerarquía, entonces $\phi$ es verdadera en una
+cantidad arbitraria de \emph{segmentos iniciales} de la jerarquía.
+
+\citet{Montague1961} y \citet{Levy1960} mostraron que (las formulaciones
+adecuadas de) reemplazo y reflexión son equivalentes, módulo~$\Z$, de modo que
+añadir cualquiera de los dos da~$\ZF$. (Demostramos estos resultados en
+\olref[sth][replacement][refproofs]{sec}.) Dada esta equivalencia, cabría
+esperar justificar la reflexión y el reemplazo mediante \stagesinex{} del modo
+siguiente: dada \stagesinex, la jerarquía debería ser muy, muy alta; tan alta,
+de hecho, que nada de lo que podamos decir sobre ella bastaría para acotar su
+altura. Esto puede entenderse como la idea de que, si cualquier oración~$\phi$
+es verdadera en toda la jerarquía, entonces es verdadera en una cantidad
+arbitraria de segmentos iniciales de la jerarquía. Y eso es precisamente
+la reflexión.
+
+De nuevo, este parece un intento realmente prometedor de proporcionar una
+justificación intrínseca del reemplazo. Pero hay demasiado que decir al respecto
+en este lugar. Ahora debe decidir por sí mismo si tiene éxito.\footnote{Aunque quizá desee continuar leyendo \citet[95--100]{Incurvati2020}.}
+
+\end{document}
+

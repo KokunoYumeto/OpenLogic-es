@@ -1,0 +1,21 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: soundness
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{snd}
+
+\olsection{Corrección}
+
+Un sistema de !!{derivation} se llama correcto si todo lo que se puede !!{derive} es válido. Al considerar sistemas modales, es decir, !!{derivation}s en las que, además de \Ax{K}, podemos usar instancias de algunas !!{formula}s $!A_1$, \dots,~$!A_n$, queremos que toda fórmula que sea !!{derivable} sea verdadera en cualquier modelo en el que todas las instancias de $!A_1$, \dots, $!A_n$ sean verdaderas.  
+
+\begin{thm}[Teorema de corrección]\ollabel{thm:soundness} Si cada instancia de $!A_1$, \dots, $!A_n$ es válida en las clases de modelos $\mClass{C}_1$, \dots, $\mClass{C}_n$, respectivamente, entonces $\Log{K}!A_1\dots !A_n
+  \Proves !B$ implica que $!B$ es válida en la clase de modelos $\mClass{C}_1 \cap \dots \cap \mClass{C}_n$. \end{thm}
+
+\begin{proof} Por inducción sobre la longitud de las demostraciones. Para abreviar, escribamos $\mClass{C} =
+  \mClass{C}_1 \cap \dots \cap \mClass{C}_n$.   \begin{enumerate} \item Base de inducción: si $!B$ tiene una demostración de longitud~$1$, entonces es una instancia tautológica o una instancia de~\Ax{K},\iftag{prvDiamond}{ o de~\Dual{},}{} o una instancia de uno de $!A_1$, \dots,~$!A_n$. En el primer caso, $!B$ es válida en $\mClass{C}$, ya que las instancias tautológicas son válidas en \emph{cualquier} clase de modelos, por \olref[syn][tau]{prop:valid-taut}. De manera similar en el segundo caso, por \olref[syn][sch]{prop:Kvalid}\iftag{prvDiamond}{ y \olref[syn][sch]{prop:Dual-valid}}{}. Finalmente en el tercer caso, como $!B$ es válida en $\mClass{C}_i$ y $\mClass{C} \subseteq
+    \mClass{C}_i$, también tenemos que $!B$ es válida en $\mClass{C}$, por \olref[syn][val]{prop:subset-class}.   \item Paso inductivo: Supongamos que $!B$ tiene una demostración de longitud $k>1$. Si $!B$ es una instancia tautológica, una instancia de~\Ax{K}\iftag{prvDiamond}{ o de~\Dual{}}{}, o una instancia de alguna de $!A_1$, \dots, $!A_n$, procedemos como en el paso anterior. Supongamos entonces que $!B$ se obtiene mediante \MP{} de !!{formula}s $!C \lif !B$ y $!C$ anteriores. Entonces $!C \lif !B$ y $!C$ tienen demostraciones de longitud $<k$, y por hipótesis de inducción son válidas en~$\mClass{C}$. Por \olref[syn][sch]{prop:soundMP}, $!B$ también es válida en $\mClass{C}$. Finalmente, supongamos que $!B$ se obtiene mediante \Nec{} de $!C$ (de modo que $!B = \Box!C$). Por hipótesis de inducción, $!C$ es válida en $\mClass{C}$, y, por el mismo argumento que en \olref[syn][val]{prop:Nec-rule}, también lo es~$!B$.   \end{enumerate} \end{proof}
+
+\end{document}

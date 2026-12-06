@@ -1,0 +1,66 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{tab}{int}
+
+\olsection{Introducción}
+
+Los !!{tableau}s son ciertos árboles (ramificados hacia abajo) de
+!!{signed
+  formula}s, es decir, pares formados por un signo de valor de
+verdad ($\True$ o $\False$) y !!a{sentence}
+\[
+\sFmla{\True}{!A} \text{ o } \sFmla{\False}{!A}.
+\]
+!!^a{tableau} comienza con cierto número de \emph{supuestos}. Cada
+!!{signed formula} posterior se genera aplicando una de las reglas de
+inferencia. Algunas reglas de inferencia agregan una o más !!{signed formula}s al extremo de una rama del árbol; otras agregan dos extremos
+nuevos, con lo que se obtienen dos ramas. Las reglas producen !!{signed formula}s cuya !!{formula} es menos compleja que la de la !!{signed formula} a la que se aplicó la regla. Cuando una rama contiene tanto
+$\sFmla{\True}{!A}$ como $\sFmla{\False}{!A}$, decimos que la rama está
+\emph{cerrada}. Si todas las ramas de !!a{tableau} están cerradas, el
+!!{tableau} entero está cerrado. Un !!{tableau} cerrado constituye
+!!a{derivation} que muestra que el conjunto de !!{signed formula}s con el
+que se inició el !!{tableau} es insatisfacible. Esto permite definir una
+relación $\Proves$: $\Gamma \Proves !A$ si y solo si existe algún conjunto
+finito~$\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ tal que haya un
+!!{tableau} cerrado para los supuestos
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+Para la lógica intuicionista, debemos ampliar la noción de !!{signed formula}
+y ajustar las reglas de las conectivas. Además de un signo ($\True$ o
+$\False$), las !!{formula}s de los !!{tableau}s intuicionistas también
+llevan \emph{prefijos}~$\sigma$. Los prefijos son secuencias no vacías de
+enteros positivos, es decir, $\sigma \in (\PosInt)^* \setminus
+\{\emptyseq\}$. Escribimos estos prefijos sin el $\tuple{\ }$ que los
+rodearía y separamos sus !!{element}s individuales mediante puntos~$.$ en
+lugar de comas~$,$. Si $\sigma$ es un prefijo, entonces $\sigma.n$ es
+$\sigma \concat \tuple{n}$; por ejemplo, si $\sigma = 1.2.1$, entonces
+$\sigma.3$ es $1.2.1.3$. Así, por ejemplo,
+\[
+\sFmla{\True}{!A \lif (!B \lif !C)}[1.2]
+\]
+es una \emph{!!{signed formula} con prefijo} (o, para abreviar, simplemente
+una \emph{!!{formula} con prefijo}).
+
+Intuitivamente, el prefijo nombra un mundo de un modelo que podría satisfacer
+las !!{formula}s de una rama de !!a{tableau}; si $\sigma$ nombra un mundo,
+entonces $\sigma.n$ nombra un mundo accesible desde (el mundo nombrado
+por)~$\sigma$.
+
+En los modelos intuicionistas, la relación de accesibilidad es reflexiva y
+transitiva. En términos de prefijos, esto significa que $\sigma$ es accesible
+desde el propio $\sigma$ y que también lo es cualquier prefijo que
+extienda~$\sigma$,
+es decir, cualquier prefijo de la forma $\sigma.n_1.\cdots.n_k$.
+Introduzcamos la notación $\sigma.*$ para indicar el propio $\sigma$ y
+cualquier extensión suya. En otras palabras, los prefijos $\sigma.*$ son
+exactamente los prefijos accesibles desde~$\sigma$.
+
+\end{document}

@@ -1,0 +1,60 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: total
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{tot}
+\olsection{La totalidad es indecidible}
+
+Consideremos un ejemplo más del uso del teorema $s$-$m$-$n$ para demostrar
+que algo no es computable. Sea $\fn{Tot}$ el conjunto de índices de
+funciones computables totales, es decir,
+\[
+\fn{Tot} = \Setabs{x}{\text{para todo $y$, $\cfind{x}(y)\fdefined$}}.
+\]
+
+\begin{prop}
+\ollabel{prop:total}
+$\fn{Tot}$ no es computable.
+\end{prop}
+
+\begin{proof}
+Para ver que $\fn{Tot}$ no es computable, basta demostrar que $K$ es
+reducible a él. Defínase $h(x,y)$ mediante
+\[
+h(x,y) \simeq
+\begin{cases}
+0 & \text{si $x \in K$} \\
+\fundefined & \text{en caso contrario}
+\end{cases}
+\]
+Obsérvese que $h(x,y)$ no depende en absoluto de $y$. No debería ser
+difícil ver que $h$~es computable parcial: para la entrada $x, y$,
+computamos~$h$ simulando primero la función~$\cfind{x}$ para la entrada~$x$;
+si esta computación se detiene, $h(x,y)$ devuelve $0$ y se detiene. Por tanto,
+$h(x,y)$ no es más que $\Zero(\umin{s}{T(x,x,s)})$, donde $\Zero$ es la
+función constante cero.
+
+Por el teorema $s$-$m$-$n$, existe una función recursiva
+primitiva~$k(x)$ tal que, para todos $x$ e~$y$,
+\[
+\cfind{k(x)}(y) =
+\begin{cases}
+0 & \text{si $x \in K$} \\
+\fundefined & \text{en caso contrario}
+\end{cases}
+\]
+Así, $\cfind{k(x)}$ es total si $x \in K$, y no está definida para ningún argumento en caso
+contrario. Por tanto, $k$ es una reducción de $K$ a~$\fn{Tot}$.
+\end{proof}
+
+\begin{digress}
+Resulta que $\fn{Tot}$ ni siquiera es computablemente enumerable: su
+complejidad se encuentra más arriba en la «jerarquía aritmética». Pero no
+nos ocuparemos aquí de este resultado más fuerte.
+\end{digress}
+
+\end{document}

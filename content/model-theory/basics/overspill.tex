@@ -1,0 +1,43 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: overspill
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{ove}
+\olsection{Desbordamiento}
+
+\begin{thm}
+\ollabel{overspill} Si un conjunto $\Gamma$ de oraciones tiene modelos
+finitos arbitrariamente grandes, entonces tiene un modelo infinito.
+\end{thm}
+
+\begin{proof}
+Ampliemos el lenguaje de $\Gamma$ añadiendo una cantidad numerable de
+símbolos de constante nuevos $c_0$, $c_1$, \dots y consideremos el conjunto $\Gamma
+\cup \{c_i \neq c_j : i \neq j\}$. Decir que $\Gamma$ tiene modelos finitos
+arbitrariamente grandes significa que para cada $m >0$ existe $n\ge m$ tal
+que $\Gamma$ tiene un modelo de cardinalidad~$n$. Esto implica que $\Gamma
+\cup \{c_i \neq c_j : i \neq j\}$ es finitamente satisfacible. Por
+compacidad, $\Gamma \cup \{c_i \neq c_j : i \neq j\}$ tiene un modelo
+$\Struct M$ cuyo dominio debe ser infinito, pues satisface todas las
+desigualdades $c_i \neq c_j$.
+\end{proof}
+
+\begin{prop}
+\ollabel{inf-not-fo}
+No existe ninguna oración $!A$ de ningún lenguaje de primer orden que sea
+verdadera en !!a{structure}~$\Struct M$ si y solo si el dominio $\Domain{M}$
+de la !!{structure} es infinito.
+\end{prop}
+
+\begin{proof}
+Si existiera tal $!A$, su negación $\lnot !A$ sería verdadera en todas y
+solo las !!{structure}s finitas y, por tanto, tendría modelos finitos
+arbitrariamente grandes, pero carecería de un modelo infinito, en
+contradicción con \olref{overspill}.
+\end{proof}
+
+\end{document}

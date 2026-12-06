@@ -1,0 +1,598 @@
+% Parte: teoría de la demostración
+% Capítulo: eliminación del corte
+% Sección: interpolación
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{cut}{itp}[es]
+
+\olsection{El lema de Maehara y el teorema de interpolación de Craig}
+
+El teorema de interpolación, debido a William Craig, afirma que si $!A
+\Entails !B$, entonces existe !!a{sentence}~$!C$ (el \emph{interpolante})
+tal que $!A \Entails !C$ y $!C \Entails !B$. Es importante que el
+interpolante~$!C$ pueda elegirse de manera que todos los !!{constant}s y
+!!{predicate}s que aparecen en~$!C$ aparezcan tanto en~$!A$ como en~$!B$. (Suponemos
+que no intervienen !!{function}s.) Sin esta restricción,
+$!A$~y $!B$ podrían servir trivialmente de interpolantes.
+
+El teorema de interpolación vale para la lógica clásica de primer orden y
+ha sido llamado la «última propiedad importante de la lógica de primer orden»
+en ser descubierta. Tiene aplicaciones importantes en la teoría de modelos y
+el razonamiento automatizado. Su motivación y aplicación originales estaban en
+la filosofía de la ciencia, pues puede usarse para estudiar los
+primitivos mediante los cuales una teoría puede o no axiomatizarse. También
+implica el teorema de definibilidad de Beth, según el cual, si una teoría puede
+definir implícitamente un concepto, puede definirlo explícitamente.
+
+Como muchos resultados de la lógica matemática, el teorema de interpolación puede
+demostrarse tanto mediante métodos de la teoría de modelos como mediante los de la teoría de la
+demostración. La ventaja de los métodos teórico-demostrativos es que no solo
+muestran la existencia de un interpolante, sino que proporcionan un algoritmo
+que calcula el interpolante a partir de !!a{proof} de que $!A \Entails !B$,
+por ejemplo, !!a{proof} en~\Log{G3c} de $!A \Sequent !B$.
+
+Sea $\Lang L(!A)$ el conjunto de !!{constant}s y !!{predicate}s
+de~$!A$, y $\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
+\Gamma}$. En toda esta sección suponemos que tratamos con
+!!{formula}s sin !!{function}s.
+
+\begin{thm}[Teorema de interpolación de Craig]\ollabel{thm:interpolation}
+Sean $\Lang L(!A)$ y $\Lang L(!B)$ los !!{language}s de~$!A$ y~$!B$,
+respectivamente. Si $\Log{G3c} \Proves !A \Sequent !B$, entonces existe
+!!a{formula}~$!C$ en el !!{language}~$\Lang L(!C) \subseteq \Lang
+L(!A) \cap \Lang L(!B)$ tal que $\Log{G3c} \Proves !A \Sequent !C$
+y $\Log{G3c} \Proves !C \Sequent !B$.
+\end{thm}
+
+Demostramos una generalización del teorema de interpolación para aprovechar
+la estructura de las !!{proof}s en~\Log{G3c}. Para ello, imaginemos que el
+antecedente y el sucedente de cada secuente se separan en dos partes.
+Escribimos $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+\maeh{\Delta_1}{\Delta_2}$ para indicar que $\Gamma_1$ y $\Delta_1$
+pertenecen a la primera parte y $\Gamma_2$ y $\Delta_2$ a la segunda
+parte. El teorema de interpolación se sigue entonces de inmediato del
+lema siguiente.
+
+\begin{lem}[Lema de Maehara]\ollabel{lem:maehara} Si $\Log{G3c}
+\Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\Delta_1}{\Delta_2}$,
+entonces existe !!a{formula}~$!C$ en el !!{language}~$\Lang L(!C)
+\subseteq \Lang L(\Gamma_1,
+\Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$ tal que $\Log{G3c}
+\Proves \Gamma_1 \Sequent \Delta_1, !C$ y $\Log{G3c} \Proves !C,
+\Gamma_2 \Sequent \Delta_2$.
+\end{lem}
+
+\begin{proof}
+  Supongamos que $\pi \Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$. Demostramos la afirmación por inducción sobre
+  $n=\pheight{\pi}$.
+
+  Si $n=0$, entonces $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ es un axioma. Si es un axioma de identidad, alguna
+  !!{formula} atómica~$!A$ aparece tanto en $\Gamma_1, \Gamma_2$ como en $\Delta_1,
+  \Delta_2$. Hay cuatro casos, según si $!A$~pertenece a
+  la primera o a la segunda parte a la izquierda, y si pertenece a
+  la primera o a la segunda parte a la derecha.
+  \begin{enumerate}
+    \item $!A \in \Gamma_1$ y $!A \in \Delta_1$. Buscamos un~$!C$ tal
+    que tanto $\Gamma_1 \Sequent \Delta_1, !C$ como $!C, \Gamma_2
+    \Sequent \Delta_2$ sean demostrables. El primero ya es un axioma
+    independientemente de cómo elijamos~$!C$, pues $!A$ aparece tanto a la izquierda
+    como a la derecha. Una opción que garantiza que $!C, \Gamma_2
+    \Sequent \Delta_2$ sea !!{provable} es tomar $!C \ident \lfalse$.
+    \item $!A \in \Gamma_1$ y $!A \in \Delta_2$. Entonces $\Gamma_1
+    \Sequent \Delta_1, !A$ y $!A, \Gamma_2 \Sequent \Delta_2$ son
+    ambos axiomas, por lo que podemos elegir $!C \ident !A$.
+    \item $!A \in \Gamma_2$ y $!A \in \Delta_1$. Entonces $!A, \Gamma_1
+    \Sequent \Delta_1$ y $\Gamma_2 \Sequent \Delta_2, !A$ serían 
+    axiomas, pero tienen~$!A$ en los lados equivocados. Por tanto, $!A$ no es el
+    interpolante. Sin embargo, usando $\RightR{\lnot}$ y $\LeftR{\lnot}$
+    podemos !!{prove} $\Gamma_1
+    \Sequent \Delta_1, \lnot!A$ y $\lnot !A, \Gamma_2 \Sequent
+    \Delta_2$.
+    \item $!A \in \Gamma_2$ y $!A \in \Delta_2$. Ejercicio.
+  \end{enumerate}
+  Los casos en que $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ es un axioma porque $\lfalse \in
+  \Gamma_1$ o $\lfalse \in \Gamma_2$ se dejan como ejercicios.
+
+  Si $n>0$, $\pi$ termina en una inferencia lógica. Debemos distinguir
+  casos según qué regla se haya usado y a qué parte
+  pertenezca la fórmula principal. En cada caso podemos usar la hipótesis de
+  inducción de que el lema vale para todas las !!{proof}s~$\pi_1$ con
+  $\pheight{\pi_1} < n$, cualquiera que sea el modo en que el secuente final de~$\pi_1$ se haya
+  dividido en dos partes. Consideremos algunos casos concretos.
+  \begin{enumerate}
+    \item $\pi$ termina en $\RightR{\lnot}$ con fórmula principal~$\lnot
+    !A$. Tenemos dos casos: según si $\lnot !A$ pertenece a
+    la primera o a la segunda parte, $\pi$ termina respectivamente en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lnot !A}{\Delta_2}$
+    \DisplayProof
+    \]
+    o
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lnot !A}$
+    \DisplayProof
+    \]
+    Obsérvese que, si la !!{formula} principal~$\lnot !A$ pertenece a la
+    primera parte, también hemos asignado la !!{formula} activa~$!A$ a la
+    primera parte de la premisa. Esta es una elección que podemos hacer. La
+    hipótesis de inducción también se aplicaría si asignáramos la fórmula activa
+    a la otra parte, pero entonces el argumento que sigue no daría
+    directamente el interpolante requerido (ejercicio: inténtelo).
+
+    Consideremos primero la primera situación, en la que $\lnot !A$~pertenece
+    a la primera parte. Por la hipótesis de inducción, existe un
+    interpolante del secuente final de~$\pi_1$, es decir, !!a{formula}~$!C_1$
+    tal que
+    \begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{y} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{son demostrables. Lo que necesitamos es !!a{formula}~$!C$ tal que
+    los dos secuentes siguientes sean demostrables:}
+    \Gamma_1 & \Sequent \Delta_1, \lnot !A, !C &&\text{y} &
+    !C, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    Claramente, basta tomar $!C \ident !C_1$: la hipótesis de inducción
+    ya nos dijo que el secuente de la derecha es !!{provable}, y
+    el secuente de la izquierda se sigue del secuente obtenido de la
+    hipótesis de inducción mediante~$\RightR{\lnot}$. La hipótesis de inducción
+    también nos dice que $\Lang L(!C_1) \subseteq \Lang L(!A, \Gamma_1,
+    \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$. Como $\Lang L(\lnot
+    !A) = \Lang L(!A)$ y $\Lang L(!C) = \Lang L(!C_1)$, tenemos que
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lnot !A) \cap \Lang
+    L(\Gamma_2, \Delta_2)$.
+
+    En la segunda situación, el panorama es ligeramente distinto
+    porque $\lnot !A$~pertenece a la segunda parte. Asignamos también la
+    !!{formula} activa de la premisa a la segunda parte y
+    aplicamos la hipótesis de inducción a
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{y} &
+    !C_1, !A, \Gamma_2 & \Sequent \Delta_2
+    \intertext{que son demostrables. Si volvemos a aplicar la regla \RightR{\lnot} al segundo de estos secuentes, obtenemos !!{proof}s de}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{y} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, \lnot !A
+    \end{align*}
+    Estos vuelven a ser exactamente los secuentes que queremos que sean demostrables si
+    $!C_1$ es un interpolante; volvemos a tomar $!C \ident !C_1$. Como antes, $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2,
+    \Delta_2, \lnot !A)$.
+    \item $\pi$ termina en $\RightR{\lif}$ con !!{formula} principal~$!A
+    \lif !B$. De nuevo hay dos casos, según si $!A \lif
+    !B$ pertenece a la primera o a la segunda parte. La !!{proof}~$\pi$ termina
+    respectivamente en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !B}{\Delta_2}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A \lif !B}{\Delta_2}$
+    \DisplayProof
+    \]
+    o
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !B}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A \lif !B}$
+    \DisplayProof
+    \]
+    De nuevo hemos asignado las !!{formula}s activas a la misma parte de
+    la premisa que la !!{formula} principal de la conclusión. En la
+    primera situación, aplicamos la hipótesis de inducción y obtenemos
+    !!{proof}s de
+    \begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !B, !C_1 &&\text{y} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{El secuente de la izquierda es una premisa adecuada para \RightR{\lif}. Por tanto, tenemos los siguientes secuentes demostrables:}
+    \Gamma_1 & \Sequent \Delta_1, !A \lif !B, !C_1 &&\text{y} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    Esto significa que $!C_1$ también es un interpolante del secuente final
+    de~$\pi$, y una vez más podemos tomar $!C \ident !C_1$.
+    
+    La otra situación se trata del mismo modo.
+    \item $\pi$ termina en $\LeftR{\lif}$ con !!{formula} principal~$!A
+    \lif !B$. Si $!A \lif !B$ pertenece a la primera parte, la !!{proof}~$\pi$ termina
+    en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A}{\Delta_2}$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \DisplayProof
+    \]
+    La hipótesis de inducción nos da ahora cuatro secuentes demostrables,
+    dos para el interpolante $!C_1$ de la premisa izquierda y dos para el
+    interpolante $!C_2$ de la segunda premisa:
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !A, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2 && \text{(2)}\\
+    !B, \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    Los secuentes (1) y (3) pueden servir como premisas de~\LeftR{\lif} si
+    aplicamos debilitamiento y añadimos $!C_2$ a la derecha de~(1) y $!C_1$ a
+    la derecha de~(3):
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !A, !C_1, !C_2$
+    \AxiomC{}
+    \Deduce$!B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \DisplayProof
+    \]
+    Al aplicar $\RightR{\lor}$ obtenemos el secuente
+    \[
+    !A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1 \lor !C_2
+    \]
+    Esto sugiere que $!C_1 \lor !C_2$ podría ser nuestro interpolante en
+    este caso. Y, en efecto, podemos !!{prove} el otro secuente requerido
+    a partir de los secuentes restantes (2) y~(4):
+    \[
+    \AxiomC{}
+    \Deduce$!C_1, \Gamma_2 \fCenter \Delta_2$
+    \AxiomC{}
+    \Deduce$!C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lor}}
+    \BinaryInf$!C_1 \lor !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    Queda verificar que $!C_1 \lor !C_2$ está en el lenguaje
+    correcto. La hipótesis de inducción nos da que 
+    \begin{align*}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A) \cap \Lang L(\Gamma_2, \Delta_2) &\text{y}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(!B, \Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{Como}
+    \Lang L(!A) & \subseteq \Lang L(!A \lif !B) &\text{y}\\
+    \Lang L(!B) & \subseteq \Lang L(!A \lif !B)
+    \intertext{tenemos a la vez}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2) &\text{y}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{y, por consiguiente, $\Lang L (!C_1 \lor !C_2) = {}$}
+    \Lang L(!C_1) \cup \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2),
+    \end{align*}
+    que es lo requerido.
+
+    En el caso en que $!A \lif !B$ pertenece a la segunda parte, la
+    situación es distinta, pero se trata de manera similar. La
+    hipótesis de inducción vuelve a darnos cuatro secuentes demostrables:
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, !A && \text{(2)}\\
+    \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, !B, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    Ahora los secuentes (2) y (4)---junto con algunas !!{formula}s añadidas por debilitamiento---sirven como premisas de~\LeftR{\lif}:
+    \[
+    \AxiomC{}
+    \Deduce$!C_1, !C_2, \Gamma_2 \fCenter \Delta_2, !A$
+    \AxiomC{}
+    \Deduce$!B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    De nuevo queremos convertir esto en un secuente que tenga una única
+    !!{formula} construida a partir de $!C_1$ y $!C_2$, pero esta vez la necesitamos
+    en el antecedente (pues ahora tratamos con la segunda parte).
+    Aplicar $\LeftR{\land}$ lo consigue; debemos tomar $!C \ident
+    (!C_1 \land !C_2)$ como interpolante. Afortunadamente, podemos usar
+    los secuentes restantes (1) y (3) para !!{prove} el secuente correspondiente
+    de la otra parte:
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_1$
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_2$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1 \fCenter \Delta_1, !C_1 \land !C_2$
+    \DisplayProof
+    \]
+    Como antes, tenemos $\Lang L(!C_1 \land !C_2) \subseteq \Lang
+    L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2, !A \lif
+    !B)$.
+
+    \item $\pi$ termina en $\RightR{\lforall}$ con !!{formula} principal~$\lforall[x][!A(x)]$:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+    \maeh{\Delta_1, !A(c)}{\Delta_2}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lforall[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    o
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A(c)}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lforall[x][!A(x)]}$
+    \DisplayProof
+    \]
+    En la primera situación, la hipótesis de inducción nos da !!{proof}s
+    de $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ y $!C_1, \Gamma_2
+    \Sequent \Delta_2$. Podemos aplicar $\RightR{\lforall}$ al primero
+    para obtener $\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$.
+    (La condición de variable propia se satisface, pues ya se satisfacía
+    en la regla \RightR{\lforall} al final de~$\pi$.) Así,
+    $!C_1$ sería un interpolante si se satisface la condición de que $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lforall[x][!A(x)])
+    \cap \Lang L(\Gamma_2, \Delta_2)$. Por la hipótesis de
+    inducción, tenemos $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
+    \Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$. Por tanto, debemos
+    preocuparnos por~$c$: ¿puede aparecer $c$ en~$!C_1$? No puede. Si $c$ apareciera
+    en $!C_1$, tendríamos tanto $c \in \Lang L(\Gamma_1, \Delta_1,
+    !A(c))$ (lo cual es cierto) como $c \in \Lang L(\Gamma_2,
+    \Delta_2)$. Pero entonces $c$ aparecería en la conclusión de la
+    inferencia $\RightR{\lforall}$ de~$\pi$, lo que infringiría la condición de variable
+    propia.
+    
+    La otra situación es similar.
+
+    \item $\pi$ termina en $\RightR{\lexists}$ con
+    !!{formula} principal~$\lexists[x][!A(x)]$. De nuevo tenemos dos situaciones. Consideramos
+    aquella en que $\lexists[x][!A(x)]$ pertenece a la
+    primera parte, y dejamos la otra como ejercicio.
+
+    En la primera situación, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)], !A(t)}{\Delta_2}$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    La hipótesis de inducción nos da !!{proof}s de $\Gamma_1 \Sequent
+    \Delta_1, \lexists[x][!A(x)], !A(t), !C_1$ y $!C_1, \Gamma_2
+    \Sequent \Delta_2$. Podemos aplicar $\RightR{\lexists}$ al primero
+    para obtener $\Gamma_1 \Sequent \Delta_1, \lexists[x][!A(x)], !C_1$.
+    Así, $!C_1$ volvería a ser un interpolante si se satisface la condición de que
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$.
+    Aquí la hipótesis de inducción nos da $\Lang L(!C_1)
+    \subseteq \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)], !A(t))
+    \cap \Lang L(\Gamma_2, \Delta_2)$. Recuérdese que supusimos
+    que no hay !!{function}s. Esto significa que el término~$t$ solo puede
+    ser !!a{constant}, es decir, $t \ident b$. Si $b \notin \Lang L(!C_1)$
+    o $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
+    \Lang L(\Gamma_2, \Delta_2)$, no hay nada de qué preocuparse: podemos
+    tomar $!C_1$ como interpolante. Pero ¿qué ocurre si $b \in \Lang
+    L(!C_1)$ y $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$? En primer
+    lugar, reemplazando todas las ocurrencias de~$b$ en~$!C_1$ por
+    !!a{variable} nueva~$y$ que no aparezca en~$!C_1$, podemos escribir $!C_1 \ident \Subst{!C_1'}{b}{y}$,
+    donde $!C_1'$~no contiene~$b$. Además, o bien $b \notin
+    \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$, o bien $b \notin
+    \Lang L(\Gamma_2, \Delta_2)$. Podemos tomar $!C \ident
+    \lforall[y][!C_1'(y)]$ o $!C \ident \lexists[y][!C_1'(y)]$,
+    respectivamente. En el primer caso, tenemos:
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter \Delta_1, \lexists[x][!A(x)], !C_1'(b)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lforall[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    y
+    \[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    Las !!{proof}s de los secuentes superiores provienen de la hipótesis de
+    inducción (en el segundo, aplicamos la admisibilidad del debilitamiento
+    con $\lforall[y][!C_1'(y)]$ en el antecedente). La condición de variable propia
+    de \RightR{\lforall} en la primera !!{proof} se satisface
+    porque $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)])$, y $!C_1'$~se definió de modo que no
+    contuviera~$b$.
+    
+    En el segundo caso, tenemos (a partir de la hipótesis de inducción más la
+    admisibilidad del debilitamiento por~$\lexists[y][!C_1'(y)]$):
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    y
+    \[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lexists}}
+    \UnaryInf$\lexists[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    La condición de variable propia de \LeftR{\lexists} en la segunda
+    !!{proof} se satisface porque $b \notin \Lang L(\Gamma_2,
+    \Delta_2)$, y $!C_1'$ se definió de modo que no contuviera~$b$.
+  \end{enumerate}
+  Los demás casos son similares; los dejamos como ejercicios.
+\end{proof}
+
+\begin{prob}
+Supongamos que tuviéramos una conectiva $\lnand$ con las reglas
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnand}}
+\BinaryInf$!A \lnand !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\quad
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnand}}
+\UnaryInf$\Gamma \fCenter \Delta, !A \lnand !B$
+\DisplayProof
+\]
+Muestre que el lema de Maehara sigue siendo válido desarrollando los casos de la
+demostración de \olref{lem:maehara} en los que $\pi$ termina en una de estas reglas.
+\end{prob}
+
+Una vez establecido el lema de Maehara, podemos usarlo para demostrar el teorema de
+interpolación de Craig.
+
+\begin{proof}[Demostración de \olref{thm:interpolation}]
+  Supongamos que $!A \Sequent !B$ es !!{provable}. Aplíquese \olref{lem:maehara}
+  a $\maeh{!A}{\ } \Sequent \maeh{\ }{!B}$ para obtener el
+  interpolante~$!C$. Tenemos $\Proves !A \Sequent !C$ y $\Proves !C
+  \Sequent !B$.
+\end{proof}
+
+Supongamos que $\Gamma$ es una teoría (un conjunto de !!{sentence}s) en
+!!a{language}~$\Lang L$ que contiene un {símbolo de predicado} de aridad $n$, denotado por~$R$. Decimos
+que $\Gamma$ \emph{define implícitamente}~$R$ si y solo si
+\begin{align*}
+\Gamma, \Gamma'
+& \Entails \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff
+R'(x_1, \dots, x_n))]],
+\intertext{donde $\Gamma'$ es $\Gamma$ con todas las
+ocurrencias de~$R$ reemplazadas por~$R' \notin \Lang L$. $\Gamma$
+\emph{define explícitamente}~$R$ si y solo si existe alguna fórmula~$!A(x_1, \dots, x_n)$
+del lenguaje~$\Lang L$ que no contiene~$R$ tal que}
+\Gamma &\Entails
+\lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
+\dots, x_n))]].
+\end{align*}
+Claramente, si $\Gamma$ define explícitamente $R$, define implícitamente~$R$.
+El recíproco no es evidente, pero es cierto de todos modos:
+
+\begin{lem}[Teorema de definibilidad de Beth]
+  Si $\Gamma$ define implícitamente~$R$, entonces también lo define explícitamente.
+\end{lem}
+
+\begin{proof}
+  Supongamos que $\Gamma$ define implícitamente~$R$. Sean $R'$, $\Gamma'$ como
+  antes, y sea $\Lang L' = (\Lang L \setminus \{R\})
+  \cup \{R'\}$ el lenguaje de la teoría~$\Gamma'$. Por hipótesis, tenemos
+  \begin{align*}
+    \Gamma, \Gamma' & 
+    \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
+    \liff R'(x_1, \dots, x_n))]]
+  \intertext{Sean $c_1$, \dots,~$c_n$ !!{constant}s distintos entre sí que no aparecen en~$\Gamma$. Por el lema de invertibilidad tenemos}
+    \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
+  \intertext{Apliquemos el lema de Maehara a}
+    \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
+      \maeh{\ }{R'(c_1, \dots, c_n)}
+  \intertext{para hallar un~$!A \ident !A(x_1, \dots, x_n)$ tal que}
+    \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
+    !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
+  \intertext{tengan !!{proof}s. El interpolante solo contiene símbolos comunes a las
+  dos partes. Tras reemplazar las constantes nuevas por las variables
+  correspondientes, $\Lang L(!A) \subseteq \Lang L(\Gamma) \setminus \{R\}$;
+  en particular, $!A$~no contiene ni~$R$ ni~$R'$.
+  Reemplacemos $R'$ en todas partes por~$R$ en la !!{proof} del segundo secuente
+  para obtener !!a{proof} de}
+    !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
+  \end{align*}
+  Apliquemos \RightR{\lif} a cada uno de los dos secuentes, combinemos
+  las implicaciones con \RightR{\land}, usando la abreviatura del
+  bicondicional, y apliquemos \RightR{\lforall} para obtener !!a{proof} de
+  \[
+    \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
+  \]
+  Esto muestra que $!A(x_1, \dots, x_n)$ define explícitamente $R$
+  en~$\Gamma$.
+\end{proof}
+
+Un tercer resultado equivalente a la interpolación (y que, como ella, puede
+demostrarse usando el lema de Maehara) es el teorema siguiente: si dos teorías
+consistentes~$\Gamma_1$, $\Gamma_2$ contienen una teoría completa
+$\Gamma$ en el lenguaje~$\Lang L(\Gamma) = \Lang L(\Gamma_1)
+\cap \Lang L(\Gamma_2)$, entonces $\Gamma_1 \cup \Gamma_2$ es consistente.
+
+Recuérdese que una teoría completa es aquella en la que, para toda
+!!{sentence}~$!A$ de su lenguaje, o bien $\Gamma \Proves !A$, o bien
+$\Gamma \Proves \lnot !A$. Como $\Gamma_1$ y~$\Gamma_2$ son extensiones
+consistentes de~$\Gamma$, $\Gamma$ debe ser consistente. Se sigue que,
+si $!A$ es !!a{sentence} del lenguaje $\Lang L(\Gamma_1) \cap \Lang
+L(\Gamma_2)$, no podemos tener $\Gamma_1 \Entails !A$ y $\Gamma_2
+\Entails \lnot !A$. Para verlo, supongamos que existiera tal~$!A$. Si
+$\Gamma_1 \Entails !A$, entonces $\Gamma \Entails !A$. De lo contrario, por la
+completitud de~$\Gamma$, $\Gamma \Entails \lnot !A$, y como
+$\Gamma \subseteq \Gamma_1$, $\Gamma_1 \Entails \lnot !A$, lo que haría
+inconsistente a $\Gamma_1$. Por tanto, $\Gamma \Entails !A$ y, como $\Gamma
+\subseteq \Gamma_2$, $\Gamma_2 \Entails !A$. Así, $\Gamma_2 \Entails/
+\lnot !A$, o $\Gamma_2$ sería inconsistente.
+
+La inexistencia de !!a{sentence}~$!A$ en el
+!!{language} común~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ con $\Gamma_1
+\Entails !A$ y $\Gamma_2 \Entails \lnot !A$ es todo lo que se necesita para
+la demostración, que damos aquí en términos de teoría de la demostración usando el lema de Maehara.
+
+\begin{thm}[Teorema de consistencia conjunta de Robinson]
+Supongamos que $\Gamma_1$, $\Gamma_2$ son teorías consistentes y que no existe ninguna oración~$!A$
+en el !!{language} $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ para el que
+tengamos $\Gamma_1 \Entails !A$ y $\Gamma_2 \Entails \lnot !A$. Entonces
+$\Gamma_1 \cup \Gamma_2$ es consistente.
+\end{thm}
+
+\begin{proof}
+  Supongamos, por el contrario, que $\Gamma_1 \cup \Gamma_2$ es
+  inconsistente. Entonces el secuente $\Gamma_1, \Gamma_2 \Sequent \ $ tiene
+  !!a{proof}. Apliquemos el lema de Maehara a $\maeh{\Gamma_1}{\Gamma_2}
+  \Sequent \maeh{\ }{\ }$ para obtener !!a{sentence}~$!A$ en el
+  !!{language}~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ tal que
+  $\Proves \Gamma_1 \Sequent !A$ y $\Proves !A, \Gamma_2 \Sequent
+  \quad$. Del segundo obtenemos $\Proves \Gamma_2 \Sequent \lnot !A$.
+  Pero supusimos que no existe tal !!{sentence}.
+\end{proof}
+
+Antes hemos supuesto tácitamente que las teorías $\Gamma$, $\Gamma_1$ y
+$\Gamma_2$ son finitas. Por compacidad, los resultados también valen para
+teorías infinitas.
+
+\end{document}

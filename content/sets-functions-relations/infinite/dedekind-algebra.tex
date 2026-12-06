@@ -1,0 +1,130 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{infinite}{dedekind}
+\olsection{Álgebras de Dedekind}
+
+No solo queremos que los números naturales sean infinitos; queremos que
+posean ciertas propiedades (algebraicas): deben comportarse adecuadamente
+con respecto a la suma, la multiplicación, etc.
+
+La idea de Dedekind consistió en tomar como básica la idea de la
+\emph{función sucesor} y caracterizar después los números como aquellos que
+poseen las propiedades siguientes:
+\begin{enumerate}
+	\item Hay un número, $0$, que no es el sucesor de ningún número
+	\\es decir, $0 \notin \ran{s}$
+	\\es decir, $\forall x\ s(x) \neq 0$.
+	\item Números distintos tienen sucesores distintos
+	\\es decir, $s$ es !!a{injection}
+	\\es decir, $\forall x \forall y (s(x) = s(y) \lif x = y)$.
+	\item\ollabel{repeatedapplication} Todo número se obtiene a partir de
+	$0$ mediante aplicaciones reiteradas de la función sucesor.
+\end{enumerate}
+Las dos primeras condiciones son fáciles de tratar mediante la lógica de
+primer orden (véase más arriba). Pero no podemos tratar
+\olref{repeatedapplication} utilizando únicamente la lógica de primer orden.
+El avance decisivo de Dedekind consistió en reformular la condición
+\olref{repeatedapplication}, en términos conjuntistas, del siguiente modo:
+\begin{enumerate}
+	\item[3$'$.] Los números naturales son el menor conjunto que contiene a $0$ y es
+	\emph{cerrado bajo la función sucesor}; es decir, si aplicamos $s$ a
+	cualquier !!{element} del conjunto, obtenemos otro !!{element} del
+	conjunto.
+\end{enumerate}
+Pero tendremos que explicarlo detenidamente.
+
+\begin{defn}\ollabel{Closure}
+	Para cualquier función $f\colon A \to A$, un subconjunto $X \subseteq A$
+  es $f$-\emph{cerrado} {si y solo si} $(\forall x \in X)f(x) \in X$. Definimos ahora, para cualquier
+  $o \in A$:
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X \subseteq A}{o \in X\text{ y }X
+\text{ es $f$-cerrado}}$$
+\end{defn}
+
+Así, $\closureofunder{f}{o}$ es la intersección de todos los conjuntos
+$f$-cerrados que tienen a $o$ como !!a{element}. Intuitivamente,
+$\closureofunder{f}{o}$ es el \emph{menor} conjunto $f$-cerrado que tiene a
+$o$ como !!a{element}. El resultado siguiente expresa con precisión esta
+idea intuitiva:
+\begin{lem}\ollabel{closureproperties}
+	Para cualquier función $f\colon A \to A$ y cualquier $o \in A$:
+	\begin{enumerate}
+		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$;
+		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ es $f$-cerrado; y
+		\item\ollabel{closuresmallest} si $X$ es $f$-cerrado y $o \in X$, entonces $\closureofunder{f}{o} \subseteq X$.
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Obsérvese que existe al menos un conjunto $f$-cerrado que tiene a $o$ como
+!!a{element}, a saber, $\ran{f}\cup \{o\}$. Por tanto,
+$\closureofunder{f}{o}$, la intersección de \emph{todos} esos conjuntos,
+existe. Debemos comprobar ahora
+\olref{closurehaselem}--\olref{closuresmallest}.
+
+Respecto de \olref{closurehaselem}: $o \in \closureofunder{f}{o}$, pues se
+trata de una intersección de conjuntos que tienen todos a $o$ como
+!!a{element}.
+
+Respecto de \olref{closureclosed}: supongamos que $x \in
+\closureofunder{f}{o}$. Así, si $o \in X$ y $X$ es $f$-cerrado, entonces $x
+\in X$; y entonces $f(x) \in X$, pues $X$ es $f$-cerrado. Por tanto, $f(x)
+\in \closureofunder{f}{o}$.
+
+Respecto de \olref{closuresmallest}: en general, si $X \in C$, entonces
+$\bigcap C \subseteq X$.
+\end{proof}
+
+Utilizando este resultado podemos afirmar:
+
+\begin{defn}
+Un \emph{álgebra de Dedekind} es un conjunto $A$, junto con una función $f
+\colon A \to A$ y algún $o \in A$, tales que:
+	\begin{enumerate}
+		\item \ollabel{ded:proper} $o \notin \ran{f}$;
+		\item \ollabel{ded:injection} $f$ es !!a{injection};
+		\item \ollabel{ded:closure} $A = \closureofunder{f}{o}$.
+	\end{enumerate}
+\end{defn}
+
+Como $A = \closureofunder{f}{o}$, nuestro resultado anterior nos dice que
+$A$ es el menor conjunto $f$-cerrado que tiene a $o$ como !!a{element}. Es
+evidente que un álgebra de Dedekind es Dedekind-infinita: basta observar las
+cláusulas \olref{ded:proper} y \olref{ded:injection} de la definición. Pero
+el hecho más interesante es que cualquier conjunto Dedekind-infinito puede
+convertirse en un álgebra de Dedekind.
+
+\begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
+Si existe un conjunto Dedekind-infinito, entonces existe un álgebra de
+Dedekind.
+\end{thm}
+
+\begin{proof}
+Sea $D$ Dedekind-infinito. Entonces existe una inyección $g \colon D \to D$
+y un elemento $o \in D \setminus \ran{g}$. Sea ahora $A =
+\closureofunder{g}{o}$; por \olref{closureproperties}, $A$ existe y $o \in
+A$. Sea $f = \funrestrictionto{g}{A}$. Mostraremos que $A, f, o$
+forman un álgebra de Dedekind.
+
+Respecto de \olref{ded:proper}: $o \notin \ran{g}$ y $\ran{f} \subseteq
+\ran{g}$, de modo que $o\notin \ran{f}$.
+
+Respecto de \olref{ded:injection}: $g$ es una inyección sobre $D$; por tanto,
+$f \subseteq g$ debe ser una inyección.
+
+Respecto de \olref{ded:closure}: por \olref{closureproperties}, $A$ es
+$g$-cerrado; con mayor razón, $A$ es $f$-cerrado. Por tanto,
+$\closureofunder{f}{o} \subseteq A$ por \olref{closureproperties}. Como
+también $\closureofunder{f}{o}$ es $f$-cerrado y $f =
+\funrestrictionto{g}{A}$, se sigue que $\closureofunder{f}{o}$ es
+$g$-cerrado. Así, $A \subseteq \closureofunder{f}{o}$ por
+\olref{closureproperties}.
+\end{proof}
+
+\end{document}

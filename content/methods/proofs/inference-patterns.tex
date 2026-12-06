@@ -1,0 +1,332 @@
+% Part: methods
+% Chapter: proofs
+% Section: inference-patterns
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{prf}{pat}
+
+\olsection{Patrones de inferencia}
+
+Las demostraciones se componen de inferencias individuales. Cuando se realiza
+una inferencia, suele indicarse mediante palabras como ``así'', ``por tanto''
+o ``por consiguiente''. La inferencia se apoya a menudo en uno o dos hechos ya
+disponibles en la demostración: puede tratarse de algo supuesto o de algo que
+ya se ha concluido mediante otra inferencia. Para mayor claridad, estos hechos
+pueden rotularse, y al hacer la inferencia se indican los demás enunciados que
+se utilizan. Una inferencia también suele contener una explicación de
+\emph{por qué} la nueva conclusión se sigue de lo anterior. Hay algunos
+patrones comunes de inferencia que se utilizan con mucha frecuencia en las
+demostraciones; a continuación se examinarán algunos. Otros patrones, como las
+demostraciones por inducción, son más complejos (y se tratarán más adelante).
+
+Ya se ha examinado un patrón de inferencia: desarrollar, o aplicar, una
+definición. Al desarrollar una definición, simplemente se vuelve a enunciar
+algo que contiene el definiendum utilizando el definiens. Por ejemplo,
+supóngase que en el curso de una demostración ya se ha establecido que $D = E$
+(a). Puede entonces aplicarse la definición de $=$ para conjuntos e inferirse:
+``Por tanto, por definición a partir de (a), todo !!{element} de~$D$ es
+!!a{element} de~$E$ y viceversa''.
+
+De manera algo desconcertante, a menudo la justificación de una inferencia no
+se escribe al realizarla, sino antes. Supóngase que aún no se ha demostrado que
+$D = E$, pero se desea hacerlo. Si $D = E$ es la conclusión buscada, este
+objetivo también puede reformularse aplicando la definición: para demostrar
+$D = E$ hay que demostrar que todo !!{element} de~$D$ es !!a{element} de~$E$
+y viceversa. La demostración tendrá entonces la forma siguiente: (a) demostrar
+que todo !!{element} de~$D$ es !!a{element} de~$E$; (b) todo !!{element} de~$E$
+es !!a{element} de~$D$; (c) por tanto, a partir de (a) y (b), por la definición
+de $=$, $D = E$. Sin embargo, normalmente no se escribiría así, sino de una
+manera semejante a esta:
+\begin{quote}
+Se desea mostrar $D = E$. Por la definición de~$=$, esto equivale a mostrar
+que todo !!{element} de~$D$ es !!a{element} de~$E$ y viceversa.
+
+(a) \dots (una demostración de que todo !!{element} de~$D$ es !!a{element}
+de~$E$) \dots
+
+(b) \dots (una demostración de que todo !!{element}
+de~$E$ es !!a{element} de~$D$) \dots
+\end{quote}
+
+\subsection{Uso de una conjunción}
+
+Quizá el patrón de inferencia más sencillo consista en extraer como conclusión
+uno de los miembros de una conjunción. En otras palabras: si se ha supuesto
+o demostrado ya que $p$ y~$q$, se tiene derecho a inferir que~$p$ (y también
+que~$q$). Esta inferencia es tan básica que a menudo ni siquiera se menciona.
+Por ejemplo, una vez desarrollada la definición de $D = E$, se ha establecido
+que todo !!{element} de~$D$ es !!a{element} de~$E$ y viceversa. De esto puede
+concluirse que todo !!{element} de~$E$ es !!a{element} de~$D$ (esa es la parte
+``viceversa'').  
+
+\subsection{Demostración de una conjunción}
+
+A veces aquello que debe demostrarse tiene la forma de una conjunción; se pide
+``demostrar $p$ y $q$''. En tal caso basta hacer dos cosas: demostrar $p$ y,
+después, demostrar $q$. La demostración puede dividirse en dos partes y, para
+mayor claridad, rotularlas. Al preparar las primeras notas, podría escribirse
+``(1) Demostrar $p$'' en la parte superior de la página y ``(2) Demostrar $q$''
+en la mitad. (Por supuesto, quizá no se pida explícitamente demostrar una
+conjunción, pero resulte necesario hacerlo. Por ejemplo, si se pide demostrar
+que $D = E$, tras desarrollar la definición de~$=$ habrá que demostrar: todo
+!!{element} de~$D$ es !!a{element} de~$E$ \emph{y} todo !!{element} de~$E$ es
+!!a{element} de~$D$).
+
+\subsection{Demostración de una disyunción}
+
+Cuando lo que se demuestra tiene la forma de una disyunción (es decir, un
+enunciado de la forma ``$p$ o $q$''), basta mostrar que uno de los disyuntos es
+verdadero. Sin embargo, casi nunca ocurre que uno de ellos se siga sin más de
+los supuestos del teorema. Es más frecuente que los propios supuestos sean
+disyuntivos, o que se muestre que todas las cosas de cierto tipo tienen una de
+dos propiedades, pero algunas tienen una y otras tienen la otra. Aquí es donde
+resulta útil la demostración por casos (véase más adelante).
+
+\subsection{Demostración condicional}
+
+Muchos teoremas aparecen en forma condicional (es decir, piden mostrar que, si
+se cumple $p$, entonces $q$ también es verdadera). Estos casos son fáciles de
+plantear: basta suponer el antecedente del condicional (en este caso, $p$) y
+demostrar a partir de él la conclusión~$q$. Así, si el teorema dice ``Si $p$,
+entonces $q$'', la demostración comienza con ``supóngase $p$'' y al final debe
+haberse demostrado~$q$.
+
+Los condicionales pueden enunciarse de distintas maneras. En lugar de ``Si
+$p$, entonces $q$'', un teorema puede afirmar que ``$p$ solo si $q$'', ``$q$
+si $p$'' o ``$q$, siempre que $p$''. Todas estas expresiones significan lo
+mismo y requieren suponer $p$ y demostrar~$q$ a partir de ese supuesto.
+Recuérdese que un bicondicional (``$p$ si y solo si $q$'') consta en realidad
+de dos condicionales: si $p$, entonces $q$, y si $q$, entonces~$p$. Basta,
+pues, realizar dos demostraciones condicionales: una para el primer condicional
+y otra para el segundo. A veces, sin embargo, es posible demostrar una
+afirmación de tipo ``si y solo si'' encadenando varias afirmaciones del mismo
+tipo, de modo que se comience con ``$p$'' y se termine con ``$q$''; en tal caso
+hay que asegurarse de que cada paso sea realmente un ``si y solo si''.
+
+\subsection{Afirmaciones universales}
+
+Utilizar una afirmación universal es sencillo: si algo es verdadero para
+cualquier cosa, lo es para cada cosa particular. Así, si la hipótesis de la
+demostración es, por ejemplo, $A \subseteq B$, esto significa (desarrollando la
+definición de~$\subseteq$) que, para todo $x \in A$, $x \in B$. Por tanto, si
+ya se sabe que $z \in A$, puede concluirse $z \in B$.
+
+Demostrar una afirmación universal puede parecer algo difícil. Por lo general,
+estos enunciados adoptan la forma siguiente: ``Si $x$ tiene~$P$, entonces
+tiene~$Q$'' o ``Todos los $P$ son $Q$''. Naturalmente, quizá no encajen a la
+perfección en esta forma, y hace falta algo de práctica para determinar qué se
+pide demostrar exactamente. Pero a menudo hay que demostrar que todos los
+objetos con cierta propiedad tienen otra propiedad determinada.
+
+Para demostrar una afirmación universal se introducen nombres o variables para
+las cosas que tienen una propiedad y se muestra después que también tienen la
+otra. Puede decirse que, para demostrar algo sobre \emph{todos} los~$P$, hay
+que demostrarlo sobre un~$P$ \emph{arbitrario}. El nombre introducido designa
+un~$P$ arbitrario. Por lo general se utilizan letras individuales como nombres
+de cosas arbitrarias, siguiendo ciertas convenciones: por ejemplo, $n$ para
+números naturales, $!A$ para !!{formula}s, $A$ para conjuntos, $f$ para
+funciones, etc.
+
+El recurso consiste en mantener la generalidad durante toda la demostración.
+Se empieza suponiendo que un objeto arbitrario (``$x$'') tiene la propiedad~$P$
+y se muestra (basándose solo en definiciones o en lo que está permitido
+suponer) que $x$ tiene la propiedad~$Q$. Como no se ha estipulado qué es $x$ en
+particular, salvo que tiene la propiedad $P$, puede afirmarse entonces que todo
+lo que tiene $P$ posee la propiedad~$Q$. En suma, $x$ representa a \emph{todas}
+las cosas con la propiedad~$P$.
+
+\begin{prop}
+  Para todos los conjuntos $A$ y $B$, $A \subseteq A \cup B$.
+\end{prop}
+
+\begin{proof}
+  Sean $A$ y $B$ conjuntos arbitrarios. Se desea mostrar que $A \subseteq A
+  \cup B$. Por la definición de $\subseteq$, esto equivale a lo siguiente:
+  para todo $x$, si $x \in A$, entonces $x \in A \cup B$. Sea, pues, $x \in A$
+  un !!{element} arbitrario de~$A$. Hay que mostrar que $x \in A \cup B$.
+  Como $x \in A$, $x \in A$ o $x \in B$. Por tanto, $x \in
+  \Setabs{x}{x \in A \lor x \in B}$. Pero esto, por la definición de $\cup
+  $, significa que $x \in A \cup B$.
+\end{proof}
+
+
+\subsection{Demostración por casos}
+
+Supóngase que se dispone de una disyunción como supuesto o como conclusión ya
+establecida: se ha supuesto o demostrado que $p$ o $q$ es verdadera. Se desea
+demostrar $r$. Esto se hace en dos pasos: primero se supone que $p$ es verdadera
+y se demuestra~$r$; después se supone que $q$ es verdadera y se demuestra~$r$
+de nuevo. El procedimiento funciona porque se supone o se sabe que se cumple
+una de las dos alternativas. Los dos pasos establecen que cualquiera de ellas
+basta para la verdad de~$r$. (Si ambas son verdaderas, se tienen dos razones,
+y no una, por las que $r$~es verdadera. No es necesario demostrar por separado
+que $r$~es verdadera suponiendo a la vez $p$ y~$q$). Para indicar lo que se
+hace, se anuncia que se ``distinguen casos''. Por ejemplo, supóngase que se
+sabe que $x \in B \cup C$. Se define $B \cup C$ como
+$\Setabs{x}{x \in B \text{ o } x \in C}$. En otras palabras, por definición,
+$x \in B$ o $x \in C$. Para demostrar a partir de esto que $x \in A$, primero
+se supondría que $x \in B$ y se demostraría $x \in A$ a partir de ese supuesto;
+después se supondría que $x \in C$ y se demostraría de nuevo $x \in A$. Debajo
+del supuesto se escribiría ``Se distinguen casos''; luego, ``Caso (1): $x \in
+B$'', y a mitad de la página, ``Caso (2): $x \in C$''. A continuación se
+completarían las mitades superior e inferior de la página.
+
+La demostración por casos resulta especialmente útil cuando aquello que se
+demuestra es a su vez disyuntivo. He aquí un ejemplo sencillo:
+
+\begin{prop}
+Supóngase $B \subseteq D$ y $C \subseteq E$. Entonces $B \cup C \subseteq
+D \cup E$.
+\end{prop}
+
+\begin{proof}
+  Supóngase (a) que $B \subseteq D$ y (b) que $C \subseteq E$. Por definición,
+  todo $x \in B$ está también $\in D$ (c), y todo $x \in C$ está también $\in
+  E$ (d). Para mostrar que $B \cup C \subseteq D \cup E$, hay que mostrar que,
+  si $x \in B \cup C$, entonces $x \in D \cup E$ (por la definición de
+  $\subseteq$). $x \in B \cup C$ si y solo si $x \in B$ o $x \in C$ (por la
+  definición de~$\cup$). De manera análoga, $x \in D \cup E$ si y solo si $x
+  \in D$ o $x \in E$. Por tanto, hay que mostrar lo siguiente: para todo $x$,
+  si $x \in B$ o $x \in C$, entonces $x \in D$ o $x \in E$.
+
+  \begin{quote}
+  ¡Hasta aquí solo se han desarrollado definiciones!{} Se ha reformulado la
+  proposición sin $\subseteq$ ni $\cup$, y queda por demostrar una afirmación
+  condicional universal. Por lo expuesto antes, esto se hace suponiendo que $x$
+  es algo respecto de lo cual se supone verdadera la parte ``si'', y mostrando
+  después que la parte ``entonces'' también es verdadera. En otras palabras,
+  se supondrá que $x \in B$ o $x \in C$ y se mostrará que $x \in D$ o $x \in
+  E$.\footnote{Este párrafo solo explica lo que se está haciendo; no forma
+    parte de la demostración, y al escribir demostraciones propias no es
+    necesario entrar en tanto detalle.}
+  \end{quote}
+
+  Supóngase que $x \in B$ o $x \in C$. Hay que mostrar que $x \in D$ o $x \in
+  E$. Se distinguen casos.
+
+  Caso 1: $x \in B$. Por (c), $x \in D$. Por tanto, $x \in D$ o $x \in E$.
+  (¡Aquí se ha realizado la inferencia examinada en la subsección anterior!)
+      
+  Caso 2: $x \in C$. Por (d), $x \in E$. Por tanto, $x \in D$ o $x \in E$.
+ \end{proof}
+
+
+\subsection{Demostración de una afirmación de existencia}
+
+Cuando se pide demostrar una afirmación de existencia, la pregunta suele tener
+la forma ``demuestre que existe un~$x$ tal que $\dots x \dots$'', es decir, que
+hay algún objeto con la propiedad descrita por ``$\dots x \dots$''. En este
+caso debe identificarse un objeto adecuado y mostrarse que tiene la propiedad
+requerida. Esto parece sencillo, pero una demostración de este tipo puede ser
+difícil. Por lo general implica \emph{construir} o \emph{definir} un objeto y
+demostrar que el objeto así definido tiene la propiedad requerida. Puede ser
+difícil encontrar el objeto correcto o demostrar que posee la propiedad, y, a
+veces, ¡incluso cuesta mostrar que se ha logrado definir algún objeto!{}
+
+Por lo general, esto se escribe especificando el objeto, por ejemplo, ``sea
+$x$ \dots'' (donde \dots{} especifica qué objeto se tiene en mente),
+demostrando quizá que $\dots$ describe efectivamente un objeto existente, y
+mostrando después que $x$ tiene la propiedad~$Q$. He aquí un ejemplo sencillo.
+
+\begin{prop}
+  Supóngase que $x \in B$. Entonces existe un~$A$ tal que $A \subseteq B$ y
+  $A \neq \emptyset$.
+\end{prop}
+
+\begin{proof}
+  Supóngase $x \in B$. Sea $A = \{x\}$.
+  \begin{quote}
+    Aquí se ha definido el conjunto~$A$ enumerando sus !!{element}s. Como se
+    supone que $x$ es un objeto y siempre puede formarse un conjunto enumerando
+    sus !!{element}s, no hace falta mostrar aquí que se ha logrado definir un
+    conjunto~$A$. Sin embargo, todavía hay que mostrar que $A$ tiene las
+    propiedades exigidas por la proposición. ¡Sin ello la demostración no está
+    completa!{}
+  \end{quote}
+  Como $x \in A$, $A \neq \emptyset$.
+  \begin{quote}
+    Esto se apoya en la definición de $A$ como $\{x\}$ y en los hechos obvios
+    de que $x \in \{x\}$ y $x \notin \emptyset$.
+  \end{quote}
+  Como $x$ es el único !!{element} de~$\{x\}$ y $x \in B$, todo !!{element}
+  de~$A$ es también !!a{element} de~$B$. Por la definición de~$\subseteq$,
+  $A \subseteq B$.
+\end{proof}
+
+\subsection{Uso de afirmaciones de existencia}
+
+Supóngase que se sabe que cierta afirmación de existencia es verdadera (porque
+se ha demostrado o porque es una hipótesis disponible), por ejemplo, ``para
+algún~$x$, $x \in A$'' o ``existe un $x \in A$''. Para utilizarla en una
+demostración, puede fingirse que se tiene un nombre para una de las cosas cuya
+existencia afirma la hipótesis. Como $A$ contiene al menos una cosa, hay cosas
+a las que ese nombre podría referirse. Por supuesto, quizá no sea posible
+seleccionar una ni describirla con más detalle (aparte de que está $\in A$).
+Pero, para los fines de la demostración, puede fingirse que se la ha
+seleccionado y asignarle un nombre. Es importante escoger un nombre que no se
+haya utilizado ya (ni aparezca en las hipótesis); de lo contrario pueden surgir
+problemas. En la demostración esto se indica pasando de ``para algún $x$, $x
+\in A$'' a ``Sea $a \in A$''. Ahora puede razonarse sobre~$a$, utilizar otras
+hipótesis, etc., hasta llegar a una conclusión, $p$. Si $p$ ya no menciona~$a$,
+$p$ es independiente del supuesto de que $a \in A$, y se ha mostrado que se
+sigue únicamente del supuesto ``para algún $x$, $x \in A$''.
+
+\begin{prop}
+Si $A \neq \emptyset$, entonces $A \cup B \neq \emptyset$.
+\end{prop}
+
+\begin{proof}
+  Supóngase $A \neq \emptyset$. Entonces, para algún $x$, $x \in A$. 
+  \begin{quote}
+    Primero se ha vuelto a enunciar la hipótesis de la proposición. Esta
+    hipótesis, es decir, $A \neq \emptyset$, oculta una afirmación existencial,
+    a la que solo se llega desarrollando varias definiciones. La definición de
+    $=$ dice que $A = \emptyset$ si y solo si todo $x \in A$ está también $\in
+    \emptyset$ y todo $x \in \emptyset$ está también $\in A$. Negando ambos
+    lados se obtiene: $A \neq \emptyset$ si y solo si algún $x \in A$ está
+    $\notin \emptyset$ o algún $x \in \emptyset$ está $\notin A$. Como nada
+    está $\in \emptyset$, el segundo disyunto nunca puede ser verdadero, y ``$x
+    \in A$ y $x \notin \emptyset$'' se reduce simplemente a $x \in A$. Por
+    tanto, $A \neq \emptyset$ si y solo si, para algún $x$, $x \in A$. Esta es
+    una afirmación de existencia. Ahora se utiliza introduciendo un nombre para
+    uno de los !!{element}s de~$A$:
+  \end{quote}
+  Sea $a \in A$.
+  \begin{quote}
+    Se ha introducido un nombre para una de las cosas~$\in A$. Se seguirá
+    razonando sobre~$a$, pero con cuidado de no suponer más que $a \in A$:
+  \end{quote}
+  Como $a \in A$, $a \in A \cup B$, por la definición de~$\cup$. Por tanto,
+  para algún $x$, $x \in A \cup B$, es decir, $A \cup B \neq \emptyset$.
+  \begin{quote}
+    En el último paso se ha pasado de ``$a \in A \cup B$'' a ``para algún $x$,
+    $x \in A \cup B$''. Esto ya no menciona $a$, de modo que se sabe que ``para
+    algún $x$, $x \in A \cup B$'' se sigue de ``para algún $x$, $x \in A$''
+    por sí solo. Pero esto significa que $A \cup B \neq \emptyset$.
+  \end{quote}
+\end{proof}
+
+Quizá sea una buena práctica mantener separadas las variables ligadas como
+``$x$'' y los nombres hipotéticos como $a$, tal como se ha hecho. En la
+práctica, sin embargo, a menudo no se hace y se utiliza simplemente $x$, así:
+\begin{quote}
+Supóngase $A \neq \emptyset$, es decir, existe un $x \in A$. Por la definición
+de $\cup$, $x \in A \cup B$. Por tanto, $A \cup B \neq \emptyset$.
+\end{quote}
+Sin embargo, al hacerlo hay que tener especial cuidado de utilizar $x$ e $y$
+distintos para afirmaciones existenciales distintas. Por ejemplo, lo siguiente
+\emph{no} es una demostración correcta de ``Si $A \neq \emptyset$ y $B \neq
+\emptyset$, entonces $A \cap B \neq \emptyset$'' (lo cual no es verdadero).
+\begin{quote}
+Supóngase $A \neq \emptyset$ y $B \neq \emptyset$. Entonces, para algún $x$,
+$x \in A$, y también, para algún $x$, $x \in B$. Como $x \in A$ y $x \in B$,
+$x \in A \cap B$, por la definición de~$\cap$. Por tanto, $A \cap B \neq
+\emptyset$.
+\end{quote}
+¿Puede determinarse dónde ocurre el paso incorrecto y explicarse por qué no se
+cumple el resultado?
+
+\end{document}

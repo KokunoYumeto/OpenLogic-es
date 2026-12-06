@@ -1,0 +1,73 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sem}{rel}
+
+\olsection{\usetoken{P}{relational model}}
+
+Para dar una semántica precisa de la lógica proposicional intuicionista,
+debemos definir qué cuenta como modelo respecto del cual podamos evaluar
+!!{formula}s. A partir de tal definición también es posible definir
+nociones semánticas como la validez y la consecuencia lógica. Una de esas
+semánticas viene dada por los !!{relational model}s.
+
+\begin{defn}
+  !!^a{relational model} para la lógica proposicional intuicionista es una
+  terna $\mModel{M} = \tuple{W, R, V}$, donde
+  \begin{enumerate}
+  \item $W$ es un conjunto no vacío,
+  \item $R$ es un orden parcial (es decir, una relación binaria reflexiva,
+    antisimétrica y transitiva) sobre~$W$, y
+  \item $V$ es una función que asigna a cada !!{propositional
+    variable}~$p$ un subconjunto de~$W$, tal que
+  \item $V$ es monótona respecto de $R$; es decir, si $w
+    \in V(p)$ y $Rww'$, entonces $w' \in V(p)$.
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:true-at-w}
+  Definimos inductivamente la noción de que $!A$ \emph{sea verdadera en
+    $w$ en $\mModel{M}$}, $\mSat{M}{!A}[w]$, como sigue:
+  \begin{enumerate}
+  \item \indcase{!A}{p}{$\mSat{M}{\indfrm}[w]$ si y solo si $w \in V(p)$.}
+  \item \indcase{!A}{\lfalse}{no $\mSat{M}{\indfrm}[w]$}.
+  \item \indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ si y solo si no hay
+    ningún $w'$ tal que $Rww'$ y $\mSat{M}{!B}[w']$}.
+  \item \indcase{!A}{!B \land !C}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$}.
+  \item \indcase{!A}{!B \lor !C}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ o $\mSat{M}{!C}[w]$ (o ambas)}.
+  \item \indcase{!A}{!B \lif !C}{$\mSat{M}{\indfrm}[w]$ si y solo si, para
+    cada $w'$ tal que $Rww'$, no $\mSat{M}{!B}[w']$ o
+    $\mSat{M}{!C}[w']$} (o ambas).
+  \end{enumerate}
+  Escribimos $\mSat/{M}{!A}[w]$ si no $\mSat{M}{!A}[w]$. Si $\Gamma$ es
+  un conjunto de !!{formula}s, $\mSat{M}{\Gamma}[w]$ significa
+  $\mSat{M}{!B}[w]$ para todo $!B \in \Gamma$.
+\end{defn}
+
+\begin{prob}
+  Demuestre que, según \olref[int][sem][rel]{defn:true-at-w},
+  $\mSat{M}{\lnot !A}[w]$ si y solo si
+  $\mSat{M}{!A \lif \lfalse}[w]$.
+\end{prob}
+
+\begin{prop}\ollabel{prop:true-monotonic}
+  La verdad en los mundos es monótona respecto de~$R$; es decir, si
+  $\mSat{M}{!A}[w]$ y $Rww'$, entonces $\mSat{M}{!A}[w']$.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[int][sem][rel]{prop:true-monotonic}.
+\end{prob}
+
+\end{document}

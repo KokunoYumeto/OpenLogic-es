@@ -1,0 +1,111 @@
+% Parte: teoría de la demostración
+% Capítulo: deducción natural
+% Sección: introducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nat}{int}[es]
+
+\olsection{Introducción}
+
+La deducción natural es una familia de sistemas de !!{proof} en los que cada
+conectiva lógica o cada cuantificador tiene un par de inferencias: una que
+«introduce» el operador (una regla de !!{introduction}) y otra que
+«elimina» el operador (una regla de !!{elimination}). Por ejemplo,
+\Intro{\lif} tiene !!{formula}s de la forma~$!A \lif !B$ como conclusión,
+y \Elim{\lif} tiene !!{formula}s de la forma~$!A \lif !B$ como premisas.
+
+Las dos primeras versiones de la deducción natural fueron introducidas en la
+década de 1930 por Gerhard Gentzen y Stanisław Jaśkowski. El sistema de Gentzen es el
+que más discuten los teóricos de la demostración, y el de Jaśkowski dio origen a los
+sistemas más usados en la enseñanza. En ambos sistemas se puede comenzar
+con \emph{supuestos}---!!{formula}s que no necesitan ser
+demostradas, pero que pueden usarse para demostrar otras !!{formula}s.
+Una !!{proof} completa puede depender de tales supuestos y, como estos
+no están demostrados, la !!{proof} no establece su conclusión (su
+\emph{!!{formula} final}), sino solo que su conclusión se sigue de los
+supuestos.
+
+Algunas reglas de inferencia son tales que sus conclusiones ya no dependen
+de ciertos supuestos: «descargan» supuestos. Por ejemplo, la
+regla \Intro{\lif} toma !!a{proof} de la conclusión~$!B$ a partir de un
+supuesto~$!A$, y tiene $!A \lif !B$ como conclusión. La !!{proof}
+que termina en $!A \lif !B$ ya no depende de~$!A$; el supuesto $!A$
+queda descargado. En los sistemas de Gentzen, las !!{proof}s son árboles de
+!!{formula}s, los supuestos son las !!{formula}s superiores, y reglas
+como~\Intro{\lif} llevan etiquetas que indican qué supuestos se
+descargan. En los sistemas de Jaśkowski, las partes de la !!{proof} que dependen
+de un supuesto se delimitan de algún modo, p. ej., mediante una sangría tras una
+línea vertical o dentro de un recuadro, con el supuesto~$!A$ descargado y el
+consecuente $!B$ del condicional en la primera y la última línea del recuadro, respectivamente,
+y la conclusión~$!A \lif !B$ de \Intro{\lif} fuera del recuadro.
+
+Los sistemas son «naturales» porque las reglas de inferencia reflejan cómo
+razonamos naturalmente (o cómo lo hacen, al menos, los matemáticos). Para establecer un
+resultado hipotético (un condicional), suponemos el antecedente y lo usamos
+para demostrar el consecuente. Eso es~\Intro{\lif}. Cuando conocemos un
+condicional $!A \lif !B$ y su antecedente~$!A$, concluimos~$!B$.
+Eso es~\Elim{\lif}. Usamos la demostración por casos para mostrar que, suponiendo una
+disyunción~$!A \lor !B$, se cumple cierta conclusión. Eso es~\Elim{\lor}.
+Para demostrar una afirmación general~$\lforall[x][!A(x)]$, demostramos que $!A(c)$
+se cumple para un~$c$ arbitrario. Eso es~\Intro{\lforall}. Y así sucesivamente.
+
+Por ejemplo, esta es una !!{proof} sencilla de~$!A \lif (!A \lor !B)$ en
+deducción natural al estilo de Gentzen:
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif (!A \lor !B)$}
+\DisplayProof
+\]
+Comienza con el supuesto~$!A$, usa \Intro{\lor} para inferir~$!A
+\lor !B$, y después \Intro{\lif} para inferir~$!A \lif (!A \lor !B)$. La
+inferencia \Intro{\lif} descarga el supuesto~$!A$; esto se
+indica mediante la etiqueta~$x$.
+
+Los teóricos de la demostración prefieren los sistemas originales de Gentzen, que trabajan con árboles
+de !!{formula}s, aunque una variante también es importante en la teoría de la
+demostración. !!^a{proof} de~$!A$ a partir de los supuestos~$\Gamma$ muestra que $!A$
+se sigue de~$\Gamma$, es decir, $\Gamma \Entails !A$. Las reglas de inferencia
+de la deducción natural pueden leerse naturalmente como afirmaciones sobre
+tales relaciones de consecuencia; por ejemplo, \Intro{\lif} dice que si $\Gamma + !A
+\Entails !B$, entonces $\Gamma \Entails !A \lif !B$. Es natural
+formular las reglas directamente de modo que operen tanto sobre los
+supuestos como sobre la conclusión que se sigue de ellos en las premisas
+y la conclusión de la regla de inferencia, es decir, que operen sobre secuentes
+$\Gamma \Sequent !A$. La demostración sencilla anterior tendría esta forma en
+un sistema de ese tipo:
+\[
+\Axiom$x:!A \fCenter !A$
+\RightLabel{\Intro{\lor}}
+\UnaryInf$x:!A \fCenter !A \lor !B$
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInf$\fCenter !A \lif (!A \lor !B)$
+\DisplayProof
+\]
+Como puede verse, las reglas son las mismas: operan sobre la !!{formula} situada
+a la derecha de~$\Sequent$; las !!{formula}s de la izquierda solo enumeran los
+supuestos de los que dependen en cada paso.
+
+El conjunto completo de pares de reglas de !!{introduction}/!!{elimination} no es
+por sí solo completo para la lógica clásica. Debemos añadir dos reglas adicionales
+relacionadas con~$\lfalse$. La primera es la
+«regla intuicionista de absurdo»~\FalseInt, o «explosión», que
+dice que de $\lfalse$ podemos inferir cualquier cosa. La segunda es el
+principio clásico de demostración indirecta~\FalseCl{} (o la «regla clásica
+de absurdo»), que dice que, si podemos !!{prove}~$\lfalse$
+a partir de~$\lnot !A$, hemos demostrado~$!A$. Si omitimos~\FalseCl, obtenemos
+un sistema apropiado para la lógica intuicionista. Si omitimos
+ambas reglas, tenemos lo que se conoce como «lógica mínima».
+
+Estudiaremos la deducción natural al estilo de Gentzen para la lógica clásica y la
+intuicionista. Estos son los sistemas \Log{N1c} y \Log{N1i}.
+Los sistemas \Log{N2c} y \Log{N2i} son los sistemas correspondientes
+que trabajan con secuentes $\Gamma \Sequent !A$ en lugar de !!{formula}s
+individuales~$!A$.
+
+\end{document}

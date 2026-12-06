@@ -1,0 +1,50 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: completeness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{cpl}
+
+\olsection{El teorema de completitud}
+
+\begin{thm}\ollabel{thm:completeness}
+  Si $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
+\end{thm}
+
+\begin{proof}
+  Demostramos la contrapositiva: supongamos que $\Gamma \Proves/ !A$.
+  Entonces, por \olref[lin]{lem:lindenbaum}, existe un conjunto
+  primo~$\Gamma^* \supseteq \Gamma$ tal que $\Gamma^* \Proves/ !A$.
+  Consideremos el modelo canónico~$\mModel{M(\Gamma^*)}$ de $\Gamma^*$ tal
+  como se define en \olref[mod]{defn:canonical-model}. Para todo
+  $!B \in \Gamma$, $\Gamma^* \Proves !B$. Obsérvese que
+  $\Gamma^*(\emptyseq) = \Gamma^*$. Por el lema de verdad
+  (\olref[tru]{lem:truth}), tenemos
+  $\mSat{M(\Gamma^*)}{!B}[\emptyseq]$ para todo $!B \in \Gamma$ y
+  $\mSat/{M(\Gamma^*)}{!A}[\emptyseq]$. Esto muestra que
+  $\Gamma \Entails/ !A$.
+\end{proof}
+
+\begin{prob}
+  Demuestre que, si $!A$ solo contiene !!{propositional variable}s, $\lor$ y
+  $\land$, entonces $\Entails/ !A$. Use este resultado para concluir que
+  $\lif$ no es definible en la lógica intuicionista a partir de $\lor$
+  y~$\land$. 
+\end{prob}
+  
+\begin{prob}
+  Usando el teorema de completitud, demuestre que, si $\Proves !A \lor !B$,
+  entonces $\Proves !A$ o $\Proves !B$. (Indicación: suponga que
+  $\mSat/{M_1}{!A}$ y $\mSat/{M_2}{!B}$, y construya un modelo nuevo
+  $\mModel{M}$ tal que $\mSat/{M}{!A \lor !B}$.)
+\end{prob}
+  
+\begin{prob} 
+  Demuestre que, si $\mModel{M}$ es un modelo relacional que usa un orden
+  lineal, entonces $\mSat{M}{(!A \lif !B)\lor(!B \lif !A)}$.
+\end{prob}
+
+\end{document}

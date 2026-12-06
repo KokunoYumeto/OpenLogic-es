@@ -1,0 +1,84 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: first-order-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{fol}
+
+\olsection{Lógica de primer orden}
+
+Probablemente se conozca la lógica de primer orden por una primera
+introducción a la lógica formal.\footnote{¡De hecho, más o menos suponemos que
+así es!{} En caso contrario, puede consultarse un manual más elemental, como
+\emph{forall x} \citep{Magnus2021}.} Quizá se conozca como «lógica
+cuantificacional» o «lógica de predicados». La lógica de primer orden es, ante
+todo, un lenguaje formal. Esto significa que posee cierto vocabulario y que
+sus expresiones son cadenas formadas a partir de él. Pero no toda cadena está
+permitida. Hay distintas clases de expresiones permitidas: términos,
+!!{formula}s y !!{sentence}s. Nos interesan principalmente las !!{sentence}s
+de la lógica de primer orden: nos proporcionan un análogo formal de las
+oraciones de una lengua natural, y acerca de ellas podemos plantear las
+preguntas que suelen interesar a quien estudia lógica. Por ejemplo:
+\begin{itemize}
+    \item ¿Se sigue lógicamente $!B$ de~$!A$?
+    \item ¿Es $!A$ lógicamente verdadera, lógicamente falsa o contingente?
+    \item ¿Son equivalentes $!A$ y $!B$?
+\end{itemize}
+
+Estas preguntas tratan principalmente del «significado» de las !!{sentence}s
+de la lógica de primer orden. Por ejemplo, un filósofo analizaría la pregunta
+de si $!B$ se sigue lógicamente de~$!A$ del siguiente modo: ¿existe un caso
+en que $!A$ sea verdadera pero~$!B$ sea falsa ($!B$ no se sigue de~$!A$), o
+todo caso que hace verdadera $!A$ también hace verdadera~$!B$ ($!B$ sí se
+sigue de~$!A$)? Pero todavía no se nos ha dicho qué es un «caso»: esa es la
+tarea de la \emph{semántica}. La semántica de la lógica de primer orden
+ofrece un modelo matemáticamente preciso de la idea intuitiva de «caso» del
+filósofo y también ---esto es importante--- de lo que significa que
+!!a{sentence}~$!A$ sea \emph{verdadera en} un caso. Denominamos
+!!a{structure} al modelo matemáticamente preciso que desarrollaremos. La
+relación que precisa «verdadera en» se denomina relación de
+\emph{satisfacción}. Así, definiremos «$!A$ se satisface en~$\Struct{M}$»
+(en símbolos, $\Sat{M}{!A}$) para !!{sentence}s~$!A$ y
+!!{structure}s~$\Struct{M}$. Hecho esto, también podremos definir con
+precisión otros términos semánticos como «se sigue de» o «es lógicamente
+verdadera». Estas definiciones permitirán decidir, de nuevo con precisión
+matemática, si, por ejemplo, $\lforall[x][(!A(x) \lif !B(x))],
+\lexists[x][!A(x)] \Entails \lexists[x][!B(x)]$. La respuesta será, por
+supuesto, «sí». Quien ya haya aprendido a simbolizar oraciones de una lengua
+natural en lógica de primer orden reconocerá aquí, por ejemplo, la
+simbolización de «Todas las hormigas son insectos; hay hormigas; por tanto,
+hay insectos». Este es evidentemente un argumento válido, por lo que nuestro
+modelo matemático de «se sigue de» para el lenguaje formal debe ofrecer la
+misma respuesta.
+
+Otro tema que probablemente se recuerde de una primera introducción a la
+lógica formal es que existen \emph{!!{derivation}s}. En un primer curso de
+lógica formal, probablemente se haya practicado la búsqueda de tales
+!!{derivation}s, quizá incluso de !!a{derivation} que muestre que se cumple
+la consecuencia lógica anterior. Hay muchas maneras distintas de proporcionar
+!!{derivation}s: quizá se haya utilizado algo llamado «deducción natural» o
+«árboles de verdad», pero existen muchas otras. La finalidad de los
+sistemas de !!{derivation} es proporcionar herramientas para responder a las
+preguntas lógicas anteriores: por ejemplo, una !!{derivation} de deducción
+natural en la que $\lforall[x][(!A(x) \lif !B(x))]$ y
+$\lexists[x][!A(x)]$ son premisas y $\lexists[x][!B(x)]$ es la conclusión
+(última línea) \emph{verifica} que $\lexists[x][!B(x)]$ se sigue lógicamente
+de $\lforall[x][(!A(x) \lif !B(x))]$ y $\lexists[x][!A(x)]$.
+
+Pero ¿por qué? A primera vista, los sistemas de !!{derivation} no tienen nada
+que ver con la semántica: proporcionar una !!{derivation} formal solo
+consiste en disponer símbolos de ciertas maneras regidas por reglas; no
+mencionan en absoluto «casos» ni «verdadera en». La conexión entre los
+sistemas de !!{derivation} y la semántica debe establecerse mediante una
+investigación metalógica. Se necesita una demostración matemática, por
+ejemplo, de que es posible una !!{derivation} formal de
+$\lexists[x][!B(x)]$ a partir de las premisas $\lforall[x][(!A(x) \lif
+!B(x))]$ y $\lexists[x][!A(x)]$ si y solo si $\lforall[x][(!A(x) \lif
+!B(x))]$ y $\lexists[x][!A(x)]$ tienen como consecuencia lógica conjunta~$\lexists[x][!B(x)]$. Sin embargo, antes de poder hacerlo, debe realizarse
+un trabajo minucioso para formular correctamente las definiciones de la
+sintaxis y la semántica.
+
+\end{document}

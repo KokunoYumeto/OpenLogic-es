@@ -1,0 +1,49 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{sem}
+
+\olsection{Nociones semánticas}
+
+Antes mencionamos que, al considerar si se da $\Sat{M}{!A}[s]$, hacemos que
+$s$ asigne valores a todas las !!{variable}s (por conveniencia), aunque solo
+se utilizan los valores que asigna a las !!{variable}s de~$!A$. En realidad,
+solo importan los valores de las variables \emph{libres} de~$!A$. Por
+supuesto, como actuamos con cuidado, demostraremos este hecho. Dado que las
+!!{sentence}s no tienen variables libres, $s$ no importa en absoluto para
+determinar si se satisfacen o no en !!a{structure}. Por tanto, cuando $!A$
+es !!a{sentence}, podemos definir $\Sat{M}{!A}$ como «$\Sat{M}{!A}[s]$ para
+toda~$s$», y esto se cumple si y solo si $\Sat{M}{!A}[s]$ para al
+menos una~$s$. Necesitamos introducir asignaciones de !!{variable}s para
+obtener una definición funcional de satisfacción de !!{formula}s, pero, en
+el caso de las !!{sentence}s, la satisfacción es independiente de las
+asignaciones de !!{variable}s.
+
+Una vez definida la expresión «$\Sat{M}{!A}$», sabemos qué significan «caso»
+y «verdadera en» en lo que concierne a las !!{sentence}s de la lógica de
+primer orden. A partir de la definición de $\Sat{M}{!A}$ para
+!!{sentence}s, podemos definir las nociones semánticas básicas de validez,
+consecuencia lógica y satisfacibilidad. Una oración es válida, $\Entails !A$, si
+toda !!{structure} la satisface. Es consecuencia lógica de un conjunto de
+!!{sentence}s, $\Gamma \Entails !A$, si toda !!{structure} que satisface
+todas las !!{sentence}s de~$\Gamma$ también satisface~$!A$. Y un conjunto de
+!!{sentence}s es satisfacible si alguna !!{structure} satisface a la vez
+todas las !!{sentence}s que contiene.
+
+Como las !!{formula}s se definen inductivamente y la satisfacción se define,
+a su vez, por inducción sobre la estructura de las !!{formula}s, podemos
+utilizar la inducción para demostrar propiedades de nuestra semántica y
+relacionar las nociones semánticas definidas. Reuniremos y demostraremos
+algunas de estas propiedades, en parte porque cada una tiene interés por sí
+misma, pero principalmente porque muchas resultarán útiles cuando pasemos a
+investigar la relación entre la semántica y los sistemas de !!{derivation}.
+Para ello también tendremos que definir (con precisión, es decir, por
+inducción) algunas nociones y operaciones sintácticas que todavía no hemos
+mencionado.
+
+\end{document}

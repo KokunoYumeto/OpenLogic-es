@@ -1,0 +1,55 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: undecidability-and-axiomatizability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{met}{nax}
+
+\olsection{La lógica de segundo orden no es axiomatizable}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+La lógica de segundo orden es indecidible.
+\end{thm}
+
+\begin{proof}
+Una !!{sentence} de primer orden es válida en la lógica de primer orden si y
+solo si es válida en la lógica de segundo orden, y la lógica de primer orden
+es indecidible.
+\end{proof}
+
+\begin{thm}
+\ollabel{cor:sol-not-axiomatizable}
+No existe ningún sistema de !!{derivation} correcto y completo para la
+lógica de segundo orden.
+\end{thm}
+
+\begin{proof}
+Sea $!A$ !!a{sentence} del lenguaje de la aritmética. $\Sat{N}{!A}$ si y
+solo si $\Th{PA^2} \Entails !A$. Sea $!P$ la conjunción de los nueve axiomas
+de~$\Th{PA^2}$. $\Th{PA^2} \Entails !A$ si y solo si
+$\Entails !P \lif !A$, es decir, $\Sat{M}{!P \lif !A}$. Consideremos ahora
+la !!{sentence}
+$\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]$
+que resulta de sustituir $\Obj{0}$ por $z$, $\prime$ por la variable de
+función unaria $u$, $+$ y $\times$ por las variables de función binaria $u'$ y $u''$, respectivamente, y $<$ por la variable de
+relación binaria~$L$, y de cuantificar universalmente. Es una
+oración válida de la lógica de segundo orden pura si y solo si la oración
+original era válida, si y solo si $\Th{PA^2} \Entails !A$, si y solo si
+$\Sat{N}{!A}$. Por tanto, si existiera un sistema de demostración correcto y
+completo para la lógica de segundo orden, podríamos usarlo para definir una
+enumeración computable $f\colon \Nat \to \Sent[L_A]$ de las !!{sentence}s
+verdaderas en~$\Struct{N}$. Esta función sería representable en~$\Th{Q}$
+mediante alguna fórmula de primer orden~$!B_f(x, y)$. Entonces la
+!!{formula}~$\lexists[x][!B_f(x, y)]$ definiría el conjunto de
+!!{sentence}s de primer orden verdaderas en~$\Struct{N}$, en contradicción
+con el teorema de Tarski.
+\end{proof}
+
+
+
+\end{document}

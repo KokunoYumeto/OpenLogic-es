@@ -1,0 +1,165 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{prf}
+\olsection{Funciones recursivas primitivas}
+
+Recordemos cómo podemos definir funciones nuevas a partir de otras ya
+existentes mediante recursión primitiva y composición.
+
+\begin{defn}
+  \ollabel{defn:primitive-recursion} Supongamos que $f$ es una función de
+  $k$ lugares ($k\ge 1$) y que $g$ es una función de $(k+2)$ lugares.
+  La función definida por \emph{recursión primitiva a partir de $f$ y $g$}
+  es la función de $(k+1)$ lugares~$h$ definida por las ecuaciones
+  \begin{align*}
+    h(x_0,\dots,x_{k-1},0) & =  f(x_0,\dots,x_{k-1}) \\
+    h(x_0,\dots,x_{k-1},y+1) & = g(x_0,\dots,x_{k-1}, y, h(x_0,\dots,x_{k-1}, y))
+  \end{align*}
+\end{defn}
+
+\begin{defn}
+  \ollabel{defn:composition} Supongamos que $f$ es una función de $k$
+  lugares y que $g_0$, \dots, $g_{k-1}$ son $k$ funciones, todas ellas de
+  $n$ lugares. La función definida por \emph{composición a partir de $f$
+    y $g_0$, \dots,~$g_{k-1}$} es la función de $n$ lugares~$h$ definida
+  por
+  \[
+  h(x_0, \dots, x_{n-1}) =
+  f(g_0(x_0, \dots, x_{n-1}), \dots, g_{k-1}(x_0, \dots, x_{n-1})).
+  \]
+\end{defn}
+
+Además de $\Succ$ y de las funciones de proyección
+\[
+\Proj{n}{i}(x_0,\dots,x_{n-1}) = x_i,
+\]
+para cada número natural $n$ y cada $i < n$, incluiremos entre las funciones
+recursivas primitivas la función~$\Zero(x) = 0$.
+
+\begin{defn}
+  El conjunto de las funciones recursivas primitivas es el conjunto de
+  funciones de $\Nat^n$ en $\Nat$ definido inductivamente por las cláusulas
+  siguientes:
+  \begin{enumerate}
+  \item $\Zero$ es recursiva primitiva.
+  \item $\Succ$ es recursiva primitiva.
+  \item Cada función de proyección $\Proj{n}{i}$ es recursiva primitiva.
+  \item Si $f$ es una función recursiva primitiva de $k$ lugares y $g_0$,
+    \dots,~$g_{k-1}$ son funciones recursivas primitivas de $n$ lugares,
+    entonces la composición de $f$ con $g_0$, \dots,~$g_{k-1}$ es recursiva
+    primitiva.
+  \item Si $f$ es una función recursiva primitiva de $k$ lugares y $g$ es
+    una función recursiva primitiva de $k+2$ lugares, entonces la función
+    definida por recursión primitiva a partir de $f$ y $g$ es recursiva
+    primitiva.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Dicho de forma más concisa, el conjunto de las funciones recursivas
+primitivas es el menor conjunto que contiene $\Zero$, $\Succ$ y las
+funciones de proyección~$\Proj{n}{j}$, y que es cerrado bajo composición y
+recursión primitiva.
+
+Otra manera de describir el conjunto de las funciones recursivas primitivas
+consiste en definirlo por «etapas». Sea $S_0$ el conjunto de las funciones
+iniciales: $\Zero$, $\Succ$ y las proyecciones. Estas son las funciones
+recursivas primitivas de etapa~$0$. Una vez definida una etapa $S_i$, sea
+$S_{i+1}$ el conjunto de todas las funciones obtenidas aplicando una sola
+instancia de composición o de recursión primitiva a funciones que ya están
+en~$S_i$. Entonces
+\[
+S = \bigcup_{i \in \Nat} S_i
+\]
+es el conjunto de todas las funciones recursivas primitivas.
+\end{explain}
+
+Comprobemos que $\Add$ es una función recursiva primitiva.
+
+\begin{prop}
+  La función suma $\Add(x,y) = x+y$ es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+Ya tenemos una definición recursiva primitiva de $\Add$ en términos de dos
+funciones $f$ y~$g$ que se ajusta al formato de
+\olref{defn:primitive-recursion}:
+\begin{align*}
+  \Add(x_0, 0) & = f(x_0) = x_0\\
+  \Add(x_0, y+1) & = g(x_0, y, \Add(x_0, y)) =
+  \Succ(\Add(x_0, y))
+\end{align*}
+Por tanto, $\Add$ es recursiva primitiva siempre que $f$ y $g$ también lo
+sean. Tenemos $f(x_0) = x_0 = \Proj{1}{0}(x_0)$, y las funciones de
+proyección cuentan como recursivas primitivas, de modo que $f$ es recursiva
+primitiva. La función $g$ es la función ternaria $g(x_0, y, z)$
+definida por
+\[
+g(x_0, y, z) = \Succ(z).
+\]
+Esto todavía no nos dice que $g$ sea recursiva primitiva, pues $g$ y
+$\Succ$ no son exactamente la misma función: $\Succ$ tiene un argumento,
+mientras que $g$ debe tener tres. Pero podemos definir $g$ «oficialmente»
+por composición como
+\[
+g(x_0, y, z) = \Succ(\Proj{3}{2}(x_0, y, z))
+\]
+Como $\Succ$ y $\Proj{3}{2}$ cuentan como funciones recursivas primitivas,
+$g$ también, pues puede definirse por composición a partir de funciones
+recursivas primitivas.
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-pr}
+  La función multiplicación $\Mult(x,y) = x \cdot y$ es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[cmp][rec][prf]{prop:mult-pr} mostrando que la definición
+  recursiva primitiva de $\Mult$ puede escribirse en la forma exigida por
+  \olref[cmp][rec][prf]{defn:primitive-recursion} y que las funciones
+  correspondientes $f$ y~$g$ son recursivas primitivas.
+\end{prob}
+
+\begin{ex}
+Este es nuestro primer ejemplo de una definición recursiva primitiva:
+\begin{align*}
+h(0) & =  1 \\
+h(y+1) & =  2 \cdot h(y).
+\end{align*}
+Esta función no puede ajustarse a la forma exigida por
+\olref{defn:primitive-recursion}, pues $k=0$. La definición también contiene
+las constantes $1$ y $2$. Para resolver el primer problema, introduzcamos un
+argumento ficticio y definamos la función~$h'$:
+\begin{align*}
+h'(x_0, 0) & =  f(x_0) = 1 \\
+h'(x_0, y+1) & =  g(x_0, y, h'(x_0, y)) = 2 \cdot h'(x_0, y).
+\end{align*}
+La función $f(x_0) = 1$ puede definirse a partir de $\Succ$ y $\Zero$ por
+composición: $f(x_0) = \Succ(\Zero(x_0))$. La función $g$ puede definirse
+por composición a partir de $g'(z) = 2 \cdot z$ y de proyecciones:
+\begin{align*}
+g(x_0, y, z) & = g'(\Proj{3}{2}(x_0, y, z))
+\intertext{y, a su vez, $g'$ puede definirse por composición como}
+g'(z) & = \Mult(g''(z), \Proj{1}{0}(z))
+\intertext{y}
+g''(z) & = \Succ(f(z)),
+\end{align*}
+donde $f$ es la anterior: $f(z) = \Succ(\Zero(z))$. Ahora que tenemos~$h'$,
+podemos volver a usar la composición para establecer $h(y) =
+h'(\Proj{1}{0}(y),\Proj{1}{0}(y))$. Esto muestra que $h$ puede definirse a
+partir de las funciones básicas mediante una secuencia de composiciones y
+recursiones primitivas; por tanto, $h$~es recursiva primitiva.
+\end{ex}
+
+\end{document}

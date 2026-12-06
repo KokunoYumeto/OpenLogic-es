@@ -1,0 +1,61 @@
+% Part: normal-modal-logic
+% Chapter: frame-correspondence
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{frd}{int}
+
+\olsection{Introducción}
+
+Una cuestión que interesa a los lógicos modales es la relación entre
+la relación de accesibilidad y la verdad de ciertas !!{formula}s en los
+modelos que tienen esa relación de accesibilidad. Por ejemplo,
+supongamos que la relación de accesibilidad es reflexiva, es decir, que
+para todo $w \in W$, $Rww$. En otras palabras, todo mundo es accesible
+desde sí mismo. Esto significa que, cuando $\Box !A$ es verdadera en un
+mundo~$w$, el propio $w$ se encuentra entre los mundos accesibles en los
+que~$!A$ debe ser verdadera. Por tanto, si la relación de
+accesibilidad~$R$ de~$\mModel{M}$ es reflexiva, entonces, cualesquiera
+que sean el mundo $w$ y la fórmula $!A$ que tomemos, $\Box !A \lif !A$
+será verdadera allí (en otras palabras, el esquema $\Box p \lif p$ y
+todas sus instancias de sustitución son verdaderos en~$\mModel{M}$).
+
+La recíproca, sin embargo, es falsa. No ocurre, por ejemplo, que si
+$\Box p \lif p$ es verdadera en~$\mModel{M}$, entonces $R$ sea
+reflexiva. Podemos encontrar con facilidad un modelo no reflexivo
+$\mModel{M}$ en el que $\Box p \lif p$ sea verdadera en todos los
+mundos: tómese el modelo con un único mundo~$w$, no accesible desde sí
+mismo, pero con $w \in V(p)$. Al elegir adecuadamente el valor de verdad
+de $p$, podemos hacer que $\Box p \lif p$ sea verdadera en un modelo
+que no es reflexivo.
+
+La solución consiste en eliminar de la ecuación la asignación de
+variables~$V$. Si exigimos que $\Box p \lif p$ sea verdadera en todos
+los mundos de~$\mModel{M}$, con independencia de qué mundos pertenezcan
+a~$V(p)$, entonces es necesario que $R$ sea reflexiva. En efecto, en
+todo modelo no reflexivo habrá al menos un mundo~$w$ tal que no $Rww$.
+Si fijamos $V(p) = W \setminus \{w\}$, entonces $p$ será verdadera en
+todos los mundos distintos de~$w$ y, por tanto, en todos los mundos
+accesibles desde~$w$ (pues $w$ no es accesible desde~$w$ y $w$ es el único
+mundo donde~$p$ es falsa). Por otra parte, $p$ es falsa en~$w$, de modo
+que $\Box p \lif p$ es falsa en~$w$.
+
+Esto sugiere introducir una notación para estructuras de modelos sin
+valuación: las llamamos \emph{marcos}. Un marco $\mModel{F}$ es
+sencillamente un par $\tuple{W, R}$ formado por un conjunto de mundos y
+una relación de accesibilidad. Se dice entonces que todo modelo
+$\tuple{W, R, V}$ está \emph{basado en} el marco $\tuple{W, R}$. A la
+inversa, un marco determina la clase de modelos basados en él, y una
+clase de marcos determina la clase de modelos basados en algún marco de
+la clase. Podemos definir además $\mModel{F} \Entails !A$, la noción de
+que !!a{formula} es \emph{válida} en un marco, como $\mSat{M}{!A}$ para
+todo $\mModel{M}$ basado en~$\mModel{F}$.
+
+Con esta notación podemos establecer relaciones de correspondencia
+entre !!{formula}s y clases de marcos: por ejemplo, $\mModel{F}
+\Entails \Box p \lif p$ si y solo si $\mModel{F}$ es reflexivo.
+
+\end{document}

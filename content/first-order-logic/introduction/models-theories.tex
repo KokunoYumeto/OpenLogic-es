@@ -1,0 +1,70 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: models-theories
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{mod}
+
+\olsection{Modelos y teorías}
+
+Una vez definidas la sintaxis y la semántica de la lógica de primer orden,
+podemos comenzar a investigar las propiedades de las !!{structure}s y las
+nociones semánticas. También podemos definir sistemas de !!{derivation} e
+investigarlos. Dado un conjunto de !!{sentence}s, podemos preguntar: ¿qué
+!!{structure}s hacen verdaderas todas las !!{sentence}s de ese conjunto?
+Dado un conjunto de !!{sentence}s~$\Gamma$, !!a{structure}~$\Struct{M}$ que
+las satisface se denomina \emph{modelo de~$\Gamma$}. Podemos partir
+de~$\Gamma$ e intentar encontrar sus modelos: ¿qué aspecto tienen?, ¿qué tan
+grandes o pequeños deben ser? Pero también podemos partir de una sola
+!!{structure} o de una colección de !!{structure}s y preguntar: ¿qué
+!!{sentence}s son verdaderas en ellas? ¿Hay !!{sentence}s que
+\emph{caractericen} estas !!{structure}s, en el sentido de que sean verdaderas precisamente en esas estructuras? Este tipo de preguntas
+pertenece al ámbito de la \emph{teoría de modelos}. También constituye la
+base del \emph{método axiomático}: describir una colección de !!{structure}s
+mediante un conjunto de !!{sentence}s, los axiomas de una teoría. Esto es
+posible gracias a la observación de que exactamente aquellas !!{sentence}s
+que son consecuencia lógica de los axiomas en la lógica de primer orden son
+verdaderas en todos los modelos de los axiomas.
+
+Como ejemplo muy sencillo, consideremos los preórdenes. Un preorden es una
+relación~$R$ sobre algún conjunto~$A$ que es a la vez reflexiva y transitiva.
+Un conjunto no vacío~$A$ dotado de una relación binaria $R \subseteq A \times A$ es
+exactamente lo que necesitaríamos para dar !!a{structure} de un lenguaje de
+primer orden con un único símbolo de relación binaria~$\Obj P$: haríamos
+$\Domain{M} = A$ y $\Assign{\Obj P}{M} = R$. Como $R$ es un preorden, es
+reflexiva y transitiva, y podemos encontrar un conjunto~$\Gamma$ de
+!!{sentence}s de la lógica de primer orden que expresan estas propiedades:
+\begin{align*}
+  & \lforall[\Obj v_0][\Atom{\Obj P}{\Obj v_0,\Obj v_0}]\\
+  & \lforall[\Obj v_0][\lforall[\Obj v_1][\lforall[\Obj v_2][((\Atom{\Obj P}{\Obj v_0,\Obj v_1} \land \Atom{\Obj P}{\Obj v_1,\Obj v_2}) \lif \Atom{\Obj P}{\Obj v_0,\Obj v_2})]]]
+\end{align*}
+Estas !!{sentence}s son simplemente las simbolizaciones de «para todo~$x$,
+$Rxx$» ($R$ es reflexiva) y «siempre que $Rxy$ y $Ryz$, también $Rxz$»
+($R$ es transitiva). Vemos que !!a{structure}~$\Struct{M}$ es un modelo de
+estas dos !!{sentence}s~$\Gamma$ si y solo si $R$ (es decir,
+$\Assign{\Obj P}{M}$) es un preorden sobre~$A$ (es decir, $\Domain{M}$). En
+otras palabras, los modelos de $\Gamma$ son exactamente los preórdenes sobre conjuntos no vacíos.
+Toda propiedad de todos los preórdenes sobre conjuntos no vacíos que pueda expresarse en el lenguaje
+de primer orden que solo tiene~$\Obj P$ como !!{predicate} (como la
+reflexividad y la transitividad anteriores) es consecuencia lógica de las dos
+!!{sentence}s de~$\Gamma$, y viceversa. Por tanto, cualquier propiedad que
+demostremos acerca de los modelos de~$\Gamma$ queda demostrada para todos los
+preórdenes sobre conjuntos no vacíos.
+
+Para cualquier teoría y clase de modelos particulares (como $\Gamma$ y
+todos los preórdenes sobre conjuntos no vacíos), habrá preguntas interesantes acerca de lo que puede y
+no puede expresarse en el lenguaje de primer orden correspondiente. Algunas
+propiedades de las !!{structure}s son interesantes para todos los lenguajes
+y clases de modelos, a saber, las relativas al tamaño del !!{domain}. Por
+ejemplo, si el lenguaje incluye identidad, puede expresarse que el !!{domain} contiene exactamente
+$n$~!!{element}s, para cualquier~$n \in \PosInt$. También puede expresarse,
+mediante un conjunto infinito de !!{sentence}s, que el !!{domain} es
+infinito. Pero no puede expresarse que el dominio sea finito ni que sea
+!!{nonenumerable}. Estos resultados acerca de las limitaciones de los
+lenguajes de primer orden son consecuencias de los teoremas de compacidad y
+de L\"owenheim--Skolem.
+
+\end{document}

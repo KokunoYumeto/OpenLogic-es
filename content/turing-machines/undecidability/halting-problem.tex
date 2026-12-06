@@ -1,0 +1,155 @@
+% Part: computability
+% Chapter: machines-computations
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{und}{hal}
+\olsection{El problema de la parada}
+
+\begin{explain}
+Supongamos que hemos fijado alguna enumeración de descripciones de máquinas
+de Turing. De este modo, cada máquina de Turing recibe un \emph{índice}: su
+lugar en la enumeración $M_0$, $M_1$, $M_2$, $M_3$, \dots{} de descripciones de
+máquinas de Turing.
+
+Sabemos que debe haber funciones no computables por Turing: el conjunto de
+descripciones de máquinas de Turing ---y, por tanto, el conjunto de
+máquinas de Turing--- es !!{enumerable}, pero el conjunto de todas las
+funciones de $\Nat$ en $\Nat$ no lo es. Pero también podemos encontrar
+ejemplos concretos de funciones no computables. Una de estas funciones es
+la función de parada.
+\end{explain}
+
+\begin{defn}[Función de parada]
+ La \emph{función de parada}~$h$ se define mediante
+\[
+h(e,n) =
+\begin{cases}
+  \text{0} & \text{si la máquina~$M_e$ no se detiene para la entrada $n$} \\
+  \text{1} & \text{si la máquina~$M_e$ se detiene para la entrada $n$}
+\end{cases}
+\]
+\end{defn}
+
+\begin{defn}[Problema de la parada]
+El \emph{problema de la parada} es el problema de determinar (para
+cualesquiera $e$, $n$) si la máquina de Turing~$M_e$ se detiene para una
+entrada de~$n$ marcas.
+\end{defn}
+
+\begin{explain}
+Demostramos que~$h$ no es computable por Turing demostrando que una función
+relacionada,~$s$, no es computable por Turing. Esta demostración se apoya en
+el hecho de que todo cuanto pueda ser computado por una máquina de Turing
+puede ser computado por una máquina de Turing disciplinada
+(\olref[mac][dis]{sec}), y en el hecho de que dos máquinas de Turing pueden
+conectarse para crear una sola máquina (\olref[mac][cmb]{sec}).
+\end{explain}
+
+\begin{defn} La función~$s$ se define mediante
+\[
+s(e) =
+\begin{cases}
+  \text{0} & \text{si la máquina~$M_e$ no se detiene para la entrada $e$} \\
+  \text{1} & \text{si la máquina~$M_e$ se detiene para la entrada $e$}
+\end{cases}
+\]
+\end{defn}
+
+\begin{lem}
+La función~$s$ no es computable por Turing.
+\end{lem}
+
+\begin{proof}
+Supongamos, para obtener una contradicción, que la función~$s$ es computable
+por Turing. Entonces habría una máquina de Turing~$S$ que computaría~$s$.
+Podemos suponer, sin pérdida de generalidad, que, cuando $S$ se detiene, lo
+hace mientras examina la casilla~$1$ (es decir, que es disciplinada).
+Esta máquina puede «conectarse» con otra máquina~$J$, que se detiene si se
+inicia con la entrada~$0$ (es decir, si lee $\TMblank$ en el estado inicial
+mientras examina la casilla situada a la derecha del símbolo de fin de
+cinta) y que, en caso contrario, se aleja hacia la derecha sin detenerse
+nunca. $S \concat J$, la máquina creada conectando $S$ con~$J$, es una
+máquina de Turing, de modo que es $M_e$ para algún~$e$ (es decir, aparece en
+algún lugar de la enumeración). Iníciese $M_e$ con una entrada de~$e$
+$\TMstroke$. Hay dos posibilidades: o bien $M_e$ se detiene, o bien no se
+detiene.
+\begin{enumerate}
+\item Supóngase que $M_e$ se detiene para una entrada de $e$ $\TMstroke$.
+  Entonces $s(e) = 1$. Por tanto, cuando $S$ se inicia con~$e$, se detiene
+  con un único $\TMstroke$ como salida en la cinta. Entonces $J$ comienza
+  con un $\TMstroke$ en la cinta. En ese caso $J$ no se detiene. Pero $M_e$
+  es la máquina $S \concat J$, de modo que debería hacer exactamente lo que
+  harían $S$ y después $J$ (es decir, en este caso, alejarse hacia la
+  derecha sin detenerse nunca). Por tanto, $M_e$ no puede detenerse para
+  una entrada de $e$ $\TMstroke$.
+
+\item Supóngase ahora que $M_e$ no se detiene para una entrada de $e$
+  $\TMstroke$. Entonces $s(e) = 0$, y $S$, cuando se inicia con la entrada
+  ~$e$, se detiene con una cinta vacía. $J$,~cuando se inicia con una cinta
+  vacía, se detiene inmediatamente. De nuevo, $M_e$ hace lo que harían $S$
+  y después~$J$, de modo que $M_e$ debe detenerse para una entrada de $e$
+  $\TMstroke$.
+\end{enumerate}
+En cada caso llegamos a una contradicción con nuestra suposición. Esto
+demuestra que no puede haber una máquina de Turing~$S$: $s$~no es
+computable por Turing.
+\end{proof}
+
+\begin{thm}[Irresolubilidad del problema de la parada]
+\ollabel{thm:halting-problem} El problema de la parada es irresoluble, es
+decir, la función~$h$ no es computable por Turing.
+\end{thm}
+
+\begin{proof}
+Supóngase que $h$ fuera computable por Turing, por ejemplo mediante una
+máquina de Turing~$H$. Podríamos usar $H$ para construir una máquina de
+Turing que computara~$s$: primero se hace una copia de la entrada (separada
+por un símbolo~$\TMblank$). Después se vuelve al principio y se ejecuta~$H$.
+Es evidente que podemos construir una máquina que haga lo primero (véase
+\cref{tur:mac:dis:prob:copier}) y, si $H$ existiera, podríamos «conectarla»
+a una máquina copiadora de este tipo para obtener una nueva máquina que
+determinara si $M_e$ se detiene para la entrada~$e$, es decir, que
+computara~$s$. Pero ya hemos demostrado que no puede existir tal máquina.
+Por tanto, $h$~tampoco es computable por Turing.
+\end{proof}
+
+\begin{prob}
+El problema de la parada con entrada tres (3-Halt) es el problema de dar un
+procedimiento de decisión para determinar si una máquina de Turing elegida
+arbitrariamente se detiene para una entrada de tres $\TMstroke$ en una
+cinta que, por lo demás, está vacía. Demuestre que el problema 3-Halt es
+irresoluble.
+\end{prob}
+
+\begin{prob}
+Demuestre que, si el problema de la parada es resoluble para los pares de
+máquina de Turing y entrada $M_e$ y~$n$ en los que $e \neq n$, entonces
+también es resoluble para los casos en los que $e = n$.
+\end{prob}
+
+\begin{prob}
+Demostramos que el problema de la parada es irresoluble cuando parte de la
+entrada es un número~$e$ que identifica una máquina de Turing~$M_e$ mediante una
+enumeración de todas las máquinas de Turing. ¿Qué ocurre si permitimos usar
+directamente como entrada la descripción de máquinas de Turing de
+\olref[tur][und][enu]{sec}? ¿Puede haber una máquina de Turing que decida
+el problema de la parada, pero reciba como entrada descripciones de
+máquinas de Turing en lugar de índices? Explique por qué sí o por qué no.
+\end{prob}
+
+\begin{prob} Demuestre que la función \emph{parcial}~$s'$ definida mediante
+  \[
+  s'(e) =
+  \begin{cases}
+    \text{1} & \text{si la máquina~$M_e$ se detiene para la entrada $e$}\\
+    \text{sin definir} & \text{si la máquina~$M_e$ no se detiene para la entrada $e$}
+  \end{cases}
+  \]
+  \emph{es} computable por Turing.
+\end{prob}
+
+\end{document}

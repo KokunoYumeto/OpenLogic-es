@@ -1,0 +1,162 @@
+% Parte: teoría de la demostración
+% Capítulo: deducción natural
+% Sección: secuentes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nat}{seq}[es]
+
+\olsection{Deducción natural con secuentes: \Log{N2c} y~\Log{N2i}}
+
+!!^a{proof}~$\delta$ en \Log{N1c} o \Log{N1i} muestra que su
+!!{formula} final~$!A$ se sigue de sus supuestos abiertos. Si $\Gamma$ es
+el conjunto de !!{formula}s~$!B$, donde $!B^x$ aparece como supuesto
+abierto en~$\delta$, podemos escribir esto como $\delta \Proves \Gamma
+\Sequent !A$. Esto sugiere que también podemos formular un sistema de
+deducción natural para secuentes. En tal sistema, cada secuente contiene
+la información de qué supuestos abiertos depende la !!{formula} de la derecha,
+es decir, cuáles están abiertos en la subdemostración que termina en un
+secuente. Esta es la deducción natural con secuentes, o
+deducción natural «al estilo de los secuentes», y denominamos a los sistemas resultantes \Log{N2c} y~\Log{N2i}.
+
+Para hacer más estrecha la correspondencia entre \Log{N1} y \Log{N2},
+tomemos los conjuntos~$\Gamma$ de la izquierda formados por
+!!{formula}s etiquetadas~$x:!B$. Puesto que las reglas de \Log{N1} solo operan sobre
+las !!{formula}s de las premisas, es decir, las !!{formula}s finales de las
+subdemostraciones inmediatas, las operaciones lógicas de las reglas de \Log{N2} actúan sobre el
+sucedente del secuente, mientras que el contexto registra los supuestos
+y sus descargas. Por tanto, podemos referirnos simplemente como contexto
+a las fórmulas etiquetadas situadas a la izquierda de los secuentes.
+
+En lugar de supuestos, las demostraciones de \Log{N2} tienen como secuentes superiores
+axiomas de la forma
+\[x:!A \Sequent !A.\]
+Las reglas corresponden exactamente a las reglas de \Log{N1} y se dan
+en \olref{tab:N2}.
+
+\subfile{rules-N2}
+
+Como debemos permitir (al igual que en \Log{N1c} y \Log{N1i}) que las
+reglas \Intro{\lif}, \Intro{\lnot}, \Elim{\lor}, \Elim{\lexists} y \FalseCl
+puedan descargar efectivamente supuestos, pero no tengan que hacerlo, permitimos aplicaciones
+correctas de las reglas correspondientes en \Log{N2c} y~\Log{N2i}
+también cuando las !!{formula}s de contexto correspondientes $!A$, $!B$ y
+$!A(a)$, así como $\lnot !A$ para \FalseCl, no estén presentes en el contexto de la premisa pertinente.
+
+\begin{prop}
+Si $\delta$ es !!a{proof} en~\Log{N1c} o \Log{N1i} de~$!A$, entonces
+existe !!a{proof}~$\delta'$ de $\Gamma \Sequent !A$ en~\Log{N2c}
+(\Log{N2i}), donde $\Gamma$ es el conjunto de todos los~$x:!B$ tales que $!B^x$
+es un supuesto abierto de~$\delta$.
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre $n=\pheight{\delta}$. Si $n=0$, $\delta$ es un único
+  supuesto abierto~$!A^x$. Entonces $\Gamma = \{x:!A\}$ y $\Gamma
+  \Sequent !A$ es un axioma de \Log{N2c} o~\Log{N2i}.
+
+  Si $n>0$, distinguimos casos según la última inferencia
+  de~$\delta$. Examinamos solo un caso; los demás quedan como
+  ejercicios.
+
+  Supongamos que la última inferencia es $\Intro{\lif}$. Entonces $\delta$ termina en
+  \[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  Por hipótesis de inducción, existe !!a{proof}~$\delta_1'$ en~\Log{N2c}
+  (\Log{N2i}) de $\Gamma' \Sequent !C$, donde $\Gamma'$ son los
+  supuestos etiquetados abiertos en~$\delta_1$. Si $!B^x$ es un supuesto
+  abierto de $\delta_1$, entonces se descarga en la inferencia \Intro{\lif},
+  y los supuestos abiertos de~$\delta$ son $\Gamma =
+  \Gamma' \setminus \{x:!B\}$. En otras palabras, $\delta_1'$ es
+  !!a{proof} de~$x:!B, \Gamma \Sequent !C$, y podemos tomar $\delta'$
+  como
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  Si $!B^x$ no es un supuesto abierto de~$\delta_1$, entonces \Intro{\lif}
+  no descarga ningún supuesto, y los supuestos abiertos de
+  $\delta$ y $\delta_1$ coinciden. Como no se exige que la fórmula de contexto
+  $x:!B$ esté presente en la premisa de \Intro{\lif}
+  en~\Log{N2c} y~\Log{N2i}, podemos tomar $\delta'$ como
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  Los casos en que $\delta$ termina en otra regla son similares.
+\end{proof}
+
+\begin{prop}
+Si $\delta$ es !!a{proof} en \Log{N2c} o \Log{N2i} de $\Gamma
+\Sequent !A$, entonces existe !!a{proof}~$\delta'$ en \Log{N1c}
+(\Log{N1i}) con !!{formula} final~$!A$ y supuestos abiertos $!B^x$ para
+cada $x:!B \in \Gamma$.
+\end{prop}
+
+\begin{proof}
+  Procedemos de nuevo por inducción sobre la !!{height}~$n$ de~$\delta$. Si
+  $n=0$, $\delta$ es un axioma, $x:!A \Sequent !A$. La
+  !!{proof}~$\delta'$ es el supuesto~$!A^x$.
+
+  Si $n>0$, distinguimos casos según la última inferencia
+  de~$\delta$. Por ejemplo, si esa inferencia es~$\Intro{\lif}$,
+  $\delta$~termina en
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ o }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  Por hipótesis de inducción, existe !!a{proof}~$\delta_1'$ en~\Log{N1c}
+  (\Log{N1i}) de~$!C$. En el primer caso, $!B^x$ es un supuesto abierto
+  de~$\delta_1'$; en el segundo caso no lo es. Podemos tomar
+  la !!{proof}~$\delta'$ como
+  \[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1'$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ o }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  respectivamente.
+\end{proof}
+
+\end{document}

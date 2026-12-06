@@ -1,0 +1,104 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: well-behaved-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{dis}
+\olsection{Máquinas disciplinadas}
+
+\begin{explain}
+En la \olref[hal]{sec} consideramos máquinas de Turing que tienen
+un único estado de parada designado~$h$; se garantiza que tales máquinas,
+si llegan a detenerse, lo hagan en el estado~$h$. De este modo, las
+máquinas con un único estado de parada son más «disciplinadas» de lo que
+permitimos que sean las máquinas de Turing en general. Hay otras
+restricciones que podríamos imponer al comportamiento de las máquinas de
+Turing. Por ejemplo, tampoco hemos prohibido que una máquina de Turing
+borre el marcador de fin de cinta de la casilla~$0$, ni que intente
+desplazarse a la izquierda desde la casilla~$0$. (Nuestra definición
+afirma que, en este caso, el cabezal simplemente permanece en la
+casilla~$0$; otras definiciones hacen que la máquina se detenga.) Del mismo
+modo, a veces es conveniente poder suponer que una máquina de Turing, si
+llega a detenerse, lo hace en la casilla~$1$.
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+Una máquina de Turing~$M$ es \emph{disciplinada} si y solo si
+\begin{enumerate}
+    \item tiene un único estado de parada designado~$h$,
+    \item si llega a detenerse, lo hace mientras examina la casilla~$1$,
+    \item nunca borra el símbolo $\TMendtape$ de la casilla~$0$, y
+    \item nunca intenta desplazarse a la izquierda desde la casilla~$0$.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Ya hemos explicado que cualquier máquina de Turing puede transformarse en
+otra con el mismo comportamiento, pero con un estado de parada designado.
+Esto se hace simplemente añadiendo un nuevo estado~$h$ y una instrucción
+$\delta(q, \sigma) = \tuple{h, \sigma, N}$ para todo par
+$\tuple{q,\sigma}$ en el que la $\delta$~original no esté definida. Es
+cierto, aunque tedioso de demostrar, que cualquier máquina de Turing~$M$
+puede transformarse en una máquina de Turing disciplinada~$M'$ que se
+detiene para las mismas entradas y produce la misma salida. Por ejemplo,
+una vez garantizado que el marcador del extremo izquierdo se conserva y
+se distingue de cualquier otro símbolo igual de la cinta, si la máquina
+se detiene fuera de la casilla~$1$, podemos añadir instrucciones para que
+el cabezal se desplace a la izquierda hasta ese marcador, avance después
+una casilla a la derecha y, por último, se detenga. Dejamos al lector la tarea
+de pensar cómo pueden satisfacerse las demás condiciones.
+\end{explain}
+
+\begin{ex}
+    En \olref{fig:adder-disc} mostramos las transiciones que convierten
+    la máquina de suma de \olref[una]{ex:adder} en una máquina disciplinada
+    para sus entradas numéricas. Para obtener una máquina disciplinada
+    sobre cualquier entrada, también deben completarse los casos no
+    mostrados mediante la construcción general de esta sección.
+    \begin{figure}\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]\caption{Una máquina de suma disciplinada}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined} Para toda máquina de Turing~$M$,
+existe una máquina de Turing disciplinada~$M'$ que se detiene con salida
+~$O$ si $M$~se detiene con salida~$O$, y que no se detiene si $M$~no se
+detiene. En particular, toda función $f\colon\Nat^n \to \Nat$ computable
+por una máquina de Turing también es computable por una máquina de Turing
+disciplinada.
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+Proporcione una máquina disciplinada que compute $f(x) = x+1$.
+\end{prob}
+
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+Encuentre una máquina disciplinada que, cuando se inicie con la entrada
+$\TMstroke^n$ para $n>0$, produzca la salida $\TMstroke^n \concat \TMblank \concat
+\TMstroke^n$, y que, para $n=0$, produzca la cadena vacía.
+\end{prob}
+
+\end{document}

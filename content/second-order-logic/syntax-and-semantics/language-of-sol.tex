@@ -1,0 +1,41 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: language-of-sol
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{lan}
+
+\olsection{El lenguaje de la lógica de segundo orden}
+
+Al igual que en la lógica de primer orden, las expresiones de la lógica de
+segundo orden se construyen a partir de un vocabulario básico que contiene
+\emph{!!{variable}s}, \emph{!!{constant}s}, \emph{!!{predicate}s} y, a veces,
+\emph{!!{function}s}. A partir de estos, junto con las conectivas lógicas, los
+cuantificadores y los signos de puntuación, como paréntesis y comas, se forman
+\emph{términos} y \emph{!!{formula}s}. La diferencia es que, además de
+variables para objetos, la lógica de segundo orden contiene también variables
+para relaciones y funciones, y permite cuantificar sobre ellas. Por tanto,
+los símbolos lógicos de la lógica de segundo orden son los de la lógica de
+primer orden, más los siguientes:
+
+\begin{enumerate}
+\item Un conjunto !!{denumerable} de !!{variable}s de relación de segundo
+  orden de cada aridad~$n$: $\Obj V_0^n$, $\Obj V_1^n$, $\Obj V_2^n$, \dots
+\item Un conjunto !!{denumerable} de !!{variable}s de función de segundo
+  orden: $\Obj u_0^n$, $\Obj u_1^n$, $\Obj u_2^n$, \dots
+\end{enumerate}
+
+En la lógica de primer orden suele incluirse el !!{identity}~$\eq$. En la
+lógica de primer orden, los símbolos no lógicos de un lenguaje~$\Lang{L}$ son
+esenciales para permitirnos expresar algo interesante. Desde luego, hay
+!!{sentence}s que no usan símbolos no lógicos, pero solo con~$\eq$ es difícil
+decir algo interesante. En la lógica de segundo orden, puesto que disponemos
+de una cantidad ilimitada de variables de relación y de función, podemos decir
+todo lo que podemos decir en un lenguaje de primer orden incluso sin disponer
+de un conjunto especial de símbolos no lógicos.
+
+\end{document}
+

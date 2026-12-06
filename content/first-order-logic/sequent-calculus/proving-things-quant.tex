@@ -1,0 +1,58 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things-quant
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{seq}{prq}
+
+\olsection{\usetoken{P}{derivation} con cuantificadores}
+
+\begin{ex} Dé una !!{derivation} de $\Log{LK}$ del secuente $\lexists[x][\lnot !A(x)]
+\Sequent \lnot \lforall[x][!A(x)]$.
+
+Cuando trabajamos con cuantificadores, debemos asegurarnos de no violar la condición de variable propia y, a veces, esto requiere que ajustemos el orden en que realizamos ciertas inferencias. En general, es útil intentar ocuparse primero de las reglas sujetas a la condición de variable propia (estarán más abajo en la demostración terminada). Además, conviene anticipar qué forma podría tener el secuente inicial. En nuestro caso tendrá que ser algo así como $!A(a) \Sequent !A(a)$. Eso significa que cuando «invirtamos» las reglas de los cuantificadores, tendremos que elegir el mismo término, que llamaremos $a$, tanto para la regla $\lforall$ como para la regla $\lexists$. Si elegimos términos diferentes para cada regla, terminaríamos con algo como $!A(a) \Sequent !A(b)$, que, en general, no es derivable.
+
+Empezando como siempre, escribimos \begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree} Podríamos aplicar o bien la regla \LeftR{\exists} o la regla \RightR{\lnot}. Dado que la regla \LeftR{\exists} está sujeta a la condición de variable propia, conviene aplicarla cuanto antes, así que empezaremos por ella. \begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree} Aplicando las reglas \LeftR{\lnot} y \RightR{\lnot} hacia atrás, obtenemos \begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree} En este punto, nuestra única opción es aplicar la regla \LeftR{\forall}. Dado que esta regla no está sujeta a la restricción de la variable propia, podemos aplicarla sin dificultad. Recordemos que queremos obtener un secuente inicial (de la forma $!A(a) \Sequent !A(a)$), por lo que debemos elegir $a$ como nuestro argumento para $!A$ cuando aplicamos la regla. \begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree} Es importante, especialmente cuando se trata de cuantificadores, verificar en este punto que no se haya violado la condición de variable propia. Dado que la única regla que aplicamos que está sujeta a la condición de variable propia fue \LeftR{\exists}, y la variable propia~$a$ no ocurre en su secuente inferior (el secuente final), esta es una !!{derivation} correcta. \end{ex}
+
+\begin{prob} En estos ejercicios, las fórmulas indicadas tienen como posibles variables libres únicamente las mostradas entre paréntesis, y $!B$ sin argumentos es una oración. Las sustituciones por variables se realizan sin captura, renombrando previamente las variables ligadas cuando sea necesario. Dé !!{derivation}s de los siguientes secuentes: \begin{enumerate} \item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$. \item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$. \item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$. \item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$. \item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$. \item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$. \end{enumerate} \end{prob}
+
+\begin{prob} En estos ejercicios, las fórmulas indicadas tienen como posibles variables libres únicamente las mostradas entre paréntesis, y $!B$ sin argumentos es una oración. Las sustituciones por variables se realizan sin captura, renombrando previamente las variables ligadas cuando sea necesario. Dé !!{derivation}s de los siguientes secuentes: \begin{enumerate} \item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$. \item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$. \item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$. \end{enumerate} (Utilice la regla $\RightR{\Contraction}$ en estas derivaciones.) \end{prob}
+
+\end{document}
+

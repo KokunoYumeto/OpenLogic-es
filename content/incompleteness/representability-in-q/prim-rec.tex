@@ -1,0 +1,59 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: prim-rec
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{pri}
+\olsection{Simulación de la recursión primitiva}
+
+Ahora podemos mostrar que la definición por recursión primitiva puede
+``simularse'' mediante minimización regular usando la función beta. Supongamos
+que tenemos $f(\vec x)$ y $g(\vec x, y, z)$. Entonces la función~$h(\vec x,y)$
+definida a partir de $f$ y~$g$ por recursión primitiva es
+\begin{align*}
+h(\vec x, 0) & =  f(\vec x) \\
+h(\vec x, y+1) & =  g(\vec x, y, h(\vec x, y)).
+\end{align*}
+Debemos mostrar que $h$ puede definirse a partir de $f$ y~$g$ usando únicamente
+composición y minimización regular, con las funciones básicas y las funciones
+definidas a partir de ellas mediante composición y minimización regular (como,
+por ejemplo,~$\beta$).
+
+\begin{lem}
+\ollabel{lem:prim-rec}
+Si $h$ puede definirse a partir de $f$ y $g$ usando recursión primitiva, puede
+definirse a partir de $f$, $g$, las funciones $\Zero$, $\Succ$,
+$\Proj{n}{i}$, $\Add$, $\Mult$, $\Char{=}$, mediante composición y
+minimización regular.
+\end{lem}
+
+\begin{proof}
+Primero, definimos una función auxiliar $\hat h(\vec x, y)$ que devuelve el
+menor número~$d$ tal que $d$ codifica una secuencia que satisface
+\begin{enumerate}
+\item $(d)_0 = f(\vec x)$, y
+\item para cada $i < y$, $(d)_{i+1} = g(\vec x, i, (d)_i)$,
+\end{enumerate}
+donde ahora $(d)_i$ abrevia $\beta(d,i)$. En otras palabras, $\hat h$ devuelve el menor código, respecto de $\beta$,
+de la secuencia $\tuple{h(\vec x, 0), h(\vec x, 1), \dots, h(\vec x, y)}$.
+Podemos escribir $\hat h$ como
+\[
+\hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
+  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i))})}.
+\]
+Obsérvese que aquí no se necesita recursión primitiva, sino solo minimización.
+La función que minimizamos es regular por el lema de la función beta
+\olref[bet]{lem:beta}.
+
+Pero ahora tenemos
+\[
+h(\vec x, y) = \beta(\hat h(\vec x, y), y),
+\]
+por lo que $h$ puede definirse a partir de $f$, $g$ y las funciones básicas usando
+únicamente composición y minimización regular.
+\end{proof}
+
+\end{document}

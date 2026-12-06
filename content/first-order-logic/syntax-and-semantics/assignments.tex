@@ -1,0 +1,361 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: assignments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{ass}
+
+\olsection{Asignaciones de variables}
+
+\begin{explain}
+Una asignación de !!{variable}s~$s$ proporciona un valor para \emph{cada}
+variable, y hay una cantidad infinita de ellas. Por supuesto, esto no es
+necesario. Exigimos que las asignaciones de !!{variable}s asignen valores a
+todas las !!{variable}s simplemente porque facilita mucho las cosas. El valor
+de un término~$t$, y el que !!a{formula}~$!A$ se satisfaga o no en
+!!a{structure} con respecto a~$s$, solo dependen de las asignaciones que~$s$
+hace a las !!{variable}s de~$t$ y a las !!{variable}s libres de~$!A$. Este es
+el contenido de las dos proposiciones siguientes. Para precisar la idea de
+«depender de», mostramos que dos asignaciones de variables cualesquiera que
+coincidan en todas las variables de~$t$ dan el mismo valor, y que, si dos
+asignaciones de variables coinciden en todas las variables libres de~$!A$,
+entonces $!A$ se satisface con respecto a una si y solo si se satisface con
+respecto a la otra.
+\end{explain}
+
+\begin{prop}\ollabel{prop:valindep}
+Si las !!{variable}s de un término~$t$ se encuentran entre $x_1$, \dots,~$x_n$, y $s_1(x_i) = s_2(x_i)$ para $i = 1$, \dots,~$n$, entonces
+$\Value{t}{M}[s_1] = \Value{t}{M}[s_2]$.
+\end{prop}
+
+\begin{proof}
+Por inducción sobre la complejidad de~$t$. En el caso base, $t$ puede ser
+!!a{constant} o una de las variables~$x_1$, \dots,~$x_n$. Si $t = c$,
+entonces $\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$. Si
+$t = x_i$, $s_1(x_i) = s_2(x_i)$ por la hipótesis de la proposición y, por
+tanto, $\Value{t}{M}[s_1] = s_1(x_i) = s_2(x_i) = \Value{t}{M}[s_2]$.
+
+Para el paso inductivo, supóngase que $t = \Atom{f}{t_1, \dots, t_k}$ y que
+la afirmación vale para $t_1$, \dots, $t_k$. Entonces
+\begin{align*}
+  \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
+\intertext{Para $j = 1$, \dots,~$k$, las !!{variable}s de~$t_j$ están entre
+    $x_1$, \dots,~$x_n$. Por la hipótesis de inducción,
+    $\Value{t_j}{M}[s_1] = \Value{t_j}{M}[s_2]$. Por tanto,}
+\Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]) \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_2], \dots, \Value{t_k}{M}[s_2]) \\
+  & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_2] = \Value{t}{M}[s_2].
+\end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:satindep}
+Si las !!{variable}s libres de $!A$ se encuentran entre $x_1$, \dots,~$x_n$,
+y $s_1(x_i) = s_2(x_i)$ para $i = 1$, \dots,~$n$, entonces
+$\Sat{M}{!A}[s_1]$ si y solo si $\Sat{M}{!A}[s_2]$.
+\end{prop}
+
+\begin{proof}
+Usamos inducción sobre la complejidad de $!A$. En el caso base, cuando $!A$
+es atómica, $!A$ puede ser:
+\iftag{prvTrue}{$\ltrue$,}{}
+\iftag{prvFalse}{$\lfalse$,}{}
+$\Atom{R}{t_1, \dots, t_k}$ para un símbolo de predicado de $k$ lugares~$R$ y términos
+$t_1$, \dots,~$t_k$, o $\eq[t_1][t_2]$ para términos $t_1$ y~$t_2$. En los
+dos últimos casos, solo mostramos la implicación de izquierda a derecha del
+!!{biconditional}, pues la demostración de la recíproca es simétrica.
+
+\begin{enumerate}
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{se cumplen tanto $\Sat{M}{\indfrm}[s_1]$ como
+    $\Sat{M}{\indfrm}[s_2]$.}}{}
+
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{se cumplen tanto $\Sat/{M}{!A}[s_1]$ como
+    $\Sat/{M}{!A}[s_2]$.}}{}
+
+\item
+  \indcase{!A}{\Atom{R}{t_1, \ldots, t_k}}{supóngase
+    $\Sat{M}{\indfrm}[s_1]$. Entonces
+    \[
+    \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
+    \in \Assign{R}{M}.
+    \]
+    Para $i = 1$, \dots,~$k$, $\Value{t_i}{M}[s_1] =
+    \Value{t_i}{M}[s_2]$ por \olref{prop:valindep}. Por tanto, también
+    tenemos $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2]
+    \rangle \in \Assign{R}{M}$ y, en consecuencia,
+    $\Sat{M}{\indfrm}[s_2]$.}
+\item
+  \indcase{!A}{\eq[t_1][t_2]}{supóngase $\Sat{M}{\indfrm}[s_1]$.
+    Entonces $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$. Por tanto,
+    \begin{align*}
+      \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
+      & \text{(por \olref{prop:valindep})} \\
+      & = \Value{t_2}{M}[s_1] 
+      & \text{(pues $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
+      &= \Value{t_2}{M}[s_2]
+      & \text{(por \olref{prop:valindep}),}
+    \end{align*}
+    de modo que $\Sat{M}{\eq[t_1][t_2]}[s_2]$.}
+\end{enumerate}
+
+Supóngase ahora que, para todas las !!{formula}s $!B$ menos complejas que~$!A$ y para todas las asignaciones de variables $s_1$, $s_2$ que coinciden en las variables libres de~$!B$, se cumple $\Sat{M}{!B}[s_1]$ si y solo si $\Sat{M}{!B}[s_2]$. El paso inductivo procede por
+casos determinados por el operador principal de~$!A$. En cada caso,
+mostramos solo la implicación de izquierda a derecha del !!{biconditional};
+la demostración de la implicación recíproca es simétrica. En todos los casos,
+salvo los correspondientes a los cuantificadores, aplicamos la hipótesis de
+inducción a las !!{subformula}s~$!B$ de~$!A$. Las variables libres de~$!B$
+se encuentran entre las de~$!A$. Por tanto, si $s_1$ y $s_2$ coinciden en las
+variables libres de~$!A$, también coinciden en las de~$!B$, y la hipótesis de
+inducción se aplica a~$!B$.
+
+\begin{enumerate}
+\tagitem{defNot}{}{%
+  \iftag{probNot}{%
+    \indcase!{!A}{\lnot !B}{}}{%
+    \indcase{!A}{\lnot !B}{si $\Sat{M}{\indfrm}[s_1]$, entonces
+      $\Sat/{M}{!B}[s_1]$; por la hipótesis de inducción,
+      $\Sat/{M}{!B}[s_2]$ y, por tanto, $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defAnd}{}{%
+  \iftag{probAnd}{%
+    \indcase!{!A}{!B \land !C}{}}{%
+    \indcase{!A}{!B \land !C}{si $\Sat{M}{\indfrm}[s_1]$, entonces
+      $\Sat{M}{!B}[s_1]$ y $\Sat{M}{!C}[s_1]$; por la hipótesis de
+      inducción, $\Sat{M}{!B}[s_2]$ y $\Sat{M}{!C}[s_2]$. Por tanto,
+      $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defOr}{}{%
+  \iftag{probOr}{%
+    \indcase!{!A}{!B \lor !C}{}}{%
+    \indcase{!A}{!B \lor !C}{si $\Sat{M}{\indfrm}[s_1]$, entonces
+      $\Sat{M}{!B}[s_1]$ o $\Sat{M}{!C}[s_1]$. Por la hipótesis de inducción,
+      $\Sat{M}{!B}[s_2]$ o $\Sat{M}{!C}[s_2]$, de modo que
+      $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defIf}{}{%
+  \iftag{probIf}{%
+    \indcase!{!A}{!B \lif !C}{}}{%
+    \indcase{!A}{!B \lif !C}{si $\Sat{M}{\indfrm}[s_1]$, entonces
+    $\Sat/{M}{!B}[s_1]$ o $\Sat{M}{!C}[s_1]$. Por la hipótesis de inducción,
+    $\Sat/{M}{!B}[s_2]$ o $\Sat{M}{!C}[s_2]$, de modo que
+    $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defIff}{}{%
+  \iftag{probIff}{%
+    \indcase!{!A}{!B \liff !C}{}}{%
+    \indcase{!A}{!B \liff !C}{si $\Sat{M}{\indfrm}[s_1]$, entonces o bien
+      $\Sat{M}{!B}[s_1]$ y $\Sat{M}{!C}[s_1]$, o bien $\Sat/{M}{!B}[s_1]$ y
+      $\Sat/{M}{!C}[s_1]$. Por la hipótesis de inducción, o bien
+      $\Sat{M}{!B}[s_2]$ y $\Sat{M}{!C}[s_2]$, o bien $\Sat/{M}{!B}[s_2]$
+      y $\Sat/{M}{!C}[s_2]$. En ambos casos, $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defEx}{}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B]}{}}{%
+    \indcase{!A}{\lexists[x][!B]}{si $\Sat{M}{\indfrm}[s_1]$, existe un
+      $m \in \Domain{M}$ tal que $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$.
+      Sean $s_1' = \Subst{s_1}{m}{x}$ y $s_2' = \Subst{s_2}{m}{x}$. Las
+      variables libres de~$!B$ se encuentran entre $x_1$, \dots, $x_n$ y
+      $x$. Para $x_i \not\ident x$, se cumple $s_1'(x_i) = s_2'(x_i)$ porque $s_1'$ y $s_2'$ son
+      variantes respecto de~$x$ de $s_1$ y~$s_2$, respectivamente, y por
+      hipótesis $s_1(x_i) = s_2(x_i)$. Además, $s_1'(x) = s_2'(x) = m$ por
+      la manera en que hemos definido $s_1'$ y~$s_2'$. Por tanto, la
+      hipótesis de inducción se aplica a $!B$ y a $s_1'$, $s_2'$, de modo que
+      $\Sat{M}{!B}[s_2']$. En consecuencia, como
+      $s_2' = \Subst{s_2}{m}{x}$, existe un $m \in \Domain{M}$ tal que
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ y, por ello,
+      $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defAll}{}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B]}{}}{%
+    \indcase{!A}{\lforall[x][!B]}{si $\Sat{M}{\indfrm}[s_1]$, entonces,
+      para todo $m \in \Domain{M}$, $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$.
+      Queremos mostrar que también, para todo $m \in \Domain{M}$,
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$. Sea, pues, $m \in \Domain{M}$
+      arbitrario, y considérense $s_1' = \Subst{s_1}{m}{x}$ y
+      $s_2' = \Subst{s_2}{m}{x}$. Tenemos $\Sat{M}{!B}[s_1']$. Las variables
+      libres de~$!B$ se encuentran entre $x_1$, \dots, $x_n$ y $x$.
+      Para $x_i \not\ident x$, se cumple $s_1'(x_i) = s_2'(x_i)$ porque $s_1'$ y $s_2'$ son variantes
+      respecto de~$x$ de $s_1$ y~$s_2$, respectivamente, y por hipótesis
+      $s_1(x_i) = s_2(x_i)$. Además, $s_1'(x) = s_2'(x) = m$ por la manera en
+      que hemos definido $s_1'$ y~$s_2'$. Por tanto, la hipótesis de
+      inducción se aplica a~$!B$ y a~$s_1'$, $s_2'$, y tenemos
+      $\Sat{M}{!B}[s_2']$. Esto vale para todo $m \in \Domain{M}$; es decir,
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ para todo~$m \in \Domain{M}$ y, por
+      tanto, $\Sat{M}{\indfrm}[s_2]$.}}}
+\end{enumerate}
+Por inducción, obtenemos que $\Sat{M}{!A}[s_1]$ si y solo si
+$\Sat{M}{!A}[s_2]$ siempre que las !!{variable}s libres de $!A$ se encuentren
+entre $x_1$, \dots, $x_n$ y $s_1(x_i)=s_2(x_i)$ para $i = 1$, \dots,~$n$.
+\end{proof}
+
+\begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
+Complete la demostración de \olref[fol][syn][ass]{prop:satindep}.
+\end{probtag}
+
+\begin{explain}
+Las !!{sentence}s no tienen variables libres; por tanto, dos asignaciones de
+variables cualesquiera asignan los mismos objetos a todas las (cero) variables
+libres de cualquier oración. La proposición recién demostrada significa
+entonces que el que !!a{sentence} se satisfaga o no en una estructura con
+respecto a una asignación de variables es completamente independiente de la
+asignación. Dejaremos constancia de este hecho. Esto justifica la definición
+que sigue de satisfacción de !!a{sentence} en !!a{structure} (sin mencionar
+una asignación de variables).
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:sat-sentence}
+Si $!A$ es !!a{sentence} y $s$ es una asignación de variables, entonces
+$\Sat{M}{!A}[s]$ si y solo si $\Sat{M}{!A}[s']$ para toda asignación de
+variables~$s'$.
+\end{cor}
+
+\begin{proof}
+  Sea $s'$ una asignación de variables cualquiera. Como $!A$ es
+  !!a{sentence}, no tiene variables libres y, por tanto, toda asignación de
+  variables~$s'$ asigna trivialmente a todas las variables libres de~$!A$ los
+  mismos objetos que~$s$. Así, se cumple la condición de
+  \olref{prop:satindep}, y tenemos $\Sat{M}{!A}[s]$ si y solo si
+  $\Sat{M}{!A}[s']$.
+\end{proof}
+
+\begin{defn}
+\ollabel{defn:satisfaction}
+Si $!A$ es !!a{sentence}, decimos que !!a{structure}~$\Struct M$
+\emph{satisface}~$!A$, $\Sat{M}{!A}$, si y solo si $\Sat{M}{!A}[s]$ para
+toda asignación de variables~$s$.
+\end{defn}
+
+Si $\Sat{M}{!A}$, también decimos simplemente que \emph{$!A$ es verdadera
+en~$\Struct{M}$.} La noción de satisfacción se extiende naturalmente de las
+!!{sentence}s individuales a conjuntos de !!{sentence}s.
+
+\begin{defn}
+\ollabel{defn:sat}
+Si $\Gamma$ es un conjunto de !!{sentence}s, decimos que
+!!a{structure}~$\Struct M$ \emph{satisface}~$\Gamma$,
+$\Sat{M}{\Gamma}$, si y solo si $\Sat{M}{!A}$ para todo $!A \in \Gamma$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:sentence-sat-true}
+  Sea $\Struct{M}$ !!a{structure}, sea $!A$ !!a{sentence} y sea $s$ una
+  asignación de variables. $\Sat{M}{!A}$ si y solo si $\Sat{M}{!A}[s]$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][ass]{prop:sentence-sat-true}.
+\end{prob}
+
+\begin{prop}\ollabel{prop:sat-quant}
+  Supóngase que $!A(x)$ solo contiene libre a $x$ y que $\Struct M$ es
+  !!a{structure}. Entonces:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$\Sat{M}{\lexists[x][!A(x)]}$ si y solo si
+      $\Sat{M}{!A(x)}[s]$ para al menos una asignación de variables~$s$.}{}
+    \tagitem{prvAll}{$\Sat{M}{\lforall[x][!A(x)]}$ si y solo si
+      $\Sat{M}{!A(x)}[s]$ para toda asignación de variables~$s$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][ass]{prop:sat-quant}.
+\end{prob}
+
+\begin{prob}
+\DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
+Supóngase que $\Lang L$ es un lenguaje sin !!{function}s cuyo conjunto de símbolos de constante es infinito numerable. Si el lenguaje original tiene solo un número finito de ellos, se añaden símbolos nuevos; cada estructura se extiende interpretándolos todos por un mismo elemento arbitrario de su dominio no vacío. Así siempre se dispone de símbolos de constante nuevos. Dados
+una !!{structure}~$\Struct M$, !!a{constant} $c$ y $a \in \Domain M$,
+defínase $\Struct M[a/c]$ como la !!{structure} idéntica a~$\Struct M$ salvo
+en que $\Assign{c}{M[a/c]} = a$. Defínase $\Struct M \VDash !A$ para las
+!!{sentence}s~$!A$ mediante:
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{no se cumple $\Struct{M} \VDash \indfrm$.}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Struct{M} \VDash \indfrm$.}}{}
+
+\item \indcase{!A}{\Atom{R}{d_1, \dots, d_n}}{$\Struct M \VDash \indfrm$
+  si y solo si $\langle \Assign{d_1}{M}, \dots, \Assign{d_n}{M} \rangle
+  \in \Assign{R}{M}$.}
+
+\item \indcase{!A}{\eq[d_1][d_2]}{$\Struct M \VDash \indfrm$ si y solo si
+  $\Assign{d_1}{M} = \Assign{d_2}{M}$.}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\Struct{M} \VDash \indfrm$ si y solo si no se
+    cumple $\Struct{M} \VDash {!B}$.}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\Struct{M} \VDash
+    \indfrm$ si y solo si $\Struct{M} \VDash!B$ y $\Struct{M} \VDash !C$.}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\Struct{M} \VDash \indfrm$ si y solo si
+    $\Struct{M} \VDash !B$ o $\Struct{M} \VDash !C$ (o ambos).}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\Struct{M} \VDash \indfrm$ si y solo si
+    no se cumple $\Struct {M} \VDash !B$ o se cumple $\Struct M \VDash !C$
+    (o ambos).}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\Struct{M} \VDash {\indfrm}$ si y solo si,
+    o bien se cumplen tanto $\Struct{M} \VDash {!B}$ como
+    $\Struct{M} \VDash {!C}$, o bien no se cumple ni
+    $\Struct{M} \VDash {!B}$ ni $\Struct{M} \VDash {!C}$.}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[x][!B]}{$\Struct{M} \VDash {\indfrm}$ si y solo si,
+    para todo $a \in \Domain{M}$, $\Struct{M[a/c]} \VDash
+    \Subst{!B}{c}{x}$, si $c$ no aparece en~$!B$.}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[x][!B]}{$\Struct{M} \VDash
+  {\indfrm}$ si y solo si existe un $a \in \Domain M$ tal que
+  $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$, si $c$ no aparece en~$!B$.}}{}
+\end{enumerate}
+Sean $x_1$, \dots, $x_n$ todas las !!{variable}s libres de~$!A$;
+sean $c_1$, \dots, $c_n$ símbolos de constante distintos entre sí que no aparecen en~$!A$;
+sean $a_1$, \dots, $a_n \in \Domain M$, y sea $s(x_i) = a_i$.
+
+Muestre que
+\[
+\Sat{M}{!A}[s] \quad\text{si y solo si}\quad
+\Struct M[a_1/c_1,\dots,a_n/c_n]
+\VDash \Subst{\Subst{!A}{c_1}{x_1}\dots}{c_n}{x_n}.
+\]
+
+(Este problema muestra que es posible dar una semántica para la lógica de
+primer orden que prescinda de las asignaciones de variables.)
+\end{prob}
+
+\begin{prob}
+Supóngase que $!A(x,y)$ no tiene variables libres distintas de $x$ e $y$, y que $f$ es un símbolo de función unario que no aparece en esa fórmula. Supóngase además que $f(x)$ es libre para $y$ en $!A(x,y)$; si es necesario, renómbrese antes alguna variable ligada para asegurar esta condición.
+Muestre que las dos afirmaciones siguientes son equivalentes: existe !!a{structure}~$\Struct{M}$ tal que
+$\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$; y existe
+una estructura~$\Struct M'$ tal que
+$\Sat{M'}{\lforall[x][!A(x,f(x))]}$.
+
+(Este problema es un caso particular de lo que se conoce como teorema de
+Skolem. Si $!A(x,y)$ no contiene cuantificadores, $\lforall[x][!A(x,f(x))]$ se denomina \emph{forma normal de Skolem}
+de $\lforall[x][\lexists[y][!A(x,y)]]$. En general, este paso solo elimina el cuantificador existencial mostrado.)
+\end{prob}
+
+\end{document}

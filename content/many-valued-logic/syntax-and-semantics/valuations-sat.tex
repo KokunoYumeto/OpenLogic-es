@@ -1,0 +1,46 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{val}
+
+\olsection{\usetoken{P}{valuation} y satisfacción}
+
+\begin{defn}[!!^{valuation}s] 
+Sea $V$ un conjunto de valores de verdad. Una \emph{!!{valuation}} de
+$\Lang{L}$ en~$V$ es una función~$\pAssign{v}$ que asigna !!a{element}
+de~$V$ a las !!{propositional variable}s del lenguaje; es decir,
+$\pAssign{v} \colon \PVar \to V$.
+\end{defn}
+
+\begin{defn}\ollabel{defn:pValue}
+  Dada !!a{valuation}~$\pAssign{v}$ en el conjunto de valores de verdad~$V$
+  de una lógica plurivalente~$\Log L$, definimos inductivamente la función
+  de evaluación $\pValue{v} \colon \Frm[L] \to V$ mediante:
+  \begin{enumerate}
+    \item $\pValue{v}(\Obj p_n) = \pAssign{v}(\Obj p_n)$; 
+    \item Si $\star$ es una conectiva de $0$ lugares, entonces $\pValue{v}(\star)  = \tf{\star}[\Log L]$;
+    \item Si $\star$ es una conectiva de $n$ lugares, entonces
+    \[
+      \pValue{v}(\star(!A_1, \dots, !A_n)) = \tf{\star}[\Log L]
+      (\pValue{v}(!A_1), \dots, \pValue{v}(!A_n)).
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}[Satisfacción]
+\ollabel{defn:satisfaction} La !!{formula}~$!A$ está \emph{satisfecha}
+  por !!a{valuation}~$\pAssign{v}$, $\pSat{v}{!A}[\Log L]$, si y solo si
+  $\pValue{v}(!A)[\Log L] \in V^+$, donde $V^+$ es el conjunto de valores
+  de verdad designados de~$\Log L$.
+  
+  Escribimos $\pSat/{v}{!A}[\Log L]$ para expresar «no $\pSat{v}{!A}[\Log
+  L]$». Si $\Gamma$ es un conjunto de !!{formula}s, $\pSat{v}{\Gamma}[\Log
+  L]$ si y solo si $\pSat{v}{!A}[\Log L]$ para toda~$!A \in \Gamma$.
+\end{defn}
+
+\end{document}

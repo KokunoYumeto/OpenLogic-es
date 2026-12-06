@@ -1,0 +1,92 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: grafting
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nat}{gra}
+
+\olsection{Injerto de \usetoken{P}{proof}}
+
+Las !!{proof}s en \Log{N1c} y~\Log{N1i} son !!{proof}s de
+!!{formula}s~$!A$ a partir de supuestos~$!B$. Supongamos que $!B$ tiene
+a su vez !!a{proof}. ¿Cómo combinamos la !!{proof} de~$!B$ con la
+!!{proof} de $!A$ a partir de~$!B$ para obtener !!a{proof} de~$!A$ que
+no utilice el supuesto~$!B$?
+
+Una posibilidad consiste en eliminar el supuesto~$!B$ de la !!{proof}
+de~$!A$ aplicando~\Intro{\lif}. Después podemos combinar la !!{proof}
+resultante de~$!B \lif !A$ con la !!{proof} de~$!B$ para obtener
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !A$}
+\AxiomC{}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!A$}
+\DisplayProof
+\]
+Esto es directo, pero algo poco elegante: ¿por qué introducir $\lif$
+solo para eliminarlo inmediatamente? Debería ser posible evitar esta
+clase de «desvío» por $!B \lif !A$. (Que siempre puedan evitarse es,
+de hecho, el contenido del teorema de normalización.)
+
+En \Log{N1c} y~\Log{N1i} podemos evitarlo en este caso con bastante
+facilidad: basta sustituir los supuestos~$!B^x$ por la !!{proof}
+completa de~$!B$. Este «injerto» de !!{proof}s sobre los supuestos de
+otras resulta muy útil, por lo que lo registramos como una definición.
+
+\begin{defn}
+Si $\delta_1$ es una !!{proof} de \Log{N1c} (o una !!{proof} de
+\Log{N1i}) de~$!A$ a partir del supuesto abierto~$!B^x$, y $\delta_2$
+es una !!{proof} de \Log{N1c} (una !!{proof} de \Log{N1i}) de~$!B$,
+entonces $\Subst{\delta_1}{\delta_2}{!B^x}$ es el resultado de sustituir
+cada aparición no descargada de~$!B^x$ en~$\delta_1$ por~$\delta_2$.
+\end{defn}
+
+Siempre que $\delta_1$ y $\delta_2$ no tengan !!{formula}s de supuesto
+distintas etiquetadas con la misma etiqueta, y que ningún supuesto
+abierto de~$\delta_2$ contenga una variable propia de~$\delta_1$, y que
+ninguna etiqueta de un supuesto abierto de~$\delta_2$ se descargue
+en~$\delta_1$, la
+$\Subst{\delta_1}{\delta_2}{!B^x}$ resultante es una !!{proof} correcta,
+y sus supuestos abiertos son los de $\delta_1$, salvo los supuestos~$!B^x$
+reemplazados, junto con los de~$\delta_2$. Al injertar !!{proof}s, estas condiciones suelen
+satisfacerse. La primera se satisface siempre que $\delta_1$ y
+$\delta_2$ sean subdemostraciones de una !!{proof} mayor. Si no se
+satisface la segunda, podemos renombrar las variables propias de
+~$\delta_1$ para que se satisfaga. La tercera se consigue renombrando
+las etiquetas de descarga internas de~$\delta_1$.
+
+Una definición correspondiente se aplica a \Log{N2c} y~\Log{N2i}.
+
+\begin{defn}
+Si $\delta_1$ es una !!{proof} de \Log{N2c} (o una !!{proof} de
+\Log{N2i}) de~$x:!B, \Gamma_1 \Sequent !A$, y $\delta_2$ es una
+!!{proof} de \Log{N2c} (una !!{proof} de \Log{N2i}) de~$\Gamma_2
+\Sequent !B$, entonces $\Subst{\delta_1}{\delta_2}{x:!B}$ es el
+resultado de sustituir por~$\delta_2$ cada axioma $x:!B \Sequent !B$
+de~$\delta_1$ cuyo supuesto~$x:!B$ no se descargue en~$\delta_1$,
+y de reemplazar $x:!B$ por $\Gamma_2$ en el contexto de cada secuente
+situado debajo de tales axiomas.
+\end{defn}
+
+\begin{prop}
+Si $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
+!A$ y $\delta_2 \Proves \Gamma_2 \Sequent !B$, entonces
+$\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
+!A$, siempre que ninguna variable propia de~$\delta_1$ aparezca
+en~$\Gamma_2$, las etiquetas de las dos demostraciones sean compatibles
+y ninguna etiqueta de~$\Gamma_2$ se descargue en~$\delta_1$.
+\end{prop}
+
+
+\begin{proof}
+  Por inducción sobre $\pheight{\delta_1}$.
+\end{proof}
+
+\end{document}

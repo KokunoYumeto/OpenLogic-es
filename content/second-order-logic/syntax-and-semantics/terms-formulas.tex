@@ -1,0 +1,90 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: terms-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{frm}
+
+\olsection{Términos y \printtoken{P}{formula}}
+
+Al igual que en la lógica de primer orden, las expresiones de la lógica de
+segundo orden se construyen a partir de un vocabulario básico que contiene
+\emph{!!{variable}s}, \emph{!!{constant}s}, \emph{!!{predicate}s} y, en
+ocasiones, \emph{!!{function}s}. A partir de estos elementos, junto con las
+conectivas lógicas, los cuantificadores y los signos de puntuación, como
+paréntesis y comas, se forman \emph{términos} y \emph{!!{formula}s}. La
+diferencia es que, además de variables para objetos, la lógica de segundo
+orden también contiene variables para relaciones y funciones, y permite
+cuantificar sobre ellas. Por tanto, los símbolos lógicos de la lógica de
+segundo orden son los de la lógica de primer orden, más los siguientes:
+
+\begin{enumerate}
+\item Un conjunto !!{denumerable} de !!{variable}s de relación de segundo
+  orden de cada aridad~$n$: $\Obj V_0^n$, $\Obj V_1^n$, $\Obj V_2^n$, \dots
+\item Un conjunto !!{denumerable} de !!{variable}s de función de segundo orden:
+  $\Obj u_0^n$, $\Obj u_1^n$, $\Obj u_2^n$, \dots
+\end{enumerate}
+
+Así como usamos $x$, $y$, $z$ como metavariables para las variables de
+primer orden $\Obj v_i$, usaremos $X$, $Y$, $Z$, etc., como metavariables
+para $\Obj V_i^n$, y $u$, $v$, etc., como metavariables para~$\Obj u_i^n$.
+
+\begin{explain}
+Los símbolos no lógicos de un lenguaje de segundo orden se especifican del
+mismo modo que los de un lenguaje de primer orden: enumerando sus
+!!{constant}s, !!{function}s y !!{predicate}s.
+
+En la lógica de primer orden se suele incluir el !!{identity}~$\eq$. En la
+lógica de primer orden, los símbolos no lógicos de un lenguaje~$\Lang{L}$
+son esenciales para poder expresar algo interesante. Por supuesto, hay
+!!{sentence}s que no emplean símbolos no lógicos, pero solo con~$\eq$ es
+difícil decir algo interesante. En la lógica de segundo orden, puesto que
+disponemos de una cantidad ilimitada de variables de relación y de función,
+podemos decir todo lo que podemos decir en un lenguaje de primer orden aun
+sin una provisión especial de símbolos no lógicos.
+\end{explain}
+
+\begin{defn}[Términos de segundo orden]
+El conjunto de \emph{términos de segundo orden} de~$\Lang L$,
+$\TrmSOL[L]$, se define añadiendo a \olref[fol][syn][frm]{defn:terms} la
+cláusula
+\begin{enumerate}
+\item Si $u$ es una variable de función de $n$ argumentos y $t_1$, \dots,
+  $t_n$ son términos, entonces $\Atom{u}{t_1, \ldots, t_n}$ es un término.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Así, un término de segundo orden tiene el mismo aspecto que un término de
+primer orden, salvo que, donde un término de primer orden contiene
+!!a{function}~$\Obj{f^n_i}$, un término de segundo orden puede contener en
+su lugar una variable de función~$\Obj{u^n_i}$.
+\end{explain}
+
+\begin{defn}[\usetoken{s}{formula} de segundo orden]
+El conjunto de \emph{!!{formula}s de segundo orden}~$\FrmSOL[L]$ del
+lenguaje~$\Lang L$ se define añadiendo a
+\olref[fol][syn][frm]{defn:formulas} las cláusulas
+\begin{enumerate}
+\item Si $X$ es una variable de predicado de $n$ argumentos y $t_1$, \dots,
+  $t_n$ son términos de segundo orden de~$\Lang L$, entonces
+  $\Atom{X}{t_1,\ldots, t_n}$ es una !!{formula} atómica.
+
+\tagitem{prvAll}{Si $!A$ es !!a{formula} y $u$ es una variable de función,
+  entonces $\lforall[u][!A]$ es !!a{formula}.}{}
+
+\tagitem{prvAll}{Si $!A$ es !!a{formula} y $X$ es una variable de predicado,
+  entonces $\lforall[X][!A]$ es !!a{formula}.}{}
+
+\tagitem{prvEx}{Si $!A$ es !!a{formula} y $u$ es una variable de función,
+  entonces $\lexists[u][!A]$ es !!a{formula}.}{}
+
+\tagitem{prvEx}{Si $!A$ es !!a{formula} y $X$ es una variable de predicado,
+  entonces $\lexists[X][!A]$ es !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+\end{document}

@@ -1,0 +1,95 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: unsolvability-decision-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{und}{uns} 
+\olsection{El problema de decisión es irresoluble}
+
+\begin{thm}
+\ollabel{thm:decision-prob}
+El problema de decisión es irresoluble: no existe ninguna máquina de
+Turing~$D$ con la propiedad siguiente: al iniciarse con una cinta que contenga como entrada
+!!a{sentence}~$!B$ de lógica de primer orden, $D$ acabe por detenerse y produzca
+como salida~$1$ si y solo si $!B$ es válida, y $0$ en caso contrario.
+\end{thm}
+
+\begin{proof}
+Supongamos que el problema de decisión fuera resoluble, es decir, que hubiera
+una máquina de Turing~$D$. Entonces podríamos resolver el problema de la parada
+del modo siguiente. Construimos una máquina de Turing~$E$ que, dados como
+entrada el número~$e$ de la máquina de Turing~$M_e$ y la entrada~$w$, computa la
+!!{sentence} correspondiente~$!T(M_e, w) \lif !E(M_e, w)$ y se detiene
+examinando la casilla~$1$, la primera de su salida. La máquina
+$E \concat D$, dadas las entradas $e$ y $w$, computaría primero~$!T(M_e, w)
+\lif !E(M_e, w)$ y después ejecutaría sobre esa entrada la máquina~$D$ para el
+problema de decisión. $D$ se detiene con salida~$1$ si y solo si $!T(M_e, w)
+\lif !E(M_e, w)$ es válida y produce~$0$ en caso contrario. Por
+\olref[ver]{lem:halt-if-valid} y \olref[ver]{lem:valid-if-halt}, $!T(M_e, w)
+\lif !E(M_e, w)$ es válida si y solo si $M_e$ se detiene con la entrada~$w$.
+Así pues, $E\concat D$, dadas las entradas $e$ y $w$, se detiene con salida~$1$
+si y solo si $M_e$ se detiene con la entrada~$w$, y se detiene con salida~$0$
+en caso contrario. En otras palabras, $E \concat D$ resolvería el problema de
+la parada. Pero sabemos, por \olref[hal]{thm:halting-problem}, que no puede
+existir tal máquina de Turing.
+\end{proof}
+
+\begin{cor}\ollabel{cor:undecidable-sat}%
+Es indecidible si una !!{sentence} arbitraria de lógica de primer orden es
+satisfacible.
+\end{cor}
+
+\begin{proof}
+  Supongamos que la satisfacibilidad fuera decidible mediante una máquina de
+  Turing~$S$, que podemos suponer disciplinada. Entonces podríamos resolver
+  el problema de decisión del modo
+  siguiente: dada como entrada !!a{sentence}~$B$, desplace $!B$ una casilla
+  hacia la derecha. Vuelva a la casilla~$1$ y escriba el símbolo~$\lnot$.
+
+  Ejecute ahora la máquina de Turing~$S$. Esta acaba por detenerse dejando en
+  la cinta una salida que es $1$ (si $\lnot !B$ es satisfacible) o bien~$0$ (si
+  $\lnot !B$ es insatisfacible). Si hay una~$\TMstroke$ en la casilla~$1$,
+  bórrela; si la casilla~$1$ está vacía, escriba una~$\TMstroke$ y deténgase.
+
+  Esta máquina de Turing siempre se detiene, y su salida es~$1$ si y solo si
+  $\lnot !B$ es insatisfacible y es $0$~en caso contrario. Puesto que $!B$ es
+  válida si y solo si $\lnot !B$~es insatisfacible, la máquina produce~$1$ si y
+  solo si $!B$ es válida, y $0$~en caso contrario, es decir, resolvería el
+  problema de decisión.
+\end{proof}
+
+\begin{explain}
+Por tanto, no existe ninguna máquina de Turing que dé siempre una respuesta
+correcta de ``sí'' o ``no'' a la pregunta ``¿Es $!B$ una !!{sentence} válida de
+lógica de primer orden?''. Sin embargo, \emph{sí existe} una máquina de Turing
+que siempre da una respuesta correcta de ``sí'', pero simplemente no se
+detiene si la respuesta es ``no''. Esto se sigue del teorema de corrección y
+completitud de la lógica de primer orden y del hecho de que las
+!!{derivation}s pueden enumerarse efectivamente.
+\end{explain}
+
+\begin{thm}
+  \ollabel{thm:valid-ce}%
+  La validez de las !!{sentence}s de primer orden es semidecidible: existe una
+  máquina de Turing~$E$ con la propiedad siguiente: al iniciarse con una cinta que contenga como
+  entrada !!a{sentence}~$!B$ de lógica de primer orden, $E$ acaba por detenerse y
+  produce como salida~$1$ si y solo si $!B$ es válida, pero no se detiene en
+  caso contrario.
+\end{thm}
+
+\begin{proof}
+  Todas las !!{derivation}s posibles de la lógica de primer orden pueden
+  generarse una tras otra mediante un algoritmo efectivo. La máquina~$E$ hace
+  esto y, cuando encuentra !!a{derivation} que muestra que $\Proves !B$, se
+  detiene con salida~$1$. Por el teorema de corrección, si $E$ se detiene con
+  salida~$1$, es porque~$\Entails !B$. Por el teorema de completitud, si
+  $\Entails !B$, existe !!a{derivation} que muestra que~$\Proves !B$. Como $E$
+  genera sistemáticamente todas las !!{derivation}s posibles, acabará por
+  encontrar una que muestre~$\Proves !B$, por lo que acabará por detenerse con
+  salida~$1$.
+\end{proof}
+
+\end{document}

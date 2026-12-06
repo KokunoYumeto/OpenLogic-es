@@ -1,0 +1,93 @@
+% Parte: lambda-calculus
+% Capítulo: introduction
+% Sección: term-revisited
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{tr}
+\olsection{Los términos como clases de equivalencia-$\alpha$}
+
+En adelante consideraremos los términos salvo equivalencia-$\alpha$. Esto
+significa que, cuando escribamos un término, nos referiremos a la clase de
+equivalencia-$\alpha$ a la que pertenece. Por ejemplo, escribimos
+$\lambd[a][\lambd[b][a c]]$ para el conjunto de todos los términos
+$\alpha$-equivalentes a él, como $\lambd[a][\lambd[b][a c]]$,
+$\lambd[b][\lambd[a][b c]]$, etc.
+
+Además, mientras que en las secciones anteriores se usaban letras como
+$N, Q$ para denotar un término, en adelante las usaremos para denotar una
+clase, y serán estas clases, y no los términos, nuestros objetos de estudio en
+lo sucesivo. Las letras como $x, y$ siguen denotando variables.
+
+Adoptamos también la notación $\rep{M}$ para denotar un !!{element} arbitrario
+de la clase~$M$, y $\rep{M}[0], \rep{M}[1], etc. $ si necesitamos más de uno.
+
+Reutilizamos las notaciones de los términos para simplificar la formulación.
+Tenemos la siguiente definición sobre clases:
+\begin{defn}
+  \begin{enumerate}
+  \item $\lambd[x][N]$ se define como la clase que contiene
+    $\lambd[x][\rep{N}]$.
+  \item $PQ$ se define como la clase que contiene $\rep{P}\rep{Q}$.
+  \end{enumerate}
+\end{defn}
+
+No es difícil ver que estas definiciones están bien definidas, porque la
+conversión-$\alpha$ es compatible.
+
+\begin{defn} \ollabel{def:fv}
+  Las \emph{variables libres} de una clase de equivalencia-$\alpha$~$M$, o
+  $FV(M)$, se definen como $FV(\rep{M})$.
+\end{defn}
+
+La definición está bien definida, pues $FV(\rep{M}[0]) =
+FV(\rep{M}[1])$, como se mostró en \olref[alp]{thm:fv}.
+
+Reutilizamos también la notación para la sustitución en clases:
+\begin{defn} \ollabel{def:sub}
+  La \emph{sustitución} de $y$ por $R$ en $M$, o $\Subst{M}{R}{y}$, se
+  define como la clase que contiene $\Subst{\rep{M}}{\rep{R}}{y}$, para cualesquiera $\rep{M}$ y
+  $\rep{R}$ que hagan que la sustitución esté definida.
+\end{defn}
+
+Esta definición también está bien definida, como se mostró en
+\olref[alp]{cor:sub}.
+
+Obsérvese cómo esta definición simplifica considerablemente nuestro
+razonamiento. Por ejemplo:
+\begin{align}
+  \Subst{\lambd[x][x]}{y}{x} & =\ollabel{eq:1}\\
+  &= \Subst{\lambd[z][z]}{y}{x} \ollabel{eq:2}\\
+  &= \lambd[z][\Subst{z}{y}{x}] \\
+  &= \lambd[z][z]
+\end{align}
+
+\olref{eq:1} no está definida si seguimos considerándola una sustitución
+sobre términos; pero, como se indicó antes, ahora la consideramos una
+sustitución sobre clases, lo que explica que pueda darse \olref{eq:2}: podemos
+reemplazar $\lambd[x][x]$ por $\lambd[z][z]$ porque pertenecen a la misma
+clase.
+
+Por la misma razón, en adelante supondremos que los representantes que
+elegimos satisfacen siempre las condiciones necesarias para la sustitución.
+Por ejemplo, cuando veamos $\Subst{\lambd[x][N]}{R}{y}$, supondremos que el
+representante $\lambd[x][N]$ se ha elegido de modo que $x \neq y$ y
+$x \notin FV(R)$.
+
+Como resulta un poco extraño llamar ``clase'' a $\lambd[x][x]$, en adelante
+las llamaremos términos-$\Lambda$ (o simplemente ``términos'' en el resto de
+esta parte), para distinguirlos de los términos-$\lambda$ con los que ya
+estamos familiarizados.
+
+\begin{editorial}
+  Aún no podemos despedirnos de los términos: toda la definición de los
+  términos-$\Lambda$ se basa en términos-$\lambda$, y no hemos proporcionado
+  un método para definir funciones sobre términos-$\Lambda$. Esto significa
+  que todas esas funciones deben definirse primero sobre términos-$\lambda$
+  y luego ``proyectarse'' sobre los términos-$\Lambda$, como hicimos con las
+  sustituciones. Sin embargo, suponemos que el lector puede comprender
+  intuitivamente cómo definir funciones sobre términos-$\Lambda$.
+\end{editorial}
+\end{document}

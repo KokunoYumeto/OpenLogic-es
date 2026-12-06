@@ -1,0 +1,43 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{spine}{valpha}
+
+\olsection{Definición de las etapas como los $V_\alpha$}
+
+En \olref[sth][ordinals][]{chap}, definimos los buenos órdenes y los
+ordinales (de von Neumann). En este capítulo los utilizaremos para
+caracterizar la jerarquía de conjuntos \emph{misma}. Para ello, recordemos que,
+en \olref[sth][ordinals][opps]{sec}, definimos las nociones de ordinal
+sucesor y ordinal límite. Empleamos estas nociones en la definición
+siguiente:
+
+\begin{defn}\ollabel{defValphas}
+	\begin{align*}
+	V_\emptyset &\defis \emptyset\\
+	V_{\ordsucc{\alpha}} &\defis \Pow{V_\alpha} & &
+	\text{para cualquier ordinal }\alpha\\
+	V_{\alpha} &\defis \bigcup_{\gamma < \alpha} V_\gamma & &
+	\text{cuando }\alpha\text{ es un ordinal límite}
+\end{align*}
+\end{defn}
+\noindent
+Esta será una definición por \emph{recursión transfinita} sobre los
+ordinales. A este respecto, debemos compararla con las definiciones
+recursivas de funciones sobre los números naturales.\footnote{Compárense
+las definiciones de la suma, la multiplicación y la exponenciación en
+\olref[sfr][infinite][induction]{sec}.} Al igual que al trabajar con
+números naturales, se define un caso base y casos sucesores; pero, al
+trabajar con ordinales, también debemos describir el comportamiento de
+los casos \emph{límite}.
+
+Esta definición de los $V_\alpha$ constituirá un hito importante. Hemos
+motivado informalmente nuestra jerarquía de conjuntos como una formación
+de conjuntos por \emph{etapas}. Los $V_\alpha$ son, en efecto, precisamente
+esas etapas. Sin embargo, es importante señalar que esta es una
+caracterización \emph{interna} de las etapas. En vez de proponer un posible
+\emph{modelo} de la teoría, habremos definido las etapas \emph{dentro} de
+nuestra teoría de conjuntos.
+
+\end{document}

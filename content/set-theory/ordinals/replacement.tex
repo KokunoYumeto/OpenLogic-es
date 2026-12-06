@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{replacement}
+\olsection{Reemplazo}
+
+En \olref[sth][ordinals][vn]{sec} motivamos la introducción de los ordinales
+sugiriendo que podíamos tratarlos como tipos de orden, es decir, como
+representantes canónicos de los buenos órdenes. Para que esto funcionara,
+tendríamos que demostrar que \emph{todo buen orden es isomorfo a algún
+ordinal}. Esto nos permitiría definir $\ordtype{A, <}$ como el ordinal $\alpha$
+tal que $\tuple{A, <} \isomorphic \alpha$.
+
+Por desgracia, \emph{no podemos} demostrar el resultado deseado usando
+únicamente los axiomas introducidos hasta ahora. (Veremos por qué en
+\olref[replacement][strength]{sec}, pero, por el momento, el punto es que no
+podemos). Necesitamos una idea nueva, que es la siguiente:
+
+\begin{axiom}[Esquema de reemplazo]
+Para cualquier fórmula $\phi(x, y)$, lo siguiente es un axioma:
+\begin{quote}
+	para cualquier $A$, si $(\forall x \in A)\lexists![y][\phi(x,y)]$, entonces
+	existe $\Setabs{y}{(\exists x \in A)\phi(x,y)}$.
+\end{quote}
+\end{axiom}
+\noindent
+Al igual que la separación, este es un esquema: produce una cantidad infinita
+de axiomas, uno para cada una de las infinitas fórmulas $\phi$ diferentes.
+También puede escribirse (y normalmente se escribe) de la siguiente manera:
+
+\begin{defish}
+Para cualquier fórmula $\phi(x,y)$ que no contenga «$B$», lo siguiente es un axioma:
+\[
+\forall A[(\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B\forall y (y \in B \liff (\exists x \in A)\phi(x,y))]
+\]
+\end{defish}
+
+Sin embargo, al encontrarla por primera vez, esta fórmula resulta bastante
+enrevesada. La siguiente consecuencia inmediata del reemplazo probablemente
+expresa de manera \emph{más clara} la idea intuitiva con la que
+trabajamos:\footnote{Un término es una expresión que designa exactamente un
+objeto (para cualquier asignación de valores a sus variables libres). Por
+ejemplo, «$\emptyset$» es un término que designa el conjunto vacío; «$\{x\}$»
+es un término que designa el conjunto unitario de $x$ (sea cual sea $x$);
+«$x \cup y$» es un término que designa la unión de $x$ e $y$ (sean cuales sean
+estos).}
+
+\begin{cor}
+Para cualquier término $\tau(x)$ y cualquier conjunto $A$, existe este
+conjunto:
+\[
+	\Setabs{\tau(x)}{x \in A} = \Setabs{y}{(\exists x \in A)y = \tau(x)}.
+\]
+\end{cor}
+
+\begin{proof}
+Como $\tau$ es un \emph{término}, $\forall x \lexists![y][\tau(x) = y]$.
+Con mayor razón, $(\forall x \in A)\lexists![y][\tau(x) = y]$. Por tanto,
+$\Setabs{y}{(\exists x \in A)\tau(x) = y}$ existe por reemplazo.
+\end{proof}
+\noindent
+Esto sugiere que «Reemplazo» es un buen nombre para el axioma: dado un conjunto
+$A$, se puede formar un conjunto nuevo, $\Setabs{\tau(x)}{x \in A}$,
+reemplazando cada miembro de $A$ por su imagen bajo~$\tau$. En efecto,
+siguiendo la notación para la imagen de un conjunto bajo una función, podríamos
+escribir $\funimage{\tau}{A}$ en lugar de $\Setabs{\tau(x)}{x \in A}$.
+
+Sin embargo, es crucial que $\tau$ sea un \emph{término}. No tiene por qué ser
+(un nombre para) una \emph{función}, en el sentido de
+\olref[sfr][fun][rel]{sec}, es decir, cierto conjunto de pares ordenados. Al fin
+y al cabo, si $f$ es una función (en ese sentido), entonces el conjunto
+$\funimage{f}{A} = \Setabs{f(x)}{x \in
+A}$ es simplemente un subconjunto
+particular de $\ran{f}$, cuya existencia ya está garantizada usando únicamente
+los axiomas de~$\Zminus$.\footnote{Basta considerar
+$\Setabs{y \in \bigcup \bigcup f}{(\exists x \in A)y =
+f(x)}$.} En cambio, el reemplazo es una adición \emph{potente} a nuestros
+axiomas, como veremos en \olref[sth][replacement][]{chap}.
+
+
+\end{document}

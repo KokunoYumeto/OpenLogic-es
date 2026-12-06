@@ -1,0 +1,315 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: definitions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{int}{def}
+
+\olsection{Definiciones}
+
+Para llevar a cabo el proyecto de Hilbert de formalizar las matemáticas y
+mostrar que tal formalización es consistente y completa, la primera tarea
+sería elegir un lenguaje, un marco lógico y un sistema de axiomas. Para
+nuestros propósitos, supongamos que las matemáticas pueden formalizarse en un
+lenguaje de primer orden, es decir, que existe algún conjunto de !!{constant}s,
+!!{function}s y !!{predicate}s que, junto con las conectivas y los cuantificadores
+de la lógica de primer orden, nos permiten expresar las afirmaciones de las
+matemáticas. La mayoría de las personas acepta que tal lenguaje existe: el
+lenguaje de la teoría de conjuntos, en el que $\in$ es el único símbolo no
+lógico. Que un lenguaje tan sencillo sea tan expresivo es, por supuesto, una
+afirmación muy poco plausible a primera vista, y establecer que prácticamente
+todas las matemáticas pueden expresarse con este vocabulario tan austero
+requirió mucho trabajo. Para mantener la sencillez, restrinjamos por ahora
+nuestra discusión a la aritmética, es decir, a la parte de las matemáticas que
+trata únicamente de los números naturales~$\Nat$. El lenguaje natural para
+expresar hechos aritméticos es~$\Lang L_A$. $\Lang L_A$ contiene un único
+!!{predicate} binario~$<$, un único !!{constant}~$\Obj 0$, un
+!!{function} unario~$\prime$ y dos !!{function}s binarios~$+$ y~$\times$.
+
+\begin{defn}
+Un conjunto de !!{sentence}s~$\Gamma$ es una \emph{teoría} si es cerrado bajo
+consecuencia lógica, es decir, si $\Gamma = \Setabs{!A}{\Gamma \Entails
+!A}$.
+\end{defn}
+
+Hay dos maneras sencillas de especificar teorías. Una consiste en darlas como
+el conjunto de !!{sentence}s verdaderas en alguna !!{structure}. Por ejemplo,
+considérese la !!{structure} para $\Lang L_A$ cuyo !!{domain} es~$\Nat$ y en la
+que todos los símbolos no lógicos se interpretan del modo esperado.
+
+\begin{defn}\ollabel{def:standard-model}
+El \emph{modelo estándar de la aritmética} es la !!{structure}~$\Struct N$
+definida como sigue:
+\begin{enumerate}
+\item $\Domain N = \Nat$
+\item $\Assign{\Obj 0}{N} = 0$
+\item $\Assign{\Obj \prime}{N}(n) = n + 1$ para todo $n \in \Nat$
+\item $\Assign{\Obj +}{N}(n, m) = n + m$ para todos $n, m \in \Nat$
+\item $\Assign{\Obj \times}{N}(n, m) = n\cdot m$ para todos $n, m \in \Nat$
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$
+\end{enumerate}
+\end{defn}
+
+Obsérvese la diferencia entre `$\times$' y `$\cdot$': $\times$ es un símbolo
+del lenguaje de la aritmética. Por supuesto, lo hemos elegido para que recuerde
+a la multiplicación, pero $\times$ no es la operación de multiplicación, sino
+un símbolo de función binario (oficialmente, $\Obj f^2_1$). En cambio,
+$\cdot$~\emph{sí es} la función de multiplicación ordinaria. Cuando aparece
+algo como $n \cdot m$, nos referimos al producto de los números $n$ y~$m$;
+cuando aparece algo como $x \times y$, hablamos de un término del lenguaje de
+la aritmética. En el modelo estándar, el símbolo de función~$\times$ se
+interpreta como la función $\cdot$ sobre los números naturales. Para la suma,
+usamos $+$ tanto como símbolo de función del lenguaje de la aritmética como
+para la función de suma sobre los números naturales. En este caso, debe usarse
+el contexto para determinar qué se quiere decir.
+
+\begin{defn}
+La teoría de la \emph{aritmética verdadera} es el conjunto de !!{sentence}s
+satisfechas en el modelo estándar de la aritmética, es decir,
+\[
+\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}.
+\]
+\end{defn}
+
+$\Th{TA}$ es una teoría, pues siempre que $\Th{TA} \Entails !A$, $!A$ se
+satisface en toda !!{structure} que satisface~$\Th{TA}$. Puesto que
+$\Sat{N}{\Th{TA}}$, tenemos que~$\Sat{N}{!A}$, y por tanto $!A \in \Th{TA}$.
+
+La otra manera de especificar una teoría~$\Gamma$ consiste en darla como el
+conjunto de !!{sentence}s implicadas por algún conjunto de oraciones~$\Gamma_0$.
+En ese caso, $\Gamma$ es la ``clausura'' de $\Gamma_0$ bajo consecuencia
+lógica. Especificar una teoría de este modo solo es interesante si $\Gamma_0$
+se especifica explícitamente, por ejemplo, si se enumeran los !!{element}s
+de~$\Gamma_0$. Para una axiomatización efectiva en el sentido que usaremos,
+exigiremos además que $\Gamma_0$ sea decidible, es decir, que haya un
+procedimiento computable que determine cuándo !!a{sentence} pertenece
+a~$\Gamma_0$ y cuándo no. Esta condición adicional se distinguirá de la
+noción general de axiomatización de la definición siguiente. Llamamos a las !!{sentence}s de~$\Gamma_0$
+\emph{axiomas} de~$\Gamma$, y decimos que $\Gamma$ está \emph{axiomatizada}
+por~$\Gamma_0$.
+
+\begin{defn}
+Una teoría~$\Gamma$ está \emph{axiomatizada} por~$\Gamma_0$ si y solo si
+\[
+\Gamma = \Setabs{!A}{\Gamma_0 \Entails !A}
+\]
+\end{defn}
+
+\begin{defn}
+La teoría $\Th{Q}$ axiomatizada por las oraciones siguientes se conoce como
+``$\Th{Q}$ de Robinson'' y es una teoría muy sencilla de la aritmética.
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}\\
+& \lforall[x][\eq[(x + \Obj 0)][x]] \tag{$!Q_4$}\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]] \tag{$!Q_5$}\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
+\end{align*}
+El conjunto de !!{sentence}s $\{!Q_1, \dots, !Q_8\}$ constituye los axiomas
+de $\Th{Q}$, de modo que $\Th{Q}$ consta de todas las !!{sentence}s implicadas
+por ellos:
+\[
+\Th{Q} = \Setabs{!A}{\{!Q_1, \dots, !Q_8\} \Entails !A}.
+\]
+\end{defn}
+
+\begin{defn}
+Supongamos que $!A(x)$ es !!a{formula} de $\Lang L_A$ con variables libres~$x$
+e $y_1$, \dots, $y_n$. Entonces toda !!{sentence} de la forma
+\[
+\lforall[y_1][\dots\lforall[y_n][((!A(\Obj 0) \land \lforall[x][(!A(x)
+\lif !A(x'))]) \lif \lforall[x][!A(x)])]]
+\]
+es una instancia del \emph{esquema de inducción}.
+
+La \emph{aritmética de Peano}~$\Th{PA}$ es la teoría axiomatizada por los
+axiomas de $\Th{Q}$ junto con todas las instancias del esquema de inducción.
+\end{defn}
+
+\begin{explain}
+Toda instancia del esquema de inducción es verdadera en~$\Struct{N}$. Esto se
+ve con mayor facilidad si la !!{formula}~$!A$ solo tiene una
+!!{variable} libre~$x$. Entonces $!A(x)$ define un subconjunto~$X_{!A}$
+de~$\Nat$ en~$\Struct{N}$. $X_{!A}$ es el conjunto de todos los~$n \in \Nat$
+tales que $\Sat{N}{!A(x)}[s]$ cuando $s(x) = n$. La instancia correspondiente
+del esquema de inducción es
+\[
+((!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif 
+  \lforall[x][!A(x)]).
+\]
+Si su antecedente es verdadero en~$\Struct{N}$, entonces $0 \in X_{!A}$ y,
+siempre que $n \in X_{!A}$, también $n+1$ pertenece a él. Puesto que
+$0 \in X_{!A}$, obtenemos $1 \in X_{!A}$. Con $1 \in X_{!A}$ obtenemos
+$2 \in X_{!A}$. Y así sucesivamente. Por tanto, para todo $n \in \Nat$,
+$n \in X_{!A}$. Pero esto significa que $\lforall[x][!A(x)]$ se satisface
+en~$\Struct{N}$.
+\end{explain}
+
+Tanto $\Th{Q}$ como $\Th{PA}$ son teorías axiomatizadas. La gran pregunta es:
+¿cuán fuertes son? Por ejemplo, ¿puede $\Th{PA}$ demostrar todas las verdades
+sobre~$\Nat$ que pueden expresarse en~$\Lang L_A$? Más concretamente, ¿los
+axiomas de $\Th{PA}$ resuelven todas las cuestiones que pueden formularse
+en~$\Lang L_A$?
+
+Otra manera de plantearlo consiste en preguntar: ¿se cumple $\Th{PA} =
+\Th{TA}$? Evidentemente, $\Th{TA}$ sí demuestra (es decir, incluye) todas las
+verdades sobre~$\Nat$ y resuelve todas las cuestiones que pueden formularse
+en~$\Lang L_A$, pues, si $!A$ es !!a{sentence} de $\Lang L_A$, entonces o bien
+$\Sat{N}{!A}$ o bien $\Sat{N}{\lnot !A}$ y, por tanto, o bien $\Th{TA}
+\Entails !A$ o bien $\Th{TA} \Entails \lnot !A$. Llamemos \emph{completa}
+a una teoría de este tipo.
+
+\begin{defn}
+Una teoría $\Gamma$ es \emph{completa} si y solo si, para toda
+!!{sentence}~$!A$ de su lenguaje, o bien $\Gamma \Entails !A$ o bien
+$\Gamma \Entails \lnot !A$.
+\end{defn}
+
+\begin{explain}
+Por el teorema de completitud, $\Gamma \Entails !A$ si y solo si $\Gamma
+\Proves !A$, por lo que $\Gamma$ es completa si y solo si, para toda
+!!{sentence}~$!A$ de su lenguaje, o bien $\Gamma \Proves !A$ o bien $\Gamma
+\Proves \lnot !A$.
+\end{explain}
+
+Otra pregunta que nos vemos llevados a plantear es la siguiente: ¿existe un
+procedimiento computacional que podamos usar para comprobar si !!a{sentence}
+pertenece a~$\Th{TA}$, a $\Th{PA}$ o incluso solo a~$\Th{Q}$? Podemos
+precisarlo definiendo cuándo un conjunto (por ejemplo, un conjunto de
+!!{sentence}s) es !!{decidable}.
+
+\begin{defn}
+Un conjunto $X$ es \emph{!!{decidable}} si y solo si existe un procedimiento
+computacional que, con entrada~$x$, devuelve~$1$ si $x \in X$ y $0$ en caso
+contrario.
+\end{defn}
+
+Así pues, nuestra pregunta pasa a ser: ¿es $\Th{TA}$ ($\Th{PA}$, $\Th{Q}$)
+!!{decidable}?
+
+La respuesta a todas estas preguntas será negativa. Ninguna de estas teorías
+es decidible. Sin embargo, este fenómeno no es específico de estas teorías en
+particular. De hecho, \emph{toda} teoría que satisfaga ciertas condiciones está
+sujeta a los mismos resultados. Una de estas condiciones, que $\Th{Q}$ y
+$\Th{PA}$ satisfacen, es que estén axiomatizadas por un conjunto !!{decidable} de
+axiomas.
+
+\begin{defn}
+Una teoría es \emph{!!{axiomatizable}} si está axiomatizada por
+un conjunto !!{decidable} de axiomas.
+\end{defn}
+
+\begin{ex}
+Toda teoría axiomatizada por un conjunto finito de !!{sentence}s es
+!!{axiomatizable}, pues todo conjunto finito es !!{decidable}. Así, por ejemplo,
+$\Th{Q}$ es !!{axiomatizable}.
+
+Las teorías axiomatizadas mediante esquemas, como~$\Th{PA}$, también son
+!!{axiomatizable}s. En efecto, para comprobar si $!B$ figura entre los axiomas
+de~$\Th{PA}$, es decir, para computar la función $\Char{X}$, donde
+$\Char{X}(!B) = 1$ si $!B$ es un axioma de~$\Th{PA}$ y $= 0$ en caso
+contrario, podemos proceder como sigue: primero, comprobamos si $!B$ es uno de
+los axiomas de~$\Th{Q}$. Si lo es, la respuesta es ``sí'' y el valor de
+$\Char{X}(!B) = 1$. Si no, comprobamos si es una instancia del esquema de
+inducción. Esto puede hacerse sistemáticamente; en este caso, quizá se vea con
+mayor facilidad que puede hacerse como sigue: toda instancia del esquema de
+inducción comienza con cierto número de cuantificadores universales, seguidos
+de una !!{subformula} que es un condicional. El consecuente de ese condicional
+es $\lforall[x][!A(x, y_1, \dots, y_n)]$, donde $x$ e $y_1$, \dots, $y_n$ son
+todas las variables libres de~$!A$ y los cuantificadores iniciales de~$!B$
+ligan las variables~$y_1$, \dots,~$y_n$. Una vez extraída esta~$!A$ y
+comprobado que sus variables libres coinciden con las variables ligadas por
+los cuantificadores universales iniciales y por~$\lforall[x]$, pasamos a
+comprobar que el antecedente del condicional coincide con
+\[
+!A(\Obj 0, y_1, \dots, y_n) \land \lforall[x][(!A(x, y_1, \dots, y_n)
+\lif !A(x', y_1, \dots, y_n))]
+\]
+De nuevo, si coincide, $!B$ es una instancia del esquema de inducción y, si no
+coincide, $!B$ no lo es.
+\end{ex}
+
+Para responder a esta pregunta ---y a la pregunta más general de qué teorías
+son completas o decidibles---, será útil considerar también la definición
+siguiente. Recuérdese que un conjunto $X$ es !!{enumerable} si y solo si es
+vacío o existe una función !!{surjective}~$f \colon \Nat \to X$. Tal función se
+denomina enumeración de~$X$.
+
+\begin{defn}
+Un conjunto $X$ se denomina \emph{!!{computably enumerable}} (abreviadamente,
+!!{c.e.}) si y solo si es vacío o tiene una enumeración computable.
+\end{defn}
+
+Además de la !!{axiomatizability}, otra condición que deben satisfacer las
+teorías a las que se aplican los teoremas de incompletitud es que sean lo
+bastante fuertes para demostrar hechos básicos sobre funciones computables y
+relaciones !!{decidable}s. Por ``hechos básicos'' entendemos !!{sentence}s que
+expresan cuáles son los valores de las funciones computables para cada uno de
+sus argumentos. Y por ``lo bastante fuertes'' entendemos que las teorías en
+cuestión cuentan estas oraciones entre sus teoremas. Por ejemplo, considérese
+una función computable prototípica: la suma. El valor de $+$ para los argumentos
+$2$ y $3$ es~$5$, es decir, $2+3 = 5$. Una oración del lenguaje de la
+aritmética que expresa que el valor de $+$ para los argumentos $2$ y $3$
+es~$5$ es: $(\num{2} + \num{3}) = \num{5}$. Y, por ejemplo, $\Th{Q}$ demuestra
+esta oración. Más generalmente, quisiéramos que, para cada función computable
+$f(x_1, x_2)$, hubiera !!a{formula}~$!A_f(x_1, x_2, y)$ en~$\Lang{L_A}$ tal
+que $\Th{Q} \Proves !A_f(\num{n_1}, \num{n_2}, \num{m})$ siempre que
+$f(n_1, n_2) = m$. De este modo, $\Th{Q}$ demuestra que el valor de~$f$ para
+los argumentos $n_1$, $n_2$ es~$m$. De hecho, exigimos que demuestre algo más,
+a saber, que ningún otro número es el valor de~$f$ para los argumentos
+$n_1$,~$n_2$. Y lo mismo vale para las relaciones !!{decidable}s. Esto se
+precisa en las dos definiciones siguientes.
+
+\begin{defn}
+Una !!{formula}~$!A(x_1, \dots, x_k, y)$ \emph{!!{represents}} la función
+$f\colon \Nat^k \to \Nat$ en~$\Gamma$ si y solo si, siempre que $f(n_1,
+\dots, n_k) = m$, entonces
+\begin{enumerate}
+\item $\Gamma \Proves !A(\num{n_1}, \dots, \num{n_k}, \num{m})$, y
+\item $\Gamma \Proves \lforall[y](!A(\num{n_1}, \dots, \num{n_k},
+y) \lif y = \num{m})$.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Una !!{formula}~$!A(x_1, \dots, x_k)$ \emph{!!{represents}} la relación
+$R \subseteq \Nat^k$ en~$\Gamma$ si y solo si,
+\begin{enumerate}
+\item siempre que $R(n_1, \dots, n_k)$, $\Gamma \Proves !A(\num{n_1},
+\dots, \num{n_k})$, y
+\item siempre que no se cumpla $R(n_1, \dots, n_k)$, $\Gamma \Proves \lnot
+!A(\num{n_1}, \dots, \num{n_k})$.
+\end{enumerate}
+\end{defn}
+
+Una teoría es ``lo bastante fuerte'' para que se le apliquen los teoremas de
+incompletitud si !!{represents} todas las funciones computables y todas las
+relaciones !!{decidable}s. $\Th{Q}$~y sus extensiones satisfacen esta condición,
+pero establecerlo nos llevará algún tiempo: se trata de un hecho no trivial
+sobre la clase de cosas que $\Th{Q}$ puede demostrar, y es difícil de mostrar
+porque $\Th{Q}$ solo tiene unos pocos axiomas a partir de los cuales tendremos
+que demostrar todos estos hechos. Sin embargo, $\Th{Q}$ es una teoría muy
+débil. Por ello, aunque sea difícil demostrar que $\Th{Q}$ representa todas
+las funciones computables, la mayoría de las teorías interesantes son más
+fuertes que~$\Th{Q}$, es decir, demuestran más que $\Th{Q}$. Y, si $\Th{Q}$
+demuestra algo, toda teoría más fuerte también lo demuestra; puesto que
+$\Th{Q}$ representa todas las funciones computables, toda teoría más fuerte
+también las representa. Esto significa que muchas teorías interesantes
+satisfacen esta condición de los teoremas de incompletitud. Por tanto, nuestro
+arduo trabajo dará frutos, pues muestra que los teoremas de incompletitud se
+aplican a una amplia gama de teorías. Sin duda, toda teoría que aspire a
+formalizar ``todas las matemáticas'' debe permitir una interpretación de la
+aritmética bajo la cual pueda demostrar todo lo que demuestra $\Th{Q}$,
+pues, como mínimo, debería dar cuenta de los resultados de computaciones
+elementales. Si, además, es consistente y axiomatizable, esa capacidad
+aritmética permite aplicar los teoremas de incompletitud pertinentes.
+
+
+\end{document}

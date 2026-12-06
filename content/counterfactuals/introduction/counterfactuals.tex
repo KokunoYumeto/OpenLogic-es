@@ -1,0 +1,84 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: counterfactuals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{int}{cnt}
+
+\olsection{Contrafácticos}
+
+Una forma muy común e importante de las construcciones del tipo ``si \dots
+entonces \dots'' en inglés se forma usando la forma pasada del subjuntivo del
+verbo inglés \emph{to be} (``ser''). La construcción puede traducirse como: ``si se diera el caso de que \dots entonces se daría el
+caso de que \dots'' Como normalmente el antecedente de un condicional de este tipo
+es falso, es decir, contrario a los hechos, se denominan \emph{condicionales
+  contrafácticos} (y, puesto que emplean la forma subjuntiva de \emph{to be},
+  también \emph{condicionales subjuntivos}). Se distinguen
+de los condicionales \emph{indicativos}, que adoptan la forma ``si se da el
+caso de que \dots entonces se da el caso de que \dots'' Los condicionales
+contrafácticos e indicativos difieren en sus condiciones de verdad. Considérese el
+famoso ejemplo de Adams:
+\begin{quote}
+  Si Oswald no mató a Kennedy, lo hizo otra persona.
+  
+  Si Oswald no hubiera matado a Kennedy, lo habría hecho otra persona.
+\end{quote}
+El primero es indicativo; el segundo, contrafáctico. El primero es
+claramente verdadero: sabemos que el presidente John F. Kennedy fue asesinado por \emph{alguien}, y si esa persona
+no fue (en contra de lo que afirma el Informe Warren) Lee Harvey Oswald, entonces otra persona
+mató a Kennedy. El segundo dice algo distinto. Afirma
+que, si Oswald no hubiera matado a Kennedy, es decir, si el tiroteo de Dallas se
+hubiera evitado o no hubiera tenido éxito, la historia se habría desarrollado después
+de tal modo que otro atentado habría
+tenido éxito. Una manera de que fuera verdadero sería que fuerzas poderosas hubieran
+conspirado para asegurar la muerte de JFK (como creen muchos
+partidarios de las teorías conspirativas sobre JFK).
+
+Sigue abierto el debate sobre si el condicional \emph{indicativo} queda
+representado correctamente por el condicional material y, en particular, sobre si
+las paradojas del condicional material pueden ``explicarse'' de un
+modo compatible con que este proporcione las condiciones de verdad de los condicionales
+indicativos del inglés. En cambio, es indiscutible que
+los condicionales contrafácticos no pueden simbolizarse correctamente mediante los
+condicionales materiales. Esto está claro porque, aunque por lo general
+los antecedentes de los contrafácticos son falsos, no todos los contrafácticos
+con antecedentes falsos son verdaderos: por ejemplo, si se cree en el
+Informe Warren y se supone que no hubo una conspiración y que, sin la acción
+de Oswald, nadie más habría asesinado a JFK, entonces el condicional
+contrafáctico de Adams constituye un ejemplo.
+
+Los condicionales contrafácticos desempeñan un papel importante en el razonamiento
+causal: un ejemplo destacado del uso de los contrafácticos consiste en expresar
+relaciones causales. Por ejemplo, frotar una cerilla hace que se encienda, y
+esto puede expresarse diciendo ``si se frotara esta cerilla, se
+encendería''. Los condicionales materiales y, en general, los indicativos no pueden
+usarse para expresar esto: ``se frota la cerilla $\lif$ la cerilla se enciende''
+es verdadero si la cerilla nunca se frota, con independencia de lo que ocurriría
+si se frotara. Peor aún, ``se frota la cerilla $\lif$ la cerilla se convierte
+en un ramo de flores'' también es verdadero si nunca se frota, pero
+la cerilla sin duda no se convertiría en un ramo de flores si se
+frotara.
+
+Todavía se debate cuál es exactamente la lógica correcta de los contrafácticos.
+Stalnaker y Lewis propusieron un análisis influyente de los contrafácticos.
+En estos análisis, la verdad de un contrafáctico ``si se diera el caso de
+que~$S$, entonces se daría el caso de que~$T$'' depende de las situaciones
+contrafácticas (los ``mundos posibles'') en las que~$S$ es verdadero y que son
+lo más cercanas posible al mundo actual. Cuando existen tales mundos más
+cercanos, Stalnaker considera un único mundo seleccionado, mientras que Lewis
+exige que $T$ sea verdadero en todos los mundos más cercanos en los que~$S$ es
+verdadero. La semántica de esferas de Lewis también contempla casos sin un
+mundo más cercano en el que se cumpla el antecedente. Esto se denomina
+un análisis ``óntico'', pues hace referencia a una ontología de
+mundos posibles. Otros análisis recurren a probabilidades condicionales
+o a teorías de revisión de creencias. Hay una proliferación de distintas
+lógicas de los contrafácticos propuestas. Ni siquiera hay una única
+lógica de los contrafácticos de Lewis--Stalnaker: aunque Stalnaker y
+Lewis propusieron explicaciones semejantes que hacían referencia a los mundos
+posibles más cercanos, los supuestos que adoptaron dan lugar a inferencias válidas
+distintas.
+
+\end{document}

@@ -1,0 +1,211 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{und}{rep}
+\olsection{Representación de máquinas de Turing}
+
+\begin{explain}
+Para representar las máquinas de Turing y su comportamiento mediante
+!!a{sentence} de lógica de primer orden, debemos definir un lenguaje adecuado.
+El lenguaje consta de dos partes: !!{predicate}s para describir configuraciones
+de la máquina y expresiones para numerar los pasos de ejecución (``momentos'')
+y las posiciones de la cinta.
+
+Introducimos dos clases de !!{predicate}s binarios: para cada
+estado~$q$, !!a{predicate}~$\Obj Q_q$, y para cada símbolo de cinta~$\sigma$,
+!!a{predicate}~$\Obj S_\sigma$. Los primeros nos permiten describir el estado
+de~$M$ y la posición de su cabezal de cinta; los segundos, el contenido de la
+cinta.
+
+Para expresar las posiciones del cabezal de cinta y el número de pasos
+ejecutados, necesitamos una manera de expresar números. Esto se hace mediante
+!!a{constant}~$\Obj 0$ y una función unaria~$\prime$, la función
+sucesor. Por
+convención, se escribe \emph{después} de su argumento (y omitimos los
+paréntesis).
+
+Para cada número $n$ hay un término canónico~$\num{n}$, el \emph{numeral}
+de~$n$, que lo representa en~$\Lang L_M$. $\num{0}$ es $\Obj 0$, $\num{1}$
+es $\Obj 0'$, $\num{2}$ es $\Obj 0''$, y así sucesivamente. Más formalmente:
+\begin{align*}
+\num{0} & = \Obj 0 \\
+\num{n+1} &= \num{n}'
+\end{align*}
+El término $\num{0}$, es decir, $\Obj 0$, nombra tanto la posición situada más
+a la izquierda de la cinta como el instante anterior al primer paso de
+ejecución (la configuración inicial). El término $\num{1}$, es decir,
+$\Obj 0'$, nombra la casilla situada a la derecha de la casilla más a la
+izquierda y el instante posterior al primer paso de ejecución, y así
+sucesivamente.
+
+También introducimos !!a{predicate}~$<$ para expresar tanto el orden de las
+posiciones de la cinta (cuando significa ``a la izquierda de'') como el de los
+pasos de ejecución (en cuyo caso significa ``antes de'').
+
+Una vez dispuesto el lenguaje, enumeramos los ``axiomas'' de $!T(M,
+w)$, es decir, las !!{sentence}s que, tomadas en conjunto, describen el
+comportamiento de~$M$ al ejecutarse con la entrada~$w$. Habrá !!{sentence}s que
+establezcan condiciones sobre $\Obj 0$, $\prime$ y $<$, !!{sentence}s que
+describan la configuración de entrada y !!{sentence}s que describan cuál es la
+configuración de $M$ después de ejecutar una instrucción determinada.
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:tm-descr}
+Dada una máquina de Turing $M = \tuple{Q, \Sigma, q_0, \delta}$, el
+lenguaje~$\Lang L_M$ consta de:
+\begin{enumerate}
+\item Un !!{predicate} binario $\Obj Q_q(x, y)$ para cada estado~$q \in
+  Q$. Intuitivamente, $\Obj Q_q(\num{m}, \num{n})$ expresa ``después de $n$
+  pasos, $M$ está en el estado~$q$ y examina la $m$-ésima casilla''.
+\item Un !!{predicate} binario $\Obj S_\sigma(x, y)$ para cada
+  símbolo~$\sigma\in \Sigma$. Intuitivamente, $\Obj S_\sigma(\num{m},
+  \num{n})$ expresa ``después de $n$ pasos, la $m$-ésima casilla contiene el
+  símbolo~$\sigma$''.
+\item Un !!{constant} $\Obj 0$
+\item Un !!{function} unario $\prime$
+\item Un !!{predicate} binario $<$
+\end{enumerate}
+\end{defn}
+
+Las !!{sentence}s que describen el funcionamiento de la máquina de Turing~$M$
+con la entrada $w = \sigma_{i_1}\dots\sigma_{i_k}$ son las siguientes:
+\begin{enumerate}
+\item Axiomas que describen los números y~$<$:
+\begin{enumerate}
+\item !!^a{sentence} que dice que todo número es menor que su sucesor:
+\[
+\lforall[x][x < x']
+\]
+\item !!^a{sentence} que garantiza que $<$ es transitivo:
+\[
+\lforall[x][\lforall[y][\lforall[z][
+      ((x < y \land y < z) \lif x < z)]]]
+\]
+\end{enumerate}
+\item Axiomas que describen la configuración de entrada:
+\begin{enumerate}
+\item Después de $0$~pasos ---antes de que se inicie la máquina---, $M$ está
+  en el estado inicial~$q_0$ y examina la casilla~$1$:
+\[
+\Obj Q_{q_0}(\num{1}, \num{0})
+\]
+\item Las primeras $k+1$ casillas contienen los símbolos $\TMendtape$,
+  $\sigma_{i_1}$, \dots, $\sigma_{i_k}$:
+\[
+\Obj S_\TMendtape(\num{0}, \num{0}) \land
+\Obj S_{\sigma_{i_1}}(\num{1}, \num{0}) \land
+\dots \land
+\Obj S_{\sigma_{i_k}}(\num{k}, \num{0})
+\]
+\item En las demás posiciones, la cinta está vacía:
+\[
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{0}))]
+\]
+\end{enumerate}
+\item Axiomas que describen la transición de una configuración a la
+  siguiente:
+
+Para lo que sigue, sea $!A(x, y)$ la conjunción de todas las !!{formula}s
+de la forma
+\[
+\lforall[z][
+  (((z < x \lor x < z) \land \Obj S_\sigma(z, y))
+  \lif \Obj S_\sigma(z, y'))]
+\]
+donde $\sigma \in \Sigma$. Utilizamos $!A(\num{m},\num{n})$ para expresar
+``salvo en la casilla~$m$, la cinta después de $n+1$ pasos es igual que
+después de $n$ pasos''.
+\begin{enumerate}
+\item \ollabel{rep-right} Para cada instrucción $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMright}$, la !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y)))
+\end{align*}
+Esto dice que, si después de~$y$ pasos la máquina está en el estado~$q_i$ y
+examina la casilla~$x$, que contiene el símbolo~$\sigma$, entonces, después de
+$y+1$ pasos, examina la casilla~$x+1$, está en el estado~$q_j$, la casilla~$x$
+contiene ahora~$\sigma'$ y todas las casillas distintas de~$x$ contienen el
+mismo símbolo que contenían después de~$y$ pasos.
+
+\item \ollabel{rep-left} Para cada instrucción $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMleft}$, la !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y)))
+\end{align*}
+Detengámonos un momento a pensar cómo funciona esto: ahora no comenzamos con
+``si examina la casilla~$x$ \dots'', sino con: ``si examina la casilla $x+1$
+\dots''. Un movimiento hacia la izquierda significa que, en el paso siguiente,
+la máquina examina la casilla~$x$. Pero la casilla sobre la que se escribe
+es~$x+1$. Lo hacemos así porque no tenemos resta ni una función predecesor.
+
+Obsérvese que los números de la forma $x+1$ son $1$, $2$, \dots, es decir, esto
+no cubre el caso en que la máquina examina la casilla~$0$ y debe moverse hacia
+la izquierda (lo cual, por supuesto, no puede hacer: simplemente permanece en
+su lugar). Ese caso especial queda cubierto por el segundo miembro de la
+conjunción: dice que, si después de $y$ pasos la máquina examina la casilla~$0$
+en el estado $q_i$ y la casilla~$0$ contiene el símbolo~$\sigma$, entonces,
+después de $y+1$ pasos, sigue examinando la casilla~$0$, está ahora en el
+estado~$q_j$, el símbolo de la casilla~$0$ es $\sigma'$ y las casillas distintas
+de la casilla~$0$ contienen los mismos símbolos que contenían después de
+$y$~pasos.
+\item \ollabel{rep-stay} Para cada instrucción $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMstay}$, la !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y)))
+\end{align*}
+\end{enumerate}
+\end{enumerate}
+Sea $!T(M, w)$ la conjunción de todas las !!{sentence}s anteriores para la
+máquina de Turing~$M$ y la entrada~$w$.
+
+Para expresar que~$M$ acaba por detenerse, debemos encontrar una
+!!{sentence} que diga ``después de cierto número de pasos, la función de
+transición no estará definida''. Sea $X$~el conjunto de todos los pares
+$\tuple{q, \sigma}$ tales que~$\delta(q, \sigma)$ no está definida. Sea
+entonces $!E(M, w)$ la !!{sentence}
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+
+Si utilizamos una máquina de Turing con un estado de parada designado~$h$, es
+aún más sencillo: entonces la !!{sentence}~$!E(M, w)$
+\[
+\lexists[x][\lexists[y][\Obj Q_h(x, y)]]
+\]
+expresa que la máquina acaba por detenerse.
+
+\begin{prop}
+\ollabel{prop:mlessk}
+Si $m < k$, entonces $!T(M, w) \Entails \num{m} < \num{k}$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[tur][und][rep]{prop:mlessk}.
+(Sugerencia: use inducción sobre $k-m$).
+\end{prob}
+
+\end{document}

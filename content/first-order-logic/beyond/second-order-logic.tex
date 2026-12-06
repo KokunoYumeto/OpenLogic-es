@@ -1,0 +1,246 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: second-order-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{byd}{sol}
+
+\olsection{Lógica de segundo orden}
+
+El lenguaje de la lógica de segundo orden permite cuantificar no solo sobre
+!!a{domain} de individuos, sino también sobre relaciones definidas en ese
+!!{domain}. Dado un lenguaje de primer orden $\Lang{L}$, para cada $k$ se
+añaden !!{variable}s $R$ que recorren relaciones de $k$ lugares y se permite
+cuantificar sobre esas variables. Si $R$ es !!a{variable} para una relación
+de $k$ lugares, y $t_1$, \dots,~$t_k$ son términos ordinarios (de primer orden),
+$\Atom{R}{t_1,\dots,t_k}$ es una !!{formula} atómica. Por lo demás, el
+conjunto de !!{formula}s se define igual que en la lógica de primer orden,
+con cláusulas adicionales para la cuantificación de segundo orden.
+Obsérvese que solo tenemos el !!{identity} para términos de primer orden: si
+$R$ y $S$ son !!{variable}s de relación de la misma aridad~$k$, podemos
+definir $\eq[R][S]$ como abreviatura de
+\[
+\lforall[x_1 \dots][\lforall[x_k][(\Atom{R}{x_1, \dots, x_k} \liff
+  \Atom{S}{x_1, \dots, x_k})]].
+\]
+
+Las reglas de la lógica de segundo orden se limitan a extender las reglas de
+los cuantificadores a las nuevas variables de segundo orden. Sin embargo,
+hay que explicar con cierto cuidado cómo interactúan estas variables con los
+!!{predicate}s de~$\Lang{L}$ y, más en general, con las !!{formula}s
+de~$\Lang{L}$. Como mínimo, las variables de relación cuentan como términos,
+por lo que tenemos inferencias de la forma
+\[
+!A(R) \Proves \lexists[R][!A(R)]
+\]
+Pero, si $\Lang{L}$ es el lenguaje de la aritmética con un símbolo de
+relación constante~$<$, también esperaríamos que fuera válida la inferencia
+siguiente:
+\[
+x < y \Proves \lexists[R][\Atom{R}{x,y}]
+\]
+o, para una !!{formula}~$!A$ dada,
+\[
+!A(x_1, \dots, x_k) \Proves \lexists[R][\Atom{R}{x_1,\dots,x_k}]
+\]
+De manera más general, podríamos querer permitir inferencias de la forma
+\[
+\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R} \Proves
+\lexists[R][!A]
+\]
+donde $\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R}$ denota el resultado de
+sustituir cada !!{formula} atómica de la forma
+$\Atom{R}{t_1,\dots,t_k}$ en la que $R$ aparezca libre en~$!A$ por $!B(t_1, \dots, t_k)$. La sustitución se realiza evitando la captura de variables de cualquiera de los dos órdenes; se renombran antes las variables ligadas cuando sea necesario. Esta última
+regla equivale a tener un {\em esquema de comprensión}, es decir, un axioma
+de la forma
+\[
+\lexists[R][\lforall[x_1, \dots, x_k][(!A(x_1, \dots, x_k) \liff
+\Atom{R}{x_1, \dots, x_k})]],
+\]
+uno por cada !!{formula}~$!A$ del lenguaje de segundo orden en la que $R$ no
+sea una variable libre. (Ejercicio: ¡demuestre que, si se permite que $R$
+aparezca libre en~$!A$, este esquema es inconsistente!)
+
+Cuando los especialistas en lógica se refieren a los «axiomas de la lógica
+de segundo orden», suelen aludir a la extensión mínima de la lógica de
+primer orden mediante reglas de cuantificación de segundo orden junto con el
+esquema de comprensión. Sin embargo, suele ser interesante estudiar
+subsistemas más débiles de estos axiomas y reglas. Obsérvese, por ejemplo,
+que, en toda su generalidad, el esquema axiomático de comprensión es
+\emph{impredicativo}: permite afirmar la existencia de una relación
+$\Atom{R}{x_1, \dots, x_k}$ «definida» mediante !!a{formula} con
+cuantificadores de segundo orden; y esos cuantificadores recorren el conjunto
+de todas esas relaciones, ¡un conjunto que incluye a la propia relación~$R$!{} Hacia el
+cambio del siglo XIX al XX, una reacción habitual a la paradoja de Russell
+consistía en culpar a tales definiciones y evitarlas en el desarrollo de los
+fundamentos de las matemáticas. Si se prohíbe el uso de cuantificadores de
+segundo orden en la !!{formula}~$!A$, se obtiene una forma
+{\em predicativa} de comprensión, que es algo más débil.
+
+Desde el punto de vista semántico, una !!{structure} de segundo orden puede
+concebirse como una !!{structure} de primer orden para el lenguaje,
+acompañada de un conjunto de relaciones sobre el !!{domain}; los
+cuantificadores de segundo orden recorren ese conjunto (más precisamente, para cada $k$ hay un
+conjunto de relaciones de aridad~$k$). Por supuesto, si la comprensión está
+incluida en el sistema de !!{derivation}, tenemos el requisito adicional de
+que haya suficientes relaciones en la «parte de segundo orden» para
+satisfacer los axiomas de comprensión; de lo contrario, ¡el sistema de
+!!{derivation} no es correcto!{} Una manera sencilla de garantizar que haya
+suficientes relaciones consiste en tomar como parte de segundo orden
+\emph{todas} las relaciones sobre la parte de primer orden. Una
+!!{structure} así se denomina \emph{plena} y, en cierto sentido, es realmente
+la «!!{structure} pretendida» del lenguaje. Si restringimos la atención a
+!!{structure}s plenas, obtenemos lo que se conoce como semántica de segundo
+orden \emph{plena}. En ese caso, especificar una !!{structure} se reduce a
+especificar la parte de primer orden, pues el contenido de la parte de
+segundo orden se sigue implícitamente de ella.
+
+En resumen, hablar de lógica de segundo orden encierra cierta ambigüedad. En
+lo que respecta al sistema de !!{derivation}, se puede tener en mente una de
+estas dos posibilidades:
+\begin{enumerate}
+\item Un sistema de !!{derivation} de segundo orden «mínimo», junto con
+  algunos axiomas de comprensión.
+\item El sistema de !!{derivation} de segundo orden «estándar», con
+  comprensión plena.
+\end{enumerate}
+En lo que respecta a la semántica, puede interesar una de estas dos:
+\begin{enumerate}
+\item La semántica «débil», donde !!a{structure} consta de una parte de
+  primer orden junto con una parte de segundo orden lo bastante grande para
+  satisfacer los axiomas de comprensión.
+\item La semántica de segundo orden «estándar», en la que solo se consideran
+  !!{structure}s plenas.
+\end{enumerate}
+Cuando no se especifica el sistema de !!{derivation} o la semántica
+pretendida, suele hacerse referencia al segundo punto de cada lista. La
+ventaja de esta semántica es que, como veremos, proporciona descripciones
+categóricas de muchas estructuras matemáticas naturales; al mismo tiempo,
+el sistema de !!{derivation} es bastante fuerte y correcto para esta
+semántica. El inconveniente es que el sistema de !!{derivation} \emph{no} es
+completo para la semántica; de hecho, \emph{ningún} sistema de
+!!{derivation} dado efectivamente es a la vez correcto y completo para la semántica plena de
+segundo orden. Por otra parte, veremos que el sistema de !!{derivation}
+\emph{sí} es completo para la semántica debilitada; esto implica que, si una
+oración no es demostrable, existe \emph{alguna} !!{structure}, no
+necesariamente plena, en la que es falsa.
+
+El lenguaje de la lógica de segundo orden es muy rico. Podemos identificar
+las relaciones unarias con subconjuntos del !!{domain} y, por tanto,
+cuantificar sobre esos conjuntos; por ejemplo, podemos expresar la inducción
+para los números naturales mediante un único axioma:
+\[
+\lforall[R][((\Atom{R}{\Obj{0}} \land \lforall[x][(\Atom{R}{x} \lif
+    \Atom{R}{x'})]) \lif \lforall[x][\Atom{R}{x}])].
+\]
+Si se toma el lenguaje de la aritmética con los símbolos $\Obj 0, \Obj
+\prime, +, \times$ y $<$, pueden añadirse los siguientes axiomas para
+describir su comportamiento:
+\begin{enumerate}
+\item $\lforall[x][\lnot x' = \Obj 0]$
+\item $\lforall[x][\lforall[y][(x' = y' \lif x = y)]]$
+\item $\lforall[x][(x + \Obj 0) = x]$
+\item $\lforall[x][\lforall[y][(x + y') = (x + y)']]$
+\item $\lforall[x][(x \times \Obj 0) = \Obj 0]$
+\item $\lforall[x][\lforall[y][(x \times y') = ((x \times y) + x)]]$
+\item $\lforall[x][\lforall[y][(x < y \liff \lexists[z][y = (x + z')])]]$
+\end{enumerate}
+No es difícil mostrar que estos axiomas, junto con el axioma de inducción
+anterior, proporcionan una descripción categórica de la
+!!{structure}~$\Struct{N}$, el modelo estándar de la aritmética, siempre que
+utilicemos la semántica plena de segundo orden. Dada cualquier
+!!{structure}~$\Struct{M}$ en la que estos axiomas sean verdaderos,
+definamos una función~$f$ de $\Nat$ en el !!{domain} de $\Struct{M}$
+mediante recursión ordinaria sobre $\Nat$, de modo que $f(0) =
+\Assign{\Obj 0}{M}$ y $f(x+1) = \Assign{\prime}{M}(f(x))$. Mediante
+inducción ordinaria sobre~$\Nat$ y el hecho de que los axiomas (1) y~(2) se
+cumplen en~$\Struct M$, vemos que $f$ es !!{injective}. Para ver que $f$ es
+!!{surjective}, sea~$P$ el conjunto de elementos de~$\Domain{M}$ que están
+en la imagen de~$f$. Como $\Struct M$ es plena, $P$ pertenece al
+!!{domain} de segundo orden. Por la construcción de~$f$, sabemos que
+$\Assign{\Obj 0}{M}$ pertenece a~$P$, y que $P$~está cerrado bajo
+$\Assign{\prime}{M}$. El hecho de que el axioma de inducción se cumpla en
+$\Struct M$ (en particular, para~$P$) garantiza que $P$~es igual a todo el
+!!{domain} de primer orden de~$\Struct M$. Esto muestra que $f$ es
+!!a{bijection}. Mostrar que $f$ es un homomorfismo no resulta más difícil,
+utilizando repetidamente inducción ordinaria sobre $\Nat$.
+
+En términos conjuntistas, una función no es más que una clase especial de
+relación; por ejemplo, una función unaria~$f$ puede identificarse con una
+relación binaria~$R$ que satisfaga
+$\lforall[x][\lexists![y][R(x,y)]]$. En consecuencia, también podemos
+cuantificar sobre funciones. Suponiendo el axioma de elección en la metateoría y usando la semántica plena, podemos definir
+entonces la clase de !!{structure}s infinitas como la clase de
+!!{structure}s $\Struct M$ para las cuales existe una función inyectiva del
+!!{domain} de $\Struct M$ en un subconjunto propio de sí mismo:
+\[
+\lexists[f][(\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \lif \eq[x][y])]]
+  \land \lexists[y][\lforall[x][\eq/[f(x)][y]]])].
+\]
+La fórmula expresa directamente la infinitud de Dedekind; bajo la hipótesis de elección, su negación define entonces la clase de !!{structure}s
+finitas.
+
+Además, podemos definir la clase de los buenos órdenes añadiendo lo
+siguiente a la definición de un orden lineal:
+\[
+\lforall[P][(\lexists[x][\Atom{P}{x}] \lif \lexists[x][(\Atom{P}{x}
+    \land \lforall[y][(y < x \lif \lnot \Atom{P}{y})])])].
+\]
+Esto afirma que todo conjunto no vacío tiene un elemento mínimo, una vez
+identificados «conjunto» y «relación unaria». Como otro ejemplo, podemos
+expresar la noción de conexidad para grafos no dirigidos diciendo que no existe ninguna
+separación no trivial de los vértices en partes inconexas:
+\[
+\lnot \lexists[A][(\lexists[x][A(x)] \land \lexists[y][\lnot A(y)]
+  \land \lforall[w][\lforall[z][((\Atom{A}{w} \land \lnot \Atom{A}{z})
+      \lif \lnot \Atom{R}{w,z})]])].
+\]
+Como ejercicio adicional, puede intentar definir la clase de
+!!{structure}s finitas cuyo !!{domain} tiene tamaño par. Más notable aún es
+que puede darse una descripción categórica de los números reales como un
+cuerpo ordenado completo que contiene a los racionales.
+
+En suma, la lógica de segundo orden es mucho más expresiva que la lógica de
+primer orden. Esa es la buena noticia; ahora viene la mala. Ya hemos
+mencionado que no existe ningún sistema de !!{derivation} efectivo que sea
+a la vez correcto y completo para la semántica plena de segundo orden. Para bien o para mal,
+faltan muchas de las propiedades de la lógica de primer orden, incluidas la
+compacidad y los teoremas de L\"owenheim--Skolem.
+
+Por otra parte, si estamos dispuestos a abandonar la semántica plena de
+segundo orden en favor de la más débil, entonces el sistema de
+!!{derivation} de segundo orden mínimo es completo para esta semántica. En
+otras palabras, si leemos $\Proves$ como «demuestra en el sistema mínimo» y
+$\Entails$ como «implica lógicamente en la semántica más débil», podemos
+mostrar que, siempre que $\Gamma \Entails !A$, se cumple $\Gamma \Proves
+!A$. Si se quieren incluir ciertos axiomas de comprensión en el sistema de
+!!{derivation}, hay que restringir la semántica a estructuras de segundo
+orden que satisfagan esos axiomas: por ejemplo, si $\Delta$ consta de un
+conjunto de axiomas de comprensión (posiblemente todos), tenemos que, si
+$\Gamma \cup \Delta \Entails !A$, entonces $\Gamma \cup \Delta \Proves
+!A$. En particular, si $!A$ no puede demostrarse utilizando los axiomas de
+comprensión considerados, entonces existe un modelo de $\lnot !A$ en el que
+estos axiomas de comprensión se cumplen de todos modos.
+
+La manera más sencilla de ver que el teorema de completitud se cumple para
+la semántica más débil consiste en concebir la lógica de segundo orden como
+una lógica multiclase del modo siguiente. Una clase se interpreta como el
+!!{domain} ordinario de «primer orden» y, para cada $k$, tenemos
+!!a{domain} de «relaciones de aridad $k$». Tomamos el lenguaje con los
+símbolos de relación incorporados «$\Atom{\Obj{true}_k}{R,x_1,\dots,x_k}$»,
+con los que se pretende afirmar que $R$ se cumple de $x_1$, \dots,~$x_k$,
+donde $R$ es una variable de la clase «relación de $k$ lugares» y $x_1$,
+\dots,~$x_k$ son objetos de la clase de primer orden.
+
+Con esta identificación, la semántica débil de segundo orden es, en esencia,
+la semántica usual de la lógica multiclase; y ya hemos observado que la
+lógica multiclase puede incrustarse en la lógica de primer orden. Mediante las
+traducciones en uno y otro sentido, la concepción más débil de la lógica de
+segundo orden es, por tanto, en realidad una forma de lógica de primer orden
+disfrazada, en la que el !!{domain} contiene tanto «objetos» como
+«relaciones», regidos por los axiomas apropiados.
+
+\end{document}

@@ -1,0 +1,32 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: basic-pr-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{bas}
+\olsection{Las funciones recursivas primitivas básicas son \usetoken{p}{lambda definable}}
+
+\begin{lem}
+Las funciones $\Zero$, $\Succ$ y $\Proj{n}{i}$ son !!{lambda definable}s.
+\end{lem}
+
+\begin{proof}
+$\Zero$ es simplemente
+$\lambd[u][\lambd[x][\lambd[y][y]]]$.
+
+La función sucesor~$\Succ$ se define mediante
+$\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$. Conviene pensar por qué
+funciona: para cada numeral $\num{n}$, considerado como un iterador, y cada
+función~$f$, $\fn{Succ}(\num{n},f)$ es una función que, ante la entrada~$y$,
+aplica $f$ $n$ veces comenzando por~$y$ y luego la aplica una vez más.
+
+No hay nada que añadir sobre las proyecciones: $\fn{Proj}^n_i(x_0, \dots,
+x_{n-1}) = x_i$. En otras palabras, según nuestras convenciones,
+$\fn{Proj}^n_i$ es el término lambda
+$\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$.
+\end{proof}
+
+\end{document}

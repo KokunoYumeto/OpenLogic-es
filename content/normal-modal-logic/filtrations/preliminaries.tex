@@ -1,0 +1,34 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: preliminaries
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{fil}{pre}
+
+\olsection{Preliminares}
+
+Las filtraciones nos permiten establecer la decidibilidad de nuestros sistemas de lógica modal mostrando que tienen la \emph{propiedad del modelo finito}, es decir, que cualquier !!{formula} que sea verdadera (falsa) en un modelo también es verdadera (falsa) en un modelo \emph{finito}.  Las filtraciones se definen respecto de conjuntos de !!{formula}s cerrados bajo subfórmulas.
+
+\begin{defn}\ollabel{defn:modallyclosed} Un conjunto $\Gamma$ de !!{formula}s es \emph{cerrado bajo subfórmulas} si contiene todas las subfórmulas de cada !!{formula} que pertenece a $\Gamma$. Además, $\Gamma$ es \emph{modalmente cerrado} si está cerrado bajo subfórmulas y además $!A \in \Gamma$ implica $\Box!A,
+  \Diamond!A \in \Gamma$.  \end{defn}
+
+Por ejemplo, dada !!a{formula}~$!A$, el conjunto de todas sus !!{subformula}s está cerrado bajo !!{subformula}s. Cuando definamos una filtración de un modelo respecto del conjunto de !!{subformula}s de~$!A$, esta tendrá la propiedad que buscamos: hará que $!A$ sea verdadera (falsa) si y solo si el modelo original lo hace.
+
+El conjunto de mundos de una filtración de~$\mModel{M}$ respecto de~$\Gamma$ se define como el conjunto de todas las clases de equivalencia de la siguiente relación de equivalencia.
+
+\begin{defn} Sea $\mModel{M} =\tuple{W, R, V}$ y supongamos que $\Gamma$ está cerrado bajo !!{subformula}s. Defina una relación $\equiv$ en $W$ de modo que se cumpla entre cualesquiera dos mundos que hagan verdaderas las mismas !!{formula}s de $\Gamma$, es decir: \[
+u \equiv v \quad \text{si y solo si } \quad 
+\forall !A \in \Gamma : \mSat{M}{!A}[u] \Leftrightarrow \mSat{M}{!A}[v].
+\] La clase de equivalencia~$[w]_\equiv$ de un mundo~$w$, o $[w]$ para abreviar, es el conjunto de todos los mundos $\equiv$-equivalentes a~$w$: \[
+[w] = \Setabs{v}{v \equiv w}.
+\] \end{defn}
+
+\begin{prop} Dados $\mModel{M}$ y $\Gamma$, $\equiv$ como se definió anteriormente es una relación de equivalencia, es decir, es reflexiva, simétrica y transitiva. \end{prop}
+
+\begin{proof} La relación $\equiv$ es reflexiva, ya que $w$ hace verdaderas exactamente las mismas !!{formula}s de~$\Gamma$ que él mismo. Es simétrica, pues si $u$ hace verdaderas las mismas !!{formula}s de~$\Gamma$ que $v$, también $v$ hace verdaderas las mismas que~$u$. También es transitiva: si $u$ hace verdaderas las mismas !!{formula}s de~$\Gamma$ que~$v$, y $v$ las mismas que $w$, entonces $u$ hace verdaderas las mismas !!{formula}s de~$\Gamma$ que~$w$. \end{proof}
+
+La relación $\equiv$, como cualquier relación de equivalencia, determina una \emph{partición} de~$W$ en clases de equivalencia, es decir, subconjuntos de~$W$ que son disjuntos por pares y que juntos cubren todo~$W$. Cada $w \in W$ es !!a{element} de una de las clases, a saber, de~$[w]$, pues $w \equiv w$. Por tanto, las clases $[w]$ cubren todo~$W$. Las clases distintas son disjuntas por pares: si $u \in [w]$ y $u \in [v]$, entonces $u \equiv w$ y $u \equiv v$; por simetría y transitividad, $w \equiv v$, y por tanto $[w] = [v]$.
+
+\end{document}

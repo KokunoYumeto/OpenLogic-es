@@ -1,0 +1,77 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: matrices
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{mat}
+
+\olsection{Matrices}
+
+Una lógica plurivalente queda definida por su lenguaje, su conjunto de
+valores de verdad~$V$, un subconjunto de valores de verdad designados y las
+funciones de verdad de sus conectivas. En conjunto, estos elementos se
+denominan una \emph{matriz}.
+
+\begin{defn}[Matriz]
+\ollabel{defn:matrix}
+Una \emph{matriz} para la lógica~$\Log L$ consta de:
+\begin{enumerate}
+\item un conjunto de conectivas que forman un lenguaje~$\Lang L$;
+\item un conjunto $V \neq \emptyset$ de valores de verdad;
+\item un conjunto $V^+ \subseteq V$ de valores de verdad designados;
+\item para cada conectiva de $n$ lugares $\star$ de $\Lang L$, una función de
+verdad~$\tf{\star} : V^n \to V$. Si $n = 0$, entonces $\tf{\star}$ es
+simplemente un elemento de~$V$.
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+La matriz de la lógica clásica~\LogCL{} consta de:
+\begin{enumerate}
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V = \{\True, \False\}$.
+  \item $\True$ es el único valor designado, es decir, $V^+ = \{\True\}$.
+  \item Para $\lfalse$, tenemos $\tf{\lfalse} = \False$. Las demás
+  funciones de verdad vienen dadas por las tablas de verdad usuales (véase
+  \olref{fig:tf-CL}).
+\end{enumerate}
+\begin{figure}
+  \begin{center}
+      \begin{tabular}{c|c} 
+        $\tf{\lnot}$ & \\ 
+        \hline  
+        $\True$ & $\False$ \\ 
+        $\False$ & $\True$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\land}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\False$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lor}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\True$ \\ 
+        $\False$ & $\True$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lif}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\True$ & $\True$ 
+      \end{tabular}
+    \end{center} 
+    \caption{Funciones de verdad de la lógica clásica~$\LogCL$.}
+    \ollabel{fig:tf-CL}
+  \end{figure}
+  \end{ex}
+
+\end{document}

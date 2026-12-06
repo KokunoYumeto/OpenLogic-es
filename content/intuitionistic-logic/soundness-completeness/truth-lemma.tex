@@ -1,0 +1,73 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{tru}
+
+\olsection{El lema de la verdad}
+
+El siguiente lema relaciona la satisfacción en el modelo canónico con cuáles
+!!{formula}s son !!{element}s del conjunto primo $\Delta(\sigma)$ asociado
+al mundo $\sigma$.
+
+\begin{lem}\ollabel{lem:truth}
+  Si $\Delta$ es primo, entonces $\mSat{M(\Delta)}{!A}[\sigma]$ si y solo si
+  $\Delta(\sigma) \Proves !A$.
+\end{lem}
+
+\begin{proof}
+  Por inducción sobre~$!A$.
+  \begin{enumerate}
+    \item \indcase{!A}{\lfalse}{Como $\Delta(\sigma)$ es primo, es
+      consistente, por lo que $\Delta(\sigma) \Proves/ \indfrm$. Por
+      definición, $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}
+      \item \indcase{!A}{p}{Por definición de $\mSat{{}}{}$,
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$ si y solo si $\sigma \in V(p)$,
+        es decir, $\Delta(\sigma) \Proves \indfrm$.}
+      \item \indcase!{!A}{\lnot !B}{}
+      \item \indcase{!A}{!B \land
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ si y solo si
+        $\mSat{M(\Delta)}{!B}[\sigma]$ y
+        $\mSat{M(\Delta)}{!C}[\sigma]$. Por la hipótesis de inducción,
+        $\mSat{M(\Delta)}{!B}[\sigma]$ si y solo si $\Delta(\sigma) \Proves
+        !B$, y análogamente para~$!C$. Pero $\Delta(\sigma) \Proves !B$
+        y $\Delta(\sigma) \Proves !C$ si y solo si $\Delta(\sigma)
+        \Proves \indfrm$.}
+      \item \indcase{!A}{!B \lor
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ si y solo si
+        $\mSat{M(\Delta)}{!B}[\sigma]$ o
+        $\mSat{M(\Delta)}{!C}[\sigma]$. Por la hipótesis de inducción,
+        esto se cumple si y solo si $\Delta(\sigma) \Proves !B$ o
+        $\Delta(\sigma) \Proves !C$. Debemos demostrar que esto, a su vez,
+        se cumple si y solo si $\Delta(\sigma) \Proves \indfrm$. La
+        dirección de izquierda a derecha es inmediata. La dirección de
+        derecha a izquierda se sigue de que $\Delta(\sigma)$ es primo.}
+      \item \indcase{!A}{!B \lif !C}{Primero, la contrapositiva de la
+        dirección de izquierda a derecha: supongamos que $\Delta(\sigma) \Proves/ !B
+        \lif !C$. Entonces también $\Delta(\sigma) \cup \{!B\} \Proves/
+        !C$. Puesto que $\tuple{!B, !C}$ es $\tuple{!B_n, !C_n}$ para
+        algún~$n$, tenemos $\Delta(\sigma.n) = (\Delta(\sigma) \cup
+        \{!B\})^*$, y $\Delta(\sigma.n) \Proves !B$ pero $\Delta(\sigma.n) \Proves/
+        !C$. Por la hipótesis de inducción, $\mSat{M(\Delta)}{!B}[\sigma.n]$
+        y $\mSat/{M(\Delta)}{!C}[\sigma.n]$. Puesto que
+        $R\sigma(\sigma.n)$, esto significa que
+        $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.
+
+        Supongamos ahora que $\Delta(\sigma) \Proves !B \lif !C$, y sea
+        $R\sigma\sigma'$. Puesto que $\Delta(\sigma) \subseteq
+        \Delta(\sigma')$, tenemos que, si $\Delta(\sigma') \Proves
+        !B$, entonces $\Delta(\sigma') \Proves !C$. En otras palabras, para
+        todo $\sigma'$ tal que $R\sigma\sigma'$, o bien
+        $\Delta(\sigma') \Proves/ !B$ o bien $\Delta(\sigma') \Proves
+        !C$. Por la hipótesis de inducción, esto significa que, siempre que
+        $R\sigma\sigma'$, o bien $\mSat/{M(\Delta)}{!B}[\sigma']$ o bien
+        $\mSat{M(\Delta)}{!C}[\sigma']$, es decir,
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$.}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{z}{power}
+\olsection{Conjuntos potencia}
+
+Continuaremos con otro axioma:
+
+\begin{axiom}[Conjuntos potencia]
+Para cualquier conjunto $A$, existe el conjunto $\Pow{A} = \Setabs{x}{x \subseteq A}$.
+\[
+	\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A)
+\]
+\end{axiom}
+
+La justificación es bastante directa. Supongamos que $A$ se
+forma en la etapa $S$. Entonces, todos los miembros de $A$ estaban disponibles antes de
+$S$ (por \stagesacc). Así pues, mediante el mismo razonamiento que empleamos para justificar la
+separación, cada subconjunto de $A$ se forma a más tardar en la etapa $S$. Por tanto, todos están
+disponibles para convertirse en un único conjunto en cualquier etapa posterior a $S$.
+Y sabemos que existe alguna etapa así, pues $S$ no es la última
+etapa (por \stagessucc). Por consiguiente, existe $\Pow{A}$.
+
+He aquí una consecuencia útil del axioma de conjuntos potencia:
+
+\begin{prop}\label{thm:Products}
+Dados cualesquiera conjuntos $A, B$, existe su producto cartesiano $A \times B$.
+\end{prop}
+
+\begin{proof}
+El conjunto $\Pow{\Pow{A \cup B}}$ existe por el axioma de conjuntos potencia y
+\olref[sth][z][pairs]{prop:pairsconsequences}. Por tanto, mediante separación, existe el
+conjunto siguiente:
+\[
+	C = \Setabs{z \in \Pow{\Pow{A \cup B}}}{(\exists x \in A)(\exists y \in B) z = \tuple{x, y}}.
+\]
+Ahora bien, para cualesquiera $x \in A$ e $y \in B$, el conjunto $\tuple{x, y}$ existe por
+\olref[sth][z][pairs]{prop:pairsconsequences}. Además, puesto que $x, y
+\in A \cup B$, tenemos $\{x\}, \{x, y\} \in \Pow{A \cup B}$, y
+$\tuple{x,y} \in \Pow{\Pow{A \cup B}}$. Por tanto, $A \times B = C$.
+\end{proof}
+
+En esta demostración, el axioma de conjuntos potencia interactúa con la separación. Y esto no
+es sorprendente. Sin separación, el axioma de conjuntos potencia no sería un principio muy
+\emph{potente}. Al fin y al cabo, la separación nos indica qué
+subconjuntos de un conjunto existen y, por tanto, determina cuán ``abultado'' es cada
+conjunto potencia.
+
+\begin{prob}
+Demuestre que, para cualesquiera conjuntos $A, B$: (i) existe el conjunto de todas las relaciones con
+dominio $A$ e imagen $B$; y (ii) existe el conjunto de todas las funciones
+de $A$ en $B$.
+\end{prob}
+
+\begin{prob}
+Sea $A$ un conjunto y sea $\sim$ una relación de equivalencia sobre $A$.
+Demuestre que existe el conjunto de clases de equivalencia respecto de $\sim$ sobre $A$, es decir,
+$\equivclass{A}{\sim}$.
+\end{prob}
+
+\end{document}

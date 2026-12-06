@@ -1,0 +1,27 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: axiomatic-deduction
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{prf}{axd}} {\olfileid[es]{pl}{prf}{axd}}
+
+\olsection{\usetoken{P}{derivation} axiomáticas}
+
+Los sistemas axiomáticos de !!{derivation} son los sistemas lógicos de !!{derivation} más antiguos y simples. Sus !!{derivation}s son simplemente secuencias de !!{sentence}s.  Una secuencia de !!{sentence}s cuenta como una !!{derivation} correcta si cada !!{sentence}~$!A$ en ella satisface una de las siguientes condiciones: \begin{enumerate} \item $!A$ es un axioma, o \item $!A$ es !!a{element} de un conjunto dado~$\Gamma$ de !!{sentence}s, o \item $!A$ se justifica mediante una regla de inferencia. \end{enumerate} Para ser un axioma, $!A$ tiene que tener la forma de uno de varios esquemas fijos de !!{sentence}s. Hay muchos conjuntos de esquemas de axiomas que proporcionan un sistema de !!{derivation} satisfactorio (correcto y completo) para la lógica de primer orden. Algunos se organizan según las conectivas que rigen, por ejemplo, los esquemas \[
+!A \lif (!B \lif !A) \qquad !B \lif (!B \lor !C) \qquad (!B \land !C) \lif !B
+\] son axiomas comunes que rigen $\lif$, $\lor$ y~$\land$. Algunos sistemas de axiomas apuntan a un número mínimo de axiomas. Dependiendo de las conectivas que se tomen como primitivas, incluso es posible encontrar sistemas de axiomas que constan de un solo axioma.
+
+Una regla de inferencia es un enunciado condicional que da una condición suficiente para que !!a{sentence} en !!a{derivation} esté justificada. Modus ponens es una regla muy común: dice que si $!A$ y $!A \lif
+!B$ ya están justificadas, entonces $!B$ está justificada. Esto significa que una línea en !!a{derivation} que contiene la !!{sentence}~$!B$ está justificada, siempre que tanto $!A$ como $!A \lif !B$ (para alguna !!{sentence}~$!A$) aparezcan en la !!{derivation} antes de~$!B$.
+
+La relación $\Proves$ basada en las !!{derivation}s axiomáticas se define de la siguiente manera: $\Gamma \Proves !A$ si y solo si existe !!a{derivation} con la !!{sentence}~$!A$ como última fórmula (y todas las !!{sentence}s de esa !!{derivation} justificadas por~(2) pertenecen a $\Gamma$).  $!A$ es un teorema si~$!A$ tiene !!a{derivation} donde~$\Gamma$ está vacío, es decir, cada !!{sentence} de la !!{derivation} está justificada por (1) o~(3). Por ejemplo, aquí está !!a{derivation} que muestra que $\Proves
+!A  \lif (!B \lif (!B \lor !A))$: \begin{derivation} 1. & $!B \lif (!B \lor !A)$ \\ 2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\ 3. & $!A  \lif (!B \lif (!B \lor !A))$ \end{derivation} La !!{sentence} en la línea~1 tiene la forma del axioma $!A \lif (!A
+\lor !B)$ (con los roles de $!A$ y $!B$ invertidos). La oración en la línea~2 tiene la forma del axioma $!A \lif (!B \lif !A)$. Por tanto, ambas líneas están justificadas. La línea~3 está justificada por modus ponens: si la abreviamos como $!D$, entonces la línea~2 tiene la forma $!C \lif !D$, donde $!C$ es $!B \lif (!B \lor !A)$, es decir, la línea~1.
+
+Un conjunto $\Gamma$ es inconsistente si $\Gamma \Proves \lfalse$. Un sistema de axiomas completo también demostrará que $\lfalse \lif !A$ para cualquier~$!A$, por lo que si $\Gamma$ es inconsistente, entonces $\Gamma \Proves !A$ para cualquier~$!A$.
+
+Los sistemas de !!{derivation}s axiomáticas para la lógica fueron presentados por primera vez por Gottlob Frege en su \emph{Begriffsschrift} de 1879, que por esta razón a menudo se considera la primera obra de lógica moderna. Fueron perfeccionados en los \emph{Principia Mathematica} de Alfred North Whitehead y Bertrand Russell y por David Hilbert y sus estudiantes en la década de 1920. Por eso a menudo se les llama "sistemas de Frege" o "sistemas de Hilbert". Son muy versátiles porque a menudo es fácil encontrar un sistema axiomático para una lógica. Debido a que las !!{derivation}s tienen una estructura muy simple y solo una o dos reglas de inferencia, también es relativamente fácil demostrar cosas \emph{sobre} ellas. Sin embargo, son muy difíciles de utilizar en la práctica, es decir, es difícil encontrar y escribir demostraciones.
+
+\end{document}

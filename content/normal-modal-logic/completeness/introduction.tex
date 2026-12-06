@@ -1,0 +1,26 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: introduction
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{int}
+
+\olsection{Introducción}
+
+Si $\Sigma$ es un sistema modal, entonces el teorema de corrección establece que, si $\Sigma \Proves !A$, $!A$ es válida en cualquier clase $\mClass{C}$ de modelos en los que sean válidas todas las instancias de todas las !!{formula}s de~$\Sigma$. En particular, eso significa que si $\Log{K}
+\Proves !A$, entonces $!A$ es verdadera en todos los modelos; si $\Log{KT} \Proves !A$, entonces $!A$ es verdadera en todos los modelos reflexivos; si $\Log{KD} \Proves !A$, entonces $!A$ es verdadera en todos los modelos seriales, etc.
+
+La completitud es el recíproco de la corrección: que \Log{K} sea completo significa, por ejemplo, que si !!a{formula}~$!A$ es válida, entonces $\Proves !A$. Demostrar la completitud es mucho más difícil que demostrar la corrección.  Primero resulta útil considerar la contraposición: \Log{K} es completo si y solo si, siempre que $\Proves/ !A$, existe un contramodelo, es decir, un modelo~$\mModel{M}$ tal que $\mSat/{M}{!A}$. De manera equivalente (negando $!A$), podríamos demostrar que, siempre que $\Proves/ \lnot !A$, existe un modelo con un mundo en el que~$!A$ sea verdadera.  Para construir tal modelo podemos usar la información contenida en $!A$.  Al buscar modelos para !!{formula}s concretas, a menudo hacemos lo mismo: por ejemplo, si queremos encontrar un contramodelo para $p \lif \Box q$, sabemos que debe contener un mundo donde $p$ sea verdadera y $\Box q$ sea falsa. Que $\Box
+q$ sea falsa significa, a su vez, que debe haber un mundo accesible desde él donde $q$ sea falsa. Eso es todo lo que necesitamos saber: qué !!{propositional variable}s son verdaderas en cada mundo y qué mundos son accesibles desde cuáles.
+
+Sin embargo, al demostrar la completitud no tenemos una !!{formula}~$!A$ concreta para la cual construir un modelo con un mundo que la satisfaga. Queremos establecer que, para cada $!A$ tal que $\Proves/[\Sigma] \lnot !A$, existe un modelo con un mundo en el que sea verdadera. Este es un requisito mínimo, ya que \emph{si} $\Proves[\Sigma] \lnot !A$, por corrección no existe un modelo con un mundo que satisfaga~$!A$ y en el que $\Sigma$ sea verdadero.  Obsérvese ahora que $\Proves/[\Sigma]
+\lnot !A$ si y solo si $!A$ es consistente con $\Sigma$.  (Recuérdese que $\Sigma
+\Proves/[\Sigma] \lnot !A$ y $!A \Proves/[\Sigma] \lfalse$ son equivalentes). Entonces, nuestra tarea consiste en construir, para cada !!{formula} $\Sigma$-consistente, un modelo con un mundo en el que esa fórmula sea verdadera.
+
+El recurso que usaremos consiste en encontrar un conjunto de !!{formula}s $\Sigma$-consistente que contenga~$!A$, pero que contenga además otras fórmulas que nos indiquen cómo debe ser el mundo que hace verdadera a $!A$. Tales conjuntos son conjuntos \emph{completos} y $\Sigma$-consistentes. En general, no basta con construir un modelo de un solo mundo que haga verdadera a~$!A$: pueden ser necesarios varios mundos y una relación de accesibilidad. El conjunto $\Sigma$-consistente completo que contiene~$!A$ puede contener también otras !!{formula}s de la forma $\Box !B$ y~$\Diamond !C$. Si contiene una de la primera forma, $!B$ debe ser verdadera en todos los mundos accesibles; si contiene una de la segunda forma, $!C$ debe ser verdadera en al menos uno. Para lograrlo, tomaremos sencillamente \emph{todos los} conjuntos $\Sigma$-consistentes completos posibles como base del conjunto de mundos. Una parte delicada será determinar cuándo un conjunto $\Sigma$-consistente completo debe contar como accesible desde otro en nuestro modelo.
+
+Mostraremos que, en el modelo así definido, $!A$ es verdadera en un mundo, que es a su vez un conjunto $\Sigma$-consistente completo, si y solo si $!A$ es !!a{element} de ese conjunto.  Si $!A$ es consistente con $\Sigma$, será !!a{element} de al menos un conjunto $\Sigma$-consistente completo (un hecho que probaremos), por lo que habrá un mundo donde $!A$~sea verdadera. Tendremos entonces un único modelo en el que cada !!{formula}~$!A$ $\Sigma$-consistente sea verdadera en algún mundo.  Para un sistema consistente, este modelo único es el modelo \emph{canónico} para~$\Sigma$.
+
+\end{document}

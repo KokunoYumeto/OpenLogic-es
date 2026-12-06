@@ -1,0 +1,110 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{rpc}
+\olsection{Las funciones representables en $\Th{Q}$ son computables}
+
+Demostraremos que toda función representable en~$\Th{Q}$ es computable.
+Primero debemos establecer un lema sobre las funciones representables
+en~$\Th{Q}$.
+
+\begin{lem}\ollabel{lem:rep-q}
+  Supongamos que $f(x_0, \dots, x_k)$ es representable en~$\Th{Q}$. Entonces existe
+  !!a{formula}~$!A_f(x_0, \dots, x_k, y)$ tal que
+  \[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{si y solo si}\quad m = f(n_0, \dots, n_k).
+  \]
+\end{lem}
+
+\begin{proof}
+  La parte ``si'' es
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}. La parte ``solo si''
+se ve como sigue: supongamos que $\Th{Q} \Proves !A_f(\num{n_0},
+\dots, \num{n_k}, \num{m})$, pero $m \neq f(n_0, \dots, n_k)$. Sea $l =
+f(n_0, \dots, n_k)$. Por
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}, $\Th{Q}
+\Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$. Por
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:b},
+$\Th{Q}\Proves \lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} =
+y)]$. Usando la lógica y el supuesto de que $\Th{Q} \Proves
+!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$, obtenemos que $\Th{Q}
+\Proves \eq[\num{l}][\num{m}]$. Por otra parte, por
+\olref[bre]{lem:q-proves-neq}, $\Th{Q} \Proves
+\eq/[\num{l}][\num{m}]$. Por tanto, $\Th{Q}$ es inconsistente. Pero esto es
+imposible, pues el modelo estándar satisface $\Th{Q}$ (véase
+\olref[int][def]{def:standard-model}), $\Sat{N}{\Th{Q}}$, y las teorías
+satisfacibles son siempre consistentes por el teorema de corrección
+(\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}}).
+\end{proof}
+
+\begin{lem}
+Toda función representable en $\Th{Q}$ es computable.
+\end{lem}
+
+\begin{proof}
+Demos primero la idea intuitiva de por qué esto es cierto. Para computar~$f$,
+procedemos como sigue. Enumeramos todas las !!{derivation}s posibles~$\delta$
+a partir de los axiomas de $\Th{Q}$, en el lenguaje de la aritmética. Esto puede hacerse mecánicamente. Para cada
+una, comprobamos si es !!a{derivation} de !!a{formula} de la
+forma~$!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$ (la !!{formula} que
+representa $f$ en~$\Th{Q}$ de \olref{lem:rep-q}). Si lo es, $m = f(n_0,
+\dots, n_k)$ por \olref{lem:rep-q}, y hemos encontrado el valor de~$f$. La
+búsqueda termina porque $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k},
+\num{f(n_0, \dots, n_k)})$, de modo que acabamos por encontrar una $\delta$ de
+la clase adecuada.
+
+Esto no es del todo preciso, porque nuestro procedimiento opera sobre
+!!{derivation}s y !!{formula}s, no solo sobre números, y no hemos explicado
+exactamente por qué es mecánicamente posible ``enumerar todas las
+!!{derivation}s posibles''. Pero, como hemos visto, es posible codificar
+términos, !!{formula}s y !!{derivation}s mediante números de G\"odel. También
+hemos presentado un modelo preciso de computación, las funciones recursivas
+generales. Y hemos visto que la relación $\Prf[\Th{Q}](d,y)$, que se cumple si
+y solo si $d$ es el código de un certificado de derivación de la !!{formula}
+con número de G\"odel~$y$ a partir de los axiomas de~$\Th{Q}$, es recursiva (de
+hecho, recursiva primitiva). Otras funciones recursivas primitivas que
+necesitaremos son $\fn{num}$ (\olref[art][trm]{prop:num-primrec}) y
+$\fn{Subst}$ (\olref[art][sub]{prop:subst-primrec}). A partir de ellas es
+posible definir~$f$ por minimización; por tanto, $f$ es recursiva.
+
+Primero, definimos
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+Esto parece complicado, pero no es más que la función $A(n_0, \dots, n_k,
+m) = \Gn{!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})}$.
+
+Considérese ahora la relación~$R(n_0, \dots, n_k, s)$ que se cumple si
+$(s)_0$ es el código de un certificado de derivación a partir de~$\Th{Q}$ de
+$!A_f(\num{n_0}, \dots, \num{n_k}, \num{(s)_1})$:
+\[
+R(n_0, \dots, n_k, s) \quad\text{si y solo si}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+Si podemos encontrar un~$s$ tal que se cumpla $R(n_0, \dots, n_k, s)$, hemos
+encontrado un par de números ---$(s)_0$ y~$(s)_1$--- tal que $(s)_0$ es el
+código de un certificado de derivación de~$!A_f(\num{n_0}, \dots,
+\num{n_k}, \num{(s)_1})$. Así pues, buscar~$s$ es como buscar el par $d$ y $m$ de la
+demostración informal. Y una función computable que ``busca'' tal $s$ puede
+definirse por minimización regular. Obsérvese que $R$ es regular: para todo
+$n_0$, \dots, $n_k$, se tiene $\Th{Q} \Proves
+!A_f(\num{n_0}, \dots, \num{n_k}, \num{f(n_0, \dots, n_k)})$. Por tanto,
+existe un certificado con código~$d$, y $R(n_0, \dots, n_k, s)$ se cumple
+para $s = \tuple{d, f(n_0,\dots,n_k)}$. Por tanto, podemos escribir $f$ como
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

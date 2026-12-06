@@ -1,0 +1,129 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{spine}{rank}
+\olsection{Rango}
+
+Una vez definidas las etapas como los $V_\alpha$ y sabiendo que todo conjunto
+es subconjunto de alguna etapa, puede definirse el \emph{rango} de un conjunto.
+Intuitivamente, el rango de $A$ es el primer momento en que se forma $A$. Más
+precisamente:
+
+\begin{defn}\ollabel{defnsetrank}
+Para cada conjunto $A$, $\setrank{A}$ es el menor ordinal $\alpha$ tal que $A
+\subseteq V_\alpha$.
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	$\setrank{A}$ existe para todo $A$.
+\end{prop}
+\begin{proof}
+	Se deja como ejercicio.
+\end{proof}
+\begin{prob}
+	Demuestre \olref[sth][spine][rank]{ranksexist}.	
+\end{prob}
+\noindent 
+El buen orden de los rangos permite demostrar algunos resultados importantes:
+\begin{prop}\ollabel{valphalowerrank}
+Para todo ordinal $\alpha$, $V_\alpha = \Setabs{x}{\setrank{x} \in \alpha}$.
+\end{prop}
+
+\begin{proof}
+Si $\setrank{x} \in \alpha$, entonces $x \subseteq V_{\setrank{x}} \in
+V_\alpha$, por lo que $x \in V_\alpha$, pues $V_\alpha$ es potente (aplicando
+varias veces \olref[Valphabasic]{Valphabasicprops}). Recíprocamente, si $x \in
+V_\alpha$, entonces $x \subseteq V_\alpha$, de modo que $\setrank{x} \leq
+\alpha$; una sencilla inducción transfinita muestra ahora que $\setrank{x} < \alpha$. 
+\end{proof}
+\begin{prob}
+	Complete la sencilla inducción transfinita mencionada en \olref[sth][spine][rank]{valphalowerrank}.
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+Si $B \in A$, entonces $\setrank{B} \in \setrank{A}$.
+\end{prop}
+
+\begin{proof}
+$A \subseteq V_{\setrank{A}} = \Setabs{x}{\setrank{x} \in
+\setrank{A}}$ por \olref{valphalowerrank}.
+\end{proof}
+\noindent
+Utilizando este hecho puede establecerse un resultado que permite demostrar
+afirmaciones sobre \emph{todos los conjuntos} mediante una forma de inducción:
+
+\begin{thm}[Esquema de inducción-$\in$] 
+Para cualquier fórmula $\phi$:
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+Se demostrará la contrapositiva. Supóngase, pues, $\lnot \forall A \phi(A)$.
+Por inducción transfinita (\olref[ordinals][basic]{ordinductionschema}), existe
+algún conjunto que no satisface $\phi$ y tiene el menor rango posible; es decir,\ algún $A$ tal que $\lnot
+\phi(A)$ y $\forall x(\setrank{x} \in \setrank{A} \lif \phi(x))$. Ahora bien,
+si $x \in A$, entonces $\setrank{x} \in \setrank{A}$ por
+\olref{rankmemberslower}, de modo que $\phi(x)$; es decir,\ $(\forall x \in
+A)\phi(x) \land \lnot \phi(A)$.
+\end{proof}\noindent Una manera informal de resumir este potente resultado es
+la siguiente. Se dice que $\phi$ es \emph{hereditaria} si y solo si, siempre que
+todo !!{element} de un conjunto satisfaga $\phi$, el propio conjunto satisface $\phi$.
+Entonces, la inducción-$\in$ dice lo siguiente: si $\phi$ es hereditaria, todo
+conjunto satisface $\phi$.
+
+Para cerrar por ahora la discusión de los rangos, se demostrarán algunas
+afirmaciones que ya se han anticipado varias veces. 
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A} = \supstrict_{x \in A}\setrank{x}$.
+\end{prop}
+
+\begin{proof}
+Sea $\alpha = \supstrict_{x \in A}\setrank{x}$. Por
+\olref{rankmemberslower}, $\alpha \leq \setrank{A}$. Pero, si $x \in A$,
+entonces $\setrank{x} \in \alpha$, de modo que $x \in V_\alpha$ por
+\olref{valphalowerrank} y, por consiguiente, $A \subseteq V_\alpha$; es decir,
+$\setrank{A} \leq \alpha$. Por tanto, $\setrank{A} = \alpha$.
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+Para todo ordinal $\alpha$, $\setrank{\alpha} = \alpha$.
+\end{cor}
+
+\begin{proof}
+Supóngase, para una inducción transfinita, que $\setrank{\beta} = \beta$ para
+todo $\beta \in \alpha$. Ahora $\setrank{\alpha} = \supstrict_{\beta \in
+\alpha}\setrank{\beta} = \supstrict_{\beta \in \alpha}\beta = \alpha$ por
+\olref{ranksupstrict}.
+%	First note that $\setrank{\alpha} \neq \beta$ for any $\beta \in
+%	\alpha$. For otherwise we would have $\beta = \setrank{\beta} \in
+%	\setrank{\alpha} = \beta$ by \olref{rankmemberslower}, i.e.,
+%	$\beta \in \beta$, a contradiction. 
+%
+%	Now note that $\alpha \subseteq V_\alpha$. For $\alpha =
+%	\Setabs{\beta}{\beta \in \alpha}$ by
+%	\olref[sfr][ordinals][basic]{ordissetofsmallerord}. And if
+%	$\beta \in \alpha$ then $\beta \subseteq V_{\setrank{\beta}} =
+%	V_\beta \in V_\alpha$, hence $\beta \in V_\alpha$, by
+%	\olref[sfr][spine][Valphabasic]{Valphabasicprops} twice. 
+\end{proof}
+
+Por último, he aquí una breve demostración del resultado prometido al final de
+\olref[foundation]{sec}: $\ZFminus$ demuestra el condicional
+$\emph{Regularidad} \Rightarrow \emph{Fundación}$. (Obsérvese que la noción
+de ``rango'' y \olref{rankmemberslower} están disponibles en esta demostración,
+pues---como se indicó al comienzo de esta sección---pueden presentarse
+utilizando $\ZFminus + \text{Regularidad}$.)
+
+\begin{prop}[trabajando en $\ZFminus + \text{Regularidad}$]\ollabel{zfminusregularityfoundation} Se cumple Fundación.
+\end{prop}
+
+\begin{proof}
+Fíjese $A \neq \emptyset$ y algún $B \in A$ del menor rango posible. Si $c \in
+B$, entonces $\setrank{c} \in \setrank{B}$ por \olref{rankmemberslower}, de
+modo que $c \notin A$ por la elección de $B$.
+\end{proof}
+
+\end{document}

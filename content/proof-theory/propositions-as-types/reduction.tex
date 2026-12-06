@@ -1,0 +1,200 @@
+% parte: lógica intuicionista
+% capítulo: proposiciones como tipos
+% sección: reducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{red}
+
+\olsection{Reducción}
+
+En las !!{derivation}s de deducción natural, una regla de
+!!{introduction} cuya conclusión actúa como premisa mayor de la regla de
+!!{elimination} correspondiente forma un rodeo que puede «reducirse». Por ejemplo, una $\Intro{\land}$ seguida de una
+$\Elim{\land}$ «se cancelan», pues la conclusión de $\Elim{\land}$
+siempre es uno de los miembros de la conjunción que produce \Intro{\land}, y las
+premisas de $\Intro{\land}$ son ambos miembros de la conjunción. Por tanto, si necesitamos
+!!a{derivation} de cualquiera de los miembros de la conjunción, podemos usar simplemente esa
+!!{derivation} sin introducir la conjunción y eliminarla
+a continuación. Tenemos
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+Podemos considerar una relación de reducción similar sobre los términos de demostración
+asociados que sugiere esta simplificación. Si $N_1$ es el término de demostración
+de~$\delta_1$ y $N_2$ el de~$\delta_2$, entonces podemos decir
+que el término de demostración de la demostración de la izquierda se reduce (en un paso) al
+término de demostración de la demostración de la derecha:
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone N_i
+\]
+En el cálculo lambda tipado, esta es la regla de \emph{reducción beta} para
+el tipo producto.
+
+En la deducción natural, un par de inferencias como una \Intro{\land}
+seguida de una \Elim{\land}, es decir, un par sujeto a reducción, se
+denomina \emph{corte}. En el cálculo lambda tipado, el término situado a la izquierda
+de $\redone$ se denomina \emph{redex}, y el término situado a la derecha,
+\emph{reducto}. A diferencia del cálculo lambda no tipado, donde solo
+$(\lambd[x][N])Q$ se considera un redex, en el cálculo lambda tipado
+la sintaxis se amplía a términos que contienen $\pair{N}{M}$,
+$\proj{i}{N}$, $\inj[!A]{i}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ y
+$\abort{!A}{N}$, con los redexes correspondientes.
+
+De manera similar, tenemos una reducción para la disyunción:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+Esto corresponde a una reducción sobre términos de demostración:
+\begin{gather*}
+  \dcase{\inj[!A_{3-i}]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+donde $M$ es el término de demostración de~$\delta$, y $N_i$ es el término de demostración
+de~$\delta_i$. Esta es la regla de reducción beta para los tipos suma.
+Aquí, $\Subst{N_i}{M}{x_i}$ significa reemplazar todas las apariciones libres de la
+variable~$x_i$ en $N_i$ por~$M$, renombrando antes las variables ligadas
+cuando sea necesario para evitar la captura.
+
+La reducción del tipo función corresponde a eliminar
+un rodeo de $\Intro\lif$ seguido de una $\Elim\lif$.
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+Para los términos de demostración, esto equivale a la reducción beta ordinaria:
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+Además de las conversiones de reducción sobre las !!{proof}s, podemos considerar
+conversiones de permutación. Estas se aplican a demostraciones o subdemostraciones
+que terminan en una \Elim{\lor} cuya conclusión actúa como premisa mayor
+de otra regla de !!{elimination}, por ejemplo:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+Si $M$ es el término de demostración de la premisa mayor $!A_1 \lor !A_2$
+(incluida la inferencia \Intro{\lor}) y $N_1$ y $N_2$ son los términos
+de demostración de $\delta_1$ y $\delta_2$, respectivamente, la regla de reducción correspondiente para
+términos de demostración, es decir, términos $\lambd$, es:
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+Naturalmente, podemos eliminar rodeos no solo al final de las !!{proof}s,
+sino también dentro de las !!{proof}s, aplicando la conversión de reducción a una
+subdemostración que termine en un rodeo. De manera análoga, la reducción $\beta$ se aplica
+a subtérminos de términos $\lambd$. Si $N$ es un subtérmino de $M$, $N \redone
+N'$, podemos reemplazar el subtérmino $N$ de~$M$ por $N'$ para obtener $M'$. En
+ese caso, también escribimos $M \redone M'$. Si hay una secuencia $M = M_1
+\redone M_2 \redone M_3 \redone \dots \redone M_k = M'$ (incluido
+el caso en que $k=1$, es decir, $M = M'$), escribimos $M \red M'$.
+
+Una !!{proof} en la que no puede aplicarse ninguna conversión a ninguna subdemostración
+se denomina \emph{normal}. De manera análoga, un término $\lambd$ al que no puede
+aplicarse ninguna conversión (a ningún subtérmino) se denomina \emph{normal}. Un
+término $\lambd$ normal también se denomina \emph{forma normal}.
+
+\end{document}

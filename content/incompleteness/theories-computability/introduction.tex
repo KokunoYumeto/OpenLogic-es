@@ -1,0 +1,43 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{int}
+
+\olsection{Introducción}
+
+\begin{editorial}
+Esta sección debería reescribirse.
+\end{editorial}
+
+Tenemos lo siguiente:
+\begin{enumerate}
+\item Una definición de qué significa que una función sea representable
+  en $\Th{Q}$ (\olref[req][int]{defn:representable-fn}).
+\item Una definición de qué significa que una relación sea representable
+  en $\Th{Q}$ (\olref[req][rel]{defn:representing-relations}).
+\item Un teorema que afirma que las funciones representables en $\Th{Q}$
+  son exactamente las computables
+  (\olref[req][int]{thm:representable-iff-comp}).
+\item Un teorema que afirma que las relaciones representables en $\Th{Q}$
+  son exactamente las computables
+  (\olref[req][rel]{thm:representing-rels}).
+\end{enumerate}
+
+Una {\em teoría} es un conjunto de oraciones cerrado deductivamente, es decir,
+con la propiedad de que, para toda oración~$!A$, si $T$ demuestra $!A$, entonces $!A$
+pertenece a $T$. Probablemente convenga pensar en una teoría como una colección
+de oraciones junto con todas sus consecuencias. A partir
+de ahora, usaremos $\Th{Q}$ para referirnos a la {\em teoría} constituida por
+el conjunto de oraciones derivables de los ocho axiomas de
+\olref[req][int]{sec}. Recuérdese que podemos codificar como números las
+fórmulas del lenguaje de $\Th{Q}$; si $!A$ es una de esas fórmulas, sea $\Gn{!A}$ el número
+que codifica $!A$. Mediante esta codificación, podemos preguntar ahora si varios
+conjuntos de fórmulas son computables o no.
+
+\end{document}

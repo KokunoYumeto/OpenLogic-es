@@ -1,0 +1,92 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: variants
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{var}
+\olsection{Variantes de las máquinas de Turing}
+
+En realidad, hay muchas maneras posibles de definir las máquinas de Turing,
+y la nuestra es solo una de ellas. En algunos aspectos, nuestra definición
+es más permisiva que otras. Admitimos alfabetos finitos arbitrarios; una
+definición más restrictiva podría admitir solo dos símbolos de cinta,
+$\TMstroke$ y~$\TMblank$. Permitimos que la máquina escriba un símbolo en
+la cinta y se desplace al mismo tiempo; otras definiciones permiten o bien
+escribir, o bien desplazarse. Admitimos la posibilidad de escribir sin
+desplazar el cabezal de la cinta; otras definiciones omiten la
+«instrucción» $\TMstay$. En otros aspectos, nuestra definición es más
+restrictiva. Hemos supuesto que la cinta es infinita en una sola dirección;
+otras definiciones permiten que sea infinita tanto hacia la izquierda como
+hacia la derecha. De hecho, incluso se puede permitir cualquier número finito de
+cintas separadas, o hasta una cuadrícula infinita de casillas. Representamos
+el conjunto de instrucciones de la máquina de Turing mediante una función
+de transición; otras definiciones usan una relación de transición en la que
+la máquina tiene más de una instrucción posible en una situación dada.
+
+Esta última relajación de la definición resulta particularmente
+interesante. En nuestra definición, cuando la máquina se encuentra en el
+estado~$q$ leyendo el símbolo~$\sigma$, $\delta(q, \sigma)$ determina
+cuáles son el nuevo símbolo, el nuevo estado y la nueva posición del
+cabezal de la cinta. Pero, si permitimos que el conjunto de instrucciones
+sea una relación entre pares estado-símbolo actuales $\tuple{q, \sigma}$ y
+ternas estado-símbolo-dirección nuevas $\tuple{q', \sigma', D}$, la acción
+de la máquina de Turing puede no estar determinada de manera única: la
+relación de instrucciones puede contener tanto $\tuple{q, \sigma, q',
+\sigma', D}$ como $\tuple{q, \sigma, q'', \sigma'', D'}$. En este caso
+tenemos una máquina de Turing \emph{no determinista}. Estas desempeñan un
+papel importante en la teoría de la complejidad computacional.
+
+También hay convenciones diferentes acerca de cuándo se detiene una
+máquina de Turing: nosotros decimos que se detiene cuando la función de
+transición no está definida; otras definiciones exigen que la máquina se
+encuentre en un estado de parada especial designado. En
+\olref[hal]{sec} hemos explicado por qué exigir un estado de parada
+designado no es una restricción que afecte a lo que las máquinas de Turing
+pueden computar. Como las cintas de nuestras máquinas de Turing son
+infinitas en una sola dirección, hay casos en los que una máquina de Turing
+no puede ejecutar correctamente una instrucción: cuando lee la casilla del
+extremo izquierdo y debe desplazarse a la izquierda. Según nuestra
+definición, se limita a permanecer inmóvil en lugar de «caerse», pero
+podríamos haber definido que se detuviera cuando esto ocurriera. Esta
+definición también es equivalente. Si el marcador del extremo izquierdo
+se conserva y solo aparece en la casilla~$0$, podemos simular una máquina
+que se detiene al intentar desplazarse a la izquierda desde esa casilla
+eliminando toda transición
+$\delta(q,\TMendtape) = \tuple{q',\sigma,\TMleft}$; entonces, en lugar de
+intentar desplazarse a la izquierda sobre~$\TMendtape$, la máquina se
+detiene.\footnote{Esto no funciona \emph{del todo}, pues nada nos impide
+escribir y leer $\TMendtape$ en casillas distintas de la casilla~$0$ (véase
+\olref[una]{ex:mover}). Podemos resolverlo añadiendo un segundo símbolo
+~$\TMendtape'$ que se use para tal fin. Si la máquina simulada puede
+sobrescribir la casilla~$0$, se usan versiones marcadas de los símbolos
+para registrar el contenido de esa casilla y reconocerla. Se omiten las
+transiciones hacia la izquierda al leer esas versiones marcadas, y se
+simulan las demás conservando la marca.}
+
+También hay distintas maneras de representar números (y, por tanto, la
+función entrada-salida computada por una máquina de Turing): usamos la
+representación unaria, pero también puede usarse la representación binaria.
+Esta exige dos símbolos además de $\TMblank$ y~$\TMendtape$.
+
+He aquí un hecho interesante: ninguna de estas variaciones afecta a qué
+funciones son computables por Turing. \emph{Si una función es computable
+por Turing según una definición, es computable por Turing según todas
+ellas.}
+
+No entraremos en los detalles de la verificación. He aquí un solo ejemplo:
+permitir una cinta infinita en ambas direcciones o varias cintas no aporta
+ninguna potencia de computación adicional. La razón es, en términos generales,
+que una máquina de Turing con una sola cinta infinita en una dirección
+puede simular varias cintas o cintas infinitas en ambas direcciones. Por
+ejemplo, mediante estados e instrucciones adicionales podemos «traducir»
+un programa para una máquina con varias cintas o una cinta infinita en dos
+direcciones a uno con una sola cinta infinita en una dirección. La máquina
+traducida puede usar las casillas pares para las casillas de la cinta~$1$
+(o las casillas «positivas» de una cinta infinita en dos direcciones) y las
+casillas impares para las casillas de la cinta~$2$ (o las casillas
+«negativas»).
+
+\end{document}

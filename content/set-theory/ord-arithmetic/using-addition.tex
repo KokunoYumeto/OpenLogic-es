@@ -1,0 +1,125 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ord-arithmetic}{using-addition}
+\olsection{Uso de la suma ordinal}
+
+Mediante la suma de ordinales podemos calcular explícitamente los rangos
+de varios conjuntos, en el sentido de \olref[spine][rank]{defnsetrank}:
+
+\begin{lem}\ollabel{rankcomputation}
+Si $\setrank{A} = \alpha$ y $\setrank{B} = \beta$, entonces:
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha,
+	\beta) \ordplus 1$
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha,
+	\beta)$
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exrankunion} $\setrank{\bigcup A} = \alpha$ cuando
+	$\alpha$ es vacío o es un límite; $\setrank{\bigcup A} = \gamma$ cuando
+	$\alpha = \gamma\ordplus 1$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+A lo largo de la demostración invocamos repetidamente
+\olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exrankpow}.} Si $x \subseteq A$, entonces $\setrank{x} \leq
+\setrank{A}$. Por tanto, $\setrank{\Pow{A}} \leq \alpha \ordplus  1$. Como,
+en particular, $A \in \Pow{A}$, se tiene $\setrank{\Pow{A}} = \alpha \ordplus  1$.
+
+\emph{\olref{exrankpair}.} Por \olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exrankcup}.} Por \olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exranktuple}.} Por \olref{exrankpair}, dos veces.
+
+\emph{\olref{exranktimes}.} Obsérvese que $A \times B \subseteq
+\Pow{\Pow{A \cup B}}$, e invóquese \olref{exrankpow} dos veces y
+\olref{exrankcup}.
+
+\emph{\olref{exrankunion}.} Si $\alpha = \gamma\ordplus 1$, existe
+algún $c \in A$ tal que $\setrank{c} = \gamma$, y ningún !!{element} de $A$
+tiene rango mayor; por tanto, $\setrank{\bigcup A} = \gamma$. Si $\alpha$ es
+un ordinal límite, entonces $A$ tiene !!{element}s de rango arbitrariamente
+próximo a $\alpha$ (pero estrictamente menor), de modo que $\bigcup A$ también
+tiene !!{element}s de rango arbitrariamente próximo a $\alpha$ (pero
+estrictamente menor), y por tanto $\setrank{\bigcup A} = \alpha$.
+\end{proof}
+\noindent
+Dejamos como ejercicio mostrar por qué \olref{exranktimes} contiene una
+\emph{des}igualdad.
+
+\begin{prob}
+Construya conjuntos $A$ y $B$ tales que
+\[
+  \setrank{A \times B} = \max(\setrank{A}, \setrank{B}).
+\]
+Construya conjuntos $A$ y $B$ tales que
+\[
+  \setrank{A \times B} =
+  \max(\setrank{A}, \setrank{B}) \ordplus 2.
+\]
+¿Es posible algún otro rango?
+\end{prob}
+
+Ahora también estamos en condiciones de mostrar que coinciden varias nociones
+razonables de lo que podría significar calificar un ordinal de «finito» o
+«infinito»:
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+Para cualquier ordinal $\alpha$, las siguientes condiciones son equivalentes:
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin \omega$, es decir,
+	$\alpha$ no es un número natural
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$
+	%\alpha \approx \alpha \ordplus 1$
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$,
+	es decir, $\alpha$ y $\alpha\ordplus 1$ son equinumerosos
+	\item\ollabel{ord:infinite} $\alpha$ es infinito en el sentido de Dedekind
+	\end{enumerate}
+\end{lem}
+\noindent
+Así pues, tenemos cinco maneras demostrablemente equivalentes de entender qué
+se requiere para que un ordinal sea (in)finito.
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Rightarrow$ \olref{ord:omegaplus}.} Por
+tricotomía.
+
+\emph{\olref{ord:omegaplus} $\Rightarrow$ \olref{ord:oneplus}.} Fijemos
+$\alpha \geq \omega$. Por inducción transfinita, existe un menor ordinal
+$\gamma$ (posiblemente $0$) tal que existe un ordinal límite
+$\beta$ con $\alpha = \beta \ordplus \gamma$. Entonces:
+\[
+	1 \ordplus \alpha =
+	1 \ordplus (\beta \ordplus \gamma) =
+	(1 \ordplus \beta) \ordplus \gamma =
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma =
+	\beta \ordplus  \gamma =
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Rightarrow$ \olref{ord:plusone}.} Hay
+claramente !!a{bijection} $f \colon (\alpha \disjointsum 1) \to (1
+\disjointsum \alpha)$. Si $1 \ordplus \alpha = \alpha$, existe un
+isomorfismo $g \colon (1 \disjointsum \alpha) \to \alpha$. Consideremos
+ahora $\comp{f}{g}$.
+
+\emph{\olref{ord:plusone} $\Rightarrow$ \olref{ord:infinite}.} Si
+$\alpha \approx \alpha \ordplus 1$, existe !!a{bijection} $f \colon
+(\alpha \disjointsum 1) \to \alpha$. Definamos $g(\gamma) = f(\gamma, 0)$
+para cada $\gamma < \alpha$; esta !!{injection} atestigua que $\alpha$
+es infinito en el sentido de Dedekind, pues $f(0,1) \in \alpha \setminus \ran{g}$.
+
+\emph{\olref{ord:infinite} $\Rightarrow$ \olref{ord:notinomega}.} Esto
+es \olref[z][infinity-again]{naturalnumbersarentinfinite}.
+\end{proof}
+
+\end{document}

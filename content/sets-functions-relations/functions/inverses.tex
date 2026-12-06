@@ -1,0 +1,181 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: inverses
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{inv}
+\olsection{Inversas de funciones}
+
+\begin{explain}
+Concebimos las funciones como aplicaciones. Por ello, una pregunta natural
+es si la aplicación puede «invertirse». Por ejemplo, la función sucesor
+$f(x) = x + 1$ puede invertirse en el sentido de que la función $g(y) = y -
+1$ «deshace» lo que hace $f$.
+
+Pero debemos proceder con cuidado. Aunque la definición de~$g$ determina
+una función $\Int \to \Int$, no determina una \emph{función} $\Nat \to
+\Nat$, pues $g(0) \notin \Nat$. Así, ni siquiera en casos sencillos es del
+todo evidente si una función puede invertirse; la respuesta puede depender
+del dominio y del codominio.
+
+La noción de inversa de una función precisa esta idea.
+\end{explain}
+
+\begin{defn}
+Una función $g \colon B \to A$ es una \emph{inversa} de una función $f
+\colon A \to B$ si $f(g(y)) = y$ y $g(f(x)) = x$ para todo $x \in A$ y
+todo $y \in B$.
+\end{defn}
+
+Si $f$ tiene una inversa~$g$, a menudo escribimos $f^{-1}$ en lugar de~$g$.
+
+\begin{explain}
+Determinaremos ahora cuándo tienen inversa las funciones. Una buena candidata
+a inversa de $f\colon A \to B$ es la función $g\colon B \to A$ «definida
+por»
+\[
+g(y) = \text{«el» $x$ tal que $f(x) = y$.}
+\]
+Pero las comillas en «definida por» (y en «el») indican que esto no siempre
+constituye una definición válida con plena generalidad. Para que esta
+definición especifique una función debe existir un único~$x$ tal que $f(x) =
+y$: la salida de~$g$ debe quedar determinada de manera única. Además, debe
+quedar determinada para todo $y \in B$. Si existen $x_1$ y $x_2 \in A$ con
+$x_1 \neq x_2$ pero $f(x_1) = f(x_2)$, entonces $g(y)$ no queda determinada
+de manera única para $y = f(x_1) = f(x_2)$. Y si no existe ningún~$x$ tal
+que $f(x) = y$, entonces $g(y)$ no queda determinada en absoluto. En otras
+palabras, para que $g$ esté definida, $f$ debe ser a la vez !!{injective} y
+!!{surjective}.
+
+Avancemos paso a paso y dividamos la pregunta en dos. Dada una función
+$f\colon A \to B$, ¿cuándo existe una función $g\colon B \to A$ tal que
+$g(f(x)) = x$? Una función $g$ así «deshace» lo que hace $f$ y se llama una
+\emph{inversa izquierda} de~$f$. En segundo lugar, ¿cuándo existe una función
+$h\colon B \to A$ tal que $f(h(y)) = y$? Una función $h$ así se llama
+\emph{inversa derecha} de~$f$: $f$ «deshace» lo que hace~$h$.
+\end{explain}
+
+\begin{prop}
+Si $f\colon A \to B$ es !!{injective} y $A \neq \emptyset$, existe una \emph{inversa
+izquierda}~$g\colon B \to A$ de~$f$ tal que $g(f(x)) = x$ para todo $x \in
+A$.
+\end{prop}
+
+\begin{proof}
+Supongamos que $f\colon A \to B$ es !!{injective} y $A \neq \emptyset$. Consideremos un $y \in
+B$. Si $y \in \ran{f}$, existe un $x \in A$ tal que $f(x) = y$. Como $f$
+es !!{injective}, existe un único~$x \in A$ con esa propiedad. Podemos
+definir entonces $g(y) = x$; es decir, $g(y)$ es «el» $x \in A$ tal que
+$f(x) = y$. Si $y \notin \ran{f}$, podemos enviarlo a cualquier~$a \in A$.
+Así pues, podemos elegir un $a \in A$ y definir $g\colon B \to A$ mediante
+\[
+g(y) = \begin{cases}
+    x & \text{si $f(x) = y$}\\
+    a & \text{si $y \notin \ran{f}$.}
+\end{cases}
+\]
+La función está definida para todo $y \in B$, pues para cada $y \in
+\ran{f}$ existe exactamente un $x \in A$ tal que $f(x) = y$. Por
+definición, si $y = f(x)$, entonces $g(y) = x$; es decir, $g(f(x)) = x$.
+\end{proof}
+
+\begin{prob}
+Demuestre que, si $f\colon A \to B$ tiene una inversa izquierda~$g$,
+entonces $f$ es !!{injective}.
+\end{prob}
+
+\begin{prop}
+    Si $f\colon A \to B$ es !!{surjective}, existe una
+    \emph{inversa derecha}~$h\colon B \to A$ de~$f$ tal que $f(h(y)) = y$
+    para todo~$y \in B$.
+\end{prop}
+
+\begin{proof}
+Supongamos que $f\colon A \to B$ es !!{surjective}. Consideremos un $y \in
+B$. Como $f$ es !!{surjective}, existe un $x_y \in A$ tal que $f(x_y) =
+y$. Podemos definir entonces $h(y) = x_y$; es decir, para cada $y \in B$
+elegimos algún $x \in A$ tal que $f(x) = y$. Como $f$ es !!{surjective},
+siempre hay al menos uno entre los que elegir.\footnote{Como $f$ es
+!!{surjective}, para todo~$y \in B$ el conjunto $\Setabs{x}{f(x) = y}$ no
+es vacío. Nuestra definición de~$h$ exige elegir un único $x$ de cada uno de
+estos conjuntos. En realidad, no es evidente que siempre sea posible hacer
+estas elecciones: tal posibilidad se supone como un axioma. En otras
+palabras, esta proposición presupone el llamado axioma de elección, cuestión
+que 
+\oliflabeldef{sth:choice::chap}{retomaremos en
+\olref[sth][choice][]{chap}}{pasaremos por alto}. Sin embargo, en muchos
+casos concretos---por ejemplo, cuando $A = \Nat$ o es finito, o cuando $f$
+es !!{bijective}---no se necesita el axioma de elección. (En el caso
+particular en que $f$ es !!{bijective}, para cada $y \in B$ el conjunto
+$\Setabs{x}{f(x) = y}$ tiene exactamente un !!{element}, de modo que no hay
+elección alguna que hacer.)}
+Por definición, si $x = h(y)$, entonces $f(x) = y$; es decir, para todo $y
+\in B$, $f(h(y)) = y$.
+\end{proof}
+
+\begin{prob}
+Demuestre que, si $f\colon A \to B$ tiene una inversa derecha~$h$, entonces
+$f$ es !!{surjective}.
+\end{prob}
+
+\begin{explain}
+  Al combinar las ideas de la demostración anterior obtenemos que toda
+  !!{bijection} tiene una inversa; es decir, existe una misma función que es a
+  la vez inversa izquierda e inversa derecha de~$f$.
+\end{explain}
+
+\begin{prop}\ollabel{prop:bijection-inverse}
+Si $f\colon A \to B$ es !!{bijective}, existe una función
+$f^{-1}\colon B \to A$ tal que, para todo $x \in A$, $f^{-1}(f(x)) = x$ y,
+para todo $y \in B$, $f(f^{-1}(y)) = y$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[sfr][fun][inv]{prop:bijection-inverse}. Debe definir
+$f^{-1}$, demostrar que es una función y demostrar que es una inversa de~$f$;
+es decir, que $f^{-1}(f(x)) = x$ y $f(f^{-1}(y)) = y$ para todo $x \in A$ y
+todo $y \in B$.
+\end{prob}
+
+\begin{explain}
+Existe una manera algo más general de obtener inversas. Vimos en
+\olref[kin]{sec} que toda función $f$ induce !!a{surjection} $f' \colon A
+\to \ran{f}$ al establecer $f'(x) = f(x)$ para todo $x \in A$. Es claro
+que, si $f$ es !!{injective}, entonces $f'$ es !!{bijective}, por lo que
+tiene una inversa por \olref{prop:bijection-inverse}, y esta es única por
+\olref{prop:inverse-unique}. Mediante un
+pequeño abuso de notación, a veces llamamos a la inversa de $f'$ simplemente
+«la inversa de~$f$».
+\end{explain}
+
+\begin{prop}\ollabel{prop:left-right}%
+  Demuestre que, si $f\colon A \to B$ tiene una inversa izquierda~$g$ y una
+  inversa derecha~$h$, entonces $h = g$.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[sfr][fun][inv]{prop:left-right}.
+\end{prob}
+
+\begin{prop}\ollabel{prop:inverse-unique}
+Toda función~$f$ tiene a lo sumo una inversa.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $g$ y $h$ son ambas inversas de~$f$. Entonces, en particular,
+  $g$ es una inversa izquierda de~$f$ y $h$ es una inversa derecha. Por
+  \olref{prop:left-right}, $g = h$.
+\end{proof}
+
+\end{document}

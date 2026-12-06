@@ -1,0 +1,73 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proof-theoretic-notions
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{ptn}} {\olfileid[es]{pl}{ntd}{ptn}}
+
+\olsection{Nociones de teoría de la demostración}
+
+\begin{editorial} Esta sección recoge las definiciones de la relación de demostrabilidad y consistencia para la deducción natural. \end{editorial}
+
+\begin{explain} Así como hemos definido varias nociones semánticas importantes (validez, consecuencia lógica y satisfacibilidad), ahora definimos las correspondientes \emph{nociones de teoría de la demostración}. Estas no se definen recurriendo a la satisfacción de !!{sentence}s en !!{structure}s, sino a la !!{derivability} o !!{nonderivability} de ciertas !!{sentence}s a partir de otras. El descubrimiento de que estas nociones coinciden fue importante. El hecho de que ambos grupos de nociones coincidan constituye el contenido de los teoremas de \emph{corrección} y \emph{completitud}. \end{explain}
+
+
+\begin{defn}[Teoremas] Una !!{sentence}~$!A$ es un \emph{teorema} si hay !!a{derivation} de~$!A$ en la deducción natural en la que todos los supuestos son !!{discharged}s.  Escribimos $\Proves !A$ si $!A$ es un teorema y $\Proves/ !A$ si no lo es. \end{defn}
+
+\begin{defn}[!!^{derivability}] !!^a{sentence} $!A$ es \emph{!!{derivable} de} un conjunto de !!{sentence}s~$\Gamma$, $\Gamma \Proves !A$, si hay una !!{derivation} con conclusión~$!A$ y en la que cada supuesto es !!{discharged} o está en~$\Gamma$. Si $!A$ no es !!{derivable} de $\Gamma$ escribimos $\Gamma \Proves/ !A$. \end{defn}
+
+\begin{defn}[Consistencia] Un conjunto de !!{sentence}s~$\Gamma$ es \emph{inconsistente} si y solo si $\Gamma
+\Proves \lfalse$.  Si $\Gamma$ no es inconsistente, es decir, si $\Gamma \Proves/ \lfalse$, decimos que es \emph{consistente}. \end{defn}
+
+\begin{prop}[Reflexividad] \ollabel{prop:reflexivity} Si $!A \in \Gamma$, entonces $\Gamma \Proves !A$. \end{prop}
+
+\begin{proof} El supuesto $!A$ por sí solo es !!a{derivation} de~$!A$ donde cada supuesto !!{undischarged} (es decir, $!A$) está en~$\Gamma$. \end{proof}   
+
+\begin{prop}[Monotonía] \ollabel{prop:monotonicity} Si $\Gamma \subseteq \Delta$ y $\Gamma \Proves !A$, entonces $\Delta
+\Proves !A$. \end{prop}
+
+\begin{proof} Cualquier !!{derivation} de $!A$ a partir de $\Gamma$ también es !!a{derivation} de $!A$ a partir de~$\Delta$. \end{proof}
+
+\begin{prop}[Transitividad] \ollabel{prop:transitivity} Si $\Gamma \Proves !A$ y $\{!A\} \cup \Delta \Proves
+!B$, entonces $\Gamma \cup \Delta \Proves !B$. \end{prop}
+
+\begin{proof} Si $\Gamma \Proves !A$, hay !!a{derivation}~$\delta_0$ de~$!A$ con todos los supuestos !!{undischarged}s en~$\Gamma$.  Si $\{!A\} \cup
+\Delta \Proves !B$, entonces hay !!a{derivation}~$\delta_1$ de~$!B$ con todos los supuestos !!{undischarged}s en~$\{!A\} \cup \Delta$. Ahora considere: \begin{prooftree}
+  \AxiomC{$\Delta, \Discharge{!A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lif}}
+  \BinaryInfC{$!B$}
+\end{prooftree} Los supuestos !!{undischarged}s ahora pertenecen todos a $\Gamma \cup
+\Delta$, por lo que esto muestra que $\Gamma \cup \Delta \Proves !B$. \end{proof}
+
+Cuando $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ es un conjunto finito podemos usar la notación simplificada $!A_1,!A_2,\ldots,!A_k \Proves !B$ para $\Gamma \Proves !B$, en particular $!A \Proves !B$ significa que $\{!A\} \Proves !B$.
+
+Tenga en cuenta que si $\Gamma \Proves !A$ y $!A
+\Proves !B$, entonces $\Gamma \Proves !B$. Se deduce también que si $!A_1,
+\dots, !A_n \Proves !B$ y $\Gamma \Proves !A_i$ para cada~$i$, entonces $\Gamma \Proves !B$.
+
+\begin{prop} \ollabel{prop:incons} Las siguientes afirmaciones son equivalentes.      \begin{enumerate} \item \( \Gamma \) es inconsistente.       \item \( \Gamma \Proves {!A} \) para cada !!{sentence}~\( {!A} \).       \item \( \Gamma \Proves {!A} \) y \( \Gamma \Proves \lnot {!A} \) para alguna !!{sentence}~\( {!A} \).     \end{enumerate} \end{prop}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\tagprob{FOL} \begin{prob} Demuestre \olref[fol][ntd][ptn]{prop:incons} \end{prob}
+\tagendprob
+
+\tagprob{notFOL} \begin{prob} Demuestre \olref[pl][ntd][ptn]{prop:incons} \end{prob}
+\tagendprob
+
+\begin{prop}[Compacidad] \ollabel{prop:proves-compact} \begin{enumerate} \item Si $\Gamma \Proves !A$ entonces existe un subconjunto finito $\Gamma_0
+    \subseteq \Gamma$ tal que $\Gamma_0 \Proves !A$.   \item Si cada subconjunto finito de~$\Gamma$ es consistente, entonces $\Gamma$ es consistente.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Si $\Gamma \Proves !A$, entonces hay !!a{derivation}~$\delta$ de~$!A$ a partir de~$\Gamma$. Sea $\Gamma_0$ el conjunto de supuestos !!{undischarged}s de~$\delta$.  Dado que cualquier !!{derivation} es finita, $\Gamma_0$ solo puede contener un número finito de !!{sentence}s.  Entonces, $\delta$ es !!a{derivation} de~$!A$ a partir de un subconjunto finito~$\Gamma_0 \subseteq \Gamma$.     \item Esta es la contraposición de (1) para el caso especial $!A
+      \ident \lfalse$.   \end{enumerate} \end{proof}
+
+\end{document}

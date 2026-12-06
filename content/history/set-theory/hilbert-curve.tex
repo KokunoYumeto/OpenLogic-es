@@ -1,0 +1,188 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{his}{set}{hilbertcurve}
+
+\olsection{Apéndice: curvas de Hilbert que llenan el espacio}
+
+En la \olref[pathology]{sec} mencionamos que la demostración de
+Cantor de que una línea y un cuadrado tienen exactamente el mismo número de
+puntos (\olref[his][set][cantorplane]{thm:cantorplane}) llevó a Peano a
+preguntarse si podría existir una \emph{curva} que llenara el espacio. En
+1890 obtuvo una respuesta afirmativa. En esta sección explicamos (de manera
+informal) cómo construir la curva de Hilbert que llena el espacio (con una
+pequeña modificación).\footnote{Para una explicación más rigurosa, véase
+\cite{Rose2010}. La modificación consiste en incluir las partes rojas de las
+curvas que aparecen a continuación. Esto facilita ligeramente comprobar que
+la curva es continua.}
+
+Debemos definir una función, $h$, como el límite de una secuencia de funciones
+$h_1$, $h_2$, $h_3$, \dots\@ Primero describimos la construcción. Después
+mostramos que llena el espacio. Finalmente mostramos que es una curva.
+
+Tomaremos como imagen de $h$ el cuadrado unitario, $\unitsquare$. Esta es
+nuestra primera aproximación a $h$, es decir, $h_1$:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Para orientarnos, hemos impuesto una cuadrícula de $2 \times 2$ sobre el
+cuadrado. Podemos imaginar que la curva comienza en el cuarto inferior
+izquierdo, avanza al superior izquierdo, después al superior derecho y,
+finalmente, al inferior derecho. Esta es la segunda etapa de la construcción,
+es decir, $h_2$:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt);
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt);
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Los distintos colores ayudarán a explicar cómo se construyó $h_2$. Primero
+colocamos copias reducidas de la parte que no es de color !!{colorC} de $h_1$ en las zonas
+inferior izquierda, superior izquierda, superior derecha e inferior derecha
+del cuadrado (dibujadas en negro). Después conectamos estas cuatro figuras
+(con líneas de color !!{colorE}). Finalmente, conectamos nuestra figura con el borde
+del cuadrado (mediante líneas de color !!{colorC}).
+
+Pasemos ahora a $h_3$. Así como $h_2$ se formó a partir de cuatro copias
+conectadas y reducidas de la parte no roja de $h_1$, $h_3$ se compone de
+cuatro copias reducidas de la parte no roja de $h_2$ (dibujadas en negro),
+que después se unen (con líneas de color !!{colorE}) y, por último, se conectan con el
+borde del cuadrado (mediante líneas de color !!{colorC}).
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt);
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt);
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt);
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt);
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Y ahora vemos el patrón general para definir $h_{n+1}$ a partir de $h_n$.
+Para que estas curvas geométricas definan funciones comparables, fijamos su
+parametrización. Ordenamos las $4^n$ celdas según el recorrido de la figura
+y asignamos a la celda número $k$ el intervalo cerrado
+$I_{n,k}=[(k-1)/4^n,k/4^n]$. En el punto medio de ese intervalo, $h_n$
+toma el valor del centro de la celda. Unimos linealmente los centros
+consecutivos y usamos los extremos de los segmentos rojos como valores
+en $0$ y $1$. Así, cada $h_n$ es continua.
+
+La construcción respeta la subdivisión: las cuatro subceldas de una celda
+se recorren en los cuatro subintervalos correspondientes. Por ello, para
+$m\geq n$, la imagen de $I_{n,k}$ por $h_m$ queda en la celda cerrada
+asignada a $I_{n,k}$. En los extremos compartidos, la imagen pertenece a
+las dos celdas correspondientes. En consecuencia, para todo $x\in\unitline$
+y $m\geq n$, los puntos $h_m(x)$ y $h_n(x)$ distan a lo sumo
+$\sqrt{2}\,2^{-n}$, la diagonal de una celda de nivel $n$. Esto demuestra
+que las funciones forman una secuencia uniformemente de Cauchy. Como
+$\Real^2$ es completo, existe su límite uniforme.
+
+Por fin, definimos la curva $h$ \emph{misma} mediante este límite.
+Es decir, para cada $x \in \unitline$:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+Mostremos ahora que esta curva llena el espacio. Cuando dibujamos la curva
+$h_n$, imponemos una cuadrícula de $2^n \times 2^n$ sobre $\unitsquare$. Por
+el teorema de Pitágoras, la diagonal de cada celda de la cuadrícula tiene
+longitud:
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+y, evidentemente, $h_n$ pasa por todas las celdas de la cuadrícula. Por
+tanto, cada punto de $\unitsquare$ está a una distancia \emph{a lo sumo}
+igual a $2^{(\frac{1}{2}-n)}$ de algún punto de $h_n$. Estas cotas tienden
+a cero:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+Para concluir que cada punto está realmente en la imagen del límite,
+fijemos $p\in\unitsquare$ y elijamos una secuencia de celdas cerradas
+encajadas que contengan $p$, una en cada nivel. Sus intervalos de parámetros
+también son cerrados y encajados, y sus longitudes $4^{-n}$ tienden a cero;
+por tanto, tienen un único punto común $x$. Para cada $n$, todos los valores
+$h_m(x)$ con $m\geq n$ pertenecen a la celda elegida de nivel $n$. Al pasar
+al límite, $h(x)$ pertenece a esa misma celda, porque es cerrada. Como las
+diagonales de las celdas tienden a cero y todas contienen $p$, obtenemos
+$h(x)=p$. Así, cada punto de $\unitsquare$ está \emph{sobre} la curva.
+¡Así que $h$ llena el espacio!{}
+
+Queda por mostrar que $h$ es, efectivamente, una \emph{curva}. Para ello,
+debemos definir esta noción. La definición moderna se basa en una propuesta
+por Jordan en 1887 (es decir, apenas unos años antes de que se presentara la
+primera curva que llena el espacio):
+
+\begin{defn}
+Una curva es una aplicación continua de $\unitline$ en $\Real^2$.
+\end{defn}
+
+Esto es bastante intuitivo: una curva es una aplicación continua que lleva
+los puntos de un intervalo a puntos del plano $\Real^2$. Nuestra
+función, $h$, es efectivamente una aplicación de $\unitline$ en $\Real^2$.
+Así pues, solo tenemos que mostrar que $h$ es continua. Definimos la
+continuidad en \olref[limits]{sec} mediante la notación
+$\epsilon$/$\delta$. En lenguaje corriente, queremos establecer lo
+siguiente: \emph{para cada $x_0\in\unitline$ y cada $\epsilon>0$, hay un
+$\delta>0$ tal que, si $x\in\unitline$ y $|x-x_0|<\delta$, entonces
+$h(x)$ está a distancia menor que $\epsilon$ de $h(x_0)$.}
+
+Así pues, fijemos $x_0$ y $\epsilon>0$, y pongamos $p=h(x_0)$. La condición
+pide que la imagen de un entorno de $x_0$ quede en el círculo de centro $p$
+y radio $\epsilon$. Elijamos $n$ tan grande que
+$\sqrt{2}\,2^{-n}<\epsilon/3$. Por la cota uniforme obtenida antes,
+$h_n(x)$ y $h(x)$ distan menos de $\epsilon/3$ para todo $x\in\unitline$.
+Como $h_n$ es continua, existe $\delta>0$ tal que, si
+$|x-x_0|<\delta$ y $x\in\unitline$, los puntos $h_n(x)$ y $h_n(x_0)$
+distan menos de $\epsilon/3$.
+
+La desigualdad triangular da entonces
+\[
+ \lVert h(x)-h(x_0)\rVert
+ \leq \lVert h(x)-h_n(x)\rVert
+      +\lVert h_n(x)-h_n(x_0)\rVert
+      +\lVert h_n(x_0)-h(x_0)\rVert
+ <\epsilon.
+\]
+Esto prueba la continuidad en cada punto del intervalo, incluidos sus
+extremos, donde los entornos se toman relativos a $\unitline$. Por tanto,
+$h$ es una curva continua que llena el cuadrado.
+
+\end{document}

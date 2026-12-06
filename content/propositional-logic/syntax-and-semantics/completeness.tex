@@ -1,0 +1,127 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pl}{prp}{com}
+
+\olsection{Completitud de la lógica proposicional}
+
+\begin{defn}
+\ollabel{def:MaxCon}
+Un conjunto $\Gamma$ de !!{formula}s es \emph{maximalmente consistente} si es
+consistente y, si $\Delta$ es un conjunto consistente tal que $\Gamma
+\subseteq \Delta$, entonces $\Gamma = \Delta$.
+\end{defn}
+
+\begin{lem}[Lema de verdad]
+  \ollabel{lem:truth}
+Sea $\Gamma$ maximalmente consistente; entonces:
+\begin{enumerate}
+\item \ollabel{lem:truth-1} $!A \in \Gamma$ si y solo si $\lnot !A
+  \notin \Gamma$;
+\item \ollabel{lem:truth-2} $\Gamma \Proves !A$ si y solo si $!A \in \Gamma$; 
+\item \ollabel{lem:truth-3} $!A \lif !B \in \Gamma$ si y solo si
+  $!A \notin \Gamma$ o $!B \in \Gamma$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\begin{enumerate}
+\item Supóngase que $!A \in \Gamma$. Si además $\lnot !A \in \Gamma$, entonces
+  $\Gamma$ es inconsistente; y si ni $!A$ ni $\lnot!A$ pertenecen a
+  $\Gamma$, entonces, por \olref[pl][axd][prv]{prop:provability-exhaustive}, uno de $\Gamma\cup\{!A\}$ y
+  $\Gamma \cup \{\lnot !A\}$ es consistente, lo cual significa que $\Gamma$
+  no es maximal. La otra dirección se demuestra del mismo modo.
+\item Si $!A \in \Gamma$, entonces, por supuesto, $\Gamma \Proves !A$. Por
+  otra parte, supóngase que $\Gamma \Proves !A$. Si $!A \notin \Gamma$,
+  entonces, por \olref{lem:truth-1}, $\lnot !A \in \Gamma$. Por tanto,
+  $\Gamma \Proves
+  !A$ y $\Gamma \Proves \lnot !A$, lo cual es una
+  contradicción.
+\item Ejercicio.
+\end{enumerate}
+\end{proof}
+
+La dirección de izquierda a derecha de
+\olref{lem:truth}\olref{lem:truth-2} muestra que
+$\Gamma$ es \emph{deductivamente cerrado}, es decir, si $\Gamma \Proves !A$,
+entonces $!A
+\in \Gamma$ para todo~$!A$.
+
+\begin{prob}
+  Complete la demostración de \olref{lem:truth}.
+\end{prob}
+
+\begin{thm}[Completitud] 
+\ollabel{thm:completeness} 
+Si $\Gamma$ es consistente, entonces $\Gamma$ es satisfacible.
+\end{thm}
+
+\begin{proof}
+Sea $!A_0$, $!A_1$,~\dots una enumeración exhaustiva de todas las
+!!{formula}s del lenguaje. Definimos recursivamente una secuencia creciente
+de conjuntos de !!{formula}s $\Gamma_0$, $\Gamma_1$,~\dots, estableciendo:
+\begin{align*}
+\Gamma_0 & = \Gamma\\
+\Gamma_{n+1} &  =
+\begin{cases}
+  \Gamma_n \cup \{!A_n\} & \text{si $\Gamma_n \cup \{!A_n\}$ es
+    consistente;}\\
+  \Gamma_n \cup \{\lnot !A_n\} & \text{en caso contrario}.
+\end{cases}
+\end{align*}
+Definimos entonces:
+\[
+\Gamma^* = \bigcup_{0\le n}\Gamma_n.
+\]
+La demostración procede ahora estableciendo, sucesivamente, los siguientes
+hechos:
+\begin{enumerate}
+\item Para cada $n$, el conjunto $\Gamma_n$ es consistente (por inducción sobre
+  $n$, usando \olref[pl][axd][prv]{prop:provability-exhaustive});
+\item $\Gamma^*$ es consistente;
+\item $\Gamma^*$ es maximal.
+\end{enumerate}
+Definimos entonces una valuación $v$ estableciendo $v(p_i) = \True$ si y
+solo si $p_i \in \Gamma^*$. Por inducción sobre $!A$, se muestra entonces que
+la pertenencia a $\Gamma^*$ coincide con la verdad según $v$ también
+para !!{sentence}s más complejas: $\overline{v}(!A) = \True$ si y
+solo si $!A \in \Gamma^*$. En particular, $v$ satisface $\Gamma^*$ y,
+como $\Gamma \subseteq \Gamma^*$, también $\Gamma$ es satisfacible, como se
+quería.
+\end{proof}
+
+\begin{cor}
+Si $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{proof}
+Si $\Gamma\Proves/ !A$, entonces $\Gamma \cup \{\lnot !A\}$ es consistente,
+por \olref[pl][axd][prv]{prop:prov-incons}. Así pues, por el teorema de completitud,
+$\Gamma \cup
+\{\lnot !A\}$ es satisfacible, y $\Gamma \Entails/ !A$.
+\end{proof}
+
+\begin{prop}[Teorema de compacidad]
+\ollabel{prop:compactness}
+$\Gamma$ es satisfacible si y solo si todo subconjunto \emph{finito}
+$\Gamma_0$ de $\Gamma$ es satisfacible.
+\end{prop}
+
+\begin{proof}
+$\Gamma$ es insatisfacible si y solo si es inconsistente, si y
+  solo si algún subconjunto finito $\Gamma_0$ de $\Gamma$ es inconsistente,
+  si y solo si algún subconjunto finito $\Gamma_0$ de $\Gamma$ es
+  insatisfacible.
+\end{proof}
+
+\begin{cor}
+$\Gamma \Entails !A$ si y solo si, para algún subconjunto finito
+$\Gamma_0$ de $\Gamma$, $\Gamma_0 \Entails !A$.
+\end{cor}
+
+\end{document}

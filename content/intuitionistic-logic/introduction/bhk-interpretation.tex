@@ -1,0 +1,152 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: bhk-interpretation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{int}{bhk}
+
+\olsection{La interpretación de Brouwer--Heyting--Kolmogórov}
+
+\begin{editorial}
+  Las demostraciones de la validez de proposiciones intuicionistas mediante la
+  interpretación BHK resultan confusas; deben explicarse mejor.
+\end{editorial}
+
+Existe una interpretación constructiva informal de las conectivas
+intuicionistas, conocida habitualmente como interpretación de
+Brouwer--Heyting--Kolmogórov. Utiliza la noción de ``construcción'', que puede
+entenderse como una demostración constructiva. (En la interpretación BHK no se
+emplea ``demostración'' para evitar confundirla con la noción de
+!!a{derivation} en un sistema formal de !!{derivation}.) A partir de esta
+noción intuitiva, la interpretación BHK explica el significado de las
+conectivas intuicionistas.
+
+\begin{enumerate}
+\item Se supone conocido qué constituye una construcción de un enunciado
+  atómico.
+\item Una construcción de $!A_1 \land !A_2$ es un par $\tuple{M_1, M_2}$, donde
+  $M_1$ es una construcción de~$!A_1$ y $M_2$ es una construcción de~$!A_2$.
+\item Una construcción de $!A_1 \lor !A_2$ es un par $\tuple{s, M}$, donde $s$
+  es~$1$ y $M$ es una construcción de~$!A_1$, o bien $s$ es~$2$ y $M$ es una
+  construcción de~$!A_2$.
+\item Una construcción de $!A \lif !B$ es una función que transforma una
+  construcción de~$!A$ en una construcción de~$!B$.
+\item No existe ninguna construcción de~$\lfalse$ (el absurdo).
+\item $\lnot !A$ se define como sinónimo de $!A \lif \lfalse$. Es decir, una
+  construcción de $\lnot !A$ es una función que transforma una construcción
+  de~$!A$ en una construcción de~$\lfalse$.
+\end{enumerate}
+
+\begin{ex}
+Considérese, por ejemplo, $\lnot \lfalse$. Una construcción suya es una función
+que, dada como entrada cualquier construcción de $\lfalse$, proporciona como
+salida una construcción de~$\lfalse$. Es evidente que la función
+identidad~$\Id{}$ es una construcción de ese tipo: dada una construcción~$M$
+de~$\lfalse$, $\Id{}(M) = M$ produce una construcción de~$\lfalse$.
+\end{ex}
+
+En términos generales, $\lnot !A$ significa ``es imposible construir $!A$''.
+
+\begin{ex}
+Demostremos $!A \lif \lnot \lnot !A$ para cualquier proposición~$!A$, es decir,
+$!A \lif ((!A \lif \lfalse) \lif \lfalse)$. La construcción debe ser una
+función~$f$ que, dada una construcción~$M$ de $!A$, devuelva una
+construcción~$f(M)$ de $(!A \lif \lfalse) \lif \lfalse$. Así es como~$f$
+construye la construcción de $(!A \lif \lfalse) \lif \lfalse$: debe definirse
+una función $g$ que, cuando recibe como entrada una construcción~$h$ de $!A
+\lif \lfalse$, produzca como salida una construcción de~$\lfalse$. Puede
+definirse $g$ del modo siguiente: se aplica la entrada~$h$ a la construcción~$M$
+de $!A$ (recibida anteriormente). Como la salida~$h(M)$ de $h$ es una
+construcción de $\lfalse$, $f(M)(h) = h(M)$ es una construcción de~$\lfalse$ si
+$M$ es una construcción de~$!A$.
+\end{ex}
+
+\begin{ex}
+Construyamos $\lnot(!A \land \lnot !A)$, es decir, $(!A \land (!A \lif
+\lfalse)) \lif \lfalse$. Se trata de una función~$f$ que, dada como entrada una
+construcción~$M$ de $!A \land (!A \lif \lfalse)$, produce una construcción
+de~$\lfalse$. Una construcción de una conjunción $!B_1 \land !B_2$ es un par
+$\tuple{N_1, N_2}$, donde $N_1$ es una construcción de~$!B_1$ y $N_2$ es una
+construcción de~$!B_2$. Pueden definirse funciones $p_1$ y $p_2$ que recuperan,
+a partir de una construcción de $!B_1 \land !B_2$, las construcciones de $!B_1$
+y $!B_2$, respectivamente:
+\begin{align*}
+  p_1(\tuple{N_1, N_2}) &= N_1\\
+  p_2(\tuple{N_1, N_2}) &= N_2
+\end{align*}
+Esto es lo que hace $f$: primero aplica $p_1$ a su entrada~$M$. Así se obtiene
+una construcción de~$!A$. A continuación aplica $p_2$ a~$M$ y obtiene una
+construcción de~$!A \lif \lfalse$. Tal construcción es, a su vez, una
+función~$p_2(M)$ que, si recibe como entrada una construcción de~$!A$, produce
+una construcción de~$\lfalse$. En otras palabras, si se aplica $p_2(M)$ a
+$p_1(M)$, se obtiene una construcción de~$\lfalse$. Por tanto, puede definirse
+$f(M) = p_2(M)(p_1(M))$.
+\end{ex}
+
+\begin{ex}
+Construyamos $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$, es decir,
+una función $f$ que transforma una construcción~$g$ de $(!A \land !B) \lif !C$
+en una construcción de $(!A \lif (!B \lif !C))$. La construcción $g$ es ella
+misma una función (de construcciones de $!A \land !B$ a construcciones de~$!C$).
+Y la salida $f(g)$ es una función~$h_g$ de construcciones de $!A$ a funciones
+de construcciones de~$!B$ a construcciones de~$!C$.
+
+Bien, esto es confuso. Debe construirse cierta función $h_g$, que será la salida
+de $f$ para la entrada~$g$. La entrada de~$h_g$ es una construcción~$M$ de~$!A$.
+El valor $h_g(M)$ debe ser una función~$k_{g,M}$ que lleve construcciones~$N$
+de~$!B$ a construcciones de~$!C$. Sea $k_{g,M}(N) = g(\tuple{M, N})$.
+Recuérdese que $\tuple{M, N}$ es una construcción de~$!A \land !B$. Por tanto,
+$k_{g,M}$ es una construcción de $!B \lif !C$: lleva construcciones~$N$ de~$!B$
+a construcciones de~$!C$. Sea ahora $h_g(M) = k_{g,M}$. Esta es una función que
+lleva construcciones~$M$ de~$!A$ a construcciones $k_{g,M}$ de $!B \lif !C$.
+Sea ahora $f(g) = h_g$. Esta es una función que lleva construcciones $g$ de
+$(!A \land !B) \lif !C$ a construcciones de $!A \lif (!B \lif !C)$. ¡Uf!{}
+\end{ex}
+
+El enunciado $!A \lor \lnot !A$ se denomina ley del tercero excluido. Puede
+demostrarse para algunos $!A$ concretos (por ejemplo, $\lfalse \lor \lnot
+\lfalse$), pero no en general. La razón es que la disyunción intuicionista exige
+una construcción de uno de los disyuntos, pero hay enunciados que en la
+actualidad no pueden demostrarse ni refutarse (por ejemplo, la conjetura de
+Goldbach). Sin embargo, tampoco puede refutarse la ley del tercero excluido; es
+decir, se cumple $\lnot \lnot (!A \lor \lnot !A)$.
+
+\begin{ex}
+Para demostrar $\lnot \lnot (!A \lor \lnot !A)$ se necesita una función~$f$ que
+transforme una construcción de $\lnot(!A \lor \lnot !A)$, es decir, de $(!A
+\lor (!A \lif \lfalse)) \lif \lfalse$, en una construcción de~$\lfalse$. En
+otras palabras, se necesita una función $f$ tal que $f(g)$ sea una construcción
+de~$\lfalse$ si $g$ es una construcción de $\lnot(!A \lor \lnot !A)$.
+
+Supóngase que $g$ es una construcción de $\lnot(!A \lor \lnot !A)$, es decir,
+una función que transforma una construcción de $!A \lor \lnot !A$ en una
+construcción de~$\lfalse$. Una construcción de $!A \lor \lnot !A$ es un par
+$\tuple{s, M}$ donde, o bien $s = 1$ y $M$ es una construcción de $!A$, o bien
+$s = 2$ y $M$ es una construcción de $\lnot !A$. Sea $h_1$ la función que lleva
+una construcción~$M_1$ de $!A$ a una construcción de $!A \lor \lnot !A$: lleva
+$M_1$ a $\tuple{1, M_1}$. Y sea $h_2$ la función que lleva una
+construcción~$M_2$ de $\lnot !A$ a una construcción de $!A \lor \lnot !A$:
+lleva $M_2$ a $\tuple{2, M_2}$.
+
+Sea $k$ igual a $\comp{h_1}{g}$: es una función que, si recibe una construcción
+de~$!A$, devuelve una construcción de~$\lfalse$; es decir, es una construcción
+de~$!A \lif \lfalse$ o $\lnot !A$. Sea ahora $l$ igual a $\comp{h_2}{g}$. Es una
+función que, dada una construcción de $\lnot !A$, proporciona una construcción
+de~$\lfalse$. Como $k$ es una construcción de $\lnot !A$, $l(k)$ es una
+construcción de~$\lfalse$.
+
+En conjunto, se ha descrito cómo transformar una construcción~$g$ de
+$\lnot(!A \lor \lnot !A)$ en una construcción de~$\lfalse$; es decir, la
+función $f$ que lleva una construcción~$g$ de $\lnot(!A \lor \lnot !A)$ a la
+construcción $l(k)$ de~$\lfalse$ es una construcción de $\lnot\lnot(!A \lor
+\lnot !A)$.
+\end{ex}
+
+Como puede verse, utilizar la interpretación BHK para mostrar la validez
+intuicionista de !!{formula}s se vuelve rápidamente engorroso y confuso. Por
+fortuna, existen mejores sistemas de !!{derivation} para la lógica
+intuicionista e interpretaciones semánticas más precisas.
+\end{document}

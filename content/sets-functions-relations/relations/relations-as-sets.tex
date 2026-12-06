@@ -1,0 +1,125 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: relations-as-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{set}
+\olsection{Las relaciones como conjuntos}
+
+\begin{explain}
+En \olref[sfr][set][imp]{sec} mencionamos algunos conjuntos importantes:
+$\Nat$, $\Int$, $\Rat$ y $\Real$. Sin duda recordará algunas relaciones
+interesantes entre los !!{element}s de algunos de estos conjuntos. Por
+ejemplo, cada uno posee una \emph{relación de orden} completamente estándar.
+También está la relación \emph{es idéntico a}, que todo objeto mantiene
+consigo mismo y con ninguna otra cosa. Encontraremos muchas más relaciones
+interesantes, y hay todavía más relaciones posibles. Antes de examinarlas,
+señalaremos que podemos considerar las relaciones como una clase especial de
+conjunto.
+  
+Para ello, recordemos dos cosas de \olref[sfr][set][pai]{sec}. En primer lugar,
+la noción de \emph{par ordenado}: dados $a$ y $b$, podemos formar~$\tuple{a,
+b}$. Es importante que aquí el orden de los elementos \emph{sí} importa. Por
+tanto, si $a \neq b$, entonces $\tuple{a, b} \neq \tuple{b, a}$. (Compárese
+esto con los pares no ordenados, es decir, los conjuntos de $2$ elementos, en
+los que $\{a, b\}=\{b, a\}$.) En segundo lugar, recordemos la noción de
+\emph{producto cartesiano}: si $A$ y $B$ son conjuntos, podemos formar~$A
+\times B$, el conjunto de todos los pares $\tuple{x, y}$ con $x \in A$ e $y
+\in B$. En particular, $A^{2}= A \times A$ es el conjunto de todos los pares
+ordenados de elementos de~$A$.
+  
+Consideremos ahora una relación particular sobre un conjunto: la relación
+$<$ sobre el conjunto~$\Nat$ de los números naturales. Consideremos el
+conjunto de todos los pares de números $\tuple{n, m}$ tales que $n<m$; es
+decir,
+\[
+  R=\Setabs{\tuple{n, m}}{n, m \in \Nat \text{ y } n<m}.
+\]
+Hay una estrecha conexión entre que $n$ sea menor que $m$ y que el par
+$\tuple{n, m}$ sea miembro de $R$; a saber:
+\[
+      n<m\text{ si y solo si }\tuple{n, m} \in R.
+\]
+En efecto, sin pérdida alguna de información, podemos considerar que el
+conjunto $R$ \emph{es} la relación $<$ sobre $\Nat$.
+
+Del mismo modo podemos construir un subconjunto de $\Nat^{2}$ para cualquier
+relación entre números. A la inversa, dado cualquier conjunto de pares de
+números $S \subseteq \Nat^{2}$, existe una relación correspondiente entre
+números: la relación que $n$ mantiene con $m$ si y solo si $\tuple{n, m} \in
+S$. Esto justifica la siguiente definición:
+\end{explain}
+  
+\begin{defn}[Relación binaria]
+Una \emph{relación binaria} sobre un conjunto $A$ es un subconjunto
+de~$A^{2}$. Si $R \subseteq A^{2}$ es una relación binaria sobre~$A$ y $x, y
+\in A$, a veces escribimos $Rxy$ (o $xRy$) en lugar de $\tuple{x, y} \in R$.
+\end{defn}
+  
+\begin{ex}
+  \ollabel{relations}
+El conjunto $\Nat^{2}$ de pares de números naturales puede disponerse en una
+matriz bidimensional como esta:
+\[
+  \begin{array}{ccccc}
+  \mathbf{\tuple{ 0,0 }} & \tuple{ 0,1 } &
+    \tuple{ 0,2 } & \tuple{ 0,3 } & \ldots\\
+  \tuple{ 1,0 } & \mathbf{\tuple{ 1,1 }} &
+    \tuple{ 1,2 } & \tuple{ 1,3 } & \ldots\\
+  \tuple{ 2,0 } & \tuple{ 2,1 } &
+    \mathbf{\tuple{ 2,2 }} & \tuple{ 2,3 } & \ldots\\
+  \tuple{ 3,0 } & \tuple{ 3,1 } & \tuple{ 3,2 } &
+    \mathbf{\tuple{ 3,3 }} & \ldots\\
+  \vdots & \vdots & \vdots & \vdots & \mathbf{\ddots}
+  \end{array}
+\]
+Hemos destacado la diagonal en negrita porque el subconjunto de $\Nat^2$
+formado por los pares situados en la diagonal, es decir,
+\[
+  \{\tuple{0,0 }, \tuple{ 1,1 }, \tuple{ 2,2 }, \dots\},
+  \]
+es la \emph{relación identidad sobre}~$\Nat$. (Dado que la relación identidad
+se usa con frecuencia, definamos $\Id{A}=\Setabs{\tuple{ x,x }}{x \in A}$
+para todo conjunto $A$.) El subconjunto de todos los pares situados por encima
+de la diagonal, es decir,
+\[
+  L = \{\tuple{ 0,1 },\tuple{ 0,2 },\ldots,\tuple{ 1,2 },
+  \tuple{ 1,3 }, \dots, \tuple{ 2,3 }, \tuple{ 2,4 },\ldots\},
+\]
+es la relación \emph{menor que}; es decir, $Lnm$ si y solo si $n<m$. El
+subconjunto de pares situados debajo de la diagonal, es decir,
+\[
+  G=\{ \tuple{ 1,0 },\tuple{ 2,0 },\tuple{
+    2,1 }, \tuple{ 3,0 },\tuple{ 3,1 },\tuple{ 3,2 }, \dots\},
+\]
+es la relación \emph{mayor que}; es decir, $Gnm$ si y solo si $n>m$. La unión
+de $L$ con $\Id{\Nat}$, que podemos llamar $K=L\cup \Id{\Nat}$, es la relación \emph{menor o
+igual que}: $Knm$ si y solo si $n \le m$. De modo análogo, $H=G \cup \Id{\Nat}$ es la
+relación \emph{mayor o igual que}. Las relaciones $L$, $G$, $K$ y $H$ son
+clases especiales de relaciones llamadas \emph{órdenes}. $L$ y $G$ tienen la
+propiedad de que ningún número mantiene consigo mismo la relación $L$ ni la
+relación $G$ (es decir, para todo $n$, ni $Lnn$ ni $Gnn$). Las relaciones con
+esta propiedad se llaman \emph{irreflexivas} y, si además son órdenes, se
+llaman \emph{órdenes estrictos}.
+\end{ex}
+
+\begin{explain}
+Aunque los órdenes y la identidad son relaciones importantes y naturales,
+conviene subrayar que, según nuestra definición, \emph{cualquier} subconjunto
+de $A^{2}$ es una relación sobre~$A$, por artificial o forzado que parezca. En
+particular, $\emptyset$ es una relación sobre cualquier conjunto (la
+\emph{relación vacía}, que no mantiene ningún par de elementos), y el propio
+$A^{2}$ es también una relación sobre~$A$ (una que mantiene todo par), llamada
+\emph{relación universal}. Pero algo como $E=\Setabs{\tuple{n,
+m}}{n>5 \text{ o } m \times n \ge 34}$ también cuenta como relación.
+\end{explain}
+  
+\begin{prob}
+  Enumere los !!{element}s de la relación $\subseteq$ sobre el conjunto
+  $\Pow{\{a, b, c\}}$.
+\end{prob}
+
+\end{document}

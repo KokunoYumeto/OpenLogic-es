@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{mat}{exr}
+
+\olsection{Expresar relaciones en \article{structure}
+  \printtoken{s}{structure}}
+
+\begin{explain}
+Uno de los usos principales que pueden darse a las !!{formula}s es expresar
+propiedades y relaciones en !!a{structure}~$\Struct M$ mediante los
+elementos primitivos del lenguaje~$\Lang L$ de~$\Struct M$. Con esto
+queremos decir lo siguiente: el !!{domain} de $\Struct M$ es un conjunto de
+objetos. Los !!{constant}s, !!{function}s y !!{predicate}s se interpretan
+en~$\Struct M$ mediante ciertos objetos de~$\Domain M$, funciones
+sobre~$\Domain M$ y relaciones sobre~$\Domain M$. Por ejemplo, si $\Obj
+A^2_0$ pertenece a $\Lang L$, entonces $\Struct M$ le asigna una
+relación~$R = \Assign{{\Obj A^2_0}}{M}$. La fórmula $\Atom{\Obj A^2_0}{\Obj
+v_1, \Obj v_2}$ \emph{expresa} precisamente esa relación en el sentido
+siguiente: si una asignación de variables~$s$ envía $\Obj v_1$ a $a \in
+\Domain{M}$ y $\Obj v_2$ a $b \in \Domain M$, entonces
+\[
+Rab \text{\quad si y solo si\quad} \Sat{M}{\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}}[s].
+\]
+Obsérvese que aquí debemos hacer intervenir las asignaciones de variables:
+no podemos limitarnos a decir «$Rab$ si y solo si
+$\Sat{M}{\Atom{\Obj A^2_0}{a, b}}$», porque $a$ y $b$ son !!{element}s de~$\Domain{M}$ y no puede suponerse que sean símbolos de nuestro lenguaje.
+
+Como no solo disponemos de !!{formula}s atómicas, sino que podemos
+combinarlas mediante las conectivas lógicas y los cuantificadores, las
+!!{formula}s más complejas pueden definir otras relaciones que no están
+incorporadas directamente en~$\Struct M$. Nos interesa saber cómo hacerlo y,
+en particular, qué relaciones podemos definir en !!a{structure}.
+\end{explain}
+
+\begin{defn}
+Sea $!A(\Obj v_1,\dots, \Obj v_n)$ !!a{formula} de $\Lang L$ en la que solo
+$\Obj v_1$,\dots, $\Obj v_n$ aparecen libres, y sea $\Struct M$
+!!a{structure} para~$\Lang L$. Decimos que $!A(\Obj v_1,\dots, \Obj v_n)$
+\emph{expresa la relación}~$R \subseteq \Domain M^n$ si y solo si
+\[
+Ra_1\dots a_n \text{\quad si y solo si\quad} \Sat{M}{\Atom{!A}{\Obj
+    v_1,\dots, \Obj v_n}}[s]
+\]
+para toda asignación de variables~$s$ tal que $s(\Obj v_i) = a_i$ ($i = 1,
+\dots, n$).
+\end{defn}
+
+\begin{ex}
+En el modelo estándar de la aritmética~$\Struct N$, la !!{formula} $\Obj
+v_1 < \Obj v_2 \lor \eq[\Obj v_1][\Obj v_2]$ expresa la relación $\le$
+sobre~$\Nat$. La !!{formula} $\eq[\Obj v_2][\Obj v_1']$ expresa la relación
+sucesor, es decir, la relación $R \subseteq \Nat^2$ tal que $Rnm$ se cumple
+si $m$ es el sucesor de~$n$. La fórmula $\eq[\Obj v_1][\Obj v_2']$ expresa
+la relación predecesor. Las !!{formula}s
+$\lexists[\Obj v_3][(\eq/[\Obj v_3][\Obj 0] \land
+  \eq[\Obj v_2][(\Obj v_1 + \Obj v_3)])]$ y $\lexists[\Obj
+  v_3][\eq[(\Obj v_1 + {\Obj v_3}')][v_2]]$ expresan ambas la relación
+$\Obj <$. Esto significa que el símbolo de predicado~$<$ es en realidad
+superfluo en el lenguaje de la aritmética: puede definirse.
+\end{ex}
+
+\begin{explain}
+Esta idea no solo es interesante en !!{structure}s concretas, sino también
+en general, siempre que utilizamos un lenguaje para describir uno o varios
+modelos pretendidos, es decir, cuando consideramos teorías. Estas teorías
+suelen contener únicamente unos pocos !!{predicate}s como símbolos básicos,
+pero en el dominio que describen suelen desempeñar un papel importante
+muchas otras relaciones. Si estas otras relaciones pueden expresarse de
+manera sistemática mediante las relaciones que interpretan los
+!!{predicate}s básicos del lenguaje, decimos que podemos \emph{definirlas}
+en el lenguaje.
+\end{explain}
+
+\begin{prob}
+Encuentre !!{formula}s de $\Lang L_A$ que definan las relaciones siguientes:
+\begin{enumerate}
+\item $n$ está entre $i$ y $j$;
+\item $n$ divide exactamente a $m$ (es decir, $m$ es múltiplo de $n$);
+\item $n$ es un número primo (es decir, $n > 1$ y ningún número distinto de $1$ y $n$
+  divide exactamente a~$n$).
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Supongamos que la fórmula $!A(\Obj v_1, \Obj v_2)$ expresa la relación $R
+\subseteq \Domain M^2$ en !!a{structure}~$\Struct M$. Encuentre fórmulas
+que expresen las relaciones siguientes:
+\begin{enumerate}
+\item la inversa $R^{-1}$ de $R$;
+\item el producto relativo $R \mid R$;
+\end{enumerate}
+¿Puede encontrar una manera de expresar $R^+$, la clausura transitiva
+de~$R$?
+\end{prob}
+
+\begin{prob}
+Sea $\Lang{L}$ el lenguaje que contiene únicamente un símbolo de predicado binario $<$ (sin otros !!{constant}s, !!{function}s ni
+!!{predicate}s, salvo, por supuesto,~$\eq$). Sea $\Struct{N}$ la estructura
+tal que $\Domain{N} = \Nat$ y $\Assign{<}{N} = \Setabs{\tuple{n,m}}{n <
+  m}$. Demuestre lo siguiente:
+\begin{enumerate}
+\item $\{ 0 \}$ es definible en $\Struct{N}$;
+\item $\{ 1 \}$ es definible en $\Struct{N}$;
+\item $\{ 2 \}$ es definible en $\Struct{N}$;
+\item para cada $n \in \Nat$, el conjunto $\{ n \}$ es definible en
+  $\Struct{N}$;
+\item todo subconjunto finito de $\Domain{N}$ es definible en
+  $\Struct{N}$;
+\item todo subconjunto cofinito de $\Domain{N}$ es definible en
+  $\Struct{N}$ (donde $X \subseteq \Nat$ es cofinito si y solo si
+  $\Nat \setminus X$ es finito).
+\end{enumerate}
+\end{prob}
+
+
+\end{document}

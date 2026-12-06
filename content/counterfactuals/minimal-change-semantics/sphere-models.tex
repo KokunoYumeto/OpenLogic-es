@@ -1,0 +1,115 @@
+% Part: conditional-logics
+% Chapter: minimal-change-semantics
+% Section: sphere-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{con}{min}{sph}
+
+\olsection{Modelos de esferas}
+
+Una manera de proporcionar una semántica formal para los contrafácticos consiste en convertir
+la explicación informal de Lewis en una estructura matemática. Las esferas
+alrededor de un mundo~$w$ son entonces conjuntos de mundos. Puesto que las esferas están
+anidadas, los conjuntos de mundos alrededor de~$w$ deben estar ordenados linealmente por
+la relación de inclusión.
+
+\begin{defn}
+  Un \emph{modelo de esferas} es una terna~$\mModel{M} = \tuple{W, O, V}$
+  donde $W$ es un conjunto no vacío de mundos, $V\colon \PVar \to \Pow{W}$
+  es una valuación, y $O\colon W \to \Pow{\Pow{W}}$ asigna a cada
+  mundo~$w$ un \emph{sistema de esferas}~$O_w$. Para cada $w$, $O_w$ es un
+  conjunto de conjuntos de mundos y debe satisfacer:
+  \begin{enumerate}
+  \item $O_w$ está \emph{centrado} en~$w$: $\{w\} \in O_w$.
+  \item $O_w$ está \emph{anidado}: siempre que $S_1$, $S_2 \in O_w$, $S_1
+    \subseteq S_2$ o $S_2 \subseteq S_1$; es decir, $O_w$ está ordenado
+    linealmente por~$\subseteq$.
+  \item $O_w$ es cerrado bajo uniones de familias no vacías.
+  \item $O_w$ es cerrado bajo intersecciones de familias no vacías.
+  \end{enumerate}
+\end{defn}
+
+La intuición que subyace a $O_w$ es que los mundos situados ``alrededor'' de $w$ están
+estratificados según su distancia respecto de~$w$. La esfera no vacía más interior
+es únicamente el propio $w$, es decir, el conjunto~$\{w\}$: $w$ está más cerca
+de~$w$ que los mundos de cualquier otra esfera. Si $S \subsetneq S'$, entonces
+los mundos de $S' \setminus S$ están más lejos de $w$ que los
+mundos de~$S$: $S' \setminus S$ es la ``capa'' entre $S$ y
+los mundos situados fuera de~$S'$. En particular, debemos concebir las
+esferas como objetos que contienen todos los mundos situados dentro de su superficie exterior; no
+son solo las capas individuales.
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{0}{3}{60}{6}
+  \path (0,0) node[world] {$w$};
+  \spherepos{-30}{2}{node[world] {$w_2$}}
+  \spherepos{220}{2}{node[world] {$w_3$}}
+  \spherepos{90}{2}{node[world] {$w_1$}}
+  \spherepos[shift={(.1,0)}]{10}{3}{node[world] {$w_5$}}
+  \spherepos[shift={(.1,0)}]{-10}{3}{node[world] {$w_6$}}
+  \spherepos{225}{3}{node[world] {$w_4$}}
+  \spherepos{20}{4}{node[world] {$w_7$}}
+  \path (5,0) node[left] {$p$};
+\end{tikzpicture}
+\caption{Diagrama de un modelo de esferas}
+\ollabel{fig:sphere-model}
+\end{center}
+\end{figure}
+
+El diagrama de \olref{fig:sphere-model} corresponde al modelo de esferas
+con $W = \{w, w_1, \dots, w_7\}$, $V(p) = \{w_5, w_6,
+w_7\}$. La esfera no vacía más interior es $S_1 = \{w\}$. Los mundos distintos de $w$ más cercanos a $w$
+son $w_1, w_2, w_3$, de modo que la siguiente esfera de mayor tamaño es $S_2 = \{w, w_1,
+w_2, w_3\}$. Los mundos situados más lejos son $w_4$, $w_5$, $w_6$, de modo que la
+esfera más exterior es $S_3 = \{w, w_1, \dots, w_6\}$. El sistema de
+esferas alrededor de $w$ es $O_w = \{S_1, S_2, S_3\}$. El mundo~$w_7$ no
+pertenece a ninguna esfera alrededor de~$w$. Los mundos más cercanos en los que $p$~es verdadero
+son $w_5$ y~$w_6$, por lo que la esfera más pequeña que admite $p$
+es~$S_3$.
+
+Para definir la satisfacción de una fórmula~$!A$ en el mundo~$w$ de un modelo de
+esferas~$\mModel M$, $\mSat{M}{!A}[w]$, ampliamos la definición para las
+!!{formula}s proposicionales con una cláusula para $!B \cif !C$:
+
+\begin{defn}
+  $\mSat{M}{!B \cif !C}[w]$ si y solo si se da una de las condiciones siguientes:
+  \begin{enumerate}
+  \item\ollabel{sphere-vac} Para todo $u \in \bigcup O_w$, $\mSat/{M}{!B}[u]$, o bien
+  \item\ollabel{sphere-nonvac} Para algún $S \in O_w$,
+    \begin{enumerate}
+      \item $\mSat{M}{!B}[u]$ para algún $u \in
+        S$, y
+      \item para todo $v \in S$, o bien
+        $\mSat/{M}{!B}[v]$ o bien $\mSat{M}{!C}[v]$.
+    \end{enumerate}
+  \end{enumerate}
+\end{defn}
+
+De acuerdo con esta definición, $\mSat{M}{!B \cif !C}[w]$ si y solo si el
+antecedente~$!B$ es falso en todos los mundos de las esferas alrededor de~$w$, o bien
+hay una esfera~$S$ que contiene algún mundo en el que $!B$ es verdadero y el condicional material
+$!B \lif !C$ es verdadero en todos los mundos de esa esfera ``que admite
+$!B$''. Obsérvese que en la definición no exigimos que $S$ sea la esfera que admite
+$!B$ \emph{más interior}, en contra de lo que cabría
+esperar de la explicación intuitiva. Pero, si la condición
+de~\olref{sphere-nonvac} se satisface para alguna esfera~$S$, entonces también se
+satisface para todas las esferas que $S$ contiene y que aún admiten $!B$ y,
+por tanto, para la más interior de estas, si existe.
+
+Obsérvese también que la definición de los modelos de esferas no exige que
+\emph{haya} una esfera más interior que admita $!B$. Por ejemplo, puede haber
+una secuencia infinita $S_1 \supsetneq S_2 \supsetneq \dots \supsetneq
+\{w\}$ de esferas que admiten $!B$, cuya intersección sea $\{w\}$, con $!B$
+falsa en~$w$, y tal que toda esfera que admita $!B$ contenga alguna de las
+$S_i$. En ese caso no hay una esfera más interior que admita $!B$: tendría
+que estar contenida en todas las $S_i$ y, por tanto, en $\{w\}$, donde $!B$
+es falsa. Además, $\mSat{M}{!B \cif !C}[w]$ si y solo si $!B \lif !C$ se
+cumple en todas las esferas $S_i$, $S_{i+1}$, \dots, para algún~$i$.
+
+\end{document}

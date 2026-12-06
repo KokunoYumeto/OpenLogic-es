@@ -1,0 +1,70 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: antecedent-strengthening
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{min}{agg}
+
+\olsection{Fortalecimiento del antecedente}
+
+El ``fortalecimiento del antecedente'' se refiere a la
+inferencia $!A \lif !C \Entails (!A \land !B) \lif !C$. Es válida
+para el condicional material, pero no para los contrafácticos. Supongamos
+que es verdadero que, si frotara esta cerilla, se encendería. (Esto
+significa que no hay ningún problema con la cerilla ni con la superficie de la carterita,
+que no romperé la cerilla, etc.) Pero no es verdadero que, si frotara
+esta cerilla en el espacio exterior, se encendería. Por tanto, la siguiente
+inferencia no es válida:
+\begin{quote}
+  Si se frotara la cerilla, se encendería.
+
+  Por tanto, si se frotara la cerilla en el espacio exterior, se encendería.
+\end{quote}
+
+La explicación de los condicionales de Lewis--Stalnaker da cuenta de esto: el mundo más cercano
+en el que froto la cerilla y lo hago en el espacio exterior está mucho
+más alejado del mundo actual que el mundo más cercano en el que
+froto la cerilla. Por eso, aunque es verdadero que la cerilla se enciende en el
+segundo, no se enciende en el primero. Y así debe ser.
+
+\begin{ex}
+  La semántica de esferas invalida la inferencia; es decir, tenemos $p
+  \cif r \Entails/ (p \land q) \cif r$. Considérese el modelo $\mModel{M}
+  = \tuple{W, O, V}$ donde $W = \{w, w_1, w_2\}$, $O_w = \{\{w\}, \{w,
+  w_1\}, \{w, w_1, w_2\}\}$, $V(p) = \{w_1, w_2\}$, $V(q) = \{w_2\}$,
+  y $V(r) = \{w_1\}$. Hay una esfera que admite $p$, $S = \{w,
+  w_1\}$, y $p \lif r$ es verdadera en todos los mundos que contiene, de modo que $\mSat{M}{p
+    \cif r}[w]$. La única esfera que admite $(p \land q)$ es $S' =
+  \{w, w_1, w_2\}$, pero $\mSat/{M}{(p \land q) \lif r}[w_2]$, de modo que
+  $\mSat/{M}{(p \land q) \cif r}[w]$ (véase \olref{fig:antecedent-strengthening}).
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{-10}{3}{30}{5}
+  \begin{scope}
+    \clip plot[smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} -- (4.5,4.5) ;
+    \spherefill{2}
+  \end{scope}
+  \draw[proposition] plot[dashed,smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} ;
+  \proposition{30}{2}{30}{5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{30}{2}{node[world] {$w_1$}}
+  \spherepos{-10}{3}{node[world] {$w_2$}}
+  \spherepos{-10}{4}{node {$q$}}
+  \spherepos{30}{4}{node {$r$}}
+  \draw (1,4.5) node[below] {$p$};
+\end{tikzpicture}
+\caption{Contraejemplo al fortalecimiento del antecedente}
+\ollabel{fig:antecedent-strengthening}
+\end{center}
+\end{figure}
+\end{ex}
+
+\end{document}

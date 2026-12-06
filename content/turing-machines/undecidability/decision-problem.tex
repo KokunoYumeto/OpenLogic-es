@@ -1,0 +1,49 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: unsolvability-decision-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{und}{dec}
+\olsection{El problema de decisión}
+
+Decimos que la lógica de primer orden es \emph{decidible} si y solo si existe
+un método efectivo para determinar si una !!{sentence} dada es válida o no.
+De hecho, no existe tal método: el problema de decidir la
+validez de las oraciones de primer orden es irresoluble.
+
+Para establecer este importante resultado negativo, demostramos que el
+problema de decisión no puede resolverse mediante una máquina de Turing. Es
+decir, mostramos que no existe ninguna máquina de Turing que, siempre que se
+inicie con una cinta que contenga una !!{sentence} de primer orden, acabe por
+detenerse y produzca como salida $1$ o bien~$0$ según la !!{sentence} sea
+válida o no. Por la tesis de Church--Turing, toda función computable es
+computable por Turing. Por tanto, si esta ``función de validez'' fuera
+efectivamente computable de algún modo, sería computable por Turing. Si no es
+computable por Turing, tampoco puede ser efectivamente computable.
+
+Nuestra estrategia para demostrar que el problema de decisión es irresoluble
+consiste en reducir a él el problema de la parada. Esto significa lo siguiente:
+hemos demostrado que la función~$h(e,w)$ que vale~$1$ si la máquina de
+Turing descrita por~$e$ se detiene para la entrada~$w$, y que vale~$0$ en
+caso contrario, no es computable por Turing. Mostraremos que,
+si hubiera una máquina de Turing que decidiera la validez de las oraciones de
+primer orden, también habría una máquina de Turing que computara~$h$. Puesto
+que $h$ no puede ser computada por una máquina de Turing, tampoco puede haber
+una máquina de Turing que decida la validez.
+
+El primer paso de esta estrategia consiste en mostrar que, para cada
+entrada~$w$ y cada máquina de Turing~$M$, podemos describir efectivamente
+!!a{sentence} $!T(M, w)$ que represente el conjunto de instrucciones de~$M$ y
+la entrada~$w$, y !!a{sentence}~$!E(M, w)$ que exprese ``$M$ acaba por
+detenerse'', de modo que:
+\begin{quote}
+  $\Entails !T(M, w) \lif !E(M,w)$ si y solo si $M$ se detiene para la entrada~$w$.
+\end{quote}
+La mayor parte de nuestra demostración consistirá en describir estas oraciones
+$!T(M, w)$ y~$!E(M, w)$ y en verificar que $!T(M, w) \lif !E(M, w)$ es válida
+si y solo si $M$~se detiene para la entrada~$w$.
+
+\end{document}

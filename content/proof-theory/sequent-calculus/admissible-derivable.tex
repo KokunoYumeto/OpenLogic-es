@@ -1,0 +1,265 @@
+% Parte: teoría de la demostración
+% Capítulo: cálculo de secuentes
+% Sección: admisibles-derivables
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{adm}[es]
+
+\olsection{Reglas admisibles y derivables}
+
+Muchos resultados de la teoría de la demostración se refieren---o utilizan---resultados sobre si
+todo lo que puede demostrarse usando una regla específica también puede
+demostrarse sin esa regla. El teorema de eliminación del corte es el ejemplo más
+conocido. Muestra que todo secuente que puede demostrarse
+usando las reglas de un sistema de secuentes con~\Cut{} también puede demostrarse
+sin~\Cut. Como esta clase de propiedad es tan importante, tiene un
+nombre.
+
+\begin{defn}
+Una regla~$R$ es \emph{admisible} en un sistema de secuentes si todo secuente
+que puede demostrarse en ese sistema junto con la regla~$R$ también puede
+demostrarse sin~$R$.
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+La regla $\LeftR{\land}$ adopta formas diferentes en \Log{G1c} y
+\Log{G3c}. En \Log{G1c} hay dos versiones de la regla, una con
+el miembro izquierdo $!A$ de la conjunción principal~$!A \land !B$ en
+la premisa, y otra con el miembro derecho~$!B$:
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+En cambio, \Log{G3c} solo tiene una regla:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Podríamos preguntar ahora: «¿Es la regla de \Log{G3c}
+$\LeftR{\land}_3$ admisible en \Log{G1c}?». Lo es: podemos simular directamente cualquier inferencia que use
+$\LeftR{\land}_3$ usando solo las reglas de~\Log{G1c}. Además de
+$\LeftR{\land}_1$ y $\LeftR{\land}_2$, también necesitaremos la regla estructural
+~$\LeftR{\Contraction}$:
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+Simular una inferencia que usa una regla mediante otras reglas es una manera de
+mostrar que una regla es admisible. Pero no es la única, y algunas
+reglas son admisibles pero no pueden simularse así. Las reglas que sí pueden
+se denominan \emph{derivables}.
+
+\begin{defn}
+Una regla~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+se denomina \emph{derivable} en un sistema si existe una
+!!{proof} esquemática del secuente~$S$ que usa las reglas y los axiomas del sistema
+junto con secuentes iniciales adicionales de las formas de~$S_1$, \dots,~$S_n$.
+\end{defn}
+
+La !!{proof} dada en \olref{ex:land-deriv} muestra que
+$\LeftR{\land}_3$ es una regla derivable en~\Log{G1c}, pues esa !!{proof}
+es una !!{proof} esquemática de la conclusión de $\LeftR{\land}_3$ a partir de
+las premisas de $\LeftR{\land}_3$ como secuentes iniciales usando solo reglas
+de \Log{G1c}. (No usó ninguno de los axiomas de \Log{G1c}.)
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+Las reglas $\LeftR{\land}$ y $\RightR{\lor}$ de~\Log{G3c} son
+derivables en~\Log{G1c}.
+\end{prop}
+
+\begin{proof}
+  La demostración para $\LeftR{\land}$ se da en \olref{ex:land-deriv}. La
+  demostración para $\RightR{\lor}$ se deja como ejercicio.
+\end{proof}
+
+\begin{prob}
+Muestre que la regla $\RightR{\lor}$ de \Log{G3c} es derivable
+en~\Log{G1c}.
+\end{prob}
+
+\begin{prob}
+Supongamos que $\liff$ es un !!{operator} definido: $!A \liff !B$ abrevia
+$(!A \lif !B) \land (!B \lif !A)$. Muestre que las reglas
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$!A \liff !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+son derivables en (a)~\Log{G1c} y (b)~\Log{G3c}.
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+La regla $\RightR{\Weakening}$ de \Log{G1c},
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+es admisible
+en~\Log{G3c}. La idea de la demostración es sencilla: supongamos que hay
+!!a{proof}~$\pi$ de la premisa $\Gamma \Sequent \Delta$ en~\Log{G3c}.
+Renómbrense primero las variables propias de~$\pi$ para que no aparezcan
+en~$!A$. Añádase la !!{formula}~$!A$ al sucedente de cada secuente
+de~$\pi$. Los axiomas siguen siendo axiomas; las inferencias correctas siguen siendo
+inferencias correctas. El secuente final de la nueva !!{proof} es $\Gamma \Sequent
+\Delta, !A$.
+
+Sin embargo, la regla $\RightR{\Weakening}$ no es derivable
+en~\Log{G3c}. Pues supongamos que lo fuera, es decir, supongamos que pudiera encontrarse
+!!a{proof} de $\Gamma \Sequent
+\Delta, !A$ usando solo los axiomas y las reglas de~\Log{G3c}, además quizá
+del secuente inicial adicional~$\Gamma \Sequent \Delta$. Si esta
+!!{proof} fuera, como se exigiría para que $\RightR{\Weakening}$ fuese
+derivable, puramente esquemática, podríamos convertirla en !!a{proof}
+de~$\Sequent !A$ eliminando $\Gamma$ y~$\Delta$. Esto convertiría
+los secuentes iniciales adicionales~$\Gamma \Sequent \Delta$ en el
+secuente vacío~$\quad \Sequent \quad$. Como el secuente vacío no contiene
+!!{formula}s en absoluto, pero todas las reglas de~\Log{G3c} exigen al menos
+una !!{formula} activa en sus premisas, el secuente vacío no puede ser una
+premisa de ninguna inferencia de esta !!{proof} esquemática. Por consiguiente, la
+!!{proof} solo puede ser esquemática si en realidad no usa el secuente adicional
+$\Gamma \Sequent \Delta$ como secuente inicial. En otras
+palabras, sería una derivación esquemática de $\Gamma \Sequent
+\Delta, !A$ usando solo los axiomas y las reglas de~\Log{G3c}, y habríamos
+mostrado que todo secuente de esta forma tiene !!a{proof} en~\Log{G3c}.
+Pero esto es imposible, pues \Log{G3c} es correcto y, por tanto, solo puede !!{prove}
+secuentes verdaderos en toda !!{structure}. Tomando $\Gamma = \Delta
+= \emptyset$ y $!A \ident \lfalse$, \Log{G3c} tendría que !!{prove},
+por ejemplo, el secuente $\quad \Sequent \lfalse$, cosa que no hace.
+\end{ex}
+
+Demos una buena demostración inductiva del resultado de que el debilitamiento es una
+regla admisible en~\Log{G3c}. De hecho, se cumple un resultado ligeramente más fuerte,
+como muestra el argumento intuitivo: al añadir $!A$ al lado derecho
+de cada secuente de~$\pi$, no cambiamos la estructura de la
+!!{proof}; en particular, no aumentamos la altura. Como esto es
+importante, merece su propia definición.
+
+\begin{defn}
+Una regla~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+es \emph{admisible con preservación de la !!{height}} (o
+\emph{!!{hp}-admisible}) en un sistema si, siempre que $\Proves[h_i] S_i$
+para $i = 1$, \dots,~$n$, se tiene $\Proves[m] S$ con $m = \max(h_1, \dots,
+h_n)$.
+\end{defn}
+
+Obsérvese que, para que una regla sea admisible con preservación de la !!{height}, basta
+que, siempre que las premisas~$S_i$ tengan !!{proof}s~$\pi_i$
+de !!{height}~$h_i = \pheight{\pi_i}$, exista !!a{proof}~$\pi$ de
+la conclusión de !!{height}~$\pheight{\pi}$ no mayor que el
+máximo de los~$h_i$. En particular, si solo hay una
+premisa~$S_1$, basta con que $\pheight{\pi} \le \pheight{\pi_1}$.
+En el caso de $\RightR{\Weakening}$ y $\LeftR{\Weakening}$,
+de hecho tenemos $\pheight{\pi} = \pheight{\pi_1}$, pero esto no es
+necesario.
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+Las reglas $\RightR{\Weakening}$ y $\LeftR{\Weakening}$ de \Log{G1c} son
+admisibles con preservación de la !!{height} en~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+  Debemos mostrar que si $\Log{G3c} \Proves \Gamma \Sequent \Delta$
+  con una !!{proof}~$\pi$ de !!{height}~$\pheight{\pi} = n$, entonces hay
+  una \Log{G3c}-!!{proof} $\pi'$ de $\Gamma \Sequent \Delta, !A$ con
+  $\pheight{\pi'} = n$. Renombramos primero las variables propias para que no aparezcan en~$!A$.
+  Lo demostramos por inducción sobre~$n$. Si $n=0$,
+  entonces $\pi$ es simplemente el axioma $\Gamma \Sequent \Delta$ (es decir, algún
+  $!C$ atómico aparece tanto en $\Gamma$ como en~$\Delta$, o bien
+  $\lfalse$ aparece en~$\Gamma$), y también lo es $\Gamma
+  \Sequent \Delta, !A$. Si $n = \pheight{\pi} >0$, la !!{proof}~$\pi$
+  tiene una última inferencia. Distinguimos casos según la regla
+  usada. Damos solo un ejemplo: supongamos que la última inferencia fue
+  $\RightR{\land}$. Entonces $\Delta = \Delta', !B \land !C$ y las
+  subdemostraciones inmediatas $\pi_1$ y~$\pi_2$ de la última inferencia
+  tienen como secuentes finales $\Gamma \Sequent \Delta', !B$ y $\Gamma \Sequent
+  \Delta', !C$, respectivamente. En otras palabras, $\pi$ tiene este aspecto:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  También tenemos que $n =
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$. Por tanto, $\pheight{\pi_1} <
+  n$ y $\pheight{\pi_2} < n$, y se aplica la hipótesis de inducción:
+  existen !!{proof}s $\pi_1'$ y~$\pi_2'$ de $\Gamma \Sequent
+  \Delta', !B, !A$ y $\Gamma \Sequent \Delta', !C, !A$. Usando la
+  regla $\RightR{\land}$, obtenemos !!a{proof}~$\pi'$ de $\Gamma
+  \Sequent \Delta', !B \land !C, !A$:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  Tenemos $\pheight{\pi'} =
+  \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1 = \max(\pheight{\pi_1},
+  \pheight{\pi_2}) + 1 = \pheight{\pi}$.
+\end{proof}
+
+\olref{prop:weak-G3c-adm} es sumamente útil. Introduciremos una
+notación para su aplicación repetida: si $\pi$ es !!a{proof}
+de~$\Gamma \Sequent \Delta$, entonces $\pi[\Pi \Sequent \Lambda]$ es el
+resultado de aplicar la admisibilidad del debilitamiento a la izquierda con todas las
+!!{formula}s de~$\Pi$ y la admisibilidad del debilitamiento a la derecha con
+todas las !!{formula}s de~$\Lambda$. Es !!a{proof} de $\Gamma, \Pi
+\Sequent \Delta, \Lambda$.
+
+\end{document}

@@ -1,0 +1,4 @@
+file	line	kind	before	after	reason
+edition/README.before-instruction-migration.md	44	path	LICENSE.md	edition\\source-package\\LICENSE.md	Exact origin map or verified uniform directory move
+edition/README.before-instruction-migration.md	44	path	LICENSE.md	edition\\source-package\\LICENSE.md	Exact origin map or verified uniform directory move
+edition/README.original.md	0	readme-original-archive	README.md	edition/README.original.md	Exact original SHA256 b5f690bc7c1eaef6fa4ece3bef50bdbd3de2b23ff14f6c8936324f8ef1d0ac50

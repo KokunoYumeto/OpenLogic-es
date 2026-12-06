@@ -1,0 +1,217 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{sat}
+
+\olsection{Satisfacción}
+
+\begin{explain}
+Para definir la relación de satisfacción $\Sat{M}{!A}[s]$ para las
+!!{formula}s de segundo orden, debemos ampliar las definiciones de modo que
+abarquen las !!{variable}s de segundo orden. La noción de !!a{structure} es
+la misma para la lógica de segundo orden que para la lógica de primer orden.
+La única diferencia concierne a las asignaciones de variables~$s$: ahora
+estas deben proporcionar valores no solo a las !!{variable}s de primer orden,
+sino también a las !!{variable}s de segundo orden.
+\end{explain}
+
+\begin{defn}[Asignación de variables]
+Una \emph{asignación de variables}~$s$ para !!a{structure}~$\Struct{M}$ es
+una función que asigna cada
+\begin{enumerate}
+\item !!{variable} de objeto~$\Obj{v_i}$ a un elemento de~$\Domain M$,
+  es decir, $s(\Obj{v_i}) \in \Domain{M}$
+\item variable de relación de $n$ argumentos~$\Obj{V_i^n}$ a una relación
+  de $n$ argumentos sobre~$\Domain{M}$, es decir,
+  $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$;
+\item variable de función de $n$ argumentos~$\Obj{u_i^n}$ a una función
+  de $n$ argumentos de $\Domain{M}$ en $\Domain{M}$, es decir,
+  $s(\Obj{u_i^n})\colon \Domain{M}^n \to \Domain{M}$;
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!!^a{structure} asigna !!a{value} a cada !!{constant} y !!{function}, y una
+asignación de variables de segundo orden asigna objetos y funciones a cada
+variable de objeto y de función. Juntas, permiten asignar un valor a cada
+término.
+\end{explain}
+
+\begin{defn}[\usetoken{S}{value} de un término]
+Si $t$ es un término del lenguaje~$\Lang L$, $\Struct M$ es
+!!a{structure} para~$\Lang L$ y $s$ es una asignación de variables
+para~$\Struct M$, el \emph{!!{value}}~$\Value{t}{M}[s]$ se define como
+para los términos de primer orden, con la siguiente cláusula adicional:
+\begin{quote}
+\indcase{t}{\Atom{u}{t_1, \ldots, t_n}}{
+\[
+\Value{\indfrm}{M}[s] = s(u)(\Value{t_1}{M}[s], \ldots,
+\Value{t_n}{M}[s]).
+\]}
+\end{quote}
+\end{defn}
+
+\begin{defn}[Variante en~$x$]
+Si $s$ es una asignación de variables para !!a{structure}~$\Struct M$,
+entonces toda asignación de variables $s'$ para $\Struct M$ que difiera
+de $s$ a lo sumo en lo que asigna a $x$ se denomina una
+\emph{variante en~$x$} de~$s$. Si $s'$ es una variante en~$x$ de $s$,
+escribimos $\varAssign{s'}{s}{x}$. (Análogamente para las variables de
+segundo orden $X$ o $u$.)
+\end{defn}
+
+\begin{defn}
+  Si $s$ es una asignación de variables para !!a{structure}~$\Struct M$
+  y $m \in \Domain{M}$, entonces la asignación~$\Subst{s}{m}{x}$ es la
+  asignación de variables definida por
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
+    m & \text{si } y \ident x\\
+    s(y) & \text{en otro caso},
+  \end{cases}\]
+  Si $X$ es una !!{variable} de relación de $n$ argumentos y $M \subseteq
+  \Domain{M}^n$, entonces $\Subst{s}{M}{X}$ es la asignación de variables
+  definida por
+  \[\Subst{s}{M}{X}(y) = \begin{cases}
+    M & \text{si } y \ident X\\
+    s(y) & \text{en otro caso}. 
+  \end{cases}\]
+  Si $u$ es una !!{variable} de función de $n$ argumentos y
+  $f\colon \Domain{M}^n \to \Domain{M}$, entonces $\Subst{s}{f}{u}$ es la
+  asignación de variables definida por
+  \[\Subst{s}{f}{u}(y) = \begin{cases}
+    f & \text{si } y \ident u\\
+    s(y) & \text{en otro caso}.
+  \end{cases}\]
+  En cada caso, $y$ puede ser cualquier !!{variable} de primer o de segundo
+  orden.
+\end{defn}
+
+\begin{defn}[Satisfacción]
+Para las !!{formula}s de segundo orden~$!A$, la definición de satisfacción
+es como \olref[fol][syn][sat]{defn:satisfaction}, con las siguientes
+adiciones:
+\begin{enumerate}
+\item \indcase{!A}{\Atom{X^n}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$
+  si y solo si $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
+  s(X^n)$.}
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ si y solo si para todo $M
+  \subseteq \Domain{M}^n$, $\Sat{M}{!B}[\Subst{s}{M}{X}]$.}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ si y solo si existe al
+  menos un $M \subseteq \Domain{M}^n$ tal que
+  $\Sat{M}{!B}[\Subst{s}{M}{X}]$.}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ si y solo si para toda
+  $f\colon \Domain{M}^n \to \Domain{M}$,
+  $\Sat{M}{!B}[\Subst{s}{f}{u}]$.}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[u][!B]}{$\Sat{M}{\indfrm}[s]$ si y solo si existe al
+  menos una $f\colon \Domain{M}^n \to \Domain{M}$ tal que
+  $\Sat{M}{!B}[\Subst{s}{f}{u}]$.}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+  Considérese la !!{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
+    \Atom{Y}{z})]$. No contiene cuantificadores de segundo orden, pero sí
+  contiene las !!{variable}s de segundo orden $X$ y~$Y$ (que aquí se
+  entienden como unarias). La !!{sentence} de primer orden correspondiente
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ afirma que todo lo
+  que pertenece a la interpretación de~$P$ no pertenece a la interpretación
+  de~$R$, y viceversa. En !!a{structure}, la interpretación de
+  !!a{predicate}~$P$ viene dada por la interpretación~$\Assign{P}{M}$. Pero,
+  para las !!{variable}s de segundo orden como $X$ y~$Y$, la interpretación
+  no la proporciona la propia !!{structure}, sino una asignación de
+  variables.
+  Como la !!{formula} de segundo orden no es !!a{sentence} (incluye las
+  !!{variable}s libres $X$ y~$Y$), solo se satisface con respecto a
+  !!a{structure}~$\Struct{M}$ junto con una asignación de
+  variables~$s$.
+
+  $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$
+  cuando los !!{element}s de~$s(X)$ no son !!{element}s de~$s(Y)$, y
+  viceversa, es decir, si y solo si $s(Y) = \Domain{M} \setminus s(X)$.
+  Por ejemplo, tómese $\Domain{M} = \{1, 2, 3\}$. Como no intervienen
+  !!{predicate}s, !!{function}s ni !!{constant}s, lo único pertinente es el
+  dominio de~$\Struct{M}$. Ahora bien, para $s_1(X) = \{1, 2\}$ y
+  $s_1(Y) = \{3\}$, tenemos $\Sat{M}{\lforall[z][(\Atom{X}{z}
+      \liff \lnot \Atom{Y}{z})]}[s_1]$.
+
+  En cambio, si tenemos $s_2(X) = \{1, 2\}$ y $s_2(Y) = \{2, 3\}$,
+  $\Sat/{M}{\lforall[z][(\Atom{X}{z} \liff \lnot
+      \Atom{Y}{z})]}[s_2]$. Esto se debe a que 
+  $\Sat{M}{\Atom{X}{z}}[\Subst{s_2}{2}{z}]$ (pues $2 \in \Subst{s_2}{2}{z}(X)$), pero
+  $\Sat/{M}{\lnot \Atom{Y}{z}}[\Subst{s_2}{2}{z}]$ (pues también $2 \in
+  \Subst{s_2}{2}{z}(Y)$).
+\end{ex}
+
+\begin{ex}
+  $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ si existe
+  un $N \subseteq \Domain{M}$ tal que
+  $\Sat{M}{(\lexists[y][\Atom{Y}{y}] \land \lforall[z][(\Atom{X}{z}
+  \liff \lnot \Atom{Y}{z})])}[\Subst{s}{N}{Y}]$. Y este es el caso para
+  cualquier $N \neq \emptyset$ (de modo que
+  $\Sat{M}{\lexists[y][\Atom{Y}{y}]}[\Subst{s}{N}{Y}]$) y, como en el
+  ejemplo anterior, $N = \Domain{M} \setminus s(X)$. En otras palabras,
+  $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ si y solo
+  si $\Domain{M} \setminus s(X)$ no es vacío, es decir, $s(X) \neq
+  \Domain{M}$. Así, la !!{formula} se satisface, por ejemplo, si $\Domain{M}
+  = \{1, 2, 3\}$ y $s(X) = \{1, 2\}$, pero no si $s(X) = \{1, 2, 3\}
+  = \Domain{M}$.
+
+  Como la !!{formula} no se satisface cuando $s(X) = \Domain{M}$, la
+  !!{sentence}
+  \[
+  \lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+      \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
+  \]
+  nunca se satisface: para cualquier !!{structure}~$\Struct{M}$, la
+  asignación~$s(X) = \Domain{M}$ hará falsa la !!{sentence}. Por otra parte,
+  la oración
+  \[
+  \lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+      \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
+  \]
+  se satisface con respecto a cualquier asignación~$s$, pues siempre podemos
+  encontrar $M \subseteq \Domain{M}$ pero $M \neq \Domain{M}$ (por ejemplo,
+  $M = \emptyset$).
+\end{ex}
+
+\begin{ex}
+  La !!{sentence} de segundo orden~$\lforall[X][\lforall[y][X(y)]]$ afirma
+  que toda relación unaria, es decir, toda propiedad, se cumple de
+  todo objeto. Está claro que esto nunca es verdadero, pues en cada
+  $\Struct{M}$, para una asignación de variables~$s$ con
+  $s(X) = \emptyset$ y $s(y) = a \in \Domain{M}$, tenemos
+  $\Sat/{M}{X(y)}[s]$. Esto significa que $!A \lif
+  \lforall[X][\lforall[y][X(y)]]$ es equivalente en la lógica de segundo
+  orden a $\lnot !A$; es decir: $\Sat{M}{!A \lif
+  \lforall[X][\lforall[y][X(y)]]}$ si y solo si $\Sat{M}{\lnot !A}$. En
+  otras palabras, en la lógica de segundo orden podemos definir $\lnot$
+  usando $\lforall$ y~$\lif$.
+\end{ex}
+
+\begin{prob}
+  Demuestre que en la lógica de segundo orden $\lforall$ y~$\lif$ pueden
+  definir las demás conectivas:
+  \begin{enumerate}
+    \item Demuestre que en la lógica de segundo orden $!A \land !B$ es
+    equivalente a $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
+    \lforall[x][X(x)])]$.
+    \item Encuentre una fórmula de segundo orden que use solo $\lforall$ y
+    $\lif$ y sea equivalente a $!A \lor !B$.
+  \end{enumerate}
+\end{prob}
+
+\end{document}

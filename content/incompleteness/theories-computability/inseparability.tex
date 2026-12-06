@@ -1,0 +1,50 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: inseparability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{ins}
+
+\olsection{Las oraciones demostrables y refutables en $\Th{Q}$ son
+  computablemente inseparables}
+
+
+Sea $\Th{\bar Q}$ el conjunto de oraciones cuyas {\em negaciones} son
+demostrables en $\Th{Q}$, es decir, $\Th{\bar Q} = \Setabs{!A}{\Th{Q} \Proves
+  \lnot !A}$. Aquí la barra designa las oraciones refutables; puede haber oraciones que no pertenezcan a ninguno de los dos conjuntos. Estos son disjuntos por la consistencia de $\Th{Q}$. Recuérdese que se dice que los conjuntos disjuntos $A$ y $B$ son
+computablemente inseparables si no existe ningún conjunto computable $C$ tal
+que $A \subseteq C$ y $B \subseteq \Complement{C}$.
+
+\begin{lem}
+$\Th{Q}$ y $\Th{\bar Q}$ son computablemente inseparables.
+\end{lem}
+
+\begin{proof}
+Supongamos que $C$ es un conjunto computable tal que $\Th{Q} \subseteq C$ y
+$\Th{\bar Q} \subseteq \Complement{C}$. Sea $R(x,y)$ la relación
+\begin{quote}
+$x$ codifica una fórmula $!D(u)$ cuya única variable libre posible es $u$, y $!D(\num y)$ pertenece a $C$.
+\end{quote}
+La relación $R$ es computable: la comprobación sintáctica y la sustitución de numerales son computables, y la pertenencia a $C$ es decidible. Mostraremos que $R(x,y)$ es universal, lo que produce
+una contradicción.
+
+Supongamos que $S(y)$ es computable y está representada por $!D_S(u)$ en
+$\Th{Q}$. Entonces
+\begin{eqnarray*}
+S(n) & \lif & \Th{Q} \Proves !D_S(n) \\
+& \lif & !D_S(n) \in C
+\end{eqnarray*}
+y
+\begin{eqnarray*}
+\lnot S(n) & \lif & \Th{Q} \Proves \lnot !D_S(n) \\
+& \lif & !D_S(n) \in \Th{\bar Q} \\
+& \lif & !D_S(n) \not\in C
+\end{eqnarray*}
+Por tanto, $S(y)$ es equivalente a $R(\Gn{!D_S(u)},y)$. Este índice es fijo, de modo que $R$ sería una relación computable universal, contradiciendo el lema anterior.
+\end{proof}
+
+\end{document}

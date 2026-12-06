@@ -1,0 +1,89 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: modal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{byd}{mod}
+
+\olsection{Lógicas modales}
+
+Considere el siguiente ejemplo de oración condicional:
+\begin{quote}
+  Si Jeremy está solo en esa habitación, entonces está borracho y desnudo y
+  baila sobre las sillas.
+\end{quote}
+Este es un ejemplo de una afirmación condicional que puede ser materialmente
+verdadera y, sin embargo, engañosa, pues parece sugerir que existe entre el
+antecedente y el consecuente un vínculo más fuerte que el mero hecho de que
+el antecedente sea falso o el consecuente verdadero. Es decir, la redacción
+sugiere que la afirmación no solo es verdadera en este mundo particular
+(donde puede ser trivialmente verdadera porque Jeremy no está solo en la
+habitación), sino que, además, el consecuente \emph{habría sido} verdadero
+\emph{si} el antecedente hubiera sido verdadero. En otras palabras, puede
+entenderse que la afirmación significa que es verdadera no solo en este
+mundo, sino en cualquier mundo «posible»; o que es
+\emph{necesariamente} verdadera, en vez de ser tan solo verdadera en este
+mundo particular.
+
+La lógica modal fue concebida para dar sentido a este tipo de necesidad. La
+lógica proposicional modal se obtiene de la lógica proposicional ordinaria
+añadiendo un operador de caja; es decir, si $!A$ es !!a{formula}, entonces
+$\Box !A$ también lo es. Intuitivamente, $\Box !A$ afirma que $!A$ es
+\emph{necesariamente} verdadera, o verdadera en cualquier mundo posible.
+$\Diamond !A$ suele tomarse como abreviatura de $\lnot \Box \lnot !A$ y
+puede leerse como la afirmación de que $!A$ es \emph{posiblemente}
+verdadera. Por supuesto, la modalidad también puede añadirse a la lógica de
+predicados.
+
+Las !!{structure}s de Kripke pueden utilizarse para proporcionar una
+semántica de la lógica modal; de hecho, Kripke concibió esta semántica
+pensando en la lógica modal. En vez de restringirnos a órdenes parciales, en
+general tenemos un conjunto de «mundos posibles», $P$, y una relación
+binaria de «accesibilidad» $\Atom{R}{x,y}$ entre mundos. Intuitivamente,
+$\Atom{R}{p,q}$ afirma que el mundo~$q$ es compatible con~$p$; es decir, si
+estamos «en» el mundo~$p$, debemos contemplar la posibilidad de que el mundo
+hubiera sido como~$q$. La valuación de las variables proposicionales se elige independientemente en cada mundo; aquí no se exige la monotonía de la sección anterior. La fórmula $\Box !A$ es verdadera en $p$ si y solo si $!A$ es verdadera en todos los mundos $q$ accesibles desde $p$.
+
+La lógica modal se denomina a veces lógica «intensional», por oposición a
+una lógica «extensional». La semántica pretendida de una lógica extensional,
+como la lógica clásica, solo hace referencia a un único mundo, el «real»,
+mientras que la semántica de una lógica «intensional» depende de una
+ontología más elaborada. Además de modelar la necesidad, podemos usar
+la modalidad para modelar otras construcciones lingüísticas, reinterpretando
+$\Box$ y $\Diamond$ según la aplicación. Por ejemplo:
+\begin{enumerate}
+\item En lógica de la demostrabilidad, $\Box !A$ se lee «$!A$ es
+  demostrable» y $\Diamond !A$ se lee «$!A$ es consistente con la teoría de base».
+\item En lógica epistémica, podríamos leer $\Box !A$ como «sé que
+  $!A$» o «creo que $!A$».
+\item En lógica temporal, podemos leer $\Box !A$ como «$!A$ es siempre
+  verdadera» y $\Diamond !A$ como «$!A$ es verdadera algunas veces».
+\end{enumerate}
+
+Querríamos ampliar la lógica con reglas y axiomas que traten la modalidad.
+Por ejemplo, el sistema $\Log{S4}$ consta de los axiomas y reglas ordinarios
+de la lógica proposicional junto con los siguientes axiomas:
+\begin{align*}
+& \Box (!A \lif !B) \lif (\Box !A \lif \Box !B)\\
+& \Box !A \lif !A \\
+& \Box !A \lif \Box \Box !A
+\intertext{así como de una regla: «si $!A$ es un teorema derivado sin supuestos, se puede concluir $\Box !A$».
+  $\Log{S5}$ añade el siguiente axioma:}
+& \Diamond !A \lif \Box \Diamond !A
+\end{align*}
+Distintas variantes de estos axiomas pueden ser adecuadas para distintas
+aplicaciones; por ejemplo, suele considerarse que S5 caracteriza la noción de
+necesidad lógica. Lo interesante es que, por lo general, podemos hallar una
+semántica respecto de la cual el sistema de !!{derivation} sea correcto y
+completo restringiendo de manera natural la relación de accesibilidad en las
+!!{structure}s de Kripke. Por ejemplo, $\Log{S4}$ corresponde a la clase de
+!!{structure}s de Kripke en las que la relación de accesibilidad es reflexiva
+y transitiva. $\Log{S5}$ corresponde a la clase de !!{structure}s de Kripke
+en las que la relación de accesibilidad es {\em universal}, es decir, todo
+mundo es accesible desde cualquier otro; por tanto, $\Box !A$ se cumple si y
+solo si $!A$ se cumple en todos los mundos.
+
+\end{document}

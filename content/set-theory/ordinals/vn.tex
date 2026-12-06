@@ -1,0 +1,65 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{vn}	
+\olsection[Construcción de von Neumann]{Construcción de los ordinales de von Neumann}
+
+\olref[sth][ordinals][iso]{thm:woalwayscomparable} sugiere una idea.
+Podríamos introducir ciertos objetos, llamados \emph{tipos de orden},
+que representen los buenos órdenes. Si escribimos $\ordtype{A, <}$ para
+el tipo de orden del buen orden $\tuple{A, <}$, esperaríamos garantizar
+los dos principios siguientes:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot} & 
+	\text{ si y solo si } \ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} < \ordtype{B, \lessdot}&
+	\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ para algún }b \in B
+\end{align*}
+Además, podríamos aspirar a introducir los tipos de orden \emph{como
+ciertos conjuntos}, del mismo modo que podemos introducir los números
+naturales como ciertos conjuntos. 
+
+La forma más común de hacerlo---y el enfoque que seguiremos---consiste
+en definir estos tipos de orden mediante ciertos conjuntos bien
+ordenados \emph{canónicos}. Von Neumann fue el primero en introducir
+estos conjuntos canónicos:
+
+\begin{defn}
+El conjunto $A$ es \emph{transitivo} {si y solo si} $(\forall x \in A)x
+\subseteq A$. Entonces $A$ es un \emph{ordinal} {si y solo si} $A$ es
+transitivo y está bien ordenado por $\in$.
+\end{defn}
+\noindent
+En lo que sigue, usaremos letras griegas para los ordinales. De la
+definición se desprende inmediatamente que, si $\alpha$ es un ordinal,
+entonces $\tuple{\alpha, \in_\alpha}$ es un buen orden, donde $\in_\alpha =
+\Setabs{\tuple{x, y} \in \alpha^2}{x \in y}$. Así, abusando un poco de la
+notación, podemos decir simplemente que $\alpha$ \emph{mismo} es un buen
+orden. 
+
+Estos son nuestros primeros ordinales:
+\[
+	\emptyset, \{\emptyset\}, 
+	\{\emptyset, \{\emptyset\}\}, 
+	\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}, \ldots
+\]
+Se observará que estos son los primeros ordinales que encontramos en
+nuestro axioma de infinito, es decir, en la definición de $\omega$ de
+von Neumann (véase \olref[sth][z][infinity-again]{sec}). No es una
+coincidencia. La definición de los ordinales de von Neumann trata los
+números naturales como ordinales, pero permite también ordinales
+transfinitos. 
+
+Como siempre, ahora podemos preguntar: ¿\emph{son} estos los ordinales?
+¿O acaso von Neumann se limitó a darnos unos conjuntos que podemos
+\emph{tratar} como los ordinales? Los tipos de discusión que podríamos
+mantener acerca de esta pregunta son semejantes a los que tuvimos en
+\olref[sfr][rel][ref]{sec},
+\olref[sfr][arith][ref]{sec},
+\olref[sfr][infinite][dedekindsproof]{sec} y
+\olref[sth][z][nat]{sec}, por lo que no insistiremos en el asunto.
+En lo que sigue, sencillamente usaremos ``los ordinales'' para hablar
+de ``los ordinales de von Neumann''. 
+
+\end{document}

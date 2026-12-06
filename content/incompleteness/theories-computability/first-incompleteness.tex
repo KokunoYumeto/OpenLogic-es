@@ -1,0 +1,45 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: first-incompleteness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{inc}
+
+\olsection{$\Th{Q}$ no tiene extensiones completas, consistentes y
+  !!{axiomatizable}s}
+
+\begin{thm}
+\ollabel{thm:first-incompleteness}
+No existe ninguna extensión completa, consistente y !!{axiomatizable} de
+$\Th{Q}$.
+\end{thm}
+
+\begin{proof}
+Ya sabemos que no existe ninguna extensión consistente y decidible de
+$\Th{Q}$. Pero, si $\Th{T}$ es completa y !!{axiomatizable}, entonces es
+decidible.
+\end{proof}
+
+\begin{explain}
+Este teorema no está tan lejos de la formulación original de 1931 del primer
+teorema de incompletitud de G\"odel. Aparte de la terminología más moderna, las
+diferencias principales son estas: G\"odel utiliza ``$\omega$-consistente'' en
+lugar de ``consistente''; y no podía decir ``!!{axiomatizable}'' con plena
+generalidad, pues todavía no existía la noción formal de computabilidad. (Los
+modelos formales de computabilidad se desarrollaron durante la década
+siguiente, también con la participación de G\"odel, y en gran medida para poder
+caracterizar las clases de teorías susceptibles al fenómeno de G\"odel).
+
+El teorema dice que no puede tenerse todo, a saber, completitud, consistencia y
+!!{axiomatizability}. Sin embargo, si se renuncia a cualquiera de estas, pueden
+tenerse las otras dos: $\Th{Q}$ es consistente y está axiomatizada
+computablemente, pero no es completa; la teoría inconsistente es completa y
+está axiomatizada computablemente (por ejemplo, por $\{ \eq/[0][0] \}$), pero
+no es consistente; y el conjunto de oraciones verdaderas de la aritmética es
+completo y consistente, pero no está axiomatizado computablemente.
+\end{explain}
+\end{document}

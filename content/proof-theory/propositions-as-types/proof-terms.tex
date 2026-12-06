@@ -1,0 +1,132 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proof-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{ter}
+
+\olsection{Términos de demostración}
+
+En \Log{N1i} etiquetamos los supuestos con variables (por ejemplo, $!A^x$)
+como etiquetas de descarga. En \Log{N2i}, cada secuente $\Gamma \Sequent !A$
+tiene en el contexto izquierdo~$\Gamma$ una lista de pares
+variable--!!{formula}. Así, en \Log{N2i}, cada secuente de !!a{proof} lleva
+no solo la información de lo que la !!{proof} ha demostrado hasta ese punto (es
+decir, $!A$), sino también qué supuestos están abiertos en cada punto (es
+decir, $\Gamma$). ¿Qué ocurriría si se incluyera además en cada secuente la
+información de \emph{cómo} se demostró $!A$? Para ello puede definirse un
+sistema \emph{etiquetado con términos}, \Log{tN2i}, cuyos secuentes tienen la
+forma $\Gamma \Sequent N : !A$. $\Gamma$~y $!A$ son como antes: un conjunto de
+pares de la forma $x: !B$ y la !!{formula} que la subdemostración terminada en el
+secuente ha mostrado que se sigue de los supuestos de~$\Gamma$. $N$~será un
+determinado término que codifica la !!{proof} terminada en el secuente.
+
+Los términos asignados a cada secuente se construyen a partir de las variables
+$x$, $y$, \dots, mediante símbolos de función que codifican las inferencias
+realizadas hasta ese momento. Se necesita un símbolo de función distinto para
+cada regla de inferencia. Los símbolos de función correspondientes a reglas de
+!!{introduction} se denominan ``constructores'', y los correspondientes a
+reglas de !!{elimination}, ``destructores''. Cada símbolo de función recibe
+tantos argumentos como premisas tiene la regla. Por ejemplo, los símbolos de
+función para \Intro{\land} y \Elim{\land}[1] podrían ser $c^\land$ (binario) y
+$d^\land_1$ (unario). En \Log{tN2i}, estas reglas se convierten entonces en
+\[
+\Axiom$\Gamma_1 \fCenter N: !A$
+\Axiom$\Gamma_2 \fCenter M: !B$
+\RightLabel{\Intro{\land}}
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N: !A \land !B$
+\RightLabel{\Elim{\land}[1]}
+\UnaryInf$\Gamma \fCenter d^\land_1(N) : !A$
+\DisplayProof
+\]
+Si una regla de inferencia descarga un supuesto, es decir, si tiene una
+premisa cuyo contexto contiene una !!{formula} etiquetada~$x:!A$ que no figura
+en el contexto de la conclusión, esto también debe indicarse en el término de
+demostración. Los símbolos de función asociados a tales reglas \emph{ligan}
+las variables correspondientes. Por ejemplo, la regla \Intro{\lif} pasa de la
+premisa $x:!A, \Gamma \Sequent !B$ a $\Gamma \Sequent !A \lif !B$. El
+constructor $c^{\lif}$ recibe un argumento, pero también debe indicar que la
+variable $x$ queda ligada. Esta es la manera en que el término de demostración
+expresa que se ha descargado el supuesto con etiqueta~$x$. Por ejemplo, si el
+término de demostración de la premisa es~$N$, podría escribirse
+$c^{\lif}([x]N)$ como término de demostración de la conclusión y la regla como
+\[
+\Axiom$x:!A, \Gamma \fCenter N: !B$
+\RightLabel{\Intro{\lif}}
+\UnaryInf$\Gamma \fCenter c^{\lif}([x]N) : !A \lif !B$
+\DisplayProof
+\]
+
+Para poder reconstruir por completo !!a{proof}, se necesita cierta información
+adicional. Si las !!{formula}s de las premisas de una regla no determinan por
+completo cuál es la !!{formula} de la conclusión, esa información debe
+añadirse al término. Este es el caso de \Intro{\lif}, por lo que se escribe
+$c^{\lif}([x:!A]N)$. También ocurre en \Intro{\lor} y~\FalseInt, de modo que se
+usan símbolos de función que incorporan esa información; por ejemplo,
+\[
+\Axiom$\Gamma \fCenter N:!A$
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N:\lfalse$
+\RightLabel{\FalseInt}
+\UnaryInf$\Gamma \fCenter d^\lfalse_{!A}(N):!A$
+\DisplayProof
+\]
+
+Con estas ideas puede construirse un sistema de deducción natural con secuentes en el que cada secuente tiene la forma $\Gamma
+\Sequent N : !A$,
+donde $N$~es un \emph{término de demostración}.
+
+Existe una estrecha conexión entre estos términos de demostración y los
+términos del denominado \emph{cálculo lambda tipado}. Para respetar esta
+conexión se emplearán los símbolos utilizados en la literatura sobre el
+cálculo lambda, en lugar de los símbolos genéricos de constructores y
+destructores anteriores. Por ejemplo, en vez de $c^{\lif}([x:!A]N)$ se escribe
+$\lambd[\typeof{x}{!A}][N]$; en vez de $d^{\lif}(N,M)$, $(NM)$; $\pair{N}{M}$
+en vez de $c^\land(N,M)$; y $\proj{i}{N}$ en vez de~$d^\land_i(N)$.
+
+\begin{defn}
+  Los términos de demostración se generan inductivamente mediante las reglas
+  siguientes:
+  \begin{enumerate}
+  \item Toda variable $x$ es un término de demostración (axiomas).
+  \item Si $x$ es una variable, $!A$ es !!a{formula} y $N$ es un término de
+    demostración, entonces $\lambd[\typeof{x}{!A}][N]$ también es un término de
+    demostración~(\Intro\lif).
+  \item Si $N$ y $M$ son términos de demostración, entonces $(NM)$ también es
+    un término de demostración~(\Elim\lif).
+  \item Si $N$ y $M$ son términos de demostración, entonces $\pair{N}{M}$ es
+    un término de demostración~(\Intro\land).
+  \item Si $N$ es un término de demostración, entonces $\proj{i}{N}$ también
+    lo es, donde $i$ es $1$ o~$2$~(\Elim\land[i]).
+  \item Si $N$ es un término de demostración y $!A$ es una fórmula, entonces
+    $\inj[!A]{i}{N}$ es un término de demostración, donde $i$ es $1$
+    o~$2$~(\Intro\lor[i]).
+  \item Si $M$, $N_1$, $N_2$ son términos de demostración y $x_1$, $x_2$ son
+    variables, entonces $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ es un término de
+    demostración~(\Elim\lor).
+  \item Si $N$ es un término de demostración y $!A$ es !!a{formula}, entonces
+    $\abort{!A}{N}$ es término de demostración~(\FalseInt).
+  \end{enumerate}
+\end{defn}
+
+No todo término de demostración es el término de demostración de !!a{proof}.
+Por ejemplo, un término $\pair{N}{M}$ codifica una demostración que termina en
+una inferencia~\Intro{\land}, de modo que su !!{formula} final es una
+conjunción~$!A \land !B$. Esta no puede ser la premisa mayor de una
+regla~\Elim{\lif}; por tanto, $(\pair{N}{M}P)$ no puede ser el término de demostración
+de una demostración correcta. Solo los términos de demostración que siguen las
+reglas de \Log{tN2ip} son términos de demostración \emph{correctos}. Estas
+reglas se presentan en \olref{tab:tN2ip}.
+
+\subfile{rules-tN2}
+
+\end{document}

@@ -1,0 +1,65 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: normal-modal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{nor}
+
+\olsection{Lógicas modales normales}
+
+Una lógica modal puede concebirse como cualquier conjunto de !!{formula}s
+que se comporte de manera suficientemente adecuada. Hay algunas lógicas
+modales de particular interés, tanto porque poseen interpretaciones y
+aplicaciones interesantes como, principalmente, porque se comprenden bien
+desde el punto de vista teórico. Son las llamadas lógicas modales normales.
+
+\begin{defn}\ollabel{defn:modal-logic}
+Una \emph{lógica modal}~$\Log L$ es un conjunto de !!{formula}s del lenguaje
+modal básico que
+\begin{enumerate}
+\item contiene todas las tautologías proposicionales,
+\item está cerrado bajo sustitución uniforme, y
+\item está cerrado bajo modus ponens; es decir, siempre que $!A$ y $(!A \lif
+  !B) \in \Log L$, también $!B \in \Log L$.
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+Algunos conjuntos de !!{formula}s, ciertamente no muy interesantes, que
+satisfacen esta definición y, por tanto, cuentan como lógicas modales son:
+\begin{enumerate}
+\item el conjunto de todas las instancias tautológicas
+\item el conjunto de todas las !!{formula}s (la lógica modal inconsistente)
+\end{enumerate}
+\end{ex}
+
+\begin{defn}\label{defn:normal-modal-logic}
+Una lógica modal~$\Log L$ es \emph{normal} si y solo si
+\begin{enumerate}
+\item contiene ambas fórmulas
+\begin{align}
+\tag{K} \Box(p \lif q) & \lif (\Box p \lif \Box q) \\
+\tag{Dual} \Diamond p & \liff \lnot \Box \lnot p
+\end{align}
+\item y está cerrada bajo necesitación; es decir, siempre que $!A \in
+  \Log L$, también $\Box !A \in \Log L$.
+\end{enumerate}
+\end{defn}
+
+Encontraremos dos maneras principales de definir lógicas modales. Una es
+desde el punto de vista de la teoría de la demostración, como el conjunto de
+!!{formula}s que pueden derivarse en determinados sistemas de !!{derivation}.
+La otra es desde el punto de vista de la teoría de modelos, como conjuntos de
+!!{formula}s que son válidas en determinadas clases de modelos. Esto refleja
+la situación de la lógica proposicional ordinaria (o, del mismo modo, de la
+lógica de primer orden). También aquí podemos distinguir un conjunto de
+!!{formula}s de dos maneras diferentes; por ejemplo, como el conjunto de
+tautologías verdaderas en todas las asignaciones de valores de verdad y como
+el conjunto de todas las !!{formula}s !!{derivable}s en algún
+sistema de !!{derivation}. Para las lógicas modales normales, esta doble manera de
+especificar lógicas modales es posible mediante modelos relacionales y
+sistemas de demostración axiomáticos (de tipo Hilbert).
+\end{document}

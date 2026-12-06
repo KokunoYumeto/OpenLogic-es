@@ -1,0 +1,44 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{abb}
+\olsection{Sintaxis abreviada}
+
+Los términos definidos en \olref[trm]{defn:term} son a veces engorrosos de
+escribir, por lo que resulta útil introducir una sintaxis más concisa. Por
+supuesto, debemos asegurarnos de que los términos de la notación concisa
+también tengan lectura única. Una versión muy utilizada, cuyos elementos se
+denominan \emph{términos abreviados}, es la siguiente.
+
+\begin{enumerate}
+\item Cuando se omiten los paréntesis, la aplicación se efectúa de izquierda
+  a derecha. Por ejemplo, si $M$, $N$, $P$ y~$Q$ son términos, entonces
+  $MNPQ$ abrevia $(((MN)P)Q)$.
+\item Asimismo, cuando se omiten los paréntesis, se da a la abstracción
+  lambda el alcance más amplio posible. Por ejemplo, $\lambd[x][MNP]$ se
+  lee como $(\lambd[x][MNP])$.
+\item Puede usarse una lambda para abstraer varias variables. Por
+  ejemplo, $\lambd[xyz][M]$ es una abreviatura de
+  $\lambd[x][\lambd[y][\lambd[z][M]]]$.
+\end{enumerate}
+
+Por ejemplo,
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+abrevia
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+Desarrolle el término abreviado $\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$.
+\end{prob}
+
+\end{document}

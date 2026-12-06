@@ -1,0 +1,49 @@
+% Part: first-order-logic
+% Chapter: semantics
+% Section: intro-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{its}
+
+\olsection{Introducción}
+
+Dar significado a las expresiones es el ámbito de la semántica. El concepto
+central de la semántica es el de satisfacción en !!a{structure}.
+!!^a{structure} da significado a los componentes básicos del lenguaje:
+!!a{domain} es un conjunto no vacío de objetos. Los cuantificadores se
+interpretan de modo que recorren este dominio, a los
+!!{constant}s se les asignan elementos del dominio, a los !!{function}s se
+les asignan funciones de la potencia cartesiana correspondiente del !!{domain} en el propio dominio y a los !!{predicate}s se
+les asignan relaciones sobre el !!{domain}. El !!{domain}, junto con las
+asignaciones al vocabulario básico, constituye !!a{structure}. Las
+!!{variable}s pueden aparecer en las !!{formula}s y, para dar una semántica,
+también debemos asignarles !!{element}s del !!{domain}: esta es una
+asignación de variables. Por último, la relación de satisfacción reúne estos
+componentes. !!^a{formula} puede satisfacerse en
+!!a{structure}~$\Struct{M}$ con respecto a una asignación de variables~$s$,
+lo cual se escribe $\Sat{M}{!A}[s]$. Esta relación también se define por
+inducción sobre la estructura de~$!A$, utilizando las tablas de verdad de
+las conectivas lógicas para definir, por ejemplo, la satisfacción de
+$(!A \land !B)$ en función de la satisfacción (o no) de $!A$ y~$!B$. Se
+demuestra entonces que la asignación de !!{variable}s es irrelevante si la
+!!{formula}~$!A$ es !!a{sentence}, es decir, si no tiene variables libres, de
+modo que podemos hablar simplemente de !!{sentence}s que se satisfacen (o
+no) en !!{structure}s.
+
+A partir de la relación de satisfacción $\Sat{M}{!A}$ para !!{sentence}s,
+podemos definir las nociones semánticas básicas de validez, consecuencia lógica y
+satisfacibilidad. !!^a{sentence} es válida, $\Entails !A$, si toda
+!!{structure} la satisface. Es consecuencia lógica de un conjunto de
+!!{sentence}s, $\Gamma \Entails !A$, si toda !!{structure} que satisface
+todas las !!{sentence}s de~$\Gamma$ también satisface~$!A$. Y un conjunto de
+!!{sentence}s es satisfacible si alguna !!{structure} satisface a la vez
+todas las !!{sentence}s que contiene. Como las !!{formula}s se definen
+inductivamente y la satisfacción se define, a su vez, por inducción sobre la
+estructura de las !!{formula}s, podemos utilizar la inducción para demostrar
+propiedades de nuestra semántica y relacionar las nociones semánticas
+definidas.
+
+\end{document}

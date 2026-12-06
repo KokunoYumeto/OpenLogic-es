@@ -1,0 +1,352 @@
+% Parte: teoría de la demostración
+% Capítulo: normalización
+% Sección: traducciones
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nor}{tr}[es]
+
+\olsection{Traducción entre \Log{N2i}-\usetoken{P}{proof} normales y \Log{G2i}}
+
+Las !!{proof}s de \Log{N2i} pueden traducirse a !!{proof}s de \Log{G2i}
+y viceversa. En primer lugar, el resultado de traducir !!{proof}s de
+\Log{G2i} sin corte da lugar a \Log{N2i}-!!{proof}s normales.
+
+Para enunciar el resultado necesitamos algo de terminología que nos permita relacionar
+más fácilmente los antecedentes de secuentes de~\Log{N2i} y de~\Log{G2i}: un
+conjunto~$\Gamma'$ de !!{formula}s etiquetadas \emph{corresponde al}
+multiconjunto~$\Gamma$ de !!{formula}s no etiquetadas si, para cada
+!!{formula}~$!A$, el número de !!{element}s de~$\Gamma'$ de la forma
+$x : !A$ es menor o igual que la multiplicidad de~$!A$
+en~$\Gamma$.
+
+\begin{cor}
+Si $\Log{G2i} \Proves \Gamma \Sequent \Delta$, entonces existe una
+!!{proof} normal~$\delta$ de \Log{N2i} de $\Gamma' \Sequent !C$, donde el
+conjunto~$\Gamma'$ de !!{formula}s etiquetadas corresponde al
+multiconjunto~$\Gamma$, es decir, para cada !!{formula}~$!A$, el número de
+!!{element}s de~$\Gamma'$ de la forma $x : !A$ es menor o igual
+que la multiplicidad de~$!A$ (es decir, el número de copias de~$!A$)
+en~$\Gamma$. Aquí $!C \ident \lfalse$ si $\Delta$ está vacío,
+y $\Delta=\{!C\}$ en caso contrario.
+\end{cor}
+
+\begin{proof}
+Por inspección de la demostración de \olref[nat][tgi]{prop:G2i-to-N2i}: añadimos
+reglas de !!{introduction} al final de las !!{proof}s, y
+las reglas de !!{elimination} tienen sus premisas mayores en ramas que
+parten de axiomas. Las eliminaciones de disyunción y del existencial
+pueden quedar al final de una demostración, pero sus conclusiones no
+se usan después como premisas mayores de eliminaciones. Por tanto, no
+se forman segmentos de corte.
+\end{proof}
+
+La traducción de la regla \Cut{} dada en
+\olref[nat][tgi]{prop:G2i-to-N2i}, sin embargo, puede introducir cortes en la
+\Log{N2i}-!!{proof}~$\delta$. Si una !!{proof} de $\Log{G2i}+\Cut$ termina en~\Cut{}
+con subdemostraciones inmediatas $\pi_1$ y $\pi_2$ de $\Gamma_1
+\Sequent !A$ y $!A, \Gamma_2 \Sequent \Delta_2$, respectivamente, injertamos
+la traducción $\delta_1$ de~$\pi_1$ en los axiomas $x:!A
+\Sequent !A$ que aparecen en la traducción~$\delta_2$ de~$\pi_2$. Si
+$\delta_1$ termina en una regla de !!{introduction} con !!{formula}
+principal~$!A$ y el axioma $x:!A \Sequent !A$ de~$\delta_2$ es la
+premisa mayor de una regla de !!{elimination}, esto daría lugar a un corte
+en~$\delta$.
+
+También es posible traducir !!{proof}s de \Log{N2i} a !!{proof}s
+de~\Log{G2i}. En la demostración de \olref[nat][tni]{prop:N2-to-G2}, la
+traducción de \Elim{\land}, \Elim{\lif}, \Elim{\lnot},
+\Elim{\lforall} da lugar a inferencias~\Cut{} en la
+!!{proof} resultante de \Log{G2i}. Si la !!{proof} de \Log{N2i} de la que partimos es normal, esto
+puede, sin embargo, evitarse.
+
+Llamemos a una lista $S_1$, \dots,~$S_n$ de ocurrencias de secuentes en una
+\Log{N2i}-!!{proof}~$\delta$ una \emph{rama} si $S_1$ es un axioma y,
+para cada $i<n$, $S_i$ es una premisa mayor de una inferencia y $S_{i+1}$
+es su conclusión, y $S_n$ es el secuente final o una premisa menor de una
+regla de eliminación. En otras palabras, una rama sigue los secuentes hacia abajo
+en~$\delta$ a partir de los axiomas, pero se detiene en las premisas menores de las
+reglas de !!{elimination}. Una \emph{rama principal} de~$\delta$ es una rama
+en la que $S_n$ es el secuente final. Toda !!{proof}~$\delta$ debe tener al
+menos una rama principal, pues toda regla tiene al menos una premisa mayor
+(solo \Intro{\land} tiene dos).
+
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i} Si $\delta$ es una
+$\Log{N2c}$ o $\Log{N2i}$-!!{proof} normal de~$\Gamma \Sequent !A$, entonces
+existe una $\Log{G2c}$-!!{proof} (sin corte)
+($\Log{G2i}$-!!{proof})~$\pi$ de $\Gamma' \Sequent \Delta$, donde
+$\Gamma'$ es el multiconjunto de !!{formula}s obtenido de $\Gamma$ al
+eliminar las etiquetas, y $\Delta = \{!A\}$ si $!A$ no es~$\lfalse$, y
+$\Delta = \emptyset$ si lo es.
+\end{prop}
+
+\begin{proof}
+El caso clásico se obtiene traduciendo a $\Log{G2c}+\Cut$ mediante
+\olref[nat][tni]{prop:N2-to-G2} y eliminando los cortes. Para ello puede
+pasarse a $\Log{G3c}+\Cut$, aplicar
+\olref[cut][top]{thm:cut-elim-G3c-topmost} y volver a \Log{G2c}: las
+reglas de ambos cálculos se simulan mediante debilitamiento y contracción
+sin añadir cortes. En el caso clásico, «normal» se entiende aquí con el
+mismo criterio de ausencia de segmentos de corte; esta vía no necesita
+suponer normalidad. Desarrollamos ahora directamente el caso intuicionista.
+Cuando al reunir contextos se repita un mismo supuesto etiquetado,
+aplicaremos contracción a las copias correspondientes después de eliminar
+las etiquetas.
+
+Esta vez, la inducción es sobre el número de inferencias de la
+!!{proof}~$\delta$ de $\Gamma \Sequent !A$. Si no hay ninguna inferencia en~$\delta$, es un axioma $x:!A \Sequent !A$, y $\pi$ es el
+axioma correspondiente $!A \Sequent !A$ o $\lfalse \Sequent \ $ si $!A
+\ident \lfalse$.
+
+Si $\delta$ termina en una regla de inferencia, distinguimos casos:
+\begin{enumerate}
+  \item Si $R$ es una regla de !!{introduction} o~\FalseInt, la
+  traducción procede exactamente como en la demostración de
+  \olref[nat][tni]{prop:N2-to-G2}, y no requiere~\Cut.
+
+  Si la última regla~$R$ de~$\delta$ es una regla de !!{elimination}, obsérvese
+  lo siguiente:
+  \begin{enumerate}
+    \item Una rama principal de~$\delta$ no pasa por ninguna
+    regla de !!{introduction}, pues de otro modo habría una
+    regla de !!{introduction} o~\FalseInt{} seguida de una regla de !!{elimination}
+    a lo largo de la rama principal, y $\delta$ no sería normal.
+    \item Como no hay reglas de !!{introduction} a lo largo de las ramas
+    principales de~$\delta$, solo hay una rama principal. (Solo
+    \Intro{\land} tiene dos premisas mayores, por lo que varias ramas principales
+    tendrían que pasar por las premisas de una regla \Intro{\land}.)
+    \item Si la rama principal incluye la premisa mayor de \Elim{\lor}
+    o \Elim{\lexists}, solo hay una regla de este tipo y es la última,
+    es decir,~$R$. (De otro modo, la rama principal contendría una
+    regla \Elim{\lor} o \Elim{\lexists} cuya conclusión fuese
+    la premisa mayor de una regla de !!{elimination}, y la demostración
+    no sería normal, pues podríamos aplicar una conversión de permutación.)
+  \item Ninguna regla de !!{elimination} distinta de \Elim{\lor} y
+  \Elim{\lexists} descarga supuestos. Las demás reglas pueden ampliar, pero no reducir,
+  el contexto izquierdo
+  de los secuentes. \Elim{\lor} y \Elim{\lexists} solo descargan
+  supuestos por encima de una premisa menor, es decir, modifican el contexto izquierdo
+  únicamente de sus premisas menores. En otras palabras, si un secuente $S_i$ de
+  la rama principal de~$\delta$ tiene contexto~$\Gamma_1$, la
+  conclusión~$S_{i+1}$ de la inferencia de la que $S_i$ es la premisa mayor
+  tiene contexto $\Gamma_1' \supseteq \Gamma_1$.
+  \item Por consiguiente, si $x: !C \Sequent !C$ es el secuente
+  superior~$S_1$ de la rama principal, $x:!C \in \Gamma$. 
+  \end{enumerate}
+  Distinguimos ahora casos según la forma de~$!C$. Como cada
+  $S_i$ de la rama principal con $i<n$ es la premisa mayor de una regla de !!{elimination},
+  esto también se aplica a $x:!C \Sequent !C$.
+
+  \item $!C \ident !D \land !E$. Entonces $\delta$ tiene la forma
+  \[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  La rama principal que incluye $x:!D \land !E \Sequent !D$ no contiene ninguna
+  premisa mayor de \Intro{\lif}, \Intro{\lnot} ni ninguna premisa menor de
+  \Elim{\lor} o \Elim{\lexists}; las !!{formula}s del contexto de $x:!D
+  \land !E$ permanecen inalteradas a lo largo de la rama principal. Esto explica por qué
+  el contexto del secuente final debe contener~$x:!D \land !E$.
+  Además, podemos convertir la !!{proof} $\delta$ en una
+  !!{proof}~$\delta_1$ reemplazando la subdemostración que termina en
+  \Elim{\land} por $z:!D \Sequent !D$, con una etiqueta nueva~$z$.
+  Recalculamos los contextos de la rama principal a partir de este nuevo
+  axioma y de las restantes premisas, conservando los supuestos que
+  aporten esas otras premisas. Es decir, transformamos
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{ en }\quad
+  \bottomAlignProof
+  \Axiom$z:!D \fCenter !D$
+  \Deduce$z:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  La hipótesis de inducción se aplica a $\delta_1$,
+  pues el número de inferencias de $\delta$ es el número
+  de inferencias de $\delta_1$ más~$1$.
+
+  Por hipótesis de inducción, existe una \Log{G2i}-!!{proof} $\pi_1$ de
+  $!D, \Gamma_1' \Sequent !A$ (o con sucedente vacío si $!A \ident \lfalse$). 
+  Obtenemos la !!{proof}~$\pi$ aplicando \LeftR{\land}:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  Si $!A \ident \lfalse$, conservamos el sucedente vacío requerido:
+  
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \DisplayProof
+  \]
+  \item Si $!C \ident !D \lor !E$, debe ser la premisa mayor de
+  \Elim{\lor}, y esta inferencia debe ser la última inferencia~$R$ de
+  la rama principal. En otras palabras, $\delta$ tiene la forma:
+  \[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  La hipótesis de inducción se aplica a las !!{proof}s $\delta_1$ y
+  $\delta_2$; obtenemos \Log{G2i}-!!{proof}s $\pi_1$ y $\pi_2$ de
+  $!D, \Gamma_1' \Sequent !A$ y $!E, \Gamma_2' \Sequent !A$. Aplicamos
+  $\LeftR{\lor}$ para obtener~$\pi$:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Si $\Elim{\lor}$ no descarga $y: !D$ o $z: !E$ (es decir, estos
+  no están presentes en el contexto de las premisas menores), o si~$!A$
+  resulta ser $\lfalse$, añadimos las \LeftR{\Weakening} necesarias
+  por las descargas vacuas y conservamos el sucedente vacío cuando
+  $!A \ident \lfalse$. Por ejemplo,
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \DisplayProof
+  \]
+  
+  \item $!C \ident !D \lif !E$. Entonces $\delta$ tiene la forma
+  \[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  Obsérvese aquí que, como la rama principal, que incluye $x:!D \lif !E,
+  \Gamma_1 \Sequent !E$, no contiene ninguna premisa mayor de \Intro{\lif},
+  \Intro{\lnot} ni ninguna premisa menor de \Elim{\lor} o \Elim{\lexists},
+  las !!{formula}s del contexto de $x:!D \lif !E, \Gamma_1$ permanecen
+  inalteradas a lo largo de la rama principal. Esto explica por qué el contexto del
+  secuente final debe contener~$x:!D \lif !E, \Gamma_1$. Además, podemos
+  convertir el fragmento de !!{proof} $\delta_2$ en una
+  !!{proof} correcta~$\delta_2'$ reemplazando la subdemostración que termina en
+  \Elim{\lif} por $z:!E \Sequent !E$, con una etiqueta nueva~$z$, y
+  recalculando los contextos a partir de ese axioma y de las premisas
+  restantes. Los supuestos de $x:!D \lif !E, \Gamma_1$ que también
+  procedan de esas otras premisas se conservan en~$\Gamma_2$. Es decir,
+  transformamos
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{ en }\quad
+  \bottomAlignProof
+  \Axiom$z:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  La hipótesis de inducción se aplica a $\delta_1$ y $\delta_2'$,
+  pues el número de inferencias de $\delta$ es la suma de los números
+  de inferencias de $\delta_1$ y~$\delta_2'$, más~$1$ correspondiente a
+  la inferencia \Elim{\lif} situada al comienzo de la rama principal. (Si esa
+  inferencia es también la última inferencia~$R$ de $\delta$, entonces $\delta_2'$
+  contiene $0$ inferencias.)
+
+  Por hipótesis de inducción, existen \Log{G2i}-!!{proof}s $\pi_1$ de
+  $\Gamma_1' \Sequent !D$ y $\pi_2$ de $!E, \Gamma_2' \Sequent !A$,
+  con sucedente vacío cuando la fórmula correspondiente sea~$\lfalse$.
+  Obtenemos la !!{proof}~$\pi$ aplicando \LeftR{\lif}:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Si $!D \ident \lfalse$, aplicamos \RightR{\Weakening} a la
+  premisa izquierda. Si $!A \ident \lfalse$, mantenemos vacío el
+  sucedente de la premisa derecha y de la conclusión. Cuando ambas son
+  $\lfalse$, obtenemos
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter $
+  \DisplayProof
+  \]
+
+\end{enumerate}
+Los casos restantes se tratan de manera similar y se dejan como ejercicios.
+\end{proof}
+
+\begin{cor}
+Toda !!{formula} que aparece en una !!{proof} normal de \Log{N1i} o
+\Log{N2i} es una subfórmula de la conclusión o de un supuesto abierto,
+con la posible excepción de~$\lfalse$. En primer orden se incluyen
+también las instancias de las subfórmulas cuantificadas. En \Log{N2i},
+la conclusión y los supuestos abiertos figuran juntos en el secuente final.
+\end{cor}
+
+\begin{proof}
+  Por \olref{prop:normal-N2i-to-G2i}, toda \Log{N2i}-!!{proof} normal
+  puede traducirse en una \Log{G2i}-!!{proof}. Una inspección de la demostración
+  muestra que cada !!{formula} distinta de~$\lfalse$ que aparece en la
+  !!{proof} de \Log{N2i} aparece también en la de \Log{G2i}. La
+  ausencia de \Cut{} da la propiedad de las subfórmulas con las
+  instancias exigidas por las reglas de cuantificadores. Para \Log{N1i},
+  se usa su correspondencia con \Log{N2i}, cuyo secuente final incluye
+  los supuestos abiertos y la conclusión.
+\end{proof}
+
+\end{document}

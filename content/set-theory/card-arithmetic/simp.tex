@@ -1,0 +1,155 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\olfileid[es]{sth}{card-arithmetic}{simp}
+
+\olsection{Simplificación de la suma y la multiplicación}
+
+Resulta que la suma y la multiplicación cardinales transfinitas son
+\emph{extremadamente} sencillas. Esto se sigue de que los cardinales
+son (ciertos) ordinales y, por tanto, están bien ordenados y pueden
+manipularse de cierta manera. Demostrarlo, sin embargo, \emph{no} es
+tan sencillo. Para comenzar necesitamos una definición ingeniosa:
+
+\begin{defn}
+Definimos un \emph{orden canónico}, $\canonord$, sobre pares de
+ordinales, estipulando que $\tuple{\alpha_1, \alpha_2} \canonord
+\tuple{\beta_1, \beta_2}$ si y solo si se cumple una de estas
+condiciones:
+\begin{enumerate}
+	\item $\max(\alpha_1, \alpha_2) < \max(\beta_1, \beta_2)$; o
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ y
+	$\alpha_1 < \beta_1$; o
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ y
+	$\alpha_1 = \beta_1$ y $\alpha_2 < \beta_2$
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+$\tuple{\alpha \times \alpha, \canonord}$ es un buen orden, para
+cualquier ordinal $\alpha$.
+\end{lem}
+
+\begin{proof}
+Es evidente que $\canonord$ es conexa sobre $\alpha \times
+\alpha$. Supongamos que ni $\tuple{\alpha_1, \alpha_2}$ ni
+$\tuple{\beta_1, \beta_2}$ es menor que el otro según $\canonord$.
+Entonces $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$,
+$\alpha_1 = \beta_1$ y $\alpha_2 = \beta_2$, de modo que
+$\tuple{\alpha_1, \alpha_2} = \tuple{\beta_1, \beta_2}$.
+
+Para demostrar que es un buen orden, sea $X \subseteq
+\alpha\times\alpha$ no vacío. Como $\alpha$ es un ordinal, algún
+$\delta$ es el menor miembro de
+$\Setabs{\max(\gamma_1, \gamma_2)}{\tuple{\gamma_1,
+\gamma_2} \in X}$. Descartemos ahora de
+$\Setabs{\tuple{\gamma_1,\gamma_2} \in X}{\max(\gamma_1,
+\gamma_2) = \delta}$ todos los pares salvo aquellos con la primera
+coordenada mínima; entre estos, el par con la segunda coordenada mínima
+es el elemento mínimo según $\canonord$ de $X$.
+\end{proof}
+\noindent
+Hagamos ahora una observación pequeña y sencilla:
+
+\begin{prop}\ollabel{simplecardproduct}
+Si $\cardeq{\alpha}{\beta}$, entonces
+$\cardeq{\alpha \times \alpha}{\beta \times \beta}$.
+\end{prop}
+
+\begin{proof}
+Basta tomar una biyección $f \colon \alpha \to \beta$ y la aplicación que induce
+$\tuple{\gamma_1, \gamma_2} \mapsto
+\tuple{f(\gamma_1), f(\gamma_2)}$.
+\end{proof}
+\noindent
+Aplicaremos ahora todo lo anterior para demostrar un lema crucial:
+\begin{lem}\ollabel{alphatimesalpha}
+$\cardeq{\alpha}{\alpha \times \alpha}$, para cualquier ordinal
+infinito $\alpha$
+\end{lem}
+
+\begin{proof}
+Por reducción al absurdo, sea $\alpha$ el menor ordinal infinito para
+el que esto es falso.
+\olref[sfr][siz][zigzag]{natsquaredenumerable} muestra que
+$\cardeq{\omega}{\omega\times\omega}$, así que $\omega \in
+\alpha$. Además, $\alpha$ es un cardinal: supongamos lo contrario,
+por reducción al absurdo; entonces $\card{\alpha} \in \alpha$, por
+lo que
+$\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$
+por hipótesis, y $\cardeq{\card{\alpha}}{\alpha}$ por definición;
+se sigue $\cardeq{\alpha}{\alpha\times\alpha}$ por
+\olref{simplecardproduct}.
+
+Para cada $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$,
+consideremos el segmento:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+Si $\gamma = \max(\gamma_1, \gamma_2)$, obsérvese que
+$\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma +
+1}$. Así, cuando $\gamma$ es infinito:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, por \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} y
+	\olref{simplecardproduct}}\\
+	&\approx \gamma \text{, por la hipótesis de inducción}\\
+	& \prec \alpha\text{, pues $\alpha$ es un cardinal}
+\end{align*}
+Por tanto, $\ordtype{\alpha\times \alpha, \canonord} \leq
+\alpha$, y de aquí $\cardle{\alpha \times \alpha}{\alpha}$.
+Como, por supuesto, $\cardle{\alpha}{\alpha \times \alpha}$, el
+resultado se sigue de Schr\"oder-Bernstein.
+\end{proof}
+
+Por fin llegamos a nuestro resultado de simplificación:
+
+\begin{thm}\ollabel{cardplustimesmax}
+Si $\cardfont{a}, \cardfont{b}$ son cardinales infinitos, entonces:
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a}, \cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+Sin pérdida de generalidad, supongamos $\cardfont{a} =
+\max(\cardfont{a}, \cardfont{b})$. Entonces, invocando
+\olref{alphatimesalpha},
+$\cardfont{a}\cardtimes\cardfont{a} = \cardfont{a} \leq
+\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a} \cardplus
+\cardfont{a} \leq \cardfont{a} \cardtimes \cardfont{a}$. Además,
+$\cardfont{a} \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}$: para la primera
+desigualdad se fija un elemento de $\cardfont{b}$, y la segunda se sigue de
+$\cardfont{b} \subseteq \cardfont{a}$.
+\end{proof}\noindent De manera análoga, si $\cardfont{a}$ es
+infinito, la unión de $\cardfont{a}$ conjuntos de tamaño
+$\leq\cardfont{a}$ tiene tamaño $\leq\cardfont{a}$:
+
+\begin{prop}\ollabel{kappaunionkappasize}
+Sea $\cardfont{a}$ un cardinal infinito. Para cada ordinal $\beta
+\in \cardfont{a}$, sea $X_\beta$ un conjunto con
+$\card{X_\beta} \leq \cardfont{a}$. Entonces
+$\card{\bigcup_{\beta \in \cardfont{a}} X_\beta} \leq
+\cardfont{a}$.
+\end{prop}
+
+\begin{proof}
+Para cada $\beta \in \cardfont{a}$, fijemos !!a{injection}
+$f_\beta \colon X_\beta \to \cardfont{a}$.
+\footnote{¿Cómo se «fijan» estas funciones? Véase
+\olref[sth][choice][countablechoice]{sec}.} Definamos !!a{injection}
+$g \colon \bigcup_{\beta \in \cardfont{a}} X_\beta \to
+\cardfont{a} \times \cardfont{a}$ mediante $g(v) =
+\tuple{\beta, f_\beta(v)}$, donde $v \in X_\beta$ y $v \notin
+X_\gamma$ para todo $\gamma \in \beta$. Ahora,
+$\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq
+\cardfont{a} \times \cardfont{a} \approx \cardfont{a}$ por
+\olref{cardplustimesmax}.
+\end{proof}
+
+\end{document}

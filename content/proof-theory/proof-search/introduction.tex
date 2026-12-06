@@ -1,0 +1,119 @@
+% Parte: teoría de la demostración
+% Capítulo: búsqueda de demostraciones
+% Sección: introducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{ps}{int}[es]
+
+\olsection{Introducción}
+
+Los axiomas y las reglas de inferencia de sistemas de !!{proof} como \Log{G3c} o
+\Log{N1i} definen qué árboles de secuentes o !!{formula}s cuentan como
+!!{proof}s correctas. Dado tal árbol de secuentes o !!{formula}s
+(posiblemente con información adicional, como qué reglas se aplican
+en cada paso, o etiquetas para los supuestos y las reglas de inferencia que
+los descargan), las definiciones de los axiomas y las reglas nos permiten comprobar
+si el árbol dado es una !!{proof} correcta. Un problema distinto, y
+por lo general más difícil, es \emph{encontrar} !!a{proof} de un secuente
+dado o de una !!{formula} dada a partir de supuestos dados. Este es el
+problema de la \emph{búsqueda de demostraciones}.
+
+Hay un procedimiento muy elemental para la búsqueda de demostraciones. Podemos considerar
+las !!{formula}s como secuencias de símbolos de un alfabeto finito.
+Los secuentes y los árboles de secuentes o !!{formula}s también pueden considerarse
+secuencias de !!{formula}s (quizá usando paréntesis especiales para
+indicar la ramificación del árbol). Los axiomas y las reglas nos permiten
+comprobar mecánicamente si una secuencia de símbolos representa una
+!!{proof} correcta. En consecuencia, podemos generar mecánicamente \emph{todas las
+posibles} !!{proof}s correctas (generando todas las secuencias de símbolos
+del alfabeto usado para representar !!{proof}s y comprobando para cada
+secuencia candidata si representa una !!{proof} correcta). El
+procedimiento elemental de búsqueda de demostraciones es este: generar todas las
+!!{proof}s correctas hasta encontrar una que sea una !!{proof} del secuente dado
+(o de la !!{formula} dada con supuestos abiertos entre los
+dados).
+
+Un método mejor consiste en usar el método ingenuo que se emplearía para encontrar
+!!a{proof} a mano: se comienza con el secuente final, se elige !!a{formula}
+y se aplica «hacia atrás» una regla de inferencia para generar una premisa o
+varias premisas que, si tuvieran !!{proof}s, se combinarían con la última
+inferencia para formar !!a{proof} del secuente dado. Un método similar
+(aunque más complicado) es el que se usaría para encontrar !!a{proof} en un
+sistema de deducción natural.
+
+Pero este método no es infalible: si se elige la regla equivocada, o las
+!!{formula}s en el orden equivocado, puede llegarse a un callejón sin salida. Tampoco
+está especificado por completo: en cada punto puede haber más de una
+!!{formula} posible para elegir, o más de una regla que aplicar
+hacia atrás. Un \emph{algoritmo de búsqueda de demostraciones} es un procedimiento
+completamente especificado que encontrará !!a{proof} si existe (es decir, es
+infalible).
+
+Algunos sistemas de !!{proof} se prestan a algoritmos de búsqueda de demostraciones
+más sencillos que otros. En los sistemas de secuentes, el !!{main operator} de
+!!a{formula}, y el hecho de que aparezca a la izquierda o a la derecha,
+determinan qué regla aplicar hacia atrás. Por ejemplo, si se quiere encontrar
+!!a{proof} de $\Gamma \Sequent \Delta, !A \land !B$ en la que $!A \land
+!B$ aparezca a la derecha, debe aplicarse \RightR{\land} hacia atrás y
+generar las dos premisas correspondientes $\Gamma \Sequent \Delta, !A$ y
+$\Gamma \Sequent \Delta, !B$. Sin embargo, si el sistema es \Log{G1c},
+la presencia de la contracción dificulta las cosas porque
+ofrece más opciones: también podría aplicarse \RightR{\Contraction}
+hacia atrás y generar en su lugar la premisa $\Gamma \Sequent \Delta, !A \land
+!B, !A \land !B$. Y después la premisa $\Gamma \Sequent
+\Delta, !A \land !B, !A \land !B, !A \land !B$, y así sucesivamente. En
+\Log{G2c} es aún peor. Aplicar la regla \RightR{\land} hacia atrás
+también implica tener que adivinar $\Gamma_1$, $\Gamma_2$ tales que $\Gamma
+= \Gamma_1 \cup \Gamma_2$ y $\Delta_1$, $\Delta_2$ tales que $\Delta
+= \Delta_1 \cup \Delta_2$, y probar suerte con las premisas
+$\Gamma_1 \Sequent \Delta_1, !A$ y $\Gamma_2 \Sequent \Delta_2, !B$.
+Una suposición equivocada podría conducir más adelante a un callejón sin salida, y habría
+que retroceder al principio y elegir otros $\Gamma_1$,
+$\Gamma_2$, $\Delta_1$, $\Delta_2$. Si la !!{formula} es $!A \lor !B$,
+hay que elegir una de las dos posibilidades para \RightR{\lor},
+produciendo una de las dos premisas posibles $\Gamma \Sequent \Delta,
+!A$ o $\Gamma \Sequent \Delta, !B$. Una elección equivocada obligaría de nuevo
+a retroceder.
+
+El sistema \Log{G3c} no tiene estos problemas. No posee
+reglas estructurales, y la elección de la regla de inferencia está determinada por
+el !!{main operator} y el lado en que aparece la !!{formula}. Por tanto,
+\Log{G3c} es más adecuado para la búsqueda de demostraciones que \Log{G1c} o
+\Log{G2c}. Una búsqueda satisfactoria producirá !!a{proof} en \Log{G3c}, y
+esa !!{proof} puede traducirse después a \Log{G1c} o \Log{G2c} (o a
+\Log{N1c}, para el caso). Así, disponer de un algoritmo de búsqueda de demostraciones para
+\Log{G3c} y de algoritmos de traducción de !!{proof}s de \Log{G3c} a
+!!{proof}s de otros sistemas también resuelve el problema de búsqueda de demostraciones en
+esos sistemas.
+
+¿Cómo sabemos que un algoritmo de búsqueda de demostraciones es infalible? Esto exigiría
+mostrar que, si el algoritmo no encuentra !!a{proof}, no puede
+existir ninguna !!{proof}. Al fin y al cabo, si elegimos un algoritmo malo, podríamos
+encontrar casos en los que no halle una demostración aunque exista. Este
+problema no afecta al algoritmo elemental, porque recorre
+todas las !!{proof}s posibles. Pero se supone que un algoritmo de búsqueda de demostraciones debe
+ser eficiente y emplear el mínimo esfuerzo.
+
+La idea clave para mostrar que un algoritmo de búsqueda de demostraciones es infalible consiste
+en mostrar que, si el algoritmo falla, la manera en que falla permite mostrar
+que el secuente no puede tener !!a{proof}. Y la forma de mostrarlo
+es mostrar que no es válido. En la lógica clásica de primer orden sin identidad,
+los secuentes válidos $\Gamma \Sequent \Delta$ son aquellos en los que toda
+!!{structure} hace falsa al menos una !!{formula} de $\Gamma$, o
+verdadera al menos una !!{formula} de~$\Delta$. \Log{G3c} es
+\emph{correcto}, es decir, solo demuestra secuentes válidos. Esto se
+establece por inducción sobre las !!{proof}s: los axiomas son obviamente válidos,
+y si las premisas de una regla son válidas, también lo es la conclusión. Para mostrar
+que un algoritmo de búsqueda de demostraciones es infalible, mostramos que, si fracasa la búsqueda
+de !!a{proof} de $\Gamma \Sequent \Delta$, podemos definir
+!!a{structure} en la que todas las !!{formula}s de $\Gamma$ sean verdaderas y todas las
+!!{formula}s de~$\Delta$ sean falsas. Esto también establece que
+\Log{G3c} es \emph{completo}, es decir, que si $\Gamma \Sequent \Delta$
+es válido, existe una \Log{G3c}-!!{proof} de él. Como todas las búsquedas de demostraciones
+fallidas muestran que $\Gamma \Sequent \Delta$ no es válido, toda
+búsqueda de una demostración de un secuente válido debe tener éxito.
+
+\end{document}

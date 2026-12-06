@@ -1,0 +1,97 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{hlt}
+\olsection{El problema de la parada}
+
+El \emph{problema de la parada}, en general, consiste en decidir, dada la
+especificación~$e$ (por ejemplo, un programa) de una función computable parcial y
+un número~$n$, si la computación de la función para el argumento~$n$ se
+detiene, es decir, si produce un resultado. Alan Turing demostró, en un
+resultado célebre, que este problema no puede resolverse mediante una
+función computable; es decir, la función
+\[
+h(e, n) =
+\begin{cases}
+1 & \text{si la computación $e$ se detiene para el argumento $n$}\\
+0 & \text{en caso contrario,}
+\end{cases}
+\]
+no es computable.
+
+En el contexto de las funciones recursivas parciales, el papel de la
+especificación de un programa puede desempeñarlo el índice~$e$
+proporcionado por el teorema de la forma normal de Kleene. Si $f$ es una
+función recursiva parcial, todo $e$~para el que se cumpla la ecuación del
+teorema de la forma normal es un índice de~$f$. Dado un número~$e$, el
+teorema de la forma normal afirma que
+\[
+\cfind{e}(x) \simeq U(\mu s \; T(e, x, s))
+\]
+es recursiva parcial, y que, para toda función recursiva parcial $f\colon
+\Nat \to \Nat$, existe un $e \in \Nat$ tal que $\cfind{e}(x) \simeq f(x)$
+para todo~$x \in \Nat$. De hecho, para cada $f$ de este tipo no hay solo
+uno, sino infinitos $e$ de este tipo. La \emph{función de parada}~$h$ se
+define mediante
+\[
+h(e, x) =
+\begin{cases}
+1 & \text{si $\cfind{e}(x) \fdefined$}\\
+0 & \text{en caso contrario.}
+\end{cases}
+\]
+Obsérvese que $h(e,x)=0$ si $\cfind{e}(x)\fundefined$. Esto incluye
+los números que no codifican programas admisibles: por nuestra
+convención, también son índices, pero de la función indefinida en
+todos los argumentos.
+
+\begin{thm}
+\ollabel{thm:halting-problem}
+La función de parada~$h$ no es recursiva parcial.
+\end{thm}
+
+\begin{proof}
+Si $h$ fuera recursiva parcial, podríamos definir
+\[
+d(y) =
+\begin{cases}
+1 & \text{si $h(y, y) = 0$}\\
+\umin{x}{x \neq x} & \text{en caso contrario.}
+\end{cases}
+\]
+Como ningún número $x$ satisface $x \neq x$, no existe
+$\umin{x}{x \neq x}$, de modo que $d(y) \fundefined$ si y solo si
+$h(y,y) \neq 0$. De esta definición se sigue que
+\begin{enumerate}
+\item $d(y) \fdefined$ si y solo si $\cfind{y}(y) \fundefined$.
+\item $d(y) \fundefined$ si y solo si $\cfind{y}(y) \fdefined$.
+\end{enumerate}
+Si $h$ fuera recursiva parcial, sería total por su definición, y
+podríamos escribir
+\[
+d(y)\simeq 1+\umin{t}{h(y,y)=0}.
+\]
+Esta expresión muestra que $d$ sería recursiva parcial: la búsqueda
+devuelve $0$ cuando $h(y,y)=0$ y no termina en caso contrario. Por tanto, por el teorema de la forma normal de Kleene, tendría un
+índice~$e_d$. Considérese el valor de $h(e_d, e_d)$. Hay dos casos
+posibles: $0$ y~$1$.
+\begin{enumerate}
+\item Si $h(e_d, e_d) = 1$, entonces $\cfind{e_d}(e_d) \fdefined$. Pero
+  $\cfind{e_d} \simeq d$, y $d(e_d)$ está definida si y solo si
+  $h(e_d, e_d) = 0$. Por tanto, $h(e_d, e_d) \neq 1$.
+\item Si $h(e_d, e_d) = 0$, entonces $\cfind{e_d}(e_d)\fundefined$.
+  Como $\cfind{e_d}\simeq d$, también $d(e_d)$ está indefinida.
+  Pero su definición da $d(e_d)=1$ cuando $h(e_d,e_d)=0$, otra
+  contradicción.
+\end{enumerate}
+Ambos casos llevan a una contradicción. Bajo la hipótesis de que $h$
+es recursiva parcial, $d$ también lo sería y tendría el índice $e_d$.
+Por tanto, esa hipótesis es falsa: $h$ no es recursiva parcial.
+\end{proof}
+
+\end{document}

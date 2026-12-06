@@ -1,0 +1,139 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: size-of-domain
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{syn}{siz}
+
+\olsection{Descripción de \usetoken{p}{domain} infinitos y
+  \usetoken{p}{enumerable}}
+
+Un conjunto~$M$ es infinito (en el sentido de Dedekind) si y solo si existe
+una función !!{injective}~$f\colon M \to M$ que no es !!{surjective}, es decir,
+con $\ran{f} \neq M$. En la lógica de primer orden podemos considerar un
+!!{function} unario~$f$ y afirmar que la función~$\Assign{f}{M}$
+que se le asigna en !!a{structure}~$\Struct{M}$ es !!{injective} y
+$\ran{f} \neq \Domain{M}$:
+\[
+\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \to \eq[x][y])]] \land
+\lexists[y][\lforall[x][\eq/[y][f(x)]]].
+\]
+Si $\Struct{M}$ satisface esta !!{sentence}, $\Assign{f}{M}:
+\Domain{M} \to \Domain{M}$ es !!{injective}, por lo que $\Domain{M}$ debe
+ser infinito. Si $\Domain{M}$ es infinito y, por tanto, existe una función
+de ese tipo, podemos tomar esa función como $\Assign{f}{M}$ y $\Struct{M}$
+satisfará la !!{sentence}. Sin embargo, esto exige que nuestro lenguaje
+contenga el símbolo no lógico~$f$ que usamos para este fin. En la lógica de
+segundo orden podemos afirmar simplemente que tal función \emph{existe}.
+Esto ya no requiere~$f$, y obtenemos la !!{sentence} de la lógica de segundo
+orden pura
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])].
+\]
+$\Sat{M}{\fn{Inf}}$ si y solo si $\Domain{M}$ es infinito. Podemos entonces
+definir $\fn{Fin} \ident \lnot \fn{Inf}$; $\Sat{M}{\fn{Fin}}$ si y solo si
+$\Domain{M}$ es finito. Ninguna !!{sentence} individual de la lógica de
+primer orden pura puede expresar que el !!{domain} es infinito, aunque un
+conjunto infinito de ellas sí puede hacerlo. No existe ningún conjunto de
+!!{sentence}s de la lógica de primer orden pura que se satisfaga en
+!!a{structure} si y solo si su dominio es finito.
+
+\begin{prop}
+$\Sat{M}{\fn{Inf}}$ si y solo si $\Domain{M}$ es infinito.
+\end{prop}
+
+\begin{proof}
+$\Sat{M}{\fn{Inf}}$ si y solo si
+  $\Sat{M}{\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]]
+    \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$ para algún~$s$.
+  Si se cumple, $s(u)$ es una función !!{injective} y algún
+  $y \in \Domain{M}$ no está en la imagen de~$s(u)$. A la inversa, si
+  existe una función !!{injective} $f\colon \Domain{M} \to \Domain{M}$ con
+  $\ran{f} \neq \Domain{M}$, entonces $s(u) = f$ es una asignación de
+  variables de ese tipo.
+\end{proof}
+
+Un conjunto no vacío $M$ es !!{enumerable} si existe una enumeración
+\[
+m_0, m_1, m_2, \dots
+\]
+de sus !!{element}s (sin repeticiones, pero posiblemente finita). Tal
+enumeración existe si y solo si hay !!a{element} $z \in M$ y una función
+$f\colon M \to M$ tales que $z$, $f(z)$, $f(f(z))$, \dots, son todos los
+!!{element}s de~$M$. En efecto, si la enumeración existe, $z = m_0$ y
+$f(m_k) = m_{k+1}$ (o $f(m_k) = m_k$ si $m_k$ es el último !!{element} de
+la enumeración) son el !!{element} y la función requeridos. Por otra parte,
+si existen tales $z$ y $f$, entonces $z$, $f(z)$, $f(f(z))$, \dots, es una
+enumeración de~$M$, y $M$ es !!{enumerable}. Podemos expresar la existencia
+de $z$ y~$f$ en la lógica de segundo orden para producir una !!{sentence}
+que es verdadera en !!a{structure} si y solo si la !!{structure} es
+!!{enumerable}:
+\[
+\fn{Count} \ident
+\lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+
+\begin{prop}
+$\Sat{M}{\fn{Count}}$ si y solo si $\Domain{M}$ es !!{enumerable}.
+\end{prop}
+
+\begin{proof}
+Supongamos que $\Domain{M}$ es !!{enumerable}, y sea $m_0$, $m_1$, \dots,
+una enumeración. Eliminando las repeticiones podemos garantizar que ningún
+$m_k$ aparezca dos veces. Definamos $f(m_k) = m_{k+1}$ (o $f(m_k) = m_k$
+si $m_k$ es el último !!{element} de la enumeración) y tomemos
+$s(z) = m_0$ y $s(u) = f$. Demostramos que
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+Supongamos que $M \subseteq \Domain{M}$ es arbitrario. Supongamos además que
+$\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
+X(u(x)))])}[\Subst{s}{M}{X}]$. Entonces $\Subst{s}{M}{X}(z) \in M$ y,
+siempre que $x \in M$, también $(\Subst{s}{M}{X}(u))(x) \in M$. En otras
+palabras, puesto que $\varAssign{\Subst{s}{M}{X}}{s}{X}$, $m_0 \in M$ y,
+si $x \in M$, entonces $f(x) \in M$; por tanto, $m_0 \in M$,
+$m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, etc. Así,
+$M = \Domain{M}$ y, por consiguiente,
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Como
+$M \subseteq \Domain{M}$ era arbitrario, hemos terminado:
+$\Sat{M}{\fn{Count}}$.
+
+Supongamos ahora que $\Sat{M}{\fn{Count}}$, es decir, 
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+para algún~$s$. Sea $m = s(z)$ y $f = s(u)$, y consideremos
+\[
+M = \{m, f(m), f(f(m)), \dots\}.
+\]
+El conjunto $M$ así definido es claramente !!{enumerable}. Entonces
+\[
+\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}]
+\]
+por hipótesis. Además, $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$ porque $M \ni m =
+\Subst{s}{M}{X}(z)$, y también $\Sat{M}{\lforall[x][(X(x) \lif
+X(u(x)))]}[\Subst{s}{M}{X}]$ porque, siempre que $x \in M$, también
+$f(x) \in M$. Por tanto, como se satisfacen tanto el antecedente como el
+condicional, también debe satisfacerse el consecuente:
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Pero esto significa que
+$M = \Domain{M}$ y, por tanto, $\Domain{M}$ es !!{enumerable}, puesto que
+$M$ lo es por definición.
+\end{proof}
+
+\begin{prob}
+La !!{sentence} $\fn{Inf} \land \fn{Count}$ es verdadera en todos y solo
+los dominios !!{denumerable}s. Modifique la definición de $\fn{Count}$ para
+que se convierta en otra !!{sentence} que exprese directamente que el
+dominio es !!{denumerable}, y demuestre que lo hace.
+\end{prob}
+
+\end{document}
+

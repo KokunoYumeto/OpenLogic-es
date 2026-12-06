@@ -1,0 +1,58 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: comp-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{crq}
+\olsection{Las funciones computables son representables en $\Th{Q}$}
+
+\begin{thm}
+Toda función computable es representable en~$\Th{Q}$.
+\end{thm}
+
+\begin{proof}
+Para fijar ideas, y usando la tesis de Church--Turing, digamos que una función
+es computable si y solo si es recursiva general. Las funciones recursivas
+generales son aquellas que pueden definirse a partir de la función cero~$\Zero$,
+la función sucesor~$\Succ$ y la función de proyección~$\Proj{n}{i}$, mediante
+composición, recursión primitiva y minimización regular. Por
+\olref[pri]{lem:prim-rec}, toda función~$h$ que pueda definirse por recursión primitiva a partir de $f$
+y~$g$ también puede definirse mediante composición y minimización regular a
+partir de $f$, $g$ y $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$,
+$\Char{=}$. En consecuencia, una función es recursiva general si y solo si
+puede definirse a partir de $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$,
+$\Char{=}$ mediante composición y minimización regular.
+
+Además, hemos mostrado que las funciones básicas en cuestión son
+representables en~$\Th{Q}$
+(\cref{inc:req:bre:prop:rep-zero,inc:req:bre:prop:rep-succ,inc:req:bre:prop:rep-proj,inc:req:bre:prop:rep-id,inc:req:bre:prop:rep-add,inc:req:bre:prop:rep-mult}),
+y que toda función definida a partir de funciones representables mediante
+composición o minimización regular
+(\olref[cmp]{prop:rep-composition},
+\olref[min]{prop:rep-minimization}) también es representable. Por tanto, toda
+función recursiva general es representable en~$\Th{Q}$.
+\end{proof}
+
+\begin{explain}
+Hemos mostrado que el conjunto de las funciones computables puede
+caracterizarse como el conjunto de las funciones representables en $\Th{Q}$.
+De hecho, la demostración es más general. A partir de la definición de
+representabilidad, no es difícil ver que toda teoría que extienda $\Th{Q}$ (o
+en la que pueda interpretarse $\Th{Q}$) puede representar las funciones
+computables. Pero, recíprocamente, en todo sistema de !!{derivation} en el que
+la noción de !!{derivation} sea computable, toda función representable en una
+teoría consistente es computable. Así, por ejemplo, el conjunto de las funciones computables puede
+caracterizarse como el conjunto de las funciones representables en la
+aritmética de Peano, o incluso en la teoría de conjuntos de Zermelo--Fraenkel,
+siempre que estas teorías sean consistentes. Como señaló G\"odel, esto resulta algo sorprendente. Veremos que, en lo que
+respecta a la demostrabilidad, las respuestas dependen mucho de la teoría que
+se considere; a grandes rasgos, cuanto más fuertes sean los axiomas, más se
+puede demostrar. Pero, en una amplia gama de teorías axiomáticas consistentes, las funciones
+representables son exactamente las computables; las teorías más fuertes no
+representan más funciones mientras sean axiomatizables y consistentes.
+\end{explain}
+
+\end{document}

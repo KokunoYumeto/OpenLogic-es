@@ -1,0 +1,160 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Semantic Notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{sem}
+\olsection{Nociones semánticas}
+
+\begin{explain}
+Dada la definición de !!{structure}s para lenguajes de primer orden,
+podemos definir algunas propiedades y relaciones semánticas básicas de las
+oraciones. La más sencilla es la noción de \emph{validez} de una oración.
+Una oración es válida si se satisface en toda !!{structure}. Las oraciones
+válidas son aquellas que se satisfacen con independencia de cómo se
+interpreten sus símbolos no lógicos. Por ello, las oraciones válidas también
+se denominan \emph{verdades lógicas}: son verdaderas, es decir, se satisfacen,
+en cualquier !!{structure}; por tanto, su verdad depende únicamente de los
+símbolos lógicos que aparecen en ellas y de su !!{structure} sintáctica, no
+de los símbolos no lógicos ni de su interpretación.
+\end{explain}
+
+\begin{defn}[Validez]
+Una oración $!A$ es \emph{válida}, $\Entails !A$, si y solo si $\Sat{M}{!A}$ para
+toda !!{structure}~$\Struct M$.
+\end{defn}
+
+\begin{defn}[Consecuencia lógica]
+Un conjunto de oraciones~$\Gamma$ \emph{tiene como consecuencia lógica} una
+oración~$!A$, $\Gamma \Entails !A$, si y solo si para toda
+!!{structure}~$\Struct M$ tal que $\Sat{M}{\Gamma}$ se da
+$\Sat{M}{!A}$.
+\end{defn}
+
+
+\begin{defn}[Satisfacibilidad]
+Un conjunto de oraciones~$\Gamma$ es \emph{satisfacible} si
+$\Sat{M}{\Gamma}$ para alguna !!{structure}~$\Struct M$. Si $\Gamma$ no es
+satisfacible, se denomina \emph{insatisfacible}.
+\end{defn}
+
+\begin{prop}
+Una oración $!A$ es válida si y solo si $\Gamma \Entails !A$ para todo conjunto de
+oraciones~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+Para la implicación directa, sea $!A$ válida y sea $\Gamma$ un conjunto de
+oraciones. Sea $\Struct M$ !!a{structure} tal que $\Sat{M}{\Gamma}$. Como
+$!A$ es válida, $\Sat{M}{!A}$ y, por tanto, $\Gamma \Entails !A$.
+
+Para la contrapositiva de la implicación recíproca, sea $!A$ no válida, de
+modo que existe !!a{structure}~$\Struct M$ con $\Sat/{M}{!A}$. Cuando
+$\Gamma = \{ \ltrue \}$, como $\ltrue$ es válida, $\Sat{M}{\Gamma}$. Por
+tanto, existe !!a{structure}~$\Struct M$ tal que $\Sat{M}{\Gamma}$ pero
+$\Sat/{M}{!A}$ y, en consecuencia, $\Gamma$ no tiene como consecuencia
+$!A$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:entails-unsat}
+$\Gamma \Entails !A$ si y solo si $\Gamma \cup \{\lnot !A\}$ es insatisfacible.
+\end{prop}
+
+\begin{proof}
+Para la implicación directa, supongamos que $\Gamma \Entails !A$ y, por
+reducción al absurdo, que existe !!a{structure}~$\Struct M$ tal que
+$\Sat{M}{\Gamma \cup \{ \lnot !A \}}$. Como $\Sat{M}{\Gamma}$ y $\Gamma
+\Entails !A$, se da $\Sat{M}{!A}$. Además, como
+$\Sat{M}{\Gamma\cup \{ \lnot !A \}}$, se da $\Sat{M}{\lnot !A}$, de modo
+que tenemos tanto $\Sat{M}{!A}$ como $\Sat/{M}{!A}$, una contradicción. Por
+tanto, no puede existir tal !!{structure}~$\Struct M$, y $\Gamma \cup \{
+\lnot !A \}$ es insatisfacible.
+
+Para la implicación recíproca, supongamos que $\Gamma \cup \{ \lnot !A \}$
+es insatisfacible. Entonces, para toda !!{structure}~$\Struct M$, se da
+$\Sat/{M}{\Gamma}$ o $\Sat{M}{!A}$. Por tanto, para toda !!{structure}
+$\Struct M$ tal que $\Sat{M}{\Gamma}$, se da $\Sat{M}{!A}$, y así $\Gamma
+\Entails !A$.
+\end{proof}
+
+\begin{prob}
+\begin{enumerate}
+\item Muestre que $\Gamma \Entails \bot$ si y solo si $\Gamma$ es insatisfacible.
+\item Muestre que $\Gamma \cup \{!A\} \Entails \bot$ si y solo si $\Gamma \Entails \lnot !A$.
+\item Sea $!A$ una fórmula cuya única variable libre posible sea $x$, y sea $\Gamma$ un conjunto de oraciones. Suponga que $c$ es un símbolo de constante que no aparece en $!A$ ni en $\Gamma$. Muestre que
+  $\Gamma \Entails \lforall[x][!A]$ si y solo si $\Gamma \Entails
+  \Subst{!A}{c}{x}$.
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+Si $\Gamma \subseteq \Gamma'$ y $\Gamma \Entails !A$, entonces $\Gamma'
+\Entails !A$.
+\end{prop}
+
+\begin{proof}
+Supongamos que $\Gamma \subseteq \Gamma'$ y $\Gamma \Entails !A$. Sea
+$\Struct M$ una estructura tal que $\Sat{M}{\Gamma'}$; entonces
+$\Sat{M}{\Gamma}$ y, como $\Gamma \Entails !A$, obtenemos
+$\Sat{M}{!A}$. Por tanto, siempre que $\Sat{M}{\Gamma'}$, se da
+$\Sat{M}{!A}$, de modo que $\Gamma' \Entails !A$.
+\end{proof}
+
+
+\begin{thm}[Teorema semántico de la deducción]
+\ollabel{thm:sem-deduction}
+$\Gamma \cup \{!A\} \Entails !B$ si y solo si $\Gamma \Entails !A \lif !B$.
+\end{thm}
+
+\begin{proof}
+Para la implicación directa, supongamos $\Gamma \cup \{ !A \} \Entails !B$
+y sea $\Struct M$ !!a{structure} tal que $\Sat{M}{\Gamma}$. Si
+$\Sat{M}{!A}$, entonces $\Sat{M}{\Gamma \cup \{ !A \} }$ y, como $\Gamma
+\cup \{ !A \}$ tiene como consecuencia $!B$, obtenemos $\Sat{M}{!B}$. Por
+tanto, $\Sat{M}{!A \lif !B}$, de modo que $\Gamma \Entails !A \lif !B$.
+
+Para la implicación recíproca, supongamos $\Gamma \Entails !A \lif !B$ y
+sea $\Struct M$ !!a{structure} tal que $\Sat{M}{\Gamma \cup \{ !A \}}$.
+Entonces $\Sat{M}{\Gamma}$, por lo que $\Sat{M}{!A \lif !B}$ y, como
+$\Sat{M}{!A}$, se da $\Sat{M}{!B}$. Así, siempre que
+$\Sat{M}{\Gamma \cup \{ !A \} }$, se da $\Sat{M}{!B}$, de modo que
+$\Gamma \cup \{ !A \} \Entails !B$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:quant-terms}
+  Sea $\Struct{M}$ !!a{structure}, sea $!A(x)$ !!a{formula} con una
+  variable libre~$x$ y sea $t$ un término cerrado. Entonces:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$!A(t) \Entails \lexists[x][!A(x)]$}{}
+    \tagitem{prvAll}{$\lforall[x][!A(x)] \Entails !A(t)$}{}
+  \end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{%
+      \iftag{probEx}{Ejercicio.}{Supongamos $\Sat{M}{!A(t)}$. Sea $s$ una
+        asignación de variables con $s(x) = \Value{t}{M}$. Entonces
+        $\Sat{M}{!A(t)}[s]$, pues $!A(t)$ es !!a{sentence}. Por
+        \olref[ext]{prop:ext-formulas}, $\Sat{M}{!A(x)}[s]$. Por
+        \olref[ass]{prop:sat-quant},
+        $\Sat{M}{\lexists[x][!A(x)]}$.}}{}
+    \tagitem{prvAll}{%
+      \iftag{probAll}{Ejercicio.}{Supongamos
+        $\Sat{M}{\lforall[x][!A(x)]}$. Sea $s$ una asignación de variables
+        con $s(x) = \Value{t}{M}$. Por \olref[ass]{prop:sat-quant},
+        $\Sat{M}{!A(x)}[s]$. Por \olref[ext]{prop:ext-formulas},
+        $\Sat{M}{!A(t)}[s]$. Por \olref[ass]{prop:sentence-sat-true},
+        $\Sat{M}{!A(t)}$, pues $!A(t)$ es !!a{sentence}.}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\begin{probtag}{probEx,probAll}
+  Complete la demostración de \olref[fol][syn][sem]{prop:quant-terms}.
+\end{probtag}
+
+\end{document}

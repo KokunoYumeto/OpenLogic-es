@@ -1,0 +1,77 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: rationals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{arith}{rat}
+\olsection{De $\Int$ a $\Rat$}
+
+Acabamos de ver cómo construir los enteros a partir de los números naturales
+utilizando algo de teoría ingenua de conjuntos. % Comando tipográfico conservado: \"{i}
+ Ahora veremos cómo construir
+los racionales a partir de los enteros de una manera muy semejante. Nuestras
+observaciones iniciales son:
+\begin{enumerate}
+	\item Todo racional puede escribirse en la forma $\nicefrac{i}{j}$,
+	donde tanto $i$ como $j$ son enteros, pero $j$ es distinto de cero.
+	\item La información codificada en una expresión $\nicefrac{i}{j}$
+	también puede codificarse mediante un par ordenado $\tuple{ i, j}$.
+\end{enumerate}
+El enfoque evidente consistiría en pensar los racionales \emph{como} pares
+ordenados tomados de $\Int \times (\Int \setminus \{0_\Int\})$. Sin
+embargo, como antes, esto sería un poco demasiado ingenuo; % Comando tipográfico conservado: \"{i}
+ pues queremos que
+$\nicefrac{3}{2} = \nicefrac{6}{4}$, pero $\tuple{ 3, 2}\neq \tuple{ 6,
+4}$. En términos más generales, queremos que se cumpla lo siguiente:
+\[
+	\nicefrac{a}{b} = \nicefrac{c}{d} \text{ si y solo si } a \times d = b \times c
+\]
+Para obtenerlo, definimos una {relación de equivalencia} sobre $\Int \times
+(\Int \setminus \{0_\Int\})$ del siguiente modo:
+\[
+	\tuple{ a, b }\Ratequiv \tuple{ c, d} \text{ si y solo si }a \times d = b \times c
+\]
+Debemos comprobar que esta es una relación de equivalencia. La comprobación
+es muy semejante al caso de $\Intequiv$, y la dejamos como ejercicio.
+\begin{prob}
+Demuestre que $\Ratequiv$ es una relación de equivalencia.
+\end{prob}
+Pero esta relación nos permite afirmar:
+\begin{defn}
+Los racionales son las clases de equivalencia bajo $\Ratequiv$ de los pares
+de enteros cuyo segundo elemento es distinto de cero. Es decir, $\Rat =
+\equivclass{(\Int \times (\Int\setminus \{0_\Int\}))}{\Ratequiv}$.
+\end{defn}
+
+Como en el caso de los enteros, también queremos definir algunas operaciones
+básicas. Si $\equivrep{i,j}{\Ratequiv}$ es la clase de equivalencia bajo
+$\Ratequiv$ que tiene a $\tuple{i, j}$ como !!a{element}, establecemos:
+\begin{align*}
+	\equivrep{a, b}{\Ratequiv} + \equivrep{c, d}{\Ratequiv} &= \equivrep{ad + bc,  bd}{\Ratequiv}\\
+	\equivrep{a, b}{\Ratequiv} \times \equivrep{c, d}{\Ratequiv} &= \equivrep{a  c, b d}{\Ratequiv}.
+\intertext{Para definir $r \leq s$ sobre estos racionales, utilizamos el hecho de que
+$r \le s$ si y solo si $s - r$ no es negativo; es decir, $s - r$ puede
+escribirse como $\nicefrac{i}{j}$ con $i$ no negativo y $j$~positivo:}
+	\equivrep{a, b}{\Ratequiv} \leq \equivrep{c, d}{\Ratequiv} &\text{ si y solo si }
+	\equivrep{c, d}{\Ratequiv} - \equivrep{a, b}{\Ratequiv} =
+	\equivrep{i_\Int, j_\Int}{\Ratequiv}
+\end{align*}
+para ciertos $i \in \Nat$ y $0 \neq j \in \Nat$.
+
+Debemos comprobar entonces que estas definiciones se comportan como
+\emph{deben}; relegamos esta tarea a \olref[check]{sec}. Pero, en efecto,
+¡se comportan correctamente!{} Por último, queremos alguna manera de tratar
+los enteros \emph{como} racionales; por ello, para cada $i \in \Int$,
+estipulamos que $i_\Rat = \equivrep{i, 1_\Int}{\Ratequiv}$. De nuevo,
+comprobamos en \olref[check]{sec} que todo esto se comporta correctamente.
+
+\begin{prob}
+Demuestre que $(i + j)_\Rat = i_\Rat+ j_\Rat$, $(i \times j)_\Rat =
+i_\Rat \times j_\Rat$ e $i \leq j \liff i_\Rat \leq j_\Rat$, para
+cualesquiera $i, j \in \Int$.
+\end{prob}
+
+\end{document}

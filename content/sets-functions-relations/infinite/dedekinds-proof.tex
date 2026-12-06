@@ -1,0 +1,120 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekinds-proof
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{infinite}{dedekindsproof}
+
+\olsection[La «demostración» de Dedekind]{La «demostración» de Dedekind de la
+existencia de un conjunto infinito}
+
+En este capítulo hemos ofrecido un tratamiento conjuntista de los números
+naturales mediante álgebras de Dedekind. En \olref[arith][ref]{sec}
+reflexionamos, entre otras cosas, sobre la importancia filosófica de la
+aritmetización del análisis. Ahora debemos reflexionar sobre la importancia
+de lo que hemos logrado aquí.
+
+A lo largo de \olref[sfr][arith][]{chap} dimos por disponibles los números
+naturales y los utilizamos para construir explícitamente los enteros, los
+racionales y los reales. En este capítulo no hemos proporcionado una
+construcción explícita de los números naturales. Solo hemos mostrado que,
+\emph{dado cualquier conjunto Dedekind-infinito}, podemos definir un conjunto
+que se comportará exactamente como queremos que se comporte~$\Nat$.
+
+Por tanto, es evidente que no podemos afirmar que hayamos respondido a una
+pregunta metafísica como \emph{qué objetos son los números naturales}. Pero
+eso es positivo. Después de todo, en \olref[sfr][arith][ref]{sec} subrayamos
+que sería erróneo considerar la definición de $\Real$ como conjunto de
+cortaduras de Dedekind un \emph{descubrimiento}, en lugar de una estipulación
+conveniente. La observación decisiva es que las cortaduras de Dedekind
+ejemplifican las propiedades matemáticas fundamentales de los números
+reales. Lo mismo ocurre aquí: la observación decisiva es que \emph{cualquier}
+álgebra de Dedekind ejemplifica las propiedades matemáticas fundamentales de
+los números naturales. (De hecho, Dedekind reforzó esta idea demostrando que
+todas las álgebras de Dedekind son \emph{isomorfas}
+(\citeyear[Teoremas 132--3]{Dedekind1888}). No sorprende, por tanto, que
+muchos «estructuralistas» contemporáneos citen a Dedekind como precursor.)
+
+Además, hemos mostrado cómo incrustar la teoría de los números naturales en
+una teoría de conjuntos simple e ingenua, que sigue siendo bastante informal,
+% Grafía tipográfica del original, no aplicable al español: na\"ive.
+pero que (aparentemente) no presupone los números naturales. Así, quizá
+estemos en camino de realizar el ambicioso proyecto del propio Dedekind, que
+explicó del siguiente modo:
+\begin{quote}
+	En la ciencia no debe creerse sin demostración nada que sea susceptible de
+	demostración. Aunque esta exigencia parece razonable, no puedo considerar
+	que se haya satisfecho ni siquiera en los métodos más recientes para
+	establecer los fundamentos de la ciencia más sencilla; a saber, aquella
+	parte de la lógica que se ocupa de la teoría de los números. Al hablar de
+	la aritmética (álgebra, análisis) como mera parte de la lógica, quiero dar
+	a entender que considero el concepto de número enteramente independiente
+	de las nociones o intuiciones de espacio y tiempo; lo considero, más bien,
+	un producto inmediato de las leyes puras del pensamiento.
+	\citep[preface]{Dedekind1888}
+\end{quote}
+La audaz idea de Dedekind es la siguiente. Acabamos de mostrar cómo construir
+los números naturales utilizando únicamente teoría (ingenua) de conjuntos.
+% Grafía tipográfica del original, no aplicable al español: na\"ive.
+En \olref[sfr][arith][]{chap} vimos cómo construir los reales dados los
+números naturales y algo de teoría de conjuntos. Así, quizá resulte que la
+«aritmética (álgebra, análisis)» es «mera parte de la lógica» (en el sentido
+ampliado que Dedekind da a la palabra «lógica»).
+
+Esa es la idea. Pero detengámonos un momento. Nuestra construcción de un
+álgebra de Dedekind (nuestro sustituto de los números naturales) está
+condicionada a la existencia de un conjunto Dedekind-infinito. (Basta volver
+a \olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra}.) A menos que
+la existencia de un conjunto Dedekind-infinito pueda establecerse mediante
+la «lógica» o «las leyes puras del pensamiento», el proyecto se detiene.
+
+Así pues, ¿\emph{puede} establecerse mediante «las leyes puras del
+pensamiento» la existencia de un conjunto Dedekind-infinito? Este fue el
+intento de Dedekind:
+\begin{quote}
+  Mi propio reino de pensamientos, es decir, la totalidad $S$ de todas las
+  cosas que pueden ser objetos de mi pensamiento, es infinito. Pues si $s$
+  designa un elemento de~$S$, entonces el pensamiento $s'$ de que~$s$ puede
+  ser objeto de mi pensamiento es él mismo un elemento de~$S$. Si
+  consideramos esto como una imagen $\phi(s)$ del elemento~$s$, entonces
+  \dots~$S$ es infinito [en el sentido de Dedekind], como se quería
+  demostrar.
+	\citep[\S66]{Dedekind1888}
+\end{quote}
+Resulta muy sorprendente encontrar algo así en medio de un libro compuesto
+en gran parte por demostraciones matemáticas sumamente rigurosas. Conviene
+hacer dos observaciones.
+
+Primera: esta «demostración» apenas posee lo que hoy reconoceríamos como un
+carácter «matemático». Habla de objetos psicológicos (pensamientos), y además
+de objetos meramente \emph{posibles}.
+
+Segunda: al menos tal como hemos presentado las álgebras de Dedekind, esta
+«demostración» tiene una deficiencia técnica directa. Si el argumento de
+Dedekind tiene éxito, solo establece que existen infinitas cosas (en
+concreto, infinitos pensamientos). Pero Dedekind también debe darnos una
+razón para considerar~$S$ como un único \emph{conjunto} con infinitos
+!!{element}s, en lugar de considerar~$S$ como \emph{ciertas cosas} (en
+plural).
+
+El hecho de que Dedekind no viera aquí una laguna puede sugerir que su uso de
+la palabra «totalidad» no coincide exactamente con \emph{nuestro} uso de la
+palabra «conjunto».\footnote{De hecho, tenemos otras razones para pensar que
+no coincidía; véase \citet[p.~23]{Potter2004}.} Pero esto no sería demasiado
+sorprendente. El proyecto que hemos desarrollado en los dos últimos
+capítulos ---una «construcción» de los naturales y, a partir de ellos, una
+«construcción» de los enteros, los reales y los racionales--- se ha llevado
+a cabo enteramente de manera ingenua. Hemos utilizado este conjunto o aquel
+% Grafía tipográfica del original, no aplicable al español: na\"ively.
+otro según los hemos necesitado, sin establecer muchos principios generales
+acerca de qué conjuntos existen exactamente y cuándo existen. Pero sabemos
+que necesitamos \emph{algunos} principios generales, pues de lo contrario
+caeremos en la paradoja de Russell.
+
+Ha llegado el momento de superar nuestra ingenuidad.
+% Grafía tipográfica del original, no aplicable al español: na\"ivety.
+
+\end{document}

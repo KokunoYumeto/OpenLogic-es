@@ -1,0 +1,168 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: derived-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{der}
+
+\olsection{Reglas derivadas}
+
+Encontrar y escribir !!{derivation}s es, evidentemente, difícil,
+engorroso y repetitivo. Por ejemplo, con mucha frecuencia queremos
+pasar de $!A \lif !B$ a $\Box !A \lif \Box !B$, es decir, aplicar la
+regla~\RK. Esto exige aplicar \Nec, anotar después la instancia adecuada
+de~\Ax{K} y aplicar~\MP. Para pasar de $!A \lif !B$ y $!B \lif !C$ a
+$!A \lif !C$ hay que anotar la (larga) instancia tautológica
+\[
+(!A \lif !B) \lif ((!B \lif !C) \lif (!A \lif !C))
+\]
+y aplicar \MP{} dos veces. A menudo queremos reemplazar una
+!!{subformula} por una fórmula que sabemos equivalente, por ejemplo,
+\iftag{prvDiamond}{$\Diamond !A$ por $\lnot\Box\lnot !A$}{$\Box !A$ por
+$\lnot\Diamond\lnot !A$}, o $\lnot\lnot !A$ por $!A$. Por ello, en vez de
+escribir la !!{derivation} completa, resulta más conveniente indicar
+sencillamente por qué los pasos intermedios son !!{derivable}s. Con este
+fin, reunamos algunos hechos sobre la !!{derivability}.
+
+\begin{prop}
+  Si $\Log{K} \Proves !A_1$, \dots, $\Log{K} \Proves !A_n$, y $!B$ se
+  sigue de $!A_1$, \dots, $!A_n$ por lógica proposicional, entonces
+  $\Log{K} \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  Si $!B$ se sigue de $!A_1$, \dots,~$!A_n$ por lógica proposicional, entonces
+  \[
+  !A_1 \lif (!A_2 \lif \cdots (!A_n \lif !B)\dots)
+  \]
+  es una instancia tautológica. Aplicar \MP{} $n$ veces proporciona una
+  !!{derivation} de~$!B$.
+\end{proof}
+
+Indicaremos el uso de esta proposición mediante~\PL.
+
+\begin{prop}
+  Si $\Log{K} \Proves !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif
+  !A_n)\dots)$, entonces $\Log{K} \Proves \Box !A_1 \lif (\Box !A_2 \lif
+  \cdots (\Box !A_{n-1} \lif \Box !A_n)\dots)$.
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre $n$, como en la demostración de \olref[nor]{prop:rk}.
+\end{proof}
+
+Indicaremos el uso de esta proposición mediante~\RK. Ilustremos cómo
+estos resultados permiten establecer con mayor facilidad resultados de
+!!{derivability}.
+
+\begin{prop}
+  $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box (!A \land !B)$
+\end{prop}
+
+\begin{proof}
+  \begin{derivation}
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+  \end{derivation}
+\end{proof}
+
+\begin{prop}\ollabel{prop:rewriting}
+  Si $\Log{K} \Proves !A \liff !B$ y $\Log{K} \Proves
+  \Subst{!C}{!A}{q}$, entonces $\Log{K} \Proves \Subst{!C}{!B}{q}$
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[nml][prf][der]{prop:rewriting} probando, por inducción
+  sobre la complejidad de~$!C$, que si $\Log{K} \Proves !A \liff !B$,
+  entonces $\Log{K} \Proves \Subst{!C}{!A}{q} \liff
+  \Subst{!C}{!B}{q}$.
+\end{prob}
+
+Esta proposición resulta especialmente útil cuando queremos convertir
+$\Diamond$ en $\Box$ (o a la inversa), o eliminar dobles negaciones
+dentro de !!a{formula}. En lo sucesivo, indicaremos las aplicaciones de
+\olref{prop:rewriting} mediante «$!B$ en lugar de $!A$» siempre que reescribamos
+!!a{formula}~$!C(!A)$ como~$!C(!B)$. En otras palabras, «$!B$ en lugar de $!A$»
+abrevia:
+  \begin{derivation}
+    & $\Proves !C(!A)$ \\
+    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!B)$ & por \olref{prop:rewriting}
+  \end{derivation}
+Por ejemplo:
+
+\begin{prop}
+  $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$
+\end{prop}
+
+\begin{proof}
+  \iftag{prvDiamond}{% Diamond is primitive
+  \begin{derivation}
+    1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+    \Dual\\
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ en lugar de $\lnot\lnot p$\\
+  \end{derivation}
+  }{% Diamond is defined
+  \begin{derivation}
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ en lugar de $\lnot\lnot p$\\
+  \end{derivation}
+  La fórmula de la línea~$1$ es una instancia de $\lnot q \lif \lnot q$,
+  obtenida sustituyendo $q$ por~$\Box\lnot\lnot p$. $\Diamond\lnot p$ y
+  $\lnot\Box\lnot\lnot p$ son idénticas, pues $\Diamond$ se define
+  como~$\lnot\Box\lnot$.}
+\end{proof}
+
+En la !!{derivation} anterior, el paso final «$p$ en lugar de $\lnot\lnot p$»
+abrevia
+  \begin{derivation}
+    & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+    p$\\
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & por \olref{prop:rewriting}
+  \end{derivation}
+Los papeles de $!C(q)$, $!A$ y $!B$ en \olref{prop:rewriting} los
+desempeñan aquí, respectivamente, $\lnot \Box q \lif \Diamond \lnot p$,
+$\lnot\lnot p$ y~$p$.
+
+Cuando !!a{formula} contiene una !!{subformula} $\lnot\Diamond !A$,
+podemos reemplazarla por $\Box\lnot !A$ mediante
+\olref{prop:rewriting}, pues $\Log{K} \Proves \lnot\Diamond !A \liff
+\Box\lnot !A$. Indicaremos este reemplazo y otros similares simplemente
+mediante «$\Box\lnot$ en lugar de $\lnot\Diamond$».
+
+La siguiente proposición justifica que podamos establecer resultados de
+!!{derivability} esquemáticamente. Por ejemplo, la proposición anterior
+no solo establece que $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot
+p$, sino también $\Log{K} \Proves \lnot\Box !A \lif \Diamond \lnot !A$
+para una fórmula~$!A$ arbitraria.
+
+\begin{prop}
+  Si $!A$ es una instancia de sustitución de $!B$ y $\Log{K} \Proves !B$,
+  entonces $\Log{K} \Proves !A$.
+\end{prop}
+
+\begin{proof}
+  Es tedioso, pero rutinario, verificar (por inducción sobre la longitud
+  de la !!{derivation} de~$!B$) que aplicar una sustitución a una
+  !!{derivation} completa produce también una !!{derivation} correcta.
+  En concreto, las instancias de sustitución de instancias tautológicas
+  son a su vez instancias tautológicas; las instancias de sustitución de
+  instancias de~\iftag{prvDiamond}{\Dual{} y~}{}\Ax{K} son a su vez
+  instancias de~\iftag{prvDiamond}{\Dual{} y~}{}\Ax{K}; y las
+  aplicaciones de \MP{} y~\Nec{} siguen siendo correctas al sustituir
+  !!{propositional variable}s por !!{formula}s tanto en la premisa o las
+  premisas como en la conclusión.
+\end{proof}
+
+
+\end{document}

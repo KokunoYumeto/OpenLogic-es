@@ -1,0 +1,149 @@
+% Part: methods
+% Chapter: induction
+% Section: inductive-definitions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{ind}{idf}
+
+\olsection{Definiciones inductivas}
+
+En lógica se definen muy a menudo tipos de objetos \emph{inductivamente}, es
+decir, especificando reglas que determinan qué cuenta como objeto del tipo que
+se define y explican cómo obtener objetos nuevos de ese tipo a partir de otros
+anteriores. Por ejemplo, suelen definirse por inducción tipos especiales de
+secuencias de símbolos, como los términos y las !!{formula}s de un lenguaje.
+Como ejemplo sencillo, considérense cadenas formadas por las letras
+$\mathrm{a}$, $\mathrm{b}$, $\mathrm{c}$, $\mathrm{d}$, el símbolo~$\circ$ y
+los corchetes $[$ y $]$, como ``$[[\mathrm{c} \circ \mathrm{d}][$'',
+``$[\mathrm{a}[]\circ]$'', ``$\mathrm{a}$'' o ``$[[\mathrm{a} \circ
+\mathrm{b}]\circ \mathrm{d}]$''. Probablemente se perciba algo ``incorrecto''
+en las dos primeras cadenas: en la primera los corchetes no están en absoluto
+``equilibrados'', y puede parecer que ``$\circ$'' debería ``conectar''
+expresiones que tengan sentido por sí mismas. La tercera y la cuarta cadena
+parecen mejores: cada ``$[$'' tiene un ``$]$'' de cierre (si hay alguno), y a
+cada lado de todo $\circ$ pueden encontrarse expresiones ``admisibles''
+rodeadas por un par de corchetes.
+
+Se desea especificar con precisión qué cuenta como ``término admisible''.
+Ante todo, cada letra por sí sola es admisible. Todo lo que no sea simplemente
+una letra debería tener la forma ``$[t \circ s]$'', donde $s$ y $t$ sean a su
+vez admisibles. Recíprocamente, si $t$ y $s$ son admisibles, puede formarse un
+nuevo término admisible colocando un $\circ$ entre ellos y rodeándolos con un
+par de corchetes. Estas operaciones pueden utilizarse para \emph{definir} el
+conjunto de términos admisibles. Esta es una \emph{definición inductiva}.
+
+\begin{defn}[Términos admisibles]
+  El conjunto de \emph{términos admisibles} se define inductivamente como sigue:
+  \begin{enumerate}
+  \item Toda letra $\mathrm{a}$, $\mathrm{b}$, $\mathrm{c}$,
+    $\mathrm{d}$ es un término admisible.
+  \item Si $s_1$ y $s_2$ son términos admisibles, entonces
+    $[s_1 \circ s_2]$ también lo es.
+  \item Ninguna otra cosa es un término admisible.
+  \end{enumerate}
+\end{defn}
+
+Esta definición dice que algo cuenta como término admisible si y solo si puede
+construirse conforme a las dos condiciones (1) y~(2) en un número finito de
+pasos. En el primer paso se construyen todos los términos admisibles formados
+únicamente por letras aisladas, es decir,
+\[
+\mathrm{a}, \mathrm{b}, \mathrm{c}, \mathrm{d}
+\]
+En el segundo paso se aplica (2) a los términos construidos. Se obtiene
+\[
+[\mathrm{a} \circ \mathrm{a}], [\mathrm{a} \circ \mathrm{b}],
+[\mathrm{b} \circ \mathrm{a}], \dots, [\mathrm{d} \circ \mathrm{d}]
+\]
+para todas las combinaciones de dos letras. En el tercer paso se vuelve a
+aplicar (2) a cualesquiera dos términos admisibles construidos hasta entonces.
+Se obtienen nuevos términos admisibles como $[\mathrm{a} \circ [\mathrm{a}
+\circ \mathrm{a}]]$---donde $t$ es $\mathrm{a}$ del paso~1 y $s$ es
+$[\mathrm{a} \circ \mathrm{a}]$ del paso~2---y $[[\mathrm{b} \circ
+\mathrm{c}] \circ [\mathrm{d} \circ \mathrm{b}]]$, construido a partir de los
+dos términos $[\mathrm{b} \circ \mathrm{c}]$ y $[\mathrm{d} \circ
+\mathrm{b}]$ del paso~2. Y así sucesivamente. La cláusula (3) impide que algo
+no construido de esta manera se cuele en el conjunto de términos admisibles.
+
+Obsérvese que todavía no se ha demostrado que toda secuencia de símbolos que
+``parezca'' admisible lo sea según esta definición. Sin embargo, debería estar
+claro que todo lo que puede construirse sí ``parece admisible'': los corchetes
+están equilibrados y $\circ$ conecta partes que son admisibles por sí mismas.
+
+La característica fundamental de las definiciones inductivas es que, si se
+desea demostrar algo sobre todos los términos admisibles, la definición indica
+qué casos deben considerarse. Por ejemplo, si se dice que $t$ es un término
+admisible, la definición inductiva indica qué forma puede tener $t$: $t$ puede ser
+una letra, o bien $[s_1 \circ s_2]$ para algún par de términos admisibles $s_1$
+y~$s_2$. Por la cláusula (3), estas son las únicas posibilidades.
+
+Al demostrar afirmaciones sobre todos los miembros de un conjunto definido
+inductivamente, la forma fuerte de la inducción adquiere especial importancia.
+Por ejemplo, supóngase que se desea demostrar que, para todo término admisible
+de longitud~$n$, el número de $[$ que contiene es~$< n/2$. Esto puede verse como
+una afirmación sobre todo~$n$: para cada $n$, el número de $[$ de cualquier
+término admisible de longitud~$n$ es $< n/2$.
+
+\begin{prop}
+  Para todo $n$, el número de $[$ de un término admisible de longitud~$n$ es
+  $< n/2$.
+\end{prop}
+
+\begin{proof}
+Para demostrar este resultado por inducción (fuerte), hay que mostrar que la
+siguiente afirmación condicional es verdadera:
+\begin{quote}
+  Si, para todo $l < k$, cualquier término admisible de longitud~$l$ tiene
+  $< l/2$ símbolos $[$, entonces cualquier término admisible de longitud~$k$
+  tiene $< k/2$ símbolos $[$.
+\end{quote}
+Para mostrar este condicional, supóngase verdadero su antecedente, es decir,
+supóngase que, para todo $l<k$, los términos admisibles de longitud~$l$
+contienen $< l/2$ símbolos $[$. Este supuesto se denomina hipótesis de
+inducción. Se desea mostrar lo mismo para los términos admisibles de longitud~$k$.
+
+Supóngase, pues, que $t$ es un término admisible de longitud~$k$. Como los
+términos admisibles se definen inductivamente, hay dos casos: (1)~$t$ es una
+letra aislada, o (2)~$t$ es $[s_1 \circ s_2]$ para ciertos términos admisibles
+$s_1$ y~$s_2$.
+\begin{enumerate}
+\item $t$ es una letra. Entonces $k = 1$ y el número de $[$ en $t$ es~$0$.
+Como $0 < 1/2$, se cumple la afirmación.
+\item $t$ es $[s_1 \circ s_2]$ para ciertos términos admisibles $s_1$ y~$s_2$.
+  Sea $l_1$ la longitud de~$s_1$ y $l_2$ la longitud de~$s_2$. Entonces la
+  longitud~$k$ de $t$ es $l_1+l_2+3$ (las longitudes de $s_1$ y $s_2$ más los
+  tres símbolos $[$, $\circ$, $]$). Como $l_1+l_2+3$ siempre es mayor que
+  $l_1$, $l_1 < k$. De manera análoga, $l_2 < k$. Esto significa que la
+  hipótesis de inducción se aplica a los términos $s_1$ y~$s_2$: el
+  número~$m_1$ de $[$ en $s_1$ es $< l_1/2$, y el número~$m_2$ de $[$ en~$s_2$
+  es $< l_2/2$.
+
+  El número de $[$ en $t$ es el número de $[$ en~$s_1$, más el número de $[$
+  en~$s_2$, más~$1$, es decir, es $m_1 + m_2 + 1$. Como $m_1 < l_1/2$ y $m_2
+  < l_2/2$, se tiene:
+  \[
+  m_1 + m_2 + 1 < \frac{l_1}{2} + \frac{l_2}{2} + 1 = \frac{l_1+l_2+2}{2} < \frac{l_1+l_2+3}{2} = k/2.
+  \]
+\end{enumerate}
+En cada caso se ha mostrado que el número de $[$ en $t$ es $< k/2$ (sobre la
+base de la hipótesis de inducción). Por inducción fuerte se sigue la proposición.
+\end{proof}
+
+\begin{prob}
+  Defina el conjunto de términos superadmisibles mediante
+  \begin{enumerate}
+  \item Toda letra $\mathrm{a}$, $\mathrm{b}$, $\mathrm{c}$,
+    $\mathrm{d}$ es un término superadmisible.
+  \item Si $s$ es un término superadmisible, entonces $[s]$ también lo es.
+  \item Si $s_1$ y $s_2$ son términos superadmisibles, entonces
+    $[s_1 \circ s_2]$ también lo es.
+  \item Ninguna otra cosa es un término superadmisible.
+  \end{enumerate}
+  Muestre que el número de $[$ de un término superadmisible~$t$ de longitud~$n$ es
+    $\le n/2 +1$.
+\end{prob}
+
+\end{document}

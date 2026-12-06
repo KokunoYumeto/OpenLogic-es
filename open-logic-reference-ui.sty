@@ -1,0 +1,52 @@
+% Native reference UI; new adapter code MIT. Original names retain edition licence.
+\newcommand*\OLPLocaleReferenceNames{%
+\Crefname{axiom}{Axioma}{Axiomas}%
+\Crefname{case}{Caso}{Casos}%
+\Crefname{chapter}{Capítulo}{Capítulos}%
+\Crefname{conv}{Convención}{Convenciones}%
+\Crefname{cor}{Corolario}{Corolarios}%
+\Crefname{defn}{Definición}{Definiciones}%
+\Crefname{ex}{Ejemplo}{Ejemplos}%
+\Crefname{figure}{Figura}{Figuras}%
+\Crefname{lem}{Lema}{Lemas}%
+\Crefname{note}{Nota}{Notas}%
+\Crefname{page}{P.}{Pp.}%
+\Crefname{part}{Parte}{Partes}%
+\Crefname{prob}{Problema}{Problemas}%
+\Crefname{probd}{Problema}{Problema}%
+\Crefname{prop}{Proposición}{Proposiciones}%
+\Crefname{rem}{Observación}{Observaciones}%
+\Crefname{section}{Sección}{Secciones}%
+\Crefname{table}{Tabla}{Tablas}%
+\Crefname{thm}{Teorema}{Teoremas}%
+\crefname{axiom}{axioma}{axiomas}%
+\crefname{case}{caso}{casos}%
+\crefname{chapter}{capítulo}{capítulos}%
+\crefname{conv}{convención}{convenciones}%
+\crefname{cor}{corolario}{corolarios}%
+\crefname{defn}{definición}{definiciones}%
+\crefname{ex}{ejemplo}{ejemplos}%
+\crefname{figure}{figura}{figuras}%
+\crefname{lem}{lema}{lemas}%
+\crefname{note}{nota}{notas}%
+\crefname{page}{p.}{pp.}%
+\crefname{part}{parte}{partes}%
+\crefname{prob}{problema}{problemas}%
+\crefname{probd}{Problema}{Problema}%
+\crefname{prop}{proposición}{proposiciones}%
+\crefname{rem}{observación}{observaciones}%
+\crefname{section}{sección}{secciones}%
+\crefname{table}{tabla}{tablas}%
+\crefname{thm}{teorema}{teoremas}%
+\def\crefpairconjunction{ y }%
+\def\crefmiddleconjunction{, }%
+\def\creflastconjunction{ y }%
+\def\crefpairgroupconjunction{ y }%
+\def\crefmiddlegroupconjunction{, }%
+\def\creflastgroupconjunction{ y }%
+\def\crefrangeconjunction{--}%
+\renewcommand*\figurename{Figura}%
+\renewcommand*\tablename{Tabla}%
+}
+\AddToHook{begindocument/end}{\OLPLocaleReferenceNames}
+\expandafter\addto\csname extrasspanish\endcsname{\OLPLocaleReferenceNames}

@@ -1,0 +1,107 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{replacement}{extrinsic}
+\olsection[Consideraciones extrínsecas]{Consideraciones extrínsecas sobre el reemplazo}
+
+Se comienza considerando un intento \emph{extrínseco} de justificar el reemplazo.
+Boolos propone el siguiente. 
+\begin{quote}
+  [\ldots] la razón para adoptar los axiomas de reemplazo es bastante sencilla:
+  tienen muchas consecuencias deseables y (aparentemente) ninguna indeseable.
+  Además de teoremas sobre la concepción iterativa, las consecuencias incluyen
+  una teoría satisfactoria, aunque quizá no ideal, de los números infinitos, y un
+  resultado sumamente deseable que justifica las definiciones inductivas sobre
+  relaciones bien fundadas.
+  \citep[229]{Boolos1971}
+\end{quote}		
+La idea central de Boolos es que debe justificarse el reemplazo por sus frutos. Y
+los frutos concretos que menciona son los temas tratados en los últimos
+capítulos. El reemplazo permitió demostrar que los ordinales de von Neumann eran
+excelentes sustitutos de la idea de un tipo de buen orden (esta es la ``teoría
+satisfactoria, aunque quizá no ideal, de los números infinitos''). El reemplazo también
+permitió definir los $V_\alpha$, establecer la noción de rango y demostrar la
+inducción-$\in$ (esto corresponde a los ``teoremas sobre la concepción
+iterativa''). Por último, el reemplazo permite demostrar el teorema de recursión
+transfinita (estas son las ``definiciones inductivas sobre relaciones bien
+fundadas''). 
+
+Estas son, en efecto, consecuencias deseables. Pero ¿bastan esas consecuencias
+deseables para \emph{justificar} el reemplazo? \emph{No}. Al menos, no de manera
+directa. 
+
+He aquí un problema sencillo. Aunque se han enunciado algunas consecuencias
+deseables del reemplazo, muchas de ellas podrían haberse obtenido por otros
+medios. Sin embargo, esto no es tan conocido como debería, por lo que conviene
+detenerse a explicar la situación. 
+
+Existe una teoría de conjuntos sencilla, la teoría de niveles, o $\LT$ para
+abreviar.\footnote{Las primeras versiones de $\LT$ son las de
+\citet{Montague1965} y \citet{Scott1974}; \citet{Potter2004} la simplificó y le
+dedicó un libro; y \citet{ButtonLT1} ha
+simplificado recientemente aún más $\LT$.} Los axiomas de $\LT$ son únicamente
+extensionalidad, separación y la afirmación de que todo conjunto es subconjunto
+de algún \emph{nivel}, donde ``nivel'' se define ingeniosamente para que los
+niveles se comporten como los ya conocidos $V_\alpha$. Así, $\ZF$ demuestra
+$\LT$; pero $\LT$ es \emph{mucho} más débil que $\ZF$. De hecho, $\LT$ no
+proporciona pares, conjuntos potencia, infinito ni reemplazo. Sea $\Zr$ el
+resultado de añadir infinito y conjuntos potencia a $\LT$; esto proporciona
+también pares, por lo que $\Zr$ es al menos tan fuerte como $\Z$. Pero, de
+hecho, $\Zr$ es estrictamente más fuerte que $\Z$, pues añade la afirmación de
+que todo conjunto tiene un rango (de ahí la sugerencia de llamarlo $\Zr$). En
+efecto, $\Zr$ proporciona: una teoría de ordinales perfectamente satisfactoria;
+  resultados que estratifican la jerarquía en etapas bien ordenadas; una
+  demostración de la inducción-$\in$; y una \emph{versión} de la recursión
+  transfinita. 
+
+En resumen: aunque Boolos no lo sabía, todas las consecuencias deseables que
+menciona podrían haberse alcanzado \emph{sin} reemplazo; solo necesitaba
+utilizar $\Zr$ en lugar de $\Z$. 
+
+(Dado todo esto, ¿por qué se siguió la vía convencional de enseñar $\ZF$ en
+lugar de $\LT$ y $\Zr$? Hay dos razones. Primera: por motivos puramente
+históricos, comenzar por $\LT$ se aparta bastante del uso estándar; se pretendía
+proporcionar los medios para leer exposiciones más convencionales de teoría de
+conjuntos. Segunda: cuando se esté en condiciones de apreciar $\LT$ y $\Zr$,
+bastará con leer \citealt{Potter2004} y \citealt{ButtonLT1}.)
+
+Por supuesto, como $\Zr$ es estrictamente más débil que $\ZF$, hay resultados
+que $\ZF$ demuestra y que $\Zr$ deja abiertos. Por ello podría intentarse
+justificar el reemplazo por razones extrínsecas señalando uno de esos resultados.
+Pero, una vez que se sabe utilizar $\Zr$, resulta bastante difícil hallar muchos
+ejemplos de cosas que (a) queden resueltas por el reemplazo y no por otros medios,
+y (b) sean intuitivamente verdaderas. (Para más detalles, véase
+\citealt[\S13.2]{Potter2004}.)
+
+La conclusión es la siguiente. Para ofrecer una justificación extrínseca
+convincente del reemplazo, habría que encontrar un resultado que \emph{no pueda}
+alcanzarse sin reemplazo. Y no es una empresa fácil. 
+
+Considérese otro problema que se plantea en todo intento de ofrecer una
+justificación puramente extrínseca del reemplazo. (Quizá este problema sea más
+fundamental que el primero.) Boolos no se limita a señalar que el reemplazo tiene
+muchas consecuencias deseables. También afirma que el reemplazo no tiene
+``(aparentemente) ninguna consecuencia indeseable''. Pero la salvedad entre
+paréntesis, ``aparentemente'', es sin duda absolutamente crucial.
+
+Recuérdese cómo se llegó hasta aquí: la comprensión ingenua % Na\"ive
+ condujo a una
+inconsistencia, y se respondió a ella adoptando la concepción acumulativa e
+iterativa de conjunto. Esta concepción viene acompañada de un relato que,
+según se espera, garantiza su consistencia. Pero, si no puede justificarse
+el reemplazo desde dentro de ese relato, entonces no hay (todavía) motivo para
+creer que $\ZF$ sea consistente. O, mejor dicho: no hay motivo para creer que
+$\ZF$ sea consistente, salvo el hecho (quizá meramente contingente) de que
+nadie ha descubierto \emph{aún} una contradicción. En ese sentido preciso, el
+comentario de Boolos parece reducirse a esto: ``(aparentemente) $\ZF$ es
+consistente''. Debe exigirse una garantía de consistencia mayor que esta. 
+
+Este problema afectará a todo intento \emph{puramente} extrínseco de justificar
+Reemplazo, es decir, a toda justificación formulada únicamente en términos de
+las consecuencias (conocidas) de $\ZF$. Por tanto, se buscará una justificación
+\emph{intrínseca} del reemplazo, es decir, una justificación que sugiera que el
+relato ofrecido sobre los conjuntos ya nos compromete, de algún modo, con
+el reemplazo. 
+
+\end{document}

@@ -1,0 +1,67 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: soundness-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{scp}
+
+\olsection{Corrección y completitud}
+
+También introduciremos sistemas de !!{derivation} para la lógica de primer
+orden. Los lógicos han desarrollado muchos sistemas de !!{derivation}, pero
+todos definen la misma relación de !!{derivability} entre !!{sentence}s.
+Decimos que $\Gamma$ \emph{deriva}~$!A$, $\Gamma \Proves !A$, si existe
+!!a{derivation} de una clase definida con precisión. Las !!{derivation}s
+son siempre disposiciones finitas de símbolos: quizá una lista de
+!!{sentence}s o alguna estructura más complicada. La finalidad de los
+sistemas de !!{derivation} es proporcionar una herramienta para determinar
+si !!a{sentence} es consecuencia lógica de algún conjunto~$\Gamma$. Para cumplir
+esa finalidad, debe darse $\Gamma \Entails !A$ si y solo si $\Gamma
+\Proves !A$.
+
+Si $\Gamma \Proves !A$ pero no $\Gamma \Entails !A$, nuestro sistema de !!{derivation} sería demasiado fuerte: demostraría demasiado. La propiedad de
+que, si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$, se denomina
+\emph{corrección} y es un requisito mínimo de todo buen sistema de !!{derivation}. Por otra parte, si $\Gamma \Entails !A$ pero no $\Gamma
+\Proves !A$, entonces nuestro sistema de !!{derivation} es demasiado débil:
+no demuestra lo suficiente. La propiedad de que, si $\Gamma \Entails !A$,
+entonces $\Gamma \Proves !A$, se denomina \emph{completitud}. La corrección
+suele ser relativamente fácil de demostrar (por inducción sobre la
+estructura de las !!{derivation}s, que se definen inductivamente). La
+completitud es más difícil de demostrar.
+
+La corrección y la completitud tienen varias consecuencias importantes. Si
+un conjunto de !!{sentence}s~$\Gamma$ deriva una contradicción (como
+$!A \land \lnot !A$), se denomina \emph{inconsistente}. Los conjuntos
+$\Gamma$ inconsistentes no pueden tener ningún modelo: son insatisfacibles.
+De la completitud se sigue el recíproco: todo $\Gamma$ que no sea
+inconsistente ---o, como diremos, que sea \emph{consistente}--- tiene un
+modelo. De hecho, esta afirmación equivale a la completitud y es la forma de
+la completitud que demostraremos. Es un resultado profundo y quizá
+sorprendente: el mero hecho de que no pueda demostrarse $!A \land \lnot !A$
+a partir de $\Gamma$ garantiza que existe !!a{structure} tal como la
+describe $\Gamma$. Por tanto, la completitud responde a la pregunta: ¿qué
+conjuntos de !!{sentence}s tienen modelos? Respuesta: todos y solo los
+conjuntos consistentes.
+
+Los teoremas de corrección y completitud tienen dos consecuencias
+importantes: el teorema de compacidad y el teorema de L\"owenheim--Skolem.
+Son resultados importantes de la teoría de modelos y pueden utilizarse para
+establecer muchos resultados interesantes. Ya hemos mencionado dos: la
+lógica de primer orden no puede expresar que el !!{domain} de
+!!a{structure} sea finito ni que sea !!{nonenumerable}.
+
+Históricamente, todo esto ---cómo definir la sintaxis y la semántica de la
+lógica de primer orden, cómo definir buenos sistemas de !!{derivation}, cómo
+demostrar que son correctos y completos, cómo aclarar qué puede y qué no
+puede expresarse en lenguajes de primer orden--- tardó mucho tiempo en
+comprenderse y formularse correctamente. Hoy sabemos cómo hacerlo, pero
+recorrer todos los detalles todavía puede resultar confuso y tedioso. No
+obstante, también es importante, porque los métodos desarrollados aquí para
+el lenguaje formal de la lógica de primer orden se aplican por doquier en la
+lógica, la informática y la lingüística. Por ello, trabajar detenidamente
+los detalles compensa a largo plazo.
+
+\end{document}

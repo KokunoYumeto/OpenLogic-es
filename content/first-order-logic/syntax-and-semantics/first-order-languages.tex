@@ -1,0 +1,161 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: first-order-languages
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{fol}
+
+\olsection{Lenguajes de primer orden}
+
+
+Las expresiones de la lógica de primer orden se construyen a partir de un
+vocabulario básico que contiene \emph{!!{variable}s},
+\emph{!!{constant}s}, \emph{!!{predicate}s} y, en ocasiones,
+\emph{!!{function}s}. A partir de estos elementos, junto con conectivas
+lógicas, cuantificadores y signos de puntuación como paréntesis y comas, se
+forman \emph{términos} y \emph{!!{formula}s}.
+
+\begin{explain}
+Informalmente, los !!{predicate}s son nombres de propiedades y relaciones,
+los !!{constant}s son nombres de objetos individuales y los !!{function}s
+son nombres de funciones. Estos, con excepción de el
+!!{identity}~$\eq$, son los \emph{símbolos no lógicos} y, en conjunto,
+constituyen un lenguaje. Todo lenguaje de primer orden~$\Lang L$ queda
+determinado por sus símbolos no lógicos. En el caso más general, $\Lang L$
+contiene una cantidad infinita de símbolos de cada clase.
+\end{explain}
+
+En el caso general, utilizamos los siguientes símbolos en la lógica de
+primer orden:
+
+\begin{enumerate}
+\item Símbolos lógicos
+\begin{enumerate}
+\item Conectivas lógicas y cuantificadores:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negación)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (conjunción)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (disyunción)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{prvAll}{\ycomma $\lforall$ (cuantificador universal)}{}%
+  \iftag{prvEx}{\ycomma $\lexists$ (cuantificador existencial)}{}.
+\tagitem{prvFalse}{La constante proposicional para la !!{falsity}~$\lfalse$.}{}
+\tagitem{prvTrue}{La constante proposicional para la !!{truth}~$\ltrue$.}{}
+\item El !!{identity} binario~$\eq$.
+\item Un conjunto !!{denumerable} de !!{variable}s: $\Obj v_0$, $\Obj v_1$, $\Obj
+  v_2$, \dots
+\end{enumerate}
+\item Símbolos no lógicos, que constituyen el \emph{lenguaje
+  estándar} de la lógica de primer orden
+\begin{enumerate}
+\item Un conjunto !!{denumerable} de !!{predicate}s de $n$ lugares para cada $n>0$: $\Obj
+  A^n_0$, $\Obj A^n_1$, $\Obj A^n_2$, \dots
+\item Un conjunto !!{denumerable} de !!{constant}s: $\Obj c_0$, $\Obj c_1$, $\Obj
+  c_2$, \dots.
+\item Un conjunto !!{denumerable} de !!{function}s de $n$ lugares para cada $n>0$:
+  $\Obj f^n_0$, $\Obj f^n_1$, $\Obj f^n_2$, \dots
+\end{enumerate}
+\item Signos de puntuación: (, ) y la coma.
+\end{enumerate}
+
+La mayoría de nuestras definiciones y resultados se formularán para el
+lenguaje estándar completo de la lógica de primer orden. Sin embargo, según
+la aplicación, también podremos restringir el lenguaje a solo unos pocos
+!!{predicate}s, !!{constant}s y !!{function}s.
+
+\begin{ex}
+El lenguaje~$\Lang L_A$ de la aritmética contiene un solo
+!!{predicate} binario~$<$, un solo !!{constant}~$\Obj 0$, un
+!!{function} unario~$\prime$ y dos !!{function}s binarios~$+$ y~$\times$.
+\end{ex}
+
+\begin{ex}
+El lenguaje de la teoría de conjuntos~$\Lang L_Z$ contiene únicamente el
+!!{predicate} binario~$\in$.
+\end{ex}
+
+\begin{ex}
+El lenguaje de los órdenes~$\Lang L_\le$ contiene únicamente el
+!!{predicate} binario~$\le$.
+\end{ex}
+
+De nuevo, se trata de convenciones: oficialmente, estos símbolos son solo
+alias; por ejemplo, $<$, $\in$ y $\le$ son alias de $\Obj A^2_0$; $\Obj 0$,
+de $\Obj c_0$; $\prime$, de $\Obj f^1_0$; $+$, de $\Obj f^2_0$; y $\times$,
+de $\Obj f^2_1$.
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+Además de las conectivas primitivas y
+\iftag{notprvEx,notprvAll}{el cuantificador}{los cuantificadores} introducidos
+anteriormente, también utilizamos los siguientes símbolos \emph{definidos}:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (negación)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (conjunción)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (disyunción)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defAll}{\ycomma $\lforall$ (cuantificador universal)}{}%
+  \iftag{defEx}{\ycomma $\lexists$ (cuantificador existencial)}{}%
+  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}%
+  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}}{}.
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+Un símbolo definido no forma parte oficialmente del lenguaje, sino que se
+introduce como una abreviatura informal: permite abreviar fórmulas que, si
+solo utilizáramos símbolos primitivos, llegarían a ser bastante largas.
+Esta es una ventaja evidente. Sin embargo, la ventaja mayor consiste en que
+las demostraciones se vuelven más breves. Si un símbolo es primitivo, debe
+tratarse por separado en las demostraciones. Por tanto, cuantos más símbolos
+primitivos haya, más largas serán nuestras demostraciones.
+\end{explain}
+\end{tagblock}
+
+% Alternate symbols
+
+\begin{intro}
+Quizá se conozcan una terminología y unos símbolos distintos de los que
+utilizamos arriba. Los textos de lógica (y quienes la enseñan) suelen emplear
+$\sim$, $\neg$ o~!\ para la «negación», y $\wedge$, $\cdot$ o $\&$ para la
+«conjunción». Como símbolos del «condicional» o de la «implicación» se
+utilizan habitualmente $\rightarrow$, $\Rightarrow$ y $\supset$.
+\iftag{prvIff,defIff}{Como símbolos del «bicondicional», de la
+  «biimplicación» o de la «equivalencia (material)» se utilizan
+  $\leftrightarrow$, $\Leftrightarrow$ y $\equiv$.}{}
+\iftag{prvFalse,defFalse}{El símbolo $\lfalse$ recibe diversos nombres:
+  «falsedad», «falsum», «absurdo» o «fondo».}{}
+\iftag{prvTrue,defTrue}{El símbolo $\ltrue$ recibe diversos nombres:
+  «verdad», «verum» o «cima».}{}
+
+Es convencional utilizar letras minúsculas del comienzo del alfabeto latino
+(por ejemplo, $a$, $b$, $c$) para los !!{constant}s (llamados a veces
+nombres), y letras minúsculas del final (por ejemplo, $x$, $y$, $z$) para
+las !!{variable}s. Los cuantificadores se combinan con !!{variable}s, por
+ejemplo, $x$; entre las variantes de notación se encuentran $\forall x$,
+$(\forall x)$, $(x)$, $\Pi x$ y $\bigwedge_x$ para el cuantificador
+universal, y $\exists x$, $(\exists x)$, $(Ex)$, $\Sigma x$ y $\bigvee_x$
+para el cuantificador existencial.
+\end{intro}
+
+\begin{explain}
+Podríamos tratar todos los operadores proposicionales y ambos cuantificadores
+como símbolos primitivos del lenguaje. También podríamos elegir un repertorio
+más pequeño de símbolos primitivos y tratar los demás !!{operator}s como
+definidos. Entre los conjuntos «completos en el sentido veritativo-funcional» de
+operadores booleanos se encuentran $\{ \lnot, \lor \}$, $\{ \lnot, \land
+\}$ y $\{ \lnot, \lif\}$; cualquiera de ellos puede combinarse con uno de
+los cuantificadores para obtener un lenguaje de primer orden expresivamente
+completo.
+
+Quizá se conozcan otros dos !!{operator}s: la barra de Sheffer~$|$ (llamada
+así por Henry Sheffer) y la flecha de Peirce~$\downarrow$, conocida también
+como daga de Quine. Con sus interpretaciones usuales de «nand» y «nor»,
+respectivamente, cada uno de estos operadores es por sí solo completo
+en el sentido veritativo-funcional.
+\end{explain}
+
+\end{document}

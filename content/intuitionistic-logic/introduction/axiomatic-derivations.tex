@@ -1,0 +1,72 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: axiomatic-derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{int}{axd}
+
+\olsection{\usetoken{P}{derivation} axiomáticas}
+
+Los sistemas axiomáticos de !!{derivation} para la lógica proposicional
+intuicionista son los conceptualmente más sencillos y los primeros desde el
+punto de vista histórico. Funcionan igual que en la lógica
+proposicional clásica.
+
+\begin{defn}[!!^{derivability}]
+Si $\Gamma$ es un conjunto de !!{formula}s de $\Lang L$, entonces una
+\emph{!!{derivation}} a partir de $\Gamma$ es una secuencia finita $!A_1$,
+\dots,~$!A_n$ de !!{formula}s tal que para cada $i \le n$ se cumple una de
+las condiciones siguientes:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; o bien
+\item $!A_i$ es un axioma; o bien
+\item $!A_i$ se obtiene de ciertos $!A_j$ y $!A_k$, con $j < i$ y $k <
+  i$, mediante modus ponens, es decir, $!A_k \ident !A_j \lif !A_i$.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[Axiomas]
+El conjunto $\PAx$ de \emph{axiomas} de la lógica proposicional intuicionista
+está formado por todas las !!{formula}s de las formas siguientes:
+\begin{align}
+  & (!A \land !B) \lif !A \ollabel{ax:land1}\\
+  & (!A \land !B) \lif !B \ollabel{ax:land2}\\
+  & !A \lif (!B \lif (!A \land !B)) \ollabel{ax:land3}\\
+  & !A \lif (!A \lor !B) \ollabel{ax:lor1}\\
+  & !A \lif (!B \lor !A) \ollabel{ax:lor2}\\
+  & (!A \lif !C) \lif ((!B \lif !C) \lif ((!A \lor !B) \lif !C)) \ollabel{ax:lor3}\\
+  & !A \lif (!B \lif !A) \ollabel{ax:lif1}\\
+  & (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)) \ollabel{ax:lif2}\\
+  & \lfalse \lif !A \ollabel{ax:lfalse1}
+\end{align}
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^a{formula}~$!A$ es \emph{!!{derivable}} a partir de $\Gamma$, lo que se
+escribe $\Gamma \Proves !A$, si existe !!a{derivation} a partir de $\Gamma$
+que termina en $!A$.
+\end{defn}
+
+\begin{defn}[Teoremas]
+!!^a{formula}~$!A$ es un \emph{teorema} si existe !!a{derivation} de~$!A$ a
+partir del conjunto vacío. Escribimos $\Proves !A$ si $!A$ es un teorema y
+$\Proves/ !A$ si no lo es.
+\end{defn}
+
+\begin{prop}
+  Si $\Gamma \Proves !A$ en el sistema axiomático de !!{derivation} de la
+  lógica intuicionista, también se cumple $\Gamma \Proves !A$ en la lógica
+  clásica. En particular, si $!A$ es un teorema intuicionista, también es un
+  teorema clásico.
+\end{prop}
+
+\begin{proof}
+  Todo axioma intuicionista es también un axioma clásico, por lo que toda
+  !!{derivation} de la lógica intuicionista es también !!a{derivation} de la
+  lógica clásica.
+\end{proof}
+
+\end{document}

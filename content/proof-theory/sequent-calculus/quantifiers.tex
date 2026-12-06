@@ -1,0 +1,164 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{qua}
+
+\olsection{Demostraciones regulares y sustitución}
+
+Las reglas de los cuantificadores introducen algunas complicaciones debido a
+las «condiciones de variable propia» que se aplican a las reglas
+\LeftR{\lexists} y~\RightR{\lforall}. La mayoría de estas complicaciones
+pueden tratarse procurando que el !!{constant}~$a$ de estas inferencias no
+vuelva a utilizarse. Introduzcamos la siguiente definición.
+
+\begin{defn}
+!!^a{proof}~$\pi$ de \Log{G1c} o \Log{G3c} es \emph{regular} si
+\begin{enumerate}
+  \item ninguna variable propia~$a$ se usa como variable propia de más de
+  una inferencia \LeftR{\lexists} o~\RightR{\lforall}, y
+  \item si $a$ es la variable propia de una inferencia \LeftR{\lexists}
+  o~\RightR{\lforall}, solo aparece por encima de esa inferencia
+  en~$\pi$.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} Si $\pi$ es regular, termina en
+$\Gamma \Sequent \Delta$, $c$ es !!a{constant} que no se usa como
+variable propia en~$\pi$, y $t$~es un término cerrado que no contiene ninguna
+variable propia de~$\pi$, entonces $\Subst{\pi}{t}{c}$, que resulta de~$\pi$
+al reemplazar toda ocurrencia de~$c$ por~$t$, es una !!{proof} regular.
+El secuente final de $\Subst{\pi}{t}{c}$ es $\Subst{\Gamma}{t}{c}
+\Sequent \Subst{\Delta}{t}{c}$, donde $\Subst{\Gamma}{t}{c} =
+\Setabs{!A(t)}{!A(c) \in \Gamma}$.
+\end{lem}
+
+\begin{proof}
+  Por inducción sobre $\pheight{\pi}$. Si $\pheight{\pi} = 0$, consta
+  simplemente de un axioma. Entonces $\Subst{\pi}{t}{c}$ también es un
+  axioma, pues toda !!{formula}~$!A(c)$ que aparezca en él se convierte
+  en $!A(t)$.
+
+  Si $\pheight{\pi} > 0$, distinguimos casos según la última inferencia
+  de~$\pi$. Los casos de las reglas estructurales (en \Log{G1c}) y de las
+  reglas lógicas para las conectivas proposicionales son fáciles y se dejan
+  como ejercicios. Consideramos los casos en que $\pi$ termina con una
+  inferencia de cuantificador.
+  \begin{enumerate}
+    \item Si la última inferencia es $\RightR{\lforall}$, $\pi$ tiene
+    la forma
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$\Gamma(c) \fCenter \Delta'(c), !A(a,c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(c) \fCenter \Delta'(c), \lforall[x][!A(x,c)]$
+    \DisplayProof
+    \]
+    Por la hipótesis de inducción, $\Subst{\pi'}{t}{c}$ es una
+    !!{proof} regular de $\Gamma(t) \fCenter \Delta'(t), !A(a,t)$. Como
+    $a$ es una variable propia de~$\pi$, $a$~no aparece en~$t$.
+    Por tanto, la última inferencia de $\Subst{\pi}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$\Gamma(t) \fCenter \Delta'(t), !A(a,t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(t) \fCenter \Delta'(t), \lforall[x][!A(x,t)]$
+    \DisplayProof
+    \]
+    es correcta: la conclusión no contiene~$a$.
+    \item Si la última inferencia es $\LeftR{\lforall}$ en \Log{G3c},
+    $\pi$ tiene la forma
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \DisplayProof
+    \]
+    Por la hipótesis de inducción, $\Subst{\pi'}{t}{c}$ es una
+    !!{proof} regular de $!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t)
+    \fCenter \Delta'(t)$. La última inferencia de
+    $\Subst{\pi}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \DisplayProof
+    \]
+    es correcta. El caso de \LeftR{\lforall} en~\Log{G1c} es similar,
+    pero ligeramente menos complicado.
+    \item La última inferencia es \RightR{\lexists} o
+    \LeftR{\lexists}: ejercicio.
+  \end{enumerate}
+  En cada caso, añadimos un secuente al final de una !!{proof} regular
+  (o de dos !!{proof}s regulares en el caso de reglas con dos premisas).
+  El nuevo secuente difiere del secuente final de $\pi$ solo en que $c$
+  fue reemplazada por el término~$t$. Además, las variables propias de $\pi$ y de $\Subst{\pi}{t}{c}$
+  son las mismas. Puesto que se supuso que $t$ no contiene ninguna
+  variable propia de~$\pi$, el nuevo secuente final no contiene ninguna
+  variable propia de $\Subst{\pi}{t}{c}$. En consecuencia,
+  $\Subst{\pi}{t}{c}$ es regular.
+\end{proof}
+
+\begin{prop}
+Si $\pi$ es !!a{proof} de \Log{G1c} o \Log{G3c}, entonces existe una
+!!{proof} regular~$\pi'$ con la misma estructura (en particular, la misma
+!!{height}) que difiere de $\pi$ solo por el reemplazo de variables propias.
+\end{prop}
+
+\begin{proof}
+Solo a efectos de esta demostración, llamemos a una inferencia
+de variable propia de~$\pi$ \emph{limpia} si su variable propia no es la variable propia de otra
+inferencia ni aparece en ningún lugar de~$\pi$ salvo en la subdemostración
+inmediata de la inferencia, y \emph{sucia} en caso contrario. Sea $n$ el
+número de inferencias de variable propia sucias de~$\pi$. Mostramos, por
+inducción sobre~$n$, que $\pi$~puede transformarse en la !!{proof} regular
+requerida~$\pi'$. Si $n=0$, todas las inferencias de variable propia de~$\pi$
+son limpias, así que $\pi$ es regular, y no hay nada que demostrar. En
+caso contrario, elíjase una inferencia de variable propia sucia situada a mayor
+altura, por ejemplo \RightR{\lforall}. La subdemostración~$\pi_1$ de~$\pi$
+que termina en ella tiene la forma
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !A(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+Obsérvese que, como $c$ es una variable propia, no aparece en~$\Gamma$,
+$\Delta$ ni $\lforall[x][!A(x)]$. La demostración $\pi_2$ es regular,
+pues todas sus inferencias de variable propia son limpias. Sea $a$
+!!a{constant} que no aparezca en~$\pi$. Por
+\olref{lem:subst-regular}, $\Subst{\pi_2}{a}{c}$ es una demostración regular
+de $\Gamma \fCenter \Delta, !A(a)$, a la que podemos aplicar
+~$\RightR{\lforall}$. Si reemplazamos $\pi_1$ en~$\pi$ por la demostración
+$\pi_1'$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi_2}{a}{c}$}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+hemos reemplazado una inferencia de variable propia sucia por una limpia, y la
+única diferencia es el reemplazo de la variable propia $c$ por~$a$. La
+demostración resultante tiene a lo sumo $n-1$ inferencias de variable propia sucias, y el
+resultado se sigue de la hipótesis de inducción.
+\end{proof}
+
+No invocaremos explícitamente la proposición que acabamos de demostrar, pero
+supondremos que todas las !!{proof}s consideradas son regulares; si no lo son,
+siempre podemos reemplazar variables propias para hacerlas regulares.
+
+\end{document}

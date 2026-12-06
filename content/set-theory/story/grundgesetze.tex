@@ -1,0 +1,62 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{story}{blv}
+
+\olsection{Apéndice: Ley básica V de Frege}
+
+En \olref[rus]{sec}, explicamos que Russell formuló su
+paradoja como un problema para el sistema expuesto por Frege en sus
+\emph{Grundgesetze}. El sistema de Frege no incluía una
+formulación directa de la comprensión ingenua. Así pues, en este apéndice
+explicaremos muy brevemente qué \emph{incluía} el sistema de Frege, cómo
+se relaciona con la comprensión ingenua y cómo se relaciona con la paradoja de
+Russell.
+
+El sistema de Frege es \emph{de segundo orden} y fue concebido para formular
+la noción de \emph{extensión de un concepto}.\footnote{En sentido estricto,
+Frege intenta formalizar una noción más general: el
+``recorrido de valores'' de una función. Las extensiones de conceptos son un caso
+particular de esta noción más general. Véase \citet[pp.\ 8--9]{Heck2012} para
+los detalles.} Con una notación inspirada en Frege, escribiremos
+$\fregeext{x}{F(x)}$ para \emph{la extensión del concepto~$F$}. Este
+es un recurso que toma un \emph{predicado}, ``$F$'', y lo convierte en
+un \emph{término} (de primer orden), ``$\fregeext{x}{F(x)}$''. Mediante este
+recurso, Frege propuso la siguiente \emph{definición} de pertenencia:
+\[
+	a \in b =_\text{df} \exists G(b = \fregeext{x}{G(x)} \land Ga)
+\]
+en términos aproximados: $a \in b$ si y solo si $a$ cae bajo un concepto cuya extensión es
+$b$. (Obsérvese que el cuantificador ``$\exists G$'' es de segundo orden.) Frege
+también sostuvo el siguiente principio, conocido como \emph{Ley básica V}: 
+$$\fregeext{x}{F(x)} = \fregeext{x}{G(x)} \liff \forall x (Fx \liff Gx)$$
+en términos aproximados: los conceptos tienen extensiones idénticas si y solo si son coextensivos. (De nuevo, tanto ``$F$'' como ``$G$'' están en posición de predicado.) Ahora bien, un principio sencillo conecta la pertenencia con la satisfacción de propiedades:
+
+\begin{lem}[en \emph{Grundgesetze}]\ollabel{lem:Fregeextensions}
+$\forall F \forall a(a \in \fregeext{x}{F(x)} \liff Fa)$
+\end{lem}
+
+\begin{proof} 
+Fijemos $F$ y $a$. Entonces $a \in \fregeext{x}{F(x)}$ si y solo si $\exists G(\fregeext{x}{F(x)}
+= \fregeext{x}{G(x)} \land Ga)$ (por la definición de pertenencia), si y solo si
+$\exists G(\forall x(Fx \liff Gx) \land Ga)$ (por la Ley básica V), si y solo si $Fa$
+(por la lógica elemental de segundo orden).
+\end{proof}
+
+Y de esto se sigue la comprensión ingenua casi inmediatamente:
+
+\begin{lem}[en \emph{Grundgesetze}.]
+$\forall F \exists s \forall a (a \in s \liff Fa)$
+\end{lem}
+
+\begin{proof}
+Fijemos $F$; entonces \olref{lem:Fregeextensions} da $\forall a (a \in
+\fregeext{x}{F(x)} \liff Fa)$; por tanto, $\exists s\forall a(a \in s \liff Fa)$ por
+generalización existencial. El resultado se sigue porque $F$ era
+arbitrario.
+\end{proof}
+
+La paradoja de Russell se sigue tomando como $F$ el concepto definido por $\forall x(Fx \liff x \notin x)$. 
+
+\end{document}

@@ -1,0 +1,88 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{ent}
+
+\olsection{Consecuencia lógica}
+
+\begin{explain}
+  A partir de la definición de verdad en un mundo, podemos definir una
+  relación de consecuencia lógica entre !!{formula}s. !!^a{formula}~$!B$
+  tiene como consecuencia~$!A$ si y solo si, siempre que $!B$ es
+  verdadera, $!A$ también lo es. Aquí, «siempre que» significa tanto
+  «cualquiera que sea el modelo considerado» como «cualquiera que sea
+  el mundo de ese modelo considerado».
+\end{explain}
+
+\begin{defn}
+  Si $\Gamma$ es un conjunto de !!{formula}s y $!A$ es !!a{formula},
+  entonces $\Gamma$ \emph{tiene como consecuencia}~$!A$, en símbolos
+  $\Gamma \Entails !A$, si y solo si, para todo modelo $\mModel{M} =
+  \tuple{W, R, V}$ y todo mundo $w \in W$, si $\mSat{M}{!B}[w]$ para
+  todo $!B \in \Gamma$, entonces $\mSat{M}{!A}[w]$. Si $\Gamma$ contiene
+  una única !!{formula}~$!B$, escribimos $!B \Entails !A$.
+\end{defn}
+
+\begin{ex}
+  Para mostrar que !!a{formula} tiene otra como consecuencia, debemos
+  razonar acerca de todos los modelos mediante la definición de
+  $\mSat{M}{}[w]$. Por ejemplo, para mostrar $p \lif \Diamond p
+  \Entails \Box\lnot p \lif \lnot p$, podemos argumentar así.
+  Considérese un modelo $\mModel{M} = \tuple{W, R, V}$ y $w \in W$, y
+  supongamos $\mSat{M}{p \lif \Diamond p}[w]$. Debemos mostrar que
+  $\mSat{M}{\Box\lnot p \lif \lnot p}[w]$. Supongamos que no. Entonces
+  $\mSat{M}{\Box\lnot p}[w]$ y $\mSat/{M}{\lnot p}[w]$. Como
+  $\mSat/{M}{\lnot p}[w]$, se cumple $\mSat{M}{p}[w]$. Por hipótesis,
+  $\mSat{M}{p \lif \Diamond p}[w]$, y por tanto
+  $\mSat{M}{\Diamond p}[w]$. Por definición de
+  $\mSat{M}{\Diamond p}[w]$, existe algún $w'$ tal que $Rww'$ y
+  $\mSat{M}{p}[w']$. Como además $\mSat{M}{\Box \lnot p}[w]$, se tiene
+  $\mSat{M}{\lnot p}[w']$, una contradicción.
+
+  Para mostrar que !!a{formula}~$!B$ no tiene otra~$!A$ como
+  consecuencia, debemos dar un contraejemplo, es decir, un modelo
+  $\mModel{M} = \tuple{W, R, V}$ en el que mostremos que, en algún
+  mundo~$w \in W$, $\mSat{M}{!B}[w]$ pero $\mSat/{M}{!A}[w]$.
+  Mostremos que $p \lif \Diamond p \Entails/ \Box p \lif p$.
+  Considérese el modelo de \olref{fig:counterex}. Tenemos
+  $\mSat{M}{\Diamond p}[w_1]$ y, por tanto, $\mSat{M}{p \lif
+    \Diamond p}[w_1]$. Sin embargo, como $\mSat{M}{\Box p}[w_1]$ pero
+  $\mSat/{M}{p}[w_1]$, se tiene $\mSat/{M}{\Box p \lif p}[w_1]$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Contraejemplo de $p \lif \Diamond p
+  \Entails \Box p \lif p$.}
+  \ollabel{fig:counterex}
+  \end{figure}
+  
+  A menudo bastan contraejemplos muy sencillos. El modelo $\mModel{M'} =
+  \tuple{W', R', V'}$ con $W' = \{w\}$, $R' = \emptyset$ y $V'(p) =
+  \emptyset$ también es un contraejemplo: como $\mSat/{M'}{p}[w]$,
+  $\mSat{M'}{p \lif \Diamond p}[w]$. Puesto que ningún mundo es
+  accesible desde~$w$, se tiene $\mSat{M'}{\Box p}[w]$ y, por tanto,
+  $\mSat/{M'}{\Box p \lif p}[w]$.
+\end{ex}
+
+\begin{prob}
+  Muestre que $\Box (!A \land !B) \Entails \Box !A$.
+\end{prob}
+
+\begin{prob}
+  Muestre que $\Box (p \lif q) \Entails/ p \lif \Box q$ y $p \lif \Box
+  q \Entails/\Box (p \lif q)$.
+\end{prob}
+
+\end{document}

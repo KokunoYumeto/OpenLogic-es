@@ -1,0 +1,140 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: lindenbaum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{lin}
+
+\olsection{Lema de Lindenbaum}
+
+El teorema de completitud de la lógica intuicionista se demuestra suponiendo
+$\Gamma \Proves/ !A$ y construyendo un modelo $\mModel{M}$ tal que $\mSat{M}{\Gamma}$ y~$\mSat/{M}{!A}$.
+
+En la lógica clásica, la relación de !!{derivability} puede reducirse a la
+noción de consistencia, pues !!a{formula}~$!A$ es !!{derivable} a partir de un
+conjunto de !!{formula}s si y solo si el conjunto, junto con la negación
+de~$!A$, es inconsistente. Esto no es posible en la lógica intuicionista. En la
+lógica intuicionista, si $\lnot!A$ es inconsistente, solo se obtiene $\Proves
+\lnot\lnot !A$. Como $\lnot\lnot!A \lif !A$ no se cumple en general de manera
+intuicionista, no puede concluirse que~$\Proves !A$.
+
+Por tanto, al construir el modelo~$\mModel{M}$ habrá que llevar un registro de
+la no !!{derivability} de la !!{formula}~$!A$ y, en consecuencia, no podrá, en general,
+utilizarse un conjunto completo $\Gamma^* \supseteq \Gamma$ para construir el
+modelo $\mModel{M}$, pues en todo conjunto completo $\Gamma^*$ se tiene
+$\Gamma^* \Proves !A \lor \lnot !A$.
+
+En lugar de utilizar un conjunto completo~$\Gamma^*$, se empleará la noción de
+conjunto primo de fórmulas:
+
+\begin{defn}\ollabel{defn:prime}
+  Un conjunto de !!{formula}s~$\Gamma$ es \emph{primo} si y solo si 
+  \begin{enumerate}
+  \item\ollabel{defn:prime1} $\Gamma$ es consistente; es decir, $\Gamma \Proves/ \lfalse$;
+  \item\ollabel{defn:prime2} si $\Gamma \Proves !A$, entonces $!A \in \Gamma$; y
+  \item\ollabel{defn:prime3} si $!A \lor !B \in \Gamma$, entonces $!A \in
+    \Gamma$ o $!B \in \Gamma$.
+  \end{enumerate}
+\end{defn}
+
+\begin{lem}[Lema de Lindenbaum]
+  \ollabel{lem:lindenbaum} Si $\Gamma \Proves/ !A$, existe un
+  $\Gamma^* \supseteq \Gamma$ tal que $\Gamma^*$ es primo y
+  $\Gamma^* \Proves/ !A$.
+\end{lem}
+
+\begin{proof}
+  Sea $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots, una enumeración de todas las
+  !!{formula}s de la forma~$!B \lor !C$. Se definirá una secuencia creciente de
+  conjuntos de !!{formula}s~$\Gamma_n$, donde cada $\Gamma_{n+1}$ se define
+  como $\Gamma_n$ junto con, a lo sumo, una nueva !!{formula}. $\Gamma^*$ será la unión de
+  todos los~$\Gamma_n$. Las nuevas !!{formula}s se eligen de modo que se
+  garantice que $\Gamma^*$ sea primo y siga cumpliéndose $\Gamma^* \Proves/ !A$.
+  Esto significa que, en cada paso, debe hallarse la primera disyunción~$!B_i
+  \lor !C_i$ tal que:
+  \begin{enumerate}
+  \item\ollabel{gamma-1} $\Gamma_n \Proves !B_i \lor !C_i$
+  \item\ollabel{gamma-2} $!B_i \notin \Gamma_n$ y $!C_i \notin \Gamma_n$
+  \end{enumerate}
+  Se añade a $\Gamma_n$ bien $!B_i$, si $\Gamma_n \cup \{!B_i\} \Proves/ !A$,
+  o bien $!C_i$ en caso contrario. Habrá que mostrar que esto funciona. Por
+  ahora, defínase $i(n)$ como el menor $i$ tal que se cumplen
+  \olref{gamma-1} y~\olref{gamma-2}.
+  
+  Defínase $\Gamma_0 = \Gamma$ y
+  \[
+  \Gamma_{n+1} = \begin{cases}
+    \Gamma_n \cup \{!B_{i(n)}\} &
+    \text{si $\Gamma_n \cup \{!B_{i(n)}\} \Proves/ !A$} \\
+    \Gamma_n \cup \{!C_{i(n)}\} & \text{en caso contrario}
+    \end{cases}
+  \]
+  Si $i(n)$ no está definido, es decir, si siempre que $\Gamma_n \Proves !B
+  \lor !C$ se tiene $!B \in \Gamma_n$ o $!C \in \Gamma_n$, se hace
+  $\Gamma_{n+1} = \Gamma_n$. Sea ahora $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$
+
+  Primero se muestra que, para todo $n$, $\Gamma_n \Proves/ !A$. Se procede por
+  inducción sobre~$n$. Para $n = 0$, la afirmación se cumple por la hipótesis
+  del teorema; es decir, $\Gamma \Proves/ !A$. Para el paso de inducción, con $n \ge 0$, debe mostrarse que, si
+  $\Gamma_n \Proves/ !A$, entonces $\Gamma_{n+1} \Proves/ !A$. Si $i(n)$ no
+  está definido, $\Gamma_{n+1} = \Gamma_n$ y no hay nada que demostrar.
+  Supóngase, pues, que $i(n)$ está definido. Para simplificar, sea $i = i(n)$.
+  
+  Se demostrará la contrapositiva de la afirmación. Supóngase $\Gamma_{n+1}
+  \Proves !A$. Por construcción, $\Gamma_{n+1} = \Gamma_n \cup \{!B_i\}$ si
+  $\Gamma_n \cup \{!B_i\} \Proves/ !A$; en caso contrario, $\Gamma_{n+1} =
+  \Gamma_n \cup \{!C_i\}$. Es evidente que no puede darse el primer caso,
+  pues entonces $\Gamma_{n+1} \Proves/ !A$. Por consiguiente, $\Gamma_n \cup
+  \{!B_i\} \Proves !A$ y $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$. Por
+  definición de $i(n)$, se tiene $\Gamma _n \Proves !B_i \lor !C_i$. También se
+  tiene $\Gamma_n \cup \{!B_i\} \Proves !A$ y $\Gamma_{n+1} = \Gamma_n \cup
+  \{!C_i\} \Proves !A$. Por tanto, $\Gamma_n \Proves !A$, como se quería
+  demostrar.
+
+  Si $\Gamma^* \Proves !A$, existiría algún subconjunto finito $\Gamma'
+  \subseteq \Gamma^*$ tal que $\Gamma' \Proves !A$. Cada $!D \in \Gamma'$ debe
+  pertenecer a $\Gamma_i$ para algún~$i$. Sea $n$ el mayor de estos índices si $\Gamma'$ no es vacío, y $n=0$ en caso contrario.
+  Como $\Gamma_i \subseteq \Gamma_n$ si $i \le n$, $\Gamma' \subseteq
+  \Gamma_n$. Pero entonces $\Gamma_n \Proves !A$, en contradicción con lo
+  demostrado anteriormente: $\Gamma_n \Proves/ !A$.
+
+  Por último, se muestra que $\Gamma^*$ es primo; es decir, que satisface las
+  condiciones \olref{defn:prime1}, \olref{defn:prime2} y~\olref{defn:prime3}
+  de \olref{defn:prime}.
+
+  En primer lugar, $\Gamma^* \Proves/ !A$, por lo que $\Gamma^*$ es consistente
+  y se cumple \olref{defn:prime1}.
+
+  Se muestra ahora que, si $\Gamma^* \Proves !B \lor !C$, entonces $!B \in
+  \Gamma^*$ o $!C \in \Gamma^*$. Esto demuestra \olref{defn:prime3}, pues, si
+  $!B \lor !C \in \Gamma^*$, entonces también $\Gamma^* \Proves !B \lor !C$.
+  Supóngase, pues, que $\Gamma^* \Proves !B \lor !C$, pero $!B \notin
+  \Gamma^*$ y $!C \notin \Gamma^*$. Como $\Gamma^* \Proves !B \lor !C$,
+  $\Gamma_n \Proves !B \lor !C$ para algún~$n$. $!B \lor !C$ aparece en la
+  enumeración de todas las disyunciones, por ejemplo como $!B_j \lor !C_j$.
+  $!B_j \lor !C_j$ satisface las propiedades de la definición de $i(n)$; en
+  efecto, $\Gamma_n \Proves !B_j \lor !C_j$, mientras que $!B_j \notin
+  \Gamma_n$ y $!C_j \notin \Gamma_n$. Mientras el índice $j$ siga pendiente,
+  en cada etapa se elige un índice $i \le j$. Cada índice elegido deja de
+  satisfacer las condiciones para siempre, pues se añade uno de sus disyuntos
+  y los conjuntos solo aumentan. Como hay solo un número finito de índices
+  menores que $j$, en alguna etapa~$m$ se tendrá $j = i(m)$. Pero
+  entonces $!B \in \Gamma_{m+1}$ o $!C \in \Gamma_{m+1}$, en contradicción con
+  el supuesto de que $!B \notin \Gamma^*$ y $!C \notin \Gamma^*$.
+
+  Supóngase ahora que $\Gamma^* \Proves !B$. Entonces $\Gamma^* \Proves !B
+  \lor !B$. Pero acaba de demostrarse que, si $\Gamma^* \Proves !B \lor !B$,
+  entonces $!B \in \Gamma^*$. Por tanto, $\Gamma^*$
+  satisface~\olref{defn:prime2} de~\olref{defn:prime}.
+\end{proof}
+
+\begin{prob}
+Muestre que, si $\Gamma \Proves/ \bot$, entonces $\Gamma$ es consistente en la
+lógica clásica; es decir, existe una valuación que hace verdaderas todas las
+fórmulas de~$\Gamma$.
+\end{prob}
+
+\end{document}

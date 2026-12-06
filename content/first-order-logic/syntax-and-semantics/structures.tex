@@ -1,0 +1,109 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{str}
+
+\olsection{\printtoken{P}{structure} para lenguajes de primer orden}
+
+\begin{explain}
+Por sí solos, los lenguajes de primer orden \emph{no están interpretados}:
+los !!{constant}s, !!{function}s y !!{predicate}s no tienen asociado ningún
+significado específico. Los significados se proporcionan especificando
+\article{structure} \emph{!!{structure}}. Esta especifica el
+\emph{dominio}, es decir, los objetos que designan los !!{constant}s, sobre
+los que operan los !!{function}s y que recorren los cuantificadores. Además,
+especifica qué !!{constant}s designan qué objetos, cómo hace corresponder
+objetos con objetos !!a{function} y a qué objetos se aplican los
+!!{predicate}s. Las !!{structure}s constituyen la base de nociones
+\emph{semánticas} de la lógica, como las de consecuencia lógica, validez y
+satisfacibilidad. En la bibliografía reciben diversos nombres:
+«estructuras», «interpretaciones» o «modelos».
+\end{explain}
+
+\begin{defn}[!!^{structure}s]
+\Article{structure} \emph{!!{structure}}~$\Struct M$ para un lenguaje
+$\Lang{L}$ de la lógica de primer orden consta de los elementos siguientes:
+\begin{enumerate}
+\item \emph{Dominio:} un conjunto no vacío, $\Domain M$
+\item \emph{Interpretación de los !!{constant}s:} para cada
+  !!{constant}~$c$ de $\Lang{L}$, !!a{element} $\Assign{c}{M} \in \Domain M$
+\item \emph{Interpretación de los !!{predicate}s:} para cada
+  !!{predicate} de $n$ lugares~$R$ de $\Lang{L}$ (distinto de $\eq$), una relación
+  de $n$ lugares $\Assign{R}{M} \subseteq \Domain{M}^n$
+\item \emph{Interpretación de los !!{function}s:} para cada !!{function}
+  de $n$ lugares~$f$ de $\Lang{L}$, una función de $n$ lugares $\Assign{f}{M}
+  \colon \Domain{M}^n \to \Domain{M}$
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+!!^a{structure}~$\Struct M$ para el lenguaje de la aritmética consta de un
+  conjunto no vacío que sirve de dominio, un elemento de $\Domain M$, $\Assign{\Obj 0}{M}$, como
+  interpretación del !!{constant}~$\Obj 0$, una función unaria
+  $\Assign{\Obj \prime}{M} \colon \Domain{M} \to \Domain M$, dos funciones binarias $\Assign{\Obj +}{M}$ y $\Assign{\Obj \times}{M}$, ambas
+  $\Domain M^2 \to \Domain M$, y una relación binaria
+  $\Assign{\Obj <}{M} \subseteq \Domain{M}^2$.
+
+Un ejemplo evidente de tal estructura es el siguiente:
+\begin{enumerate}
+\item $\Domain N = \Nat$
+\item $\Assign{\Obj 0}{N} = 0$
+\item $\Assign{\Obj \prime}{N}(n) = n + 1$ para todo $n \in \Nat$
+\item $\Assign{\Obj +}{N}(n, m) = n + m$ para todos $n, m \in \Nat$
+\item $\Assign{\Obj \times}{N}(n, m) = n\cdot m$ para todos $n, m \in \Nat$
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$
+\end{enumerate}
+La estructura~$\Struct N$ para $\Lang L_A$ así definida se denomina
+\emph{modelo estándar de la aritmética}, pues interpreta los símbolos no
+lógicos de~$\Lang L_A$ exactamente como cabría esperar.
+
+Sin embargo, hay muchas otras !!{structure}s posibles para~$\Lang L_A$.
+Por ejemplo, podríamos tomar como dominio el conjunto~$\Int$ de los enteros
+en lugar de~$\Nat$ y definir en consecuencia las interpretaciones de
+$\Obj 0$, $\Obj \prime$, $\Obj +$, $\Obj \times$ y $\Obj <$. Pero también
+podemos definir estructuras para~$\Lang L_A$ que no tengan absolutamente
+nada que ver con números.
+\end{ex}
+
+\begin{ex}
+Una estructura~$\Struct M$ para el lenguaje~$\Lang L_Z$ de la teoría de
+conjuntos solo requiere un conjunto no vacío y una única relación binaria. Por tanto,
+técnicamente, por ejemplo, el conjunto de las personas junto con la relación
+«$x$ tiene más edad que $y$» podría utilizarse como !!a{structure} para
+$\Lang L_Z$, al igual que $\Nat$ junto con $n \ge m$ para $n, m \in \Nat$.
+
+Una !!{structure} particularmente interesante para $\Lang L_Z$, en la que
+los !!{element}s del dominio son realmente conjuntos y la interpretación de
+$\Obj \in$ es realmente la relación «$x$ es !!a{element} de~$y$», es la
+!!{structure}~$\Struct{{HF}}$ de los \emph{conjuntos hereditariamente
+finitos}:
+\begin{enumerate}
+\item $\Domain{{{HF}}} = \emptyset \cup \Pow{\emptyset} \cup
+  \Pow{\Pow{\emptyset}} \cup \Pow{\Pow{\Pow{\emptyset}}} \cup \dots$;
+\item $\Assign{\Obj \in}{{{HF}}} = \Setabs{\tuple{x, y}}{x, y \in
+  \Domain{{{HF}}}, x \in y}$.
+\end{enumerate}
+\end{ex}
+
+\begin{digress}
+Las estipulaciones acerca de qué cuenta como !!a{structure} repercuten en
+nuestra lógica. Por ejemplo, la decisión de excluir los dominios vacíos
+garantiza, dada la explicación usual de la satisfacción (o verdad) de las
+oraciones cuantificadas, que $\lexists[x][(!A(x) \lor \lnot !A(x))]$ sea
+válida, es decir, una verdad lógica. Y la estipulación de que todos los
+!!{constant}s deben referirse a un objeto del dominio garantiza que la
+generalización existencial sea un esquema de inferencia correcto: $!A(a)$;
+por tanto, $\lexists[x][!A(x)]$. Si permitiéramos que los nombres se
+refirieran a objetos externos al dominio o que carecieran de referencia,
+estaríamos encaminándonos hacia una \emph{lógica libre}, en la que la
+generalización existencial requiere una premisa adicional: $!A(a)$ y
+$\lexists[x][\eq[x][a]]$; por tanto, $\lexists[x][!A(x)]$.
+\end{digress}
+
+\end{document}

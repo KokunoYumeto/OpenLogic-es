@@ -1,0 +1,65 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: complement-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{cmp}
+\olsection{Los conjuntos computablemente enumerables no son cerrados bajo
+complemento}
+
+Supóngase que $A$ es computablemente enumerable. ¿Es siempre también
+computablemente enumerable el complemento de~$A$, $\Complement{A} = \Nat
+\setminus A$? El teorema y el corolario siguientes demuestran que la
+respuesta es «no».
+
+\begin{thm}
+\ollabel{thm:ce-comp}
+Sea $A$ un conjunto cualquiera de números naturales. Entonces $A$ es
+computable si y solo si tanto $A$ como $\Complement{A}$ son
+computablemente enumerables.
+\end{thm}
+
+\begin{proof}
+Una dirección es sencilla: si $A$ es computable, entonces
+$\Complement{A}$ también lo es ($\Char{A} = 1 \tsub
+\Char{\Complement{A}}$), de modo que ambos son computablemente enumerables.
+
+En la otra dirección, supóngase que $A$ y~$\Complement{A}$ son ambos
+computablemente enumerables. Sea $A$ el dominio de~$\cfind{d}$, y sea
+$\Complement{A}$ el dominio de~$\cfind{e}$. Defínase $h$ mediante
+\[
+h(x) = \umin{s}{(T(d,x,s) \lor T(e,x,s))}.
+\]
+En otras palabras, para la entrada~$x$, $h$~busca una computación de
+$\cfind{d}$ que se detenga o una computación de~$\cfind{e}$ que se detenga.
+Ahora bien, si $x \in A$, tendrá éxito en el primer caso, y si $x \in
+\Complement{A}$, tendrá éxito en el segundo. Por tanto, $h$~es una función
+computable total. Pero ahora tenemos que, para todo~$x$, $x \in A$ si y
+solo si $T(d, x, h(x))$, es decir, si $\cfind{d}$ es la que está definida.
+Como $T(d, x, h(x))$ es una relación computable, $A$~es computable.
+\end{proof}
+
+\begin{explain}
+Es más fácil comprender lo que ocurre en términos computacionales
+informales: para decidir $A$, dada la entrada $x$, se buscan computaciones
+de $\cfind{d}$ y $\cfind{e}$ que se detengan. Una de ellas necesariamente
+se detendrá; si es la de $\cfind{d}$, entonces $x$ pertenece a~$A$, y, en caso
+contrario, $x$ pertenece a~$\Complement{A}$.
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:comp-k}
+$\Complement{K_0}$ no es computablemente enumerable.
+\end{cor}
+
+\begin{proof}
+Sabemos que $K_0$ es computablemente enumerable, pero no computable. Si
+$\Complement{K_0}$ fuera computablemente enumerable, entonces $K_0$ sería
+computable por \olref{thm:ce-comp}, lo que contradice
+\olref[ncp]{thm:K-0}.
+\end{proof}
+
+\end{document}

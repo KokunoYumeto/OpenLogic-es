@@ -1,0 +1,51 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: normal-form
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{nft}
+\olsection{El teorema de la forma normal}
+
+\begin{thm}[Teorema de la forma normal de Kleene]
+\ollabel{thm:kleene-nf}
+Existe una relación recursiva primitiva $T(e, x, s)$ y una función recursiva
+primitiva $U(s)$ con la propiedad siguiente: si $f$ es cualquier función
+recursiva parcial unaria, entonces, para algún~$e$,
+\[
+f(x) \simeq U(\umin{s}{T(e, x, s)})
+\]
+para todo $x$.
+\end{thm}
+
+\begin{explain}
+La demostración del teorema de la forma normal es compleja, pero su idea
+básica es sencilla. Aquí tratamos funciones unarias; para las de
+varios lugares, codificamos las tuplas de argumentos mediante números
+naturales. Toda función recursiva parcial así representada tiene un
+\emph{índice}~$e$, intuitivamente, un número que codifica su programa o su
+definición. Si $f(x) \fdefined$, la computación puede registrarse
+sistemáticamente y codificarse mediante algún número~$s$, y el hecho de
+que $s$ codifique la computación de~$f$ para el argumento~$x$ puede comprobarse
+de manera recursiva primitiva usando solo $x$ y la definición~$e$. Por
+consiguiente, la relación~$T$, «la función de índice~$e$ tiene una computación
+para el argumento~$x$, y $s$ codifica esa computación», es recursiva primitiva.
+Dado el registro completo de la computación~$s$, el «resultado» de~$s$ es el
+valor de~$f(x)$, y este también puede obtenerse de~$s$ de manera recursiva
+primitiva.
+
+El teorema de la forma normal demuestra que solo se requiere una única
+búsqueda no acotada para definir cualquier función recursiva parcial. En
+esencia, podemos buscar entre todos los números hasta encontrar uno que
+codifique una computación de la función de índice~$e$ para el argumento~$x$.
+Podemos usar los números~$e$ como «nombres» de funciones recursivas
+parciales y escribir $\cfind{e}$ para la función~$f$ definida por la
+ecuación del teorema. Tomamos $T(e,x,s)$ falsa cuando $e$ no codifique
+un programa admisible; en ese caso, $\cfind{e}$ está indefinida en
+todos los argumentos. Obsérvese que una función recursiva parcial puede
+tener más de un índice; de hecho, toda función recursiva parcial tiene
+infinitos índices.
+\end{explain}
+\end{document}

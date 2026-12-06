@@ -1,0 +1,19 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: finite
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{fil}{fin}
+
+\olsection{Las filtraciones son finitas}
+
+Hemos definido filtraciones para cualquier conjunto~$\Gamma$ cerrado bajo !!{subformula}s. Nada en la propia definición garantiza que las filtraciones sean finitas. De hecho, cuando $\Gamma$ es infinito (por ejemplo, si es el conjunto de todas las !!{formula}s), una filtración bien puede ser infinita. Sin embargo, si $\Gamma$ es finito (por ejemplo, si es el conjunto de !!{subformula}s de una !!{formula}~$!A$ dada), también es finita cualquier filtración respecto de~$\Gamma$.
+
+\begin{prop}\ollabel{prop:filt-are-finite} Si el conjunto $\Gamma$ es finito, entonces cualquier filtración $\mModel{M^*}$ de un modelo $\mModel{M}$ respecto de $\Gamma$ también es finita. \end{prop}
+
+\begin{proof} El tamaño de $W^*$ es el número de clases distintas~$[w]$ de la relación de equivalencia~$\equiv$. Dos mundos cualesquiera $u$, $v$ de una misma clase---es decir, cualesquiera $u$ y $v$ tales que~$u \equiv v$---coinciden respecto de todas las !!{formula}s~$!A$ de~$\Gamma$: para $!A \in \Gamma$, o bien $!A$ es verdadera tanto en $u$ como en $v$, o bien no es verdadera en ninguno. Por tanto, cada clase~$[w]$ corresponde a un subconjunto de~$\Gamma$, a saber, el conjunto de todos los $!A \in
+  \Gamma$ tales que $!A$ es verdadera en los mundos de~$[w]$. No hay dos clases distintas $[u]$ y $[v]$ que correspondan al mismo subconjunto de~$\Gamma$. En efecto, si el conjunto de !!{formula}s verdaderas en $u$ y el de !!{formula}s verdaderas en $v$ son iguales, entonces $u$ y $v$ coinciden respecto de todas las fórmulas de~$\Gamma$, es decir, $u \equiv v$. Pero entonces $[u] = [v]$.  Por tanto, existe una función !!{injective} de $W^*$ a $\Pow{\Gamma}$ y, en consecuencia, $\card{W^*} \le \card{\Pow{\Gamma}}$.  Por consiguiente, si $\Gamma$ contiene $n$ fórmulas, la cardinalidad de $W^*$ no es mayor que~$2^n$. \end{proof}
+
+\end{document}

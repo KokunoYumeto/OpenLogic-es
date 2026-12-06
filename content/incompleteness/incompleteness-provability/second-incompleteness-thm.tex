@@ -1,0 +1,129 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: second-incompleteness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{2in}
+
+\olsection{El segundo teorema de incompletitud}
+
+¿Cómo podemos expresar la afirmación de que $\Th{PA}$ no demuestra su propia
+consistencia? Decir que $\Th{PA}$ es inconsistente equivale a decir que
+$\Th{PA} \Proves \eq[0][1]$. Por tanto, podemos tomar como enunciado de
+consistencia $\OCon[\Th{PA}]$ la !!{sentence} $\lnot
+\OProv[\Th{PA}](\gn{\eq[0][1]})$, y entonces el teorema siguiente cumple
+esa función:
+
+\begin{thm}
+\ollabel{thm:second-incompleteness} 
+Suponiendo que $\Th{PA}$ sea consistente, entonces $\Th{PA}$ no deriva
+$\OCon[\Th{PA}]$.
+\end{thm}
+
+Es importante observar que el teorema depende de la representación concreta
+de $\OCon[\Th{PA}]$ (es decir, de la representación concreta de
+$\OProv[\Th{PA}](y)$). Solo usaremos que la representación de
+$\OProv[\Th{PA}](y)$ satisface las tres condiciones de !!{derivability},
+por lo que el teorema se generaliza a cualquier teoría consistente que extienda a $\Th{Q}$ y posea
+un predicado de !!{derivability} con estas propiedades.
+
+Resulta instructivo leer el esbozo de G\"odel de un argumento, pues el teorema
+aparece como un buen remate. El argumento es el siguiente. Sea $!G_\Th{PA}$
+la oración de G\"odel que construimos en la demostración de
+\olref[1in]{thm:first-incompleteness}. Hemos demostrado: «Si $\Th{PA}$ es
+consistente, entonces $\Th{PA}$ no deriva $!G_\Th{PA}$». Si formalizamos
+esto \emph{en} $\Th{PA}$, tenemos una demostración de
+\[
+\OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
+\]
+Supongamos ahora que $\Th{PA}$ deriva $\OCon[\Th{PA}]$. Entonces
+deriva $\lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}})$. Pero, como
+$!G_\Th{PA}$ es una oración de G\"odel, esto equivale a $!G_\Th{PA}$. Así,
+$\Th{PA}$ deriva $!G_\Th{PA}$.
+
+Pero sabemos que, si $\Th{PA}$ es consistente, ¡no deriva
+$!G_\Th{PA}$!{} Por tanto, si $\Th{PA}$ es consistente, no puede !!{derive}
+$\OCon[\Th{PA}]$.
+
+Para hacer más preciso el argumento, tomaremos $!G_\Th{PA}$ como la oración
+de G\"odel de~$\Th{PA}$ y usaremos las condiciones de !!{derivability}
+(P1)--(P3) para demostrar que $\Th{PA}$ deriva $\OCon[\Th{PA}] \lif
+!G_\Th{PA}$. Esto mostrará que, si $\Th{PA}$ es consistente, no deriva
+$\OCon[\Th{PA}]$. He aquí un esbozo de la demostración, en~$\Th{PA}$. (Para
+simplificar, omitimos los subíndices $\Th{PA}$.) Como $\Th{PA}$ demuestra que $\eq[0][1]$ equivale a $\lfalse$, las condiciones P1 y P2 dan la equivalencia demostrable entre sus afirmaciones de demostrabilidad. Así, $\Th{PA}$ demuestra también $\OCon \liff \lnot \OProv(\gn{\lfalse})$, que utilizaremos a continuación.
+\begin{align}
+& !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
+& \qquad\text{$!G$ es una oración de G\"odel}\notag \\
+& !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
+  & \qquad\text{a partir de \olref{G2-1}} \notag\\
+& !G \lif
+  (\OProv(\gn{!G}) \lif \lfalse) \ollabel{G2-3}\\
+  & \qquad\text{a partir de \olref{G2-2} por lógica}\notag\\
+& \OProv(\gn{
+    !G \lif
+    (\OProv(\gn{!G}) \lif \lfalse)
+  }) \ollabel{G2-4}\\
+  & \qquad\text{a partir de \olref{G2-3} por la condición P1} \notag\\
+& \OProv(\gn{!G}) \lif
+  \OProv(\gn{
+    (\OProv(\gn{!G}) \lif \lfalse)
+    }) \ollabel{G2-5}\\
+  & \qquad\text{a partir de \olref{G2-4} por la condición P2} \notag\\
+& \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
+  & \qquad\text{a partir de \olref{G2-5} por la condición P2 y lógica} \notag\\
+& \OProv(\gn{!G}) \lif 
+  \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
+   & \qquad\text{por P3} \notag\\
+& \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
+  & \qquad \text{a partir de \olref{G2-6} y \olref{G2-7} por lógica}\notag\\
+& \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
+  & \qquad\text{contraposición de \olref{G2-8} y $\OCon \liff \lnot \OProv(\gn{\lfalse})$}\notag \\
+& \OCon \lif !G \notag\\
+  & \qquad\text{a partir de \olref{G2-1} y \olref{G2-9} por lógica}\notag
+\end{align}
+El uso de la lógica en lo anterior solo recurre a hechos elementales de la lógica
+proposicional; por ejemplo, \olref{G2-3} usa $\Proves \lnot!A \liff (!A\lif
+\lfalse)$ y \olref{G2-8} usa $!A \lif (!B \lif !C), !A \lif !B
+\Proves !A \lif !C$. El uso de la condición~P2 en \olref{G2-5} y
+\olref{G2-6} se apoya en instancias de~P2, $\OProv(\gn{!A \lif !B}) \lif
+(\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$. En la primera, $!A \ident
+!G$ y $!B \ident \OProv(\gn{!G}) \lif \lfalse$; en la segunda, $!A
+\ident \OProv(\gn{!G})$ y $!B \ident \lfalse$.
+
+La versión más abstracta del segundo teorema de incompletitud es la siguiente:
+
+\begin{thm}
+\ollabel{thm:second-incompleteness-gen} Sea $\Th{T}$ cualquier teoría
+consistente, axiomatizada, que extienda a $\Th{Q}$ y sea
+$\OProv[\Th{T}](y)$ cualquier fórmula que satisfaga las condiciones de
+!!{derivability} P1--P3 para~$\Th{T}$. Entonces $\Th{T}$ no deriva
+~$\OCon[T]$.
+\end{thm}
+
+\begin{prob}
+Demuestre que $\Th{PA}$ deriva $!G_{\Th{PA}} \lif \OCon[\Th{PA}]$.
+\end{prob}
+
+\begin{digress}
+La moraleja es que ninguna teoría consistente «razonable» para las matemáticas
+puede !!{derive} su propio enunciado de consistencia. Supongamos que $\Th{T}$
+es una teoría matemática consistente, con un predicado que satisface P1--P3, que incluye a $\Th{Q}$ y el razonamiento «finitario»
+de Hilbert (sea lo que sea). Entonces la totalidad de $\Th{T}$ no puede
+!!{derive} el enunciado de consistencia de $\Th{T}$ y, por tanto, con mayor
+razón, el fragmento finitario tampoco puede !!{derive} el enunciado de
+consistencia de~$\Th{T}$. En ese sentido, no puede haber una demostración
+finitaria de consistencia para «todas las matemáticas».
+
+Hay cierto margen al interpretar el término «finitario», y G\"odel, en el
+artículo de 1931, admite la posibilidad de que algo que consideremos
+«finitario» quede fuera de las clases de matemáticas que Hilbert quería
+formalizar. Pero G\"odel estaba siendo generoso; hoy resulta difícil imaginar
+cómo podríamos encontrar algo que pueda llamarse razonablemente finitario
+pero no sea formalizable, por ejemplo, en $\Th{ZFC}$, la teoría de conjuntos
+de Zermelo--Fraenkel con el axioma de elección.
+\end{digress}
+
+\end{document}

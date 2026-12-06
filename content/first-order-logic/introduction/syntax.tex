@@ -1,0 +1,55 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{syn}
+
+\olsection{Sintaxis}
+
+Primero debemos precisar qué cadenas de símbolos cuentan como
+!!{sentence}s de la lógica de primer orden. Lo haremos más adelante; por
+ahora procederemos simplemente mediante ejemplos. Los componentes básicos
+---el vocabulario--- de la lógica de primer orden se dividen en dos partes.
+La primera consta de los símbolos que utilizamos para afirmar cosas
+determinadas o para designar objetos determinados. Designamos objetos
+mediante !!{constant}s, y afirmamos cosas acerca de los objetos designados
+mediante !!{predicate}s. Por ejemplo, podríamos utilizar $\Obj a$ como
+!!a{constant} para designar un solo objeto y luego afirmar algo acerca de
+él mediante la !!{sentence}~$\Atom{\Obj P}{\Obj a}$. Si se tienen en mente
+significados para «$\Obj a$» y «$\Obj P$», puede leerse
+$\Atom{\Obj P}{\Obj a}$ como una oración de una lengua natural (y
+probablemente así se hizo al aprender lógica formal por primera vez). Una
+vez que se dispone de tales !!{sentence}s simples de la lógica de primer
+orden, pueden construirse otras más complejas utilizando la segunda parte
+del vocabulario: los símbolos lógicos (conectivas y cuantificadores). Así,
+por ejemplo, pueden formarse expresiones como $(\Atom{\Obj P}{\Obj a}
+\land \Atom{\Obj Q}{\Obj b})$ o~$\lexists[\Obj x][\Atom{\Obj P}{\Obj x}]$.
+
+Para proporcionar las definiciones precisas de la semántica y las reglas de
+nuestros sistemas de !!{derivation} que requiere un estudio metalógico
+riguroso, ante todo debemos dar una definición precisa de qué cuenta como
+!!a{sentence} de la lógica de primer orden. La idea básica es bastante fácil
+de entender: hay algunas !!{sentence}s simples que podemos formar únicamente
+con !!{predicate}s y !!{constant}s, como~$\Atom{\Obj P}{\Obj a}$. A partir
+de ellas formamos otras más complejas mediante conectivas y cuantificadores.
+Pero ¿cuáles son exactamente las reglas que permiten formar !!{sentence}s
+más complejas? Es preciso especificarlas; de lo contrario, no habremos
+definido «!!{sentence} de la lógica de primer orden» con suficiente precisión.
+Surgen varias cuestiones. La primera consiste en hacer que cuenten como
+!!{sentence}s exactamente las cadenas correctas. La segunda consiste en
+hacerlo de modo que podamos ofrecer demostraciones matemáticas acerca de
+\emph{todas} las !!{sentence}s. Por último, también tendremos que definir con
+precisión algunas operaciones elementales con !!{sentence}s, como
+«reemplazar cada $\Obj x$ de~$!A$ por~$\Obj b$». La dificultad es que los
+cuantificadores y las !!{variable}s de la lógica de primer orden hacen que
+no resulte completamente obvio cómo debe realizarse esto. Por ejemplo,
+¿debe $\lexists[\Obj x][\Atom{\Obj P}{\Obj a}]$ contar como
+!!a{sentence}? ¿Y $\lexists[\Obj x][\lexists[\Obj x][\Atom{\Obj P}{\Obj
+x}]]$? ¿Cuál debe ser el resultado de «reemplazar $\Obj x$ por~$\Obj b$ en
+$(\Atom{\Obj P}{\Obj x} \land \lexists[\Obj x][\Atom{\Obj P}{\Obj x}])$»?
+
+\end{document}

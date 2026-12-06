@@ -1,0 +1,174 @@
+% Parte: lambda-calculus
+% Capítulo: lambda-definability
+% Sección: fixpoints
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{fp}
+
+\olsection{Puntos fijos}
+
+Supóngase que quisiéramos definir recursivamente la función factorial como
+un término $\fn{Fac}$ con la siguiente propiedad:
+\[
+\fn{Fac} \ident \lambd[n][\fn{IsZero}\, n\, \num 1 (\fn{Mult}\, n (\fn{Fac}(\fn{Pred} \, n)))]
+\]
+Es decir, el factorial de $n$ es $1$ si $n = 0$, y en caso contrario es $n$
+veces el factorial de $n-1$. Desde luego, no podemos definir el término
+$\fn{Fac}$ de este modo, porque $\fn{Fac}$ mismo aparece en el miembro derecho.
+Tales definiciones recursivas con autorreferencia no forman parte del cálculo
+lambda. Definir un término, por ejemplo, mediante
+\[
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) \num{0}]
+\]
+solo implica términos ya definidos en el miembro derecho, como $\fn{Add}$.
+Siempre podemos eliminar $\fn{Add}$ reemplazándolo por el término que lo
+define. Esto daría el término $\fn{Mult}$ como un término lambda puro. Si
+$\fn{Add}$ contuviera a su vez términos definidos (como ocurre, por ejemplo,
+con $\fn{Add}'$), podríamos continuar el proceso y llegar finalmente a un
+término lambda puro.
+
+Sin embargo, esto no es cierto en el caso de definiciones recursivas como la
+de $\fn{Fac}$ anterior. Si reemplazamos la aparición de $\fn{Fac}$ en el
+miembro derecho por la propia definición de $\fn{Fac}$, obtenemos:
+\begin{align*}
+  \fn{Fac} & \ident \lambd[n][\fn{IsZero}\, n\, \num{1}] \\
+    & \qquad (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
+\end{align*}
+y todavía no hemos eliminado $\fn{Fac}$ del miembro derecho. Está claro que,
+si repetimos este proceso, la definición sigue creciendo, y el proceso nunca
+produce un término lambda puro. Por tanto, esta manera de definir el factorial
+(o, en general, funciones recursivas) no es viable.
+
+No obstante, la definición recursiva sí nos dice algo: si $f$ fuera un término
+que representara la función factorial, entonces el término
+\[
+\fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
+\]
+aplicado al término $f$, es decir, $\fn{Fac}'\,f$, también representa la
+función factorial. En este sentido, $\fn{Fac}'\,f$ y $f$ representan la
+misma función sobre los números naturales. Sin embargo, esto por sí solo no
+implica que los términos sean $\beta$-equivalentes. Un término~$f$ con la
+propiedad $\fn{Fac}' \, f \equal[\beta] f$ se denomina \emph{punto fijo} de
+$\fn{Fac}'$. Buscaremos un punto fijo de $\fn{Fac}'$ que represente el factorial.
+
+Hay términos del cálculo lambda que calculan los puntos fijos de un término
+dado, y esos términos pueden usarse para convertir un término como
+$\fn{Fac}'$ en la definición del factorial.
+
+\begin{defn}
+  \ollabel{defn:Turing-Y}
+  El \emph{combinador Y} es el término:
+  \[
+  Y \ident (\lambd[ux][x(uux)])(\lambd[ux][x(uux)]).
+  \]
+\end{defn}
+
+\begin{thm}
+  $Y$ tiene la propiedad de que $Yg \red g(Yg)$ para cualquier término $g$.
+  Por tanto, $Yg$ siempre es un punto fijo de~$g$.
+\end{thm}
+
+\begin{proof}
+  Abreviemos $(\lambd[ux][x(uux)])$ por~$U$, de modo que $Y \ident UU$.
+  Entonces
+  \begin{align*}
+    Y g &\ident (\lambd[ux][x(uux)])U\,g \\
+    &\red (\lambd[x][x(UUx)])g\\
+    & \red g(UUg) \ident g(Yg).
+  \end{align*}
+  Como $g(Yg)$ y $Yg$ se reducen ambos a $g(Yg)$, $g(Yg) \equal[\beta]
+  Yg$, de modo que $Yg$ es un punto fijo de~$g$.
+\end{proof}
+
+Desde luego, como $Yg$ contiene un redex, la reducción puede continuar
+indefinidamente:
+\begin{align*}
+  Y g &\red g (Y g) \\
+    &\red g (g (Y g)) \\
+    &\red g(g (g (Y g)))\\
+    &\ldots
+\end{align*}
+Por tanto, podemos pensar en $Yg$ como $g$ aplicada a sí misma infinitas
+veces. Si le aplicamos~$g$ una vez más, por así decirlo, no hacemos nada
+adicional; $g$ aplicada a~$g$, aplicada infinitas veces a~$Yg$, sigue siendo
+$g$ aplicada a~$Yg$ infinitas veces.
+
+Obsérvese que la secuencia anterior de pasos de reducción-$\beta$ que comienza
+con~$Yg$ es infinita. Por tanto, si aplicamos $Yg$ a algún término, es decir,
+si consideramos $(Yg)N$, ese término también se reducirá a infinitos términos
+distintos, a saber, $(g(Yg))N$, $(g(g(Yg)))N$, \dots. No obstante, es posible
+que alguna \emph{otra} secuencia de pasos de reducción termine en una forma
+normal.
+
+Tómese como ejemplo el factorial. Defínase $\fn{Fac}$ como $Y\, \fn{Fac}'$
+(es decir, un punto fijo de $\fn{Fac'}$). Entonces:
+\begin{align*}
+  \fn{Fac}\,\num 3
+  &\red Y\, \fn{Fac}' \, \num 3 \\
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 3 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 3\\
+  & \red \fn{IsZero} \, \num 3\, \num 1\,
+      (\fn{Mult}\, \num 3\, (\fn{Fac} (\fn{Pred}\, \num 3))) \\
+  &\red  \fn{Mult}\, \num 3 \, (\fn{Fac} \, \num 2).
+  \intertext{De manera análoga,}
+  \fn{Fac}\,\num 2
+  &\red  \fn{Mult}\, \num 2 \, (\fn{Fac} \, \num 1) \\
+  \fn{Fac}\,\num 1
+  &\red  \fn{Mult}\, \num 1 \, (\fn{Fac} \, \num 0)
+  \intertext{pero}
+  \fn{Fac}\,\num 0
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 0 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 0\\
+  & \red \fn{IsZero} \, \num 0\, \num 1\,
+      (\fn{Mult}\, \num 0\, (\fn{Fac} (\fn{Pred}\, \num 0))).\\
+  &\red \num 1.
+  \intertext{Por tanto, en conjunto,}
+  \fn{Fac}\,\num 3
+  &\red  \fn{Mult}\, \num 3 \,
+  (\fn{Mult} \, \num 2\, (\fn{Mult} \, \num 1\, \num 1)).
+\end{align*}
+
+Lo que vale para $\fn{Fac'}$ vale para cualquier definición recursiva.
+Supóngase que tenemos una ecuación recursiva
+\begin{align*}
+g\,x_1\dots x_n & \equal[\beta] N
+\intertext{donde $N$ puede contener~$g$ y $x_1$, \dots,~$x_n$. Entonces
+siempre hay un término~$G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]])$ tal
+que}
+G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
+\intertext{En efecto, por el teorema del punto fijo,}
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+& \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
+\intertext{y, por consiguiente,}
+G\,x_1 \dots x_n 
+& \red (\lambd[g][\lambd[x_1\dots x_n][N]])\,G\,x_1\dots x_n\\
+& \red (\lambd[x_1\dots x_n][\Subst{N}{G}{g}])\,x_1\dots x_n\\
+  & \red \Subst{N}{G}{g}.
+\end{align*}
+
+El combinador $Y$ de \olref{defn:Turing-Y} se debe a Alan Turing. Alonzo
+Church había propuesto una versión diferente, que llamaremos~$Y_C$:
+\[
+Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
+\]
+El combinador de Church es un poco más débil que el de Turing en el sentido
+de que $Y_C g \equal[\beta] g(Y_C g)$, pero no $Y_C g \bred g(Y_C g)$. Sea $V$ el término
+$\lambd[x][g(xx)]$, de modo que $Y_C \ident \lambd[g][VV]$. Entonces
+\begin{align*}
+  VV & \ident (\lambd[x][g(xx)])V \red g(VV)
+  \text{ y, por tanto,}\\
+  Y_C g & \ident (\lambd[g][VV])g \red VV \red g(VV), \text{ pero también}\\
+  g(Y_C g) & \ident g((\lambd[g][VV])g) \red g(VV).
+\end{align*}
+En otras palabras, $Y_C g$ y $g(Y_C g)$ se reducen a un término común $g(VV)$;
+por tanto, $Y_C g \equal[\beta] g(Y_C g)$. Esto suele bastar para las
+aplicaciones.
+
+\end{document}

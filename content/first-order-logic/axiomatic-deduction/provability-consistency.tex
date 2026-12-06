@@ -1,0 +1,95 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{axd}{prv}}
+      {\olfileid[es]{pl}{axd}{prv}}
+
+\olsection{\usetoken{S}{derivability} y consistencia}
+
+Estableceremos ahora varias propiedades de la relación de !!{derivability}.
+Son interesantes por sí mismas, pero cada una desempeñará una función en la
+demostración del teorema de completitud.
+
+\begin{prop}\ollabel{prop:provability-contr}
+  Si $\Gamma \Proves !A$ y $\Gamma \cup \{!A\}$ es inconsistente, entonces
+  $\Gamma$ es inconsistente.
+\end{prop}
+
+\begin{proof}
+  Si $\Gamma \cup \{!A\}$ es inconsistente, entonces $\Gamma \cup \{!A\}
+  \Proves \lfalse$. Por \olref[ptn]{prop:reflexivity}, $\Gamma \Proves !B$
+  para cada $!B \in \Gamma$. Como además $\Gamma \Proves !A$ por hipótesis,
+  $\Gamma \Proves !B$ para cada $!B \in \Gamma \cup \{!A\}$. Por
+  \olref[ptn]{prop:transitivity}, $\Gamma \Proves \lfalse$; es decir,
+  $\Gamma$ es inconsistente.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ si y solo si $\Gamma \cup \{\lnot !A\}$ es
+inconsistente.
+\end{prop}
+
+\begin{proof}
+Supongamos primero que $\Gamma \Proves !A$. Entonces $\Gamma \cup \{\lnot
+!A\} \Proves !A$ por \olref[ptn]{prop:monotonicity}. Además, $\Gamma \cup
+\{\lnot !A\} \Proves \lnot !A$ por \olref[ptn]{prop:reflexivity}. También
+tenemos $\Proves \lnot !A \lif (!A \lif \lfalse)$ por
+\olref[prp]{ax:lnot2}. Así, mediante dos aplicaciones de
+\olref[ded]{prop:mp}, tenemos $\Gamma \cup \{\lnot !A\} \Proves \lfalse$.
+
+Supongamos ahora que $\Gamma \cup \{\lnot !A\}$ es inconsistente; es decir,
+$\Gamma \cup \{\lnot !A\} \Proves \lfalse$. Por el teorema de deducción,
+$\Gamma \Proves \lnot !A \lif \lfalse$. Tenemos $\Gamma \Proves (\lnot !A
+\lif \lfalse) \lif \lnot\lnot !A$ por \olref[prp]{ax:lfalse2}, de modo que
+$\Gamma \Proves \lnot\lnot !A$ por \olref[ded]{prop:mp}. Como $\Gamma
+\Proves \lnot\lnot !A \lif !A$ (\olref[prp]{ax:dne}), obtenemos de nuevo
+$\Gamma \Proves !A$ por \olref[ded]{prop:mp}.
+\end{proof}
+
+\begin{prob}
+Demuestre que $\Gamma \Proves \lnot !A$ si y solo si $\Gamma \cup \{!A\}$
+es inconsistente.
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  Si $\Gamma \Proves !A$ y $\lnot !A \in \Gamma$, entonces $\Gamma$ es
+  inconsistente.
+\end{prop}
+
+\begin{proof}
+  $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$ por
+  \olref[prp]{ax:lnot2}. $\Gamma \Proves \lfalse$ mediante dos aplicaciones
+  de \olref[ded]{prop:mp}.
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  Si $\Gamma \cup \{!A\}$ y $\Gamma \cup \{\lnot !A\}$ son ambos
+  inconsistentes, entonces $\Gamma$ es inconsistente.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  Demuestre \olref[fol][axd][prv]{prop:provability-exhaustive}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  Demuestre \olref[pl][axd][prv]{prop:provability-exhaustive}.
+\end{prob}
+\tagendprob
+
+
+\end{document}

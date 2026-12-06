@@ -1,0 +1,26 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: rules-and-proofs
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{tab}{rul}} {\olfileid[es]{pl}{tab}{rul}}
+
+\olsection{Reglas y \usetoken{p}{tableau}}
+
+!!^a{tableau} es un estudio sistemático de las posibles formas en que !!a{sentence} puede ser verdadera o falsa en \iftag{FOL}{!!a{structure}}{!!a{valuation}}. Los componentes básicos de un tableau son !!{signed formula}s: !!{sentence}s más un ``signo'' de valor de verdad, ya sea $\True$ o~$\False$. Estas !!{formula}s signadas están dispuestos en un árbol (que crece hacia abajo).
+
+\begin{defn} Una \emph{!!{signed formula}} es un par que consta de un valor de verdad y !!a{sentence}, es decir, tiene una de las formas: \[
+  \sFmla{\True}{!A} \text{ o } \sFmla{\False}{!A}.
+  \] \end{defn}
+
+Intuitivamente, podríamos leer $\sFmla{\True}{!A}$ como ``$!A$ podría ser verdadera'' y $\sFmla{\False}{!A}$ como ``$!A$ podría ser falsa'' (en alguna \iftag{FOL}{!!{structure}}{!!{valuation}}).
+
+Cada !!{signed formula} en el árbol es un \emph{supuesto} (los supuestos se enumeran en la parte superior del árbol) o se obtiene de !!a{signed formula} que se encuentra encima mediante una de varias reglas de inferencia. Hay dos reglas para cada posible !!{main operator} de la !!{formula} anterior, una para el caso en el que el signo es~$\True$ y otra para el caso en el que el signo es~$\False$. Algunas reglas permiten que el árbol se ramifique y otras solo agregan !!{signed formula}s a la rama. Una regla puede aplicarse (y a menudo debe aplicarse) no a la !!{signed formula} inmediatamente anterior, sino a cualquier !!{signed formula} en la rama desde la raíz hasta el lugar donde se aplica la regla.
+
+Una rama es \emph{cerrada} cuando contiene tanto $\sFmla{\True}{!A}$ como $\sFmla{\False}{!A}$. Un !!{tableau} cerrado es aquel cuyas ramas están todas cerradas. Según la interpretación intuitiva, cada rama describe una posibilidad conjunta, pero $\sFmla{\True}{!A}$ y $\sFmla{\False}{!A}$ no pueden darse conjuntamente. Por tanto, al cerrar una rama se descarta la posibilidad que describe. En particular, un !!{tableau} cerrado descarta todas las maneras de hacer simultáneamente verdaderos todos los supuestos de la forma $\sFmla{\True}{!A}$ y falsos todos los supuestos de la forma~$\sFmla{\False}{!A}$.
+
+Un !!{tableau} cerrado \emph{para $!A$} es un !!{tableau} cerrado con raíz~$\sFmla{\False}{!A}$. Si existe tal !!{tableau} cerrado, se han descartado todas las posibilidades de que~$!A$ sea falsa; es decir, $!A$ debe ser verdadera en cada \iftag{FOL}{!!{structure}}{!!{valuation}}.
+
+\end{document}

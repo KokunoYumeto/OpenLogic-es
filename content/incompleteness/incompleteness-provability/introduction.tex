@@ -1,0 +1,94 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{int}
+
+\olsection{Introducción}
+
+Hilbert pensaba que un sistema de axiomas para una estructura matemática,
+como los números naturales, es inadecuado a menos que permita derivar todos
+los enunciados verdaderos acerca de la estructura. Combinada con su interés
+posterior por los sistemas formales de deducción, esta idea sugiere que
+consideraba que debíamos garantizar que, por ejemplo, los sistemas formales
+que utilizamos para razonar acerca de los números naturales no solo fueran
+consistentes, sino también \emph{completos}; es decir, que toda oración de
+su lenguaje fuera !!{derivable} o lo fuera su negación. El primer teorema de
+incompletitud de G\"odel muestra que no existe tal sistema de axiomas: no hay
+ningún sistema formal completo, consistente y !!{axiomatizable} para la
+aritmética que incluya~$\Th{Q}$. De hecho, ninguna teoría matemática «suficientemente fuerte»,
+consistente y !!{axiomatizable} es completa.
+
+Un objetivo más importante de Hilbert, el elemento central de su programa de
+justificación de las matemáticas modernas («clásicas»), era encontrar
+demostraciones finitarias de consistencia para los sistemas formales que
+representaban el razonamiento clásico. En lo que respecta al programa de
+Hilbert, el segundo teorema de incompletitud de G\"odel fue, por tanto, un
+golpe mucho más duro. El segundo teorema de incompletitud puede enunciarse en
+términos vagos, como el primero. En líneas generales, afirma que ninguna
+teoría consistente, !!{axiomatizable} y suficientemente fuerte de la aritmética puede demostrar su propia
+consistencia. Tendremos que entender por «suficientemente fuerte» algo un
+poco más fuerte que~$\Th{Q}$.
+
+La idea que subyace a la demostración original de G\"odel del teorema de
+incompletitud puede encontrarse en la paradoja de Epiménides. Epiménides, que
+era cretense, afirmó que todos los cretenses eran mentirosos; una forma más
+directa de la paradoja es la afirmación «esta oración es falsa». En esencia,
+al sustituir la verdad por la !!{derivability}, G\"odel pudo formalizar
+!!a{sentence} que, de manera indirecta, afirma que ella misma no es
+!!{derivable}. Si esa !!{sentence} fuera !!{derivable}, la teoría sería
+entonces inconsistente. G\"odel demostró que la negación de esa !!{sentence}
+tampoco es !!{derivable} a partir del sistema de axiomas que estaba
+considerando. (Para esta segunda parte, G\"odel tuvo que suponer que la
+teoría~$\Th{T}$ es lo que se denomina «$\omega$-consistente».
+La $\omega$-consistencia está relacionada con la consistencia, pero es una
+propiedad más fuerte.\footnote{Es decir, toda teoría $\omega$-consistente es
+consistente, pero no a la inversa.} Unos años después de G\"odel, Rosser
+demostró, mediante una oración diferente, que basta con suponer la consistencia ordinaria de~$\Th{T}$ para obtener una oración indecidible.)
+
+El primer reto es comprender cómo puede construirse !!a{sentence} que se
+refiera a sí misma. Para cada !!{formula}~$!A$ del lenguaje
+de~$\Th{Q}$, sea~$\gn{!A}$ el numeral correspondiente
+a~$\Gn{!A}$. Pensemos en lo que esto significa: $!A$~es !!a{formula} del
+lenguaje de~$\Th{Q}$, $\Gn{!A}$~es un número natural y $\gn{!A}$~es
+un \emph{término} del lenguaje de~$\Th{Q}$. Así pues, toda !!{formula}~$!A$
+del lenguaje de~$\Th{Q}$ tiene un \emph{nombre},~$\gn{!A}$, que es un
+término del lenguaje de~$\Th{Q}$; esto nos proporciona un marco conceptual
+en el que las !!{formula}s del lenguaje de~$\Th{Q}$ pueden «decir» cosas
+acerca de otras !!{formula}s. El siguiente lema se conoce como lema del punto
+fijo.
+
+\begin{lem}
+Sea $\Th{T}$ cualquier teoría que extienda~$\Th{Q}$, y sea $!B(x)$ cualquier
+!!{formula} cuya única variable libre posible sea~$x$. Entonces existe
+!!a{sentence}~$!A$ tal que $\Th{T} \Proves!A \liff !B(\gn{!A})$.
+\end{lem}
+
+El lema afirma que, dada cualquier propiedad $!B(x)$, existe
+!!a{sentence}~$!A$ que afirma «$!B(x)$ se cumple para mí», y
+$\Th{T}$ «sabe» esto.
+
+¿Cómo podemos construir una !!{sentence} así? Consideremos la siguiente versión
+de la paradoja de Epiménides, debida a Quine:
+\begin{quote}
+«produce una falsedad cuando la precede su cita» produce una falsedad
+cuando la precede su cita.
+\end{quote}
+Esta oración no es directamente autorreferencial. Se limita a hacer una
+afirmación acerca de los objetos sintácticos situados entre comillas y, al
+hacerlo, se encuentra a la par de oraciones como
+\begin{enumerate}
+\item «Robert» es un nombre bonito.
+\item «Corrí.» es una oración breve.
+\item «Tiene tres palabras» tiene tres palabras.
+\end{enumerate}
+Pero ¿qué sucede cuando se toma la frase «produce una falsedad cuando la
+precede su cita» y se coloca delante de ella una versión entrecomillada de sí
+misma? ¡Se obtiene entonces la oración original!{} En suma, la oración afirma
+que es falsa.
+
+\end{document}

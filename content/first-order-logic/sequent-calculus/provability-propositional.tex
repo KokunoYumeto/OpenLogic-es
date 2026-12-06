@@ -1,0 +1,94 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-propositional
+ % verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{seq}{ppr}} {\olfileid[es]{pl}{seq}{ppr}}
+
+\olsection{\usetoken{S}{derivability} y las conectivas proposicionales}
+
+\begin{explain} Establecemos que la relación de !!{derivability}~$\Proves$ del cálculo de secuentes es lo suficientemente fuerte como para establecer algunos hechos básicos que involucran a las conectivas proposicionales, tales como que $!A \land !B
+  \Proves !A$ y $!A, !A \lif !B \Proves !B$ (modus ponens). Estos hechos son necesarios para la demostración del teorema de completitud. \end{explain}
+
+\begin{prop}\ollabel{prop:provability-land} \begin{enumerate} \item \ollabel{prop:provability-land-left} Tanto $!A \land !B \Proves
+    !A$ como $!A \land !B \Proves !B$.   \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
+    !B$.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Ambos secuentes $!A \land !B \Sequent !A$ y $!A \land !B \Sequent
+    !B$ son !!{derivable}s: \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !A$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !B$
+    \end{prooftree} \item Aquí está !!a{derivation} del secuente $!A, !B \Sequent !A \land !B$: \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \doubleLine
+      \UnaryInf$!A, !B \fCenter !A$
+      \Axiom$!B \fCenter !B$
+      \doubleLine
+      \UnaryInf$!A, !B \fCenter !B$
+      \RightLabel{\RightR{\land}}
+      \BinaryInf$!A, !B \fCenter !A \land !B$
+    \end{prooftree} \end{enumerate} \end{proof}
+
+\begin{prop}\ollabel{prop:provability-lor} \begin{enumerate} \item $!A \lor !B, \lnot !A, \lnot !B$ es inconsistente.   \item Tanto $!A \Proves !A \lor !B$ como $!B \Proves !A \lor !B$.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item Damos !!a{derivation} del secuente $!A \lor !B, \lnot !A,
+    \lnot !B \Sequent$: \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \doubleLine
+      \UnaryInf$!A, \lnot !A, \lnot !B \fCenter$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !B, !B \fCenter$
+      \doubleLine
+      \UnaryInf$!B, \lnot !A, \lnot !B \fCenter$
+      \RightLabel{\LeftR{\lor}}
+      \BinaryInf$ !A \lor !B, \lnot !A, \lnot !B \fCenter $
+    \end{prooftree} (Recuerde que las líneas de inferencia dobles indican varias inferencias de debilitamiento, contracción e intercambio). \item Ambos secuentes $!A \Sequent !A \lor !B$ y $!B \Sequent !A
+    \lor !B$ tienen !!{derivation}s: \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!A \fCenter !A \lor !B$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!B \fCenter !A \lor !B$
+    \end{prooftree} \end{enumerate} \end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif} \begin{enumerate} \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$.   \item \ollabel{prop:provability-lif-right} Tanto $\lnot !A \Proves !A \lif !B$ como $!B \Proves !A \lif !B$.   \end{enumerate} \end{prop}
+
+\begin{proof} \begin{enumerate} \item El secuente $!A \lif !B, !A \Sequent !B$ es !!{derivable}: \begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\lif}}
+        \BinaryInf$!A \lif !B, !A  \fCenter !B$
+      \end{prooftree} \item Ambos secuentes $\lnot !A \Sequent !A \lif !B$ y $!B
+      \Sequent !A \lif !B$ son !!{derivable}s: \begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \RightLabel{\LeftR{\lnot}}
+        \UnaryInf$\lnot !A, !A \fCenter$
+        \RightLabel{\LeftR{\Exchange}}
+        \UnaryInf$!A, \lnot !A \fCenter$
+        \RightLabel{\RightR{\Weakening}}
+        \UnaryInf$!A, \lnot !A \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$\lnot !A \fCenter !A \lif !B$
+        \DisplayProof\qquad\bottomAlignProof
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\Weakening}}
+        \UnaryInf$!A, !B \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$!B \fCenter !A \lif !B$
+      \end{prooftree} \end{enumerate} \end{proof}
+
+\end{document}

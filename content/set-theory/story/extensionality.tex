@@ -1,0 +1,36 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{story}{extensionality}
+\olsection{Extensionalidad}
+
+Lo primero que debe decirse es que los conjuntos se individualizan por sus
+!!{element}s. Más precisamente:
+
+\begin{axiom}[Extensionalidad]
+Si los conjuntos $A$ y $B$ tienen los mismos !!{element}s, entonces $A$ y $B$ son
+el mismo conjunto.
+\[
+  \lforall[A][\lforall[B][(\lforall[x][(x \in A \liff x \in B)] \lif
+  \eq[A][B])]]
+\]
+\end{axiom}
+
+Adoptamos este supuesto en todo \olref[sfr][][]{part}. Pero merece la pena
+repetirlo. El axioma de extensionalidad expresa la idea básica de que un
+conjunto queda determinado por sus !!{element}s. (Así, los conjuntos pueden contraponerse a
+los \emph{conceptos}, pues unos mismos objetos pueden quedar comprendidos bajo
+muchos conceptos distintos.) 
+
+¿Por qué adoptar este principio? Pues bien, resulta plausible afirmar que cualquier
+negación de la extensionalidad equivale a decidir abandonar todo aquello que pudiera
+siquiera denominarse \emph{teoría de conjuntos}. La teoría de conjuntos no es ni más ni menos que
+la teoría de las colecciones extensionales. 
+
+Sin embargo, el verdadero desafío de \olref[sth][][]{part} consiste en establecer
+principios que nos indiquen \emph{qué conjuntos existen}. Y resulta
+que la única respuesta verdaderamente ``obvia'' a esta pregunta es
+demostrablemente errónea.
+
+\end{document}

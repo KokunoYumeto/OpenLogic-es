@@ -1,0 +1,215 @@
+% Part: methods
+% Chapter: proofs
+% Section: proof-by-contradiction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{prf}{con}
+
+\olsection{Demostración por contradicción} 
+
+En primera instancia, la demostración por contradicción es un patrón de
+inferencia utilizado para demostrar afirmaciones negativas. Supóngase que se
+quiere mostrar que cierta afirmación~$p$ es \emph{falsa}, es decir, que se
+quiere mostrar~$\lnot p$. La estrategia más prometedora consiste en (a) suponer
+que $p$~es verdadera y (b) mostrar que este supuesto conduce a algo que se sabe
+falso. Ese ``algo que se sabe falso'' puede ser un resultado que entre en
+conflicto con---contradiga---la propia $p$, o bien alguna otra hipótesis de la
+afirmación general que se considera. Por ejemplo, una demostración de ``si $q$,
+entonces $\lnot p$'' supone que $q$~es verdadera y demuestra~$\lnot p$ a partir
+de ella. Demostrar $\lnot p$ por contradicción significa suponer $p$ además
+de~$q$. Si puede demostrarse $\lnot q$ a partir de $p$, se ha mostrado que el
+supuesto~$p$ conduce a algo que contradice el otro supuesto~$q$, pues $q$~y
+$\lnot q$ no pueden ser verdaderas a la vez. Por supuesto, en la demostración
+de la contradicción deben utilizarse otros patrones de inferencia, además de
+desarrollar las definiciones. Considérese un ejemplo.
+
+\begin{prop}
+  Si $A \subseteq B$ y $B = \emptyset$, entonces $A$ no tiene !!{element}s.
+\end{prop}
+
+\begin{proof}
+  Supóngase $A \subseteq B$ y $B = \emptyset$. Se desea mostrar que $A$ no
+  tiene !!{element}s.
+  \begin{quote}
+    Como esta es una afirmación condicional, se supone el antecedente y se desea
+    demostrar el consecuente. El consecuente es: $A$ no tiene !!{element}s.
+    Esto puede hacerse algo más explícito: no es el caso que exista un~$x \in A$.
+  \end{quote}
+  $A$ no tiene !!{element}s si y solo si no es el caso que exista un~$x$ tal
+  que $x \in A$.
+  \begin{quote}
+    Se ha determinado, pues, que lo que realmente se quiere demostrar es una
+    afirmación negativa~$\lnot p$, a saber: no es el caso que exista un $x \in
+    A$. Para utilizar una demostración por contradicción, debe suponerse la
+    correspondiente afirmación positiva~$p$, es decir, que existe un $x \in A$,
+    y obtener una contradicción a partir de ella. Se indica que se está
+    realizando una demostración por contradicción escribiendo ``por contradicción,
+    supóngase'' o incluso simplemente ``supóngase lo contrario'', y
+    enunciando después el supuesto~$p$.
+  \end{quote}
+  Supóngase lo contrario: existe un $x \in A$.
+  \begin{quote}
+    Este es ahora el nuevo supuesto que se utilizará para obtener una
+    contradicción. Hay otros dos supuestos: $A \subseteq B$ y $B = \emptyset$.
+    El primero da $x \in B$:
+  \end{quote}
+  Como $A \subseteq B$, $x \in B$.
+  \begin{quote}
+    Pero, como $B = \emptyset$, todo !!{element} de $B$ (por ejemplo, $x$)
+    también debe ser !!a{element} de~$\emptyset$.
+  \end{quote}
+  Como $B = \emptyset$, $x \in \emptyset$. Esto es una contradicción, pues por
+  definición $\emptyset$ no tiene !!{element}s.
+  \begin{quote}
+    Esto ya completa la demostración: a partir de los supuestos formulados se
+    ha llegado a lo que se necesitaba (una contradicción), y esto significa que
+    no todos los supuestos pueden ser verdaderos. Como los dos primeros
+    supuestos ($A \subseteq B$ y $B = \emptyset$) no están en cuestión, debe ser
+    falso el último supuesto introducido (existe un $x \in A$). Pero, para ser
+    exhaustivos, puede explicitarse.
+  \end{quote}
+  Por tanto, el supuesto de que existe un $x \in A$ debe ser falso; así, $A$ no
+  tiene !!{element}s por demostración por contradicción.
+\end{proof}
+
+Toda afirmación positiva es trivialmente equivalente a una afirmación negativa:
+$p$ si y solo si $\lnot\lnot p$. Por tanto, las demostraciones por contradicción
+también pueden utilizarse para establecer afirmaciones positivas
+``indirectamente'', como sigue: para demostrar~$p$, se la lee como la afirmación
+negativa $\lnot\lnot p$. Si puede obtenerse una contradicción a partir de
+$\lnot p$, se ha establecido $\lnot\lnot p$ por contradicción y, por tanto,~$p$.
+
+En el último ejemplo se pretendía demostrar una afirmación negativa, a saber,
+que $A$ no tiene !!{element}s, por lo que el supuesto formulado para la
+demostración por contradicción (es decir, que existe un $x \in A$) era una
+afirmación positiva. Proporcionó algo con lo que trabajar, a saber, el
+hipotético $x \in A$, sobre el que se siguió razonando hasta llegar a $x \in
+\emptyset$.
+
+Al demostrar indirectamente una afirmación positiva, el supuesto formulado
+para la demostración por contradicción sería negativo. Pero con mucha
+frecuencia puede reformularse fácilmente una afirmación positiva como negativa
+y una afirmación negativa como positiva. La demostración anterior habría sido
+esencialmente la misma si se hubiera demostrado ``$A = \emptyset$'' en lugar del
+consecuente negativo ``$A$ no tiene !!{element}s''. (Por la definición de $=$,
+``$A = \emptyset$'' es una afirmación general, pues se desarrolla como ``todo
+!!{element} de~$A$ es un !!{element} de~$\emptyset$ y viceversa''.) Pero se ve
+fácilmente que esto equivale a la afirmación negativa ``no: existe un $x \in A$''.
+
+Así, en ocasiones es más fácil trabajar con $\lnot p$ como supuesto que
+demostrar~$p$ directamente. Incluso cuando una demostración directa es igual de
+sencilla o incluso más sencilla (como en los ejemplos siguientes), algunas
+personas prefieren proceder indirectamente. Si la doble negación resulta
+confusa, entiéndase una demostración por contradicción de cierta afirmación como
+una demostración de una contradicción a partir de la afirmación \emph{opuesta}.
+Así, una demostración por contradicción de $\lnot p$ es una demostración de una
+contradicción a partir del supuesto~$p$; y una demostración por contradicción
+de~$p$ es una demostración de una contradicción a partir de~$\lnot p$.
+
+\begin{prop}
+$A \subseteq A \cup B$.
+\end{prop}
+
+\begin{proof}
+  Se desea mostrar que $A \subseteq A \cup B$.
+  \begin{quote}
+    A primera vista, esta es una afirmación positiva: todo $x \in A$ pertenece
+    también a $A \cup B$. Su negación es: algún $x \in A$ está
+    $\notin A \cup B$. Por tanto, la afirmación puede demostrarse indirectamente
+    suponiendo esta afirmación negada y mostrando que conduce a una contradicción.
+    \end{quote}
+  Supóngase lo contrario, es decir, $A \nsubseteq A \cup B$.
+  \begin{quote}
+    Se dispone de una definición de $A \subseteq A \cup B$: todo $x \in A$ está
+    también $\in A \cup B$. Para entender qué significa $A \nsubseteq A
+    \cup B$, hay que aplicar una manipulación lógica elemental a la definición
+    desarrollada: es falso que todo $x \in A$ esté también $\in A \cup B$ si y
+    solo si hay \emph{algún}~$x \in A$ que está $\notin A \cup B$. (En este punto
+    conviene tener mucho cuidado: muchos intentos de demostración por
+    contradicción de los estudiantes fallan porque analizan incorrectamente la
+    negación de una afirmación como ``todos los $A$ son $B$''.) En otras
+    palabras, $A \nsubseteq A \cup B$ si y solo si existe un $x$ tal que $x \in
+    A$ y $x \notin A \cup B$. A partir de aquí es fácil.
+  \end{quote}
+  Por tanto, existe un $x \in A$ tal que $x \notin A \cup B$. Por definición
+  de $\cup$, $x \in A \cup B$ si y solo si $x \in A$ o $x \in B$. Como $x \in
+  A$, se tiene $x \in A \cup B$. Esto contradice el supuesto de que $x \notin A
+  \cup B$. 
+\end{proof}
+
+\begin{prob}
+Demuestre \emph{indirectamente} que $A \cap B \subseteq A$.
+\end{prob}
+
+\begin{prop}
+Si $A \subseteq B$ y $B \subseteq C$, entonces $A \subseteq C$.
+\end{prop}
+
+\begin{proof}
+  Supóngase $A \subseteq B$ y $B \subseteq C$. Se desea mostrar $A \subseteq C$.
+  \begin{quote}
+    Procédase indirectamente: se supone la negación de lo que se desea
+    establecer.
+  \end{quote}
+  Supóngase lo contrario, es decir, $A \nsubseteq C$.
+  \begin{quote}
+    Como antes, se razona que $A \nsubseteq C$ si y solo si no todo $x \in A$
+    está también $\in C$, es decir, algún $x \in A$ está $\notin C$. No
+    hay que preocuparse: con la práctica ya no será necesario pensar mucho para
+    desarrollar negaciones de este tipo.
+  \end{quote}
+  En otras palabras, existe un~$x$ tal que $x \in A$ y $x \notin C$.
+  \begin{quote}
+    Ahora puede utilizarse esto para llegar a la contradicción. Naturalmente,
+    habrá que emplear los otros dos supuestos para hacerlo.
+  \end{quote}
+  Como $A \subseteq B$, $x \in B$. Como $B \subseteq C$, $x \in C$. Pero esto
+  contradice $x \notin C$.
+\end{proof}
+
+\begin{prop}
+Si $A \cup B = A \cap B$, entonces $A = B$.
+\end{prop}
+
+\begin{proof}
+  Supóngase $A \cup B = A \cap B$. Se desea mostrar que $A = B$.
+  \begin{quote}
+    El comienzo es ya rutinario:
+  \end{quote}
+  Supóngase, por contradicción, que $A \neq B$.
+  \begin{quote}
+    El supuesto para la demostración por contradicción es que $A \neq B$. Como
+    $A = B$ si y solo si $A \subseteq B$ y $B \subseteq A$, se obtiene que $A
+    \neq B$ si y solo si $A \nsubseteq B$ \emph{o} $B \nsubseteq A$.
+    (¡Obsérvese la importancia de tener cuidado al manipular negaciones!{}) Para
+    obtener una contradicción a partir de esta disyunción, se utiliza una
+    demostración por casos y se muestra que en cada caso se sigue una
+    contradicción.
+  \end{quote}
+  $A \neq B$ si y solo si $A \nsubseteq B$ o $B \nsubseteq A$. Se distinguen
+  casos.
+  \begin{quote}
+    En el primer caso se supone $A \nsubseteq B$, es decir, para algún $x$, $x
+    \in A$ pero $\notin B$. $A \cap B$ se define como los !!{element}s que $A$
+    y $B$ tienen en común, por lo que, si algo no pertenece a uno de ellos, no
+    pertenece a la intersección. $A \cup B$ es $A$ junto con $B$, así que todo
+    lo que pertenece a cualquiera de ellos pertenece también a la unión. Esto
+    dice que $x \in A \cup B$ pero $x \notin A \cap B$ y, por tanto, que $A
+    \cap B \neq A \cup B$.
+  \end{quote}
+  
+  Caso 1: $A \nsubseteq B$. Entonces, para algún $x$, $x \in A$ pero $x \notin
+  B$. Como $x \notin B$, $x \notin A \cap B$. Como $x \in A$, $x \in A \cup
+  B$. Por tanto, $A \cap B \neq A \cup B$, lo cual contradice el supuesto de
+  que $A \cap B = A \cup B$.
+
+  Caso 2: $B \nsubseteq A$. Entonces, para algún $y$, $y \in B$ pero $y \notin
+  A$. Como antes, se tiene $y \in A \cup B$ pero $y \notin A \cap B$, de modo
+  que $A \cap B \neq A \cup B$, lo cual vuelve a contradecir $A \cap B = A
+  \cup B$. 
+\end{proof}
+
+\end{document}

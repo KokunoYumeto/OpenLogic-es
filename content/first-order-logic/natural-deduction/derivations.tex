@@ -1,0 +1,58 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: derivations
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{der}} {\olfileid[es]{pl}{ntd}{der}}
+
+\olsection{\usetoken{P}{derivation}}
+
+\begin{explain} Hemos dicho qué es un supuesto y hemos dado las reglas de inferencia.  Las !!{derivation}s en la deducción natural se generan inductivamente a partir de ellos: cada !!{derivation} es un supuesto por sí solo o consta de una, dos o tres !!{derivation}s seguidas de una inferencia correcta. \end{explain}
+
+\begin{defn}[!!^{derivation}] \Article{derivation} \emph{!!{derivation}} de !!a{sentence}~$!A$ a partir de los supuestos~$\Gamma$ es un árbol finito de !!{sentence}s que satisface las siguientes condiciones: \begin{enumerate} \item Las !!{sentence}s superiores del árbol pertenecen a $\Gamma$ o quedan descargadas por una inferencia del árbol. \item La !!{sentence} inferior del árbol es~$!A$. \item Cada !!{sentence} del árbol, salvo $!A$ en la parte inferior, es premisa de una aplicación correcta de una regla de inferencia cuya conclusión se encuentra directamente debajo de esa !!{sentence}. \end{enumerate} Decimos entonces que $!A$ es la \emph{conclusión} de la !!{derivation} y que $\Gamma$ son sus supuestos !!{undischarged}s.
+
+Si existe !!a{derivation} de $!A$ a partir de~$\Gamma$, decimos que $!A$ es \emph{!!{derivable}} de~$\Gamma$, o en símbolos: $\Gamma \Proves
+!A$. Si hay !!a{derivation} de~$!A$ en la cual cada supuesto es !!{discharged}, escribimos~$\Proves !A$. \end{defn}
+
+\begin{ex} Cada supuesto por sí solo es !!a{derivation}. Entonces, por ejemplo, $!A$ por sí solo es !!a{derivation}, y también lo es $!B$ por sí mismo.  Podemos obtener una nueva !!{derivation} a partir de estas aplicando, digamos, la regla $\Intro{\land}$: \begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\end{prooftree} Estas reglas pretenden ser generales: podemos reemplazar $!A$ y~$!B$ en ellas por cualesquiera !!{sentence}s, por ejemplo, por $!C$ y~$!D$. Entonces la conclusión sería $!C \land !D$, por lo que \begin{prooftree}
+\AxiomC{$!C$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\end{prooftree} es una !!{derivation} correcta. Por supuesto, también podemos cambiar los supuestos, de modo que $!D$ desempeñe el papel de~$!A$ y $!C$ el de~$!B$. Por lo tanto, \begin{prooftree}
+\AxiomC{$!D$}
+\AxiomC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!D \land !C$}
+\end{prooftree} también es una !!{derivation} correcta.
+
+Ahora podemos aplicar otra regla, digamos, $\Intro{\lif}$, que nos permite concluir un condicional y nos permite descargar cualquier supuesto que sea idéntica al antecedente de ese condicional. Por tanto, las dos siguientes serían !!{derivation}s correctas: \begin{prooftree}
+\AxiomC{$\Discharge{!C}{1}$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!C \lif (!C \land !D)$}
+\DisplayProof\bottomAlignProof
+\AxiomC{$!C$}
+\AxiomC{$\Discharge{!D}{1}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!D \lif (!C \land !D)$}
+\end{prooftree} Muestran, respectivamente, que $!D \Proves !C \lif (!C \land !D)$ y $!C \Proves !D \lif (!C \land !D)$.
+
+Recuerde que descargar los supuestos es un permiso, no un requisito: no tenemos que descargar los supuestos. En particular, podemos aplicar una regla incluso si los supuestos no están presentes en la !!{derivation}. Por ejemplo, lo siguiente es legal, aunque no hay ningún supuesto~$!A$ que descargar: \begin{prooftree}
+  \AxiomC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+\end{prooftree} \end{ex}
+
+\end{document}

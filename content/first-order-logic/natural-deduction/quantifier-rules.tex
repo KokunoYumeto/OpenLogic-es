@@ -1,0 +1,47 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: quantifier-rules
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{ntd}{qrl}
+
+\olsection{Reglas para los cuantificadores}
+
+Las derivaciones de este sistema contienen oraciones. En los esquemas siguientes, $!A(x)$ no tiene variables libres distintas de $x$. Si hacen falta términos cerrados o variables propias nuevas, se permite ampliar el lenguaje con símbolos de constante auxiliares; los supuestos no descargados y la conclusión de la derivación final pertenecen al lenguaje original.
+
+\subsection{Reglas para $\lforall$}
+
+\begin{defish} \AxiomC{$!A(a)$} \RightLabel{\Intro{\lforall}} \UnaryInfC{$\lforall[x][\Atom{!A}{x}]$} \DisplayProof \hfill \AxiomC{$\lforall[x][\Atom{!A}{x}]$} \RightLabel{\Elim{\lforall}} \UnaryInfC{$!A(t)$} \DisplayProof \end{defish}
+
+En las reglas para~$\lforall$, $t$ es un término cerrado (es decir, un término sin variables), y $a$~es !!a{constant} que no aparece en la conclusión~$\lforall[x][!A(x)]$ ni en ningún supuesto que sea !!{undischarged} en la !!{derivation} que termina con la premisa~$!A(a)$. Llamamos a $a$ la \emph{variable propia} de la inferencia \Intro{\lforall}.\footnote{Usamos el término ``variable propia'' aunque $a$ sea una constante en la regla anterior, por razones históricas.}
+
+\subsection{Reglas para $\lexists$}
+
+\begin{defish} \AxiomC{$\Atom{!A}{t}$} \RightLabel{\Intro{\lexists}} \UnaryInfC{$\lexists[x][\Atom{!A}{x}]$} \DisplayProof \hfill \AxiomC{$\lexists[x][\Atom{!A}{x}]$} \AxiomC{[$\Atom{!A}{a}$]$^n$} \DeduceC{$!C$} \DischargeRule{\Elim{\lexists}}{n} \BinaryInfC{$!C$} \DisplayProof \end{defish}
+
+Nuevamente, $t$ es un término cerrado, y $a$ es !!a{constant} que no aparece en la premisa $\lexists[x][!A(x)]$, en la conclusión~$!C$ ni en ningún supuesto que sea !!{undischarged} en las !!{derivation}s que terminan con las dos premisas (salvo los supuestos $!A(a)$ que se descargan en esa inferencia). Llamamos a $a$ la \emph{variable propia} de la inferencia \Elim{\lexists}.
+
+Estas restricciones se denominan \emph{condición de variable propia}: en \Intro{\lforall}, la constante no aparece en la conclusión ni en los supuestos no descargados de la derivación de la premisa; en \Elim{\lexists}, tampoco aparece en la premisa existencial ni en la conclusión, y solo puede aparecer en los supuestos $!A(a)$ que se descargan mediante esa inferencia.
+
+\begin{explain} Recordemos la convención de que cuando $!A$ es !!a{formula} con la !!{variable}~$x$ libre, lo indicamos escribiendo~$!A(x)$. En el mismo contexto, $!A(t)$ es la abreviatura de~$\Subst{!A}{t}{x}$. Entonces también podríamos escribir la regla $\Intro\lexists$ como: \begin{prooftree}
+\AxiomC{$\Subst{!A}{t}{x}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A]$}
+\end{prooftree} Obsérvese que $t$ puede aparecer ya en~$!A$, por ejemplo, $!A$~podría ser~$\Atom{\Obj P}{t,x}$.  Por lo tanto, inferir $\lexists[x][\Atom{\Obj
+P}{t,x}]$ de~$\Atom{\Obj P}{t,t}$ es una aplicación correcta de~$\Intro\lexists$---se pueden ``reemplazar'' una o más, y no necesariamente todas, apariciones de~$t$ en la premisa por la !!{variable} ligada~$x$. Sin embargo, las condiciones de variable propia en $\Intro\lforall$ y~$\Elim\lexists$ requieren que el !!{constant}~$a$ no ocurra en~$!A$. Por lo tanto, no se puede inferir correctamente $\lforall[x][\Atom{\Obj P}{a,x}]$ de $\Atom{\Obj P}{a,a}$ usando~$\Intro\lforall$. \end{explain}
+
+\begin{explain} En \Intro{\lexists} y \Elim{\lforall} no hay condiciones de variable propia: el término~$t$ puede ser cualquier término cerrado. Por otro lado, en las reglas \Elim{\lexists} y \Intro{\lforall}, la condición de variable propia requiere que el !!{constant}~$a$ no ocurra en la conclusión ni en ningún supuesto que permanezca !!{undischarged} después de la inferencia. La condición es necesaria para garantizar que el sistema sea correcto, es decir, que solo derive !!{sentence}s que sean consecuencia lógica de los supuestos no descargados. Sin esta condición se permitiría lo siguiente: \begin{prooftree}
+  \AxiomC{$\lexists[x][!A(x)]$}
+  \AxiomC{$\Discharge{!A(a)}{1}$}
+  \RightLabel{*\Intro{\lforall}}
+  \UnaryInfC{$\lforall[x][!A(x)]$}
+  \RightLabel{\Elim{\lexists}}
+  \BinaryInfC{$\lforall[x][!A(x)]$}
+\end{prooftree} Sin embargo, en general, $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$.
+
+Como las reglas de eliminación para cuantificadores solo permiten sustituir !!{variable}s por términos cerrados y las demás reglas se aplican a oraciones, cualquier !!{formula} que pueda derivarse de un conjunto de !!{sentence}s es en sí misma !!a{sentence}. \end{explain}
+
+
+\end{document}

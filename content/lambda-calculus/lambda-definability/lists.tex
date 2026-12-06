@@ -1,0 +1,52 @@
+% Parte: cálculo lambda
+% Capítulo: definibilidad lambda
+% Sección: listas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{lst}
+\olsection{Listas}
+
+La lista $[M_1, M_2, \ldots, M_n]$ puede definirse como:
+\[
+  [M_1, M_2, \ldots, M_n] \ident \lambd[sz][s M_1 (s M_2 (\ldots (s M_n z)))]
+\]
+Se eligen $s$ y $z$ distintos y no libres en ninguno de los términos $M_i$.
+En términos informales, el término que representa una lista es la función
+«acumuladora» de la lista: una función que acepta dos términos; el primero es
+una función que recibe el valor acumulado junto con un elemento nuevo y
+devuelve el nuevo valor acumulado; el segundo es el valor acumulado inicial.
+La función acumula los elementos uno por uno y finalmente devuelve el
+resultado.
+
+\begin{digress}
+  Si conoce la programación funcional, encontrará que la definición se
+  asemeja al \emph{plegado por la derecha}: una lista se define como la
+  función de plegado por la derecha de los elementos que contiene.
+\end{digress}
+
+Podemos definir con facilidad algunas funciones útiles basadas en esta
+codificación:
+\begin{align*}
+  \fn{Sum} & \ident
+  \lambd[l][l \, (\lambd[xa][\fn{Add} \, x \, a])\,  \num{0}]\\
+  \fn{Len} & \ident
+  \lambd[l][l \, (\lambd[xa][\fn{Add} \, a \, \num{1}]) \num{0}]
+\end{align*}
+
+$\fn{Sum}$ calcula la suma de una lista de numerales de Church. Funciona
+realizando una acumulación sobre la lista, donde el valor inicial es
+$\num{0}$ y, para cada elemento, devuelve $\fn{Add} \, x\, a$ como nuevo
+valor (donde $x$ es el elemento actual y $a$ es el valor acumulado). El
+resultado es la suma de todos los elementos.
+
+\begin{prob}
+  ¿Qué hace $\fn{Len}$? Explíquelo.
+\end{prob}
+
+\begin{prob}
+  Defina una función que invierta una lista.
+\end{prob}
+\end{document}

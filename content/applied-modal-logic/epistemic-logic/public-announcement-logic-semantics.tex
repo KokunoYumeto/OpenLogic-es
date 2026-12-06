@@ -1,0 +1,126 @@
+% Part: applied-modal-logics
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{el}{psm}
+
+\olsection{Semántica de la lógica de anuncios públicos}
+
+Los modelos relacionales de las lógicas de anuncios públicos son los mismos que
+los de las lógicas epistémicas. Sin embargo, la semántica del operador de
+anuncio público es nueva.
+
+\begin{defn}\ollabel{defn:mmodels} La \emph{verdad de !!a{formula}~$!A$
+  en~$w$} en un modelo~$\mModel M = \tuple{W, R, V}$, en símbolos
+  $\mSat{M}{!A}[w]$, se define inductivamente como sigue:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Nunca $\mSat{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Siempre $\mSat{M}{\ltrue}[w]$}.}{}
+  \item $\mSat{M}{p}[w]$ si y solo si $w \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ o $\mSat{M}{!C}[w]$} (o ambas).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat/{M}{!B}[w]$ o $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    o bien se dan tanto $\mSat{M}{!B}[w]$ como $\mSat{M}{!C}[w]$, o bien no se da
+    ninguna de las dos, $\mSat{M}{!B}[w]$ ni $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w']$ para todo $w' \in W$ tal que $R_a ww'$}
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ implica $\mSat{M \mid !B}{!C}[w]$}
+
+  
+  Donde $\mModel M \mid !B = \tuple{W', R', V'}$ se define como sigue:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$. Así, los mundos de
+      $\mModel M \mid !B$ son los mundos de~$\mModel M$ en los que se cumple
+      $!B$.
+    \item $R'_a = R_a \cap (W' \times W')$. La relación de accesibilidad de
+      cada agente se restringe simplemente a los mundos que permanecen en~$W'$.
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$. De manera análoga, las
+      valuaciones proposicionales en los mundos permanecen iguales, lo que
+      representa la idea de que los acontecimientos informativos no cambian el
+      valor de verdad de las variables proposicionales.
+  \end{enumerate}
+  
+  \end{enumerate} 
+\end{defn}
+
+Así pues, lo distintivo de las lógicas de anuncios públicos es que la verdad de
+!!a{formula} en~$\mModel M$ a veces solo puede decidirse haciendo referencia a
+un modelo distinto del propio~$\mModel M$.
+
+Obsérvese también que esta semántica trata el operador de anuncio como un
+operador~$\Box$ y, por tanto, si !!a{formula}~$!A$ no puede anunciarse
+verazmente en un mundo, entonces $[!A] !B$ se cumplirá allí trivialmente, del
+mismo modo que todas las !!{formula}s con $\Box$ se cumplen en los mundos sin sucesores. 
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$}; 
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$}; 
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+      
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$}; 
+
+      \draw[-,dotted] (w1) to node {\footnotesize anuncio de $p$}(v1) ;
+     
+    \end{tikzpicture}
+  \end{center}
+  \caption{Antes y después del anuncio público de $p$.}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+El anuncio público de !!a{formula} puede entenderse como una reducción de un
+modelo, o como su restricción a los mundos en los que la !!{formula} era
+verdadera. \olref{fig:announcement-example} ofrece un ejemplo de los efectos de
+anunciar públicamente~$p$. Un aspecto notable de ese modelo es que el agente~$b$
+aprende que~$p$ como resultado del anuncio, mientras que el agente~$a$ no lo
+hace (pues $a$ ya sabía que~$p$ era verdadera).
+
+Más formalmente, se tiene $\mSat{M}{\lnot \Knows_b p}[w_1]$, pero $\mSat{M
+\mid p}{\Knows_b p}[w'_1]$. Esto implica que $\mSat{M}{[p] \Knows_b
+p}[w_1]$. Sin embargo, pueden hacerse afirmaciones aún más fuertes sobre el
+resultado del anuncio. En efecto, se cumple que
+$\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$. En otras palabras, después de
+anunciarse $p$, este se convierte en \emph{conocimiento común}.
+
+Cabe preguntarse, sin embargo, si esto se cumple en el caso general y si un
+anuncio veraz de~$!A$ hará que $!A$ se convierta \emph{siempre} en conocimiento
+común. Aunque resulte sorprendente, la respuesta es negativa. De hecho, es
+posible anunciar verazmente !!{formula}s que dejarán de ser verdaderas una vez
+anunciadas. Por ejemplo, considérense los efectos de anunciar $p \land \lnot
+\Knows_b p$ en~$w_1$ en \olref{fig:announcement-example}. Como
+$\mSat{M}{\Knows_b p}[w_3]$, el modelo $\mModel M \mid (p \land \lnot \Knows_b p)$
+se obtiene de $\mModel M \mid p$ eliminando~$w'_3$. En ambos modelos, $w'_1$ es
+el único mundo accesible para $b$ desde~$w'_1$. Por ello, al igual que
+$\mSat{M \mid p}{\Knows_b p}[w'_1]$, también se cumple
+$\mSat{M \mid (p \land \lnot \Knows_b p)}{\Knows_b p}[w'_1]$. Por tanto,
+$\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b
+p)}[w'_1]$, de modo que esta es !!a{formula} que se vuelve falsa una vez
+anunciada. 
+
+\end{document}

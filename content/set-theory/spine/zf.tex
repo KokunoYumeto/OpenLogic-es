@@ -1,0 +1,45 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{spine}{zf}
+\olsection{$\Z$ y $\ZF$: un hito}
+
+Con la fundación alcanzamos otro hito importante. Hemos considerado las
+teorías $\Zminus$ y $\ZFminus$, de las que dijimos que eran ciertas teorías
+«menos» algo. Ese algo es la fundación. Por tanto:
+
+\begin{defn}
+La teoría $\Z$ añade la fundación a $\Zminus$. Así, sus axiomas son
+extensionalidad, unión, pares, conjuntos potencia, infinito, fundación y
+todas las instancias del esquema de separación.
+
+La teoría $\ZF$ añade la fundación a $\ZFminus$. Dicho de otro modo,
+$\ZF$ añade todas las instancias del reemplazo a~$\Z$.
+\end{defn}
+
+No obstante, quizá se haya planteado una pregunta. Si la regularidad es
+equivalente a la fundación sobre $\ZFminus$, y la justificación de la
+Regularidad es clara, ¿por qué dar un rodeo y adoptar la fundación como
+nuestro axioma básico en vez de la regularidad?
+
+Dejando de lado las razones históricas (relacionadas con quién formuló
+qué y cuándo), la razón fundamental es que la fundación puede presentarse
+sin emplear la definición de los~$V_\alpha$. Esa definición dependía de
+todo el trabajo de \olref[recursion]{sec}: necesitábamos demostrar la
+recursión transfinita para mostrar que estaba justificada. Sin embargo,
+nuestra demostración de la recursión transfinita empleaba el
+\emph{reemplazo}. Por tanto, aunque la fundación y la regularidad son
+equivalentes módulo $\ZFminus$, no son equivalentes módulo $\Zminus$.
+
+En realidad, la situación es más drástica de lo que sugiere esta sencilla
+observación. Aunque queda muy fuera del alcance de este libro, resulta que
+tanto $\Zminus$ como $\Z$ son demasiado débiles para definir los
+$V_\alpha$. Así pues, si se trabaja solo en $\Z$, la regularidad (tal como
+la hemos formulado) ni siquiera tiene \emph{sentido}. Por eso nuestro
+axioma oficial es la fundación y no la regularidad.
+
+A partir de ahora trabajaremos en $\ZF$ (salvo indicación en contrario),
+sin más comentarios.
+
+\end{document}

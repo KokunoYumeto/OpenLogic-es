@@ -1,0 +1,399 @@
+% Parte: teoría de la demostración
+% Capítulo: normalización
+% Sección: permutaciones
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nor}{per}[es]
+
+\olsection{Conversiones de permutación}
+
+Los cortes en \Log{N1i} son segmentos que terminan en la premisa mayor de
+una regla de !!{elimination}. Uno de los casos de la demostración de normalización consiste en
+reducir la longitud de los cortes máximos y, con ella, la longitud de corte de la
+!!{proof}. Un corte de longitud $>1$ puede terminar de muchas maneras, dependiendo de
+si la última ocurrencia de !!{formula}~$!A$ del corte es la
+conclusión de (\Elim{\lor} o \Elim{\lexists}) y dependiendo de la
+inferencia de !!{elimination} de la que es premisa mayor.
+
+Por ejemplo, si las inferencias implicadas son \Elim{\lor} y
+\Elim{\land}, $!A \ident !B \land !C$ y hay una
+subdemostración~$\delta_1$ que termina como sigue; supongamos que el
+corte elegido es máximo:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+La última ocurrencia de !!{formula}~$!A_n$ del corte es la conclusión
+de~\Elim{\lor}, el $!B \land !C$ inferior. La penúltima
+ocurrencia de !!{formula}~$!A_{n-1}$ es una de las premisas menores
+de~\Elim{\lor}.
+
+Para reducir la longitud de este corte, podemos intercambiar el orden
+(«permutar») de las inferencias \Elim{\lor} y \Elim{\land}. Es decir,
+reemplazamos la subdemostración~$\delta_1$ de~$\delta$ por la siguiente:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+Los cortes que terminaban en la premisa de \Elim{\land} situada debajo de \Elim{\lor}
+terminan ahora en la premisa de una de las inferencias \Elim{\land} situadas sobre las
+premisas menores de \Elim{\lor}; es decir, la longitud de cada uno ha disminuido
+en~$1$.
+
+Además, todo corte que esté enteramente dentro de $\delta_2$, $\delta_3$ o
+$\delta_4$, o enteramente fuera de~$\delta_1$ en~$\delta$, permanece inalterado:
+sigue involucrando las mismas !!{formula}s y pasa por las mismas
+inferencias, por lo que, en particular, tiene el mismo rango y longitud que el
+corte correspondiente en~$\delta$. Así, el rango de corte de la nueva !!{proof} no
+ha aumentado. Si el rango se mantiene, la longitud de corte de la nueva
+!!{proof} es menor que la de la anterior; si desaparecen todos los cortes
+del rango anterior, el rango disminuye.
+
+\begin{prob}
+Al aplicar esta conversión a un corte máximo, la longitud de al menos un corte se
+reduce en~$1$. Si permutamos \Elim{\land} a través de~\Elim{\lor},
+hay al menos dos segmentos de corte cuyas longitudes disminuyen, por lo que
+si el rango de corte se mantiene, la longitud de corte de la !!{proof}
+disminuye en al menos~$2$. ¿Puede la longitud de corte de !!a{proof} disminuir en más de~$2$
+mediante una sola permutación de este tipo? ¿Puede disminuir el \emph{rango} del corte?
+\end{prob}
+
+El proceso de desplazar una regla de !!{elimination} por encima de una regla \Elim{\lor} o
+\Elim{\lexists} se denomina \emph{conversión de permutación}. Los
+patrones de algunos de los pares de reglas se dan en
+\olref{tab:permutation-conversions}. (Los restantes se dejan como
+ejercicios.) 
+
+% \begin{table}
+% \begin{multline*}
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B \land !C$}
+% \RightLabel{\Elim{\land}[1]}
+% \UnaryInfC{$!B$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \RightLabel{\Elim{\land}[1]}
+% \UnaryInfC{$!B$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \land !C$}
+% \RightLabel{\Elim{\land}[1]}
+% \UnaryInfC{$!B$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B$}
+% \DisplayProof}
+% \\
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!C$}
+% \DisplayProof}
+% \\
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$!B \lif !C$}
+% \AxiomC{$!B$}
+% \RightLabel{\Elim{\lif}}
+% \BinaryInfC{$!C$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!C$}
+% \DisplayProof}
+% \\
+% \shoveleft{\AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$\lforall[x][!B(x)]$}
+% \RightLabel{\Elim{\lforall}}
+% \UnaryInfC{$!B(t)$}
+% \DisplayProof}\\
+% \shoveright{\longrightarrow\ 
+% \AxiomC{$!D \lor !E$}
+% \AxiomC{$\Discharge{!D}{x}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \RightLabel{\Elim{\lforall}}
+% \UnaryInfC{$!B(t)$}
+% \AxiomC{$\Discharge{!E}{y}$}
+% \shortDeduce
+% \DeduceC{$\lforall[x][!B(x)]$}
+% \RightLabel{\Elim{\lforall}}
+% \UnaryInfC{$!B(t)$}
+% \DischargeRule{\Elim{\lor}}{x\,y}
+% \TrinaryInfC{$!B(t)$}
+% \DisplayProof}
+% \end{multline*}
+% \caption{Algunas conversiones de permutación para \Log{N1i}.}
+% \ollabel{tab:permutation-conversions}
+% \end{table}
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad$\longrightarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B(t)$}
+\DisplayProof
+\\
+\caption{Algunas conversiones de permutación para \Log{N1i}.}
+\ollabel{tab:permutation-conversions}
+\end{longtable}
+}
+
+\begin{prob}
+Dé las conversiones de permutación para \Elim{\lor} seguida de
+\Elim{\lor} o \Elim{\lnot}.
+\end{prob}
+
+\begin{prob}
+Dé las conversiones de permutación para \Elim{\lexists} seguida de
+\Elim{\exists}. Explique por qué no se infringe ninguna condición de variable propia en
+este último caso.
+\end{prob}
+
+Debemos convencernos de que al aplicar una conversión de
+permutación no infringimos ninguna condición de variable propia.
+Considérese
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+Si reemplazamos esto por
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+podría preocuparnos que la variable propia~$c$ apareciera, por ejemplo, en~$!D$.
+Al fin y al cabo, el supuesto $!D$ se descarga por encima de la~$\Elim{\lexists}$
+original, por lo que en la !!{proof} original no
+aparece en un supuesto que esté abierto por encima de la premisa mayor de
+la inferencia~\Elim{\exists}; así, allí se satisface la condición de variable propia.
+Pero en la nueva !!{proof}, $!D$~no se descarga hasta después de
+las inferencias~\Elim{\lexists}, por lo que se infringiría la condición de variable propia.
+Recuérdese, sin embargo, que suponemos que nuestras !!{proof}s son
+regulares: cada variable propia es la variable propia de una única
+inferencia y solo aparece por encima de la premisa menor de \Elim{\lexists}
+en la !!{proof}. En particular, $c$~no puede aparecer en $\delta_3$
+ni en~$\delta_4$. Tras duplicar la subdemostración, renombramos las
+variables propias de las copias para que la demostración resultante vuelva
+a ser regular.
+
+Este ejemplo muestra algo más: obsérvese que la nueva !!{proof} contiene dos
+copias de~$\delta_5$. Esto significa que, si $\delta_5$ contiene un corte máximo,
+¡podríamos \emph{no} haber reducido la longitud de corte! Por ello debemos asegurarnos
+de aplicar una conversión de permutación solo cuando sabemos que no hay
+ningún corte máximo en $\delta_5$. Lo garantizaremos seleccionando siempre
+un corte máximo \emph{situado lo más arriba posible}, es decir, un corte máximo tal que la
+subdemostración (en este caso,~$\delta_1$) no contenga ningún corte máximo que
+termine estrictamente por encima de las premisas de la última inferencia
+de la subdemostración. Esto descarta la
+posibilidad de que haya otros cortes máximos en~$\delta_5$ (o, de hecho,
+en $\delta_2$, $\delta_3$ o~$\delta_4$).
+
+\end{document}

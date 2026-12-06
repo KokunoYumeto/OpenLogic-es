@@ -1,0 +1,82 @@
+% Parte: lambda-calculus
+% Capítulo: lambda-definability
+% Sección: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{int}
+\olsection{Introducción}
+
+A primera vista, el cálculo lambda no es más que un cálculo muy abstracto
+de expresiones que representan funciones y aplicaciones de unas a otras.
+Nada en la sintaxis del cálculo lambda indica que se trate de funciones de
+tipos particulares de objetos; en particular, la sintaxis no menciona los
+números naturales. Sus operaciones básicas---la aplicación y las abstracciones
+lambda---son operaciones aplicables a cualquier función, no solo a funciones
+sobre los números naturales.
+
+No obstante, con cierto ingenio es posible definir funciones aritméticas, es
+decir, funciones sobre los números naturales, en el cálculo lambda. Para ello,
+definimos, para cada número natural~$n \in \Nat$, un término-$\lambd$
+especial~$\num n$, el \emph{numeral de Church} de~$n$. (Los numerales de
+Church reciben su nombre de Alonzo Church.)
+
+\begin{defn}
+  Si $n \in \Nat$, el \emph{numeral de Church} correspondiente $\num{n}$
+  representa~$n$:
+  \[
+    \num{n} \ident \lambd[fx][f^n(x)]
+  \]
+  Aquí, $f^n(x)$ representa el resultado de aplicar $f$ a~$x$ $n$ veces. Por
+  ejemplo, $\num{0}$ es $\lambd[fx][x]$, y $\num{3}$ es
+  $\lambd[fx][f(f(f\,x))]$.
+\end{defn}
+  
+El numeral de Church $\num n$ se codifica como un término lambda que
+representa una función que acepta dos argumentos, $f$ y $x$, y devuelve
+$f^n(x)$. Los numerales de Church están, evidentemente, en forma normal.
+
+Una representación de los números naturales en el cálculo lambda solo es útil,
+desde luego, si podemos calcular con ellos. Calcular con numerales de Church
+en el cálculo lambda significa aplicar un término-$\lambd$~$F$ a uno de esos
+numerales de Church y reducir el término combinado~$F\, \num n$ a una forma
+normal. Si siempre se reduce a una forma normal y esta es siempre un numeral
+de Church~$\num m$, podemos considerar que el resultado del cálculo es el
+número~$m$. Podemos entonces considerar que~$F$ define una función
+$f\colon \Nat \to \Nat$, concretamente la función tal que $f(n) = m$ si y solo
+si $F\, \num n \red \num m$. Por la propiedad de Church--Rosser, las formas
+normales son únicas cuando existen. Por tanto, si $F\, \num n \red \num m$,
+no puede haber ningún otro término en forma normal, y en particular ningún
+otro numeral de Church, al que se reduzca $F \, \num n$.
+
+Recíprocamente, dada una función $f\colon \Nat \to \Nat$, podemos preguntar
+si existe un término $F$ que defina~$f$ de este modo. En tal caso, decimos que
+$F$ \emph{!!{lambda define}s}~$f$, y que $f$ es !!{lambda definable}. Podemos
+generalizar esto a funciones parciales y de varias variables.
+
+\begin{defn}
+Supóngase que $f\colon \Nat^k \to \Nat$. Decimos que un término lambda~$F$
+\emph{!!{lambda define}s} $f$ si, para todos
+$n_0$, \dots,~$n_{k-1}$,
+\[
+F \, \num{n_0} \, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
+  n_{k-1})}
+\]
+si $f(n_0, \dots, n_{k-1})$ está definida, y $F \, \num{n_0} \,
+\num{n_1} \dots \num{n_{k-1}}$ no tiene forma normal en caso contrario.
+\end{defn}
+
+Un ejemplo muy sencillo son las funciones constantes. El término
+$C_k \ident \lambd[x][\num{k}]$ !!{lambda define}s la función
+$c_k\colon \Nat \to \Nat$ tal que $c_k(n) = k$. En efecto,
+$C_k \, \num n \ident (\lambd[x][\num{k}])\num n \redone \num{k}$ para
+cualquier~$n$. La
+función identidad está $\lambd$-definida por $\lambd[x][x]$. Las funciones
+más complejas son, desde luego, más difíciles de definir y a menudo exigen
+mucho ingenio. Por eso, quizá resulte sorprendente que toda función computable
+sea !!{lambda definable}. El recíproco también es cierto: si una función es
+!!{lambda definable}, es computable.
+
+\end{document}

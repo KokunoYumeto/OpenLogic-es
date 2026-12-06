@@ -1,0 +1,121 @@
+% Part: applied-modal-logics
+% Chapter: epistemic-logic
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{el}{trw}
+
+\olsection{Verdad en un mundo}
+
+Al igual que en la lógica modal normal, cada modelo epistémico determina qué
+!!{formula}s se consideran verdaderas en cada uno de sus mundos. Para la
+noción básica de la semántica relacional se utiliza la misma notación: ``el
+modelo $\mModel{M}$ hace verdadera la !!{formula}~$!A$ en el mundo~$w$''. La
+relación se define inductivamente y es idéntica a la del caso modal normal para
+todos los operadores no modales.
+
+\begin{defn}\ollabel{defn:mmodels}
+  La \emph{verdad de !!a{formula}~$!A$ en~$w$} en un~$\mModel M$, en símbolos
+  $\mSat{M}{!A}[w]$, se define inductivamente como sigue:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Nunca $\mSat{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Siempre $\mSat{M}{\ltrue}[w]$}.}{}
+  \item $\mSat{M}{p}[w]$ si y solo si $w \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ o $\mSat{M}{!C}[w]$} (o ambas).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat/{M}{!B}[w]$ o $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    o bien se dan tanto $\mSat{M}{!B}[w]$ como $\mSat{M}{!C}[w]$, o bien no se da
+    ninguna de las dos, $\mSat{M}{!B}[w]$ ni $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w']$ para todo $w' \in W$ tal que $R_a ww'$}
+  \end{enumerate} 
+\end{defn}
+
+Sin embargo, aquí es donde deben considerarse restricciones sobre las
+relaciones de accesibilidad. En efecto, según la
+cláusula~\olref{defn:sub:mmodels-box}, !!a{formula}~$\Knows_a !B$ es verdadera
+en~$w$ siempre que no haya ningún~$w'$ tal que $R_a ww'$. Es la misma cláusula
+que en la lógica modal normal: cuando un mundo no tiene sucesores, todas las
+$\Box$-fórmulas son vacuamente verdaderas en él. Esto parece sumamente
+contraintuitivo si se interpreta $\Knows$ como representación del
+\emph{conocimiento}. Al fin y al cabo, se suele pensar que \emph{no} hay
+circunstancia alguna en la que un agente pueda saber a la vez $!A$ y
+$\lnot !A$.
+
+Una solución consiste en garantizar que la relación de accesibilidad de la
+lógica epistémica sea siempre \emph{reflexiva}. Esto corresponde, a grandes
+rasgos, a la idea de que el mundo real es compatible con la información de un
+agente. De hecho, las lógicas epistémicas suelen utilizar S5, aunque otras
+pueden utilizar sistemas más débiles, según qué se pretenda representar
+exactamente con el operador $\Knows_a$.
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop left] (w1) to node {$a,b$} (w1);
+      \draw[<->] (w1) to [swap] node {$b$} (w3);
+      \draw[->,loop above] (w2) to node {$a,b$} (w2) ;
+      \draw[->,loop below] (w3) to node {$a,b$} (w3) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{Un modelo epistémico sencillo.}
+  \ollabel{fig:simple}
+\end{figure}
+
+\begin{prob}
+  Determine cuáles de las siguientes afirmaciones se cumplen en
+  \olref[aml][el][trw]{fig:simple}:
+  \begin{enumerate}
+    \item $\mSat{M}{\lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_a \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b q \lor \Knows_b \lnot q}[w_2]$;
+    \item $\mSat{M}{\Knows_a( \Knows_b q \lor \Knows_b \lnot q)}[w_2]$;
+    \item $\mSat{M}{\EKnows_{\{a,b\}} \lnot q}[w_3]$;
+    \end{enumerate}
+\end{prob}
+
+Una vez dada la definición básica de verdad en un mundo, los demás conceptos
+semánticos de la lógica modal normal, como la validez modal y la consecuencia,
+se trasladan sin más y se aplican a esta nueva manera de entender la
+interpretación de los operadores modales.
+
+Para cualquier grupo de agentes, el conocimiento grupal es verdadero en un
+mundo si y solo si cada agente del grupo conoce la fórmula en ese mundo.
+Esta es también la condición del operador adicional para grupos infinitos.
+
+También pueden darse ya condiciones de verdad para el operador de conocimiento
+común~$\CKnows_G$. Recuérdese de \olref[sfr][rel][ops]{sec} que la
+\emph{clausura transitiva}~$R^+$ de una relación~$R$ se define como
+\begin{align*}
+  R^+ &= \bigcup_{0 < n \in \mathbb{N}} R^n, 
+\intertext{donde}
+  R^1 & = R \text{ y}\\ 
+  R^{n+1} & = \Setabs{\tuple{x, z}}{\exists y (R^n xy \land Ryz)}.
+\end{align*}
+Entonces, si $G$ es un grupo de agentes, se define $R_G = ( \bigcup_{b
+\in G} R_b )^+$ como la clausura transitiva de la unión de las relaciones de
+accesibilidad de todos los agentes.
+
+\begin{defn}
+Si $G' \subseteq G$, se estipula que $\mSat{M}{\CKnows_{G'} !A}[ w]$ si y solo
+si, para todo $w'$ tal que $R_{G'} w w'$, $\mSat{M}{!A}[w']$.
+\end{defn}
+
+\end{document}

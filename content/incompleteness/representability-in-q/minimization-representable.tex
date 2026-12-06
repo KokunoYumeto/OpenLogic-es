@@ -1,0 +1,240 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: minimization-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{min}
+\olsection{La minimización regular es representable en $\Th{Q}$}
+
+Consideremos la búsqueda no acotada. Supongamos que $g(x, z)$ es regular y
+representable en $\Th{Q}$, digamos mediante la !!{formula}~$!A_g(x, z, y)$.
+Sea $f$ definida por $f(z) = \umin{x}{[g(x, z) = 0]}$. Quisiéramos encontrar
+!!a{formula}~$!A_f(z, y)$ que represente~$f$. El valor de~$f(z)$ es aquel
+número~$x$ que (a) satisface $g(x, z) = 0$ y (b) es el menor con esta
+propiedad, es decir, para todo $w < x$, $g(w, z) \neq 0$. Por tanto, la
+siguiente es una elección natural:
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))].
+\]
+En el caso general, por supuesto, tendríamos que sustituir $z$ por $z_0$,
+\dots, $z_k$.
+
+La demostración volverá a requerir algunos lemas sobre afirmaciones que $\Th{Q}$ es
+lo bastante fuerte para demostrar.
+
+\begin{lem}
+\ollabel{lem:succ} Para todo !!{constant}~$a$ y todo número natural~$n$,
+\[
+\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)'].
+\]
+\end{lem}
+
+\begin{proof}
+La demostración es, como de costumbre, por inducción sobre $n$. En el caso
+base, $n = 0$, debemos mostrar que $\Th{Q}$ demuestra
+$\eq[(a' + \Obj 0)][(a + \Obj 0)']$. Pero tenemos:
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][a'] \quad \text{por el axioma $Q_4$}
+  \ollabel{step1}\\
+  \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{por el axioma $Q_4$}
+  \ollabel{step2} \\
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{por \olref{step2}}
+  \ollabel{step3} \\
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
+  \text{por \olref{step1} y \olref{step3}}\notag
+\end{align}
+En el paso de inducción, podemos suponer que hemos mostrado que $\Th{Q}
+\Proves \eq[(a' + \num n)][(a + \num n)']$. Puesto que
+$\num{n+1}$ es $\num{n}'$, debemos mostrar que $\Th{Q}$ demuestra
+$\eq[(a' + \num{n}')][(a + \num{n}')']$. Tenemos:
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a' + \num n)'] \quad
+  \text{por el axioma $!Q_5$} \ollabel{step5}\\
+  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
+  \text{por la hipótesis de inducción y $!Q_5$} \ollabel{step6}\\
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
+  \text{por \olref{step5} y \olref{step6}.} \notag
+\end{align}
+\end{proof}
+
+Conviene mencionar de nuevo que esto es más débil que afirmar que $\Th{Q}$
+demuestra $\lforall[x][\lforall[y][(x' + y) = (x + y)']]$. Aunque esta
+!!{sentence} es verdadera en~$\Struct{N}$, $\Th{Q}$ no la demuestra.
+
+\begin{lem}
+\ollabel{lem:less-zero}
+$\Th{Q} \Proves \lforall[x][\lnot x < \Obj 0]$.
+\end{lem}
+
+\begin{proof}
+Damos la demostración informalmente (es decir, solo damos indicaciones sobre
+cómo construir la !!{derivation} formal).
+
+Debemos demostrar $\lnot a < \Obj 0$ para un~$a$ arbitrario. Por la definición
+de $<$, debemos demostrar $\lnot \lexists[y][\eq[(y'+a)][\Obj 0]]$ en
+$\Th{Q}$. Supondremos $\lexists[y][\eq[(y'+a)][\Obj 0]]$ y demostraremos una
+contradicción. Supongamos $\eq[(b'+a)][\Obj 0]$. Mediante $!Q_3$, tenemos que
+$\eq[a][\Obj 0] \lor \lexists[y][\eq[a][y']]$. Distinguimos casos.
+
+Caso 1: se cumple $\eq[a][\Obj 0]$. De $\eq[(b'+a)][\Obj 0]$ obtenemos
+$\eq[(b' + \Obj 0)][\Obj 0]$. Por el axioma~$!Q_4$ de $\Th{Q}$, tenemos
+$\eq[(b' + \Obj 0)][b']$ y, por tanto, $\eq[b'][\Obj 0]$. Pero por el
+axioma~$!Q_2$ también tenemos $\eq/[b'][\Obj 0]$, una contradicción.
+
+Caso 2: para algún $c$, $\eq[a][c']$. Pero entonces tenemos $\eq[(b' +
+c')][\Obj 0]$. Por el axioma~$!Q_5$, tenemos $\eq[(b' + c)'][\Obj 0]$, lo que
+contradice de nuevo el axioma~$Q_2$.
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:less-nsucc}
+Para todo número natural~$n$,
+  \[
+  \Th{Q} \Proves
+  \lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+    \eq[x][\num n]))].
+  \]
+\end{lem}
+
+\begin{proof}
+Usamos inducción sobre~$n$. Consideremos el caso base, cuando $n = 0$. En ese
+caso, debemos mostrar $a < \num 1 \lif \eq[a][\Obj 0]$ para un~$a$ arbitrario.
+Supongamos $a < \num 1$. Entonces, por el axioma definitorio de $<$, tenemos
+$\lexists[y][\eq[(y'+a)][\Obj 0']]$ (pues $\num 1 \ident \Obj 0'$).
+
+Supongamos que $b$ tiene esa propiedad, es decir, que tenemos
+$\eq[(b'+a)][\Obj 0']$. Debemos mostrar $\eq[a][\Obj 0]$. Por el
+axioma~$!Q_3$, tenemos o bien $\eq[a][\Obj 0]$, o bien existe un $c$ tal que
+$\eq[a][c']$. En el primer caso, no hay nada que mostrar. Supongamos, pues,
+$\eq[a][c']$. Entonces tenemos $\eq[(b' + c')][\Obj 0']$. Por el axioma~$!Q_5$
+de $\Th{Q}$, tenemos $\eq[(b'+c)'][\Obj 0']$. Por el axioma~$!Q_1$, tenemos
+$\eq[(b' + c)][\Obj 0]$. Pero esto significa, por el axioma~$!Q_8$, que
+$c < \Obj 0$, lo que contradice \olref{lem:less-zero}.
+
+Pasemos al paso de inducción. Demostramos el caso para $n+1$, suponiendo el caso
+para~$n$. Supongamos, pues, $a < \num {n+2}$. Usando de nuevo $!Q_3$, podemos
+distinguir dos casos: $\eq[a][\Obj 0]$ y, para algún $b$, $\eq[a][b']$. En el
+primer caso, $\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n+1}]$ se sigue
+trivialmente. En el segundo caso, tenemos $b' < \num {n+2}$, es decir,
+$b' < \num{n+1}'$. Por el axioma~$!Q_8$, para algún $c$,
+$\eq[(c'+b')][\num{n+1}']$. Por el axioma $!Q_5$,
+$\eq[(c'+b)'][\num{n+1}']$. Por el axioma~$!Q_1$,
+$\eq[(c'+b)][\num{n+1}]$, y, por tanto, $b < \num{n+1}$ por el axioma~$!Q_8$.
+Por la hipótesis de inducción, $\eq[b][\Obj 0] \lor \dots \lor
+\eq[b][\num{n}]$. A partir de esto obtenemos $\eq[b'][\Obj 0'] \lor \dots
+\lor \eq[b'][\num{n}']$ mediante la lógica y, por consiguiente,
+$\eq[a][\num{1}] \lor \dots \lor \eq[a][\num{n+1}]$, pues $\eq[a][b']$.
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:trichotomy} Para todo número natural~$m$,
+  \[
+  \Th{Q} \Proves
+  \lforall[y][((y < \num{m} \lor \num{m} < y) \lor \eq[y][\num{m}])].
+  \]
+\end{lem}
+
+\begin{proof}
+Por inducción sobre~$m$. Primero, considérese el caso $m=0$. $\Th{Q} \Proves
+\lforall[y][(\eq[y][\Obj 0] \lor \lexists[z][\eq[y][z']])]$ por~$!Q_3$.
+Sea $a$ arbitrario. Entonces, o bien $\eq[a][\Obj 0]$, o bien, para algún~$b$,
+$\eq[a][b']$. En el primer caso, también tenemos $(a < \Obj 0 \lor \Obj
+0 < a) \lor \eq[a][\Obj 0]$. Pero, si $\eq[a][b']$, entonces
+$\eq[(b' + \Obj 0)][(a + \Obj 0)]$ por la lógica de~$\eq$. Por $!Q_4$,
+$\eq[(a + \Obj 0)][a]$, por lo que tenemos $\eq[(b' + \Obj 0)][a]$ y, por
+tanto, $\lexists[z][\eq[(z' + \Obj 0)][a]]$. Por la definición de $<$ en
+$!Q_8$, $\Obj 0 < a$. Si $\Obj 0 < a$, entonces también $(\Obj 0 < a \lor a
+< \Obj 0) \lor \eq[a][\Obj 0]$.
+
+Supongamos ahora que tenemos
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m} \lor \num{m} < y) \lor
+    \eq[y][\num{m}])]
+  \intertext{y queremos mostrar}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m+1} \lor \num{m+1} < y) \lor
+    \eq[y][\num{m+1}])]
+\end{align*}
+Sea $a$ arbitrario. Por $!Q_3$, o bien $\eq[a][\Obj 0]$, o bien, para
+algún~$b$, $\eq[a][b']$. En el primer caso, tenemos $\eq[\num{m}' +
+a][\num{m+1}]$ por $!Q_4$ y, por tanto, $a < \num{m+1}$ por $!Q_8$.
+
+Considérese ahora el segundo caso, $\eq[a][b']$. Por la hipótesis de inducción,
+$(b < \num{m} \lor \num{m} < b) \lor \eq[b][\num{m}]$.
+
+El primer disyunto, $b < \num{m}$, es equivalente (por
+$!Q_8$) a $\lexists[z][\eq[(z' + b)][\num{m}]]$. Supongamos que $c$ tiene
+esta propiedad. Si $\eq[(c' + b)][\num{m}]$, entonces también
+$\eq[(c' + b)'][\num{m}']$. Por $!Q_5$, $\eq[(c' + b)'][(c' + b')]$. Por
+tanto, $\eq[(c' + b')][\num{m}']$. Obtenemos
+$\lexists[u][\eq[(u' + b')][\num{m+1}]]$ generalizando existencialmente
+sobre~$c$ y recordando que $\num{m}' \ident \num{m+1}$. Por consiguiente, si
+$b < \num{m}$, entonces $b' < \num{m+1}$ y, por tanto, $a < \num{m+1}$.
+
+Supongamos ahora $\num{m} < b$, es decir, $\lexists[z][\eq[(z' +
+\num{m})][b]]$. Supongamos que $c$ es tal~$z$, es decir,
+$\eq[(c' + \num{m})][b]$. Por la lógica, $\eq[(c' + \num{m})'][b']$. Por
+$!Q_5$, $\eq[(c' + \num{m}')][b']$. Puesto que $\eq[a][b']$ y
+$\num{m}' \ident \num{m+1}$, $\eq[(c' + \num{m+1})][a]$. Por $!Q_8$,
+$\num{m+1} < a$.
+
+Por último, supongamos $\eq[b][\num{m}]$. Entonces, por la lógica,
+$\eq[b'][\num{m}']$ y, por consiguiente, $\eq[a][\num{m+1}]$.
+
+Así, de cada disyunto del caso para~$m$ y~$b$, podemos obtener
+el disyunto correspondiente para~$m+1$ y~$a$.
+\end{proof}
+  
+\begin{prop}
+\ollabel{prop:rep-minimization}
+Si $g(x, z)$ es regular y $!A_g(x, z, y)$ la representa en~$\Th{Q}$, entonces
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))]
+\]
+representa $f(z) = \umin{x}{[g(x, z) = 0]}$.
+\end{prop}
+
+\begin{proof}
+Primero mostramos que, si $f(n) = m$, entonces $\Th{Q} \Proves
+!A_f(\num n, \num m)$, es decir,
+\begin{align}
+  \Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0) \land \lforall[w][(w <
+    \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]. \notag
+  \intertext{Puesto que $!A_g(x, z, y)$ representa $g(x, z)$ y $g(m, n) =
+    0$ si $f(n) = m$, tenemos}
+\Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0). \notag
+\intertext{Si $f(n) = m$, entonces, para todo $k < m$, $g(k, n) \neq 0$. Por tanto,}
+\Th{Q} & \Proves \lnot !A_g(\num{k}, \num{n}, \Obj 0). \notag
+\intertext{Obtenemos que}
+\Th{Q} & \Proves \lforall[w][(w < \num{m} \lif \lnot
+  !A_g(w, \num{n}, \Obj 0))]. \ollabel{rep-less}
+\end{align}
+por \olref{lem:less-zero} en el caso $m = 0$ y por
+\olref{lem:less-nsucc} en caso contrario.
+
+Mostremos ahora que, si $f(n) = m$, entonces $\Th{Q} \Proves
+\lforall[y][(!A_f(\num{n}, y) \lif \eq[y][\num{m}])]$. Esbozamos de nuevo el
+argumento informalmente, dejando la formalización al lector.
+
+Supongamos $!A_f(\num{n}, b)$. De esto obtenemos (a) $!A_g(b, \num{n},
+\Obj 0)$ y (b) $\lforall[w][(w < b \lif \lnot !A_g(w, \num{n}, \Obj
+  0))]$. Por \olref{lem:trichotomy}, $(b < \num{m} \lor \num{m} < b)
+\lor \eq[b][\num{m}]$. Mostraremos que tanto $b < \num{m}$ como $\num{m}
+< b$ conducen a una contradicción.
+
+Si $\num{m} < b$, entonces obtenemos $\lnot !A_g(\num{m}, \num{n}, \Obj 0)$
+de~(b). Pero $m = f(n)$, por lo que $g(m, n) = 0$ y, por consiguiente,
+$\Th{Q} \Proves !A_g(\num{m}, \num{n}, \Obj 0)$, pues $!A_g$ representa~$g$.
+Así, tenemos una contradicción.
+
+Supongamos ahora $b < \num{m}$. Entonces, puesto que $\Th{Q} \Proves
+\lforall[w][(w < \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]$ por
+\olref{rep-less}, obtenemos $\lnot !A_g(b, \num{n}, \Obj 0)$. Esto contradice
+de nuevo~(a).
+\end{proof}
+
+\end{document}

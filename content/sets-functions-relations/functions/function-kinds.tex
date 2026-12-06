@@ -1,0 +1,117 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: kinds
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{kin}
+\olsection{Clases de funciones}
+
+\begin{explain}
+Resultará útil introducir una taxonomía de algunas de las clases de
+funciones que encontramos con mayor frecuencia.
+
+Para comenzar, podemos considerar las funciones que tienen la propiedad de
+que todo miembro del codominio es un valor de la función. Estas funciones se
+llaman !!{surjective}s y pueden representarse como en
+\olref{fig:surjective}.
+
+\begin{figure}
+  \olasset{assets/diagrams/surjective.tikz}
+  \caption{Una función !!{surjective} tiene como valor cada !!{element}
+    del codominio.}
+  \ollabel{fig:surjective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[Función !!{surjective}]
+Una función $f \colon A \rightarrow B$ es \emph{!!{surjective}} si y
+solo si $B$ es también la imagen de~$f$; es decir, si para todo $y \in B$
+existe al menos un $x \in A$ tal que~$f(x) = y$. En símbolos:
+\[
+  (\forall y \in B)(\exists x \in A)f(x) = y.
+\]
+Llamamos a una función así !!a{surjection} de $A$ en $B$.
+\end{defn}
+
+\begin{explain}
+Para demostrar que $f$ es !!a{surjection}, hay que demostrar que todo
+objeto del codominio de $f$ es el valor $f(x)$ para alguna entrada $x$.
+
+Obsérvese que toda función \emph{induce} !!a{surjection}. En efecto, dada
+una función $f \colon A \to B$, definamos $f' \colon A \to \ran{f}$ por
+$f'(x) = f(x)$. Puesto que $\ran{f}$ se \emph{define} como
+$\Setabs{f(x) \in B}{x \in A}$, se garantiza que esta función $f'$ es
+!!a{surjection}.
+\end{explain}
+
+\begin{explain}
+Toda función envía cada entrada posible a una única salida. Pero también hay
+funciones que nunca envían entradas distintas a la misma salida. Estas
+funciones se llaman !!{injective}s y pueden representarse como en
+\olref{fig:injective}.
+\begin{figure}
+  \olasset{assets/diagrams/injective.tikz}
+  \caption{Una función !!{injective} nunca envía dos argumentos distintos al
+    mismo valor.}
+  \ollabel{fig:injective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[Función !!{injective}]
+Una función $f \colon A \rightarrow B$ es \emph{!!{injective}} si y solo
+si, para cada $y \in B$, existe a lo sumo un $x \in A$ tal que~$f(x) = y$.
+Llamamos a una función así !!a{injection} de $A$ en~$B$.
+\end{defn}
+
+\begin{explain}
+Para demostrar que $f$ es !!a{injection}, hay que demostrar que, para
+cualesquiera !!{element}s $x$ e $y$ del dominio de $f$, si $f(x)=f(y)$,
+entonces $x=y$.
+\end{explain}
+
+\begin{ex}
+La función constante $f\colon \Nat \to \Nat$ dada por $f(x) = 1$ no es
+!!{injective} ni !!{surjective}.
+
+La función identidad $f\colon \Nat \to \Nat$ dada por $f(x) = x$ es tanto
+!!{injective} como !!{surjective}.
+
+La función sucesor $f \colon \Nat \to \Nat$ dada por $f(x) = x+1$ es
+!!{injective}, pero no !!{surjective}.
+
+La función $f \colon \Nat \to \Nat$ definida por
+\[
+  f(x) =
+  \begin{cases}
+    \frac{x}{2} & \text{si $x$ es par} \\
+    \frac{x+1}{2} & \text{si $x$ es impar.}
+  \end{cases}
+\]
+es !!{surjective}, pero no !!{injective}.
+\end{ex}
+
+\begin{explain}
+Con frecuencia queremos considerar funciones que sean a la vez
+!!{injective}s y !!{surjective}s. Llamamos !!{bijective}s a estas
+funciones. Tienen el aspecto de la función representada en
+\olref{fig:bijective}. Las !!{bijection}s también se llaman a veces
+\emph{correspondencias biunívocas}, pues emparejan de manera única los
+elementos del codominio con los elementos del dominio.
+\begin{figure}
+  \olasset{assets/diagrams/bijective.tikz}
+  \caption{Una función !!{bijective} empareja de manera única los elementos
+    del codominio con los del dominio.}
+  \ollabel{fig:bijective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!^{bijection}]
+Una función $f \colon A \to B$ es \emph{!!{bijective}} si y solo si es a
+la vez !!{surjective} e !!{injective}. Llamamos a una función así
+!!a{bijection} de $A$ en~$B$ (o entre $A$ y~$B$).
+\end{defn}
+
+\end{document}

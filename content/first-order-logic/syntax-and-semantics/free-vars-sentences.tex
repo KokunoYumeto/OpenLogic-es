@@ -1,0 +1,100 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: free-vars-sentences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{fvs}
+
+\olsection{\printtoken{P}{variable} libres y \printtoken{p}{sentence}}
+
+\begin{defn}[Apariciones libres de !!a{variable}]
+\ollabel{defn:free-occ}
+Las apariciones \emph{libres} de !!a{variable} en !!a{formula} se definen
+inductivamente del modo siguiente:
+\begin{enumerate}
+\item \indcase*{!A}{$!A$ es atómica}{todas las apariciones de !!{variable}s
+  en $\indfrm$ son libres.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{las apariciones libres de
+  !!{variable}s de $\indfrm$ son exactamente las de $!B$.}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{las apariciones libres de !!{variable}s
+  de $\indfrm$ son las de $!B$ junto con las de~$!C$.}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{las apariciones libres de
+  !!{variable}s de $\indfrm$ son todas las de~$!B$, salvo las apariciones
+  de~$x$.}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{las apariciones libres de
+  !!{variable}s de $\indfrm$ son todas las de~$!B$, salvo las apariciones
+  de~$x$.}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[Variables ligadas]
+Una aparición de !!a{variable} en una fórmula~$!A$ está \emph{ligada} si no
+es libre.
+\end{defn}
+
+\begin{prob}
+Dé una definición inductiva de las apariciones ligadas de variables siguiendo
+el modelo de \olref[fol][syn][fvs]{defn:free-occ}.
+\end{prob}
+
+\begin{defn}[Alcance]
+\iftag{prvAll}{Si $\lforall[x][!B]$ es una aparición de una subfórmula en
+  una fórmula~$!A$, la aparición correspondiente de~$!B$ en~$!A$ se
+  denomina \emph{alcance} de la aparición correspondiente de~$\lforall[x]$.
+  \iftag{prvEx}{De modo análogo para $\lexists[x]$.}{}}{Si
+  $\lexists[x][!B]$ es una aparición de una subfórmula en una fórmula~$!A$,
+  la aparición correspondiente de~$!B$ en~$!A$ se denomina \emph{alcance}
+  de la aparición correspondiente de~$\lexists[x]$.}
+
+Si $!B$ es el alcance de una aparición del cuantificador
+\iftag{prvAll}{$\lforall[x]$\iftag{prvEx}{ o
+    $\lexists[x]$}{}}{$\lexists[x]$} en~$!A$, entonces las apariciones libres
+de $x$ en~$!B$ están ligadas en
+\iftag{prvAll}{$\lforall[x][!B]$\iftag{prvEx}{ y
+$\lexists[x][!B]$}{}}{$\lexists[x][!B]$}. Decimos que estas apariciones
+están \emph{ligadas por} la aparición del cuantificador mencionado.
+\end{defn}
+
+\begin{ex}
+Considérese la fórmula siguiente:
+\[
+\lexists[\Obj v_0][\underbrace{\Atom{\Obj A^2_0}{\Obj v_0,\Obj v_1}}_{!B}]
+\]
+$!B$ representa el alcance de $\lexists[\Obj v_0]$.
+El cuantificador liga la aparición de $\Obj v_0$ en $!B$, pero no liga la
+aparición de $\Obj v_1$. Por tanto, $\Obj v_1$ es una variable libre en este
+caso.
+
+
+Ahora podemos ver cómo podría funcionar esto en una !!{formula}~$!A$ más
+complicada:
+\[
+\lforall[\Obj v_0][\underbrace{(\Atom{\Obj A^1_0}{\Obj v_0} \lif
+    \Atom{\Obj A^2_0}{\Obj v_0, \Obj v_1})}_{!B}] \lif \lexists[\Obj
+  v_1][\underbrace{(\Atom{\Obj A^2_1}{\Obj v_0, \Obj v_1} \lor \lforall[\Obj v_0][\overbrace{\lnot \Atom{\Obj A^1_1}{\Obj v_0}}^{!D}])}_{!C}]
+\]
+$!B$ es el alcance del primer $\lforall[\Obj v_0]$, $!C$ es el alcance de
+$\lexists[\Obj v_1]$ y $!D$ es el alcance del segundo
+$\lforall[\Obj v_0]$. El primer $\lforall[\Obj v_0]$ liga las apariciones de
+$\Obj v_0$ en~$!B$, $\lexists[\Obj v_1]$ liga la aparición de $\Obj v_1$ en
+$!C$, y el segundo $\lforall[\Obj v_0]$ liga la aparición de $\Obj v_0$
+en~$!D$. La primera aparición de $\Obj v_1$ y la cuarta aparición de
+$\Obj v_0$ son libres en~$!A$. La última aparición de $\Obj v_0$ es libre en
+$!D$, pero está ligada en $!C$ y~$!A$.
+\end{ex}
+
+\begin{defn}[Oración]
+!!^a{formula}~$!A$ es \article{sentence} \emph{!!{sentence}} si y solo si no contiene
+apariciones libres de !!{variable}s.
+\end{defn}
+
+% add examples!
+
+\end{document}

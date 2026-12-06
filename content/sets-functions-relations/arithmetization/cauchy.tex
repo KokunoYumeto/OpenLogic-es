@@ -1,0 +1,240 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cauchy
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{arith}{cauchy}
+
+\olsection{Apéndice: los reales como secuencias de Cauchy}
+
+En \olref[cuts]{sec} construimos los reales como cortaduras de Dedekind. En
+esta sección explicamos una construcción alternativa. Se basa en la
+definición de Cauchy de lo que hoy denominamos secuencia de Cauchy; pero el
+uso de esta definición para \emph{construir} los reales se debe a otros
+autores del siglo XIX, en particular a Weierstrass, Heine, M\'{e}ray y
+Cantor. (Para una buena exposición histórica, véanse
+\citeauthor{OConnorRobertson:RN} \citeyear{OConnorRobertson:RN}.)
+
+Antes de llegar al siglo XIX, conviene considerar a Simon Stevin
+(1548--1620). En pocas palabras, Stevin advirtió que podemos concebir cada
+número real mediante su expansión decimal. Así, incluso un número irracional
+como $\sqrt{2}$ tiene una expansión decimal adecuada, que comienza:
+\[
+	1.41421356237\ldots
+\]
+Es muy fácil representar expansiones decimales en teoría de conjuntos: basta
+considerarlas como funciones $d \colon \Nat \to \Nat$, donde $d(n)$ es la
+cifra decimal $n$-ésima que nos interesa. Necesitaremos entonces un pequeño
+ajuste para tratar la parte del número real anterior al separador decimal
+(aquí, simplemente $1$). También necesitaremos otro ajuste (una relación de
+equivalencia) para garantizar, por ejemplo, que $0.999\ldots = 1$. Pero no es
+difícil ofrecer en teoría de conjuntos una construcción perfectamente
+rigurosa de los números reales al modo de Stevin.
+
+Stevin no es nuestro tema central. (Para más información sobre Stevin, véase
+\citealt{KatzKatz2012}.) Pero he aquí una idea estrechamente relacionada. En
+lugar de tratar directamente la expansión decimal de $\sqrt{2}$, podemos
+considerar una \emph{secuencia} de aproximaciones racionales cada vez más
+exactas de $\sqrt{2}$ mediante las expansiones progresivamente más precisas:
+\[
+1, 1.4, 1.414, 1.4142, 1.41421,\ldots
+\]
+La idea de que los reales pueden considerarse mediante «aproximaciones cada
+vez mejores» nos proporciona la base para otra secuencia de intuiciones
+(semejantes a las que utilizamos al construir $\Rat$ a partir de $\Int$, o
+$\Int$ a partir de $\Nat$). Las intuiciones básicas son las siguientes:
+\begin{enumerate}
+	\item Todo real puede escribirse como una expansión decimal (quizá
+	infinita).
+	\item La información codificada por una expansión decimal (quizá
+	infinita) también puede codificarse mediante una secuencia de números
+	racionales.
+	\item Una secuencia de números racionales puede concebirse como una función
+	de $\Nat$ a $\Rat$: basta hacer que $f(n)$ sea el racional $n$-ésimo de la
+	secuencia.
+\end{enumerate}
+Por supuesto, no \emph{cualquier} función de $\Nat$ a $\Rat$ nos dará un
+número real. Considérese, por ejemplo, esta función:
+\[
+	f(n) =\begin{cases}
+			1 & \text{si }n\text{ es impar}\\
+			0 &\text{si }n\text{ es par}
+		\end{cases}
+\]
+La dificultad esencial es que la secuencia $0,1,0,1,0,1,0,\ldots$ no parece
+«aproximarse» a ningún real. Por tanto, para asegurarnos de considerar
+secuencias que sí se aproximen a algún real, debemos restringir nuestra
+atención a secuencias que posean algún \emph{límite}.
+
+Ya encontramos la idea de límite en \olref[his][set][limits]{sec}. Pero no
+podemos utilizar \emph{exactamente} la misma definición que allí. La
+expresión «$(\forall \epsilon>0)$» suponía tácitamente una cuantificación
+sobre los números reales; además, considerábamos los límites de funciones
+sobre los números reales. Invocar esa definición supondría dar por
+disponibles los números reales, que son precisamente lo que pretendemos
+\emph{construir}. Por fortuna, podemos trabajar con una idea de límite
+estrechamente relacionada.
+\begin{defn}\ollabel{def:CauchySequence}
+  Una función $f: \Nat \to \Rat$ es una \emph{secuencia de Cauchy} si y solo
+  si, para todo $\epsilon \in \Rat$ positivo, se cumple $(\exists \ell \in
+  \Nat)(\forall m, n > \ell)|f(m) - f(n)| < \epsilon$.
+\end{defn}
+
+La idea general de límite es la misma que antes: si se desea cierto grado de
+precisión (medido por~$\epsilon$), existe una «región» donde buscar
+(cualquier entrada mayor que~$\ell$). Y es fácil ver que nuestra secuencia
+$1$, $1.4$, $1.414$, $1.4142$, $1.41421$\ldots posee un límite: si se desea
+aproximar $\sqrt{2}$ con un error inferior a $\nicefrac{1}{10^{n}}$, basta
+examinar cualquier entrada posterior a la $n$-ésima.
+
+La idea evidente sería entonces decir que un número real simplemente
+\emph{es} una secuencia de Cauchy cualquiera. Pero, como en las construcciones
+de $\Int$ y $\Rat$, esto sería demasiado ingenuo: para cada número real dado,
+% Grafía tipográfica del original, no aplicable al español: na\"{i}ve.
+varias secuencias de Cauchy distintas indican ese mismo número real. Una
+manera sencilla de verlo es la siguiente. Dada una secuencia de Cauchy~$f$,
+definimos $g$ como exactamente la misma función que~$f$, salvo que $g(0)\neq
+f(0)$. Puesto que las dos secuencias coinciden en todas partes después del
+primer número, finalmente querremos decir que tienen el mismo límite, en el
+sentido empleado en \olref{def:CauchySequence}, y que por ello deben
+concebirse como si «definieran» el mismo real. Así pues, debemos considerar
+estas secuencias de Cauchy como el mismo número real.
+
+En consecuencia, debemos definir de nuevo una relación de equivalencia sobre
+las secuencias de Cauchy e identificar los números reales con clases de
+equivalencia. Primero necesitamos la idea de una función que tiende a $0$ en
+el límite. Para cualquier función $h : \Nat \to \Rat$, decimos que
+\emph{$h$ tiende a $0$} si y solo si, para todo $\epsilon \in \Rat$
+positivo, se cumple $(\exists \ell \in \Nat)(\forall n > \ell)|h(n)| <
+\epsilon$.\footnote{Compárese con la definición de $\lim_{x
+\mathord{\rightarrow}\infty}f(x) = 0$ en
+\olref[his][set][limits]{sec}.} Además, si $f$ y $g$ son funciones $\Nat \to
+\Rat$, sea $(f-g)(n) = f(n) - g(n)$. Definimos ahora:
+\[
+	f \Realequiv g \text{ si y solo si $(f-g)$ tiende a $0$}.
+\]
+Debemos comprobar que $\Realequiv$ es una relación de equivalencia; y lo es.
+Podemos entonces, si lo deseamos, definir los reales como las clases de
+equivalencia bajo $\Realequiv$ de todas las secuencias de Cauchy de
+$\Nat \to \Rat$.
+
+\begin{prob}
+Sea $f(n) = 0$ para todo $n$. Sea $g(n) = \frac{1}{(n+1)^2}$. Demuestre que
+ambas son secuencias de Cauchy y que, en efecto, el límite de ambas funciones
+es $0$, de modo que también $f \sim_\Real g$.
+\end{prob}
+
+Hecho esto, escribiremos como de costumbre $\equivrep{f}{\Realequiv}$ para
+la clase de equivalencia que tiene a $f$ como !!a{element}. Sin embargo,
+para facilitar la lectura, en lo que sigue omitiremos el subíndice y
+escribiremos simplemente $\equivrep{f}{}$. Estipulamos además que, para cada
+$q \in \Rat$, se cumple $q_{\Real} = \equivrep{c_{q}}{}$, donde $c_{q}$ es
+la función constante $c_q(n) = q$ para todo $n \in \Nat$. Definimos
+entonces relaciones y operaciones básicas sobre los reales, por ejemplo:
+\begin{align*}
+	\equivrep{f}{} + \equivrep{g}{} &= 	\equivrep{(f + g)}{} \\
+	\equivrep{f}{} \times 	\equivrep{g}{} &= \equivrep{(f \times g)}{}
+\end{align*}
+donde $(f + g)(n) = f(n) + g(n)$ y $(f \times g)(n) = f(n) \times g(n)$.
+Por supuesto, también debemos comprobar que cada una de $(f + g)$, $(f-g)$
+y $(f\times g)$ es una secuencia de Cauchy cuando $f$ y $g$ lo son; pero así
+es, y dejamos la comprobación a quien lee.
+
+Por último, definimos una noción de orden. Decimos que $\equivrep{f}{}$ es
+\emph{positiva} si y solo si se cumplen tanto $\equivrep{f}{}\neq 0_\Real$
+como $(\exists \ell \in \Nat)(\forall n > \ell)0 < f(n)$. Decimos entonces
+que $\equivrep{f}{} < \equivrep{g}{}$ si y solo si
+$\equivrep{(g - f)}{}$ es positiva. Debemos comprobar que esta definición
+está bien definida (es decir, que no depende de la elección de una función
+«representante» de la clase de equivalencia).
+%\begin{align*}
+%	\equivrep{f}{} \leq \equivrep{g}{} \text{ si y solo si }&\equivrep{f}{} = \equivrep{g}{} \text{ o }\\
+%	&(\exists \ell \in \Nat)(\forall n \in \Nat)(\ell < n \lif f(n) \leq g(n))
+%\end{align*}
+Pero, una vez hecho esto, es bastante fácil mostrar que estas definiciones
+producen las propiedades algebraicas correctas; es decir:
+\begin{thm}\ollabel{thm:cauchyorderedfield}
+Las clases de equivalencia de secuencias de Cauchy bajo $\Realequiv$
+constituyen un cuerpo ordenado.
+\end{thm}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre que las clases de equivalencia de secuencias de Cauchy bajo
+$\Realequiv$ constituyen un cuerpo ordenado.
+\end{prob}
+
+Es más difícil demostrar que los reales así construidos poseen la propiedad
+de completitud, por lo que ofreceremos la demostración.
+
+\begin{thm}
+Todo conjunto no vacío de secuencias de Cauchy que posee una cota superior
+tiene una menor cota superior.
+\end{thm}
+
+\begin{proof}[Esbozo de demostración]
+Sea $S$ un conjunto no vacío cualquiera de secuencias de Cauchy que posee una
+cota superior. Entonces existe algún $p \in \Rat$ tal que $p_{\Real}$ es una
+cota superior de $S$. Sea $r \in S$; entonces existe algún $q \in \Rat$ tal
+que $q_{\Real} < r$. Por tanto, si existe una menor cota superior de $S$,
+esta se encuentra entre $q_\Real$ y $p_\Real$ (ambos inclusive).
+
+Nos aproximaremos progresivamente a la menor cota superior, acercándonos a
+ella simultáneamente desde abajo y desde arriba. En particular, definimos dos
+funciones $f, g \colon \Nat \to \Rat$ con el objetivo de que $f$ se aproxime
+a la menor cota superior\ desde arriba y $g$ se aproxime a ella desde abajo.
+Comenzamos definiendo:
+\begin{align*}
+	f(0) &= p \\
+	g(0) &= q
+\end{align*}
+Entonces, si $a_n = \frac{f(n) + g(n)}{2}$, sea:\footnote{Esta es una
+definición recursiva. Pero \emph{todavía} no hemos ofrecido ninguna razón
+para pensar que las definiciones recursivas sean admisibles.}
+\begin{align*}
+	f(n+1) &=
+	\begin{cases}
+		a_n &\text{si }(\forall h \in S)\equivrep{h}{} \leq (a_n)_\Real\\
+		f(n)&\text{en caso contrario}
+	\end{cases}\\
+	g(n+1) &=
+	\begin{cases}
+		a_n &\text{si }(\exists h \in S)\equivrep{h}{} \geq (a_n)_\Real\\
+	 	g(n) &\text{en caso contrario}
+	\end{cases}
+\end{align*}
+Tanto $f$ como $g$ son secuencias de Cauchy. (Esto puede comprobarse con
+bastante facilidad, pero lo dejamos como ejercicio.) Obsérvese que la
+función $(f-g)$ tiende a $0$, pues la diferencia entre $f$ y $g$ queda reducida, como máximo, a
+la mitad en cada paso. Por tanto, $\equivrep{f}{} = \equivrep{g}{}$.
+
+Mostramos primero que $\equivrep{f}{}$ es una cota superior de $S$; es decir,\ que
+$(\forall h \in S)\equivrep{h}{} \leq \equivrep{f}{}$. (Utilizaremos
+\olref{thm:cauchyorderedfield} durante el razonamiento.) Sea $h \in S$ y
+supongamos, por reducción al absurdo, que $\equivrep{f}{} <
+\equivrep{h}{}$, de modo que $0_\Real < \equivrep{(h-f)}{}$. Como $f$ es una
+secuencia de Cauchy monótonamente decreciente, existe algún $n \in \Nat$ tal
+que $\equivrep{(c_{f(n)} - f)}{} < \equivrep{(h-f)}{}$. Entonces:
+\[
+	(f(n))_\Real = \equivrep{c_{f(n)}}{} < \equivrep{f}{} + \equivrep{(h-f)}{} = \equivrep{h}{},
+\]
+lo que contradice el hecho de que, por construcción, $\equivrep{h}{} \leq
+(f(n))_\Real$.
+
+Mostramos a continuación que $\equivrep{f}{} = \equivrep{g}{}$ es la
+\emph{menor} cota superior de $S$. Sea $j$ una secuencia de Cauchy cualquiera
+y supongamos que $\equivrep{j}{} < \equivrep{g}{}$. Razonando como antes
+(utilizando que $g$ es \emph{creciente}), existe $n \in \Nat$ tal que
+$\equivrep{j}{} < (g(n))_\Real$. Pero, por construcción, existe $h \in S$
+tal que $(g(n))_\Real \leq \equivrep{h}{}$, de modo que $\equivrep{j}{} <
+\equivrep{h}{}$ y, por tanto, $\equivrep{j}{}$ no es una cota superior de
+$S$.
+\end{proof}
+
+\end{document}

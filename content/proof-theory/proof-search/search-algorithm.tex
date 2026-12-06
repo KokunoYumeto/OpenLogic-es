@@ -1,0 +1,150 @@
+% Parte: teoría de la demostración
+% Capítulo: búsqueda de demostraciones
+% Sección: algoritmo de búsqueda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{ps}{sal}[es]
+
+\olsection{Algoritmo de búsqueda para \Log{G3c}}
+
+Describimos un algoritmo de búsqueda para \Log{G3c}. No es el único
+posible, ni siquiera el más eficiente. Pero es correcto:
+si un secuente $\Gamma \Sequent \Delta$ tiene !!a{proof}, acabará
+deteniéndose y encontrará !!a{proof}. También es infalible: si se
+detiene sin haber encontrado !!a{proof}, o nunca se detiene, entonces $\Gamma
+\Sequent \Delta$ no era válido desde el principio.
+
+Una característica necesaria fundamental del algoritmo es que garantiza que toda
+!!{formula} no atómica de $\Gamma \Sequent \Delta$, o de un secuente
+producido en una rama que no se haya cerrado, sea «reducida», es decir, tratada como la fórmula principal
+de una regla de inferencia aplicada hacia atrás, y que esto ocurra
+tantas veces como sea necesario. Denominamos esta característica \emph{equidad}.
+
+El algoritmo funciona por etapas. El resultado de cada etapa es un árbol de
+secuentes, y el resultado de la etapa siguiente se obtiene reduciendo
+!!a{formula} en cada secuente superior que todavía no sea un axioma.
+
+En la etapa $0$ comenzamos con $\Gamma \Sequent \Delta$. Para
+garantizar la equidad, asignamos números como índices a las ocurrencias de !!{formula}s de
+$\Gamma$ y $\Delta$ de tal manera que ocurrencias distintas
+reciban números distintos. Por ejemplo, puede pensarse en numerar las
+!!{formula}s de izquierda a derecha. Escribimos los números como superíndices.
+Por ejemplo, si buscamos !!a{proof} de $!A, !B \Sequent !C$, el
+resultado de la etapa~$0$ es $!A^1, !B^2 \Sequent !C^3$. El mayor~$n$
+que aparece como superíndice en tal secuente indexado es su
+\emph{índice máximo} ($3$~en el ejemplo).
+
+Si el secuente contiene cuantificadores, también necesitaremos saber qué
+términos usar al reducir $\lexists[x][!A(x)]$ a la derecha o
+$\lforall[x][!A(x)]$ a la izquierda. Solo necesitaremos términos construidos a partir de
+los !!{constant}s $\Obj c_0$, $\Obj c_1$, $\Obj c_2$, \dots, usando cualquiera
+de los símbolos de función que aparecen en~$\Gamma$ y $\Delta$. Suponemos
+que el conjunto de todos estos términos está dado en alguna enumeración fija, de modo
+que podamos hablar, por ejemplo, de «el primer !!{constant} que no aparece en
+$\Gamma \Sequent \Delta$». Cada secuente indexado del árbol que
+produce el algoritmo lleva asociado un conjunto de !!{constant}s. El conjunto de
+!!{constant}s asignado al secuente en la etapa~$0$ es el conjunto de todos los
+!!{constant}s que aparecen en él (si los hay), y $\{\Obj c_0\}$ si
+no contiene !!{constant}s.
+
+Supongamos que el algoritmo ha generado un árbol de secuentes indexados, con
+conjuntos asociados de !!{constant}s, en la etapa~$n$. En la etapa~$n+1$, hacemos
+lo siguiente para cada secuente superior. 
+
+Si hay alguna !!{formula} atómica~$!A$ que aparece tanto a la izquierda como a la
+derecha del secuente, o si el lado izquierdo contiene~$\lfalse$, no hacemos nada:
+tales secuentes tienen !!{proof}s en~\Log{G3c}, y para este
+secuente superior concreto no queda nada por hacer.
+
+Si el secuente no es un axioma y no contiene ninguna !!{formula} no atómica, se aborta el
+algoritmo. No hay ninguna demostración de $\Gamma \Sequent \Delta$.
+
+En caso contrario, se elige la !!{formula} no atómica~$!A$ con el índice
+más pequeño~$i$. Entonces el secuente superior en cuestión es $!A^i, \Pi
+\Sequent \Lambda$ o $\Pi \Sequent \Lambda, !A^i$. Sea $k$ el
+índice máximo del secuente, y $C$ el conjunto de !!{constant}s
+asignado a él.
+
+«Reducimos» $!A^i$, es decir, generamos nuevos secuentes superiores de acuerdo
+con la regla de inferencia determinada por el !!{main operator} de~$!A$
+y según si $!A^i$ aparece a la izquierda o a la derecha.
+
+\begin{enumerate}
+  \item $!A \ident !B \land !C$ y aparece a la izquierda: añádase un nuevo
+  secuente superior sobre $(!B \land !C)^i, \Pi \Sequent \Lambda$:
+  \[
+  \Axiom$!B^{k+1}, !C^{k+2}, \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$(!B \land !C)^i, \Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  El conjunto de !!{constant}s asignado al nuevo secuente es~$C$.
+  \item $!A \ident !B \land !C$ y aparece a la derecha: añádanse dos nuevos
+  secuentes superiores sobre $\Pi \Sequent \Lambda, (!B \land !C)^i$:
+  \[
+  \Axiom$\Pi \fCenter \Lambda, !B^{k+1}$
+  \Axiom$\Pi \fCenter \Lambda, !C^{k+1}$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Pi \fCenter \Lambda, (!B \land !C)^i$
+  \DisplayProof
+  \]
+  El conjunto de !!{constant}s asignado al nuevo secuente es~$C$.
+
+  \item Los casos en que $!A \ident \lnot !B$, $!A \ident !B \lor !C$
+  y $!A \ident !B \lif !C$ son similares y se dejan como ejercicios.
+
+  \item $!A \ident \lexists[x][!B(x)]$ y aparece a la izquierda: añádase un nuevo
+  secuente superior sobre $\lexists[x][!B(x)]^i, \Pi \Sequent \Lambda$:
+  \[
+  \Axiom$!B(c)^{k+1}, \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!B(x)]^i, \Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  donde $c$ es el primer !!{constant} que no está en~$C$. El conjunto de
+  !!{constant}s asignado al nuevo secuente es $C \cup \{c\}$.
+  \item $!A \ident \lexists[x][!B(x)]$ y aparece a la derecha: añádase un nuevo
+  secuente superior sobre $\Pi \Sequent \Lambda, \lexists[x][!B(x)]^i$:
+  \[
+  \Axiom$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^{k+1}, !B(t)^{k+2}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^i$
+  \DisplayProof
+  \]
+  donde $t$ es el primer término que aún no se haya utilizado en la reducción
+  de $\lexists[x][!B(x)]$ a la derecha bajo este secuente y que contenga
+  únicamente !!{constant}s de~$C$ (o el primer !!{constant} de~$C$ si
+  se han utilizado todos esos términos).
+  El conjunto de !!{constant}s asignado al nuevo secuente es $C$.
+  \item Los casos en que $!A \ident \lforall[x][!B(x)]$ son similares y
+  se dejan como ejercicios.
+\end{enumerate}
+
+Si en la etapa $n+1$ no hemos añadido un nuevo secuente a ningún secuente
+superior, el algoritmo termina con éxito. En este caso hemos
+encontrado !!a{proof} de~$\Gamma \Sequent \Delta$, obtenida a partir del árbol
+de la etapa $n+1$ borrando todos los índices. Todos los secuentes superiores son de
+la forma $!A, \Pi \Sequent \Lambda, !A$, con $!A$ atómica, o de la forma $\lfalse, \Pi
+\Sequent \Lambda$. Todas las inferencias son inferencias correctas de~\Log{G3c}.
+Esto es evidente para las inferencias proposicionales. Obsérvese que, en cada
+paso, el conjunto~$C$ de !!{constant}s asignado a un secuente contiene todos
+los !!{constant}s que aparecen en el secuente. Por tanto, en la reducción
+que usa \LeftR{\lexists} y \RightR{\lforall}, se satisface la condición de variable propia,
+pues la variable propia~$c$ era !!a{constant} que
+no estaba en el conjunto~$C$ asignado a la conclusión; $c$ tampoco aparecía
+en la conclusión. Tenemos:
+
+\begin{prop}
+El algoritmo de búsqueda de demostraciones para \Log{G3c} es correcto: si termina
+con éxito, el secuente inicial~$\Gamma \Sequent \Delta$ tiene
+!!a{proof}.
+\end{prop}
+
+
+
+
+
+\end{document}

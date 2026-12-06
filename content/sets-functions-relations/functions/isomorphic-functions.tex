@@ -1,0 +1,43 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: isomorphisms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{iso}
+\olsection{Isomorfismo}
+
+\begin{explain}
+Un \emph{isomorfismo} es una biyección que preserva la estructura de los
+conjuntos que relaciona, donde la estructura depende de las relaciones que se
+dan entre los !!{element}s de los conjuntos. Considérense los dos conjuntos
+siguientes $X=\{1,2,3\}$ y $Y=\{4,5,6\}$. Ambos conjuntos están estructurados
+por las relaciones de sucesor, menor que y mayor que. Un isomorfismo entre los
+dos conjuntos es !!a{bijection} que preserva esas estructuras. Así,
+una función !!{bijective} $f \colon X \to Y$ es un isomorfismo si preserva
+las tres relaciones: $i<j$ si y solo
+si $f(i)<f(j)$, $i>j$ si y solo si $f(i)>f(j)$, y $j$ es el sucesor de $i$ si
+y solo si $f(j)$ es el sucesor de $f(i)$.
+\end{explain}
+
+\begin{defn}[Isomorfismo]
+Sean $U$ el par $\langle X, R\rangle$ y $V$ el par $\langle Y, S\rangle$, donde
+$X$ y $Y$ son conjuntos y $R$ y $S$ son relaciones sobre $X$ y $Y$,
+respectivamente. Una !!{bijection} $f$ de $X$ en $Y$ es un
+\emph{isomorfismo} de $U$ en $V$ si y solo si preserva la estructura
+relacional; es decir, para cualesquiera $x_{1}$ y $x_{2}$ de $X$,
+$\tuple{x_1,x_2} \in R$ si y solo si
+$\tuple{f(x_1),f(x_2)} \in S$.
+\end{defn}
+
+\begin{ex}
+Considérense los dos conjuntos siguientes $X=\{1,2,3\}$ y $Y=\{4,5,6\}$, y
+las relaciones menor que y mayor que. La función $f\colon X \to Y$ dada por
+$f(x) = 7-x$ es un isomorfismo entre $\tuple{X,<}$ y $\tuple{Y,>}$.
+\end{ex}
+
+\end{document}
+

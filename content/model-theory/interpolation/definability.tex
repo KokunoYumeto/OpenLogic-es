@@ -1,0 +1,131 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{int}{def}
+
+\olsection{El teorema de definibilidad}
+
+Una aplicación importante del teorema de interpolación es el teorema de
+definibilidad de Beth. Para definir una relación de $n$ lugares~$R$
+podemos dar !!a{formula}~$!C$ con $n$ !!{variable}s libres en la que no
+aparezca~$R$. Esto sería una definición \emph{explícita} de~$R$ en términos
+de~$!C$. También podemos decir que una teoría~$\Sigma(P)$ en un !!{language}
+que contiene el !!{predicate} de $n$ lugares~$P$ define explícitamente
+a~$P$ si contiene (o tiene como consecuencia lógica) una definición explícita formalizada;
+es decir,
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+Pero una definición explícita es solo una manera de definir una relación, en
+el sentido de determinarla por completo. Una teoría también puede ser tal
+que, en cualquier modelo, la interpretación de~$P$ quede fijada por la
+interpretación del resto del !!{language}. El teorema de definibilidad
+afirma que siempre que una teoría fija de este modo la interpretación
+de~$P$---siempre que \emph{define implícitamente} a~$P$---también la define
+explícitamente.
+
+\begin{defn}
+Supongamos que $\Lang{L}$ es !!a{language} que no contiene el
+!!{predicate}~$P$. Un conjunto $\Sigma(P)$ de !!{sentence}s de
+$\Lang{L} \cup \{P\}$ \emph{define explícitamente} a~$P$ si y solo si existe
+!!a{formula}~$!C(x_1, \dots, x_n)$ de $\Lang{L}$ tal que
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+\end{defn}
+
+\begin{defn}
+Supongamos que $\Lang{L}$ es !!a{language} que no contiene los
+!!{predicate}s~$P$ y~$P'$. Un conjunto $\Sigma(P)$ de !!{sentence}s de
+$\Lang{L} \cup \{P\}$ \emph{define implícitamente} a $P$ si y solo si
+\[
+\Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff \Atom{P'}{x_1,\dots,
+      x_n})]],
+\]
+donde $\Sigma(P')$ es el resultado de sustituir uniformemente $P$ por $P'$
+en $\Sigma(P)$.
+\end{defn}
+
+En otras palabras, para todo modelo $\Struct{M}$ y cualesquiera
+$R, R' \subseteq \Domain{M}^n$, si se cumplen tanto
+$\Expan{M}{R} \Entails \Sigma(P)$ como
+$\Expan{M}{R'} \Entails \Sigma(P')$, entonces $R=R'$; aquí
+$\Expan{M}{R}$ es la !!{structure}~$\Struct{M'}$ para la expansión de
+$\Lang{L}$ a $\Lang{L} \cup \{P\}$ tal que $\Assign{P}{M'} = R$, y de modo
+análogo para $\Expan{M}{R'}$.
+
+\begin{thm}[Teorema de definibilidad de Beth] Un conjunto $\Sigma(P)$ de
+  !!{sentence}s de $\Lang{L} \cup\{P\}$ define implícitamente a $P$ si y solo
+  si $\Sigma(P)$ define explícitamente a $P$.
+\end{thm}
+
+\begin{proof}
+Si $\Sigma(P)$ define explícitamente a $P$, entonces se cumplen ambas
+relaciones
+\begin{align*}
+  \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
+  \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
+\end{align*}
+y se sigue la conclusión. Para el recíproco, supongamos que $\Sigma(P)$
+define implícitamente a $P$. Primero añadimos !!{constant}s nuevos y distintos $c_1$,
+\dots,~$c_n$ a $\Lang{L}$. Entonces
+\[
+\Sigma(P) \cup \Sigma(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to  \Atom{P'}{c_1, \dots, c_n}.
+\]
+Por compacidad, existen conjuntos finitos $\Delta_0 \subseteq \Sigma(P)$ y
+$\Delta_1 \subseteq \Sigma(P')$ tales que
+\[
+\Delta_0 \cup \Delta_1 \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+Sea $!D(P)$ la conjunción de todas las !!{sentence}s $!A(P)$ tales que
+$!A(P) \in \Delta_0$ o bien $!A(P') \in \Delta_1$, y sea $!D(P')$ la
+conjunción de todas las !!{sentence}s $!A(P')$ tales que
+$!A(P) \in \Delta_0$ o bien $!A(P') \in \Delta_1$. Entonces
+$!D(P) \land !D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$.
+Podemos reordenar esto de modo que $P$ aparezca solo a la izquierda y $P'$ solo a la derecha de
+$\Entails$:
+\[
+!D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
+!D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+Por el teorema de interpolación de Craig existe !!a{sentence}
+$!C(c_1,\dots, c_n)$ que no contiene $P$ ni $P'$ y tal que:
+\begin{align*}
+  !D(P) \land \Atom{P}{c_1, \dots, c_n} & \Entails !C(c_1,\dots, c_n); \\
+  !C(c_1,\dots, c_n) & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\end{align*}
+De la primera de estas dos relaciones de consecuencia lógica obtenemos
+$!D(P) \Entails \Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$. Y de la
+segunda, puesto que un modelo de $\Lang{L} \cup \{P\}$
+$\Expan{M}{R} \Entails !A(P)$ si y solo si el modelo correspondiente de
+$\Lang{L} \cup \{P'\}$, $\Expan{M}{R} \models !A(P')$, obtenemos
+$!C(c_1,\dots, c_n) \Entails !D(P) \lif \Atom{P}{c_1,\dots, c_n}$, de donde:
+\[
+!D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
+\]
+Reuniendo ambas relaciones,
+$!D(P) \Entails \Atom{P}{c_1,\dots, c_n} \liff !C(c_1, \dots, c_n)$, y por
+monotonía y generalización también
+\[
+\Sigma(P) \Entails
+\lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+    !C(x_1,\dots, x_n))]].
+\]
+\end{proof}
+
+\end{document}
+

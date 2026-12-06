@@ -1,0 +1,112 @@
+% Part: conditional-logics
+% Chapter: minimal-change-semantics
+% Section: true-false
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{con}{min}{tf}
+
+\olsection{Verdad y falsedad de los contrafácticos}
+
+Si existen mundos $!A$ más cercanos, un contrafáctico $!A \cif !B$ es
+verdadero (no vacuamente) si todos ellos son mundos $!B$, como se representa en \olref{fig:true}.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Contrafáctico no vacuamente verdadero}
+\ollabel{fig:true}
+\end{center}
+\end{figure}
+Un contrafáctico también es verdadero en $w$ si el sistema de esferas
+alrededor de~$w$ no tiene ninguna esfera que admita $!A$. En ese caso es
+verdadero \emph{vacuamente} (véase \olref{fig:vacuous}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \proposition{0}{6.5}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.2,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \spherepos{0}{7}{node {$\formula{A}$}}
+\end{tikzpicture}
+\caption{Contrafáctico verdadero vacuamente}
+\ollabel{fig:vacuous}
+\end{center}
+\end{figure}
+
+Cuando existen mundos $!A$ más cercanos, puede ser falso de dos maneras. Una de ellas se da cuando los mundos $!A$ más cercanos
+no son todos mundos $!B$, aunque algunos sí lo sean. En este caso, $!A \cif
+\lnot !B$ también es falso (véase \olref{fig:false}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,0)}]{90}{1}{30}{3}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Contrafáctico falso; opuesto falso}
+\ollabel{fig:false}
+\end{center}
+\end{figure}
+Si los mundos $!A$ más cercanos no se solapan en absoluto con los mundos $!B$,
+entonces $!A \cif !B$ es falso. Pero, en este caso, todos los mundos $!A$ más cercanos son
+mundos $\lnot !B$, por lo que $!A \cif \lnot !B$ es verdadero (véase
+\olref{fig:false-opposite}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(-1,0)}]{90}{1}{30}{3}}
+  \path (-1,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Contrafáctico falso; opuesto verdadero}
+\ollabel{fig:false-opposite}
+\end{center}
+\end{figure}
+
+A diferencia del condicional estricto en S5, los contrafácticos pueden ser
+contingentes. Considérese el modelo de esferas de \olref{fig:contingent}. Los
+mundos $!A$ más cercanos a~$u$ son todos mundos $!B$, por lo que $\mSat{M}{!A \cif
+  !B}[u]$. Pero algunos de los mundos $!A$ más cercanos a~$v$ no son
+mundos $!B$, por lo que $\mSat/{M}{!A \cif !B}[v]$.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6]\small
+  \spheresystem{7}
+  \spheresystem[shift={(0:3.1)},dashed]{4}
+  \propositionintersect{45}{4}{40}{4.5}
+  \begin{scope}
+    \clip \propositionplot{45}{4}{40}{4.5} ;
+    \spherelayer[shift={(0:3.1)}]{3}
+  \end{scope}
+  \proposition[shift={(1.4,-.5)}]{90}{1}{35}{5}
+  \path (0,0) node {$u$};
+  \path (0:3.1) node {$v$};
+  \spherepos{35}{9}{node {$\formula{A}$}}
+  \spherepos{80}{9}{node {$\formula{B}$}}
+\end{tikzpicture}
+\end{center}
+\caption{Contrafáctico contingente}
+\ollabel{fig:contingent}
+\end{figure}
+\end{document}

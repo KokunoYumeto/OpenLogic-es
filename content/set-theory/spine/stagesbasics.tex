@@ -1,0 +1,109 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{spine}{Valphabasic}
+\olsection{Propiedades básicas de las etapas}
+
+Para poner de manifiesto la importancia fundacional de la definición de los
+$V_\alpha$, presentaremos algunos resultados básicos sobre ellos. Comenzamos
+con una definición:\footnote{No existe una terminología estándar para
+«potente»; este es el nombre utilizado por \citet{ButtonLT1}.}
+\begin{defn}
+	El conjunto $A$ es \emph{potente} si y solo si $\forall x((\exists y \in A)x \subseteq y \lif x \in A)$. 
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+Para cada ordinal $\alpha$:
+\begin{enumerate}
+	\item\ollabel{Valphatrans} Cada $V_\alpha$ es transitivo.
+	\item\ollabel{Valphapotent} Cada $V_\alpha$ es potente.
+	\item\ollabel{Valphacum} Si $\gamma \in \alpha$, entonces $V_\gamma
+	\in V_\alpha$ (y, por tanto, también $V_\gamma \subseteq V_\alpha$ por
+	\olref{Valphatrans})
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Lo demostramos por inducción transfinita (simultánea). Para la
+inducción, supongamos que \olref{Valphatrans}--\olref{Valphacum} se cumplen
+para cada ordinal $\beta < \alpha$. 
+
+El caso $\alpha = \emptyset$ es trivial. 
+
+Supongamos que $\alpha = \ordsucc{\beta}$. Para demostrar
+\olref{Valphacum}, si $\gamma \in \alpha$, entonces
+$V_\gamma \subseteq V_\beta$ por hipótesis, de modo que
+$V_\gamma \in \Pow{V_\beta} = V_\alpha$. Para demostrar
+\olref{Valphapotent}, supongamos que
+$A \subseteq B \in V_\alpha$, es decir, $A
+\subseteq B \subseteq V_\beta$; entonces $A \subseteq V_\beta$, por lo que $A \in
+V_\alpha$. Para demostrar \olref{Valphatrans}, obsérvese que, si $x \in A \in
+V_\alpha$, tenemos $A \subseteq V_\beta$, por lo que
+$x \in V_\beta$ y, por tanto, $x
+\subseteq V_\beta$, pues $V_\beta$ es transitivo por hipótesis; así,
+$x
+\in V_\alpha$. 
+
+Supongamos que $\alpha$ es un ordinal límite. Para demostrar
+\olref{Valphacum}, si $\gamma \in \alpha$, entonces
+$\gamma \in \ordsucc{\gamma} \in \alpha$, de modo que
+$V_\gamma \in V_{\ordsucc{\gamma}}$ por hipótesis y, por consiguiente,
+$V_\gamma \in \bigcup_{\beta \in \alpha} V_\beta = V_\alpha$. Para demostrar
+\olref{Valphatrans} y \olref{Valphapotent}, basta observar que una
+unión de conjuntos transitivos (respectivamente, potentes) es transitiva
+(respectivamente, potente). 
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+Para cada ordinal $\alpha$, $V_\alpha \notin V_\alpha$.
+\end{lem}
+
+\begin{proof}
+Por inducción transfinita. Evidentemente, $V_\emptyset \notin V_\emptyset$. 
+
+Si $V_{\ordsucc{\alpha}} \in V_{\ordsucc{\alpha}} = \Pow{V_\alpha}$,
+entonces $V_{\ordsucc{\alpha}} \subseteq V_\alpha$; y, como $V_\alpha
+\in V_{\ordsucc{\alpha}}$ por \olref{Valphabasicprops}, tenemos
+$V_\alpha \in V_\alpha$. Por contraposición: si $V_\alpha \notin V_\alpha$,
+entonces $V_{\ordsucc{\alpha}} \notin V_{\ordsucc{\alpha}}$
+
+Si $\alpha$ es un límite y $V_\alpha \in V_\alpha = \bigcup_{\beta \in
+\alpha}V_\beta$, entonces $V_\alpha \in V_\beta$ para algún $\beta \in
+\alpha$; pero entonces también $V_\beta \in V_\alpha$, de modo que $V_\beta \in
+V_\beta$ por \olref{Valphabasicprops} (dos veces). Por contraposición, si $V_\beta
+\notin V_\beta$ para todo $\beta \in \alpha$,
+entonces $V_\alpha \notin
+V_\alpha$.
+\end{proof}
+
+\begin{cor}
+Para cualesquiera ordinales $\alpha, \beta$: $\alpha \in \beta$ si y solo si $V_\alpha \in V_\beta$
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} proporciona una dirección. Recíprocamente, supongamos
+que $V_\alpha \in V_\beta$. Entonces $\alpha \neq \beta$ por
+\olref{Valphanotref}; y $\beta \notin \alpha$, pues, de lo contrario,
+tendríamos $V_\beta \in V_\alpha$ y, por tanto, $V_\beta \in V_\beta$ por
+\olref{Valphabasicprops} (dos veces), en contradicción con
+\olref{Valphanotref}. Así pues, $\alpha \in \beta$ por tricotomía.
+\end{proof}
+\noindent
+Todo esto nos permite concebir cada $V_\alpha$ como la etapa
+$\alpha$-ésima de la jerarquía. He aquí por qué.
+
+Sin duda, nuestros $V_\alpha$ pueden concebirse como formados mediante un
+proceso \emph{iterativo}, pues nuestro uso de ordinales refleja la noción de
+iteración. Además, si una etapa se forma antes que otra, es decir,
+$V_\beta \in V_\alpha$, es decir, $\beta \in \alpha$, entonces nuestro
+proceso de formación es \emph{acumulativo}, ya que
+$V_\beta \subseteq V_\alpha$. Finalmente, formamos efectivamente
+\emph{todas} las colecciones posibles de conjuntos que estaban disponibles en
+alguna etapa anterior, pues toda etapa sucesora $V_{\ordsucc{\alpha}}$ es el
+conjunto potencia de su predecesora $V_\alpha$.
+
+En resumen: con $\ZFminus$, hemos \emph{casi} terminado de articular
+nuestra concepción de la jerarquía acumulativa-iterativa de conjuntos.
+(Aunque, por supuesto, todavía tenemos que justificar el reemplazo.)
+
+\end{document}

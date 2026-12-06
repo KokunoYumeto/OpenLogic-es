@@ -1,0 +1,43 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-functions-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{cmp}
+\olsection{Las funciones recursivas primitivas son computables}
+
+Supongamos que una función $h$ se define por recursión primitiva:
+\begin{eqnarray*}
+h(\vec x, 0)     & = & f(\vec x) \\
+h(\vec x, y + 1) & = & g(\vec x, y, h(\vec x, y))
+\end{eqnarray*}
+y supongamos que las funciones $f$ y $g$ son computables. (Usamos $\vec x$
+para abreviar $x_0$, \dots, $x_{k-1}$.) Entonces $h(\vec x, 0)$ puede
+computarse de manera evidente, pues no es más que $f(\vec x)$, que por
+hipótesis es computable. También puede computarse $h(\vec x, 1)$, ya que
+$1 = 0 + 1$ y, por tanto, $h(\vec x, 1)$ no es más que
+\begin{align*}
+ h(\vec x, 1) & = g(\vec x, 0, h(\vec x, 0)) =  g(\vec x, 0, f(\vec x)).
+\intertext{Podemos continuar de este modo y computar}
+h(\vec x, 2) & = g(\vec x, 1, h(\vec x, 1)) = g(\vec x, 1, g(\vec x, 0, f(\vec x)))\\
+h(\vec x, 3) & = g(\vec x, 2, h(\vec x, 2)) = g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x))))\\
+h(\vec x, 4) & = g(\vec x, 3, h(\vec x, 3)) = g(\vec x, 3, g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x)))))\\
+& \vdots
+\end{align*}
+Así, para computar $h(\vec x, y)$ en general, computamos sucesivamente
+$h(\vec x, 0)$, $h(\vec x, 1)$, \dots, hasta llegar a $h(\vec x, y)$.
+
+Por consiguiente, una definición recursiva primitiva produce una función
+computable nueva si las funciones $f$ y $g$ son computables. La composición
+de funciones también produce una función computable si las funciones $f$ y
+$g_i$ son computables.
+
+Como las funciones básicas $\Zero$, $\Succ$ y $\Proj{n}{i}$ son computables,
+y la composición y la recursión primitiva producen funciones computables a
+partir de funciones computables, esto significa que toda función recursiva
+primitiva es computable.
+
+\end{document}

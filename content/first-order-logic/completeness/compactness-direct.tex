@@ -1,0 +1,158 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness-direct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{com}{cpd}}
+      {\olfileid[es]{pl}{com}{cpd}}
+
+\olsection{Demostración directa del teorema de compacidad}
+
+Podemos demostrar directamente el teorema de compacidad, sin recurrir al
+teorema de completitud, utilizando las mismas ideas que en la demostración
+de este último. En la demostración del teorema de completitud partimos de un
+conjunto consistente~$\Gamma$ de !!{sentence}s, lo ampliamos a un conjunto
+consistente\iftag{FOL}{, saturado,}{} y !!{complete}~$\Gamma^*$ de
+!!{sentence}s, y después mostramos que en
+\iftag{FOL}{el modelo de términos~$\Struct{M(\Gamma^*)}$ construido a partir de $\Gamma^*$ (o en su cociente, en el caso con identidad)}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$ construida a partir de $\Gamma^*$} son verdaderas
+todas las !!{sentence}s de~$\Gamma$, por lo que $\Gamma$ es satisfacible.
+
+Podemos usar el mismo método para mostrar que un conjunto finitamente
+satisfacible de oraciones es satisfacible. Solo debemos demostrar las
+versiones correspondientes de los resultados que conducen al lema de verdad,
+sustituyendo «consistente» por «finitamente satisfacible».
+
+\begin{prop}
+\ollabel{prop:fsat-ccs}
+Supongamos que $\Gamma$ es !!{complete} y finitamente satisfacible. Entonces:
+\begin{enumerate}
+\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$
+  si y solo si tanto $!A \in \Gamma$ como $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ si y solo si
+  $!A \in \Gamma$ o $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ si y solo si
+  $!A \notin \Gamma$ o $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre \olref[fol][com][cpd]{prop:fsat-ccs}. Evite utilizar $\Proves$.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Demuestre \olref[pl][com][cpd]{prop:fsat-ccs}. Evite utilizar $\Proves$.
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{lem}
+\ollabel{lem:fsat-henkin} Todo conjunto finitamente satisfacible~$\Gamma$
+puede extenderse a un conjunto saturado y finitamente satisfacible~$\Gamma'$.
+\end{lem}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre \olref[fol][com][cpd]{lem:fsat-henkin}. (Indicación: el paso
+crucial consiste en mostrar que, si $\Gamma_n$ es finitamente satisfacible,
+también lo es $\Gamma_n \cup \{!D_n\}$, sin recurrir en absoluto a
+!!{derivation}s ni a la consistencia.)
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{prop}\ollabel{prop:fsat-instances}
+Supongamos que $\Gamma$ es completo, finitamente satisfacible y saturado, y que $!A(x)$ es una fórmula cuya única variable que puede aparecer libre es $x$.
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ si y solo si
+$!A(t) \in \Gamma$ para al menos un término cerrado~$t$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ si y solo si
+$!A(t) \in \Gamma$ para todos los términos cerrados~$t$.}{}
+\end{tagenumerate}
+\end{prop}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre \olref[fol][com][cpd]{prop:fsat-instances}.
+\end{prob}
+\tagendprob
+
+\begin{lem}
+\ollabel{lem:fsat-lindenbaum} Todo conjunto finitamente satisfacible
+~$\Gamma$ puede extenderse a un conjunto !!{complete} y finitamente satisfacible~$\Gamma^*$.
+\end{lem}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre \olref[fol][com][cpd]{lem:fsat-lindenbaum}. (Indicación: el paso
+crucial consiste en mostrar que, si $\Gamma_n$ es finitamente satisfacible,
+entonces $\Gamma_n \cup \{!A_n\}$ o $\Gamma_n \cup \{\lnot !A_n\}$ es
+finitamente satisfacible.)
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Demuestre \olref[pl][com][cpd]{lem:fsat-lindenbaum}. (Indicación: el paso
+crucial consiste en mostrar que, si $\Gamma_n$ es finitamente satisfacible,
+entonces $\Gamma_n \cup \{!A_n\}$ o $\Gamma_n \cup \{\lnot !A_n\}$ es
+finitamente satisfacible.)
+\end{prob}
+\tagendprob
+
+\begin{thm}[Compacidad]
+\ollabel{thm:compactness-direct} $\Gamma$ es satisfacible si y solo si es
+finitamente satisfacible.
+\end{thm}
+
+\begin{proof}
+Si $\Gamma$ es satisfacible, entonces existe
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} tal
+que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ para todo $!A \in \Gamma$.
+Naturalmente, esta \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} también satisface
+todo subconjunto finito de~$\Gamma$, por lo que $\Gamma$ es finitamente
+satisfacible.
+
+Supongamos ahora que $\Gamma$ es finitamente satisfacible.\iftag{FOL}{ Por
+  \olref{lem:fsat-henkin}, existe un conjunto finitamente satisfacible y
+  saturado $\Gamma' \supseteq \Gamma$.}{} Por
+\olref{lem:fsat-lindenbaum}, $\iftag{FOL}{\Gamma'}{\Gamma}$ puede extenderse
+a un conjunto !!{complete} y finitamente satisfacible~$\Gamma^*$\iftag{FOL}{, y $\Gamma^*$ sigue siendo saturado}{}. Constrúyase
+\iftag{FOL}{el modelo de términos~$\Struct{M(\Gamma^*)}$}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$} como en \olref[mod]{defn:termmodel}.\iftag{FOL}{
+Obsérvese que \olref[mod]{prop:quant-termmodel} no utilizó que $\Gamma^*$
+fuera consistente (ni !!{complete} ni saturado, a este respecto), sino solo
+que $\Struct{M(\Gamma^*)}$ estaba cubierto.}{} La demostración del lema de
+verdad (\olref[mod]{lem:truth}) sigue siendo válida si sustituimos las
+referencias a \olref[ccs]{prop:ccs}\iftag{FOL}{ y
+\olref[hen]{prop:saturated-instances} por referencias a
+\olref{prop:fsat-ccs} y \olref{prop:fsat-instances}}{ por referencias a \olref{prop:fsat-ccs}}.
+\iftag{FOL}{Esto da el resultado para las oraciones sin identidad. Si hay identidad, se toma el cociente de \olref[ide]{defn:term-model-factor}, con la relación entre términos cerrados definida por $t \approx t'$ si y solo si $\eq[t][t'] \in \Gamma^*$. La reflexividad, la simetría, la transitividad y la compatibilidad con los símbolos de función y de predicado se obtienen directamente de la satisfacibilidad finita y la completitud de $\Gamma^*$: el fallo de cualquiera de ellas proporcionaría un subconjunto finito insatisfacible, incluyendo, cuando sea necesario, la negación de la oración que no pertenece a $\Gamma^*$. Por tanto, el cociente está bien definido. El caso atómico de identidad del lema de verdad se cumple por la definición de la relación y de las clases de equivalencia; los demás casos se demuestran como antes. Así se obtiene un modelo de $\Gamma^*$ y, por tanto, de $\Gamma$.}{Así se obtiene una valuación que satisface $\Gamma^*$ y, por tanto, $\Gamma$.}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Escriba la demostración completa del lema de verdad
+(\olref[fol][com][mod]{lem:truth}) en la versión necesaria para la
+demostración de \olref[fol][com][cpd]{thm:compactness-direct}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Escriba la demostración completa del lema de verdad
+(\olref[pl][com][mod]{lem:truth}) en la versión necesaria para la demostración
+de \olref[pl][com][cpd]{thm:compactness-direct}.
+\end{prob}
+\tagendprob
+
+\end{document}

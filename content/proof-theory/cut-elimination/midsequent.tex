@@ -1,0 +1,257 @@
+% Parte: teoría de la demostración
+% Capítulo: eliminación del corte
+% Sección: secuente medio
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{cut}{mid}[es]
+
+\olsection{El teorema del secuente medio y el teorema de Herbrand}
+
+Una consecuencia importante del teorema de eliminación del corte es el
+teorema del secuente medio. Afirma que, si existe !!a{proof}~$\pi$
+de~$\Gamma \Sequent \Delta$ en la que toda !!{formula} está en forma prenexa, entonces
+existe !!a{proof}~$\pi'$ que contiene un secuente $S \ident \Pi \Sequent
+\Lambda$ (llamado \emph{secuente medio}) tal que todas las inferencias situadas por encima
+de $S$ en~$\pi'$ son proposicionales y todas las inferencias situadas por debajo de~$S$ son
+inferencias de cuantificadores. (!!^a{formula}~$!A$ es \emph{prenexa} (o está en
+\emph{forma prenexa}) si tiene la forma
+\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\], donde cada
+$\mathsf{Q}_i$ es $\lforall$ o~$\lexists$, y $!B$ no contiene cuantificadores.) Una consecuencia importante
+del teorema del secuente medio es el teorema de Herbrand. Su
+caso general es un poco difícil de describir, pero, en términos muy generales, adopta
+la forma siguiente: para toda !!{sentence}~$!A$ demostrable de la lógica de primer
+orden, existe una tautología proposicional~$!A'$ a partir de la cual $!A$ puede demostrarse. Esta es la versión para
+!!{sentence}s de la forma~$\lexists[x][!B(x)]$, donde $!B$ no contiene
+cuantificadores:
+
+\begin{thm}[Teorema de Herbrand]
+Supongamos que $!B(x)$ no contiene cuantificadores y que $\Proves 
+\lexists[x][!B(x)]$. Entonces existen términos~$t_1$, \dots, $t_n$
+tales que $\Proves !B(t_1) \lor \dots \lor !B(t_n)$.
+\end{thm}
+
+La !!{formula}~$!B(t_1) \lor \dots \lor !B(t_n)$ se denomina una
+\emph{disyunción de Herbrand} de~$\lexists[x][!B(x)]$. Como $!B$ no contiene
+cuantificadores, esta disyunción tampoco los contiene. Por tanto, si es
+!!{provable}, es !!{provable} mediante una demostración sin cortes y, en consecuencia,
+mediante !!a{proof} que solo usa inferencias proposicionales. Por ello, es
+una tautología.
+
+La parte difícil del teorema de Herbrand consiste en mostrar que existe una disyunción de Herbrand
+para toda !!{formula} demostrable~$\lexists[x][!B(x)]$. El recíproco, es decir, que si
+$\lexists[x][!B(x)]$ tiene una disyunción de Herbrand, entonces es demostrable,
+es sencillo. De hecho, la disyunción de Herbrand implica $\lexists[x][!B(x)]$.
+Por ejemplo, para el caso en que $n=2$, los secuentes superiores tienen
+demostraciones en~$\Log{G3c}$ por \olref[seq][ex]{prop:G3c-axioms}; el
+árbol siguiente muestra cómo completarlas:
+\[
+\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+
+Para extraer la disyunción de Herbrand de !!a{proof}~$\pi$ de~$\Sequent
+\lexists[x][!B(x)]$, considérese el caso en que todas las inferencias $\RightR{\lexists}$
+de una !!{proof} sin cortes~$\pi$ están al final:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \fCenter \lexists[x][!B(x)], !B(t_2), \dots, !B(t_n)$
+\RightLabel{$(n-1) \times \RightR{\lexists}$}
+\Deduce$ \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+Si estas son todas las inferencias $\RightR{\lexists}$ de~$\pi$ con
+$\lexists[x][!B(x)]$ activa, entonces no hay ninguna otra inferencia de cuantificador
+en~$\pi_1$. Esto se debe a que $!B(x)$ no contiene otros
+cuantificadores y el secuente final no contiene !!{formula}s a la
+izquierda. En otras palabras, $ \fCenter \lexists[x][!B(x)], !B(t_1),
+\dots, !B(t_n)$ es el secuente medio de~$\pi$. Además, como no hay
+inferencias de cuantificadores por encima del secuente medio, todos los secuentes situados por encima de él
+contienen $\lexists[x][!B(x)]$, y estas ocurrencias no son ni activas ni
+principales. Por tanto, pueden eliminarse de la !!{proof}~$\pi_1$, y obtenemos
+!!a{proof} de~$\fCenter !B(t_1), \dots, !B(t_n)$ y, mediante $n-1$
+aplicaciones de $\RightR{\lor}$, !!a{proof} de la disyunción de Herbrand~
+$\Sequent !B(t_1) \lor \dots \lor !B(t_n)$.
+
+El problema es que no podemos suponer que incluso una !!{proof} sin cortes de
+$\Sequent \lexists[x][!B(x)]$ tenga todas sus inferencias \RightR{\lexists}
+en un solo bloque al final. Podría haber inferencias entre esas
+inferencias \RightR{\lexists} en las que alguna $!B(t_i)$ sea principal.
+De ahí la necesidad del teorema del secuente medio.
+
+\begin{thm}[Teorema del secuente medio]\ollabel{thm:midsequent} Si existe una
+  \Log{G3c}-!!{proof}~$\pi$ de $\Gamma \Sequent \Delta$ en la que todas las
+  !!{formula}s de $\Gamma$ y $\Delta$ están en forma prenexa, entonces existe
+  !!a{proof}~$\pi'$ que contiene un secuente $\Pi \Sequent \Lambda$ tal
+  que todas las inferencias situadas por debajo de él son inferencias de cuantificadores y todas las
+  inferencias situadas por encima de él son inferencias proposicionales.
+\end{thm}
+
+\begin{proof}
+  Definamos el \emph{orden} de una inferencia de cuantificador de~$\pi$ como el
+  número de inferencias proposicionales situadas por debajo de ella, y el orden~$o(\pi)$
+  de $\pi$ como la suma de los órdenes de todas sus inferencias de cuantificadores.
+  Si $o(\pi) = 0$, entonces ninguna inferencia de cuantificador tiene una inferencia
+  proposicional por debajo, y hemos terminado: si hay inferencias de cuantificadores, como todas
+  tienen una premisa, existe una única inferencia de cuantificador superior.
+  Su premisa es el secuente medio. Si no hay inferencias de cuantificadores,
+  el propio secuente final sirve como secuente medio.
+
+  Si $o(\pi) > 0$, elijamos una inferencia de cuantificador de orden
+  $>0$ situada lo más abajo posible. Como tiene orden $>0$, debe haber una inferencia proposicional
+  por debajo de ella. Como se ha elegido lo más abajo posible, su conclusión
+  no puede ser la premisa de una inferencia de cuantificador: de lo contrario, esa segunda inferencia de
+  cuantificador, situada más abajo, también tendría por debajo una inferencia proposicional.
+  Distinguimos (¡muchos!) casos según qué inferencia de cuantificador
+  tengamos y cuál sea la inferencia proposicional situada debajo. Como el secuente final
+  solo consta de fórmulas prenexas, la fórmula principal de la inferencia de
+  cuantificador no puede estar activa en la inferencia proposicional siguiente.
+  De lo contrario, la fórmula principal de esa inferencia tendría un cuantificador
+  en el alcance de una conectiva proposicional. Por la propiedad de la subfórmula, esto
+  tendría que ser una subfórmula de !!a{formula} del secuente final.
+  Por tanto, la !!{formula} principal de la inferencia de cuantificador es
+  !!a{element} del contexto de la inferencia proposicional inferior.
+
+  Estos son dos ejemplos:
+
+Primero, supongamos que tenemos una $\RightR{\lforall}$ que termina en la premisa derecha
+de $\LeftR{\lif}$. Entonces la subdemostración pertinente de~$\pi$
+termina en la subdemostración~$\pi_1$.
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\DisplayProof
+\]
+Podemos suponer que $\pi$ es regular, de modo que la variable propia~$c$ no
+aparece fuera de~$\pi_3$; en particular, no aparece en $!B
+\lif !C$ ni en~$\pi_2$. Consideremos ahora la demostración~$\pi_1'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], \lforall[x][!A(x)]$
+\DisplayProof
+\]
+donde $\pi_2'$ se obtiene de~$\pi_2$ debilitando con~$!A(c)$ a la
+derecha, y $\pi_3'$ se obtiene de~$\pi_3$ debilitando con
+$\lforall[x][!A(x)]$ a la derecha. (Esto no añade ninguna inferencia, en particular, ninguna
+inferencia de cuantificador que pudiera afectar al orden. Tampoco infringe
+ninguna condición de variable propia de~$\pi_2$, pues ninguna constante
+de~$!A(c)$ se usa como variable propia en~$\pi_2$.) La condición de variable propia
+de \RightR{\lforall} sigue cumpliéndose, pues $c$ no
+aparece en~$!B \lif !C$.
+
+Invocamos la admisibilidad de la contracción para
+obtener !!a{proof}~$\pi_1''$ de $!B \lif !C, \Gamma' \fCenter \Delta',
+\lforall[x][!A(x)]$. La demostración de la admisibilidad de
+$\RightR{\Contraction}$ para $\lforall[x][!A(x)]$ y la demostración de la
+invertibilidad de $\RightR{\lforall}$ usada en esa demostración no cambiaron
+el orden de ninguna inferencia: a lo sumo, eliminaron inferencias. Por tanto,
+no hay más inferencias de cuantificadores en~$\pi_1''$ que en~$\pi_1$,
+y cada inferencia de cuantificador de~$\pi_1''$ tiene el mismo número de
+inferencias proposicionales situadas debajo que su inferencia correspondiente
+en~$\pi_1$---con la excepción de la última \RightR{\lforall}: tenía
+una \LeftR{\lif} debajo en~$\pi$, que hemos desplazado por encima de ella
+en~$\pi_1''$. Reemplacemos $\pi_1$ en $\pi$ por $\pi_1''$. La
+!!{proof} resultante tiene un orden menor, pues al menos el orden de la
+inferencia $\RightR{\lforall}$ se ha reducido en (al menos)~$1$.
+Aplicamos ahora la hipótesis de inducción.
+
+Los casos en que la inferencia de cuantificador es \RightR{\lexists} son aún
+más sencillos, pues no se necesita contracción ni hay que preocuparse
+por ninguna condición de variable propia. Por ejemplo, supongamos que a $\RightR{\lexists}$ le
+sigue $\RightR{\land}$ (esta vez como premisa izquierda). La
+subdemostración pertinente es $\pi_1$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+Reemplacemos $\pi_1$ en~$\pi$ por $\pi_1'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B \land !C$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+donde $\pi_3'$ se obtiene de $\pi_3$ debilitando con~$!A(t)$ a la
+derecha. Este debilitamiento solo consiste en añadir $!A(t)$ al lado derecho
+de cada secuente de~$\pi_3$, por lo que no cambia el orden de ninguna
+inferencia de cuantificador. El orden de las inferencias de cuantificadores es el mismo
+en~$\pi'$ que en~$\pi$, salvo que el orden de la inferencia \RightR{\lexists}
+permutada con~\RightR{\land} ha disminuido en~$1$. Se
+aplica la hipótesis de inducción.
+\end{proof}
+
+\begin{prob}
+Describa los casos de la demostración de \olref{thm:midsequent} en los que
+\LeftR{\lexists} termina en la premisa de~\RightR{\lif}, y en los que
+\LeftR{\lforall} termina en la premisa izquierda de~\LeftR{\lor}.
+\end{prob}
+
+\begin{proof}[Demostración del teorema de Herbrand]
+Supongamos que $\pi$ termina en $\Sequent \lexists[x][!A(x)]$. Por
+\olref{thm:midsequent}, podemos transformar $\pi$ en !!a{proof}~$\pi'$
+con un secuente medio~$S$, que debe tener la forma \[\Sequent
+\lexists[x][!A(x)], !A(t_1), \dots, !A(t_n).\] Como todas las inferencias
+por encima de $S$ son proposicionales, $\lexists[x][!A(x)]$ no puede ser principal
+en una inferencia situada por encima de~$S$. Como no es atómica, no puede ser
+principal en un axioma. Como $\lexists[x][!A(x)]$ no puede ser una
+subfórmula propia de $!A(t_1)$ (recuérdese que $!A(x)$ no contiene cuantificadores),
+tampoco puede estar activa por encima de~$S$. Eliminar $\lexists[x][!A(x)]$ de
+la subdemostración que termina en~$S$ produce, por tanto, una !!{proof} correcta
+de $\Sequent !A(t_1), \dots, !A(t_n)$, a partir de la cual puede obtenerse !!a{proof} de
+$\Sequent !A(t_1) \lor \dots \lor !A(t_n)$ mediante $n-1$
+inferencias $\RightR{\lor}$.
+\end{proof}
+
+% \begin{prob}
+% Halle una disyunción de Herbrand de $\lexists[x][\lforall[y][(!A(x) \lif
+% !A(y))]]$ hallando una !!{proof} sin cortes de $\Sequent
+% \lexists[x][\lforall[y][(!A(x) \lif !A(y))]]$ y aplicando la
+% transformación de \olref{thm:midsequent} para hallar un secuente medio (si
+% fuera necesario).
+% \end{prob}
+
+\end{document}

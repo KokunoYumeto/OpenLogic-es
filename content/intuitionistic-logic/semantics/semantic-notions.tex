@@ -1,0 +1,75 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sem}{sem}
+
+\olsection{Nociones semánticas}
+
+\begin{defn}
+  Decimos que $!A$ es \emph{verdadera en el modelo
+  $\mModel{M} = \tuple{W,R,V}$,} $ \mSat{M}{!A}$, si y solo si
+  $\mSat{M}{!A}[w]$ para todo $w \in W$. $!A$ es \emph{válida},
+  $\Entails !A$, si y solo si es verdadera en todos los modelos. Decimos que
+  un conjunto de !!{formula}s~$\Gamma$ tiene a~$!A$ como \emph{consecuencia lógica}, $\Gamma
+  \Entails !A$, si y solo si para todo modelo~$\mModel{M}$ y todo~$w$ tales
+  que $\mSat{M}{\Gamma}[w]$, se cumple $\mSat{M}{!A}[w]$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-entails}
+  \begin{enumerate}
+  \item\ollabel{prop:sat-entails1} Si $\mSat{M}{\Gamma}[w]$ y
+    $\Gamma \Entails !A$, entonces $\mSat{M}{!A}[w]$.
+  \item\ollabel{prop:sat-entails2} Si $\mSat{M}{\Gamma}$ y $\Gamma
+    \Entails !A$, entonces $\mSat{M}{!A}$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Supongamos que $\mSat{M}{\Gamma}[w]$ y $\Gamma \Entails !A$.
+    Por la definición de consecuencia lógica, $\mSat{M}{!A}[w]$.
+  \item Si $\mSat{M}{\Gamma}$, entonces $\mSat{M}{\Gamma}[w]$ para
+    todo $w \in W$. Por \olref{prop:sat-entails1}, $\mSat{M}{!A}[w]$
+    para todo $w \in W$; por tanto, $\mSat{M}{!A}$.
+  \end{enumerate}
+\end{proof}
+
+
+\begin{defn}\ollabel{defn:restrict}
+  Supongamos que $\mModel{M}$ es un modelo relacional y que $w \in W$. La
+  \emph{restricción} $\mModel{M}_w=\tuple{W_w, R_w, V_w}$ de~$\mModel{M}$
+  a~$w$ está dada por:
+  \begin{align*}
+    W_w & = \Setabs{u \in W}{Rwu},\\
+    R_w  & = R \cap (W_w)^2, \text{ y}\\
+    V_w(p) & = V(p) \cap W_w.
+  \end{align*}
+\end{defn}
+
+\begin{prop}\ollabel{prop:restrict}
+  $\mSat{M}{!A}[w]$ si y solo si $\mSat{M_w}{!A}$.
+\end{prop}
+
+\begin{prob}
+  Demuestre \olref[int][sem][sem]{prop:restrict}. 
+\end{prob}
+
+\begin{prop}
+  Supongamos que, para todo modelo~$\mModel{M}$ tal que
+  $\mSat{M}{\Gamma}$, se cumple $\mSat{M}{!A}$. Entonces
+  $\Gamma \Entails !A$.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $\mSat{M}{\Gamma}[w]$. Al aplicar
+  \olref{prop:restrict} a cada~$!B \in \Gamma$, obtenemos
+  $\mSat{M_w}{\Gamma}$. Por la hipótesis, tenemos $\mSat{M_w}{!A}$. Al
+  aplicar de nuevo \olref{prop:restrict}, obtenemos $\mSat{M}{!A}[w]$.
+\end{proof}
+
+\end{document}

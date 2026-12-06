@@ -1,0 +1,158 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness.tex
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{seq}{sou}} {\olfileid[es]{pl}{seq}{sou}}
+
+\olsection{Corrección}
+
+\begin{explain}
+Un sistema de !!{derivation}, como el cálculo de secuentes, es
+\emph{correcto} si no puede !!{derive} cosas que en realidad no se cumplen.
+La corrección es, por tanto, una especie de propiedad de seguridad garantizada para los sistemas de !!{derivation}. Según la propiedad
+teórico-demostrativa de que se trate, queremos saber, por ejemplo, que
+\begin{enumerate} \item toda !!{sentence}~$!A$ !!{derivable} es
+\iftag{FOL}{válida}{una tautología}; \item si !!a{sentence} es !!{derivable}
+a partir de otras, también es consecuencia lógica de ellas; \item si un conjunto de
+!!{sentence}s es inconsistente, entonces es insatisfacible. \end{enumerate}
+Estas son propiedades importantes de un sistema de !!{derivation}. Si alguna
+falla, el sistema de !!{derivation} sería defectuoso: permitiría !!{derive} demasiado. En consecuencia,
+establecer la corrección de un sistema de !!{derivation} es de suma
+importancia.
+
+Como todas estas propiedades teórico-demostrativas se definen mediante la
+!!{derivability} de ciertos secuentes en el cálculo de secuentes, demostrar
+(1)--(3) exige demostrar algo sobre las propiedades semánticas de los
+secuentes !!{derivable}s. Primero definiremos qué significa que un secuente sea
+\emph{válido} y luego demostraremos que todo secuente !!{derivable} es válido.
+(1)--(3) se siguen como corolarios de este resultado.
+\end{explain}
+
+\begin{defn} \iftag{FOL}{!!^a{structure}~$\Struct
+  M$}{!!^a{valuation}~$\pAssign{v}$} \emph{satisface} un secuente $\Gamma \Sequent \Delta$ si y solo si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ para algún $!A \in \Gamma$ o $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ para algún $!A \in \Delta$.
+
+Un secuente es \emph{válido} si y solo si cada \iftag{FOL}{!!{structure}~$\Struct
+  M$}{!!{valuation}~$\pAssign{v}$} lo satisface. \end{defn}
+
+\begin{thm}[Corrección] \ollabel{thm:sequent-soundness} Si $\Log{LK}$ deriva $\Theta
+\Sequent \Xi$, entonces $\Theta \Sequent \Xi$ es válido. \end{thm}
+
+\begin{proof} Sea $\pi$ !!a{derivation} de $\Theta \Sequent \Xi$. Procedemos por inducción sobre el número de inferencias~$n$ en~$\pi$.
+
+Si el número de inferencias es~$0$, entonces $\pi$ consta únicamente de un secuente inicial. Todo secuente inicial $!A \Sequent !A$ es obviamente válido, ya que para cada \iftag{FOL}{$\Struct M$}{$\pAssign{v}$}, se cumple $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ o $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
+
+Si el número de inferencias es mayor que~0, distinguimos los casos según el tipo de inferencia más baja. Por hipótesis de inducción, podemos asumir que las premisas de esa inferencia son válidas, ya que el número de inferencias en la !!{derivation} de cualquier premisa es menor que~$n$.
+
+Primero, consideramos las posibles inferencias con una sola premisa. \begin{enumerate} \item La última inferencia es un debilitamiento.  Entonces $\Theta \Sequent \Xi$ es $!A, \Gamma \Sequent \Delta$ (si la última inferencia es \LeftR{\Weakening}) o $\Gamma \Sequent \Delta, !A$ (si es \RightR{\Weakening}), y la !!{derivation} termina en uno de los siguientes esquemas: \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree} Por hipótesis de inducción, $\Gamma \Sequent \Delta$ es válido, es decir, para cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, o hay algún $!C \in \Gamma$ tal que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ o hay algún $!C \in
+  \Delta$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.      Si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Gamma$, entonces $!C \in \Theta$ también, pues $\Theta$ contiene todas las oraciones de $\Gamma$, y así $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Theta$.   De manera similar, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in
+  \Delta$, como $!C \in \Xi$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Xi$. En consecuencia, $\Theta \Sequent \Xi$ es válido. \item La última inferencia es \LeftR{\lnot}: Entonces la premisa de la última inferencia es $\Gamma \Sequent \Delta, !A$ y la conclusión es $\lnot !A, \Gamma \Sequent \Delta$, es decir, la !!{derivation} termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree} y $\Theta = \lnot !A, \Gamma$ mientras que $\Xi = \Delta$. La hipótesis de inducción nos dice que $\Gamma \Sequent \Delta, !A$ es válido, es decir, para cada \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}, ya sea (a) para algún $!C \in \Gamma$, $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, o (b) para algún $!C \in
+  \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, o (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Queremos demostrar que $\Theta
+  \Sequent \Xi$ también es válido.  Sea \iftag{FOL}{$\Struct{M}$ !!a{structure}}{$\pAssign{v}$ !!a{valuation}}. Si (a) se cumple, entonces existe $!C \in \Gamma$ de modo que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, pero también $!C \in \Theta$. Si (b) se cumple, existe $!C \in \Delta$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, pero también $!C \in \Xi$. Finalmente, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, entonces $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$. Como $\lnot !A \in
+  \Theta$, existe $!C \in \Theta$ tal que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. En consecuencia, $\Theta
+  \Sequent \Xi$ es válido. \item La última inferencia es \RightR{\lnot}: Ejercicio. \item La última inferencia es \LeftR{\land}: Hay dos variantes: $!A
+  \land !B$ puede inferirse en el lado izquierdo a partir de $!A$ o de $!B$ en el lado izquierdo de la premisa.  En el primer caso, $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree} y $\Theta = !A \land !B, \Gamma$ mientras que $\Xi = \Delta$.  Considere \iftag{FOL}{!!a{structure}~$\Struct
+    M$}{!!a{valuation}~$\pAssign{v}$}.  Puesto que, por hipótesis de inducción, $!A, \Gamma \Sequent \Delta$ es válido, (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Gamma$, o (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Delta$.   En el caso (a), $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$, entonces hay $!C \in \Theta$ (es decir, $!A \land !B$) tal que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.  En el caso (b), existe $!C
+  \in \Gamma$ tal que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, y $!C \in \Theta$ también. En el caso~(c), existe $!C \in \Delta$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, y $!C \in \Xi$ también, pues $\Xi = \Delta$. Entonces, en cada caso, \iftag{FOL}{$\Struct
+    M$}{$\pAssign{v}$} satisface $!A \land !B, \Gamma \Sequent
+  \Delta$, es decir, $\Theta \Sequent \Xi$.  Dado que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} era arbitraria, $\Theta \Sequent \Xi$ es válido.  El caso en el que $!A
+  \land !B$ se infiere de $!B$ se maneja de la misma manera, cambiando $!A$ por~$!B$. \item La última inferencia es \RightR{\lor}: Hay dos variantes: $!A
+  \lor !B$ puede inferirse en el lado derecho a partir de $!A$ o de $!B$ en el lado derecho de la premisa.  En el primer caso, $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree} Ahora $\Theta = \Gamma$ y $\Xi = \Delta, !A \lor !B$.  Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.   Dado que $\Gamma \Sequent \Delta, !A$ es válido, (a)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, (b)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Gamma$, o (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Delta$.   En el caso (a), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$.  En el caso (b), existe $!C \in \Gamma$ tal que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.  En el caso~(c), existe $!C
+  \in \Delta$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. Entonces, en cada caso, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisface $\Gamma \Sequent \Delta, !A \lor !B$, es decir, $\Theta \Sequent \Xi$.   Dado que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} era arbitraria, $\Theta \Sequent \Xi$ es válido.  El caso en el que $!A \lor !B$ se infiere de $!B$ se maneja de la misma manera, cambiando $!A$ por~$!B$. \item La última inferencia es \RightR{\lif}: Entonces $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree} Nuevamente, la hipótesis de inducción dice que la premisa es válida; queremos demostrar que la conclusión también es válida. Sea \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} arbitraria. Dado que $!A,
+  \Gamma \Sequent \Delta, !B$ es válido, se obtiene al menos uno de los siguientes casos: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún~$!C \in \Gamma$, o (d)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Delta$.   En los casos (a) y~(b), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ y por lo tanto existe un $!C \in \Delta, !A \lif !B$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  En el caso~(c), para algún $!C \in
+  \Gamma$, $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. En el caso (d), para algún $!C \in \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  En cada caso, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisface $\Gamma
+  \Sequent \Delta, !A \lif !B$, es decir, $\Theta \Sequent \Xi$.  Dado que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} era arbitraria, $\Theta \Sequent \Xi$ es válido.  \iftag{FOL}{%
+\item La última inferencia es \LeftR{\lforall}: Entonces hay !!a{formula}~$!A(x)$ y un término cerrado~$t$ tal que $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree} Queremos demostrar que la conclusión $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$ es válida.  Considere !!a{structure}~$\Struct M$.   Dado que la premisa $!A(t), \Gamma \Sequent \Delta$ es válida, (a)~$\Sat/{M}{!A(t)}$, (b)~$\Sat/{M}{!C}$ para algún $!C \in \Gamma$, o (c)~$\Sat{M}{!C}$ para algún $!C \in \Delta$.  En el caso (a), por \olref[syn][sem]{prop:quant-terms}, si $\Sat{M}{\lforall[x][!A(x)]}$, entonces $\Sat{M}{!A(t)}$. Como $\Sat/{M}{!A(t)}$, $\Sat/{M}{\lforall[x][!A(x)]}$. En los casos (b) y (c), $\Struct{M}$ también satisface $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$.  Dado que $\Struct M$ era arbitraria, $\lforall[x][!A(x)], \Gamma \Sequent \Delta$, es decir, $\Theta \Sequent \Xi$, es válido. \item La última inferencia es \RightR{\lexists}: Ejercicio. \item La última inferencia es \RightR{\lforall}: Entonces hay !!a{formula}~$!A(x)$ y !!a{constant}~$a$ tal que $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree} donde se cumple la condición de variable propia, es decir, $a$ no ocurre en $!A(x)$, $\Gamma$ o $\Delta$.  Por hipótesis de inducción, la premisa de la última inferencia es válida.  Tenemos que demostrar que la conclusión también es válida, es decir, que para cualquier !!{structure}~$\Struct M$, (a)~$\Sat{M}{\lforall[x][!A(x)]}$, (b)~$\Sat/{M}{!C}$ para algún $!C \in \Gamma$, o (c)~$\Sat{M}{!C}$ para algún $!C \in \Delta$. Supongamos que $\Struct{M}$ es una !!{structure} arbitraria. Si (b) o (c) se cumplen, hemos terminado, así que supongamos que ninguno de los dos se cumple: para todo $!C \in
+  \Gamma$, $\Sat{M}{!C}$, y para todo $!C \in \Delta$, $\Sat/{M}{!C}$. Tenemos que demostrar que (a) se cumple, es decir, $\Sat{M}{\lforall[x][!A(x)]}$.  Por \olref[syn][ass]{prop:sat-quant}, es suficiente mostrar que $\Sat{M}{!A(x)}[s]$ para todas las asignaciones de variables~$s$.  Sea, pues, $s$ una asignación de variables arbitraria. Considere la estructura~$\Struct{M'}$ que es igual a~$\Struct{M}$ excepto que $\Assign{a}{M'} = s(x)$. Por \olref[syn][ext]{cor:extensionality-sent}, para cualquier $!C \in \Gamma$, $\Sat{M'}{!C}$ ya que $a$ no ocurre en~$\Gamma$, y para cualquier $!C \in \Delta$, $\Sat/{M'}{!C}$. Pero la premisa es válida, entonces $\Sat{M'}{!A(a)}$. Por \olref[syn][ass]{prop:sentence-sat-true}, $\Sat{M'}{!A(a)}[s]$, ya que $!A(a)$ es una oración. Ahora $\varAssign{s}{s}{x}$ con $s(x) = \Value{a}{M'}[s]$, ya que hemos definido $\Struct{M'}$ de esta manera. Entonces se aplica \olref[syn][ext]{prop:ext-formulas} y obtenemos $\Sat{M'}{!A(x)}[s]$. Dado que $a$ no ocurre en~$!A(x)$, por \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!A(x)}[s]$. Dado que $s$ era arbitraria, hemos completado la demostración de que $\Sat{M}{!A(x)}[s]$ para todas las asignaciones de variables. \item La última inferencia es \LeftR{\lexists}: Ejercicio. }{} \end{enumerate} Ahora consideremos las posibles inferencias con dos premisas. \begin{enumerate} \item La última inferencia es un corte: entonces $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree} Sea \iftag{FOL}{$\Struct{M}$ !!a{structure}}{$\pAssign{v}$ !!a{valuation}}.  Por hipótesis de inducción, las premisas son válidas, por lo que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisface ambas premisas.   Distinguimos dos casos: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ y~(b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.  En el caso (a), para que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfaga la premisa izquierda, debe satisfacer $\Gamma \Sequent \Delta$.  Pero también satisface la conclusión.  En el caso (b), para que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfaga la premisa derecha, debe satisfacer $\Pi \Sequent \Lambda$.  Nuevamente, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisface la conclusión. \item La última inferencia es \RightR{\land}.  Entonces $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree} Considere \iftag{FOL}{!!a{structure}~$\Struct
+    M$}{!!a{valuation}~$\pAssign{v}$}. Si \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisface $\Gamma \Sequent
+  \Delta$, hemos terminado. Entonces supongamos que no es así. Dado que $\Gamma \Sequent
+  \Delta, !A$ es válido por hipótesis de inducción, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. De manera similar, dado que $\Gamma
+  \Sequent \Delta, !B$ es válido, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Pero entonces $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$. \item La última inferencia es \LeftR{\lor}: Ejercicio. \item La última inferencia es \LeftR{\lif}.  Entonces $\pi$ termina en \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree} Nuevamente, considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} y supongamos que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} no satisface $\Gamma, \Pi \Sequent \Delta, \Lambda$. Tenemos que demostrar que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Si \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} no satisface $\Gamma,
+  \Pi \Sequent \Delta, \Lambda$, no satisface ni $\Gamma \Sequent
+  \Delta$ ni $\Pi \Sequent \Lambda$. Dado que $\Gamma \Sequent \Delta,
+  !A$ es válido, tenemos $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Como $!B, \Pi \Sequent \Lambda$ es válido, tenemos $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Pero luego $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, que es lo que queríamos mostrar. \end{enumerate} \end{proof}
+
+\tagprob{FOL} \begin{prob} Complete la demostración de \olref[fol][seq][sou]{thm:sequent-soundness}. \end{prob}
+\tagendprob
+
+\tagprob{notFOL} \begin{prob} Complete la demostración de \olref[pl][seq][sou]{thm:sequent-soundness}. \end{prob}
+\tagendprob
+
+\begin{cor} \ollabel{cor:weak-soundness} Si $\Proves !A$ entonces $!A$ es \iftag{FOL}{válida}{una tautología}. \end{cor}
+
+\begin{cor} \ollabel{cor:entailment-soundness} Si $\Gamma \Proves !A$ entonces $\Gamma \Entails !A$. \end{cor}
+
+\begin{proof} Si $\Gamma \Proves !A$ entonces para algún subconjunto finito $\Gamma_0 \subseteq
+\Gamma$, existe !!a{derivation} de $\Gamma_0 \Sequent !A$.  Por \olref{thm:sequent-soundness}, cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} hace que alguna $!B \in \Gamma_0$ sea falsa o hace que $!A$ sea verdadera.  Por lo tanto, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ entonces también $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. \end{proof}
+
+\begin{cor} \ollabel{cor:consistency-soundness} Si $\Gamma$ es satisfacible, entonces es consistente. \end{cor}
+
+\begin{proof} Demostramos la contraposición.  Supongamos que $\Gamma$ no es consistente. Entonces hay un subconjunto finito $\Gamma_0 \subseteq \Gamma$ y !!a{derivation} de $\Gamma_0 \Sequent \quad$.  Por \olref{thm:sequent-soundness}, $\Gamma_0 \Sequent \quad$ es válido.  En otras palabras, para cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, existe $!C \in \Gamma_0$ de modo que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, y puesto que $\Gamma_0
+\subseteq \Gamma$, ese $!C$ también está en~$\Gamma$.  Por lo tanto, ninguna \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} satisface~$\Gamma$, y $\Gamma$ no es satisfacible. \end{proof}
+
+\end{document}

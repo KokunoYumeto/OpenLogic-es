@@ -1,0 +1,66 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: complete-ce-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{cce}
+\olsection{Conjuntos computablemente enumerables completos}
+
+\begin{defn}
+Un conjunto $A$ es un \emph{conjunto !!{computably enumerable} completo}
+(bajo reducibilidad muchos a uno) si
+\begin{enumerate}
+\item $A$ es computablemente enumerable, y
+\item para cualquier otro conjunto computablemente enumerable $B$,
+$B \leq_m A$.
+\end{enumerate}
+\end{defn}
+
+En otras palabras, los conjuntos computablemente enumerables completos
+son los conjuntos computablemente enumerables «más difíciles» posibles.
+Permiten responder preguntas sobre \emph{cualquier} conjunto
+computablemente enumerable.
+
+\begin{thm}
+$K$, $K_0$ y $K_1$ son todos conjuntos computablemente enumerables
+completos.
+\end{thm}
+
+\begin{proof}
+Para ver que $K_0$ es completo, sea $B$ un conjunto computablemente
+enumerable cualquiera. Entonces, para algún índice $e$,
+\[
+B = W_e = \Setabs{x}{\cfind{e}(x) \fdefined}.
+\]
+Sea $f$ la función $f(x) = \tuple{e, x}$. Entonces, para todo número
+natural $x$, $x \in B$ si y solo si $f(x) \in K_0$. En otras palabras, $f$
+reduce $B$ a~$K_0$.
+
+Para ver que $K_1$ es completo, obsérvese que en la demostración de
+\olref[k1]{prop:k1} reducimos $K_0$ a él. Por tanto, por
+\olref[ppr]{prop:trans-red}, cualquier conjunto computablemente enumerable
+también puede reducirse a~$K_1$.
+
+$K_0$ puede reducirse a~$K$ de manera muy similar a como se redujo
+a~$K_1$; por tanto, $K$ también es completo.
+\end{proof}
+
+\begin{prob}
+Proporcione una reducción de $K_0$ a~$K$.
+\end{prob}
+
+\begin{digress}
+Así pues, resulta que todos los ejemplos de conjuntos computablemente
+enumerables que hemos considerado hasta ahora son computables o completos.
+¡Esto debería parecer extraño!{} ¿Hay ejemplos de conjuntos
+computablemente enumerables que no sean ni computables ni completos? La
+respuesta es sí: Post lo demostró en 1944. Si la completitud se define
+mediante la reducibilidad de Turing, más general que la reducibilidad
+muchos a uno, el resultado no se estableció hasta mediados de la década
+de 1950, cuando Friedberg y Muchnik lo demostraron de manera independiente.
+\end{digress}
+
+\end{document}

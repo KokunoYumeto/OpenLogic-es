@@ -1,0 +1,54 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: q-is-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{qce}
+
+\olsection{$\Th{Q}$ es \printtoken{s}{c.e.}-completo}
+
+
+\begin{thm}
+$\Th{Q}$ es !!{c.e.}, pero no decidible. De hecho, es un conjunto !!{c.e.}
+completo.
+\end{thm}
+
+\begin{proof}
+No es difícil ver que $\Th{Q}$ es !!{c.e.}, pues es el conjunto de (códigos
+de) oraciones $y$ tales que existe una demostración $x$ de $y$ a partir de los ocho axiomas de $\Th{Q}$:
+\[
+Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
+\]
+Pero sabemos que la relación $\Prf[\Th{Q}](x,y)$ es computable (de hecho, recursiva
+primitiva), y todo conjunto que pueda escribirse en la forma anterior es c.e.
+
+Decir que es un conjunto c.e.\ completo equivale a decir que $K \leq_m Q$,
+donde $K = \Setabs{x}{!A_x(x) \downarrow}$. Mostremos, pues, que $K$ es
+reducible a $\Th{Q}$. Puesto que el predicado de Kleene $T(e,x,s)$ es
+recursivo primitivo, es representable en $\Th{Q}$, digamos por $!A_T$.
+Entonces, para todo $x$, tenemos
+\begin{align*}
+x \in K & \lif \lexists[s][T(x,x,s)] \\
+& \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
+  \\
+& \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
+\end{align*}
+Todos los axiomas de $\Th{Q}$ son verdaderos en el modelo estándar de la aritmética; por la corrección de la lógica de primer orden, $\Th{Q}$ solo demuestra oraciones verdaderas en ese modelo. Recíprocamente, si $\Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)]$,
+entonces, de hecho, para algún número natural $n$, la fórmula $!A_T(\num x,
+\num x, \num n)$ debe ser verdadera. Ahora bien, si $T(x,x,n)$ fuera falsa,
+$\Th{Q}$ demostraría $\lnot !A_T(\num x, \num x, \num n)$, pues $!A_T$
+representa $T$. Pero entonces $\Th{Q}$ demuestra una fórmula falsa, lo que es
+una contradicción. Por tanto, $T(x,x,n)$ debe ser verdadera, lo que implica
+$!A_x(x) \downarrow$.
+
+En resumen, tenemos que, para todo $x$, $x$ pertenece a $K$ si y solo si
+$\Th{Q}$ demuestra $\lexists[s][!A_T(\num x,\num x,s)]$. Por tanto, la función
+$f$ que lleva $x$ al (código de la) oración $\lexists[s][!A_T(\num x,
+  \num x, s)]$ es computable, pues el código se obtiene sustituyendo efectivamente los numerales en una fórmula fija. Así, $f$ es una reducción muchos a uno de $K$ a $\Th{Q}$, que por ello no es decidible.
+\end{proof}
+
+\end{document}

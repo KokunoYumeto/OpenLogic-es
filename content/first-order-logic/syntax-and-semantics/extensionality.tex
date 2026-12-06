@@ -1,0 +1,138 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{ext}
+
+\olsection{Extensionalidad}
+
+\begin{explain}
+La extensionalidad, denominada a veces relevancia, puede expresarse
+informalmente del modo siguiente: los únicos factores que influyen en la
+satisfacción de !!{formula}~$!A$ en !!a{structure}~$\Struct M$ con
+respecto a una asignación de variables~$s$ son el !!{domain} y
+las asignaciones que~$\Struct M$ y~$s$ hacen a los elementos del lenguaje
+que aparecen efectivamente en~$!A$.
+
+Una consecuencia inmediata de la extensionalidad es que, cuando dos
+!!{structure}s~$\Struct M$ y~$\Struct M'$ coinciden en todos los elementos
+del lenguaje que aparecen en una oración~$!A$ y tienen el mismo dominio,
+$\Struct M$ y~$\Struct M'$ también deben coincidir acerca de si la propia oración
+$!A$ es verdadera.
+\end{explain}
+
+\begin{prop}[Extensionalidad]
+  \ollabel{prop:extensionality}
+  Sean $!A$ !!a{formula}, y $\Struct M_1$ y $\Struct M_2$
+  !!{structure}s con $\Domain{M_1} = \Domain{M_2}$, y sea $s$ una
+  asignación de variables sobre $\Domain{M_1} = \Domain{M_2}$. Si
+  $\Assign{c}{M_1} = \Assign{c}{M_2}$, $\Assign{R}{M_1}=\Assign{R}{M_2}$ y
+  $\Assign{f}{M_1} = \Assign{f}{M_2}$ para todo !!{constant}~$c$, todo
+  símbolo de relación~$R$ y todo !!{function} $f$ que aparezca en~$!A$,
+  entonces $\Sat{M_1}{!A}[s]$ si y solo si $\Sat{M_2}{!A}[s]$.
+\end{prop}
+
+\begin{proof}
+  Demuéstrese primero (por inducción sobre~$t$) que, para todo término cuyos símbolos no lógicos aparezcan en~$!A$ y para toda asignación de variables $s$,
+  $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$. Demuéstrese después la
+  proposición por inducción sobre~$!A$, utilizando la afirmación recién
+  demostrada para la base de inducción (donde $!A$ es atómica).
+\end{proof}
+
+\begin{prob}
+Desarrolle con detalle la demostración de
+\olref[fol][syn][ext]{prop:extensionality}.
+\end{prob}
+
+\begin{cor}[Extensionalidad para !!{sentence}s]
+  \ollabel{cor:extensionality-sent}
+  Sean $!A$ !!a{sentence} y $\Struct{M_1}$, $\Struct{M_2}$ como en
+  \olref{prop:extensionality}. Entonces $\Sat{M_1}{!A}$ syss
+  $\Sat{M_2}{!A}$.
+\end{cor}
+
+\begin{proof}
+Se sigue de \olref{prop:extensionality} mediante
+\olref[ass]{cor:sat-sentence}.
+\end{proof}
+
+Además, el valor de un término y el hecho de que !!a{structure} satisfaga o
+no !!a{formula} dependen únicamente de los valores de sus subtérminos.
+
+\begin{prop}\ollabel{prop:ext-terms}
+Sea $\Struct M$ !!a{structure}, sean $t$ y $t'$ términos y sea $s$ una
+asignación de variables. Entonces $\Value{\Subst{t}{t'}{x}}{M}[s] =
+\Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
+\end{prop}
+
+\begin{proof}
+Por inducción sobre~$t$.
+\begin{enumerate}
+\item Si $t$ es una constante, digamos $t\ident c$, entonces
+  $\Subst{t}{t'}{x} = c$, y $\Value{c}{M}[s] = \Assign{c}{M} =
+  \Value{c}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
+
+\item Si $t$ es una variable distinta de~$x$, digamos $t \ident y$, entonces
+  $\Subst{t}{t'}{x} = y$, y $\Value{y}{M}[s] =
+  \Value{y}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$, pues
+  $\varAssign{s}{\Subst{s}{\Value{t'}{M}[s]}{x}}{x}$.
+
+\item Si $t \ident x$, entonces $\Subst{t}{t'}{x} = t'$. Pero
+  $\Value{x}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}] = \Value{t'}{M}[s]$ por la
+  definición de~$\Subst{s}{\Value{t'}{M}[s]}{x}$.
+
+\item Si $t \ident \Atom{f}{t_1,\dots,t_n}$, tenemos:
+\begin{multline*}
+  \Value{\Subst{t}{t'}{x}}{M}[s]  \\
+  \begin{aligned}[b]
+& = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
+& \qquad    \text{ por definición de $\Subst{t}{t'}{x}$}\\
+& = \Assign{f}{M}(\Value{\Subst{t_1}{t'}{x}}{M}[s], \dots,
+    \Value{\Subst{t_n}{t'}{x}}{M}[s])\\
+    & \qquad  \text{ por definición de $\Value{\Atom{f}{\dots}}{M}[s]$}\\
+& = \Assign{f}{M}(\Value{t_1}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}], \dots,
+   \Value{t_n}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}])\\
+& \qquad    \text{ por la hipótesis de inducción}\\
+& = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]
+    \text{ por definición de $\Value{\Atom{f}{\dots}}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$}
+  \end{aligned}
+\end{multline*}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:ext-formulas} Sea $\Struct M$
+!!a{structure}, $!A$ !!a{formula}, $t'$ un término libre para $x$ en $!A$ y $s$ una asignación de
+variables. Entonces $\Sat{M}{\Subst{!A}{t'}{x}}[s]$ syss
+$\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre \olref[fol][syn][ext]{prop:ext-formulas}.
+\end{prob}
+
+\begin{explain}
+  La idea de
+  \cref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} es la
+  siguiente. Supongamos que tenemos un término $t$ o !!a{formula}~$!A$, y
+  algún término~$t'$ (libre para $x$ en $!A$ en el caso de una fórmula), y queremos conocer el valor de $\Subst{t}{t'}{x}$ o
+  si $\Subst{!A}{t'}{x}$ se satisface en !!a{structure}~$\Struct M$ con
+  respecto a una asignación de variables~$s$. Podemos efectuar primero la
+  sustitución y considerar después el valor o la satisfacción con respecto a
+  $\Struct{M}$ y~$s$; o podemos determinar primero el valor~$m =
+  \Value{t'}{M}[s]$ de $t'$ en $\Struct{M}$ con respecto a~$s$, cambiar la
+  asignación de !!{variable}s por~$\Subst{s}{m}{x}$ y considerar después el
+  valor de~$t$ en $\Struct{M}$ y~$\Subst{s}{m}{x}$, o si se da
+  $\Sat{M}{!A}[\Subst{s}{m}{x}]$.
+  \Cref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}
+  garantizan que la respuesta será la misma, sea cual sea el procedimiento.
+\end{explain}
+
+\end{document}

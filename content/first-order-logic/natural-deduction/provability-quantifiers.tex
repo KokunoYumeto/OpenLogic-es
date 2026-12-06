@@ -1,0 +1,38 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-quantifiers
+ % verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{ntd}{qpr}
+
+\olsection{\usetoken{S}{derivability} y los cuantificadores}
+
+\begin{explain} El teorema de completitud también requiere que las reglas de deducción natural produzcan los hechos sobre~$\Proves$ establecidos en esta sección. \end{explain}
+
+\begin{thm} \ollabel{thm:strong-generalization} Si $c$ es una constante que no ocurre en $\Gamma$ ni en $!A(x)$ y $\Gamma \Proves !A(c)$, entonces $\Gamma
+\Proves \lforall[x][!A(x)]$. \end{thm}
+
+\begin{proof} Sea $\delta$ !!a{derivation} de $!A(c)$ a partir de $\Gamma$.  Al agregar una inferencia \Intro{\lforall}, obtenemos !!a{derivation} de $\lforall[x][!A(x)]$. Dado que $c$ no ocurre en $\Gamma$ ni en $!A(x)$, se cumple la condición de variable propia. \end{proof}
+
+\begin{prop} \ollabel{prop:provability-quantifiers} Sea $t$ un término cerrado y sea $!A(x)$ una fórmula cuya única variable libre posible sea $x$. Entonces: \begin{tagenumerate}{prvEx,prvAll} \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{} \end{tagenumerate} \end{prop}
+
+\begin{proof} \begin{tagenumerate}{prvEx,prvAll} \tagitem{prvEx}{Lo siguiente es !!a{derivation} de~$\lexists[x][!A(x)]$ a partir de~$!A(t)$: \begin{prooftree}
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\end{prooftree}}{}
+
+\tagitem{prvAll}{Lo siguiente es !!a{derivation} de~$!A(t)$ a partir de~$\lforall[x][!A(x)]$: \begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\end{prooftree}}{} \end{tagenumerate} \end{proof}
+
+\end{document}
+

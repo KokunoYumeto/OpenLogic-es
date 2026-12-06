@@ -1,0 +1,115 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: From N to Z
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[es]{sfr}{arith}{int}
+\olsection{De $\Nat$ a $\Int$}
+
+Partimos de dos observaciones básicas:
+	\begin{enumerate}
+		\item Todo entero puede escribirse en la forma $n - m$, con $n, m \in\Nat$.
+		\item La información codificada en una expresión $n - m$ también puede codificarse mediante un par ordenado $\tuple{n, m}$.
+	\end{enumerate}
+Ya sabemos que los pares ordenados de números naturales son los
+!!{element}s de $\Nat^2$. Y suponemos que comprendemos $\Nat$. He aquí,
+pues, una propuesta ingenua % Comando tipográfico conservado: \"{i}
+ basada en esas dos observaciones: \emph{tratemos
+los enteros como pares ordenados de números naturales}.
+
+En realidad, esta propuesta es demasiado ingenua. % Comando tipográfico conservado: \"{i}
+ Evidentemente, queremos
+que $0- 2 = 4 - 6$. Pero está claro que $\tuple{0, 2 }\neq \tuple{4, 6}$.
+Por tanto, no podemos decir simplemente que $\Nat^2$ sea el conjunto de los
+enteros.
+
+Generalizando el problema anterior, queremos que se cumpla lo siguiente:
+	$$a - b = c - d \text{ si y solo si }a + d = c + b$$
+(Debe ser evidente que así es como los enteros \emph{deben} comportarse:
+basta sumar $b$ y $d$ a ambos lados.) La manera sencilla de garantizar este
+comportamiento es definir una relación de equivalencia entre pares ordenados,
+$\Intequiv$, del siguiente modo:
+$$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ si y solo si }a + d = c + b$$
+Ahora debemos mostrar que esta es una relación de equivalencia.
+\begin{prop} $\Intequiv$ es una relación de equivalencia.
+\end{prop}
+	\begin{proof}
+	Debemos mostrar que $\Intequiv$ es reflexiva, simétrica y transitiva.
+
+	\emph{Reflexividad:} Es evidente que $\tuple{a, b} \Intequiv \tuple{a, b}$, pues $a + b = b + a$.
+
+	\emph{Simetría:} Supongamos que $\tuple{a, b} \Intequiv \tuple{c, d}$, de modo que $a + d = c + b$. Entonces $c + b = a + d$, por lo que $\tuple{c, d} \Intequiv \tuple{a, b}$.
+
+	\emph{Transitividad:} Supongamos que $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$. Entonces $a + d = c + b$ y $c + n = m + d$. Por tanto, $a + d + c + n = c + b + m + d$, y así $a + n = m + b$. En consecuencia, $\tuple{a, b } \Intequiv \tuple{m, n}$.
+\end{proof}
+
+Ahora podemos utilizar esta relación de equivalencia para formar clases de
+equivalencia:
+
+\begin{defn}
+		Los enteros son las clases de equivalencia de pares ordenados de números
+    naturales bajo $\Intequiv$; es decir, $\Int =
+    \equivclass{\Nat^2}{\Intequiv}$.
+\end{defn}
+
+Esta definición estipulativa puede suscitar numerosas reacciones
+\emph{filosóficas}. Sin embargo, antes de considerarlas conviene continuar
+con algunos detalles técnicos.
+
+Una vez dicho qué son los enteros, tendremos que definir sobre ellos algunas
+funciones y relaciones básicas. Escribamos $\equivrep{m, n}{\Intequiv}$ para
+la clase de equivalencia bajo $\Intequiv$ que tiene a $\tuple{m, n}$ como
+!!a{element}.\footnote{Nota: utilizando la notación introducida en
+\olref[sfr][rel][eqv]{def:equivalenceclass}, habríamos escrito
+$\equivrep{\tuple{m,n}}{\Intequiv}$ para la misma entidad. Pero esa notación
+es un poco más difícil de leer.} Es decir:
+	$$\equivrep{m, n}{\Intequiv} = \Setabs{\tuple{a, b} \in \Nat^2}{\tuple{a, b}\Intequiv \tuple{m, n}}$$
+Ofrecemos ahora algunas definiciones:
+	\begin{align*}
+		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ si y solo si }a + d \leq b + c
+	\end{align*}	
+(Como es habitual, utilizo «$ab$» en lugar de «$(a \times b)$» simplemente
+para que los axiomas resulten más fáciles de leer.) Ahora debemos asegurarnos
+de que estas definiciones se comportan como \emph{deben}. Explicar qué
+significa esto y comprobarlo en detalle resulta bastante laborioso; relegamos
+los pormenores a \olref[check]{sec}. Pero, en resumen: ¡todo funciona!
+
+Queda una última cuestión. Hemos construido los enteros utilizando números
+naturales. Pero esto significará que los números naturales \emph{no son
+ellos mismos enteros}. Volveremos sobre la importancia filosófica de este
+hecho en \olref[ref]{sec}. En el plano puramente técnico, sin embargo,
+necesitaremos alguna manera de tratar los números naturales \emph{como}
+enteros. La idea es muy sencilla: para cada $n \in \Nat$, estipulamos que
+$n_\Int = \equivrep{n, 0}{\Intequiv}$. Debemos confirmar que esta definición
+se comporta adecuadamente; es decir, que para cualesquiera $m, n \in \Nat$,
+\begin{align*}
+	(m + n)_\Int &= m_\Int + n_\Int\\
+	(m \times n)_\Int &= m_\Int \times n_\Int\\
+	m \leq n &\liff m_\Int \leq n_\Int
+\end{align*}
+Pero todo esto es bastante directo. Por ejemplo, para mostrar que se cumple
+la segunda igualdad podemos utilizar el comportamiento de los números
+naturales y razonar así:
+%\begin{proof}
+%	Utilizando el comportamiento de los números naturales, es evidente que:
+	\begin{align*}
+%		(m + n)_\Int  = \equivrep{m + n, 0}{\Intequiv} = \equivrep{m + n, 0 + 0}{\Intequiv} = \equivrep{m, 0}{\Intequiv} + \equivrep{n, 0}{\Intequiv} = m_\Int + n_\Int\\
+		(m \times n)_\Int  &= \equivrep{m \times n, 0}{\Intequiv} \\
+		&= \equivrep{m \times n + 0 \times 0, m \times 0 + 0 \times n}{\Intequiv} \\
+		&= \equivrep{m, 0}{\Intequiv} \times \equivrep{n, 0}{\Intequiv} \\
+		&= m_\Int \times n_\Int
+	\end{align*}
+%\end{proof}
+Dejamos como ejercicio la comprobación de que se cumplen las otras dos
+condiciones.
+\begin{prob}
+	Demuestre que $(m + n)_\Int = m_\Int + n_\Int$ y $m \leq n \liff m_\Int
+  \leq n_\Int$, para cualesquiera $m, n \in \Nat$.
+\end{prob}
+\end{document}

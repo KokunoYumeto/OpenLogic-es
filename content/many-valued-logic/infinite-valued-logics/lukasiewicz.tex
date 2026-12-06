@@ -1,0 +1,116 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{inf}{luk}
+
+\olsection{Lógica de \L ukasiewicz}
+
+\begin{editorial}
+  Este es un breve esbozo de una sección sobre la lógica de \L ukasiewicz
+  de infinitos valores.
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz} La lógica de \L ukasiewicz de
+infinitos valores~$\LogLuk[\infty]$ se define mediante la matriz:
+\begin{enumerate}
+  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V_\infty$.
+  \item $1$ es el único valor designado, es decir, $V^+ = \{1\}$.
+  \item Las funciones de verdad vienen dadas por las funciones siguientes:
+  \begin{align*}
+    \tf{\lnot}[\LogLuk](x) & = 1 - x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y) & = \min(1,1-(x-y)) = \begin{cases}
+      1 & \text{si } x \le y\\
+      1-(x-y) & \text{en caso contrario.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+La lógica de \L ukasiewicz de $m$ valores se define del mismo modo, salvo
+que $V = V_m$.
+\end{defn}
+
+\begin{prop}
+  La lógica $\LogLuk[3]$ definida por
+  \olref[thr][luk]{def:lukasiewicz} es la misma que $\LogLuk[3]$ definida
+  por \olref{def:lukasiewicz}.
+\end{prop}
+
+\begin{proof}
+  Esto se observa comparando las tablas de verdad de las conectivas dadas en
+  \olref[thr][luk]{def:lukasiewicz} con las tablas de verdad determinadas
+  por las ecuaciones de \olref{def:lukasiewicz}:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $1/2$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $1/2$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center} 
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  Si $\Gamma \Entails[\LogLuk[\infty]] !B$, entonces $\Gamma
+  \Entails[\LogLuk[m]] !B$ para todo~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[mvl][inf][luk]{prop:luk-infty-m}.
+\end{prob}
+
+El recíproco también es válido cuando $\Gamma$ es finito. En efecto,
+una valuación racional que satisface $\Gamma$ y no satisface $!B$ utiliza
+solo un número finito de valores en las variables de esas fórmulas.
+Tomando un denominador común $d$, todos esos valores pertenecen a
+$V_{d+1}$; las funciones de verdad les asignan los mismos resultados en
+esa matriz finita. Por tanto, esa valuación también refuta la consecuencia
+en una de las lógicas finitas.
+
+La lógica de \L ukasiewicz de infinitos valores es la lógica difusa más
+popular. En la bibliografía sobre lógica difusa, el condicional suele
+definirse como $\lnot !A \lor !B$. El resultado sería una lógica fuerte de
+Kleene de infinitos valores.
+
+\begin{prob}
+  Muestre que $(p \lif q) \lor (q \lif p)$ es una tautología
+  de~$\LogLuk[\infty]$.
+\end{prob}
+
+\end{document}

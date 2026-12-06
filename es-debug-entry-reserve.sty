@@ -1,0 +1,39 @@
+% Five observed Spanish debug pagination boundaries. New code MIT.
+% Original command arguments, environment bodies and source files are retained.
+\ProvidesFile{es-debug-entry-reserve.sty}[2026/12/02 OLP Spanish debug entry reserve]
+\makeatletter
+\newcount\OLPEsDebugValidityProblem
+\newcommand*\OLPEsDebugReserve[2]{%
+ \typeout{OLP-ES-DEBUG-RESERVE #1 page=\thepage}%
+ \Needspace{#2\baselineskip}}
+\newcommand*\OLPEsDebugUnitTF[5]{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{#1}} and
+  test {\ifdefstring{\theolchapter}{#2}} and
+  test {\ifdefstring{\theolsection}{#3}}}{#4}{#5}}
+\AddToHook{begindocument/end}[olp-es-debug-entry-reserve]{%
+ \@ifpackageloaded{marginnote}{%
+  \NewCommandCopy\OLPEsDebugOriginalSection\olsection
+  \RenewDocumentCommand\olsection{o m}{%
+   \OLPEsDebugUnitTF{sfr}{arith}{check}
+    {\OLPEsDebugReserve{sfr:arith:check:section}{10}}{}%
+   \IfNoValueTF{#1}{\OLPEsDebugOriginalSection{#2}}{\OLPEsDebugOriginalSection[#1]{#2}}}%
+  \NewCommandCopy\OLPEsDebugOriginalChapter\olchapter
+  \RenewDocumentCommand\olchapter{o m m m}{%
+   \ifboolexpr{test {\ifstrequal{#2}{pl}} and test {\ifstrequal{#3}{com}}}
+    {\OLPEsDebugReserve{pl:com:chapter}{24}}{}%
+   \IfNoValueTF{#1}{\OLPEsDebugOriginalChapter{#2}{#3}{#4}}{\OLPEsDebugOriginalChapter[#1]{#2}{#3}{#4}}}%
+  \BeforeBeginEnvironment{prop}{%
+   \OLPEsDebugUnitTF{fol}{axd}{qpr}
+    {\OLPEsDebugReserve{fol:axd:qpr:prop}{8}}{}}%
+  \BeforeBeginEnvironment{defn}{%
+   \OLPEsDebugUnitTF{inc}{art}{pnd}
+    {\OLPEsDebugReserve{inc:art:pnd:defn}{10}}{}}%
+  \BeforeBeginEnvironment{prob}{%
+   \OLPEsDebugUnitTF{nml}{syn}{val}{%
+    \global\advance\OLPEsDebugValidityProblem by1
+    \ifnum\OLPEsDebugValidityProblem=1
+     \OLPEsDebugReserve{nml:syn:val:prob:1}{8}%
+    \fi}{}}%
+ }{}%
+}
+\makeatother

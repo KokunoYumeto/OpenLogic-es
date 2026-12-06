@@ -1,0 +1,115 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: free-variables
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{fv}
+\olsection{Variables libres}
+
+El cálculo lambda trata de funciones, y estas surgen mediante la abstracción
+lambda. Intuitivamente, $\lambd[x][M]$ es la función cuyos valores vienen
+dados por~$M$ cuando el argumento de la función se asigna a~$x$. Pero no
+todas las apariciones de~$x$ en~$M$ son pertinentes: si $M$ contiene otra
+abstracción $\lambd[x][N]$, entonces las apariciones de $x$ en~$N$ son
+pertinentes para $\lambd[x][N]$, pero no para $\lambd[x][M]$. Por tanto, una
+abstracción lambda $\lambd[x]$ dentro de $\lambd[x][M]$ \emph{liga} aquellas
+apariciones de $x$ en~$M$ que no están ya ligadas por otra abstracción
+lambda: las apariciones \emph{libres} de~$x$ en~$M$.
+
+\begin{defn}[Alcance]
+Si $\lambd[x][M]$ aparece dentro de un término~$N$, entonces la aparición
+correspondiente de~$M$ es el \emph{alcance} de~$\lambd[x]$.
+\end{defn}
+
+
+\begin{defn}[Aparición libre y ligada]
+  Una aparición de la variable $x$ en un término~$M$ es \emph{libre} si no
+  está en el alcance de una $\lambd[x]$, y es \emph{ligada} en caso
+  contrario. Una aparición de una variable~$x$ en $\lambd[x][M]$ está ligada
+  por la $\lambd[x]$ inicial si y solo si la aparición de $x$ en~$M$ es libre.
+\end{defn}
+
+\begin{ex}
+  En $\lambd[x][x y]$, tanto $x$ como $y$ están en el alcance de
+  $\lambd[x]$, por lo que $x$ está ligada por $\lambd[x]$. Como $y$ no está
+  en el alcance de ninguna $\lambd[y]$, es libre. En $\lambd[x][x x]$, ambas
+  apariciones de $x$ están ligadas por~$\lambd[x]$, pues ambas son libres en
+  $xx$. En $((\lambd[x][xx])x)$, la última aparición de~$x$ es libre, pues
+  no está en el alcance de una $\lambd[x]$. En
+  $\lambd[x][(\lambd[x][x])x]$, el alcance de la primera $\lambd[x]$ es
+  $(\lambd[x][x])x$, y el alcance de la segunda $\lambd[x]$ es la penúltima
+  aparición de~$x$. En $(\lambd[x][x])x$, la última aparición de $x$ es
+  libre y la penúltima está ligada. Por tanto, la penúltima aparición de $x$
+  en $\lambd[x][(\lambd[x][x])x]$ está ligada por la segunda $\lambd[x]$, y
+  la última aparición, por la primera $\lambd[x]$.
+\end{ex}
+
+Para un término $P$, podemos examinar todas las apariciones de variables que
+contiene y obtener un conjunto de variables libres. Este conjunto se denota
+por $\FV{P}$ y tiene la siguiente definición natural:
+
+\begin{defn}[Variables libres de un término] \ollabel{def:fv}
+  El conjunto de \emph{variables libres} de un término se define
+  inductivamente mediante:
+  \begin{enumerate}
+    \item $\FV{x} = \{x\}$ \ollabel{def:fv1} 
+    \item $\FV{\lambd[x][N]} = \FV{N} \setminus \{x\}$    \ollabel{def:fv2}
+    \item $\FV{PQ} = \FV{P} \cup \FV{Q}$ \ollabel{def:fv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  \begin{enumerate}
+  \item Identifique los alcances de $\lambd[g]$ y de las dos $\lambd[x]$ en
+    este término: $\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$.
+  \item En $\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$, ¿están
+    ligadas todas las apariciones de variables? ¿Por qué abstracciones está
+    ligada cada una?
+    \item Determine $\FV{\lambd[x][(\lambd[y][(\lambd[z][x y]) z]) y]}$
+  \end{enumerate}
+\end{prob}
+
+\begin{explain}
+Una variable libre es como una referencia al mundo exterior (el
+\emph{entorno}), y un término que contiene variables libres puede verse como
+un término especificado parcialmente, pues su comportamiento depende de cómo
+configuremos el entorno. Por ejemplo, en el término $\lambd[x][f x]$, que
+acepta un argumento~$x$ y devuelve $f$ aplicado a ese argumento, la
+variable~$f$ es libre. El valor de este término depende del entorno en el que
+se encuentra y, en particular, del valor de $f$ en dicho entorno.
+
+Si aplicamos abstracción a este término, obtenemos $\lambd[f][\lambd[x][f
+    x]]$. Este término ya no depende de la variable de entorno $f$, porque
+ahora designa una función que acepta dos argumentos y devuelve el resultado
+de aplicar el primero al segundo. Cambiar $f$ en el entorno no tendrá ningún
+efecto sobre el comportamiento de este término, pues el término solo
+utilizará aquello que se le pase como argumento, y no el valor de $f$ en el
+entorno.
+\end{explain}
+
+\begin{defn}[Término cerrado, combinador]
+  Un término sin variables libres se denomina \emph{término cerrado} o
+  \emph{combinador}.
+\end{defn}
+
+\begin{lem}\ollabel{lem:fv}
+  \begin{enumerate}
+    \item \ollabel{lem:fv-abs} Si $y \neq x$, entonces $y \in
+      \FV{\lambd[x][N]}$ si y solo si $y \in \FV{N}$.
+    \item \ollabel{lem:fv-app} $y \in \FV{PQ}$ si y solo si $y \in \FV{P}$
+      o $y \in \FV{Q}$.
+    \end{enumerate}
+\end{lem}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[lam][syn][fv]{lem:fv}.
+\end{prob}
+
+\end{document}

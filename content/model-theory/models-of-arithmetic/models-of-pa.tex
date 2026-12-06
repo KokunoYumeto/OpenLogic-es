@@ -1,0 +1,269 @@
+% Part: first-order-logic
+% Chapter: models-of-arithmetic
+% Section: models-of-pa
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{mar}{mpa}
+\section{Modelos de $\Th{PA}$}
+
+\begin{explain}
+Todo modelo no estándar de~$\Th{TA}$ lo es también de~$\Th{PA}$. Sabemos que
+existen modelos no estándar de~$\Th{TA}$ y, por tanto, de~$\Th{PA}$. También
+sabemos que tales modelos no estándar contienen «números» no estándar; es
+decir, !!{element}s del dominio que están «más allá» de todos los «números»
+estándar. Pero ¿cómo están dispuestos? ¿Cuántos hay? Hemos visto que los
+modelos de la teoría más débil~$\Th{Q}$ pueden contener un único número no
+estándar. Pero estas !!{structure}s sencillas no son modelos de $\Th{PA}$ ni
+de $\Th{TA}$.
+
+La clave para comprender la estructura de los modelos de $\Th{PA}$ o
+$\Th{TA}$ es ver qué hechos son !!{derivable}s en estas teorías. Por ejemplo,
+$\Th{PA}$ ya demuestra $\lforall[x][\eq/[x][x']]$ y
+$\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$, lo que descarta como modelos
+de~$\Th{PA}$ las estructuras sencillas (en las que estas !!{sentence}s son
+falsas).
+
+Supongamos que~$\Struct{M}$ es un modelo de~$\Th{PA}$. Entonces, si
+$\Th{PA} \Proves !A$, se tiene $\Sat{M}{!A}$. Volvamos a usar $\nszero$ para
+$\Assign{\Obj{0}}{M}$, $\nssucc$ para $\Assign{\prime}{M}$, $\nsplus$ para
+$\Assign{+}{M}$, $\nstimes$ para $\Assign{\times}{M}$ y $\nsless$ para
+$\Assign{<}{M}$. Cada !!{sentence}~$!A$ expresa entonces alguna condición
+sobre $\nszero$, $\nssucc$, $\nsplus$, $\nstimes$ y $\nsless$, y si
+$\Sat{M}{!A}$, esa condición debe cumplirse. Por ejemplo, si
+$\Sat{M}{!Q_1}$, es decir,
+$\Sat{M}{\lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]}$, entonces
+$\nssucc$ debe ser !!{injective}.
+\end{explain}
+
+\begin{prop}
+En $\Struct{M}$, $\nsless$ es un orden lineal estricto; es decir, satisface:
+\begin{enumerate}
+\item No se cumple $x \nsless x$ para ningún~$x \in \Domain{M}$.
+\item Si $x \nsless y$ e $y \nsless z$, entonces $x \nsless z$.
+\item Para cualesquiera $x \neq y$, se cumple $x \nsless y$ o $y \nsless x$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\Th{PA}$ demuestra:
+\begin{enumerate}
+\item $\lforall[x][\lnot x < x]$
+\item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:M-discrete} $\nszero$ es el menor !!{element} de~$\Domain{M}$
+en el orden $\nsless$. Para todo $x$, $x \nsless x^\nssucc$, y
+$x^\nssucc$ es el menor !!{element} respecto de $\nsless$ con esa propiedad.
+Para todo $x$ distinto de $\nszero$ existe un único $y$ tal que $y^\nssucc = x$. (Llamamos a $y$
+el «predecesor» de~$x$ en~$\Struct{M}$ y lo denotamos por~$^\nssucc x$.)
+\end{prop}
+
+\begin{proof}
+Ejercicio.  
+\end{proof}
+
+\begin{prob}
+Encuentre !!{sentence}s de~$\Lang{L_A}$ !!{derivable}s en~$\Th{PA}$ (y, por
+tanto, verdaderas en~$\Struct{N}$) que garanticen las propiedades de
+$\nszero$, $\nssucc$ y $\nsless$ de
+\olref[mod][mar][mpa]{prop:M-discrete}.
+\end{prob}
+
+\begin{prop}
+Todos los !!{element}s estándar de~$\Struct{M}$ son menores (según
+$\nsless$) que todos los !!{element}s no estándar.
+\end{prop}
+
+\begin{proof}
+Utilizaremos $n$ como abreviatura de $\Value{\num{n}}{M}$, un !!{element}
+estándar de~$\Struct{M}$. Ya $\Th{Q}$ demuestra que, para todo~$n \in \Nat$,
+$\lforall[x][(x < \num{n}' \lif (\eq[x][\num{0}] \lor
+  \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n}]))]$. No hay
+!!{element}s que sean $\nsless \nszero$. Por tanto, si $n$ es estándar y
+$x$ es no estándar, no podemos tener $x \nsless n$. Por definición, un
+elemento no estándar es aquel que no es $\Value{\num{n}}{M}$ para ningún
+~$n \in \Nat$, de modo que también $x \neq n$. Como $\nsless$ es un orden
+lineal, debemos tener $n \nsless x$.
+\end{proof}
+
+\begin{prop}
+Todo !!{element} no estándar~$x$ de~$\Domain{M}$ es un elemento del
+subconjunto
+\[
+\dots ^{\nssucc\nssucc\nssucc}x \nsless ^{\nssucc\nssucc}x \nsless
+^{\nssucc}x \nsless x \nsless x^{\nssucc} \nsless x^{\nssucc\nssucc}
+\nsless x^{\nssucc\nssucc\nssucc} \nsless \dots
+\]
+Llamamos a este subconjunto el \emph{bloque de~$x$} y lo escribimos $[x]$.
+No tiene menor ni mayor !!{element}. Puede caracterizarse como el conjunto de
+los $y \in \Domain{M}$ tales que, para algún~$n$ estándar,
+$x \nsplus n = y$ o $y \nsplus n = x$.
+\end{prop}
+
+\begin{proof}
+Es claro que tal conjunto~$[x]$ siempre existe, pues cada !!{element} no estándar~$y$ de
+$\Domain{M}$ tiene un sucesor único~$y^\nssucc$ y un predecesor único
+~$^\nssucc y$, ambos también no estándar. Para !!{element}s sucesivos $y$, $y^\nssucc$, tenemos
+$y \nsless y^\nssucc$, y $y^\nssucc$ es, respecto de $\nsless$, el menor
+!!{element} de~$\Domain{M}$ tal que $y$ es menor que él según
+$\nsless$. Como siempre $^\nssucc y \nsless y$ e $y \nsless y^\nssucc$,
+$[x]$ no tiene menor ni mayor !!{element}. Si $y \in [x]$, entonces
+$x \in [y]$, pues se tiene $y^{\nssucc\dots\nssucc} = x$ o bien
+$x^{\nssucc\dots\nssucc} = y$. Si $y^{\nssucc\dots\nssucc} = x$ (con $n$
+apariciones de $\nssucc$), entonces $y \nsplus n = x$, y recíprocamente,
+pues $\Th{PA} \Proves \lforall[x][\eq[x^{\prime\dots\prime}][(x +
+    \num{n})]]$ (si $n$ es el número de apariciones de~$\prime$).
+\end{proof}
+
+\begin{prop}
+Si $[x] \neq [y]$ y $x \nsless y$, entonces, para todo $u \in [x]$ y todo
+$v \in [y]$, se cumple $u \nsless v$.
+\end{prop}
+
+\begin{proof}
+Obsérvese que
+$\Th{PA} \Proves \lforall[x][\lforall[y][(x < y \lif (x' < y
+    \lor x' = y))]]$. Por tanto, si $u \nsless v$, también tenemos
+$u \nsplus n^\nssucc \nsless v$ para todo~$n$ si $[u] \neq [v]$.
+
+Todo $u \in [x]$ es $\nsless y$: $x \nsless y$ por hipótesis. Si
+$u \nsless x$, entonces $u \nsless y$ por transitividad. Y si
+$x \nsless u$, pero $u \in [x]$, tenemos $u = x\nsplus n^\nssucc$ para
+algún~$n$, por lo que $u \nsless y$ por el hecho recién demostrado.
+  
+Supongamos ahora que $v \in [y]$ es $\nsless y$; es decir,
+$v \nsplus m^\nssucc = y$ para algún~$m$ estándar. Esto excluye que
+$v \nsless x$, pues de lo contrario $y = v \nsplus m^\nssucc \nsless x$.
+Es claro también que $x \neq v$, pues de lo contrario
+$x \nsplus m^\nssucc = v \nsplus m^\nssucc = y$ y tendríamos
+$[x] = [y]$. Por tanto, $x \nsless v$. Pero entonces también
+$x \nsplus n^\nssucc \nsless v$ para todo~$n$. Así, si $x \nsless u$ y
+$u \in [x]$, tenemos $u \nsless v$. Si $u \nsless x$, entonces
+$u \nsless v$ por transitividad.
+
+Por último, si $y \nsless v$, entonces $u \nsless v$, pues, como hemos
+mostrado, $u \nsless y$ e $y \nsless v$.
+\end{proof}
+
+\begin{cor}
+Si $[x] \neq [y]$, entonces $[x] \cap [y] = \emptyset$.
+\end{cor}
+
+\begin{proof}
+Supongamos que $z \in [x]$ y $x \nsless y$. Entonces $z \nsless u$ para
+todo $u \in [y]$. Si $z \in [y]$, tendríamos $z \nsless z$. De modo análogo
+si $y \nsless x$.
+\end{proof}
+
+\begin{explain}
+Esto significa que los propios bloques pueden ordenarse de un modo que
+respete $\nsless$: $[x] \nsless [y]$ si y solo si $[x]\neq[y]$ y
+$x \nsless y$, o,
+equivalentemente, si $u \nsless v$ para cualesquiera $u \in [x]$ y
+$v \in [y]$. Es claro que el bloque estándar $[0]$ es el menor bloque. No se
+corta con ningún bloque no estándar, y tampoco se cortan entre sí dos
+bloques no estándar. En concreto, no se puede «alcanzar» un bloque diferente
+tomando sucesores o predecesores repetidamente.
+\end{explain}
+
+\begin{prop}
+Si $x$ e $y$ son no estándar, entonces $x \nsless x \nsplus y$ y
+$x \nsplus y \notin [x]$.
+\end{prop}
+
+\begin{proof}
+Si $y$ es no estándar, entonces $y \neq \nszero$.
+$\Th{PA} \Proves \lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$. Supongamos
+ahora que $x \nsplus y \in [x]$. Como $x \nsless x \nsplus y$, tendríamos
+$x \nsplus n^\nssucc = x \nsplus y$. Pero
+$\Th{PA} \Proves
+\lforall[x][\lforall[y][\lforall[z][(\eq[(x+y)][(x+z)] \lif y = z)]]]$
+(la ley de cancelación para la suma). Esto significaría que
+$y = n^\nssucc$ para algún~$n$ estándar, pero se supone que $y$ es no
+estándar.
+\end{proof}
+
+\begin{prop}
+No existe un menor bloque no estándar.
+\end{prop}
+
+\begin{proof}
+$\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor
+      \eq[(y+y)'][x])]]$; es decir, todo $x$ es divisible por~$2$
+  (posiblemente con resto~$1$). Si $x$ es no estándar, también lo es~$y$.
+  Por la proposición anterior, $y \nsless y \nsplus y$ y
+  $y \nsplus y \notin [y]$. Entonces también
+  $y \nsless (y \nsplus y)^\nssucc$ y
+  $(y \nsplus y)^\nssucc \notin [y]$. Pero $x = y \nsplus y$ o
+  $x = (y \nsplus y)^\nssucc$, de modo que $y \nsless x$ y
+  $y \notin [x]$.
+\end{proof}
+
+\begin{prop}
+Si $\Struct{M}$ es no estándar, no existe un bloque máximo.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre que en un modelo no estándar de~$\Th{PA}$ no existe un bloque
+máximo.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:blocks-dense}
+El orden de los bloques es denso. Es decir, si $x \nsless y$ y
+$[x] \neq [y]$, entonces existe entre ambos un bloque $[z]$ distinto de los
+dos.
+\end{prop}
+
+\begin{proof}
+Supongamos que $x \nsless y$ y $[x]\neq[y]$. Como antes, $x \nsplus y$ es divisible por dos
+(posiblemente con resto): existe un $z \in \Domain{M}$ tal que
+$x \nsplus y = z \nsplus z$ o $x \nsplus y = (z \nsplus z)^\nssucc$. El
+elemento $z$ es el «promedio» de $x$ e~$y$, redondeado hacia abajo
+si hay resto, y se cumplen $x \nsless z$ y
+$z \nsless y$.
+\end{proof}
+
+\begin{prob}
+Escriba una demostración detallada de
+\olref[mod][mar][mpa]{prop:blocks-dense}. ¿Qué !!{sentence} debe !!{derive}
+$\Th{PA}$ para garantizar la existencia de~$z$? ¿Por qué se cumplen
+$x \nsless z$ y $z \nsless y$, y por qué $[x] \neq [z]$ y
+$[z] \neq [y]$?
+\end{prob}
+
+\begin{explain}
+Si $\Struct{M}$ es no estándar, sus bloques no estándar forman un orden
+lineal denso sin extremos. Si, además, $\Struct{M}$ es !!{enumerable},
+este orden es !!{denumerable} y, por tanto, es isomorfo al de los racionales.
+En efecto, cualesquiera dos órdenes !!{denumerable}s de este tipo son isomorfos. Se sigue
+que, para cualesquiera dos modelos no estándar !!{enumerable}s
+$\Struct{M}_1$ y $\Struct{M_2}$ de la aritmética verdadera, sus reductos al
+lenguaje que solo contiene $<$ y $=$ son isomorfos. En efecto, puede
+definirse un isomorfismo $h$ del modo siguiente: las partes estándar de
+$\Struct{M_1}$ y $\Struct{M_2}$ son isomorfas al modelo estándar
+$\Struct{N}$ y, por tanto, entre sí. Los bloques que componen la parte no
+estándar están a su vez ordenados como los racionales y son, por tanto,
+isomorfos; un isomorfismo de los bloques puede extenderse a un isomorfismo
+\emph{dentro} de los bloques haciendo corresponder elementos arbitrarios de
+cada uno y definiendo la imagen del sucesor de $x$ en $\Struct{M_1}$
+como el sucesor de la imagen de $x$ en $\Struct{M_2}$, y análogamente
+para los predecesores. Obsérvese que de esto
+\emph{no} se sigue que $\mathfrak{M}_1$ y $\mathfrak{M}_2$ sean isomorfos en
+el lenguaje completo de la aritmética (en efecto, el isomorfismo siempre es
+relativo a !!a{language}), pues hay maneras no isomorfas de definir la suma
+y la multiplicación sobre $\Domain{M_1}$ y $\Domain{M_2}$. (Esto también se sigue
+de un célebre teorema de Vaught según el cual el número de modelos numerables
+de una teoría completa, salvo isomorfismo, no puede ser~2.)
+\end{explain}
+\end{document}

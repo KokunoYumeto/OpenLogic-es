@@ -1,0 +1,32 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: S5-fmp
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{fil}{fmp}
+
+\olsection{\Log{K} y \Log{S5} tienen la propiedad del modelo finito}
+
+\begin{defn} Se dice que un sistema $\Sigma$ de lógica modal tiene la \emph{propiedad del modelo finito} si, siempre que !!a{formula}~$!A$ es verdadera en un mundo de un modelo de $\Sigma$, $!A$ es verdadera en un mundo de un modelo \emph{finito} de~$\Sigma$. \end{defn}
+
+\begin{prop}\ollabel{prop:K-fmp} \Log{K} tiene la propiedad del modelo finito. \end{prop}
+
+\begin{proof} \Log{K} es el conjunto de las !!{formula}s válidas, es decir, cualquier modelo es un modelo de~\Log{K}.  Por \olref[fil]{thm:filtrations}, si $\mSat{M}{!A}[w]$, entonces $\mSat{M^*}{!A}[{[w]}]$ para cualquier filtración de~$\mModel{M}$ respecto del conjunto $\Gamma$ de !!{subformula}s de~$!A$. Toda !!{formula} tiene solo un número finito de !!{subformula}s, por lo que $\Gamma$ es finito. Por \olref[fin]{prop:filt-are-finite}, $\card{W^*} \le 2^n$, donde $n$ es el número de !!{formula}s de~$\Gamma$. Y, dado que \Log{K} no impone ninguna restricción sobre los modelos, $\mModel{M^*}$ es un modelo de \Log{K}. \end{proof}
+
+Para demostrar mediante filtraciones que una lógica~\Log{L} tiene la propiedad del modelo finito, es esencial que la filtración de un modelo de \Log{L} sea a su vez un modelo de \Log{L}. A menudo esto requiere bastante trabajo, y no cualquier filtración produce un modelo de \Log{L}. Sin embargo, la propiedad sí se conserva en los modelos universales.
+
+\begin{prop}\ollabel{prop:univ-fin} Sea $\mClass{U}$ la clase de los modelos universales (ver \olref[frd][es5]{prop:S5=univ}) y $\mClass{U}_\mathrm{Fin}$ la clase de todos los modelos universales finitos. Entonces cualquier !!{formula}~$!A$ es válida en $\mClass{U}$ si y solo si es válida en $\mClass{U}_\mathrm{Fin}$. \end{prop}
+
+\begin{proof} Los modelos universales finitos son modelos universales, por lo que la dirección de izquierda a derecha es trivial. Para la dirección de derecha a izquierda, supongamos que~$!A$ es falsa en algún mundo $w$ de un modelo universal $\mModel{M}$. Sea $\Gamma$ el conjunto formado por $!A$ y todas sus subfórmulas; claramente $\Gamma$ es finito. Tomemos una filtración $\mModel{M^*}$ de $\mModel{M}$ respecto de $\Gamma$; entonces $\mModel{M^*}$ es finito por \olref[fin]{prop:filt-are-finite}, y por \olref[fil]{thm:filtrations}, $!A$ es falsa en $[w]$ en $\mModel{M^*}$. Solo queda observar que $\mModel{M^*}$ también es universal: dados $u$ y $v$, por hipótesis $Ruv$ y, por \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R}, también $R^*[u][v]$. \end{proof}
+
+\begin{cor}\ollabel{cor:S5fmp} \Log{S5} tiene la propiedad del modelo finito. \end{cor}
+
+\begin{proof} Por \olref[frd][es5]{prop:S5=univ}, si $!A$ es verdadera en un mundo de algún modelo reflexivo y euclidiano, entonces es verdadera en un mundo de un modelo universal. Por \olref{prop:univ-fin}, es verdadera en un mundo de un modelo universal finito (a saber, la filtración del modelo respecto del conjunto de !!{subformula}s de~$!A$). Todo modelo universal es también reflexivo y euclidiano; por tanto, $!A$ es verdadera en un mundo de un modelo reflexivo y euclidiano finito. \end{proof}
+
+\begin{prob} Demuestre que cualquier filtración de un modelo serial o reflexivo también es serial o reflexivo (respectivamente). \end{prob}
+
+\begin{prob} Encuentre una filtración no simétrica (no transitiva, no euclidiana) de un modelo simétrico (transitivo, euclidiano). \end{prob}
+
+\end{document}

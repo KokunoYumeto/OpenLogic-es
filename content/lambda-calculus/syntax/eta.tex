@@ -1,0 +1,87 @@
+% Parte: lambda-calculus
+% Capítulo: syntax
+% Sección: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{eta}
+\olsection{Conversión-$\eta$}
+
+Hay otra relación sobre los términos-$\lambda$. En \olref[fv]{sec} usamos el
+ejemplo $\lambd[x][(fx)]$, que acepta un argumento y le aplica $f$. En otras
+palabras, es la misma función que~$f$: $\lambd[x][(fx)]N$ y $fN$ se reducen
+ambos a~$fN$. Usamos la reducción-$\eta$ (y la extensión-$\eta$) para
+formalizar esta idea.
+
+\begin{defn}[Contracción-$\eta$, $\eredone$]
+  \ollabel{defn:beredone}
+  La \emph{contracción-$\eta$} ($\eredone$) es la menor relación compatible
+  sobre términos que satisface la siguiente condición:
+  \[
+    \lambd[x][M x] \eredone M \text{ siempre que } x \notin FV(M)
+  \]
+\end{defn}
+
+\begin{defn}[Reducción-$\beta\eta$, $\bered$] \ollabel{defn:bered}
+  La \emph{reducción-$\beta\eta$} ($\bered$) es la menor relación reflexiva
+  y transitiva sobre términos que contiene $\bredone$ y $\eredone$; es decir,
+  las reglas de reflexividad y transitividad, más las dos reglas siguientes:
+  \begin{enumerate}
+  \item Si $M \bredone N$, entonces $M \bered N$. \ollabel{defn:bered3}
+  \item Si $M \eredone N$, entonces $M \bered N$. \ollabel{defn:bered4}
+  \end{enumerate}
+    
+\end{defn}
+
+\begin{defn}
+  Ampliamos la relación de equivalencia $\equal$ con la regla de
+  conversión-$\eta$:
+  \[
+  \lambd[x][f x] \equal f
+  \]
+  y denotamos la relación ampliada por $\equal[\eta]$.
+\end{defn}
+
+La equivalencia-$\eta$ es importante porque está relacionada con la
+extensionalidad de los términos lambda:
+
+\begin{defn}[Extensionalidad]
+  Ampliamos la relación de equivalencia $\equal$ con la regla (\ext):
+  \begin{center}
+  Si $Mx \equal Nx$, entonces $M \equal N$, siempre que $x \notin FV(MN)$.
+  \end{center}
+  y denotamos la relación ampliada por $\equal[\ext]$.
+\end{defn}
+
+En términos generales, la regla afirma que dos términos, considerados como
+funciones, deben considerarse iguales si se comportan de la misma manera para
+un mismo argumento.
+
+Ahora demostraremos que la regla $\eta$ proporciona exactamente la
+extensionalidad, y nada más.
+
+\begin{thm}
+  $M \equal[\ext] N$ si y solo si $M \equal[\eta] N$.
+\end{thm}
+
+\begin{proof}
+  Primero demostramos que $\equal[\eta]$ es cerrada bajo la regla de
+  extensionalidad. Es decir, la regla $ext$ no añade nada a $\equal[\eta]$.
+  Tenemos entonces que $\equal[\eta]$ contiene $\equal[\ext]$ y, si
+  $M \equal[\ext] N$, entonces $M \equal[\eta] N$.
+
+  Para demostrar que $\equal[\eta]$ es cerrada bajo \ext, obsérvese que para
+  cualquier $M \equal N$ derivado mediante la regla \ext{}, tenemos como
+  premisa $Mx \equal[\eta] Nx$. Entonces tenemos $\lambd[x][Mx]
+  \equal[\eta] \lambd[x][Nx]$ por una regla de $\equal$; al aplicar $\eta$ a
+  ambos lados obtenemos $M \equal[\eta] N$.
+
+  De manera análoga, demostramos que la regla $\eta$ está contenida en
+  $\equal[ext]$. Para cualesquiera $\lambd[x][Mx]$ y $M$ con $x \notin
+  FV(M)$, tenemos $(\lambd[x][Mx])x \equal[\ext] Mx$, lo que nos da
+  $\lambd[x][Mx] \equal[\ext] M$ por la regla \ext{}.
+\end{proof}
+
+\end{document}

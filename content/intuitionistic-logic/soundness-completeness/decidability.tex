@@ -1,0 +1,47 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{dec}
+
+\olsection{Decidibilidad}
+Obsérvese que, para cada $\Gamma \Proves/ !A$, la demostración del teorema de
+completitud nos da un modelo con un número infinito de mundos que atestigua
+que $\Gamma \Entails/ !A$. El siguiente resultado muestra que, para demostrar
+$\Entails !A$, basta demostrar que $\mSat{M}{!A}$ para todos los modelos
+finitos (es decir, los modelos con un conjunto finito de mundos).
+
+\begin{thm}\ollabel{thm:decidability}
+  Si $\Entails/ !A$, entonces existe un modelo finito $\mModel{M'}$ tal que $\mSat/{M'}{!A}$.
+\end{thm}
+
+\begin{proof}
+  Supongamos que $\mModel{M}=\tuple{W, R, V}$ es tal que
+  $\mSat/{M}{!A}$ y que $\Sigma$ es el conjunto de !!{subformula}s
+  de~$!A$. Definamos $\mModel{M'}=\tuple{W', R', V'}$ tomando
+  $W' = \Setabs{[w]}{w \in W}$, donde
+  $[w] = \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}$; sea $R'$ la relación de inclusión,
+  y sea $V'(p)=\Setabs{[w]}{p \in [w]}$. Debe quedar claro que $W'$ es un
+  conjunto finito y que $\mModel{M'}$ es !!a{relational model}.
+
+  Se puede demostrar, por inducción sobre~$!B$, que 
+  \[
+    \mSat{M}{!B}[w] \text{ si y solo si } \mSat{M'}{!B}[{[w]}]
+  \]
+  para toda $!B \in \Sigma$. Esto se deja como ejercicio para el lector.
+\end{proof}
+
+\begin{prob}
+Complete la demostración de \olref[int][sc][dec]{thm:decidability} mostrando
+que $\mSat{M}{!B}[w]$ si y solo si $\mSat{M'}{!B}[{[w]}]$ para toda $!B \in \Sigma$. 
+\end{prob}
+
+De \olref{thm:decidability} se sigue que existe un algoritmo para decidir
+si~$\Entails !A$.
+
+
+\end{document}

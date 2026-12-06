@@ -1,0 +1,113 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-symbols
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{cod}
+\olsection{Codificación de símbolos}
+
+El lenguaje básico~$\Lang L$ de la lógica de primer orden utiliza los símbolos
+\[
+\lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
+\quad \lexists \quad \eq \quad ( \quad ) \quad ,
+\]
+junto con conjuntos numerables de variables y !!{constant}s, y conjuntos
+numerables de !!{function}s y !!{predicate}s de aridad arbitraria. Podemos
+asignar \emph{códigos} a cada uno de estos símbolos de modo que a cada símbolo
+se le asigne un único número como código y que a dos símbolos distintos no se
+les asigne el mismo número. Sabemos que esto es posible porque el conjunto de
+todos los símbolos es numerable y, por tanto, existe !!a{bijection} entre
+él y el conjunto de los números naturales. Pero queremos asegurarnos de poder
+recuperar el símbolo (así como cierta información sobre él, por ejemplo, la
+aridad de !!a{function}) a partir de su código de manera computable. Hay, por
+supuesto, muchas maneras posibles de hacerlo. La siguiente es una de ellas, que
+utiliza funciones recursivas primitivas. (Recuérdese que $\tuple{n_0, \dots,
+n_k}$ es el número que codifica la secuencia de números $n_0$, \dots, $n_k$).
+
+\begin{defn}
+Si $s$ es un símbolo de~$\Lang L$, definimos el \emph{código de
+símbolo}~$\scode s$ como sigue:
+\begin{enumerate}
+\item Si $s$ está entre los símbolos lógicos, $\scode s$ viene dado por la
+  tabla siguiente:
+\[
+\begin{array}{cccccccccc}
+  \lfalse & \lnot & \lor & \land & \lif & \lforall \\
+\tuple{0, 0} & \tuple{0, 1} & \tuple{0, 2} & \tuple{0, 3} &
+\tuple{0, 4} & \tuple{0, 5} \\
+\lexists & \eq & ( & ) & ,\\
+\tuple{0, 6} & \tuple{0, 7} &
+\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
+\end{array}
+\]
+\iftag{prvTrue}{Si $\ltrue$ es un símbolo primitivo, su código es
+$\tuple{0, 11}$. }{}\iftag{prvIff}{Si $\liff$ es un símbolo primitivo, su
+código es $\tuple{0, 12}$.}{}
+\item Si $s$ es la $i$-ésima variable $\Obj v_i$, entonces $\scode s = \tuple{1, i}$.
+\item Si $s$ es el $i$-ésimo !!{constant}~$\Obj c_i$, entonces
+  $\scode s = \tuple{2, i}$.
+\item Si $s$ es el $i$-ésimo !!{function} de $n$ lugares~$\Obj f_i^n$, entonces
+  $\scode s = \tuple{3, n, i}$.
+\item Si $s$ es el $i$-ésimo !!{predicate} de $n$ lugares~$\Obj P_i^n$, entonces
+  $\scode s = \tuple{4, n, i}$.
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+Las relaciones siguientes son recursivas primitivas:
+\begin{enumerate}
+\item $\fn{Fn}(x, n)$ si y solo si $x$ es el código de $\Obj f^n_i$ para
+  algún~$i$, es decir, $x$ es el código de un !!{function} de $n$ lugares.
+\item $\fn{Pred}(x, n)$ si y solo si $x$ es el código de $\Obj P^n_i$ para
+  algún~$i$, o $x$ es el código de $\eq$ y $n = 2$, es decir, $x$ es el
+  código de un !!{predicate} de $n$ lugares.
+\end{enumerate}
+\end{prop}
+
+\begin{defn}
+Si $s_0, \dots, s_{n-1}$ es una secuencia de símbolos, su \emph{número de
+  G\"odel} es $\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$.
+\end{defn}
+
+\begin{explain}
+Obsérvese que los \emph{códigos} y los \emph{números de G\"odel} son cosas
+distintas. Por ejemplo, la variable~$\Obj v_5$ tiene un código~$\scode{\Obj
+  v_5} = \tuple{1, 5} = 2^2\cdot 3^6$. Pero la variable~$\Obj v_5$,
+considerada como término, es también una secuencia de símbolos (de
+longitud~$1$). El \emph{número de G\"odel}~$\Gn{\Obj v_5}$ del
+\emph{término}~$\Obj v_5$ es $\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj
+    v_5} + 1} = 2^{2^2\cdot 3^6 + 1}$.
+\end{explain}
+
+\begin{ex}
+Recuérdese que, si $k_0$, \dots, $k_{n-1}$ es una secuencia de números,
+entonces el código de la secuencia $\tuple{k_0, \dots, k_{n-1}}$ en la
+codificación por potencias de primos es
+\[
+2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1},
+\]
+donde $p_i$ es el $i$-ésimo primo (comenzando por $p_0 = 2$). Así, por
+ejemplo, la fórmula $\eq[\Obj v_0][\Obj 0]$, o, más explícitamente,
+${\eq}(\Obj v_0,\Obj c_0)$, tiene el número de G\"odel
+\[
+\tuple{\scode{\eq},\scode{(},\scode{\Obj v_0},\scode{,}, \scode{\Obj
+    c_0},\scode{)}}.
+\]
+Aquí, $\scode{\eq}$ es $\tuple{0,7} = 2^{0+1}\cdot
+3^{7+1}$, $\scode{\Obj v_0}$ es $\tuple{1,0} = 2^{1+1}\cdot3^{0+1}$,
+etc. Por tanto, $\Gn{=(\Obj v_0,\Obj c_0)}$ es
+\begin{multline*}
+2^{\scode{=} + 1}\cdot 3^{\scode{(}+1}\cdot 5^{\scode{\Obj v_0}+1}
+\cdot 7^{\scode{,} + 1} \cdot 11^{\scode{\Obj c_0}+1} \cdot
+13^{\scode{)}+1} = \\
+2^{2^1\cdot 3^8 + 1}\cdot 3^{2^1\cdot 3^9+1}\cdot 5^{2^2\cdot 3^1+1}
+\cdot 7^{2^1\cdot 3^{11} + 1} \cdot 11^{2^3\cdot3^1+1} \cdot
+13^{2^1\cdot3^{10}+1} = \\
+2^{13\,123}\cdot 3^{39\,367}\cdot 5^{13}\cdot 7^{354\,295}\cdot11^{25}\cdot13^{118\,099}.
+\end{multline*}
+\end{ex}
+
+\end{document}

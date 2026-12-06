@@ -1,0 +1,58 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{met}{lst}
+
+\olsection{El teorema de L\"owenheim--Skolem falla para la lógica de segundo orden}
+
+\begin{explain}
+El teorema (descendente) de L\"owenheim--Skolem afirma que todo conjunto de
+!!{sentence}s de un lenguaje !!{enumerable} que tiene un modelo infinito
+tiene un modelo !!{enumerable}.
+También es una consecuencia del teorema de completitud: la demostración de
+la completitud genera un modelo para cualquier conjunto consistente de
+!!{sentence}s, y ese modelo es !!{enumerable}. Existe asimismo un teorema
+ascendente de L\"owenheim--Skolem, que garantiza que, si un conjunto de
+!!{sentence}s tiene un modelo !!{denumerable}, entonces también tiene
+un modelo !!{nonenumerable}. Ambos teoremas fallan en la lógica de segundo
+orden.
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-no-ls} El teorema de L\"owenheim--Skolem falla para la
+lógica de segundo orden: hay !!{sentence}s con modelos infinitos pero sin
+modelos !!{enumerable}s.
+\end{thm}
+
+\begin{proof}
+Recordemos que
+\[
+\fn{Count} \ident \lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+es verdadera en !!a{structure}~$\Struct{M}$ si y solo si $\Domain{M}$ es
+!!{enumerable}, por lo que $\lnot\fn{Count}$ es verdadera en~$\Struct{M}$
+si y solo si $\Domain{M}$ es !!{nonenumerable}. Hay !!{structure}s de ese
+tipo---tómese cualquier conjunto !!{nonenumerable} como !!{domain}, por
+ejemplo, $\Pow{\Nat}$ o~$\Real$. Por tanto, $\lnot \fn{Count}$ tiene modelos
+infinitos pero no modelos !!{enumerable}s.
+\end{proof}
+
+\begin{thm}
+Hay !!{sentence}s con modelos !!{denumerable}s pero sin modelos
+!!{nonenumerable}s.
+\end{thm}
+
+\begin{proof}
+$\fn{Count} \land \fn{Inf}$ es verdadera en $\Nat$, pero no en ninguna
+  !!{structure}~$\Struct{M}$ con $\Domain{M}$ !!{nonenumerable}.
+\end{proof}
+
+
+\end{document}

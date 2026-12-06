@@ -1,0 +1,212 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: checking-details
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+	
+\olfileid[es]{sfr}{arith}{check}
+\olsection{Anillos y cuerpos ordenados}
+
+A lo largo de este capítulo afirmamos que ciertas definiciones se comportan
+«como deben». En este apéndice técnico explicaremos qué queremos decir y
+mostraremos (al menos esquemáticamente) que las definiciones se comportan
+«correctamente».
+
+En \olref[int]{sec} definimos la suma y la multiplicación sobre $\Int$.
+Queremos mostrar que, tal como están definidas, dotan a $\Int$ de la
+estructura que «deseamos» que tenga. En particular, la estructura en cuestión
+es la de un anillo conmutativo.
+
+\begin{defn}
+	Un \emph{anillo conmutativo} es un conjunto $S$, dotado de elementos
+  específicos $0$ y $1$ y de operaciones $+$ y $\times$, que satisface estas
+  ocho fórmulas:
+	\begin{align*}
+		\emph{Asociatividad}&&a + (b+ c) & = (a + b) + c \\
+		&& (a \times b) \times c & = a \times (b\times c)\\
+		\emph{Conmutatividad}&&a + b &= b+ a  \\
+		&&  a \times b&= b\times a\\
+		\emph{Elementos neutros}&&a + 0 &= a \\
+		&& a \times 1 &= a\\
+		\emph{Inverso aditivo}&&(\exists b\in S)0&=a + b\\
+		\emph{Distributividad}&&a \times (b+ c ) &= (a \times b) + (a \times c)
+	\end{align*}
+  De manera implícita, todas ellas están ligadas por cuantificadores
+  universales restringidos a $S$. Obsérvese que los elementos $0$ y~$1$ no
+  tienen por qué ser aquí los números naturales del mismo nombre.
+\end{defn}
+
+Así pues, para comprobar que los enteros forman un anillo conmutativo solo
+debemos comprobar que se cumplen estas ocho condiciones. Ninguna de ellas es
+{difícil} de establecer, aunque la tarea resulta algo laboriosa. Por ejemplo,
+esta es una demostración de la \emph{asociatividad} en el caso de la suma:
+
+\begin{proof}
+Fijemos $i, j, k \in \Int$. Entonces existen $a_1, b_1, a_2, b_2, a_3, b_3
+\in \Nat$ tales que $i = \equivrep{a_1, b_1}{}$, $j =
+\equivrep{a_2,b_2}{}$ y $k = \equivrep{a_3, b_3}{}$. (Para facilitar la
+lectura, escribimos «$\equivrep{x, y}{}$» en lugar de
+«$\equivrep{x, y}{\Intequiv}$»; lo haremos a lo largo de toda esta sección.)
+Ahora:
+\begin{align*}
+	i + (j + k) &= \equivrep{a_1, b_1}{}+(\equivrep{a_2, b_2}{} + \equivrep{a_3, b_3}{}) \\
+	&= \equivrep{a_1,  b_1}{} + \equivrep{a_2+a_3, b_2+b_3}{}\\
+	&= \equivrep{a_1 + (a_2 + a_3), b_1 + (b_2 + b_3)}{}\\
+	&= \equivrep{(a_1 + a_2) + a_3, (b_1 + b_2) + b_3}{}\\
+	&= \equivrep{a_1 + a_2, b_1 + b_2}{} + \equivrep{a_3, b_3}{}\\
+	&= (\equivrep{a_1, b_1}{} + \equivrep{a_2, b_2}{}) + \equivrep{a_3, b_3}{}\\
+	&= (i+j) + k
+\end{align*}
+utilizando libremente el comportamiento de la suma sobre $\Nat$.
+\end{proof}
+
+De manera análoga, esta es una demostración de la existencia del
+\emph{inverso aditivo}:
+
+\begin{proof}
+Fijemos $i \in \Int$, de modo que $i = \equivrep{a,b}{}$ para ciertos $a,b
+\in \Nat$. Sea $j = \equivrep{b,a}{} \in \Int$. Utilizando el comportamiento
+de los naturales, $(a+b) + 0 = 0 + (a+b)$, por lo que $\tuple{a+b, b+a}
+\sim_\Int \tuple{0,0}$ por definición, y en consecuencia
+$\equivrep{a+b, b+a}{} = \equivrep{0, 0}{} = 0_\Int$. Por tanto, $i + j =
+\equivrep{a,b}{}+\equivrep{b,a}{}=\equivrep{a+b, b+a}{}= \equivrep{0,
+0}{} = 0_\Int$.
+\end{proof}
+
+Y esta es una demostración de la \emph{distributividad}:
+
+\begin{proof}
+Como antes, fijemos $i = \equivrep{a_1, b_1}{}$, $j =
+\equivrep{a_2,b_2}{}$ y $k = \equivrep{a_3, b_3}{}$. Ahora:
+\begin{align*}
+	i \times (j + k)
+	&= \equivrep{a_1, b_1}{} \times (\equivrep{a_2,b_2}{} + \equivrep{a_3, b_3}{})\\
+	&= \equivrep{a_1, b_1}{} \times \equivrep{a_2 + a_3,b_2+b_3}{}\\
+	&= \equivrep{a_1  (a_2 + a_3) + b_1  (b_2+b_3), a_1  (b_2 + b_3) + b_1 (a_2 + a_3)}{}\\
+	&= \equivrep{a_1 a_2 + a_1a_3 + b_1 b_2+b_1b_3, a_1 b_2 + a_1b_3 + a_2b_1 + a_3b_1}{}\\		
+%		&= \equivrep{a_1 a_2 + b_1b_2 + a_1a_3 + b_1 b_2+b_1b_3, a_1 b_2 + a_1b_3 + a_2b_1 + a_3b_1}{}\\		
+	&= \equivrep{a_1a_2 + b_1b_2, a_1b_2 + a_2b_1}{} + \equivrep{a_1a_3 + b_1b_3, a_1b_3 + a_3b_1}{}\\
+	&= (\equivrep{a_1, b_1}{} \times \equivrep{a_2,b_2}{}) + (\equivrep{a_1, b_1}{} \times  \equivrep{a_3, b_3}{})\\
+	&= (i \times j) + (i \times k)
+\end{align*}
+\end{proof}
+
+Dejamos como ejercicio la demostración de las cinco condiciones restantes.
+Una vez hecho esto, habremos mostrado que $\Int$ constituye un anillo
+conmutativo; es decir, que la suma y la multiplicación, tal como están
+definidas, se comportan como deben.
+
+\begin{prob}
+Demuestre que $\Int$ es un anillo conmutativo.
+\end{prob}
+
+Pero nuestra tarea no ha terminado. Además de definir la suma y la
+multiplicación sobre $\Int$, definimos una relación de orden, $\leq$, y
+debemos comprobar que se comporta como debe. En mayor detalle, debemos
+mostrar que $\Int$ constituye un anillo \emph{ordenado}.\footnote{Recuérdese
+	por \olref[sfr][rel][ord]{def:linearorder} que un orden total es una
+	relación reflexiva, transitiva, antisimétrica y conexa. En el contexto de
+	las relaciones de orden, la conexidad se denomina a veces
+	\emph{tricotomía}, pues para cualesquiera $a$ y $b$ tenemos $a < b \lor
+	a = b \lor a > b$.}
+
+\begin{defn}
+Un \emph{anillo ordenado} es un anillo conmutativo dotado además de una
+relación de orden total, $\leq$, tal que:
+\begin{align*}
+	a \leq b &\lif a + c \leq b + c\\
+	(a \leq b \land 0 \leq c) &\lif a \times c \leq b \times c
+\end{align*}
+\end{defn}
+
+\begin{prob}
+Demuestre que $\Int$ es un anillo ordenado.
+\end{prob}
+
+Como antes, demostrar que~$\Int$, tal como está construido, es un anillo
+ordenado resulta laborioso pero rutinario. Dejamos esta tarea a quien lee.
+
+Esto resuelve el caso de los enteros. Pero ahora debemos demostrar resultados
+muy semejantes acerca de los racionales. En particular, debemos mostrar que
+los racionales forman un \emph{cuerpo} ordenado bajo nuestras definiciones de
+$+$, $\times$ y $\leq$:
+\begin{defn}\ollabel{orderedfield}
+Un \emph{cuerpo ordenado} es un anillo ordenado en el que $0 \neq 1$ y que
+además satisface:
+\begin{align*}
+	\emph{Inverso multiplicativo}& & (\forall a \in S \setminus \{0\})(\exists b \in S) a\times b& = 1
+\end{align*}
+\end{defn}
+
+Una vez demostrado que $\Int$ constituye un anillo ordenado, es fácil,
+aunque laborioso, mostrar que $\Rat$ constituye un cuerpo ordenado.
+
+\begin{prob}
+Demuestre que $\Rat$ es un cuerpo ordenado.
+\end{prob}
+
+Una vez tratados los enteros y los racionales, solo quedan los reales. En
+particular, debemos mostrar que $\Real$ constituye un cuerpo ordenado
+\emph{completo}; es decir, un cuerpo ordenado que posee la propiedad de
+completitud. \olref[cuts]{realcompleteness} estableció que $\Real$ posee la
+propiedad de completitud. Sin embargo, queda la tediosa tarea de comprobar
+que $\Real$ es un cuerpo ordenado.
+
+Antes de lanzarnos a \emph{ese} laborioso ejercicio, debemos comprobar
+algunas cuestiones más «inmediatas». Por ejemplo, necesitamos garantizar que
+$\alpha + \beta$, tal como está definida, es efectivamente una
+\emph{cortadura} para cualesquiera cortaduras $\alpha$ y $\beta$. He aquí una
+demostración de este hecho:
+
+\begin{proof}	
+Como $\alpha$ y $\beta$ son cortaduras, $\alpha + \beta = \Setabs{p + q}{p
+\in \alpha \land q \in \beta}$ es un subconjunto propio y no vacío de
+$\Rat$. Supongamos ahora que $x < p + q$ para ciertos $p \in \alpha$ y $q
+\in \beta$. Entonces $x - p < q$, por lo que $x - p \in \beta$, y $x = p +
+(x - p) \in \alpha + \beta$. Así, $\alpha + \beta$ es un segmento inicial
+de $\Rat$. Por último, para cualquier $p + q \in \alpha + \beta$, como
+$\alpha$ y $\beta$ son cortaduras, existen $p_1 \in \alpha$ y $q_1 \in
+\beta$ tales que $p < p_1$ y $q < q_1$; por tanto, $p + q < p_1 + q_1 \in
+\alpha + \beta$, de modo que $\alpha + \beta$ carece de máximo.
+\end{proof}
+
+Esfuerzos semejantes permitirán comprobar que $\alpha - \beta$, $\alpha
+\times \beta$ y $\alpha \div \beta$ son cortaduras (en el último caso,
+dejando de lado el caso en que $\beta$ sea la cortadura cero). De nuevo,
+dejamos esta tarea a quien lee.
+
+\begin{prob}
+Demuestre que $\Real$ es un cuerpo ordenado.
+\end{prob}
+
+Queda, sin embargo, un pequeño cabo suelto. En \olref[cuts]{sec} sugerimos
+que podemos tomar $\sqrt{2} = \Setabs{p \in \Rat}{p < 0 \text{ o }p^2 <
+2}$. Pero debemos demostrar que este conjunto es una \emph{cortadura}. He
+aquí una demostración:
+
+\begin{proof}
+Es evidente que se trata de un segmento inicial propio y no vacío de los
+racionales; por tanto, basta mostrar que no tiene máximo. En particular,
+basta mostrar que, si $p$ es un racional positivo con $p^2 < 2$ y $q =
+\frac{2p+2}{p+2}$, entonces se cumplen tanto $p < q$ como $q^2 < 2$. Para ver
+que $p < q$, obsérvese simplemente:
+\begin{align*}
+	p^2 &< 2\\
+	p^2 + 2p &< 2 + 2p\\
+	p(p + 2) &< 2 + 2p\\
+	p &< \tfrac{2+2p}{p+2} = q
+\end{align*}
+Para ver que $q^2 < 2$, obsérvese simplemente:
+\begin{align*}
+	p^2 &< 2\\
+	2p^2 + 4p + 2 &< p^2 + 4p+ 4\\
+	4p^2 + 8p + 4 &< 2(p^2 + 4p + 4)\\
+	(2p+2)^2 & <2(p+2)^2\\
+	\tfrac{(2p+2)^2}{(p+2)^2} &< 2\\
+	q^2 &< 2
+\end{align*}
+\end{proof}
+\end{document}

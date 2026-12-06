@@ -1,0 +1,44 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: partial-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{par}
+\olsection{Las funciones recursivas parciales son \usetoken{p}{lambda definable}}
+
+Las funciones recursivas parciales son las que se obtienen a partir de las
+funciones básicas mediante composición, recursión primitiva y minimización
+no acotada. Se diferencian de las funciones recursivas generales en que no
+se exige que las funciones usadas en la búsqueda no acotada sean regulares.
+Al no exigir regularidad, las funciones definidas por minimización pueden no
+estar definidas en algunos casos.
+
+A primera vista, podría parecer que los mismos métodos empleados para
+mostrar que todas las funciones recursivas generales (totales) son
+!!{lambda definable}s también sirven para demostrar que todas las funciones
+recursivas parciales son !!{lambda definable}s. Por ejemplo, la composición
+de $f$ con $g$ está $\lambd$-definida por $\lambd[x][F (G x)]$ si $f$ y
+$g$ están $\lambd$-definidas respectivamente por los términos $F$ y~$G$.
+Sin embargo, esto resulta problemático cuando las funciones son parciales. Si
+$g(x)$ no está definida, entonces $G x$ no tiene forma normal. En la mayoría
+de los casos esto significa que $F (G x)$ tampoco tiene forma normal, que es
+lo que queremos. Pero considérese el caso en que $F$ es
+$\lambd[x][\num{0}]$: entonces $F (G x)$ sí tiene una forma normal
+($\num{0}$).
+
+Este problema no es insuperable: hay maneras de !!{lambda define} todas las
+funciones recursivas parciales de modo que los valores no definidos estén
+representados por términos sin forma normal. Sin embargo, estas maneras son
+algo más complicadas y menos intuitivas que el enfoque que hemos adoptado
+para las funciones recursivas generales. Enunciamos aquí el teorema sin
+demostración:
+
+\begin{thm}
+  Todas las funciones recursivas parciales son !!{lambda definable}s.
+\end{thm}
+
+\end{document}
+

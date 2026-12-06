@@ -1,0 +1,54 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{sub}
+\olsection{Sustitución}
+
+Recuérdese que la sustitución es la operación de reemplazar todas las
+apariciones libres de !!a{variable}~$u$ en !!a{formula}~$!A$ por un término~$t$,
+que se escribe $\Subst{!A}{t}{u}$. Esta operación, cuando se realiza sobre números de
+G\"odel de !!{variable}s, !!{formula}s y términos, es recursiva primitiva.
+
+\begin{prop}\ollabel{prop:subst-primrec}
+Existe una función recursiva primitiva $\fn{Subst}(x, y, z)$ con la propiedad
+de que
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+Podemos definir entonces una función $\fn{hSubst}$ por recursión primitiva del
+modo siguiente:
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{si $\fn{FreeOcc}(x, z, i)$} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{en caso contrario.}
+\end{cases}
+\end{multline*}
+$\fn{Subst}(x, y, z)$ puede definirse ahora como $\fn{hSubst}(x, y, z, \len{x})$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+La relación $\fn{FreeFor}(x, y, z)$, que se cumple si y solo si el término con
+número de G\"odel~$y$ es !!{free for} la variable con número de G\"odel~$z$ en
+la fórmula con número de G\"odel~$x$, es recursiva primitiva.
+\end{prop}
+
+\begin{proof} Ejercicio. \end{proof}
+
+\begin{prob}
+Demuestre \olref[inc][art][sub]{prop:free-for}.
+\end{prob}
+
+\end{document}

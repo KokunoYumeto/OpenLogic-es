@@ -1,0 +1,237 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{thr}{mul}
+
+\olsection{Designar algo más que $\True$}
+
+Hasta ahora, todas las lógicas que hemos visto tenían como conjunto de
+valores de verdad designados $V^+ = \{\True\}$, es decir, algo cuenta como
+verdadero si y solo si su valor de verdad es~$\True$. Pero también podría
+considerarse verdadero algo por el mero hecho de que no sea~$\False$. Se
+obtendría entonces una lógica estipulando en la matriz, por ejemplo, que
+$V^+ = \{\True, \Undef\}$.
+
+\begin{defn}
+La \emph{lógica de la paradoja}~$\LogLP$ se define mediante la matriz:
+\begin{enumerate}
+  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+  \item $\True$ y $\Undef$ están designados, es decir,
+  $V^+ = \{\True, \Undef\}$.
+  \item Las funciones de verdad son las mismas que en la lógica fuerte de
+  Kleene.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+La lógica de Halld\'en, denominada \emph{lógica del sinsentido}~$\LogHal$,
+se define mediante la matriz:
+\begin{enumerate}
+  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  $\lnot$, $\land$, $\lor$, $\lif$ y una conectiva de aridad~$1$~$+$.
+  \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+  \item $\True$ y $\Undef$ están designados, es decir,
+  $V^+ = \{\True, \Undef\}$.
+  \item Las funciones de verdad son las mismas que en la lógica débil de
+  Kleene, junto con el operador «carece de significado»:
+  \begin{center}
+    \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+A diferencia de las lógicas de Kleene con las que comparten tablas de
+verdad, estas \emph{sí} tienen tautologías.
+
+\begin{prop}\ollabel{prop:LP-taut-CL} Las tautologías de $\LogLP$ son las
+  mismas que las tautologías de la lógica proposicional clásica.
+\end{prop}
+
+\begin{proof}
+  Por \olref[syn][sub]{prop:mvl-cl}, si $\Entails[\LogLP] !A$, entonces
+  $\Entails[\LogCL] !A$. Para demostrar el recíproco, mostramos que, si
+  existe !!a{valuation}~$\pAssign v\colon \PVar \to \{\False, \True,
+  \Undef\}$ tal que $\pValue v(!A)[\LogKs] = \False$, entonces existe
+  !!a{valuation}~$\pAssign {v'}\colon \PVar \to \{\False, \True\}$ tal que
+  $\pValue {v'}(!A)[\LogCL] = \False$. Esto establece el resultado para
+  $\LogLP$, pues $\LogKs$ y $\LogLP$ tienen las mismas funciones de verdad
+  características, y $\False$ es el único valor de verdad de $\LogLP$ que no
+  está designado (esta es la única diferencia entre $\LogLP$ y~$\LogKs$).
+  Por tanto, si $\Entails/[\LogLP] !A$, para alguna !!{valuation}
+  ~$\pAssign v$, $\pValue v(!A)[\LogLP] = \pValue v[\LogKs](!A) = \False$.
+  Por la afirmación que estamos demostrando,
+  $\pValue{v'}[\LogCL](!A) = \False$, es decir,
+  $\Entails/[\LogCL] !A$.
+  
+  Para establecer la afirmación, primero definimos $\pAssign {v'}$ mediante
+  \[
+    \pAssign {v'}(p) = 
+    \begin{cases}
+    \True & \text{si } \pAssign {v}(p) \in \{\True, \Undef\}\\
+    \False & \text{en caso contrario}
+  \end{cases}
+  \]
+  Mostramos ahora por inducción sobre $!A$ que (a)~si
+  $\pValue v(!A)[\LogKs] = \False$, entonces
+  $\pValue {v'}(!A)[\LogCL] = \False$, y (b)~si
+  $\pValue v(!A)[\LogKs] = \True$, entonces
+  $\pValue {v'}(!A)[\LogCL] = \True$
+  \begin{enumerate}
+    \item Base de la inducción: $!A \ident p$. Por
+    \olref[syn][val]{defn:pValue}, $\pValue v(!A)[\LogKs]
+    = \pAssign v(p)$ y $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$.
+    Además, $\pAssign {v'}(p) = \pAssign v(p)$ si
+    $\pAssign v(p) \in \{\True, \False\}$, lo que implica tanto (a)
+    como~(b).
+    
+    Para el paso de inducción, consideremos los casos siguientes:
+    \item $!A \ident \lnot !B$. 
+    \begin{enumerate}
+      \item Supongamos que $\pValue v(\lnot!B)[\LogKs] = \False$. Por la
+      definición de $\tf{\lnot}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
+      \True$. Por la hipótesis de inducción, caso~(b), obtenemos $\pValue
+      {v'}(!B)[\LogCL]  = \True$, por lo que
+      $\pValue {v'}(\lnot !B)[\LogCL] = \False$.
+      \item Supongamos que $\pValue v(\lnot!B)[\LogKs] = \True$. Por la
+      definición de $\tf{\lnot}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
+      \False$. Por la hipótesis de inducción, caso~(a), obtenemos $\pValue
+      {v'}(!B)[\LogCL]  = \False$, por lo que
+      $\pValue {v'}(\lnot !B)[\LogCL] = \True$.
+    \end{enumerate}
+
+    \item $!A \ident (!B \land !C)$.
+    \begin{enumerate}
+      \item Supongamos que $\pValue v(!B \land !C)[\LogKs] = \False$. Por
+      la definición de $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
+      \False$ o $\pValue v(!C)[\LogKs]  = \False$. Por la hipótesis de
+      inducción, caso~(a), obtenemos $\pValue {v'}(!B)[\LogCL]  = \False$
+      o $\pValue {v'}(!C)[\LogCL]  = \False$, por lo que
+      $\pValue {v'}(!B \land !C)[\LogCL] = \False$.
+      \item Supongamos que $\pValue v(!B \land !C)[\LogKs] = \True$. Por la
+      definición de $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
+      \True$ y $\pValue v(!C)[\LogKs]  = \True$. Por la hipótesis de
+      inducción, caso~(b), obtenemos $\pValue {v'}(!B)[\LogCL]  = \True$
+      y $\pValue {v'}(!C)[\LogCL]  = \True$, por lo que
+      $\pValue {v'}(!B \land !C)[\LogCL] = \True$.
+    \end{enumerate}
+  \end{enumerate}
+
+  Los otros dos casos son análogos y se dejan como ejercicios. Como
+  alternativa, la demostración anterior establece el resultado para todas
+  las !!{formula}s que contienen únicamente $\lnot$ y~$\land$. Ahora puede
+  recurrirse a los hechos de que, tanto en $\LogKs$ como en $\LogCL$, para
+  cualquier $\pAssign v$, $\pValue v(!B \lor !C) = \pValue
+  v(\lnot(\lnot!B \land \lnot !C))$ y $\pValue v(!B \lif !C) = \pValue
+  v(\lnot(!B \land \lnot !C))$.
+\end{proof}
+
+\begin{prob}
+  Complete la demostración \olref[mvl][thr][mul]{prop:LP-taut-CL}, es decir,
+  establezca (a) y~(b) para los casos en que $!A \ident (!B \lor !C)$ y
+  $!A \ident (!B \lif !C)$.
+\end{prob}
+
+\begin{prob}
+Demuestre que toda tautología clásica es una tautología de~$\LogHal$.
+\end{prob}
+
+Aunque en el lenguaje común sin la conectiva $+$ tienen las mismas
+tautologías que la lógica clásica, sus relaciones de consecuencia lógica
+son diferentes. Por ejemplo, $\LogLP$ es
+\emph{paraconsistente}, pues $\lnot p, p \Entails/ q$, y por ello el
+principio de explosión $\lnot !A, !A \Entails !B$ no es válido en general.
+(Es válido para algunos casos de $!A$ y $!B$, por ejemplo, si $!B$~es una
+tautología.)
+
+\begin{prob}
+  ¿Cuáles de las relaciones siguientes son válidas en (a)~$\LogLP$ y en
+  (b)~$\LogHal$? Proporcione una tabla de verdad para cada una.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+A partir de $\LogLuk[3]$, podemos designar $\Undef$ y modificar también la
+función de verdad del condicional, como en la lógica siguiente.
+
+\begin{defn}
+  La lógica \emph{R-Mingle de 3 valores}~$\LogRM[3]$ se define mediante la
+  matriz:
+  \begin{enumerate}
+    \item El lenguaje proposicional estándar $\Lang L_0$ con
+    $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+    \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+    \item $\True$ y $\Undef$ están designados, es decir,
+    $V^+ = \{\True, \Undef\}$.
+    \item La función de verdad de~$\lif$ viene dada por
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    Las demás funciones de verdad son las mismas que en la lógica de
+    \L ukasiewicz~$\LogLuk[3]$ (con $\tf{\lfalse} = \False$).
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  ¿Cuáles de las relaciones siguientes son válidas en $\LogRM[3]$?
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+A veces, tablas de verdad diferentes pueden generar la misma lógica
+(relación de consecuencia lógica) con solo cambiar los valores designados. Por
+ejemplo, esto sucede si en la lógica de G\"odel tomamos
+$V^+ = \{\True, \Undef\}$ en lugar de~$\{\True\}$.
+
+\begin{prop}\ollabel{prop:gl-udes}
+  La matriz con $V = \{\False, \Undef,\True\}$,
+  $V^+=\{\True, \Undef\}$ y las funciones de verdad de la lógica de G\"odel
+  de $3$ valores define la lógica clásica.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[mvl][thr][mul]{prop:gl-udes} mostrando que, para la
+  lógica~$\Log L$ definida igual que la lógica de G\"odel pero con
+  $V^+=\{\True,\Undef\}$, si $\Gamma \Entails/[\Log L] !B$, entonces
+  $\Gamma \Entails/[\LogCL] !B$. Utilice las ideas de
+  \olref[mvl][thr][mul]{prop:LP-taut-CL}, pero, en lugar de demostrar las
+  propiedades (a) y~(b), muestre que $\pValue v(!A)[\LogGod] = \False$ si y
+  solo si $\pValue {v'}(!A)[\LogCL] = \False$ (y, por tanto, que $\pValue
+  v(!A)[\LogGod] \in \{\True,\Undef\}$ si y solo si
+  $\pValue {v'}(!A)[\LogCL] = \True$). Explique por qué esto establece la
+  proposición.
+\end{prob}
+
+\end{document}

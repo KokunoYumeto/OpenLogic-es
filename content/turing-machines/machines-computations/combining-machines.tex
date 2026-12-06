@@ -1,0 +1,183 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: combining-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{cmb}
+\olsection{Combinación de máquinas de Turing}
+
+\begin{explain}
+Los ejemplos de máquinas de Turing que hemos visto hasta ahora han sido de
+naturaleza bastante sencilla. Pero, en realidad, todo problema que pueda
+resolverse con cualquier lenguaje de programación moderno también puede
+resolverse con máquinas de Turing. Para construir máquinas de Turing más
+complejas, es importante convencernos de que podemos combinarlas, de modo
+que podamos construir máquinas que resuelvan problemas más complejos
+dividiendo el procedimiento en partes más sencillas. Si encontramos una
+manera natural de descomponer un problema complejo en partes constitutivas,
+podemos abordar el problema en varias etapas, crear varias máquinas de
+Turing sencillas y combinarlas en una sola máquina capaz de resolverlo.
+Este punto es especialmente importante al abordar el problema de la parada
+en el capítulo siguiente.
+
+¿Cómo combinamos las máquinas de Turing $M = \tuple{Q, \Sigma, q_0,
+\delta}$ y~$M' = \tuple{Q', \Sigma', q_0', \delta'}$? Usamos ahora la
+configuración de la cinta después de que $M$~se haya detenido como
+configuración de entrada de una ejecución de la máquina~$M'$. Para obtener
+una sola máquina de Turing $M \frown M'$ que haga esto, procédase como
+sigue:
+\begin{enumerate}
+    \item Renumérense (o vuélvanse a etiquetar) todos los estados~$Q'$ de
+    ~$M'$ de modo que $M$ y~$M'$ no tengan ningún estado en común
+    ($Q \cap Q' = \emptyset$).
+    \item Los estados de $M \frown M'$ son $Q \cup Q'$.
+    \item El alfabeto de la cinta es $\Sigma \cup \Sigma'$.
+    \item El estado inicial es~$q_0$.
+    \item La función de transición es la función $\delta''$ dada por:
+    \[\delta''(q,\sigma) =
+    \begin{cases}
+      \delta(q,\sigma) & \text{si $q \in Q$ y $\delta(q,\sigma)$ está definida}\\
+      \delta'(q,\sigma) & \text{si $q \in Q'$}\\
+      \tuple{q_0', \sigma, \TMstay} & \text{si $q \in Q$ y
+      $\delta(q,\sigma)$ no está definida}
+    \end{cases}\]
+\end{enumerate}
+La máquina resultante usa las instrucciones de~$M$ cuando se encuentra en
+un estado $q \in Q$, y las instrucciones de~$M'$ cuando se encuentra en un
+estado~$q \in Q'$. Cuando se encuentra en un estado $q \in Q$ y examina un
+símbolo~$\sigma$ para el cual $M$ no tiene transición (es decir, $M$ se
+habría detenido), entra en el estado inicial de~$M'$ (y deja inalterados el
+contenido de la cinta y la posición del cabezal).
+
+Obsérvese que, a menos que la máquina~$M$ sea disciplinada, no sabemos dónde
+se encuentra el cabezal de la cinta cuando $M$~se detiene, por lo que en la
+configuración de parada de~$M$ el cabezal no tiene por qué estar examinando
+la casilla~$1$. Al combinar máquinas, es importante tener esto presente.
+\end{explain}
+
+\begin{ex}
+\emph{Combinación de máquinas:} Diseñaremos una máquina que, cuando se
+inicie con una entrada formada por dos bloques de~$\TMstroke$ de longitudes
+$n$ y~$m$, se detenga con un único bloque de $2(m+n)$ $\TMstroke$ en la
+cinta. Para construir esta máquina podemos combinar dos máquinas que ya
+conocemos: la máquina de suma y la duplicadora. Comenzamos dibujando un
+diagrama de estados de la máquina de suma.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+En lugar de detenernos en el estado~$q_2$, queremos continuar la operación
+para duplicar la salida. Recuérdese que la máquina duplicadora borra la
+primera marca de la entrada y escribe dos marcas en una salida separada.
+Añadamos una instrucción que garantice que el cabezal de la cinta esté
+leyendo la primera marca de la salida de la máquina de suma.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
+\end{tikzpicture}
+\]
+Ahora resulta fácil duplicar la entrada: solo tenemos que conectar la
+máquina duplicadora al estado~$q_4$. Esto exige cambiar el nombre de los
+estados de la máquina duplicadora para que comiencen en~$q_4$ en lugar de
+~$q_0$; así evitamos que se confundan los estados de ambas máquinas. El diagrama final
+debería tener el aspecto de \olref{fig:combined}.
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+  \node[state]         (2) [right of=E] {$q_5$};
+  \node[state]         (3) [right of=2] {$q_6$};
+  \node[state]         (4) [below of=3] {$q_7$};
+  \node[state]         (5) [left of=4]  {$q_8$};
+  \node[state]         (6) [left of=5]  {$q_9$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E)
+    (E) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
+\end{tikzpicture}
+\]
+\caption{Combinación de las máquinas de suma y duplicadora}
+\ollabel{fig:combined}
+\end{figure}
+\end{ex}
+
+Antes de aplicar la proposición siguiente a máquinas con alfabetos
+distintos, se amplían ambos alfabetos a su unión. En cada máquina, desde
+cualquier estado distinto de su estado de parada, la lectura de un símbolo
+nuevo lleva a un estado auxiliar que, ante cualquier símbolo, permanece
+inmóvil en un bucle. El estado de parada sigue sin instrucciones. Esta
+extensión conserva la disciplina y las computaciones para las entradas del
+alfabeto original.
+
+\begin{prop}
+    Si $M$ y $M'$ son disciplinadas, tienen el mismo alfabeto y computan,
+    respectivamente, las
+    funciones $f\colon \Nat^k \to \Nat$ y $f'\colon \Nat \to \Nat$,
+    entonces $M \frown M'$ es disciplinada y computa~$\comp{f}{f'}$.
+\end{prop}
+
+\begin{proof}
+    Como $M$ es disciplinada, cuando se detiene con salida
+    ~$f(n_1,\dots,n_k) = m$, el cabezal examina la casilla~$1$. Si ahora
+    entramos en el estado inicial de~$M'$, la máquina se detendrá con salida
+    $f'(m)$, examinando de nuevo la casilla~$1$. También se satisfacen las
+    demás condiciones de \olref[dis]{defn:disciplined}.
+\end{proof}
+
+\begin{prob}
+    Proporcione una máquina de Turing disciplinada que compute $f(x) = x+2$
+    tomando la máquina~$M$ de \cref{tur:mac:dis:prob:disc-succ} y
+    construyendo $M \frown M$.
+\end{prob}
+\end{document}

@@ -1,0 +1,50 @@
+% Part: normal-modal-logic
+% Chapter: frame-correspondence
+% Section: frames
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{frd}{fra}
+
+\olsection{Marcos}
+
+\begin{defn}
+  Un \emph{marco} es un par $\mModel{F} = \tuple{W,R}$ donde $W$ es un
+  conjunto no vacío de mundos y $R$ es una relación binaria sobre~$W$.
+  Un modelo $\mModel{M}$ está \emph{basado en} un marco $\mModel{F} =
+  \tuple{W,R}$ si y solo si $\mModel{M} = \tuple{W, R, V}$ para alguna
+  valuación $V$.
+\end{defn}
+
+\begin{defn}
+  Si $\mModel{F}$ es un marco, decimos que $!A$ es \emph{válida en
+    $\mModel{F}$}, $\mModel{F} \Entails !A$, si $\mSat{M}{!A}$ para
+  todo modelo~$\mModel{M}$ basado en~$\mModel{F}$.
+  
+  Si $\mClass{F}$ es una clase de marcos, decimos que $!A$ es
+  \emph{válida en $\mClass{F}$}, $\mClass{F} \Entails !A$, si y solo si
+  $\mModel{F} \Entails !A$ para todo marco~$\mModel{F} \in \mClass{F}$.
+\end{defn}
+
+Los marcos son interesantes porque la correspondencia entre esquemas y
+propiedades de la relación de accesibilidad~$R$ se da en el nivel de los
+marcos, \emph{no de los modelos}. Por ejemplo, aunque \Ax{T} es verdadero
+en todos los modelos reflexivos, no todo modelo en el que \Ax{T} es
+verdadero es reflexivo. Sin embargo, \emph{sí} es cierto tanto que \Ax{T} es
+\emph{válido} en todos los \emph{marcos} reflexivos como que todo marco
+en el que \Ax{T} es válido es reflexivo.
+
+\begin{rem}
+La validez en una clase de marcos es un caso especial de la noción de
+validez en una clase de modelos: $\mClass{F} \Entails !A$ si y solo si
+$\mClass{C} \Entails !A$, donde $\mClass{C}$ es la clase de todos los
+modelos basados en algún marco de~$\mClass{F}$.
+
+Evidentemente, si !!a{formula} o un esquema es válido, es decir, válido
+con respecto a la clase de \emph{todos} los modelos, también lo es con
+respecto a cualquier clase de marcos~$\mClass{F}$.
+\end{rem}
+
+\end{document}

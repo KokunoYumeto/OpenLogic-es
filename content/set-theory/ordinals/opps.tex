@@ -1,0 +1,106 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ordinals}{opps}
+\olsection{Ordinales sucesores y límite}
+
+En los próximos capítulos utilizaremos mucho los ordinales. Por ello, será
+útil introducir algunas nociones sencillas.
+
+\begin{defn}
+Para cualquier ordinal $\alpha$, su \emph{sucesor} es $\ordsucc{\alpha}
+=\alpha \cup \{\alpha\}$. Decimos que $\alpha$ es un ordinal
+\emph{sucesor} si $\ordsucc{\beta} = \alpha$ para algún ordinal~$\beta$.
+Decimos que $\alpha$ es un ordinal \emph{límite} si y solo si $\alpha$ no
+es vacío ni es un ordinal sucesor.
+\end{defn}
+\noindent
+El resultado siguiente muestra que esta es la noción correcta de
+\emph{sucesor}:
+
+\begin{prop}
+Para cualquier ordinal $\alpha$:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$;
+	\item $\ordsucc{\alpha}$ es un ordinal;
+	\item no existe ningún ordinal $\beta$ tal que $\alpha \in \beta \in
+	\ordsucc{\alpha}$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+De manera trivial, $\alpha \in \alpha \cup \{\alpha\} =
+\ordsucc{\alpha}$. Asimismo, $\ordsucc{\alpha}$ es un conjunto transitivo
+de ordinales y, por tanto, es un ordinal por
+\olref[basic]{corordtransitiveord}. Además, es imposible que $\alpha \in
+\beta \in \ordsucc{\alpha}$, pues entonces o bien $\beta \in \alpha$, o
+bien $\beta = \alpha$, lo cual contradice
+\olref[basic]{ordordered}.
+\end{proof}
+\noindent
+Esto también permite una variante de la demostración por inducción
+transfinita:
+
+\begin{thm}[Inducción transfinita simple]\ollabel{simpletransrecursion}
+Sea $\phi(x)$ una fórmula tal que:
+\begin{enumerate}
+	\item $\phi(\emptyset)$; y
+	\item para cualquier ordinal $\alpha$, si $\phi(\alpha)$, entonces
+	$\phi(\ordsucc{\alpha})$; y
+	\item si $\alpha$ es un ordinal límite y $(\forall \beta \in
+	\alpha)\phi(\beta)$, entonces $\phi(\alpha)$.
+\end{enumerate}
+Entonces $\forall \alpha \phi(\alpha)$.
+\end{thm}
+
+\begin{proof}
+Demostramos la contrapositiva. Supongamos, pues, que existe algún ordinal
+que satisface $\lnot\phi$; sea $\gamma$ el menor de tales ordinales.
+Entonces, o bien $\gamma = \emptyset$, o bien $\gamma =
+\ordsucc{\alpha}$ para algún $\alpha$ tal que $\phi(\alpha)$, o bien
+$\gamma$ es un ordinal límite y $(\forall \beta \in
+\gamma)\phi(\beta)$.
+\end{proof}
+\noindent
+Una última notación resultará útil más adelante:
+
+\begin{defn}\ollabel{defsupstrict}
+Si $X$ es un conjunto de ordinales, entonces $\supstrict(X) =
+\bigcup_{\alpha \in X} \ordsucc{\alpha}$.
+\end{defn}
+\noindent
+Aquí, ``lsub'' abrevia la expresión inglesa ``least strict upper bound''
+(«menor cota superior estricta»).\footnote{Algunos libros usan
+``$\text{sup}(X)$'' para esto. Sin embargo, otros libros usan
+``$\text{sup}(X)$'' para la menor cota superior \emph{no estricta}, es
+decir, simplemente $\bigcup X$. Si $X$ tiene un elemento máximo, $\alpha$,
+estas nociones difieren: la menor cota superior \emph{estricta} es
+$\ordsucc{\alpha}$, mientras que la menor cota superior \emph{no
+estricta} es simplemente $\alpha$.} El resultado siguiente explica esta
+afirmación:
+
+\begin{prop}
+Si $X$ es un conjunto de ordinales, $\supstrict(X)$ es el menor ordinal
+mayor que todos los ordinales de $X$.
+\end{prop}
+
+\begin{proof}
+Sea $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, de modo que
+$\supstrict(X) = \bigcup Y$. Como los ordinales son transitivos y todo
+miembro de un ordinal es un ordinal, $\supstrict(X)$ es un conjunto
+transitivo de ordinales y, por tanto, es un ordinal por
+\olref[basic]{corordtransitiveord}.
+
+Si $\alpha \in X$, entonces $\ordsucc{\alpha} \in Y$, por lo que
+$\ordsucc{\alpha} \subseteq \bigcup Y = \supstrict(X)$ y, por tanto,
+$\alpha \in \supstrict(X)$. Así, $\supstrict(X)$ es estrictamente mayor
+que todo ordinal de $X$.
+
+A la inversa, si $\alpha \in \supstrict(X)$, entonces $\alpha \in
+\ordsucc{\beta} \in Y$ para algún $\beta \in X$, de modo que $\alpha
+\leq \beta \in X$. Por tanto, $\supstrict(X)$ es la \emph{menor} cota
+superior estricta de $X$.
+\end{proof}
+
+\end{document}

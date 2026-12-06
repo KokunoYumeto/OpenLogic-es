@@ -1,0 +1,111 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: subformulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{sbf}
+
+\olsection{\printtoken{P}{subformula}}
+
+\begin{explain}
+A menudo resulta útil hablar de las !!{formula}s que «componen» una
+!!{formula} dada. Las denominamos sus \emph{!!{subformula}s}. Toda
+!!{formula} cuenta como !!a{subformula} de sí misma; una subfórmula de $!A$
+distinta de la propia $!A$ es una \emph{!!{subformula} propia}.
+\end{explain}
+
+\begin{defn}[!!^{subformula} inmediata]
+Si $!A$ es !!a{formula}, las \emph{!!{subformula}s inmediatas} de $!A$ se
+definen inductivamente del modo siguiente:
+\begin{enumerate}
+\item Las !!{formula}s atómicas no tienen !!{subformula}s inmediatas.
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{La única !!{subformula} inmediata
+    de $\indfrm$ es~$!B$.}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{Las !!{subformula}s inmediatas de
+  $\indfrm$ son $!B$ y $!C$ ($\ast$ es cualquiera de las conectivas
+  binarias).}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{La única !!{subformula}
+    inmediata de $\indfrm$ es~$!B$.}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{La única !!{subformula}
+    inmediata de $\indfrm$ es~$!B$.}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[!!^{subformula} propia]
+Si $!A$ es !!a{formula}, las \emph{!!{subformula}s propias} de $!A$ se
+definen recursivamente del modo siguiente:
+\begin{enumerate}
+\item Las !!{formula}s atómicas no tienen !!{subformula}s propias.
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{Las !!{subformula}s propias de
+    $\indfrm$ son~$!B$ junto con todas las !!{subformula}s propias
+    de~$!B$.}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{Las !!{subformula}s propias de
+  $\indfrm$ son $!B$ y $!C$, junto con todas las !!{subformula}s propias de
+  $!B$ y las de~$!C$.}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{Las !!{subformula}s propias
+    de $\indfrm$ son~$!B$ junto con todas las !!{subformula}s propias
+    de~$!B$.}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{Las !!{subformula}s propias
+    de $\indfrm$ son~$!B$ junto con todas las !!{subformula}s propias
+    de~$!B$.}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[!!^{subformula}]
+Las !!{subformula}s de $!A$ son la propia $!A$ junto con todas sus
+!!{subformula}s propias.
+\end{defn}
+
+\begin{explain}
+Obsérvese la sutil diferencia entre la manera en que hemos definido las
+!!{subformula}s inmediatas y las !!{subformula}s propias. En el primer caso,
+hemos definido directamente las !!{subformula}s inmediatas de una
+fórmula~$!A$ para cada forma posible de~$!A$. Es una definición explícita
+por casos, y los casos reflejan la definición inductiva del conjunto de
+!!{formula}s. En el segundo caso, también hemos reflejado la manera en que se
+define el conjunto de todas las !!{formula}s, pero en cada caso hemos
+incluido las !!{subformula}s propias de las !!{formula}s menores $!B$
+y $!C$, además de estas mismas !!{formula}s. Esto hace que la definición sea
+\emph{recursiva}. En general, una definición de una función sobre un
+conjunto definido inductivamente (en nuestro caso, las !!{formula}s) es
+recursiva si los casos de la definición de la función utilizan la propia
+función. Sin embargo, para que esté bien definida, debemos asegurarnos de
+utilizar siempre los valores de la función únicamente para argumentos que
+aparezcan «antes» que aquel que estamos definiendo; en nuestro caso, al
+definir «!!{subformula} propia» para $(!B \ast !C)$ solo utilizamos las
+!!{subformula}s propias de las !!{formula}s «anteriores» $!B$ y $!C$.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:subfrm-trans}
+Supongamos que $!B$ es una subfórmula de $!A$ y que $!C$ es una subfórmula
+de $!B$. Entonces $!C$ es una subfórmula de $!A$. En otras palabras, la
+relación de ser subfórmula es transitiva.
+\end{prop}
+
+\begin{prob}
+Demuestre \olref[fol][syn][sbf]{prop:subfrm-trans}.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:count-subfrms}
+Supongamos que $!A$ es una fórmula con $n$ conectivas y cuantificadores.
+Entonces $!A$ tiene a lo sumo $2n+1$ subfórmulas.
+\end{prop}
+
+\begin{prob}
+Demuestre \olref[fol][syn][sbf]{prop:count-subfrms}.
+\end{prob}
+
+\end{document}

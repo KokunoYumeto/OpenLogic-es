@@ -1,0 +1,95 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{axs}{int}
+
+\olsection{Introducción}
+
+Disponemos de una semántica para el lenguaje modal básico en términos
+de modelos modales, así como de la noción de que !!a{formula} sea
+válida---verdadera en todos los mundos de todos los modelos---o válida
+con respecto a alguna clase de modelos o marcos---verdadera en todos los
+mundos de todos los modelos de la clase o en modelos basados en algún marco de la clase. La lógica
+suele conectar tales caracterizaciones semánticas de la validez con una
+noción de teoría de la demostración de !!{derivability}. El objetivo es definir
+una noción de !!{derivability} en algún sistema tal que !!a{formula} sea
+!!{derivable} si y solo si es válida.
+
+Los sistemas de !!{derivation} más sencillos y antiguos históricamente
+son los llamados sistemas de !!{derivation} de tipo Hilbert o
+axiomáticos. Los sistemas de !!{derivation} de tipo Hilbert para muchas
+lógicas modales son relativamente fáciles de construir: son objetos
+sencillos de estudio metateórico (por ejemplo, para demostrar corrección
+y completitud). Sin embargo, resultan mucho más difíciles de usar para
+demostrar !!{formula}s que, por ejemplo, los sistemas de deducción
+natural.
+
+En los sistemas de !!{derivation} de tipo Hilbert, !!a{derivation} de
+!!a{formula} es una secuencia de !!{formula}s que conduce desde ciertos
+axiomas, mediante unas pocas reglas de inferencia, hasta la !!{formula}
+en cuestión. Como queremos que el sistema de !!{derivation} corresponda
+a la semántica, debemos garantizar que todas las fórmulas
+!!{derivable}s sean verdaderas en todos los modelos (o en todos los modelos
+en los que todas las instancias de sustitución de los axiomas sean verdaderas). Aislaremos primero
+algunas propiedades de las lógicas modales necesarias para ello: las
+lógicas modales «normales». Para las lógicas modales normales solo es
+necesario suponer dos reglas de inferencia: modus ponens y
+necesitación. Como axiomas tomamos todas las instancias de sustitución de
+tautologías y, según la lógica modal de que se trate, varios axiomas
+modales. Incluso si solo nos interesa la clase de todos los modelos,
+debemos contar también como axiomas todas las instancias de sustitución
+de~$\Ax{K}$\iftag{notprvDiamond}{}{ y~$\Ax{Dual}$}. Esto por sí solo
+genera la lógica modal normal mínima~$\Log K$.
+
+\begin{defn}
+La regla de \emph{modus ponens} es el esquema de inferencia
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!A \lif !B$}
+\RightLabel{\MP}
+\BinaryInfC{$!B$}
+\end{prooftree}
+Decimos que !!a{formula}~$!B$ \emph{se sigue de} las !!{formula}s $!A$,
+$!C$ por modus ponens si y solo si $!C \ident !A \lif !B$.
+\end{defn}
+
+\begin{defn}
+La regla de \emph{necesitación} es el esquema de inferencia
+\begin{prooftree}
+\AxiomC{$!A$}
+\RightLabel{\Nec}
+\UnaryInfC{$\Box !A$}
+\end{prooftree}
+Decimos que la !!{formula}~$!B$ se sigue de la !!{formula} $!A$ por
+necesitación si y solo si $!B \ident \Box !A$.
+\end{defn}
+
+\begin{defn}
+Una \emph{!!{derivation}} a partir de un conjunto de axiomas~$\Sigma$
+es una secuencia de !!{formula}s $!B_1$, $!B_2$, \dots, $!B_n$, en la
+que cada $!B_i$ es
+\begin{enumerate}
+\item una instancia de sustitución de una tautología, o
+\item una instancia de sustitución de !!a{formula} de~$\Sigma$, o
+\item se sigue de dos !!{formula}s $!B_j$, $!B_k$ con $j$, $k < i$ por
+  modus ponens, o
+\item se sigue de !!a{formula}~$!B_j$ con $j < i$ por necesitación.
+\end{enumerate}
+Si existe !!a{derivation} tal con $!B_n \ident !A$, decimos que $!A$
+es \emph{!!{derivable} a partir de $\Sigma$}, en símbolos
+$\Sigma \Proves !A$.
+\end{defn}
+
+Con esta definición, cuando $\Sigma$ contiene~$\Ax{K}$\iftag{notprvDiamond}{}{ y~$\Ax{Dual}$},
+el conjunto de fórmulas !!{derivable}s forma una lógica modal normal.
+Además, toda !!{formula} !!{derivable} es verdadera en todo modelo
+en el que sean verdaderas todas las instancias de sustitución de cada axioma. Esta
+propiedad de las !!{derivation}s se denomina \emph{corrección}. La
+propiedad recíproca, la \emph{completitud}, es más difícil de demostrar.
+
+\end{document}

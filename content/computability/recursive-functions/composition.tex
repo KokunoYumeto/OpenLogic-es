@@ -1,0 +1,90 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{com}
+\olsection{Composición}
+
+Si $f$ y $g$ son dos funciones unarias sobre los números naturales,
+podemos componerlas: $h(x) = f(g(x))$. La función nueva~$h(x)$ queda entonces
+definida por \emph{composición} a partir de las funciones $f$ y~$g$. Queremos
+generalizarlo a funciones de más de un argumento.
+
+Una manera de hacerlo es la siguiente: supongamos que $f$ es una función de
+$k$ lugares y que $g_0$, \dots, $g_{k-1}$ son $k$ funciones, todas ellas
+de $n$ lugares. Podemos definir entonces una función nueva de $n$
+lugares $h$ del modo siguiente:
+\[
+h(x_0, \dots, x_{n-1}) =
+f(g_0(x_0, \dots, x_{n-1}), \dots, g_{k-1}(x_0, \dots, x_{n-1}))
+\]
+Si $f$ y todas las $g_i$ son computables, también lo es $h$: para computar
+$h(x_0, \dots, x_{n-1})$, computamos primero los valores
+$y_i = g_i(x_0, \dots, x_{n-1})$ para cada $i = 0$, \dots,~$k-1$.
+Introducimos luego estos valores en $f$ para computar
+$h(x_0, \dots, x_{n-1}) = f(y_0, \dots, y_{k-1})$.
+
+Esta caracterización de lo que ocurre cuando computamos una función nueva
+utilizando algunas ya existentes puede parecer excesivamente restrictiva.
+Por un lado, a veces no usamos todos los argumentos de una función, como
+cuando definimos $g(x, y, z) = \Succ(z)$ para emplearla en la definición
+recursiva primitiva de~$\Add$. Supongamos que se nos permite usar las
+funciones siguientes:
+\[
+\Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i
+\]
+Las funciones~$\Proj{n}{i}$ se denominan funciones de
+\emph{proyección}: $\Proj{n}{i}$ es una función de $n$ lugares. Entonces
+$g$ puede definirse mediante
+\[
+g(x, y, z) = \Succ(\Proj{3}{2}(x, y, z)).
+\]
+Aquí, el papel de $f$ lo desempeña la función unaria $\Succ$, de
+modo que $k=1$. Tenemos además una función ternaria $\Proj{3}{2}$
+que desempeña el papel de $g_0$. El resultado es una función ternaria que devuelve el sucesor del tercer argumento.
+
+Las funciones de proyección también nos permiten definir funciones nuevas
+reordenando o identificando argumentos. Por ejemplo, la función
+$h(x) = \Add(x, x)$ puede definirse mediante
+\[
+h(x_0) = \Add(\Proj{1}{0}(x_0),\Proj{1}{0}(x_0)).
+\]
+Aquí $k=2$, $n=1$, el papel de $f(y_0,y_1)$ lo desempeña $\Add$, y los
+papeles de $g_0(x_0)$ y $g_1(x_0)$ los desempeña en ambos casos
+la función de proyección unaria~$\Proj{1}{0}(x_0)$ (es decir, la
+función identidad).
+
+Si $f(y_0, y_1)$ es una función de la que ya disponemos, podemos definir la
+función $h(x_0, x_1) = f(x_1, x_0)$ mediante
+\[
+h(x_0, x_1) = f(\Proj{2}{1}(x_0, x_1),\Proj{2}{0}(x_0, x_1)).
+\]
+Aquí $k=2$, $n = 2$, y los papeles de $g_0$ y $g_1$ los desempeñan
+$\Proj{2}{1}$ y~$\Proj{2}{0}$, respectivamente.
+
+También podría preocuparnos que se exija que $g_0$, \dots,~$g_{k-1}$ tengan
+todas la misma aridad~$n$. (Recuérdese que la \emph{aridad} de una función
+es el número de argumentos; una función de $n$ lugares tiene
+aridad~$n$.) Pero la adición de las funciones de proyección proporciona la
+flexibilidad deseada. Por ejemplo, supongamos que $f$ y~$g$ son funciones ternarias y que $h$~es la función binaria definida por
+\[
+h(x,y) = f(x,g(x,x,y),y).
+\]
+La definición de~$h$ puede reescribirse con las funciones de proyección como
+\[
+h(x,y) = f(\Proj{2}{0}(x,y), g(\Proj{2}{0}(x,y), \Proj{2}{0}(x,y),
+\Proj{2}{1}(x,y)), \Proj{2}{1}(x,y)).
+\]
+Entonces $h$ es la composición de $f$ con $\Proj{2}{0}$, $l$ y
+$\Proj{2}{1}$, donde
+\[
+l(x,y) = g(\Proj{2}{0}(x,y),\Proj{2}{0}(x,y),\Proj{2}{1}(x,y)),
+\]
+es decir, $l$ es la composición de $g$ con $\Proj{2}{0}$,
+$\Proj{2}{0}$ y~$\Proj{2}{1}$.
+
+\end{document}

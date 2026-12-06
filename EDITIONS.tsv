@@ -1,0 +1,5 @@
+langid	name	language_tag	repository	newest_release	format	file	url
+es	Español	es	https://github.com/KokunoYumeto/OpenLogic-es	v2026-11-29-reader722-v2	PDF	00_OpenLogic_es_722.pdf	https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/00_OpenLogic_es_722.pdf
+es	Español	es	https://github.com/KokunoYumeto/OpenLogic-es	v2026-11-29-reader722-v2	TEX	01_OpenLogic_es_722.tex	https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/01_OpenLogic_es_722.tex
+es	Español	es	https://github.com/KokunoYumeto/OpenLogic-es	v2026-11-29-reader722-v2	ZIP	02_OpenLogic_es_fuentes.zip	https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/02_OpenLogic_es_fuentes.zip
+es	Español	es	https://github.com/KokunoYumeto/OpenLogic-es	v2026-11-29-reader722-v2	MD	03_OpenLogic_es_proveniencia.md	https://github.com/KokunoYumeto/OpenLogic-es/releases/download/v2026-09-25-reader722-r2/03_OpenLogic_es_proveniencia.md

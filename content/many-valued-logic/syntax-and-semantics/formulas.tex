@@ -1,0 +1,43 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{fml}
+
+\olsection{\usetoken{P}{formula}}
+
+\begin{defn}[Fórmula]
+\ollabel{defn:formulas}
+El conjunto~$\Frm[L]$ de \emph{!!{formula}s} de un lenguaje
+proposicional~$\Lang L$ se define inductivamente como sigue:
+\begin{enumerate}
+\item Toda !!{propositional variable}~$\Obj p_i$ es una !!{formula}
+  atómica.
+\item Toda conectiva de $0$ lugares (constante proposicional) de~$\Lang L$ es una
+  !!{formula} atómica.
+\item Si $\star$ es una conectiva de $n$ lugares de~$\Lang L$, y $!A_1$,
+\dots, $!A_n$ son !!{formula}s, entonces $\star(!A_1, \dots, !A_n)$ es
+  !!a{formula}.
+\tagitem{limitClause}{Ninguna otra expresión es !!a{formula}.}{}
+\end{enumerate}
+Si $\star$ es unaria, a menudo escribiremos $\star(!A_1)$ simplemente como
+$\star !A_1$. Si $\star$ es binaria, a menudo escribiremos
+$\star(!A_1,!A_2)$ como $(!A_1 \star !A_2)$.
+\end{defn}
+
+Como es habitual, a menudo omitiremos tácitamente los paréntesis exteriores.
+
+\begin{ex}
+  En el lenguaje estándar~$\Lang{L_0}$, $\Obj p_1 \lif (\Obj p_1
+  \land \lnot \Obj p_2)$ es una fórmula. En el lenguaje de la lógica del
+  producto se escribiría, en cambio, como $\Obj p_1 \lif (\Obj p_1 \odot
+  \lnot \Obj p_2)$. Si añadimos al lenguaje la conectiva unaria
+  $\triangle$, también tendremos fórmulas como $\triangle (\Obj p_1
+  \land \Obj p_2) \lif (\triangle \Obj p_1 \land \triangle \Obj p_2)$.
+\end{ex}
+
+\end{document}

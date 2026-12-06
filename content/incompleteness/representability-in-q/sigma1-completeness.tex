@@ -1,0 +1,300 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: sigma1-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{s1c}
+\olsection{Completitud \texorpdfstring{$\Sigma_1$}{Sigma-1}}
+
+A pesar de la incompletitud de $\Th{Q}$ y de sus extensiones consistentes y
+axiomatizables, hemos visto que $\Th{Q}$ sí demuestra muchos hechos básicos
+sobre numerales. De hecho, esto puede extenderse considerablemente. Para
+comprender el alcance de lo que puede demostrarse en~$\Th{Q}$, introducimos
+las nociones de !!{formula}s $\Delta_0$, $\Sigma_1$ y $\Pi_1$. A grandes
+rasgos, una !!{formula} $\Sigma_1$ es de la forma $\lexists[x][!B(x)]$, donde
+$!B$ se construye usando únicamente conectivas proposicionales y
+cuantificadores acotados. Mostraremos que, si $!A$ es una !!{sentence}
+$\Sigma_1$ verdadera en $\Struct{N}$, entonces $\Th{Q} \Proves !A$
+(\olref{thm:sigma1-completeness}).
+
+\begin{defn}
+\ollabel{defn:bd-quant}
+Una \emph{!!{formula} existencial acotada} es de la forma
+$\lexists[x][(x < t \land !A(x))]$, donde $t$ es un término en el que no aparece $x$; por
+convención la escribimos $\bexists{x < t}{!A(x)}$.
+%
+Una \emph{!!{formula} universal acotada} es de la forma
+$\lforall[x][(x < t \lif !A(x))]$, donde $t$ es un término en el que no aparece $x$; por
+convención la escribimos $\bforall{x < t}{!A(x)}$.
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:delta0-sigma1-pi1-frm}
+Una !!{formula} $!B$ es $\Delta_0$ si se construye a partir de !!{formula}s
+atómicas usando únicamente conectivas proposicionales y cuantificación
+acotada.
+%
+Una !!{formula} $!A$ es $\Sigma_1$ si $!A \ident \lexists[x][!B(x)]$, donde
+$!B$ es $\Delta_0$.
+%
+Una !!{formula} $!A$ es $\Pi_1$ si $!A \ident \lforall[x][!B(x)]$, donde
+$!B$ es $\Delta_0$.
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:q-proves-clterm-id} Supongamos que $t$ es un término cerrado tal
+que $\Value{t}{N} = n$. Entonces $\Th{Q} \Proves \eq[t][\num n]$.
+\end{lem}
+
+\begin{proof}
+Lo demostramos por inducción sobre la complejidad de~$t$. En el caso base,
+$\Value{\Obj 0}{N} = 0$, y $\Th{Q} \Proves \eq[\Obj 0][\num 0]$, pues
+$\num 0 \ident \Obj 0$.
+%
+Para el paso de inducción, sean $t_1$ y $t_2$ términos tales que
+$\Value{t_1}{N} = n_1$, $\Value{t_2}{N} = n_2$,
+$\Th{Q} \Proves \eq[t_1][\num n_1]$ y
+$\Th{Q} \Proves \eq[t_2][\num n_2]$.
+
+Entonces $\Value{(t_1')}{N} = n_1 + 1$, y tenemos que $\Th{Q} \Proves
+\eq[t_1'][{\num n_1}']$ por las reglas de primer orden para la identidad
+aplicadas a la hipótesis de inducción y a la !!{formula}
+$\eq[\num{n_1}'][\num{n_1}']$, por lo que tenemos $\Th{Q} \Proves
+\eq[t_1'][\num{n_1 + 1}]$ por la definición de los numerales.
+
+Para las sumas tenemos
+\[
+      \Value{(t_1 + t_2)}{N}
+    = \Value{t_1}{N} + \Value{t_2}{N}
+    = n_1 + n_2.
+\]
+Por la hipótesis de inducción y las reglas para la identidad,
+$\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + t_2]$, y después
+$\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + \num{n_2}]$ por una segunda
+aplicación de las reglas para la identidad. Por
+\olref[inc][req][bre]{lem:q-proves-add},
+$\Th{Q} \Proves \eq[\num{n_1} + \num{n_2}][\num{n_1 + n_2}]$, por lo que
+$\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1 + n_2}]$.
+
+Un razonamiento semejante funciona también para~$\times$, usando
+\olref[inc][req][bre]{lem:q-proves-mult}.
+%
+Como esto agota los términos cerrados de la aritmética, tenemos que
+$\Th{Q} \Proves \eq[t][\num n]$ para todo término cerrado~$t$ tal que
+$\Value{t}{N} = n$.
+\end{proof}
+
+\begin{prob}
+Demuestre en detalle la parte de \olref{lem:q-proves-clterm-id} relativa
+a~$\times$.
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:atomic-completeness}
+Supongamos que $t_1$ y $t_2$ son términos cerrados. Entonces
+\begin{enumerate}
+\item Si $\Value{t_1}{N} = \Value{t_2}{N}$,
+    entonces $\Th{Q} \Proves \eq[t_1][t_2]$.
+\item Si $\Value{t_1}{N} \neq \Value{t_2}{N}$,
+    entonces $\Th{Q} \Proves \eq/[t_1][t_2]$.
+\item Si $\Value{t_1}{N} < \Value{t_2}{N}$,
+    entonces $\Th{Q} \Proves t_1 < t_2$.
+\item Si $\Value{t_2}{N} \leq \Value{t_1}{N}$,
+    entonces $\Th{Q} \Proves \lnot(t_1 < t_2)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Dados los términos $t_1$ y $t_2$, fijamos $n = \Value{t_1}{N}$ y
+$m = \Value{t_2}{N}$.
+
+Supongamos $!A \ident t_1 = t_2$. Por \olref{lem:q-proves-clterm-id},
+$\Th{Q} \Proves \eq[t_1][\num n]$ y $\Th{Q} \Proves \eq[t_2][\num m]$.
+Si $n = m$, entonces $\Th{Q} \Proves \eq[\num n][\num m]$ y, por tanto,
+$\Th{Q} \Proves \eq[t_1][t_2]$ por la transitividad de la identidad.
+Si $n \neq m$, entonces $\Th{Q} \Proves \eq/[\num n][\num m]$ y, de nuevo
+por la transitividad de la identidad, $\Th{Q} \Proves \eq/[t_1][t_2]$.
+
+Sea ahora $!A \ident t_1 < t_2$. Para ambos casos nos apoyamos en el
+axioma~$!Q_8$, que afirma que $x < y \liff \lexists[z][\eq[z' + x][y]]$ para
+todos los $x,y$.
+
+Supongamos $\Sat{N}{t_1 < t_2}$. Entonces existe algún $k \in \Nat$ tal que
+$n + k + 1 = m$. Por \olref{lem:q-proves-clterm-id},
+$\Th{Q} \Proves \eq[t_1][\num n]$ y $\Th{Q} \Proves \eq[t_2][\num m]$, y por
+la primera parte de este lema, $\Th{Q} \Proves \eq[{\num k}' + \num n][\num m]$.
+Por la transitividad de la identidad se sigue que
+$\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$, de modo que
+$\Th{Q} \Proves \lexists[z][\eq[z' + t_1][t_2]]$. Por la dirección de derecha
+a izquierda de~$!Q_8$, $\Th{Q} \Proves t_1 < t_2$.
+
+Supongamos, en cambio, $\Sat/{N}{t_1 < t_2}$, es decir, $m \leq n$.
+%
+Trabajamos en~$\Th{Q}$ y suponemos que $t_1 < t_2$. Por la dirección de
+izquierda a derecha de~$!Q_8$, existe algún~$z$ tal que
+$\eq[z' + t_1][t_2]$. Puesto que $\Th{Q} \Proves \eq[t_1][\num n]$ y
+$\Th{Q} \Proves \eq[t_2][\num m]$, $\eq[z' + \num n][\num m]$.
+%
+Mediante una inducción externa sobre~$m$, usando~$!Q_5$ y la
+inyectividad del sucesor dada por~$!Q_1$, obtenemos
+$\eq[z' + \num{n - m}][\Obj 0]$.
+Si $m = n$, entonces $\eq[z'][\Obj 0]$ por~$!Q_4$, lo que produce una
+contradicción con~$!Q_2$. Si $m < n$, entonces
+$\eq[(z' + \num{n - m - 1})'][\Obj 0]$ por~$!Q_5$ de nuevo, lo que produce una
+contradicción con~$!Q_2$. Por tanto,
+$\Th{Q} \Proves \lnot(t_1 < t_2)$.
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:bounded-quant-equiv}
+Supongamos que $!A$ es !!a{formula}, $t$ un término cerrado y
+$k=\Value{t}{N}$. Entonces
+\begin{enumerate}
+\item $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ si y solo si $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num{k-1})$.
+\item $\Th{Q} \Proves \bexists{x<t}{!A(x)}$ si y solo si $\Th{Q} \Proves
+    !A(\num 0) \lor \dots \lor !A(\num{k-1})$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+    Demostramos el caso del cuantificador universal acotado. Si
+    $\Value{t}{N} = 0$, entonces el lado izquierdo de la equivalencia es
+    demostrable en~$\Th{Q}$, porque no hay ningún $x<\num 0$ por
+    \olref[inc][req][min]{lem:less-zero}. De manera análoga, podemos tomar una
+    conjunción vacía como simplemente $\ltrue$, que también es demostrable
+    en~$\Th{Q}$.
+    %
+    Supongamos, pues, que $\Value{t}{N} = k+1$ para algún número natural~$k$.
+    Por \olref{lem:q-proves-clterm-id}, podemos suponer que trabajamos con
+    !!a{formula} de la forma $\bforall{x<\num{k+1}}{!A(x)}$.
+    
+    Supongamos que $\Th{Q} \Proves \bforall{x<\num{k+1}}{!A(x)}$, y sea
+    $n \leq k$. Puesto que $\Th{Q} \Proves \num n < \num{k+1}$ por
+    \olref{lem:atomic-completeness}, se sigue por la lógica que
+    $\Th{Q} \Proves !A(\num n)$. Aplicando este hecho $k+1$ veces, una para
+    cada $n \leq k$, obtenemos que $\Th{Q} \Proves !A(\num 0)
+    \land \dots \land !A(\num k)$, como se quería.
+    
+    Para la otra dirección, supongamos que $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num k)$. Trabajando en $\Th{Q}$,
+    supongamos que $x < \num{k+1}$. Por
+    \olref[inc][req][min]{lem:less-nsucc}, tenemos que
+    $x = \num 0 \lor \dots \lor x = \num k$, por lo que se sigue por la
+    lógica que~$!A(x)$ y, por tanto, se sigue la afirmación universal
+    $\bforall{x<\num{k+1}}{!A(x)}$.
+    
+    La demostración de la equivalencia para las !!{formula}s cuantificadas
+    existencialmente de manera acotada es semejante.
+\end{proof}
+
+\begin{prob}
+Dé una demostración detallada del caso existencial de
+\olref{lem:bounded-quant-equiv}.
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:delta0-completeness}
+Si $!A$ es una !!{sentence} $\Delta_0$ verdadera en $\Struct{N}$, entonces
+$\Th{Q} \Proves !A$.
+\end{lem}
+
+\begin{proof}
+En la construcción de las !!{formula}s $\Delta_0$, podemos eliminar las
+conectivas proposicionales $\lif$ y $\liff$ mediante sus equivalencias
+habituales con $\lnot$, $\land$ y $\lor$. Esta transformación conserva la
+clase $\Delta_0$ y su equivalencia es demostrable en~$\Th{Q}$. Si aparecen
+$\ltrue$ o $\lfalse$, los casos correspondientes se resuelven por la lógica.
+Para las !!{formula}s restantes usamos inducción sobre el número de
+conectivas y cuantificadores acotados; sustituir variables por numerales no
+aumenta esta medida.
+%
+El caso base viene dado por \olref{lem:atomic-completeness}, por lo que pasamos
+al paso de inducción. Para simplificar, dividimos el caso de la negación en
+subcasos según la estructura de la !!{formula} a la que se aplica la negación.
+
+\begin{enumerate}
+\item Supongamos que $(!A \land !B)$ es verdadera en $\Struct{N}$, por lo que
+$!A$ y $!B$ son verdaderas en~$\Struct{N}$. Por la hipótesis de inducción,
+$\Th{Q} \Proves !A$ y $\Th{Q} \Proves !B$, de modo que
+$\Th{Q} \Proves (!A \land !B)$ por la lógica.
+%
+\item Supongamos que $\lnot (!A \land !B)$ es verdadera en $\Struct{N}$, por
+lo que o bien $\lnot !A$ o bien $\lnot !B$ es verdadera en $\Struct{N}$. Sin
+pérdida de generalidad, supongamos la primera alternativa. Por la hipótesis
+de inducción, $\Th{Q} \Proves \lnot !A$ y, por tanto,
+$\Th{Q} \Proves \lnot (!A \land !B)$ por la lógica.
+%
+\item Supongamos que $(!A \lor !B)$ es verdadera en $\Struct{N}$, por lo que
+o bien $!A$ es verdadera en $\Struct{N}$ o bien $!B$ es verdadera en
+$\Struct{N}$. Sin pérdida de
+generalidad, supongamos la primera alternativa. Por la hipótesis de inducción,
+$\Th{Q} \Proves !A$ y, por tanto, $\Th{Q} \Proves (!A \lor !B)$ por la lógica.
+%
+\item Supongamos que $\lnot(!A \lor !B)$ es verdadera en $\Struct{N}$, por lo
+que $\lnot !A$ y $\lnot !B$ son verdaderas en $\Struct{N}$. Entonces
+$\Th{Q} \Proves \lnot !A$ y $\Th{Q} \Proves \lnot !B$ por la hipótesis
+de inducción. En consecuencia, $\Th{Q} \Proves \lnot(!A \lor !B)$ por la lógica.
+%
+\item Supongamos que $\bforall{x<t}{!A(x)}$ es verdadera en~$\Struct{N}$,
+donde $t$ es un término cerrado y $k=\Value{t}{N}$. Por la hipótesis de inducción
+y la lógica, si $!A(\num n)$ es verdadera en~$\Struct{N}$ para todo
+$n < \Value{t}{N}$, entonces $\Th{Q} \Proves
+!A(\num 0) \land \dots \land !A(\num{k-1})$. Por
+\olref{lem:bounded-quant-equiv}, se sigue que
+$\Th{Q} \Proves \bforall{x<t}{!A(x)}$.
+%
+\item El caso del cuantificador existencial acotado, en el que tenemos
+!!a{sentence} de la forma $\bexists{x < t}{!A(x)}$, es semejante al del
+cuantificador universal acotado.
+%
+\item Supongamos que $\lnot \bforall{x<t}{!A(x)}$ es verdadera en~$\Struct{N}$,
+donde $t$ es un término cerrado. Esta !!{sentence} es equivalente a la
+!!{sentence} $\bexists{x<t}{\lnot !A(x)}$, y la equivalencia es derivable
+en~$\Th{Q}$, por lo que podemos aplicar el razonamiento para cuantificadores
+existenciales acotados, usando la hipótesis de inducción para las instancias
+de $\lnot !A(x)$.
+%
+\item De manera análoga, supongamos que $\lnot \bexists{x<t}!A(x)$ es verdadera
+en $\Struct{N}$, donde $t$ es un término cerrado. Esta !!{sentence} es
+equivalente en $\Th{Q}$ a $\bforall{x<t}{\lnot!A(x)}$, por lo que podemos
+aplicar el razonamiento para cuantificadores universales acotados, usando
+la hipótesis de inducción para las instancias de $\lnot !A(x)$.
+%
+\item Por último, supongamos que $\lnot !A$ es verdadera en $\Struct{N}$.
+Los únicos casos restantes son aquel en que $!A$ es atómica y aquel en que
+$\lnot !A \ident \lnot\lnot !B$ para alguna !!{sentence} $\Delta_0$ $!B$. Si
+$!A$ es atómica, entonces, por \olref{lem:atomic-completeness},
+$\Th{Q} \Proves \lnot !A$. Si $\lnot !A \ident \lnot\lnot !B$, entonces, por
+la lógica, es demostrablemente equivalente en~$\Th{Q}$ a~$!B$, que es
+verdadera en~$\Struct{N}$ porque $\lnot !A$ es verdadera en~$\Struct{N}$. Por
+la hipótesis de inducción tenemos, por tanto, que $\Th{Q} \Proves \lnot !A$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Dé una demostración detallada del caso existencial de
+\olref{lem:delta0-completeness}.
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:sigma1-completeness}
+Si $!A$ es una !!{sentence} $\Sigma_1$ verdadera en~$\Struct{N}$, entonces
+$\Th{Q} \Proves !A$.
+\end{thm}
+
+\begin{proof}
+Si $\lexists{x}!A(x)$ es una !!{sentence} $\Sigma_1$ verdadera
+en~$\Struct{N}$, entonces existen un número natural~$n$ y una asignación de
+variables~$s$ tales que $s(x) = n$ y $\Sat{N}{!A(x)}[s]$. Por los hechos
+estándar sobre la relación de satisfacción, se sigue que
+$\Sat{N}{!A(\num n)}$. Pero $!A(\num n)$ es una !!{formula} $\Delta_0$, por lo
+que, por \olref{lem:delta0-completeness}, tenemos que
+$\Th{Q} \Proves !A(\num n)$ y, por consiguiente, por la lógica también tenemos
+que $\Th{Q} \Proves \lexists[x][!A(x)]$.
+\end{proof}
+
+\end{document}

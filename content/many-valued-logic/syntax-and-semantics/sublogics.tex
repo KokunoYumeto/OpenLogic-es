@@ -1,0 +1,92 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{sub}
+
+\olsection{Las lógicas plurivalentes como sublógicas de~$\LogCL$}
+
+Las lógicas plurivalentes usuales se definen mediante matrices en las que el
+valor de una función de verdad, cuando sus argumentos pertenecen a
+$\{\True, \False\}$, coincide con el de las funciones de verdad clásicas. En
+concreto, en estas lógicas, si $x \in \{\True, \False\}$, entonces
+$\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$; y para toda $\star$ que sea
+una de $\land$, $\lor$, $\lif$, si $x, y \in \{\True, \False\}$, entonces
+$\tf{\star}[\Log L](x,y) = \tf{\star}[\LogCL](x,y)$. En otras palabras, las
+funciones de verdad de $\lnot$, $\land$, $\lor$, $\lif$, restringidas a
+$\{\True,\False\}$, son exactamente las funciones de verdad clásicas.
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  Supongamos que una lógica plurivalente~$\Log L$ contiene en su lenguaje las
+  conectivas $\lnot$, $\land$, $\lor$, $\lif$, que $\True, \False \in V$, y
+  que sus funciones de verdad satisfacen:
+  \begin{enumerate}
+    \item\ollabel{prop:not} $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$ si $x =
+    \True$ o $x = \False$;
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y) = \tf{\land}[\LogCL](x,y)$,
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y) = \tf{\lor}[\LogCL](x,y)$,
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$,
+    si $x, y \in \{\True, \False\}$.
+  \end{enumerate}
+  Entonces, para toda valuación $\pAssign v$ en~$V$ tal que $\pAssign
+  v(p) \in \{\True,\False\}$ para toda !!{propositional variable}~$p$,
+  $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ para toda
+  !!{formula}~$!A$ construida a partir de !!{propositional variable}s
+  utilizando únicamente estas conectivas.
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre~$!A$.
+  \begin{enumerate}
+  \item Si $!A \ident p$ es atómica, tenemos $\pValue v[\Log L](!A) =
+  \pAssign v(p) = \pValue
+  v[\LogCL](!A)$.
+  \item Si $!A \ident \lnot B$, tenemos
+  \begin{align*}
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{por \olref[val]{defn:pValue}}\\
+    & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{por hipótesis de inducción}\\
+    & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
+&&\text{por el supuesto \olref{prop:not},}\\
+&&&\text{pues $\pValue v[\LogCL](!B) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{por \olref[val]{defn:pValue}}.
+\end{align*}
+\item Si $!A \ident (!B \land !C)$, tenemos
+\begin{align*}
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{por \olref[val]{defn:pValue}}\\
+  & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{por hipótesis de inducción}\\
+  & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
+&&\text{por el supuesto \olref{prop:land},}\\
+&&&\text{pues $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{por \olref[val]{defn:pValue}}.
+\end{align*}
+\end{enumerate}
+Los casos en que $!A \ident (!B \lor !C)$ y $!A \ident (!B \lif !C)$ son
+análogos.
+\end{proof}
+
+\begin{cor}
+  Para fórmulas construidas únicamente con las cuatro conectivas anteriores,
+  si una lógica plurivalente satisface las condiciones de
+  \olref{prop:mvl-cl}, $\True \in V^+$ y $\False \notin V^+$, entonces
+  ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$; es decir, si $\Gamma
+  \Entails[\Log L] !B$, entonces $\Gamma \Entails[\LogCL] !B$. En
+  particular, toda tautología de $\Log L$ es también una tautología clásica.
+\end{cor}
+
+\begin{proof}
+  Demostramos la contrapositiva. Supongamos que $\Gamma \Entails/[\LogCL]
+  !B$. Entonces existe alguna !!{valuation}~$\pAssign v\colon \PVar \to
+  \{\True, \False\}$ tal que $\pValue v[\LogCL](!A) = \True$ para toda
+  $!A \in \Gamma$ y $\pValue v[\LogCL](!B) = \False$. Como $\True,
+  \False \in V$, la !!{valuation}~$\pAssign v$ es también !!a{valuation}
+  para~$\Log L$. Por \olref{prop:mvl-cl}, $\pValue v[\Log L](!A) = \True$
+  para toda $!A \in \Gamma$ y $\pValue v[\Log L](!B) = \False$. Como
+  $\True \in V^+$ y $\False \notin V^+$, esto significa que $\pSat{v}{\Gamma}[\Log L]$ y
+  $\pSat/{v}{!B}[\Log L]$; es decir,
+  $\Gamma \Entails/[\Log L] !B$.
+\end{proof}
+\end{document}

@@ -1,0 +1,214 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{tab}{sou}
+
+\olsection{Corrección de los \usetoken{P}{tableau} intuicionistas}
+
+\begin{explain}
+  Para mostrar que los !!{tableau}s intuicionistas son correctos, debe
+  demostrarse que, si
+  \[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  tiene un !!{tableau} cerrado, entonces $!B_1, \dots, !B_n \Entails !A$. Es
+  más fácil demostrar la contrapositiva: si, para algún $\mModel{M}$ y algún
+  mundo~$w$, $\mSat{M}{!B_i}[w]$ para todo $i=1$, \dots,~$n$, pero
+  $\mSat/{M}{!A}[w]$, entonces ningún !!{tableau} puede cerrarse. Tal
+  contramodelo muestra que los supuestos iniciales del !!{tableau} son
+  satisfacibles. La estrategia de la demostración consiste en mostrar que,
+  siempre que todas las !!{formula}s con prefijo de una rama de !!a{tableau}
+  sean satisfacibles, cualquier aplicación de una regla produce al menos una
+  rama extendida que también es satisfacible. Como las ramas cerradas son
+  insatisfacibles, todo !!{tableau} para un conjunto satisfacible de
+  !!{formula}s con prefijo debe tener al menos una rama abierta.
+
+  Para aplicar esta estrategia en el caso intuicionista, debe ampliarse la
+  definición de ``satisfacible'' a los modelos relacionales y los prefijos. Una vez hecho esto, la
+  demostración es directa.
+\end{explain}
+
+\begin{defn}
+  Sea $P$ un conjunto de prefijos, es decir, $P \subseteq (\PosInt)^* \setminus
+  \{\emptyseq\}$, y sea $\mModel{M}$ un modelo. Una función~$f\colon P \to W$
+  es una \emph{interpretación de}~$P$ en~$\mModel{M}$ si, siempre que
+  $\sigma,\tau \in P$ y $\sigma$ sea un segmento inicial de $\tau$, se tiene
+  $Rf(\sigma)f(\tau)$.
+
+  Con respecto a una interpretación de prefijos~$P$, puede definirse:
+  \begin{enumerate}
+  \item $\mModel{M}$ satisface $\sFmla{\True}{!A}[\sigma]$ si y solo si
+    $\mSat{M}{!A}[f(\sigma)]$.
+  \item $\mModel{M}$ satisface $\sFmla{\False}{!A}[\sigma]$ si y solo si
+    $\mSat/{M}{!A}[f(\sigma)]$.
+  \end{enumerate}
+\end{defn}
+
+Obsérvese que $\sigma.{*}$ denota $\sigma$, $\sigma.n_1$,
+$\sigma.n_1.n_2$, \dots. Por la definición, si $\sigma$ y $\sigma.{*}$
+pertenecen a $P$, se tiene $Rf(\sigma)f(\sigma.{*})$. 
+
+\begin{defn}
+  Sea $\Gamma$ un conjunto de !!{formula}s con prefijo, y sea $P(\Gamma)$ el
+  conjunto de los prefijos que aparecen en él. Si $f$ es una interpretación
+  de~$P(\Gamma)$ en $\mModel{M}$, se dice que $\mModel{M}$ satisface $\Gamma$
+  con respecto a~$f$, $\mSat{M}{\Gamma}[f]$, si $\mModel{M}$ satisface cada
+  !!{formula} con prefijo de~$\Gamma$ con respecto a~$f$. $\Gamma$ es
+  \emph{satisfacible} si y solo si existe un modelo~$\mModel{M}$ y una
+  interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$.
+\end{defn}
+
+\begin{prop}
+  Si $\Gamma$ contiene tanto $\sFmla{\True}{!A}[\sigma]$ como
+  $\sFmla{\False}{!A}[\sigma.{*}]$ para alguna !!{formula}~$!A$ y algún
+  prefijo~$\sigma$, o si contiene $\sFmla{\True}{\lfalse}[\sigma]$, entonces
+  $\Gamma$ es insatisfacible.
+\end{prop}
+
+\begin{proof}
+  Como siempre se cumple $\mSat/{M}{\lfalse}[f(\sigma)]$, un $\Gamma$ que
+  contenga $\sFmla{\True}{\lfalse}[\sigma]$ es insatisfacible.
+
+  Supongamos que $\mSat{M}{!A}[f(\sigma)]$. Como
+  $Rf(\sigma)f(\sigma.{*})$, por \olref[sem][rel]{prop:true-monotonic} se
+  cumple $\mSat{M}{!A}[f(\sigma.{*})]$. Por tanto, no pueden darse a la vez
+  $\mSat{M}{!A}[f(\sigma)]$ y $\mSat/{M}{!A}[f(\sigma.{*})]$.
+\end{proof}
+
+\begin{thm}[Corrección]
+  \ollabel{thm:tableau-soundness}
+  Si todos los supuestos de $\Gamma$ tienen el prefijo $1$ y $\Gamma$ tiene un
+  !!{tableau} cerrado, entonces $\Gamma$ es insatisfacible.
+\end{thm}
+
+\begin{proof}
+Se denomina satisfacible a una rama de !!a{tableau} si y solo si el conjunto de
+!!{signed formula}s que contiene es satisfacible, y se denomina satisfacible a
+!!a{tableau} si contiene al menos una rama satisfacible.
+
+Se muestra lo siguiente: extender un !!{tableau} satisfacible mediante una de
+las reglas de inferencia siempre produce un !!{tableau} satisfacible. Esto
+demostrará el teorema: todo !!{tableau} cerrado se obtiene aplicando reglas de
+inferencia al !!{tableau} que consta únicamente de supuestos de~$\Gamma$. Por
+tanto, si $\Gamma$ fuera satisfacible, cualquier !!{tableau} para él sería
+satisfacible. Sin embargo, es evidente que un !!{tableau} cerrado no es
+satisfacible, pues todas sus ramas están cerradas y las ramas cerradas son
+insatisfacibles.
+
+En los tableaux considerados, todos los supuestos iniciales tienen el prefijo
+$1$. En cada rama, el conjunto de prefijos usados es cerrado bajo segmentos
+iniciales no vacíos: esto se cumple inicialmente y se conserva al añadir un
+hijo de un prefijo usado. Por tanto, un prefijo nuevo $\sigma.n$ no tiene
+ninguna extensión que ya esté usada en la rama.
+
+Supóngase que se tiene un !!{tableau} satisfacible, es decir, !!a{tableau} con
+al menos una rama satisfacible. La aplicación de una regla de inferencia añade
+!!{signed formula}s a una rama o divide una rama en dos. Si el !!{tableau} tiene
+una rama satisfacible que no es extendida por la aplicación de la regla en
+cuestión, esta sigue siendo una rama satisfacible en el !!{tableau} extendido,
+por lo que este es satisfacible. Así pues, solo debe considerarse el caso en que
+se aplica una regla a una rama satisfacible.
+
+Sea $\Gamma$ el conjunto de !!{signed formula}s de esa rama, y sea
+$\sFmla{S}{!A}[\sigma] \in \Gamma$ la !!{signed formula} a la que se aplica la
+regla. Si la regla no produce una rama dividida, debe mostrarse que la rama
+extendida, es decir, $\Gamma$ junto con las conclusiones de la regla, sigue
+siendo satisfacible. Si la regla produce una rama dividida, debe mostrarse que
+al menos una de las dos ramas resultantes es satisfacible.
+\begin{enumerate}
+\item La rama se amplía aplicando $\TRule{\True}{\lnot}$ a
+  $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Entonces la rama extendida
+  contiene las !!{signed formula}s $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma.{*}]\}$. Supóngase $\mSat{M}{\Gamma}[f]$. En
+  particular, $\mSat{M}{\lnot !B}[f(\sigma)]$. Por tanto,
+  $\mSat/{M}{!B}[w]$ para todo $w$ tal que $Rf(\sigma)w$, lo que incluye
+  $f(\sigma.{*})$. Así, $\mModel{M}$ satisface
+  $\sFmla{\False}{!B}[\sigma.{*}]$ con respecto a~$f$.
+\item La rama se amplía aplicando $\TRule{\False}{\lnot}$ a
+  $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$: ejercicio.
+\item La rama se amplía aplicando $\TRule{\True}{\land}$ a
+  $\sFmla{\True}{!B \land !C}[\sigma] \in \Gamma$, lo que produce dos nuevas
+  !!{signed formula}s en la rama: $\sFmla{\True}{!B}[\sigma]$ y
+  $\sFmla{\True}{!C}[\sigma]$. Supóngase $\mSat{M}{\Gamma}[f]$; en particular,
+  $\mSat{M}{!B \land !C}[f(\sigma)]$. Entonces $\mSat{M}{!B}[f(\sigma)]$ y
+  $\mSat{M}{!C}[f(\sigma)]$. Esto significa que $\mModel{M}$ satisface tanto
+  $\sFmla{\True}{!B}[\sigma]$ como $\sFmla{\True}{!C}[\sigma]$ con respecto
+  a~$f$.
+\item La rama se amplía aplicando $\TRule{\False}{\lor}$ a
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: ejercicio.
+\item La rama se amplía aplicando $\TRule{\False}{\lif}$ a
+  $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: esto produce dos nuevas
+  !!{signed formula}s en la rama, $\sFmla{\True}{!B}[\sigma.n]$ y
+  $\sFmla{\False}{!C}[\sigma.n]$, donde $\sigma.n$ es un prefijo nuevo en la
+  rama; es decir, $\sigma.n \notin P(\Gamma)$. 
+  
+  Como $\Gamma$ es satisfacible, existen un $\mModel{M}$ y una
+  interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$; en
+  particular, $\mSat/{M}{!B \lif !C}[f(\sigma)]$. Debe mostrarse que $\Gamma
+  \cup \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$ es satisfacible. Para ello se
+  define una interpretación de $P(\Gamma) \cup \{\sigma.n\}$ como sigue:
+  
+  Como $\mSat/{M}{!B \lif !C}[f(\sigma)]$, existe un $w \in W$ tal que
+  $Rf(\sigma)w$, $\mSat{M}{!B}[w]$ y $\mSat/{M}{!C}[w]$. Sea $f'$ como
+  $f$, salvo que $f'(\sigma.n) = w$. Como $f'(\sigma) = f(\sigma)$ y
+  $Rf(\sigma)w$, se tiene $Rf'(\sigma)f'(\sigma.n)$. Todo prefijo antiguo
+  que sea segmento inicial de $\sigma.n$ es un segmento inicial de $\sigma$,
+  y la relación con el nuevo mundo se obtiene por transitividad. Como no hay
+  extensiones antiguas de $\sigma.n$, no surgen otras condiciones, salvo la
+  reflexividad. Así, $f'$ es una interpretación de $P(\Gamma) \cup \{\sigma.n\}$. Evidentemente,
+  $\mSat{M}{!B}[f'(\sigma.n)]$ y $\mSat/{M}{!C}[f'(\sigma.n)]$. Como
+  $f(\sigma') = f'(\sigma')$ para todos los prefijos $\sigma' \in P(\Gamma)$,
+  $\mSat{M}{\Gamma}[f']$. Por tanto, $\mModel{M}, f'$ satisface $\Gamma \cup
+  \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$
+\end{enumerate}
+Considérense ahora las posibles inferencias que dividen una rama en dos.
+\begin{enumerate}
+\item La rama se amplía aplicando $\TRule{\False}{\land}$ a
+  $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, lo que produce dos ramas:
+  una izquierda que continúa por $\sFmla{\False}{!B}[\sigma]$ y una derecha
+  que continúa por $\sFmla{\False}{!C}[\sigma]$. Supóngase
+  $\mSat{M}{\Gamma}[f]$; en particular, $\mSat/{M}{!B \land !C}[f(\sigma)]$.
+  Entonces $\mSat/{M}{!B}[f(\sigma)]$ o $\mSat/{M}{!C}[f(\sigma)]$. En el
+  primer caso, $\mModel{M}, f$ satisface $\sFmla{\False}{!B}[\sigma]$; es decir,
+  la rama izquierda es satisfacible. En el segundo, $\mModel{M}, f$ satisface
+  $\sFmla{\False}{!C}[\sigma]$; es decir, la rama derecha es satisfacible.
+\item La rama se amplía aplicando $\TRule{\True}{\lor}$ a
+    $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$: ejercicio.
+\item La rama se amplía aplicando $\TRule{\True}{\lif}$ a
+    $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$: ejercicio.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Complete la demostración de \olref[int][tab][sou]{thm:tableau-soundness}.
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
+\end{cor}
+
+\begin{proof}
+  Si $\Gamma \Proves !A$, entonces, para algunos $!B_1$, \dots, $!B_n \in
+  \Gamma$, $\Delta = \{\sFmla{\False}{!A}[1], \sFmla{\True}{!B_1}[1], \dots,
+  \sFmla{\True}{!B_n}[1]\}$ tiene un !!{tableau} cerrado. Se desea mostrar que
+  $\Gamma \Entails !A$. Supóngase lo contrario; entonces, para algún
+  $\mModel{M}$ y algún $w$, $\mSat{M}{!B_i}[w]$ para $i=1$, \dots,~$n$, pero
+  $\mSat/{M}{!A}[w]$. Sea $f(1) = w$; entonces $f$ es una interpretación
+  de~$P(\Delta)$ en~$\mModel{M}$, y $\mModel{M}$ satisface~$\Delta$ con respecto
+  a~$f$. Pero, por \olref{thm:tableau-soundness}, $\Delta$ es insatisfacible,
+  pues tiene un !!{tableau} cerrado, lo cual es una contradicción. Por tanto,
+  debe tenerse finalmente $\Gamma \Entails !A$.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+Si $\Proves !A$, entonces $!A$ es verdadera en todos los modelos.
+\end{cor}
+
+\end{document}

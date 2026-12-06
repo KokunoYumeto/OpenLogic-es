@@ -1,0 +1,132 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{axd}{pro}}
+      {\olfileid[es]{pl}{axd}{pro}}
+
+\olsection{Ejemplos de \usetoken{p}{derivation}}
+
+
+\begin{ex}
+Supongamos que queremos demostrar $(\lnot !D \lor !E) \lif (!D \lif !E)$.
+Es evidente que esta no es una instancia de ninguno de nuestros axiomas, por
+lo que debemos utilizar la regla \MP{} para derivarla. Nuestra única
+regla es MP, que, dados $!A$ y $!A \lif !B$, nos permite justificar~$!B$.
+Una estrategia consistiría en utilizar \olref[prp]{ax:lor3} tomando $!A$
+como $\lnot !D$, $!B$ como $!E$ y $!C$ como $!D \lif !E$; es decir, la
+instancia
+\[
+(\lnot !D \lif (!D \lif !E)) \lif ((!E \lif (!D \lif !E)) \lif ((\lnot
+!D \lor !E) \lif (!D \lif !E))).
+\]
+¿Por qué? Dos aplicaciones de MP producen la última parte, que es lo que
+buscamos. Y vemos fácilmente que $\lnot !D \lif (!D \lif !E)$ es una
+instancia de \olref[prp]{ax:lnot2}, y que $!E \lif (!D \lif !E)$ es una
+instancia de \olref[prp]{ax:lif1}. Por tanto, nuestra !!{derivation} es:
+\begin{derivation}
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+  3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:identity}
+Intentemos encontrar !!a{derivation} de $!D \lif !D$. No es una instancia
+de un axioma, por lo que debemos utilizar \MP{} para derivarla.
+\olref[prp]{ax:lif1} es un axioma de la forma~$!A \lif !B$ al que podríamos
+aplicar~\MP. Para que sea útil, por supuesto, la !!{formula}~$!B$ que \MP{} justificaría
+como paso correcto en este caso tendría que ser~$!D \lif !D$, pues eso es lo
+que queremos !!{derive}. Esto significa que $!A$ también tendría que ser
+$!D$; es decir, podríamos examinar esta instancia de
+\olref[prp]{ax:lif1}:
+\[
+!D \lif (!D \lif !D)
+\]
+Para aplicar \MP, también tendríamos que justificar la segunda premisa
+correspondiente, a saber,~$!A$. Pero, en nuestro caso, sería~$!D$, y no
+podremos !!{derive}~$!D$ por sí sola. Por tanto, necesitamos otra estrategia.
+
+El otro axioma que contiene únicamente~$\lif$ es \olref[prp]{ax:lif2}; es
+decir,
+\[
+(!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C))
+\]
+Podríamos llegar al último condicional anidado aplicando \MP{} dos veces. De
+nuevo, esto significaría que queremos una instancia de \olref[prp]{ax:lif2}
+en la que $!A \lif !C$ sea $!D \lif !D$, la !!{formula} que buscamos.
+Entonces, naturalmente, tanto $!A$ como $!C$ son~$!D$. ¿Cómo debemos elegir
+$!B$ para que tanto $!A \lif (!B \lif !C)$ como $!A \lif !B$, es decir, en
+nuestro caso $!D \lif (!B \lif !D)$ y $!D \lif !B$, sean también
+!!{derivable}s? Pues bien, la primera ya es una instancia de
+\olref[prp]{ax:lif1}, sea cual sea la elección de $!B$. Y $!D \lif !B$ sería
+otra instancia de \olref[prp]{ax:lif1} si $!B$ fuera $(!D \lif !D)$. Por
+tanto, nuestra !!{derivation} es:
+\begin{derivation}
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+  3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  5. & $!D \lif !D$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:chain}
+A veces queremos mostrar que existe !!a{derivation} de cierta !!{formula} a
+partir de otras !!{formula}s~$\Gamma$. Por ejemplo, mostremos que podemos
+!!{derive} $!A \lif !C$ a partir de $\Gamma = \{!A \lif !B, !B \lif !C\}$.
+\begin{derivation}
+  1. & $!A \lif !B$ & \Hyp\\
+  2. & $!B \lif !C$ & \Hyp\\
+  3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+  4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  7. & $!A \lif !C$ & 1, 6, \MP
+\end{derivation}
+Las líneas rotuladas «\Hyp» (por «hipótesis») indican que la !!{formula} de
+esa línea es !!a{element} de~$\Gamma$.
+\end{ex}
+
+\begin{prop}
+  \ollabel{prop:chain} Si $\Gamma \Proves !A \lif !B$ y $\Gamma \Proves !B
+  \lif !C$, entonces $\Gamma \Proves !A \lif !C$.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $\Gamma \Proves !A \lif !B$ y $\Gamma \Proves !B \lif
+  !C$. Entonces existe !!a{derivation} de $!A \lif !B$ a partir
+  de~$\Gamma$, y también !!a{derivation} de~$!B \lif !C$ a partir
+  de~$\Gamma$. Combinémoslas en una sola !!{derivation} concatenándolas.
+  Añadamos ahora las líneas 3--7 de la !!{derivation} del ejemplo anterior.
+  Esta es !!a{derivation} de $!A \lif !C$ ---la última línea de la nueva
+  !!{derivation}--- a partir de~$\Gamma$. Obsérvese que las justificaciones
+  de las líneas 4 y~7 siguen siendo válidas si se sustituye la referencia a
+  la línea~1 por una referencia a la última línea de la !!{derivation} de
+  $!A \lif !B$, y la referencia a la línea~2 por una referencia a la última
+  línea de la !!{derivation} de~$!B \lif !C$.
+\end{proof}
+
+\begin{prob}
+Demuestre que se cumplen las afirmaciones siguientes exhibiendo
+!!{derivation}s a partir de los axiomas:
+\begin{enumerate}
+\item $(!A \land !B) \lif (!B \land !A)$;
+\item $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$;
+\item $\lnot(!A \lor !B) \lif \lnot !A$.
+\end{enumerate}
+\end{prob}
+
+
+
+\end{document}

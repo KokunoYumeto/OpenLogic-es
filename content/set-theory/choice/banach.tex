@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{banach}
+\olsection{La paradoja de Banach--Tarski}
+
+También podríamos intentar justificar la elección, como Boolos intentó
+justificar el reemplazo, apelando a consideraciones \emph{extrínsecas}
+(véase \olref[replacement][extrinsic]{sec}). Al fin y al cabo, adoptar la
+elección tiene muchas consecuencias deseables: la posibilidad de comparar
+todos los cardinales; la posibilidad de ordenar bien todo conjunto; la
+posibilidad de tratar los cardinales como un tipo particular de ordinal; etc. 
+
+Sin embargo, a veces se afirma que la elección tiene consecuencias
+\emph{indeseables}. Esto se debe principalmente a un resultado de
+\cite{BanachTarski1924}. 
+
+\begin{thm}[Paradoja de Banach--Tarski (en $\ZFC$)]
+Toda bola de radio positivo en $\Real^3$ puede descomponerse en un número finito de piezas que pueden
+reensamblarse (mediante rotaciones y traslaciones) para formar dos copias de
+esa bola.
+\end{thm}
+\noindent 
+A primera vista, esto resulta un tanto asombroso. Es evidente que las dos
+bolas tienen el \emph{doble} de volumen que la bola original. Pero los
+movimientos rígidos---rotaciones y traslaciones---no alteran el volumen. Así
+que parece que Banach--Tarski nos permite crear mágicamente materia nueva.
+
+Y hay algo peor.\footnote{Véase \citet[teorema 3.12]{Wagon2016}.} Un
+razonamiento similar muestra que un guisante puede cortarse en un número
+finito de piezas que después pueden reensamblarse (mediante rotaciones y
+traslaciones) para formar una entidad con la forma y el tamaño del Big Ben.
+
+Sin embargo, nada de esto puede demostrarse a partir de $\ZF$ por sí sola.\footnote{Aunque
+Banach--Tarski puede demostrarse con principios estrictamente más débiles que
+la elección; véase \citet[303]{Wagon2016}.} Así pues, nos enfrentamos a una
+decisión: rechazar la elección o aprender a convivir con la «paradoja». 
+
+Vamos a sugerir que deberíamos aprender a convivir con la «paradoja». De
+hecho, no creemos que sea una gran paradoja. En particular, no vemos por qué
+resulta más o menos paradójica que cualquiera de los siguientes
+resultados:\footnote{\citet[276--7]{Potter2004},
+\citet[16]{Weston2003} y \citet[31, 308--9]{Wagon2016} formulan
+observaciones similares con otros ejemplos.}
+\begin{enumerate}
+	\item Hay tantos puntos en el intervalo $(0,1)$ como en  $\Real$. 
+	\\\emph{Demostración}: considérese $\tan(\pi(r-\nicefrac{1}{2}))$.
+	\item Hay tantos puntos en una recta como en un cuadrado.
+	\\Véanse \olref[his][set][pathology]{sec} y \olref[his][set][cantorplane]{sec}.
+	\item Existen curvas que llenan el espacio. 
+	\\Véanse \olref[his][set][pathology]{sec} y \olref[his][set][hilbertcurve]{sec}.
+\end{enumerate}
+Ninguno de estos tres resultados requiere la elección. De hecho, hoy los
+consideramos simplemente fragmentos sorprendentes y hermosos de las
+matemáticas. Quizá deberíamos adoptar la misma actitud ante la paradoja de
+Banach--Tarski.
+
+Sin duda, aquí se requiere una observación técnica, pero basta con mantener la
+calma. Los movimientos rígidos conservan el volumen. Por consiguiente, las
+cinco\footnote{Hemos enunciado la paradoja en términos de «un número finito de
+piezas». De hecho, \citet{Robinson1947} demostró que la descomposición puede
+realizarse con \emph{cinco} piezas (pero no con menos). Para una demostración,
+véase \citet[pp.~66--7]{Wagon2016}.} piezas en las que se descompone la bola
+no pueden ser todas \emph{medibles}. Dicho de manera aproximada, no puede
+asignarse un volumen a todas estas piezas de modo compatible con las
+propiedades habituales del volumen. Deben concebirse como
+«dispersiones infinitas» de puntos imposibles de representar. Ahora bien,
+quizá resulte «extraño» concebir tales conjuntos «infinitamente dispersos».
+Pero su existencia parece derivarse del mandato, plasmado en \stagesacc{}, de
+formar \emph{todas las colecciones posibles} de conjuntos disponibles con
+anterioridad. 
+
+Si nada de esto convence, he aquí un último argumento (extrínseco) a favor de
+aceptar la paradoja de Banach--Tarski. De él se sigue inmediatamente el mejor
+chiste matemático de todos los tiempos:
+\begin{enumerate}
+	\item[] \emph{Pregunta}. ¿Cuál es un anagrama de «Banach--Tarski»? 
+	\item[] \emph{Respuesta}. «Banach--Tarski Banach--Tarski».
+\end{enumerate}
+
+\end{document}

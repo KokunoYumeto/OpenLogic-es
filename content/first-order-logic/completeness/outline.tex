@@ -1,0 +1,168 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: outline
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{com}{out}}
+      {\olfileid[es]{pl}{com}{out}}
+
+\olsection{Esquema de la demostración}
+
+La demostración del teorema de completitud es algo compleja, y es fácil
+perderse en una primera lectura. Esbocemos, pues, la demostración. El primer
+paso es un cambio de perspectiva que nos permite ver una vía para demostrar
+el resultado. Cuando se concibe la completitud como «siempre que $\Gamma
+\Entails !A$, entonces $\Gamma \Proves !A$», puede resultar difícil incluso
+encontrar una idea: para mostrar que $\Gamma \Proves !A$ debemos encontrar
+!!a{derivation}, y no parece que la hipótesis $\Gamma \Entails !A$ nos ayude
+en modo alguno. Para algunos sistemas de demostración es posible construir
+directamente !!a{derivation}, pero nosotros adoptaremos un enfoque
+ligeramente distinto. El cambio de perspectiva necesario es el siguiente: la
+completitud también puede formularse así: «si $\Gamma$ es consistente,
+entonces es satisfacible». Quizá podamos utilizar la información contenida
+en~$\Gamma$, junto con la hipótesis de que es consistente, para construir
+\iftag{FOL}{!!a{structure}}{!!a{valuation}} que satisfaga cada
+\iftag{FOL}{!!{sentence}}{!!{formula}} de~$\Gamma$. Después de todo, sabemos
+qué clase de \iftag{FOL}{!!{structure}}{!!{valuation}} buscamos: ¡una que
+sea tal como la describe $\Gamma$!{}
+
+Si $\Gamma$ solo contiene \iftag{FOL}{!!{sentence}s
+  atómicas}{!!{propositional variable}s}, es fácil construir un modelo
+para él.\iftag{FOL}{ Supongamos que todas las !!{sentence}s atómicas tienen
+  la forma $\Atom{P}{a_1,\dots,a_n}$, donde los $a_i$ son
+  !!{constant}s.}{} Todo lo que debemos hacer es proponer
+\iftag{FOL}{%
+  !!a{domain}~$\Domain{M}$ y una asignación para~$P$ tales que
+  $\Sat{M}{\Atom{P}{a_1,\ldots,a_n}}$. Pero esto no es muy difícil:
+  establezcamos $\Domain{M} = \Nat$, $\Assign{\Obj c_i}{M} = i$ y, para cada
+  $\Atom{P}{a_1,\ldots,a_n} \in \Gamma$, incluyamos la tupla $\tuple{k_1,
+    \dots, k_n}$ en $\Assign{P}{M}$, donde $k_i$ es el índice del símbolo de
+  constante~$a_i$ (es decir, $a_i \ident \Obj c_{k_i}$).}{%
+  !!a{valuation}~$\pAssign{v}$ tal que $\pSat{v}{p}$ para todo $p \in
+  \Gamma$. Pues bien, sea $\pAssign{v}(p) = \True$ si y solo si $p \in
+  \Gamma$.}
+
+Supongamos ahora que $\Gamma$ contiene alguna !!{formula}~$\lnot !B$, con
+$!B$ atómica. Podríamos temer que la construcción de
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ interfiera con la posibilidad de hacer
+verdadera $\lnot !B$. Pero aquí entra en juego la consistencia de~$\Gamma$:
+si $\lnot !B \in \Gamma$, entonces $!B \notin \Gamma$, pues de lo contrario
+$\Gamma$ sería inconsistente. Y si $!B \notin \Gamma$, según nuestra
+construcción de~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$,
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, de modo que
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$. Hasta aquí, todo marcha bien.
+
+¿Qué ocurre si $\Gamma$ contiene fórmulas complejas, no atómicas? Supongamos
+que contiene $!A \land !B$. Para hacerla verdadera, debemos proceder como si
+tanto $!A$ como $!B$ pertenecieran a~$\Gamma$. Y si $!A \lor !B \in
+\Gamma$, tendremos que hacer verdadera al menos una de ellas; es decir,
+proceder como si una de ellas perteneciera a~$\Gamma$.
+
+Esto sugiere la idea siguiente: añadimos !!{formula}s adicionales a~$\Gamma$
+de modo que (a)~el conjunto resultante siga siendo consistente; (b)~para
+cada !!{sentence} posible~$!A$, o bien $!A$ pertenezca al conjunto
+resultante, o bien pertenezca $\lnot !A$; y (c)~siempre que $!A \land !B$
+pertenezca al conjunto, también pertenezcan tanto $!A$ como $!B$; si $!A
+\lor !B$ pertenece al conjunto, también pertenezca al menos una de $!A$ y
+$!B$; etc. Continuamos este proceso (posiblemente para siempre). Denominemos
+$\Gamma^*$ al conjunto formado por $\Gamma$ y todas las !!{formula}s así añadidas. Nuestra
+construcción anterior nos proporcionaría entonces
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} para
+la que podríamos demostrar por inducción que satisface todas las oraciones
+de~$\Gamma^*$ y, por tanto, también todas las oraciones de~$\Gamma$, ya que
+$\Gamma \subseteq \Gamma^*$. Resulta que garantizar (a) y~(b) es suficiente.
+Un conjunto de oraciones para el que se cumple (b) se denomina
+\emph{completo}. Nuestra tarea será, pues, extender el conjunto consistente~$\Gamma$ a un conjunto consistente y completo~$\Gamma^*$.
+
+\iftag{FOL}{%
+Este plan presenta una dificultad: si $\lexists[x][!A(x)] \in \Gamma$,
+esperaríamos poder elegir algún !!{constant}~$c$ y añadir $!A(c)$ durante
+el proceso. Pero ¿cómo sabemos que siempre podemos hacerlo? Quizá nuestro
+lenguaje solo contenga unos pocos !!{constant}s, y para cada uno de ellos
+tengamos $\lnot !A(c) \in \Gamma$. No podemos añadir también $!A(c)$, pues
+esto volvería inconsistente el conjunto, y no sabríamos si $\Struct{M}$ debe
+hacer verdadera $!A(c)$ o $\lnot !A(c)$. Además, podría ocurrir que $\Gamma$
+solo contuviera oraciones de un lenguaje que no posee ningún símbolo de
+constante (por ejemplo, el lenguaje de la teoría de conjuntos).
+
+La solución de este problema consiste simplemente en añadir al principio
+infinitas constantes, junto con oraciones que las vinculen con los
+cuantificadores de la manera adecuada. (Por supuesto, debemos verificar que
+esto no puede introducir una inconsistencia.)
+
+Nuestra construcción original funciona bien si las oraciones atómicas solo
+contienen !!{constant}s. Pero el lenguaje podría contener también
+!!{function}s. En ese caso podría resultar difícil encontrar las funciones
+adecuadas sobre~$\Nat$ que deban asignarse a estos !!{function}s para que
+todo funcione. He aquí, pues, otro recurso: en lugar de utilizar $i$ para
+interpretar $\Obj c_i$, tomemos como dominio el propio conjunto de
+!!{constant}s. Entonces $\Struct M$ puede asignar cada !!{constant} a sí
+mismo: $\Assign{\Obj c_i}{M} = \Obj c_i$. Pero ¿por qué no ir hasta el final
+y hacer que $\Domain{M}$ sea el conjunto de todos los \emph{términos cerrados} del
+lenguaje?{} Si lo hacemos, existe una asignación evidente de funciones (que
+toman términos cerrados como argumentos y tienen términos cerrados como valores) a los
+!!{function}s: asignamos al !!{function}~$\Obj f^n_i$ la función que, dados
+como entrada $n$ términos cerrados $t_1$, \dots,~$t_n$, produce como valor el término
+$\Obj f^n_i(t_1, \dots, t_n)$.
+
+La última pieza del rompecabezas consiste en decidir qué hacer con~$\eq$. El
+!!{predicate}~$\eq$ tiene una interpretación fija:
+$\Sat{M}{\eq[t][t']}$ si y solo si $\Value{t}{M} = \Value{t'}{M}$. Ahora
+bien, si disponemos las cosas de modo que el !!{value} de un término cerrado~$t$ sea
+el propio $t$, esta !!{structure} no hará verdadera \emph{ninguna} oración
+de la forma $\eq[t][t']$, salvo que $t$ y $t'$ sean exactamente el mismo
+término. Esto supone, naturalmente, un problema, pues casi toda teoría
+interesante formulada en un lenguaje con !!{function}s tendrá como teoremas
+oraciones $\eq[t][t']$ en las que $t$ y $t'$ no sean el mismo término (por
+ejemplo, en teorías de la aritmética: $\eq[(\Obj 0+ \Obj 0)][\Obj 0]$). Para
+resolver este problema modificamos el dominio de~$\Struct M$: en lugar de
+utilizar términos como objetos de~$\Domain{M}$, utilizamos conjuntos de
+términos, y cada conjunto contiene todos aquellos términos que las oraciones
+de~$\Gamma$ exigen que sean iguales. Así, por ejemplo, si $\Gamma$ es una
+teoría de la aritmética, uno de estos conjuntos contendrá $\Obj 0$, $(\Obj 0
++ \Obj 0)$, $(\Obj 0 \times \Obj 0)$, etc. Este será el conjunto que
+asignemos a $\Obj 0$, y resultará que este conjunto es también el valor de
+todos los términos que contiene; por ejemplo, también de $(\Obj 0 + \Obj
+0)$. Por tanto, la oración $\eq[(\Obj 0+ \Obj 0)][\Obj 0]$ será verdadera en
+esta !!{structure} revisada.}{}
+
+Esto es lo que haremos. Primero investigaremos las propiedades de los
+conjuntos consistentes !!{complete}s; en particular, demostraremos que
+un conjunto consistente !!{complete} contiene $!A \land !B$ si y solo si
+contiene tanto $!A$ como~$!B$, contiene $!A \lor !B$ si y solo si contiene
+al menos una de ellas, etc. (\olref[ccs]{prop:ccs}).\iftag{FOL}{ Definiremos
+  e investigaremos después los conjuntos de oraciones «saturados». Un
+  conjunto saturado es uno que contiene condicionales que vinculan cada
+  !!{sentence} cuantificada con instancias suyas
+  (\olref[hen]{defn:henkin-exp}). Mostraremos que cualquier conjunto
+  consistente~$\Gamma$ puede extenderse siempre a un conjunto saturado~$\Gamma'$ (\olref[hen]{lem:henkin}). Si un conjunto es consistente,
+  saturado y !!{complete}, también posee la propiedad de que contiene
+  \iftag{prvEx}{$\lexists[x][!A(x)]$ si y solo si contiene $!A(t)$ para algún
+    término cerrado~$t$}{}\iftag{defEx,defAll}{}{ y
+  }\iftag{prvAll}{$\lforall[x][!A(x)]$ si y solo si contiene $!A(t)$ para
+    todo término cerrado~$t$}{} (\olref[hen]{prop:saturated-instances}).}{}
+Tomaremos entonces el conjunto\iftag{FOL}{ saturado}{} consistente~$\iftag{FOL}{\Gamma'}{\Gamma}$ y mostraremos que
+puede extenderse a un \iftag{FOL}{conjunto saturado, consistente y}{conjunto
+consistente y} !!{complete}~$\Gamma^*$
+(\olref[lin]{lem:lindenbaum}). Este conjunto $\Gamma^*$ es el que
+utilizaremos para definir \iftag{FOL}{nuestro modelo de
+  términos~$\Struct M(\Gamma^*)$}{nuestra !!{valuation}~$\pAssign v(\Gamma^*)$}.
+\iftag{FOL}{El modelo de términos tiene por dominio el conjunto de los
+  términos cerrados, y la interpretación de sus !!{predicate}s viene dada
+  por las !!{sentence}s atómicas}{La valuación está determinada por las
+  !!{propositional
+    variable}s} de~$\Gamma^*$
+(\olref[mod]{defn:termmodel}). Utilizaremos las propiedades de los conjuntos
+consistentes completos\iftag{FOL}{ y saturados}{} para mostrar que, en
+efecto, $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si y solo si
+$!A \in \Gamma^*$ (\olref[mod]{lem:truth}), y por tanto, en particular,
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\Gamma}$.
+\iftag{FOL}{Por último, consideraremos cómo definir un modelo de términos si
+  $\Gamma$ contiene también~$\eq$
+  (\olref[ide]{defn:term-model-factor}) y mostraremos que satisface~$\Gamma^*$ (\olref[ide]{lem:truth}).}{}
+
+\end{document}

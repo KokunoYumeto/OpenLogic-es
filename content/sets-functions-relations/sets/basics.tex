@@ -1,0 +1,98 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: basics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{bas}
+\olsection{Extensionalidad}
+
+Un \emph{conjunto} es una colección de objetos considerada {como} un solo
+objeto. Los objetos que componen el conjunto se denominan \emph{elementos} o
+\emph{miembros} del conjunto. Si $x$ es !!a{element} de un conjunto~$A$,
+escribimos $x \in A$; en caso contrario, escribimos $x \notin A$. El conjunto
+que no tiene !!{element}s se llama \emph{conjunto vacío} y se
+denota~``$\emptyset$''.
+
+\begin{explain}
+No importa cómo \emph{especifiquemos} el conjunto, cómo \emph{ordenemos} sus
+!!{element}s ni, de hecho, \emph{cuántas veces} contemos sus !!{element}s.
+Lo único que importa es cuáles son sus !!{element}s. Esto se expresa en el
+siguiente principio.
+\end{explain}
+
+\begin{defn}[Extensionalidad]
+  Si $A$ y $B$ son conjuntos, entonces $A = B$ si y solo si todo
+  !!{element} de~$A$ es también !!a{element} de~$B$, y viceversa.
+\end{defn}
+
+La extensionalidad justifica cierta notación. En general, dados unos objetos
+$a_{1}$, \dots, $a_{n}$, $\{a_{1}, \dots, a_{n}\}$ es \emph{el} conjunto
+cuyos !!{element}s son $a_1, \ldots, a_n$. Destacamos la palabra
+``\emph{el}'', pues la extensionalidad nos dice que solo puede haber
+\emph{un} conjunto así. De hecho, la extensionalidad también justifica lo
+siguiente:
+  \[
+    \{a, a, b\} = \{a, b\} = \{b,a\}.
+  \] 
+Esto confirma que, al considerar conjuntos, no nos importa el orden de sus
+!!{element}s ni cuántas veces se especifiquen.
+
+\begin{tagblock}{novice}
+\begin{ex}
+Siempre que tengamos varios objetos, podemos reunirlos en un conjunto. Por
+ejemplo, el conjunto de hermanos de Richard contiene una persona, y podríamos
+escribirlo como $S=\{\textrm{Ruth}\}$. El conjunto de los enteros positivos
+menores que $4$ es $\{1, 2, 3\}$, pero también puede escribirse como $\{3, 2,
+1\}$ o incluso como $\{1, 2, 1, 2, 3\}$. Por extensionalidad, todos ellos son
+el mismo conjunto. En efecto, todo !!{element} de $\{1, 2, 3\}$ es también
+!!a{element} de $\{3, 2, 1\}$ (y de $\{1, 2, 1, 2, 3\}$), y viceversa.
+\end{ex} 
+\end{tagblock}
+
+A menudo especificaremos un conjunto mediante alguna propiedad común a sus
+!!{element}s. Para ello utilizaremos la siguiente notación abreviada:
+$\Setabs{x}{\phi(x)}$, donde $\phi(x)$ representa la propiedad que debe tener
+$x$ para contarse entre los !!{element}s del conjunto.
+
+\begin{tagblock}{novice}
+\begin{ex}
+En nuestro ejemplo, también podríamos haber especificado $S$ como
+\[
+S = \Setabs{x}{x \text{ es hermano o hermana de Richard}}.
+\]
+\end{ex}
+\end{tagblock}
+
+\begin{tagblock}{math}
+\begin{ex}
+Un número se llama \emph{perfecto} si y solo si es igual a la suma de sus
+divisores propios (es decir, números que lo dividen exactamente pero no son
+idénticos a él). Por ejemplo, $6$ es perfecto porque sus divisores propios son
+$1$, $2$ y~$3$, y $6 = 1 + 2 + 3$. De hecho, $6$ es el único entero positivo
+menor que $10$ que es perfecto. Por tanto, usando la extensionalidad, podemos
+decir:
+\[
+	\{6\} = \Setabs{x}{x\text{ es perfecto y }0 \leq x \leq 10}
+\]
+Leemos la notación de la derecha como ``el conjunto de los $x$ tales que $x$
+es perfecto y $0 \leq x \leq 10$''. Esta identidad confirma que, al considerar
+conjuntos, no nos importa cómo se especifiquen. Más en general, la
+extensionalidad garantiza que siempre existe un único conjunto de los $x$
+tales que $\phi(x)$. Por ello, la extensionalidad justifica llamar a
+$\Setabs{x}{\phi(x)}$ \emph{el} conjunto de los $x$ tales que~$\phi(x)$.
+\end{ex}
+\end{tagblock}
+
+La extensionalidad nos proporciona un método para demostrar que dos conjuntos
+son idénticos: para demostrar que $A = B$, demuestre que siempre que $x \in A$
+también $x \in B$, y que siempre que $y \in B$ también $y \in A$.
+
+\begin{prob}
+Demuestre que existe a lo sumo un conjunto vacío; es decir, demuestre que si
+$A$ y $B$ son conjuntos sin !!{element}s, entonces $A = B$.
+\end{prob}
+
+\end{document}

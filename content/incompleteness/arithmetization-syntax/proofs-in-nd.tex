@@ -1,0 +1,380 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{pnd}
+\olsection{\usetoken{P}{derivation} en deducción natural}
+
+\begin{explain}
+Para aritmetizar las !!{derivation}s, debemos representar las !!{derivation}s
+como números. Puesto que las !!{derivation}s son árboles de !!{formula}s en los que cada
+inferencia lleva una o dos etiquetas, el enfoque más evidente es una
+representación recursiva: representamos una !!{derivation} como una tupla cuyos
+componentes son el número de subderivaciones inmediatas que conducen a las
+premisas de la última inferencia, las representaciones de estas
+subderivaciones, la !!{formula} final, la etiqueta de descarga de la última
+inferencia y un número que indica la clase de la última inferencia.
+\end{explain}
+
+\begin{defn}
+  Si $\delta$ es !!a{derivation} en deducción natural, entonces $\Gn{\delta}$
+  se define inductivamente como sigue:
+  \begin{enumerate}
+  \item 
+    Si $\delta$ consta únicamente del supuesto~$!A$, entonces $\Gn{\delta}$
+    es $\tuple{0, \Gn{!A}, n}$. El número~$n$ es~$0$ si se trata de un
+    supuesto sin etiqueta, y es una etiqueta numérica positiva en caso contrario.
+    Los subárboles conservan las etiquetas de la derivación completa, aunque
+    una etiqueta positiva todavía no se haya descargado dentro del subárbol.
+  \item 
+    Si $\delta$ termina en una inferencia con cero, una, dos o tres premisas,
+    entonces $\Gn{\delta}$ es
+    \begin{align*}
+      & \tuple{0, \Gn{!A}, n, k}, \\
+      & \tuple{1, \Gn{\delta_1}, \Gn{!A}, n, k}, \\
+      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ o}\\
+      & \tuple{3, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{\delta_3}, \Gn{!A}, n,
+        k},
+    \end{align*}
+    respectivamente. Aquí $\delta_1$, $\delta_2$, $\delta_3$ son las
+    subderivaciones que terminan en la premisa o las premisas de la última
+    inferencia de $\delta$; $!A$ es la conclusión de la última inferencia
+    de~$\delta$; $n$ es la etiqueta de descarga de la última inferencia ($0$
+    si la inferencia no descarga ningún supuesto); y $k$~viene dado por la
+    tabla siguiente, según la regla utilizada en la última inferencia.
+  
+    \begin{tabular}{lccccccc}
+      \text{Regla:} & \Intro{\land} & \Elim{\land} & \Intro{\lor} & \Elim{\lor} \\
+      $k$: & 1 & 2 & 3 & 4  \\[1.5ex]
+      \text{Regla:} &  \Intro{\lif} & \Elim{\lif} & \Intro{\lnot} & \Elim{\lnot} \\
+      $k$: & 5 & 6 & 7 & 8 \\[1.5ex]
+      \text{Regla:}  &  \FalseInt & \FalseCl & \Intro{\lforall} & \Elim{\lforall} \\
+      $k$: & 9 & 10 & 11 & 12 \\[1.5ex]
+      \text{Regla:} & \Intro{\lexists} & \Elim{\lexists} & \Intro{\eq} & \Elim{\eq} \\
+      $k$: & 13 & 14 & 15 & 16 
+    \end{tabular}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  Considérese la siguiente !!{derivation} sencilla
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land !B}{1}$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+    \DischargeRule{\Intro{\lif}}{1}
+    \UnaryInfC{$(!A \land !B) \lif !A$}
+  \end{prooftree}
+  El número de G\"odel del supuesto sería $d_0 = \tuple{0,
+    \Gn{!A \land !B}, 1}$. El número de G\"odel de la !!{derivation}
+  que termina en la conclusión de~$\Elim{\land}$ sería $d_1 = \tuple{1,
+     d_0, \Gn{!A}, 0, 2}$ ($1$ porque $\Elim{\land}$ tiene una premisa,
+  el número de G\"odel de la conclusión~$!A$, $0$ porque no se descarga
+  ningún supuesto, y $2$ es el número que codifica $\Elim{\land}$). El número
+  de G\"odel de la !!{derivation} completa es entonces
+  $\tuple{1, d_1, \Gn{((!A \land !B) \lif
+      !A)}, 1, 5}$, es decir,
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{(!A \land !B)}, 1}, \Gn{!A}, 0, 2},
+    \Gn{((!A \land !B) \lif !A)}, 1, 5}.
+  \]
+\end{ex}
+
+\begin{explain}
+Una vez fijada una representación de las !!{derivation}s, también debemos
+mostrar que podemos manipular mediante funciones recursivas primitivas los números
+de G\"odel de tales !!{derivation}s y expresar sus propiedades y relaciones
+esenciales. Algunas operaciones son sencillas: por ejemplo, dado un número de
+G\"odel~$d$ de !!a{derivation}, $\fn{EndFmla}(d) = (d)_{(d)_0+1}$ nos da el
+número de G\"odel de su !!{formula} final, $\fn{DischargeLabel}(d) =
+(d)_{(d)_0 + 2}$ nos da la etiqueta de descarga y $\fn{LastRule}(d) =
+(d)_{(d)_0 + 3}$, el número que indica la clase de la última inferencia. Otras
+operaciones son mucho más difíciles. Al menos esbozaremos cómo realizarlas.
+El objetivo es mostrar que, si $\Gamma$ es un conjunto recursivo primitivo
+de !!{sentence}s, la relación ``$\delta$ es !!a{derivation} de~$!A$ a
+partir de~$\Gamma$'' es una relación recursiva primitiva entre los números de
+G\"odel de $\delta$ y~$!A$.
+
+Usaremos $\fn{Seq}(u)$ para comprobar que $u$ es el código canónico de una
+secuencia: se reconstruye el código, partiendo de $\emptyseq$ y añadiendo
+los $\len{u}$ elementos extraídos, y se compara con $u$. El predicado
+$\fn{Node}(d)$ exige $\fn{Seq}(d)$ y una de las formas siguientes: un
+supuesto tiene $(d)_0=0$ y longitud $3$; una inferencia tiene
+$0\le(d)_0\le3$, longitud $(d)_0+4$ y un código de regla entre $1$ y $16$.
+Finalmente, $\fn{Local}(d)$ exige $\fn{Node}(d)$ y que la fórmula final y
+las fórmulas finales de sus subárboles inmediatos satisfagan $\fn{Sent}$.
+Todos estos controles son recursivos primitivos y se aplican también a
+los árboles candidatos, antes de comprobar que todas sus inferencias sean
+correctas.
+\end{explain}
+
+\begin{prop}
+  Las relaciones siguientes son recursivas primitivas:
+  \begin{enumerate}
+  \item $!A$ aparece como supuesto en~$\delta$ con la etiqueta~$n$.
+  \item Todos los supuestos de $\delta$ con la etiqueta~$n$ son de la
+    forma~$!A$ (es decir, podemos descargar el supuesto~$!A$ mediante la
+    etiqueta~$n$ en~$\delta$).
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Debemos mostrar que las relaciones correspondientes entre números de G\"odel
+  de !!{formula}s y números de G\"odel de !!{derivation}s son recursivas
+  primitivas.
+  \begin{enumerate}
+  \item Queremos mostrar que $\fn{Assum}(x, d, n)$, que se cumple si $x$ es el
+    número de G\"odel de un supuesto de la !!{derivation} con número de
+    G\"odel~$d$ etiquetado con~$n$, es recursiva primitiva. Este es el caso si
+    la !!{derivation} con número de G\"odel~$\tuple{0, x, n}$ es una
+    subderivación de~$d$. Obsérvese que la manera en que codificamos las
+    !!{derivation}s es un caso especial de la codificación de árboles
+    presentada en \olref[cmp][rec][tre]{sec}, por lo que la función recursiva
+    primitiva $\fn{SubtreeSeq}(d)$ proporciona una secuencia de números de
+    G\"odel de todas las subderivaciones de~$d$, posiblemente con repeticiones. Por tanto, podemos definir
+    \[
+    \fn{Assum}(x, d, n) \defiff \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
+      \tuple{0, x, n}}.
+    \]
+  \item Queremos mostrar que $\fn{Discharge}(x, d, n)$, que se cumple si todos
+    los supuestos con la etiqueta~$n$ de la !!{derivation} con número de
+    G\"odel~$d$ son la !!{formula} con número de G\"odel~$x$. Pero esta
+    relación se cumple si y solo si $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y
+      = x)}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:followsby}
+  La propiedad $\fn{Correct}(d)$, que se cumple si y solo si la última
+  inferencia de la !!{derivation}~$\delta$ con número de G\"odel~$d$ es
+  correcta, es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Aquí debemos mostrar que, para cada regla de inferencia~$R$, la relación
+  $\fn{FollowsBy}_R(d)$ es recursiva primitiva, donde
+  $\fn{FollowsBy}_R(d)$ se cumple si y solo si $d$ es el número de G\"odel de
+  una !!{derivation}~$\delta$ y la !!{formula} final de~$\delta$ se sigue, mediante
+  una aplicación correcta de~$R$, de las subderivaciones inmediatas
+  de~$\delta$.
+
+  Un caso sencillo es el de la regla \Intro{\land}. Si $\delta$ termina en
+  una inferencia correcta de $\Intro{\land}$, tiene este aspecto:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  Entonces el número de G\"odel~$d$ de~$\delta$ es $\tuple{2, d_1, d_2,
+    \Gn{(!A \land !B)}, 0, k}$, donde $\fn{EndFmla}(d_1) = \Gn{!A}$,
+  $\fn{EndFmla}(d_2) = \Gn{!B}$, $n=0$ y $k=1$. Por tanto, podemos definir
+  $\fn{FollowsBy}_{\Intro\land}(d)$ como
+  \begin{multline*}
+    \fn{Local}(d) \land (d)_0 = 2 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d) = 1 \land {}\\
+    \fn{EndFmla}(d) = {}\\
+    \Gn{(} \concat \fn{EndFmla}((d)_1) \concat \Gn{\land}
+    \concat \fn{EndFmla}((d)_2) \concat \Gn{)}.
+  \end{multline*}
+
+  Otro ejemplo sencillo es la regla $\Intro\eq$. Esta no tiene premisas, de
+  modo que $(d)_0 = 0$, igual que los supuestos. Tampoco tiene etiqueta de
+  descarga, es decir, $n=0$. Sin embargo, $!A$ debe ser de la forma
+  $\eq[t][t]$, para un término cerrado~$t$. Una definición recursiva primitiva
+  es aquí
+  \begin{multline*}
+    \fn{Local}(d) \land (d)_0 = 0 \land \fn{LastRule}(d)=15 \land {}\\
+    \fn{DischargeLabel}(d) = 0 \land {}\\
+    \bexists{t<d}{(\fn{ClTerm}(t) \land 
+      \fn{EndFmla}(d) = {}\\
+      \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
+  \end{multline*}
+
+  Para un ejemplo más complicado, $\fn{FollowsBy}_{\Intro{\lif}}(d)$ se
+  cumple si y solo si la !!{formula} final de~$\delta$ es de la forma $(!A
+  \lif !B)$, donde la !!{formula} final de $\delta_1$ es~$!B$, y todo supuesto
+  todavía abierto en~$\delta_1$ con la etiqueta positiva~$n$ es de la
+  forma~$!A$. Si $n=0$, no se descarga ningún supuesto. Para no contar
+  supuestos ya descargados dentro de la premisa, usamos
+  $\fn{OpenLabel}(z,d,n)$, la versión con etiqueta fija del predicado de
+  supuestos abiertos que se define más abajo. Podemos expresar la condición
+  mediante
+  \begin{multline*}
+    \fn{Local}(d) \land (d)_0 = 1 \land \fn{LastRule}(d)=5 \land {}\\
+    \bexists{a<d}{(\fn{Sent}(a) \land {}}\\
+      [\fn{DischargeLabel}(d)=0 \lor
+      \bforall{z<d}{(\fn{OpenLabel}(z,(d)_1,\fn{DischargeLabel}(d))
+      \lif z=a)}] \land {}\\
+      \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
+      \concat \fn{EndFmla}((d)_1) \concat \Gn{)})).
+  \end{multline*}
+  Piénsese en $a$ como el número de G\"odel de~$!A$. En las demás reglas
+  que descargan supuestos se comprueban del mismo modo los supuestos
+  todavía abiertos, en las premisas donde la regla permite descargarlos.
+
+  Como otro ejemplo, considérese \Intro{\lexists}. Aquí, la última
+  inferencia de~$\delta$ es correcta si y solo si existen !!a{formula}~$!A$,
+  un término cerrado~$t$ y !!a{variable}~$x$ tales que
+  $\Subst{!A}{t}{x}$ sea la !!{formula} final de la !!{derivation}~$\delta_1$
+  y $\lexists[x][!A]$ sea la conclusión de la última inferencia. Por tanto,
+  $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ se cumple si y solo si
+  \begin{multline*}
+    \fn{Local}(d) \land (d)_0 = 1 \land \fn{LastRule}(d)=13 \land {}\\
+    \fn{DischargeLabel}(d) = 0 \land {} \\
+    \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
+          (\fn{ClTerm}(t) \land \fn{Var}(x) \land \fn{Frm}(a) \land {}}}}\\
+    \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
+    \fn{EndFmla}(d) = (\Gn{\lexists} \concat x \concat a)).
+  \end{multline*}
+
+  Definimos entonces $\fn{Correct}(d)$ como
+  \begin{multline*}
+    \fn{Local}(d) \land {}\\
+    [(\fn{LastRule}(d) = 1 \land
+    \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
+    (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}].
+  \end{multline*}
+  La primera línea garantiza que el nodo tenga la forma correcta y que su
+  !!{formula} final y sus premisas sean oraciones.
+  La última línea cubre el caso en que $d$ es tan solo un supuesto.
+\end{proof}
+
+\begin{prob}
+  Defina las propiedades siguientes como en
+  \olref[inc][art][pnd]{prop:followsby}:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Elim{\lif}}(d)$,
+  \item $\fn{FollowsBy}_{\Elim{\eq}}(d)$,
+  \item $\fn{FollowsBy}_{\Elim{\lor}}(d)$,
+  \item $\fn{FollowsBy}_{\Intro{\lforall}}(d)$.
+  \end{enumerate}
+  Para la última, también tendrá que mostrar que puede comprobarse
+  mediante un procedimiento recursivo primitivo si la última inferencia de la
+  !!{derivation} con número de G\"odel~$d$ satisface la condición de variable
+  propia, es decir, que la variable propia~$a$ de la inferencia
+  $\Intro{\lforall}$ no aparece ni en la !!{formula} final de~$d$ ni en un
+  supuesto abierto de~$d$. Puede utilizar para ello el predicado recursivo
+  primitivo $\fn{OpenAssum}$ de \olref[inc][art][pnd]{prop:openassum}.
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  La relación $\fn{Deriv}(d)$, que se cumple si $d$ es el número de G\"odel de
+  una !!{derivation} correcta~$\delta$, es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\delta$ es correcta si cada una de sus inferencias es una
+  aplicación correcta de una regla, es decir, si cada una de sus
+  subderivaciones termina en una inferencia correcta. Por tanto,
+  $\fn{Deriv}(d)$ si y solo si
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
+  \]
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:openassum} La relación $\fn{OpenAssum}(z, d)$, que se cumple si
+  $z$ es el número de G\"odel de un supuesto !!{undischarged}~$!A$ de la
+  !!{derivation}~$\delta$ con número de G\"odel~$d$, es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Una aparición de un supuesto queda descargada si lleva una etiqueta
+  positiva~$n$ y, en su rama, una regla con etiqueta de descarga~$n$ la
+  descarga en una de las premisas autorizadas. La etiqueta $0$ nunca
+  descarga supuestos. Por tanto, $!A$ es un supuesto no descargado de~$\delta$
+  si al menos una de sus apariciones no queda descargada. Debemos tener
+  cuidado: $\delta$ puede contener apariciones descargadas y no descargadas
+  de~$!A$.
+
+  Considérese una secuencia $\delta_0$, \dots, $\delta_k$, donde $\delta_0 =
+  \delta$, $\delta_k$ es el supuesto $\Discharge{!A}{n}$ (para algún~$n$) y
+  $\delta_{i+1}$ es una subderivación inmediata de~$\delta_i$. Si existe
+  una secuencia de este tipo en la que ninguna inferencia descarga la
+  aparición situada en la rama elegida, entonces $!A$ es un supuesto
+  no descargado de~$\delta$.
+
+  La función recursiva primitiva $\fn{SubtreeSeq}(d)$ proporciona los
+  códigos de todos los subárboles, posiblemente con repeticiones. Para
+  reconocer un camino no basta comprobar que sus elementos figuran en esa
+  lista: también deben estar unidos por pasos a subárboles inmediatos.
+  La relación correspondiente es
+  \[
+    \fn{Subderiv}(v,u) \defiff
+    \bexists{j<(u)_0}{v=(u)_{j+1}}.
+  \]
+  Los subárboles ocupan las posiciones $1,\dots,(u)_0$; la posición $0$
+  contiene su número.
+
+  Definimos $\fn{Discharges}(u,j,n)$ por $n>0$,
+  $\fn{DischargeLabel}(u)=n$ y una de estas condiciones: la última regla
+  tiene código $5$, $7$ o $10$ y $j=1$; tiene código $4$ y $j=2$ o $j=3$;
+  o tiene código $14$ y $j=2$. Son exactamente las ramas donde las reglas
+  de introducción de la implicación y la negación, la regla clásica de
+  falsedad y las eliminaciones de la disyunción y del existencial permiten
+  descargar supuestos. Así,
+  \begin{multline*}
+    \fn{OpenStep}(u,v,n) \defiff \fn{Node}(u) \land {}\\
+    \bexists{j<(u)_0}{(v=(u)_{j+1} \land
+       \lnot\fn{Discharges}(u,j+1,n))}.
+  \end{multline*}
+  Este predicado conserva la posibilidad de elegir una aparición abierta
+  cuando dos ramas tienen el mismo código.
+
+  Cada código de un subárbol es a lo sumo $d$, y un camino descendente
+  tiene a lo sumo $d+1$ nodos. Por tanto, su código está acotado por la
+  función recursiva primitiva $B(d)=p_d^{(d+1)^2}$. Podemos definir
+  \begin{multline*}
+    \fn{OpenAssum}(z,d) \defiff \fn{Sent}(z) \land {}\\
+    \bexists{s\le B(d)}{(\fn{Seq}(s) \land 0<\len{s}
+      \land (s)_0=d \land {}}\\
+    \bexists{n<d}{((s)_{\len{s}\tsub1}=\tuple{0,z,n} \land {}}\\
+    \bforall{i<(\len{s}\tsub1)}{\fn{OpenStep}((s)_i,(s)_{i+1},n)})).
+  \end{multline*}
+  Si fijamos $n$ y omitimos su cuantificador existencial, obtenemos el
+  predicado recursivo primitivo $\fn{OpenLabel}(z,d,n)$. Todos los controles
+  son recursivos primitivos y todos los cuantificadores están acotados.
+  La construcción incluye el caso de una única hoja y el de un supuesto
+  sin etiqueta, que no puede ser descargado por una regla con etiqueta $0$.
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:prf-prim-rec}
+  Supongamos que $\Gamma$ es un conjunto recursivo primitivo de !!{sentence}s.
+  Entonces la relación $\Prf[\Gamma](x, y)$ que expresa ``$x$ es el código de
+  !!a{derivation}~$\delta$ de $!A$ a partir de supuestos !!{undischarged}s
+  de~$\Gamma$, e $y$ es el número de G\"odel de~$!A$'' es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Supongamos que ``$y \in \Gamma$'' viene dado por el predicado recursivo
+  primitivo~$R_\Gamma(y)$. Debemos mostrar que $\Prf[\Gamma](x, y)$, que se
+  cumple si y solo si $y$ es el número de G\"odel de una oración~$!A$ y $x$~es
+  el código de una !!{derivation} de deducción natural con !!{formula}
+  final~$!A$ y todos sus supuestos !!{undischarged}s en~$\Gamma$, es recursiva
+  primitiva.
+
+  Por \olref{prop:deriv}, la propiedad $\fn{Deriv}(x)$, que se cumple si y solo
+  si $x$ es el número de G\"odel de una !!{derivation} correcta~$\delta$ en
+  deducción natural, es recursiva primitiva. Por tanto, podemos definir
+  $\Prf[\Gamma](x, y)$ mediante
+  \begin{align*}
+    & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
+    & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
+  \end{align*}
+\end{proof}
+
+\end{document}

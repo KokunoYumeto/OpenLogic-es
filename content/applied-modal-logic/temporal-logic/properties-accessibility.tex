@@ -1,0 +1,65 @@
+% Part: applied-modal-logics
+% Chapter: temporal-logic
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{tl}{acc}
+
+\olsection{Propiedades de los marcos temporales}
+
+Dado que nuestros modelos temporales no imponen ninguna condición a la
+relación~$\prec$, el único de nuestros axiomas conocidos que se cumple en
+todos los modelos es~$K$, o sus análogos $K_{\Gtemp}$ y~$K_{\Htemp}$:
+\begin{align*}
+\tag{$K_{\Gtemp}$}  \Gtemp (p \to q) & \to (\Gtemp p \to \Gtemp q)\\
+\tag{$K_{\Htemp}$}  \Htemp (p \to q) & \to (\Htemp p \to \Htemp q)
+\end{align*}
+
+Sin embargo, si queremos que nuestros modelos impongan condiciones más
+estrictas sobre cómo se representa el tiempo, por ejemplo, garantizando que
+$\prec$ sea un orden lineal, entonces obtendremos otras fórmulas válidas en
+nuestros modelos.
+
+\begin{table}[t]
+  \begin{tabular}{| p{.48\textwidth} || p{.48\textwidth} |}
+    \hline
+    {\emph{Si $\prec$ es \dots}} & {\emph{entonces \dots es verdadera en~$\mModel{M}$:}} \\
+    \hline \hline
+    \emph{transitiva}: \newline
+    $\forall u \forall v \forall w ((u \prec v \land v \prec w) \lif u \prec w)$ &
+    $\Ftemp \Ftemp p \lif \Ftemp p$  \\
+    \hline
+    \emph{lineal}: \newline
+    $\forall w \forall v (w \prec v \lor w = v \lor v \prec w)$ &
+    $(\Ftemp \Ptemp  p \lor \Ptemp \Ftemp p) \lif (\Ptemp p \lor p \lor \Ftemp p)$\\
+    \hline
+    \emph{densa}: \newline
+    $\forall w \forall v (w \prec v \to \exists u(w \prec u \land u \prec v))$ &
+    $\Ftemp p \lif \Ftemp \Ftemp p$ \\
+    \hline
+    \emph{no acotada (pasado)}: \newline
+    $\forall w \exists v( v \prec w)$ &
+    $\Htemp p \to \Ptemp p$ \\
+    \hline
+    \emph{no acotada (futuro)}: \newline
+    $\forall w \exists v( w \prec v)$ &
+    $\Gtemp p \to \Ftemp p$ \\
+    \hline
+  \end{tabular}
+  \caption{Algunas propiedades de correspondencia de los marcos temporales.}
+  \ollabel{tab:correspondence}
+\end{table}
+
+Varias de las propiedades de \olref{tab:correspondence} pueden parecer
+características deseables de un modelo destinado a representar el tiempo. Sin
+embargo, conviene observar que, aunque podemos imponer a la relación~$\prec$
+las condiciones que queramos, no todas las condiciones corresponden a
+!!{formula}s que puedan expresarse en el lenguaje de la lógica temporal. Por
+ejemplo, la irreflexividad, o la idea de que
+$\forall w \lnot (w \prec w)$, no posee una fórmula correspondiente en la
+lógica temporal.
+
+\end{document}

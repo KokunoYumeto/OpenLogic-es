@@ -1,0 +1,126 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cuts
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{arith}{cuts}
+\olsection{De $\Rat$ a $\Real$}
+
+En esencia, la propiedad de completitud muestra que cualquier punto $\alpha$
+de la recta real divide perfectamente esa recta en dos mitades: una para la cual $\alpha$ es la menor cota superior y otra para
+la cual $\alpha$ es la mayor cota inferior. Para \emph{construir} los números reales
+a partir de los números racionales, Dedekind propuso pensar simplemente en
+los reales como las \emph{cortaduras} que dividen los racionales. Es decir,
+identificamos $\sqrt{2}$ con la \emph{cortadura} que separa los racionales
+$< \sqrt{2}$ de los racionales $> \sqrt{2}$.
+
+Precisemos esta idea. Si dividimos los números racionales en dos mitades,
+podemos identificar de manera unívoca la partición efectuada considerando
+únicamente su mitad \emph{inferior}. Así, para expresarlo con precisión,
+ofrecemos la siguiente definición:
+
+\begin{defn}[Cortadura]
+Una \emph{cortadura} $\alpha$ es cualquier segmento inicial propio y no
+vacío de los racionales que carezca de elemento máximo. Es decir, $\alpha$
+es una cortadura si y solo si:
+\begin{enumerate}
+	\item \emph{no vacío y propio}: $\emptyset \neq \alpha \subsetneq \Rat$;
+	\item \emph{inicial}: para cualesquiera $p,q \in \Rat$, si $p < q \in \alpha$, entonces $p \in \alpha$;
+	\item \emph{sin máximo}: para todo $p \in \alpha$ existe un $q \in \alpha$ tal que $p < q$.
+\end{enumerate}
+Entonces $\Real$ es el conjunto de las cortaduras.
+\end{defn}
+
+Ahora podemos decir que $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{ o
+}p < 0}$. Por supuesto, debemos comprobar que esto \emph{es} una cortadura,
+pero relegamos esa tarea a \olref[check]{sec}.
+
+Como antes, después de definir ciertas entidades debemos definir sobre ellas
+funciones y relaciones básicas. Comenzamos por una sencilla:
+\begin{align*}
+	\alpha \leq \beta \text{ si y solo si }\alpha \subseteq \beta
+\end{align*}
+Esta definición de un orden permite \emph{enunciar} el resultado central: el
+conjunto de las cortaduras posee la propiedad de completitud. Desarrollado
+por completo, el enunciado tiene la forma siguiente. Si $S$ es un conjunto
+no vacío de cortaduras que posee una cota superior, entonces $S$ posee una
+menor cota superior. Con mayor detalle: existe una cortadura $\lambda$ que
+es una cota superior de $S$, es decir, % Espaciado tipográfico conservado: \ 
+ $(\forall \alpha \in S)\alpha
+\subseteq \lambda$, y $\lambda$ es la menor cortadura con esa propiedad, es
+decir, % Espaciado tipográfico conservado: \ 
+ $(\forall \beta \in \Real)((\forall \alpha \in S)\alpha \subseteq
+\beta \lif \lambda \subseteq \beta)$. He aquí la demostración del resultado:
+
+\begin{thm}\ollabel{realcompleteness}
+El conjunto de las cortaduras posee la propiedad de completitud.
+\end{thm}
+
+\begin{proof}
+Sea $S$ cualquier conjunto no vacío de cortaduras que posea una cota
+superior. Sea $\lambda = \bigcup S$.
+%\Setabs{p \in \Rat}{(\exists \alpha \in S)p \in \alpha}$$
+Afirmamos primero que $\lambda$ es una cortadura:
+\begin{enumerate}
+\item Como $S$ no es vacío, al menos una cortadura pertenece a
+$S$, de modo que $\emptyset \neq \lambda$. Como $S$ es un conjunto de
+cortaduras, $\lambda \subseteq \Rat$. Como $S$ tiene una cota superior,
+algún $p \in \Rat$ está ausente de toda cortadura $\alpha \in S$. Por
+tanto, $p\notin \lambda$, y así $\lambda \subsetneq \Rat$.
+\item Supongamos que $p < q \in \lambda$. Entonces existe algún $\alpha \in
+S$ tal que $q \in \alpha$. Como $\alpha$ es una cortadura, $p \in \alpha$.
+Por tanto, $p \in \lambda$.
+\item Supongamos que $p \in \lambda$. Entonces existe algún $\alpha \in S$
+tal que $p \in \alpha$. Como $\alpha$ es una cortadura, existe algún $q \in
+\alpha$ tal que $p < q$. Por tanto, $q \in \lambda$.
+\end{enumerate}
+Esto demuestra la afirmación. Además, es evidente que $(\forall \alpha \in
+S)\alpha \subseteq \bigcup S = \lambda$; es decir, % Espaciado tipográfico conservado: \ 
+ $\lambda$ es una cota
+superior de $S$. Supongamos ahora que $\beta \in \mathbb{R}$ también es una
+cota superior; es decir, % Espaciado tipográfico conservado: \ 
+ $(\forall \alpha \in S)\alpha \subseteq \beta$.
+Para todo $p \in \Rat$, si $p \in \lambda$, existe $\alpha \in S$ tal que
+$p \in \alpha$, por lo que $p \in \beta$. Generalizando, $\lambda
+\subseteq \beta$. Así, $\lambda$ es la \emph{menor} cota superior de $S$.
+\end{proof}
+
+Tenemos, pues, numerosas entidades que satisfacen la propiedad de
+completitud. Una manera de expresarlo es decir que no hay «huecos» en
+nuestras cortaduras. (Por tanto, efectuar nuevas «cortaduras» de los reales,
+en vez de los racionales, no produciría objetos nuevos interesantes.)
+
+A continuación debemos definir algunas operaciones sobre los reales.
+Comenzamos incrustando los racionales en los reales mediante la estipulación
+de que $p_\Real = \Setabs{q \in \Rat}{q < p}$ para cada $p \in \Rat$.
+Definimos entonces:
+\begin{align*}
+	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
+%	\alpha - \beta &\defis \Setabs{p - q}{p \in \alpha \land q \in \Rat \setminus \beta}\\
+	\alpha \times \beta &=
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{si }\alpha, \beta \geq 0_\Real
+%	\alpha \div \beta &\defis
+%	\Setabs{\nicefrac{p}{q}}{p \in \alpha \land q \in \Rat \setminus \beta}  & \text{si }\alpha \geq 0_\Real, \beta > 0_\Real
+\end{align*}
+Para tratar los demás casos de la multiplicación, establecemos primero:
+%que $0_\Real \times \alpha = 0_\Real = \alpha \times 0_\Real$, y añadimos:
+\begin{align*}
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
+\end{align*}
+y estipulamos después:
+\begin{align*}
+	\alpha \times \beta &\defis
+	\begin{cases}
+		\mathord{-}\alpha \times \mathord{-}\beta &\text{si }\alpha < 0_\Real\text{ y }\beta < 0_\Real\\
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{si }\alpha < 0_\Real \text{ y }\beta \geq 0_\Real\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{si }\alpha \geq 0_\Real \text{ y }\beta < 0_\Real
+	\end{cases}
+\end{align*}
+Debemos comprobar entonces que cada una de estas definiciones siempre
+produce una cortadura. Por último, debemos realizar una demostración sencilla
+(aunque extensa) de que las cortaduras así definidas se comportan exactamente
+como deben. Pero relegamos todo ello a \olref[check]{sec}.
+\end{document}

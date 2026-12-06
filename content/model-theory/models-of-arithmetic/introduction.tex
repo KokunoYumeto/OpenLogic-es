@@ -1,0 +1,75 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{mar}{int}
+\section{Introducción}
+
+El \emph{modelo estándar} de la aritmética es la
+!!{structure}~$\Struct{N}$ con $\Domain{N} = \Nat$ en la que $\Obj{0}$,
+$\prime$, $+$, $\times$ y $<$ se interpretan del modo esperado. Es decir,
+$\Obj{0}$ es $0$, $\prime$ es la función sucesor, $+$ se interpreta como la
+suma y $\times$ como la multiplicación de los números de~$\Nat$. En
+concreto,
+\begin{align*}
+  \Assign{\Obj{0}}{N} & = 0\\
+  \Assign{\prime}{N}(n) & = n + 1\\
+  \Assign{+}{N}(n, m) & = n + m\\
+  \Assign{\times}{N}(n, m) & = nm\\
+  \Assign{<}{N} & = \Setabs{\tuple{n,m}}{n<m}
+\end{align*}
+Por supuesto, hay estructuras para $\Lang{L_A}$ cuyos dominios no
+son~$\Nat$. Por ejemplo, podemos tomar $\Struct{M}$ con dominio
+$\Domain{M} = \{a\}^*$ (las secuencias finitas formadas por el único
+símbolo~$a$, es decir, $\emptyset$, $a$, $aa$, $aaa$, \dots) y las
+interpretaciones
+\begin{align*}
+  \Assign{\Obj{0}}{M} & = \emptyset\\
+  \Assign{\prime}{M}(s) & = s \concat a\\
+  \Assign{+}{M}(a^n, a^m) & = a^{n + m}\\
+  \Assign{\times}{M}(a^n, a^m) & = a^{nm}\\
+  \Assign{<}{M} & = \Setabs{\tuple{a^n,a^m}}{n<m}
+\end{align*}
+Estas dos estructuras son «esencialmente iguales» en el sentido de que la
+única diferencia radica en los !!{element}s de los !!{domain}s, pero no en
+la manera en que las funciones de interpretación relacionan entre sí los
+!!{element}s de los !!{domain}s. Decimos que las dos !!{structure}s son
+\emph{isomorfas}.
+
+Es una consecuencia sencilla del teorema de compacidad que toda teoría
+verdadera en~$\Struct{N}$ tiene también modelos que no son isomorfos
+a~$\Struct{N}$. Tales estructuras se denominan \emph{no estándar}. Lo
+interesante es que, mientras que los !!{element}s de un modelo estándar (es
+decir, de $\Struct{N}$, pero también de todas las !!{structure}s isomorfas a
+él) quedan agotados por los valores de los numerales estándar~$\num{n}$, es
+decir,
+\[
+\Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat}
+\]
+esto no sucede en los modelos no estándar de $\Th{Q}$: si $\Struct{M}$ es
+un modelo no estándar de $\Th{Q}$,
+entonces existe al menos un $x \in \Domain{M}$ tal que
+$x \neq \Value{\num{n}}{M}$ para todo~$n$.
+
+Estos elementos no estándar son bastante llamativos: son «números naturales
+infinitos». Pero su existencia también explica, en cierto sentido, los
+fenómenos de incompletitud. Considérese, por ejemplo, el enunciado de
+consistencia de la aritmética de Peano, $\OCon[\Th{PA}]$, es decir, $\lnot
+\lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$. Como $\Th{PA}$ no demuestra
+$\OCon[\Th{PA}]$ ni $\lnot \OCon[\Th{PA}]$, cualquiera de los dos puede
+añadirse consistentemente a $\Th{PA}$. Puesto que $\Th{PA}$ es consistente,
+$\Sat{N}{\OCon[\Th{PA}]}$ y, por consiguiente, $\Sat/{N}{\lnot
+  \OCon[\Th{PA}]}$. Así, $\Struct{N}$ \emph{no} es un modelo de $\Th{PA}
+\cup \{\lnot \OCon[\Th{PA}]\}$ y todos sus modelos deben ser no estándar.
+Los modelos de $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ deben contener algún
+!!{element} que sirva de testigo y haga verdadera
+$\lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$, es decir, un elemento que el modelo interpreta como un número de G\"odel
+de !!a{derivation} de una contradicción a partir de~$\Th{PA}$. Tal
+!!{element} no puede ser estándar, pues $\Th{PA} \Proves \lnot
+\OPrf[\Th{PA}](\num{n}, \gn{\lfalse})$ para todo~$n$.
+
+\end{document}

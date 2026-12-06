@@ -1,0 +1,56 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[es]{sth}{z}{nat}
+\olsection{Elección de nuestros números naturales}
+
+%Let us take it for granted that the informal principle \stagesinf{}
+%can be justified. It is also, though, worth commenting on the
+%particular axiom we extracted from that informal principle. 
+
+En \olref[infinity-again]{defnomega}, definimos explícitamente
+la expresión ``números naturales''. ¿Cómo debe entenderse esta
+estipulación? No es una afirmación metafísica, sino solo la decisión de
+\emph{tratar} ciertos conjuntos como los números naturales. Ya mencionamos algunas razones para pensar así en
+\olref[sfr][rel][ref]{sec}, \olref[sfr][arith][ref]{sec} y
+\olref[sfr][infinite][dedekindsproof]{sec}. Pero podemos formular estas
+razones de manera todavía más precisa.
+
+Nuestro axioma de infinito sigue a \citet{VonNeumann1925}. Pero he aquí
+otro axioma que podríamos haber adoptado en su lugar:
+
+\begin{defish}
+\emph{Axioma de infinito de Zermelo (\citeyear{Zermelo1908Untersuchungen}).} Hay un conjunto $A$ tal que $\emptyset \in A$ y
+$(\forall x \in A)\{x\} \in A$. 
+\end{defish}
+
+Si hubiéramos usado el axioma de Zermelo en lugar de nuestro axioma de infinito
+(inspirado en von Neumann), también habríamos obtenido un conjunto infinito
+de Dedekind y, con él, un álgebra de Dedekind. En el enfoque de Zermelo, el
+elemento distinguido de nuestra álgebra habría sido de nuevo $\emptyset$
+(nuestro representante de $0$), pero la inyección habría venido dada por
+la aplicación $x \mapsto \{x\}$ en vez de $x \mapsto x \cup \{x\}$. La
+consecuencia más sencilla es que Zermelo trata $2$ como
+$\{\{\emptyset\}\}$, mientras que nosotros (con von Neumann) tratamos $2$ como
+$\{\emptyset, \{\emptyset\}\}$. 
+
+¿Por qué elegir un axioma de infinito en vez del otro? La principal
+razón práctica es que el enfoque de von Neumann se ``amplía''
+bastante bien para tratar números transfinitos. Estudiaremos esto desde
+\olref[ordinals][]{chap} en adelante. Sin embargo, desde la sencilla
+perspectiva de \emph{hacer aritmética}, ambos enfoques servirían
+por igual. Por tanto, si alguien afirma que los números naturales
+\emph{son} conjuntos, la pregunta obvia es: \emph{¿Qué conjuntos son?} 
+
+\citet{Benacerraf1965} hizo famosa esta pregunta precisa. Pero
+conviene destacar que es solo el ejemplo más célebre de un
+fenómeno que ya hemos encontrado muchas veces. La idea básica
+es la siguiente. La teoría de conjuntos nos proporciona una manera de \emph{simular} muchas
+clases ``intuitivas'' de entidades: los reales, los racionales, los enteros y
+los naturales, sí; pero también los pares ordenados, las funciones y las relaciones.
+Sin embargo, la teoría de conjuntos nunca nos ofrece una elección \emph{única} de
+simulación. \emph{Siempre} hay alternativas
+que ---de manera directa--- nos habrían servido igual de bien. 
+
+\end{document}

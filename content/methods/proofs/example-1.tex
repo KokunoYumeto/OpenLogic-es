@@ -1,0 +1,167 @@
+% Part: methods
+% Chapter: proofs
+% Section: example-1
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{prf}{ex1}
+
+\olsection{Un ejemplo} 
+
+El primer ejemplo es el siguiente hecho sencillo sobre uniones e intersecciones
+de conjuntos. Ilustrará el desarrollo de definiciones, las demostraciones de
+conjunciones y de afirmaciones universales, y la demostración por casos.
+
+\begin{prop}
+Para cualesquiera conjuntos $A$, $B$ y $C$, $A \cup (B \cap C) = (A \cup B)
+\cap (A \cup C)$
+\end{prop}
+
+¡Demostrémoslo!{}
+
+\begin{proof}
+Se desea mostrar que, para cualesquiera conjuntos $A$, $B$ y $C$, $A \cup (B \cap
+C) = (A \cup B) \cap (A \cup C)$
+\begin{quote}
+Primero se desarrolla la definición de ``$=$'' en el enunciado de la
+proposición. Recuérdese que demostrar que dos conjuntos son idénticos significa
+mostrar que tienen los mismos !!{element}s. Es decir, todos los !!{element}s de
+$A \cup (B \cap C)$ son también !!{element}s de $(A \cup B) \cap (A \cup C)$,
+y viceversa. El ``viceversa'' significa que todo !!{element} de $(A \cup B)
+\cap (A \cup C)$ también debe ser !!a{element} de $A \cup (B \cap C)$. Al
+desarrollar la definición se advierte, pues, que hay que demostrar una
+conjunción. Regístrese esto:
+\end{quote}
+Por definición, $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ si y solo si
+todo !!{element} de $A \cup (B \cap C)$ es también !!a{element} de $(A \cup B)
+\cap (A \cup C)$, y todo !!{element} de $(A \cup B) \cap (A \cup C)$ es
+!!a{element} de $A \cup (B \cap C)$.
+\begin{quote}
+Como se trata de una conjunción, cada miembro debe demostrarse por separado.
+Comiéncese por el primero: demuéstrese que todo !!{element} de $A \cup (B \cap
+C)$ es también !!a{element} de $(A \cup B) \cap (A \cup C)$.
+
+Esta es una afirmación universal, por lo que se considera un !!{element}
+arbitrario de $A \cup (B \cap C)$ y se muestra que también debe ser
+!!a{element} de $(A \cup B) \cap (A \cup C)$. Elíjase una variable para
+designar este !!{element} arbitrario, por ejemplo,~$z$. La demostración continúa:
+\end{quote}
+Primero se demuestra que todo !!{element} de $A \cup (B \cap C)$ es también
+!!a{element} de $(A \cup B) \cap (A \cup C)$. Sea $z \in A \cup (B \cap C)$.
+Hay que mostrar que $z \in (A \cup B) \cap (A \cup C)$.
+\begin{quote}  
+Ahora es el momento de desarrollar la definición de $\cup$ y~$\cap$. Por
+ejemplo, la definición de $\cup$ es: $A \cup B = \Setabs{z}{z \in A
+  \text{ o } z \in B}$. Al aplicar la definición a ``$A \cup (B \cap C)$'', el
+papel del ``$B$'' de la definición pasa a desempeñarlo ``$B \cap C$'', de modo
+que $A \cup (B \cap C) = \Setabs{z}{z \in A \text{ o } z \in B \cap C}$. Por
+tanto, el supuesto de que $z \in A \cup (B \cap C)$ equivale a: $z \in
+\Setabs{z}{z \in A \text{ o } z \in B \cap C}$. Y $z \in
+\Setabs{z}{\dots z\dots}$ si y solo si \dots $z$ \dots, es decir, en este caso,
+$z \in A$ o $z \in B \cap C$.
+\end{quote}
+Por la definición de $\cup$, o bien $z \in A$, o bien $z \in B \cap C$.
+\begin{quote}
+Como se trata de una disyunción, será útil aplicar una demostración por casos.
+Se consideran los dos casos y se muestra que en cada uno se obtiene la
+conclusión buscada (a saber, ``$z \in (A \cup B) \cap (A \cup C)$'').
+\end{quote}
+Caso 1: Supóngase que $z \in A$.
+\begin{quote}
+Los supuestos no ofrecen mucho más con lo que trabajar. Examínese entonces lo
+que ofrece la conclusión. Se desea mostrar que $z \in (A \cup B) \cap (A \cup
+C)$. Según la definición de $\cap$, para mostrar que $z \in (A \cup B) \cap
+(A \cup C)$, hay que mostrar que pertenece tanto a $(A \cup B)$ como a $(A
+\cup C)$. Pero $z \in A \cup B$ si y solo si $z \in A$ o $z \in B$, y ya se
+tiene (como supuesto del caso~1) que $z \in A$. Por el mismo
+razonamiento---poniendo $C$ en lugar de $B$---, $z \in A \cup C$. Este
+argumento ha procedido en sentido inverso; regístrese el razonamiento en el
+sentido que requiere la demostración.
+\end{quote}
+Como $z \in A$, $z \in A$ o $z \in B$ y, por tanto, por la definición
+de~$\cup$, $z \in A \cup B$. De manera análoga, $z \in A \cup C$. Pero esto
+significa que $z \in (A \cup B) \cap (A \cup C)$, por la definición
+de~$\cap$.
+\begin{quote}
+Esto completa el primer caso de la demostración por casos. Ahora se desea
+obtener la conclusión en el segundo caso, en el que $z \in B \cap C$.
+\end{quote}
+Caso 2: Supóngase que $z \in B \cap C$.
+\begin{quote}
+Se trabaja de nuevo con la intersección de dos conjuntos. Aplíquese la
+definición de~$\cap$:
+\end{quote}
+Como $z \in B \cap C$, $z$ debe ser !!a{element} tanto de $B$ como de $C$, por
+la definición de~$\cap$.
+\begin{quote}
+Es hora de examinar de nuevo la conclusión. Hay que mostrar que $z$ pertenece
+tanto a $(A \cup B)$ como a $(A \cup C)$. Una vez más, la solución es inmediata.
+\end{quote}
+Como $z \in B$, $z \in (A \cup B)$. Como $z \in C$, también $z \in (A \cup
+C)$. Por tanto, $z \in (A \cup B) \cap (A \cup C)$.
+\begin{quote}
+Aquí se han vuelto a aplicar las definiciones de $\cup$ y $\cap$, pero, como ya
+se han recordado esas definiciones y mostrado que, si $z$ pertenece a uno de
+dos conjuntos, pertenece a su unión, no es necesario explicitar tanto lo hecho.
+
+Se ha completado el segundo caso de la demostración por casos, de modo que ya
+puede afirmarse la primera conclusión.
+\end{quote}
+Por tanto, si $z \in A \cup (B \cap C)$, entonces $z \in (A \cup B) \cap (A \cup C)$.
+\begin{quote}
+Ahora solo se desea mostrar la otra dirección: que todo !!{element} de $(A
+\cup B) \cap (A \cup C)$ es !!a{element} de $A \cup (B \cap C)$. Como antes,
+esta afirmación universal se demuestra suponiendo que se tiene un !!{element}
+arbitrario del primer conjunto y mostrando que debe pertenecer al segundo.
+Enúnciese lo que va a hacerse.
+\end{quote}
+Supóngase ahora que $z \in (A \cup B) \cap (A \cup C)$. Se desea mostrar que
+$z \in A \cup (B \cap C)$.
+\begin{quote}
+Se trabaja ahora a partir de la hipótesis de que $z \in (A \cup B) \cap (A
+\cup C)$. Cabe esperar que no resulte demasiado confuso utilizar aquí el
+mismo~$z$ que en la primera parte de la demostración. Al terminar aquella parte,
+todos los supuestos formulados allí dejaron de estar vigentes, por lo que ahora
+pueden hacerse nuevos supuestos acerca de $z$. Si esto resulta confuso, basta
+sustituir $z$ por otra variable en lo que sigue.
+
+Se sabe que $z$ pertenece tanto a $A \cup B$ como a $A \cup C$, por la
+definición de~$\cap$. Y por la definición de $\cup$, esto puede desarrollarse aún más:
+o bien $z \in A$, o bien $z \in B$, y también o bien $z \in A$, o bien $z \in
+C$. Esto vuelve a parecer una demostración por casos, salvo que el ``y''
+introduce confusión. Podría pensarse que hay tres posibilidades: $z$ pertenece
+a $A$, a $B$ o a $C$. Pero sería un error. Hay que proceder con cuidado y
+considerar cada disyunción por turno.
+\end{quote}
+Por la definición de $\cap$, $z \in A \cup B$ y $z \in A \cup C$. Por la
+definición de $\cup$, $z \in A$ o $z \in B$. Se distinguen casos.
+\begin{quote}
+Como la atención se centra en la primera disyunción, todavía no se ha obtenido
+la segunda (al desarrollar $A \cup C$). De hecho, aún no se necesita. El primer
+caso es $z \in A$, y !!a{element} de un conjunto es también !!a{element} de la
+unión de ese conjunto con cualquier otro. Por tanto, el caso~1 es fácil:
+\end{quote}
+Caso 1: Supóngase que $z \in A$. Se sigue que $z \in A \cup (B \cap C)$.
+\begin{quote}
+Considérese ahora el segundo caso, $z \in B$. Aquí se desarrollará el segundo
+$\cup$ y se realizará otra demostración por casos:
+\end{quote}
+Caso 2: Supóngase que $z \in B$. Como $z \in A \cup C$, o bien $z \in A$, o
+bien $z \in C$. Se distinguen más casos:
+
+Caso 2a: $z \in A$. Entonces, de nuevo, $z \in A \cup (B \cap C)$.
+\begin{quote}
+De acuerdo, esto ha sido algo extraño. En realidad no se necesitaba el supuesto
+de que~$z \in B$ para este caso, pero no hay problema.
+\end{quote}
+Caso 2b: $z \in C$. Entonces $z \in B$ y $z \in C$, por lo que $z \in B \cap
+C$ y, en consecuencia, $z \in A \cup (B \cap C)$.
+\begin{quote}
+Esto concluye ambas demostraciones por casos y, con ello, la segunda mitad.
+\end{quote}
+Por tanto, si $z \in (A \cup B) \cap (A \cup C)$, entonces $z \in A \cup (B \cap C)$.
+\end{proof}
+
+\end{document}

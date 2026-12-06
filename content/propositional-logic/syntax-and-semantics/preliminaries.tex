@@ -1,0 +1,50 @@
+% Part: propositional-logic
+% Chapter: propositional-logic
+% Section: preliminaries
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pl}{syn}{pre}
+
+\olsection{Preliminares}
+
+\begin{thm}[\emph{Principio de inducción sobre !!{formula}s}] \ollabel{thm:induction} Si alguna propiedad~$P$ se cumple para todas las !!{formula}s atómicas y es tal que \begin{enumerate} \tagitem{prvNot}{se mantiene para $\lnot !A$ siempre que se mantiene para~$!A$;}{} \tagitem{prvAnd}{se mantiene para $(!A \land !B)$ siempre que se mantiene para $!A$ y~$!B$;}{} \tagitem{prvOr}{se mantiene para $(!A \lor !B)$ siempre que se mantiene para $!A$ y~$!B$;}{} \tagitem{prvIf}{se mantiene para $(!A \lif !B)$ siempre que se mantiene para $!A$ y~$!B$;}{} \tagitem{prvIff}{se cumple para $(!A \liff !B)$ siempre que se cumple para $!A$ y~$!B$;}{} \end{enumerate} entonces $P$ se cumple para todas las !!{formula}s. \end{thm}
+
+\begin{proof} Sea $S$ la colección de todas las !!{formula}s con la propiedad~$P$. Claramente $S \subseteq \Frm[L_0]$. $S$~satisface todas las condiciones de \olref[fml]{defn:formulas}: contiene todas las !!{formula}s atómicas y está cerrado bajo !!{operator}s.  $\Frm[L_0]$ es la menor clase con estas propiedades, por lo que $\Frm[L_0] \subseteq S$. Entonces $\Frm[L_0] = S$, y cada fórmula tiene la propiedad~$P$. \end{proof}
+
+\begin{prop}\ollabel{prop:balanced} Cualquier !!{formula} en~$\Frm[L_0]$ es \emph{equilibrada}, ya que tiene tantos paréntesis izquierdos como derechos. \end{prop}
+
+\begin{prob} Demuestre \olref[pl][syn][pre]{prop:balanced} \end{prob}
+
+\begin{prop} \ollabel{prop:noinit} Ningún segmento inicial propio de !!a{formula} es !!a{formula}. \end{prop}
+
+\begin{prob} Demuestre \olref[pl][syn][pre]{prop:noinit} \end{prob}
+
+\begin{prop}[Lectura única] Cualquier !!{formula}~$!A$ en $ \Frm[L_0]$ tiene exactamente un análisis sintáctico de una de las siguientes formas: \begin{enumerate} \tagitem{prvFalse}{$\lfalse$.}{}
+
+\tagitem{prvTrue}{$\ltrue$.}{}
+
+\item $\Obj p_n$ para algún $\Obj p_n \in  \PVar$.    \tagitem{prvNot}{$\lnot !B$ para alguna !!{formula}~$!B$.}{}
+
+\tagitem{prvAnd}{$(!B \land !C)$ para algunas !!{formula}s $!B$ y~$!C$.}{}
+
+\tagitem{prvOr}{$(!B \lor !C)$ para algunas !!{formula}s $!B$ y~$!C$.}{}
+
+\tagitem{prvIf}{$(!B \lif !C)$ para algunas !!{formula}s $!B$ y~$!C$.}{}
+
+\tagitem{prvIff}{$(!B \liff !C)$ para algunas !!{formula}s $!B$ y~$!C$.}{} \end{enumerate} Además, este análisis es \emph{único}. \end{prop}
+
+\begin{proof} Por inducción sobre $!A$. Por ejemplo, supongamos que $!A$ tiene dos lecturas distintas: $(!B \lif !C)$ y $(!B' \lif !C')$. Entonces $!B$ y $!B'$ deben ser iguales (de lo contrario, uno sería un segmento inicial propio del otro); entonces, si las dos lecturas de $!A$ son distintas, debe ser porque $!C$ y $!C'$ son lecturas distintas de la misma secuencia de símbolos, lo cual es imposible según la hipótesis de inducción. \end{proof}
+
+
+\begin{defn}[Sustitución uniforme] Si $!A$ y $!B$ son !!{formula}s y $\Obj p_i$ es !!a{propositional
+variable}, entonces $\Subst{!A}{!B}{\Obj p_i}$ denota el resultado de reemplazar cada aparición de $\Obj p_i$ por una aparición de $!B$ en $!A$; de manera similar, la sustitución simultánea de $\Obj p_1$, \dots,~$\Obj p_n$ por !!{formula}s $!B_1$, \dots,~$!B_n$ se denota por $\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$. \end{defn}
+
+\begin{prob} Para cada una de las cinco !!{formula}s siguientes, determine si la !!{formula} se puede expresar como una sustitución \( \Subst{!A}{!B}{\Obj p_i} \) donde \( !A \) es (i) \( \Obj p_0 \); (ii) \( ( \lnot \Obj p_0 \land \Obj
+ p_1) \); y (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
+ p_2 ) \). En cada caso especifique la sustitución correspondiente.   \begin{enumerate} \item \( \Obj p_1 \) \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \) \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \) \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \) \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \) \end{enumerate} \end{prob}
+
+\begin{prob} Dé una definición matemática rigurosa de $\Subst{!A}{!B}{p}$ por inducción. \end{prob}
+
+\end{document}

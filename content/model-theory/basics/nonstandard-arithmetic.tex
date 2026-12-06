@@ -1,0 +1,234 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: nonstandard-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{nsa}
+\section{Modelos no estándar de la aritmética}
+
+\begin{defn}
+Sea $\Lang{L_N}$ el !!{language} de la aritmética, que consta de un
+!!{constant} $\Obj{0}$, un !!{predicate} binario $<$, un
+!!{function} unario $\prime$, y los !!{function}s binarios $+$ y $\times$.
+\begin{enumerate}
+\item El \emph{modelo estándar} de la aritmética es la !!{structure}
+  $\Struct{N}$ para $\Lang{L_N}$ cuyo dominio es $\Nat = \{ 0, 1, 2, \dots\}$
+  e interpreta $\Obj{0}$ como $0$, $<$ como la relación menor que
+  sobre~$\Nat$, y $\prime$, $+$ y $\times$ como el sucesor, la suma y
+  la multiplicación sobre $\Nat$, respectivamente.
+\item La \emph{aritmética verdadera} es la teoría $\Theory{N}$.
+\end{enumerate}
+\end{defn}
+
+Al trabajar en $\Lang{L_N}$, abreviamos cada término de la forma
+$\Obj{0}^{\prime\dots\prime}$, con $n$ aplicaciones de la función sucesor a
+$\Obj{0}$, como~$\num{n}$.
+
+\begin{defn}
+Una !!{structure}~$\Struct{M}$ para $\Lang{L_N}$ es \emph{estándar} si
+y solo si $\Struct{N} \iso \Struct{M}$.
+\end{defn}
+
+\begin{thm}\ollabel{thm:non-std}
+Existen modelos no estándar !!{enumerable}s de la aritmética verdadera.
+\end{thm}
+
+\begin{proof}
+Ampliemos $\Lang{L_N}$ introduciendo un nuevo !!{constant}~$c$, y
+consideremos la teoría
+\[
+\Theory{N} \cup \Setabs{\num{n} < c}{n \in \Nat}.
+\]
+La teoría es finitamente satisfacible, por lo que, por compacidad, tiene un
+modelo $\Struct{M'}$, que puede tomarse !!{enumerable} por el teorema de
+L\"owenheim--Skolem descendente. Sea $\Struct{M}$ su reducto a
+$\Lang{L_N}$. Denotemos las interpretaciones de los símbolos no lógicos
+de $\Lang{L_N}$ en $\Struct{M}$ por $
+\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$, ${\prec} =
+\Assign{<}{M} \subseteq \Domain{M}^2$, $* = \Assign{\prime}{M} \colon
+\Domain{M} \to \Domain{M}$, y $
+\oplus = \Assign{+}{M}, \otimes =
+\Assign{\times}{M} \colon \Domain{M}^2 \to \Domain{M}$. Para cada
+$x \in \Domain{M}$, escribimos $x^*$ para el elemento de $\Domain{M}$
+obtenido de $x$ mediante la aplicación de~$*$.
+
+Ahora bien, si $h$ fuera un isomorfismo entre $\Struct{N}$ y $\Struct{M}$,
+existiría $n \in \Nat$ tal que $h(n) = \Assign{c}{M'}$. Sea, pues,
+$s$ cualquier asignación en $\Struct{N}$ tal que $s(x) = n$. Entonces
+$\Sat{N}{\eq[\num{n}][x]}[s]$; por la demostración de
+\olref[iso]{thm:isom}, también $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$, de modo
+que $\Assign{c}{M'} = \mathbf{z}^{*\cdots *}$ (con $*$ iterado $n$ veces).
+Pero esto es imposible, pues por hipótesis $\Sat{M'}{\num{n} < c}$ y
+$\prec$ es irreflexiva. Por tanto, $\Struct{M}$ es no estándar.
+\end{proof}
+
+\begin{prob}
+Una relación $R$ sobre un conjunto $X$ está \emph{bien fundada} si y solo si
+no hay cadenas descendentes infinitas en~$R$, es decir, si no existen
+$x_0$, $x_1$, $x_2$,~\dots en $X$ tales que $\dots x_2Rx_1Rx_0$. Suponiendo
+que la teoría de conjuntos de Zermelo--Fraenkel~$ZF$ es consistente,
+demuestre que existen modelos no bien fundados de $ZF$, es decir, modelos
+$\mathfrak{M}$ cuyo dominio contiene elementos $x_0,x_1,\ldots$ tales que
+$\dots x_2 \in x_1 \in x_0$, donde $\in$ designa la relación de
+pertenencia interpretada en $\mathfrak{M}$.
+\end{prob}
+
+Como el modelo no estándar $\Struct{M}$ de \olref{thm:non-std} es
+elementalmente equivalente al estándar, pueden deducirse varias propiedades
+de $\Struct{M}$. El resto de esta sección está dedicado a esta tarea, que nos
+permitirá obtener una caracterización precisa de los modelos no estándar
+!!{enumerable}s de $\Theory{N}$.
+
+\begin{enumerate}
+\item Ningún miembro de $\Domain{M}$ es menor que sí mismo según $\prec$: la
+  oración $\lforall[x][\lnot x < x]$ es verdadera en $\Struct{N}$ y, por
+  tanto, en $\Struct{M}$.
+\item Mediante un razonamiento similar obtenemos que $\prec$ es un
+  \emph{orden lineal} de $\Domain{M}$, es decir, una relación total,
+  irreflexiva y transitiva sobre $\Domain{M}$.
+\item El elemento $\mathbf{z}$ es, según $\prec$, el menor elemento de
+  $\Domain{M}$.
+\item Todo miembro de $\Domain{M}$ es menor según $\prec$ que su sucesor por
+  $*$, y $x^*$ es, según $\prec$, el menor miembro de $\Domain{M}$ que es mayor
+  que $x$.
+\item $\Struct{M}$ contiene un segmento inicial (de $\prec$) isomorfo
+  a $\Nat$: $\mathbf{z}, \mathbf{z}^*, \mathbf{z}^{**}, \dots$, que
+  llamamos la \emph{parte estándar} de $\Domain{M}$. Cualquier otro miembro
+  de $\Domain{M}$ es \emph{no estándar}. Debe haber miembros no estándar de
+  $\Domain{M}$, pues, de lo contrario, la función $h$ de la demostración de
+  \olref{thm:non-std} es un isomorfismo. Usamos $n, m, \dots$ como
+  !!{variable}s cuyos valores recorren esta parte estándar de $\Struct{M}$.
+\item Todo elemento no estándar es mayor que cualquier elemento estándar;
+  esto se debe a que, para cada $n \in \Nat$,
+  \[
+  \Sat{N}{\lforall[z][(\lnot(\eq[z][\Obj{0}] \lor
+  \dots \lor \eq[z][\num{n}]) \lif \num{n} < z)]},
+  \]
+  de modo que, si $z \in \Domain{M}$ es distinto de todos los elementos
+  estándar, debe ser \emph{mayor} que todos ellos.
+\item Todo miembro de $\Domain{M}$ distinto de $\mathbf{z}$ es el sucesor por
+  $*$ de algún elemento único de $\Domain{M}$, denotado por $^*x$. Si
+  $x = y^*$, entonces tanto $x$ como $y$ son estándar si uno de ellos lo es
+  (y ambos son no estándar si uno de ellos lo es).
+\item Definamos una relación de equivalencia $\approx$ sobre $\Domain{M}$
+  diciendo que $x \approx y$ si y solo si, para algún $n$
+  \emph{estándar}, se cumple $x \oplus n = y$ o $y \oplus n =x$. En otras
+  palabras, $x \approx y$ si y solo si $x$ e $y$ están a una distancia
+  finita. Si $n$ y $m$ son estándar, entonces $n \approx m$. Definamos el
+  \emph{bloque} de $x$ como la clase de equivalencia $[x] = \Setabs{y}{x
+  \approx y}$.
+\item Supongamos que $x \prec y$, donde $x \not\approx y$. Como
+  $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
+      y))]]}$, se cumple $x^* \prec y$ o $x^* = y$. Lo segundo es
+  imposible porque implica $x \approx y$, de modo que $x^* \prec
+  y$. De manera análoga, si $x \prec y$ y $x \not\approx y$, entonces
+  $x \prec {^*y}$. Por tanto, si $x \prec y$ y $x \not\approx y$, entonces
+  todo $w \approx x$ es menor según $\prec$ que todo $v \approx y$. En
+  consecuencia, cada bloque no estándar $[x]$ forma una cadena doblemente infinita
+  \[
+  \cdots \prec  {^{**}x} \prec {^*}x \prec x \prec x^* \prec x^{**}
+  \prec \cdots
+  \]
+  que se denomina cadena~$Z$ porque tiene el tipo de orden de los enteros.
+\item El orden $\prec$ induce un orden en los bloques: si $x \prec y$ y
+  $x\not\approx y$,
+  entonces el bloque de $x$ es menor que el bloque de $y$. Un bloque es
+  \emph{no estándar} si contiene un elemento no estándar. El bloque estándar
+  es el menor bloque.
+\item No existe un menor bloque no estándar: si $y$ es no estándar,
+  entonces existe un $x \prec y$ tal que $x$ también es no estándar y
+  $x \not\approx y$. Demostración: en el modelo estándar $\Struct{N}$, todo
+  número es divisible por dos, posiblemente con resto uno, es decir,
+  $\Sat{N}{\lforall[y][\lexists[x][(y = x + x \lor y = x + x +
+        \Obj{0}')]]}$. Por equivalencia elemental, para todo $y \in
+  \Domain{M}$ existe $x \in \Domain{M}$ tal que $x \oplus x = y$ o bien
+  $x \oplus x \oplus \mathbf{z}^*= y$. Si $x$ fuera estándar, también lo
+  sería $y$; por tanto, $x$ es no estándar. Además, $x$ e $y$ pertenecen a
+  bloques distintos, es decir, $x \not\approx y$. Para verlo, supongamos que
+  pertenecieran al mismo bloque, es decir, que $x \oplus n = y$ para algún
+  $n$ estándar. Si $y = x \oplus x$, entonces $x \oplus n = x \oplus x$,
+  de donde $x = n$ por la ley de cancelación de la suma (que se cumple en
+  $\Struct{N}$ y, por tanto, también en $\Struct{M}$), y $x$ resultaría ser
+  estándar después de todo. De manera análoga si $y = x \oplus x \oplus
+  \mathbf{z}^*$.
+\item Mediante un argumento similar, no existe un bloque máximo.
+\item El orden de los bloques es denso: si $[x]$ es menor que $[y]$
+  (donde $x \not\approx y$), entonces existe entre ambos un bloque $[z]$
+  distinto de los dos. Supongamos $x \prec y$. Como antes, $x \oplus y$ es
+  divisible por dos (posiblemente con resto), de modo que existe un
+  $u \in \Domain{M}$ tal que $x \oplus y = u \oplus u$ o bien
+  $x \oplus y = u \oplus u \oplus \mathbf{z}^*$. El elemento $u$ es el
+  promedio de $x$ e $y$, redondeado hacia abajo si hay resto y, por tanto, se encuentra entre ellos. Supongamos
+  $x \oplus y = u \oplus u$ (el otro caso es similar): si $u \approx x$,
+  entonces, para algún $n$ estándar:
+  \[
+  x \oplus y = x \oplus n \oplus x \oplus n,
+  \]
+  de modo que $y = x \oplus n \oplus n$ y tendríamos $x \approx y$, en
+  contra de la hipótesis. Concluimos que $u \not\approx x$. Un argumento
+  similar da $u \not\approx y$.
+\end{enumerate}
+Por tanto, los bloques no estándar están ordenados como los racionales:
+forman un orden lineal denso !!{enumerable} sin extremos. Se sigue que, para
+cualesquiera dos modelos no estándar !!{enumerable}s $\Struct{M}_1$ y
+$\Struct{M_2}$ de la aritmética verdadera, sus reductos al lenguaje que solo
+contiene $<$ y $=$ son isomorfos. En efecto, puede definirse un isomorfismo
+$h$ del modo siguiente: las partes estándar de $\Struct{M_1}$ y
+$\Struct{M_2}$ son isomorfas al modelo estándar $\Struct{N}$ y, por tanto,
+entre sí. Los bloques que componen la parte no estándar están a su vez
+ordenados como los racionales y, por \olref[dlo]{thm:cantorQ}, son isomorfos;
+un isomorfismo de los bloques puede extenderse a un isomorfismo
+\emph{dentro} de los bloques haciendo corresponder elementos arbitrarios de
+cada uno y definiendo la imagen del sucesor de $x$ en $\Struct{M_1}$
+como el sucesor de la imagen de $x$ en $\Struct{M_2}$, y análogamente
+para los predecesores. Obsérvese que de esto
+\emph{no} se sigue que $\mathfrak{M}_1$ y $\mathfrak{M}_2$ sean isomorfos en
+el lenguaje completo de la aritmética (en efecto, el isomorfismo siempre es
+relativo a una signatura), pues hay maneras no isomorfas de definir la suma
+y la multiplicación sobre $\Domain{M_1}$ y $\Domain{M_2}$. (Esto también se
+sigue de un célebre teorema de Vaught según el cual el número de modelos
+numerables de una teoría completa, salvo isomorfismo, no puede ser~2.)
+
+\begin{prob}
+Demuestre que no puede existir un bloque máximo en un modelo no estándar de la
+aritmética.
+\end{prob}
+
+\begin{prob}
+Sea $\Lang{L}$ el !!{language} de primer orden que contiene $<$ como único
+!!{predicate} (además de $\eq$), y sea $\Struct{N} = (\Nat,
+<)$. Todos los subconjuntos finitos o cofinitos de $\Struct{N}$ son
+definibles. Demuestre que estos son los \emph{únicos} subconjuntos definibles
+de $\Struct{N}$.
+
+(Indicación: en primer lugar, sea $\Obj{prc}(x,y)$ la
+fórmula de $\Lang{L}$ que abrevia «$x$ es el predecesor inmediato
+de $y$»:
+\[
+x<y \land \lnot \lexists[z][(x<z \land z < y)].
+\]
+Ahora, a cada subconjunto definible de $\Struct{N}$ le corresponde una
+fórmula $!A(x)$ de $\Lang{L}$. Para cualquier $!A$ de este tipo,
+consideremos la oración $!D$:
+\[
+\lexists[x][\lforall[y][\lforall[z][((x<y \land x<z \land \Obj{prc}(y,z)
+  \land !A(y)) \lif !A(z))]]].
+\]
+Demuestre que $\Sat{N}{!D}$ si y solo si el subconjunto de
+$\Struct{N}$ definido por $!A$ es finito o cofinito.
+
+Sea ahora $\Struct{M}$ un modelo no estándar elementalmente
+equivalente a $\Struct{N}$. Si $a \in \Domain{M}$ es
+no estándar, sean $b, c \in \Domain{M}$ mayores que $a$, y
+sea $b$ el predecesor inmediato de~$c$. Entonces existe un
+automorfismo $h$ de $\Struct{M}$ tal que $h(b)=c$
+(¿por qué?). Por tanto, si $b$ satisface $!A$, también lo hace $c$ (¿por
+qué?). Se sigue que $!D$ es verdadera en $\Struct{M}$ y, por tanto, también
+en $\Struct{N}$. Pero esto implica que el subconjunto de $\Struct{N}$
+definido por $!A$ es finito o cofinito.
+\end{prob}
+
+\end{document}

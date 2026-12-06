@@ -1,0 +1,47 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: lambda-definable-recursive
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{dfl}{ldr}
+\olsection{Las funciones \usetoken{p}{lambda definable} son recursivas}
+
+No solo todas las funciones recursivas parciales son !!{lambda definable}s;
+el recíproco también es verdadero. Es decir, todas las funciones
+!!{lambda definable}s son recursivas parciales.
+
+\begin{thm}
+  \ollabel{thm:lambda-computable} Si una función parcial $f$ es
+  !!{lambda definable}, entonces es recursiva parcial.
+\end{thm}
+
+\begin{proof}
+  Solo esbozamos la demostración. Primero aritmetizamos los términos
+  $\lambd$; es decir, asignamos sistemáticamente números de G\"odel a los
+  términos $\lambd$ mediante la codificación habitual de secuencias por
+  potencias de primos. Después definimos una función recursiva parcial
+  $\fn{normalize}(t)$ que toma como argumento el número de G\"odel~$t$ de un
+  término lambda y devuelve el número de G\"odel de su forma normal si la
+  tiene, o bien no está definida en caso contrario. Luego definimos dos
+  funciones recursivas parciales, $\fn{toChurch}$ y $\fn{fromChurch}$, que
+  transforman números naturales en los números de G\"odel de los numerales
+  de Church correspondientes y viceversa.
+
+  Con estas funciones recursivas podemos definir la función~$f$ como una
+  función recursiva parcial. Hay un término $\lambd$~$F$ que
+  !!{lambda define}s~$f$. Para calcular $f(n_1, \dots, n_k)$, primero obtenemos los
+  números de G\"odel de los numerales de Church correspondientes mediante
+  $\fn{toChurch}(n_i)$ y los añadimos a $\Gn{F}$ para obtener el número de
+  G\"odel del término $F \num{n_1}\dots\num{n_k}$. A continuación aplicamos
+  $\fn{normalize}$ a ese número de G\"odel. Si $f(n_1, \dots, n_k)$ está
+  definida, $F \num{n_1}\dots\num{n_k}$ tiene una forma normal (que debe ser
+  un numeral de Church); en caso contrario, no tiene forma normal (y por
+  tanto \[\fn{normalize}(\Gn{F\num{n_1}\dots\num{n_k}})\] no está
+  definida). Finalmente, aplicamos $\fn{fromChurch}$ al número de G\"odel
+  del término normalizado.
+\end{proof}
+
+\end{document}

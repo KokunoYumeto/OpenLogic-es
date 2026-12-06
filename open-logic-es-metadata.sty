@@ -1,0 +1,37 @@
+% Consume exactly the four immediate duplicate metadata tokens [es].
+% SPDX-License-Identifier: MIT
+% Source units remain byte-for-byte unchanged. Every mismatching prefix is
+% re-emitted in its original order, without scanning ahead to a closing bracket.
+\ExplSyntaxOn
+\cs_new_protected:Npn \olp_es_duplicate_locale_scan:
+  {
+    \peek_meaning_remove:NTF [
+      {
+        \peek_meaning_remove:NTF e
+          {
+            \peek_meaning_remove:NTF s
+              {
+                \peek_meaning_remove:NTF ]
+                  { \typeout{OLP-ES-DUPLICATE-LOCALE-CONSUMED} }
+                  { [es }
+              }
+              { [e }
+          }
+          { [ }
+      }
+      { }
+  }
+\AddToHook{begindocument/end}
+  {
+    \NewCommandCopy \olp_es_original_file_id: \olfileid
+    \RenewDocumentCommand \olfileid { o m m m }
+      {
+        \IfNoValueTF {#1}
+          { \olp_es_original_file_id: {#2}{#3}{#4} }
+          {
+            \olp_es_original_file_id: [#1]{#2}{#3}{#4}
+            \tl_if_eq:nnT {#1} {es} { \olp_es_duplicate_locale_scan: }
+          }
+      }
+  }
+\ExplSyntaxOff

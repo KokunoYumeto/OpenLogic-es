@@ -1,0 +1,65 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{z}{pairs}
+\olsection{Pares}
+
+El siguiente axioma que debemos considerar es este:
+
+\begin{axiom}[Pares]
+Para cualesquiera conjuntos $a, b$, existe el conjunto $\{a, b\}$.
+\[
+	\forall a \forall b \exists P \forall x (x \in P \liff (x = a \lor x = b))
+\]
+\end{axiom}
+
+Veamos cómo justificar este axioma mediante la concepción iterativa. Supongamos que $a$ está disponible en la etapa $S$ y que $b$ está disponible en la etapa $T$. Sea $M$ aquella de las etapas $S$ y $T$ que sea posterior. Entonces, puesto que tanto $a$ como $b$ están disponibles en la etapa $M$, el conjunto $\{a,b\}$ es una colección posible que está disponible en cualquier etapa posterior a $M$ (la mayor de las dos).
+
+¡Pero un momento!{} ¿Por qué suponer que \emph{hay} alguna etapa posterior a $M$? Si no hay ninguna, nuestra justificación fracasa. Por tanto, para justificar el axioma de pares tendremos que añadir otro principio al relato que expusimos en \olref[sth][z][story]{sec}, a saber:
+\begin{enumerate}
+	\item[] \stagessucc. No hay una última etapa.
+\end{enumerate}
+¿Está justificado este principio? Nada en el relato de Shoenfield afirmaba
+\emph{explícitamente} que no hubiera una última etapa. Con todo, aunque sea
+(en rigor) una adición a nuestro relato, encaja bien con
+la idea básica de que los conjuntos se forman en etapas. Lo aceptaremos
+sin más en lo que sigue. Y, por tanto, aceptaremos también el axioma de pares.
+
+Provistos de este nuevo axioma, podemos demostrar la existencia de muchos más conjuntos. Por ejemplo:
+
+\begin{prop}\ollabel{prop:pairsconsequences}
+Para cualesquiera conjuntos $a$ y $b$, existen los conjuntos siguientes:
+	\begin{enumerate}
+		\item\ollabel{singleton} $\{a\}$
+		\item\ollabel{binunion} $a \cup b$
+		\item\ollabel{tuples} $\tuple{a, b}$
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{singleton}. Por el axioma de pares, existe $\{a, a\}$, que por
+extensionalidad es $\{a\}$.
+
+\olref{binunion}. Por el axioma de pares, existe $\{a, b\}$. Ahora, $a \cup b = \bigcup
+\{a, b\}$ existe por el axioma de unión.
+
+\olref{tuples}. Por \olref{singleton}, existe $\{a\}$. Por el axioma de pares, existe $\{a,
+b\}$. Ahora, $\{\{a\}, \{a, b\}\} = \tuple{a, b}$ existe de nuevo por el axioma de pares.
+\end{proof}
+
+\begin{prob}
+Demuestre que, para cualesquiera conjuntos $a, b, c$, existe el conjunto $\{a, b, c\}$.
+\end{prob}
+
+\begin{prob}
+Demuestre que, para cualesquiera conjuntos $a_1, \ldots, a_n$, existe el conjunto $\{a_1, \ldots,
+a_n\}$.
+\end{prob}
+
+%\begin{proof} By two applications of Pairs, $\{\{a_1, a_2\}, \{a_1,
+%   a_3\}\}$ exists. By Union and Extensionality, $\bigcup \{\{a_1,
+%   a_2\}, \{a_1, a_3\}\} = \{a_1, a_2, a_3\}$ exists. Repeat this
+%   trick as often as necessary. \end{proof}
+
+\end{document}

@@ -1,0 +1,44 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{tab}{sid}
+
+\olsection{Corrección con \usetoken{s}{identity}}
+
+\begin{prop}
+Los !!{tableau}s con reglas para la identidad son correctos: ningún
+!!{tableau} cerrado es satisfacible.
+\end{prop}
+
+\begin{proof}
+Solo debemos demostrar, como antes, que si !!a{tableau} tiene una rama
+satisfacible, la rama resultante de aplicarle una de las reglas para~$\eq$
+también es satisfacible. Sea $\Gamma$ el conjunto de !!{formula}s con signo
+de la rama y sea $\Struct{M}$ !!a{structure} que satisface~$\Gamma$.
+
+Supongamos que la rama se extiende usando~$\eq$, es decir, añadiendo la
+!!{formula} con signo~$\sFmla{\True}{\eq[t][t]}$. Es inmediato que
+$\Sat{M}{\eq[t][t]}$, por lo que $\Struct{M}$ también satisface $\Gamma \cup
+\{\sFmla{\True}{\eq[t][t]}\}$.
+
+Si la rama se extiende usando $\TRule{\True}{\eq}$, añadimos una !!{formula}
+con signo~$\sFmla{\True}{!A(t_2)}$, pero $\Gamma$ contiene tanto~$\sFmla{\True}{\eq[t_1][t_2]}$ como $\sFmla{\True}{!A(t_1)}$. Por tanto,
+tenemos $\Sat{M}{\eq[t_1][t_2]}$ y $\Sat{M}{!A(t_1)}$. Sea $s$ una asignación
+de variables tal que $s(x) = \Value{t_1}{M}$. Por
+\olref[syn][ass]{prop:sentence-sat-true}, $\Sat{M}{!A(t_1)}[s]$. Como
+$\varAssign{s}{s}{x}$, por \olref[syn][ext]{prop:ext-formulas},
+$\Sat{M}{!A(x)}[s]$. Como $\Sat{M}{\eq[t_1][t_2]}$, tenemos
+$\Value{t_1}{M} = \Value{t_2}{M}$ y, por consiguiente,
+$s(x) = \Value{t_2}{M}$. Aplicando de nuevo
+\olref[syn][ext]{prop:ext-formulas}, obtenemos también
+$\Sat{M}{!A(t_2)}[s]$. Por \olref[syn][ass]{prop:sentence-sat-true},
+$\Sat{M}{!A(t_2)}$. El caso de $\TRule{\False}{\eq}$ se trata de manera
+análoga.
+\end{proof}
+
+\end{document}

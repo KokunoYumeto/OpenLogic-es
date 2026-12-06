@@ -1,0 +1,22 @@
+% Native helper names; new adapter code MIT. Existing native words retain their source licence.
+\providecommand*\OLPNativeHelperNames{}
+\renewcommand*\OLPNativeHelperNames{%
+\renewcommand*\stageshier{\emph{Las etapas son fundamentales}}%
+\renewcommand*\stagesord{\emph{Las etapas están ordenadas}}%
+\renewcommand*\stagesacc{\emph{Las etapas acumulan}}%
+\renewcommand*\stagessucc{\emph{Las etapas continúan}}%
+\renewcommand*\stagesinf{\emph{Las etapas alcanzan el infinito}}%
+\renewcommand*\limofsize{\emph{Limitación de tamaño}}%
+\renewcommand*\stagesinex{\emph{Las etapas son inagotables}}%
+\renewcommand*\stagescofin{\emph{Las etapas superan toda familia de etapas indexada por un conjunto}}%
+\crefname{equation}{ecuación}{ecuaciones}%
+\Crefname{equation}{Ecuación}{Ecuaciones}%
+}
+\RenewDocumentCommand\indcase{s t{!} m m +m}{%
+ \DeclareDocumentMacro\indfrm{#3}%
+ \DeclareDocumentMacro\indfrmp{#3}%
+ \DeclareDocumentMacro\indcomplex{#4}%
+ \IfBooleanTF{#1}{$#3$ es atómica: }{$#3 \ident #4$: }%
+ \IfBooleanTF{#2}{problema.}{#5}}
+\AddToHook{begindocument/end}[olp-native-helper-names]{\OLPNativeHelperNames}
+\expandafter\addto\csname extrasspanish\endcsname{\OLPNativeHelperNames}

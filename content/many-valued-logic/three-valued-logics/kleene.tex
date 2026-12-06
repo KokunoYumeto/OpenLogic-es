@@ -1,0 +1,203 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{thr}{skl}
+
+\olsection{Lógicas de Kleene}
+
+Stephen Kleene introdujo dos lógicas trivalentes motivadas por una concepción
+en la que los valores de verdad se consideran resultados de procedimientos
+computacionales: un procedimiento puede producir $\True$ o $\False$, pero
+también puede no terminar. En ese caso, el valor de verdad correspondiente
+no está definido y se representa mediante el valor de verdad~$\Undef$.
+
+Para calcular la negación de una proposición~$!A$, primero se calcularía el
+valor de~$!A$ y luego se devolvería el opuesto del resultado. Si el cálculo
+de $!A$ no termina, tampoco termina el procedimiento completo: por tanto, la
+negación de $\Undef$ es $\Undef$.
+
+Para calcular una conjunción $!A \land !B$ hay dos opciones: se puede
+calcular primero~$!A$, luego $!B$, y el resultado sería $\True$ si el
+resultado de ambos es~$\True$, y $\False$ en caso contrario. Si alguno de los
+cálculos no se detiene, tampoco lo hace el procedimiento completo. Por tanto,
+en este caso, si uno de sus miembros no está definido, la conjunción tampoco
+lo está. Lo mismo vale para la disyunción.
+
+Sin embargo, si podemos evaluar $!A$ y $!B$ en paralelo, podemos hacerlo
+mejor. Si uno de los dos procedimientos se detiene y devuelve $\False$,
+podemos parar, pues la respuesta debe ser falsa. Así, en ese caso, una
+conjunción con un miembro falso es falsa aunque el otro miembro no esté
+definido. Análogamente, al calcular una disyunción en paralelo, podemos parar
+en cuanto el procedimiento correspondiente a uno de los dos disyuntos haya
+devuelto verdadero: la disyunción debe ser entonces verdadera. Así, en este
+caso podemos conocer el resultado de una afirmación compuesta aunque uno de
+sus componentes no esté definido. Con esta interpretación, podríamos leer
+$\Undef$ como «desconocido» en lugar de «no definido».
+
+Las dos interpretaciones dan lugar a las lógicas fuerte y débil de Kleene.
+El condicional se define como equivalente a $\lnot !A \lor !B$.
+
+\begin{defn}
+La \emph{lógica fuerte de Kleene}~$\LogKs$ se define mediante la matriz:
+\begin{enumerate}
+  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+  \item $\True$ es el único valor designado, es decir,
+  $V^+ = \{\True\}$.
+  \item Las funciones de verdad vienen dadas por las tablas siguientes:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+La \emph{lógica débil de Kleene}~$\LogKw$ se define mediante la matriz:
+\begin{enumerate}
+  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+  \item $\True$ es el único valor designado, es decir,
+  $V^+ = \{\True\}$.
+  \item Las funciones de verdad vienen dadas por las tablas siguientes:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  $\LogKs$ y $\LogKw$ no tienen tautologías.
+\end{prop}
+
+\begin{proof}
+  Si $\pAssign v(p) = \Undef$ para todas las !!{propositional variable}s~$p$,
+  entonces toda fórmula~$!A$ tendrá el valor de verdad~$\pValue v(!A) =
+  \Undef$, puesto que
+  \[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  en ambas lógicas. Como $\Undef \notin V^+$ tanto para $\LogKs$ como para
+  $\LogKw$, en esta !!{valuation}, $!A$ no estará designada.
+\end{proof}
+
+Aunque ni la lógica débil ni la lógica fuerte de Kleene tienen tautologías,
+ambas tienen relaciones de consecuencia lógica no triviales.
+
+\begin{prob}
+  ¿Cuáles de las relaciones siguientes son válidas en (a)~la lógica fuerte
+  y (b)~la lógica débil de Kleene? Proporcione una tabla de verdad para cada
+  una.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+Dmitry Bochvar interpretó $\Undef$ como «carente de significado» e intentó
+utilizarlo para resolver paradojas como la paradoja del mentiroso, estipulando
+que las oraciones paradójicas toman el valor~$\Undef$. Introdujo una lógica
+que es esencialmente la lógica débil de Kleene ampliada con conectivas
+adicionales, dos de las cuales son la «negación externa» y el operador «no
+está definido»:
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+  \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  ¿Es posible definir $\sim$ en la lógica de Bochvar utilizando $\lnot$
+  y~$+$, junto con las conectivas de la lógica débil de Kleene, pero sin
+  $\sim$? Demuestre que no existe una fórmula con la única variable~$p$
+  que tome siempre el mismo valor de verdad que~$\mathord{\sim}p$.
+  Para ello, pruebe por inducción que toda fórmula de ese lenguaje toma
+  el valor $\Undef$ cuando $p = \Undef$, o bien toma el mismo valor
+  cuando $p = \True$ y cuando $p = \False$. Compare este resultado
+  con la tabla de $\sim$.
+\end{prob}
+
+
+\end{document}

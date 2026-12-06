@@ -1,0 +1,62 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-axd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sc}{sax}
+
+\olsection{Corrección de las \usetoken{P}{derivation} axiomáticas}
+
+\begin{editorial}
+  La demostración de corrección se apoya en el hecho de que todos los axiomas
+  son válidos intuicionistamente; esto todavía debe demostrarse, por ejemplo,
+  en el capítulo sobre semántica.
+\end{editorial}
+
+\begin{thm}[Corrección]
+  \ollabel{thm:soundness}
+  Si $\Gamma \Proves !A$, entonces $ \Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+  Demostramos que, si $\Gamma \Proves !A$, entonces
+  $\Gamma \Entails !A$. La demostración procede por inducción sobre el
+  número~$n$ de !!{formula}s de la !!{derivation} de~$!A$ a partir
+  de~$\Gamma$. Mostramos que, si $!A_1$, \dots, $!A_n = !A$ es
+  !!a{derivation} a partir de~$\Gamma$, entonces $\Gamma \Entails !A_n$.
+  Obsérvese que, si $!A_1$, \dots, $!A_n$ es !!a{derivation}, también lo es
+  $!A_1$, \dots, $!A_k$ para todo $k<n$.
+
+  No hay !!{derivation}s de longitud~$0$, por lo que para $n=0$ la afirmación
+  se cumple vacuamente. Supongamos ahora, como hipótesis de inducción, que la
+  afirmación se cumple para todas las !!{derivation}s de longitud~$<n$. Distinguimos casos según la justificación
+  de~$!A_n$.
+  
+  \begin{enumerate}
+  \item $!A_n$ es un axioma. Todos los axiomas son válidos, por lo que
+    $\Gamma \Entails !A_n$ para cualquier~$\Gamma$.
+  \item $!A_n \in \Gamma$. Entonces, para cualesquiera $\mModel{M}$ y $w$,
+    si $\mSat{M}{\Gamma}[w]$, es evidente que
+    $\mSat{M}{!A_n}[w]$, es decir, $\Gamma \Entails !A$.
+  \item $!A_n$ se obtiene mediante \MP{} a partir de $!A_i$ y
+    $!A_j \ident !A_i \lif !A_n$. Tanto $!A_1$, \dots, $!A_i$ como $!A_1$,
+    \dots, $!A_j$ son !!{derivation}s a partir de~$\Gamma$, por lo que, por
+    hipótesis de inducción, $\Gamma \Entails !A_i$ y
+    $\Gamma \Entails !A_i \lif !A_n$.
+    
+    Supongamos que $\mSat{M}{\Gamma}[w]$. Puesto que
+    $\mSat{M}{\Gamma}[w]$ y $\Gamma \Entails !A_i \lif !A_n$, se cumple
+    $\mSat{M}{!A_i \lif !A_n}[w]$. Por definición, esto significa que para
+    todo $w'$ tal que $Rww'$, si $\mSat{M}{!A_i}[w']$, entonces
+    $\mSat{M}{!A_n}[w']$. Como $R$ es reflexiva, $w$ se encuentra entre los
+    $w'$ tales que $Rww'$; es decir, si $\mSat{M}{!A_i}[w]$, entonces
+    $\mSat{M}{!A_n}[w]$. Puesto que $\Gamma \Entails !A_i$, se cumple
+    $\mSat{M}{!A_i}[w]$. Por tanto, $\mSat{M}{!A_n}[w]$, como queríamos
+    demostrar.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

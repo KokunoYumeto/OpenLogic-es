@@ -1,0 +1,49 @@
+% Part:sets-functions-relations
+% Chapter: sets
+% Section: schroder-bernstein
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{sb}
+
+\olsection{La noción de tamaño y el teorema de Schr\"oder--Bernstein}
+
+\begin{explain}
+He aquí una idea intuitiva: si $A$ no es mayor que $B$ y $B$ no es mayor que
+$A$, entonces $A$ y $B$ son equipotentes. A decir verdad, ¡si esta idea fuera
+\emph{errónea}, difícilmente podríamos justificar que nuestra noción definida
+de equipotencia tenga algo que ver con la comparación de «tamaños» entre
+conjuntos!{} Por fortuna, la idea intuitiva es correcta. Así lo justifica el
+teorema de Schr\"oder--Bernstein.
+\end{explain}
+
+\begin{thm}[Schr\"oder--Bernstein]
+	\ollabel{thm:schroder-bernstein}
+	Si $\cardle{A}{B}$ y $\cardle{B}{A}$, entonces $\cardeq{A}{B}$.
+\end{thm}
+
+\begin{explain}
+En otras palabras, si existe !!a{injection} de $A$ en~$B$ y !!a{injection}
+de $B$ en~$A$, entonces existe !!a{bijection} de $A$ en~$B$.
+
+Sin embargo, este resultado es realmente bastante \emph{difícil} de
+demostrar. De hecho, aunque Cantor enunció el resultado, fueron otros quienes
+lo demostraron.\footnote{Para más información histórica, véase, por ejemplo,
+\citet[pp.~165--6]{Potter2004}.}
+\oliflabeldef{sfr:cardinals:card-sb:sec}{Solo estaremos en condiciones de
+\emph{demostrar} el teorema de Schr\"oder--Bernstein en
+\olref[sfr][cardinals][card-sb]{sec}.}{} %
+Por ahora, se puede (y se debe) aceptar como cierto.
+
+Por fortuna, el teorema de Schr\"oder--Bernstein es \emph{correcto} y
+respalda nuestra interpretación de las relaciones que definimos, esto es,
+$\cardeq{A}{B}$ y $\cardle{A}{B}$, como relaciones que tienen que ver con el
+«tamaño». Además, el teorema de Schr\"oder--Bernstein es muy \emph{útil}.
+Puede ser difícil concebir !!a{bijection} entre dos conjuntos equipotentes.
+El teorema de Schr\"oder--Bernstein nos permite descomponer la comparación
+en dos partes, de modo que solo tengamos que concebir !!a{injection} del
+primero en el segundo y otra en sentido inverso.
+\end{explain}
+\end{document}

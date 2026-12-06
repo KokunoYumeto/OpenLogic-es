@@ -1,0 +1,129 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: zig-zag
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{zigzag}
+
+\olsection{El método en zigzag de Cantor}
+
+\begin{explain}
+Ya hemos considerado algunas enumeraciones «fáciles». Ahora examinaremos
+algo un poco más difícil. Considérese el conjunto de pares de números
+naturales\oliflabeldef{sfr:set:pai:sec}{, que definimos en
+\olref[set][pai]{sec} así:}{ definido por:}
+\[
+\Nat \times \Nat = \Setabs{\tuple{n,m}}{n,m \in \Nat}
+\]
+Podemos organizar estos pares ordenados en una \emph{tabla}, de este modo:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf 0 & \tuple{0,0} & \tuple{0,1} & \tuple{0,2} & \tuple{0,3} & \dots \\
+\hline
+\mathbf 1 & \tuple{1,0} & \tuple{1,1} & \tuple{1,2} & \tuple{1,3} & \dots \\
+\hline
+\mathbf 2 & \tuple{2,0} & \tuple{2,1} & \tuple{2,2} & \tuple{2,3} & \dots \\
+\hline
+\mathbf 3 & \tuple{3,0} & \tuple{3,1} & \tuple{3,2} & \tuple{3,3} & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+Es evidente que cada par ordenado de $\Nat \times \Nat$ aparecerá
+exactamente una vez en la tabla. En particular, $\tuple{n,m}$ aparecerá en
+la fila $n$ y en la columna $m$. Pero ¿cómo organizamos los elementos de tal
+tabla en una lista «unidimensional»? El patrón de la tabla siguiente muestra
+una manera de hacerlo (aunque, por supuesto, hay muchas otras opciones):
+\[
+\begin{array}{ c | c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 &\dots \\
+\hline
+\mathbf 0 & 0  & 1& 3 & 6& 10 &\ldots \\
+\hline
+\mathbf 1 &2 & 4& 7 & 11 & \dots &\ldots \\
+\hline
+\mathbf 2 & 5 & 8 & 12 & \ldots & \dots&\ldots \\
+\hline
+\mathbf 3 & 9 & 13 & \ldots & \ldots & \dots & \ldots \\
+\hline
+\mathbf 4 & 14 & \ldots & \ldots & \ldots & \dots & \ldots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots&\ldots & \ddots\\
+\end{array}
+\]\noindent
+Este patrón se denomina \emph{método en zigzag de Cantor}. Enumera
+$\Nat \times \Nat$ de la siguiente manera:
+\[
+\tuple{0,0}, \tuple{0,1}, \tuple{1,0}, \tuple{0,2}, \tuple{1,1},
+\tuple{2,0}, \tuple{0,3}, \tuple{1,2}, \tuple{2,1}, \tuple{3,0}, \dots
+\]
+Y esto establece lo siguiente:
+\end{explain}
+
+\begin{prop}\ollabel{natsquaredenumerable}
+$\Nat \times \Nat$ es !!{enumerable}.
+\end{prop}
+
+\begin{proof}
+Sea $f \colon \Nat \to \Nat\times\Nat$ la función que lleva cada $k \in
+\Nat$ a la tupla $\tuple{n,m} \in \Nat \times \Nat$ tal que $k$ es el
+valor situado en la fila $n$ y la columna $m$ de la tabla en zigzag de
+Cantor.
+\end{proof}
+
+\begin{explain}
+Esta técnica también se generaliza con bastante facilidad. Por ejemplo,
+podemos utilizarla para enumerar el conjunto de ternas ordenadas de números
+naturales, es decir:
+\[
+\Nat \times \Nat \times \Nat = \Setabs{\tuple{n,m,k}}{n,m,k \in \Nat}
+\]
+Pensamos en $\Nat \times \Nat \times \Nat$ como el producto cartesiano de
+$\Nat \times \Nat$ con $\Nat$, esto es,
+\[
+\Nat^3 = (\Nat \times \Nat) \times \Nat =
+\Setabs{\tuple{\tuple{n,m},k}}{n, m, k
+  \in \Nat }
+\]
+y, por tanto, podemos enumerar $\Nat^3$ mediante una tabla, rotulando un eje
+con la enumeración de $\Nat$ y el otro con la enumeración de $\Nat^2$:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf{\tuple{0,0}} & \tuple{0,0,0} & \tuple{0,0,1} & \tuple{0,0,2} & \tuple{0,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,1}} & \tuple{0,1,0} & \tuple{0,1,1} & \tuple{0,1,2} & \tuple{0,1,3} & \dots \\
+\hline
+\mathbf{\tuple{1,0}} & \tuple{1,0,0} & \tuple{1,0,1} & \tuple{1,0,2} & \tuple{1,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,2}} & \tuple{0,2,0} & \tuple{0,2,1} & \tuple{0,2,2} & \tuple{0,2,3} & \dots\\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots \\
+\end{array}
+\]
+Así, empleando un procedimiento como el método en zigzag de Cantor, podemos
+obtener igualmente una enumeración de~$\Nat^3$. Y podemos continuar de este
+modo, obteniendo enumeraciones de $\Nat^n$ para cualquier número natural
+$n$. Por tanto, tenemos:
+\end{explain}
+
+\begin{prop}
+$\Nat^n$ es !!{enumerable} para todo $n \in \Nat$.
+\end{prop}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-n}
+Demuestre que $(\PosInt)^n$ es !!{enumerable} para todo $n \in \Nat$.
+\end{prob}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-star}
+  Demuestre que $(\PosInt)^*$ es !!{enumerable}. Puede suponer
+  \cref{sfr:siz:zigzag:prob:posint-n}.
+\end{prob}
+
+\end{document}

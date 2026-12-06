@@ -1,0 +1,77 @@
+% Parte: lambda-calculus
+% Capítulo: lambda-definability
+% Sección: truth-values
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{ldf}{tvr}
+\olsection{Valores de verdad y relaciones}
+
+Podemos codificar los valores de verdad en el cálculo lambda puro como sigue:
+\begin{align*}
+  \fn{true} & \ident \lambd[x][\lambd[y][x]]\\
+  \fn{false} & \ident \lambd[x][\lambd[y][y]]
+\end{align*}
+
+Los valores de verdad se representan como \emph{selectores}, es decir, como
+funciones que aceptan dos argumentos y devuelven uno de ellos. El valor de
+verdad $\fn{true}$ selecciona su primer argumento y $\fn{false}$, el segundo.
+Por ejemplo, $\fn{true}\, M N$ siempre se reduce a $M$, mientras que
+$\fn{false}\, M N$ siempre se reduce a~$N$.
+
+\begin{defn}
+Decimos que una relación $R \subseteq \Nat^k$ es !!{lambda definable} si
+existe un término~$R$ tal que
+\begin{align*}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{true}
+  \intertext{siempre que $R(n_1, \dots, n_k)$, y}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{false}
+\end{align*}
+en caso contrario.
+\end{defn}
+
+Por ejemplo, la relación $\fn{IsZero} = \{0\}$, que se cumple para $0$ y solo
+para $0$, es !!{lambda definable} por
+\[
+  \fn{IsZero} \ident \lambd[n][n (\lambd[x][\fn{false}])\, \fn{true}].
+\]
+¿Cómo funciona? Como los numerales de Church se definen como iteradores
+(funciones que aplican su primer argumento $n$~veces al segundo), fijamos
+como valor inicial $\fn{true}$ y, en cada paso de la iteración, devolvemos
+$\fn{false}$ con independencia del resultado de la iteración anterior. Este
+paso se aplicará al valor inicial $n$ veces, y el resultado será $\fn{true}$
+si y solo si el paso no se aplica en absoluto, es decir, cuando $n = 0$.
+
+A partir de esta representación de los valores de verdad, podemos definir
+además algunas funciones de verdad. He aquí dos, las representaciones de la
+negación y la conjunción:
+\begin{align*}
+  \fn{Not} & \ident \lambd[x][x\, \fn{false}\, \fn{true}]\\
+  \fn{And} & \ident \lambd[x][\lambd[y][xy \,\fn{false}]]
+\end{align*}
+La función ``$\fn{Not}$'' acepta un argumento y devuelve $\fn{true}$ si el
+argumento es $\fn{false}$, y $\fn{false}$ si el argumento es~$\fn{true}$. La
+función ``$\fn{And}$'' acepta dos valores de verdad como argumentos y debe
+devolver $\fn{true}$ si y solo si ambos argumentos son~$\fn{true}$. Los
+valores de verdad se representan como selectores (descritos antes), de modo
+que, cuando $x$ es un valor de verdad y se aplica a dos argumentos, el
+resultado será el primer argumento si $x$ es $\fn{true}$, y el segundo en caso
+contrario. Ahora, $\fn{And}$ toma sus dos argumentos $x$ e $y$ y, a su vez,
+pasa $y$ y $\fn{false}$ a su primer argumento~$x$. Suponiendo que $x$ es un
+valor de verdad, el resultado es~$y$ si $x$ es $\fn{true}$ y a
+$\fn{false}$ si $x$ es $\fn{false}$, que es precisamente lo deseado.
+
+Obsérvese que aquí suponemos que solo se usan valores de verdad como
+argumentos de $\fn{And}$. Si se le pasan otros términos, el resultado (es
+decir, la forma normal, si existe) puede perfectamente no ser un valor de
+verdad.
+
+\begin{prob}
+  Defina las funciones $\fn{Or}$ y $\fn{Xor}$ que representan las funciones
+  de verdad de la disyunción inclusiva y exclusiva mediante la codificación
+  de valores de verdad como términos-$\lambd$.
+\end{prob}
+
+\end{document}

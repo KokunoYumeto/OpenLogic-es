@@ -1,0 +1,208 @@
+% Parte: teoría de la demostración
+% Capítulo: deducción natural
+% Sección: traducción-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nat}{tgi}[es]
+
+\olsection{Traducción de \Log{G2i} a \Log{N2i}}
+
+Los antecedentes de los secuentes de \Log{G2i} son multiconjuntos~$\Gamma$ de
+!!{formula}s, mientras que los de los secuentes de \Log{N2i} son conjuntos~$\Gamma'$
+de fórmulas etiquetadas con la propiedad de que cada etiqueta aparece solo
+una vez. Digamos que un conjunto~$\Gamma'$ de !!{formula}s etiquetadas
+\emph{corresponde al} multiconjunto~$\Gamma$ si, para cada
+!!{formula}~$!A$, el número de !!{element}s de~$\Gamma'$ de la forma
+$x : !A$ es menor o igual que la multiplicidad de~$!A$ (es decir, el
+número de copias de~$!A$) en~$\Gamma$.
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+Si $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$, entonces $\Log{N2i}
+\Proves \Gamma' \Sequent !C$, donde $!C \ident \lfalse$ si $\Delta$ está
+vacío y $!C \ident !A$ si $\Delta = \{!A\}$, y $\Gamma'$ corresponde
+a~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+  Demostramos que si $\pi$ es !!a{proof} de $\Gamma \Sequent \Delta$ en
+  $\Log{G2i}+\Cut$, entonces existe un~$\Gamma'$ correspondiente a~$\Gamma$ y
+  !!a{proof}~$\delta$ de~$\Gamma' \Sequent !C$ en~\Log{N2i}. Lo hacemos
+  por inducción sobre $n = \pheight{\pi}$.
+
+  Si $n = 0$, entonces $\pi$ es un axioma. Si es el axioma $\lfalse \Sequent
+  \quad$, $\delta$ es el axioma $x:\lfalse \Sequent \lfalse$, es decir,
+  $\Gamma' = \{x:\lfalse\}$ y $!C \ident \lfalse$. Si $\pi$ es un
+  axioma de la forma $!A \Sequent !A$, entonces $\delta$ es $x: !A \Sequent !A$.
+  
+  Si $n>0$, $\pi$ termina en una regla~$R$. La hipótesis de inducción
+  garantiza que existen !!{proof}s de secuentes correspondientes a
+  las premisas de esa regla en~\Log{N2i}. Podemos suponer que todas las
+  etiquetas de descarga de esas demostraciones son distintas, y que una etiqueta $x$
+  solo aparece por encima de una inferencia que la descarga, si es que
+  se descarga (reetiquetando si es necesario). Mostramos entonces cómo
+  pueden combinarse estas !!{proof}s para proporcionar demostraciones de un secuente adecuado
+  $\Gamma' \Sequent !C$. Distinguimos casos según~$R$.
+
+  \begin{enumerate}
+    \item Si $R$ es \RightR{\Weakening}, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    La hipótesis de inducción aplicada a $\pi_1$ produce !!a{proof}
+    de~$\Gamma' \Sequent \lfalse$. Aplicamos $\FalseInt$ para obtener
+    !!a{proof} de $\Gamma' \Sequent !A$.
+    \item Si $R$ es \LeftR{\Weakening}, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    La hipótesis de inducción aplicada a $\pi_1$ produce !!a{proof}
+    de~$\Gamma' \Sequent !C$, que tomamos como $\delta$. Obsérvese que si
+    $\Gamma'$ corresponde a $\Gamma$, también corresponde a $!A,
+    \Gamma$, pues el número de $x : !A$ en $\Gamma'$ no es mayor que
+    el número de copias de~$!A$ en $\Gamma$, y por tanto tampoco es mayor
+    que el número de copias de $!A$ en $\Gamma \cup \{!A\}$.
+    \item Si $R$ es \LeftR{\Contraction}, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    La hipótesis de inducción aplicada a $\pi_1$ produce !!a{proof}
+    ~$\delta_1$ de~$\Pi, \Gamma' \Sequent !C$, donde $\Pi \subseteq \{x : !A,
+    y:!A\}$. Si $\Pi = \{x : !A, y:!A\}$, reemplácense todas las
+    !!{formula}s etiquetadas $y:!A$ en~$\delta_1$ por $x:!A$. Como $x$~aparece en el
+    contexto del secuente final de~$\delta_1$, podemos suponer que ninguna
+    inferencia de~$\delta_1$ descarga !!a{formula} de la forma~$x:!B$,
+    es decir, que ningún $x:!B$ del lado izquierdo de un secuente de~$\delta_1$ es
+    activo. En consecuencia, el resultado sigue siendo !!a{proof} en~\Log{N2i}.
+    \item Si $R$ es $\RightR{\lif}$, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    Por la hipótesis de inducción, existe !!a{proof}~$\delta_1$ de $x:
+    !A, \Gamma' \Sequent !B$ o $\Gamma' \Sequent !B$, donde $\Gamma'$
+    corresponde a~$\Gamma$. Podemos tomar $\delta$
+    como $\delta_1$ seguida de una aplicación de \Intro{\lif}.
+    \item Si $R$ es \LeftR{\lif}, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    La hipótesis de inducción produce !!{proof}s $\delta_1$ de $\Gamma_1'
+    \Sequent !A$ y $\delta_2$ de $x: !B, \Gamma_2' \Sequent !C$ o de
+    $\Gamma_2' \Sequent !C$. Si $\delta_2$ tiene esta última forma,
+    $\delta_2$ puede servir como~$\delta$. En caso contrario, podemos reetiquetar todas las
+    fórmulas y etiquetas de descarga de~$\delta_1$ para asegurar que ninguna etiqueta
+    aparezca tanto en $\delta_1$ como en~$\delta_2$. Entonces $\Gamma_1' \cup
+    \Gamma_2'$ corresponde a $\Gamma_1 \cup \Gamma_2$. Como $x:!B$
+    aparece en el secuente final de~$\delta_2$, $x:!B$ no puede estar activo en
+    ninguna inferencia con etiqueta de descarga~$x$ en~$\delta_2$. Reemplácese cada
+    axioma $x:!B \Sequent !B$ de~$\delta_2$ por la !!{proof}~$\delta_3$
+    \[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B, \Gamma_1' \fCenter !B$
+    \DisplayProof
+    \]
+    y cada aparición abierta de $x:!B$ en~$\delta_2$ por $x:!A \lif !B$,
+    añadiendo $\Gamma_1'$ a los contextos situados debajo de los axiomas
+    reemplazados.
+    El resultado $\Subst{\delta_2}{\delta_3}{x:!B}$ es !!a{proof} de
+    $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$.
+    \item Si $R$ es \RightR{\land}, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    La hipótesis de inducción produce una demostración $\delta_1$ de $\Gamma_1'
+    \Sequent !A$ y $\delta_2$ de $\Gamma_2' \Sequent !B$. Reetiquetando
+    todas las fórmulas y etiquetas de descarga de~$\delta_2$, podemos
+    asegurar que ninguna etiqueta aparezca tanto en $\delta_1$ como en $\delta_2$. Entonces
+    $\Gamma_1' \cup \Gamma_2'$ corresponde a $\Gamma_1 \cup
+    \Gamma_2$. Obtenemos !!a{proof}~$\delta$ aplicando $\Intro{\land}$
+    a los secuentes finales de $\delta_1$ y~$\delta_2$.
+    \item Si $R$ es $\LeftR{\land}$, $\pi$ termina, por ejemplo, en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    Por la hipótesis de inducción, existe !!a{proof}~$\delta_1$ de $x:
+    !A, \Gamma' \Sequent !C$ o $\Gamma' \Sequent !C$, donde $\Gamma'$
+    corresponde a~$\Gamma$. En el último caso, podemos tomar $\delta_1$
+    como $\delta$. En el primer caso, obsérvese que, como $x:!A$ aparece
+    en el secuente final, $x:!A$ no está activo en ninguna inferencia con
+    etiqueta de descarga~$x$ en~$\delta_1$. Reemplácese cada axioma $x:!A
+    \Sequent !A$ por la !!{proof}~$\delta_2$
+    \[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    y cada aparición de $x:!A$ por $x:!A \land !B$, es decir, considérese
+    $\Subst{\delta_1}{\delta_2}{x:!A}$. Esta es !!a{proof} de $x:!A
+    \land !B, \Gamma' \Sequent !C$.
+    \item Si $R$ es \Cut, $\pi$ termina en
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    La hipótesis de inducción produce una demostración $\delta_1$ de $\Gamma_1'
+    \Sequent !A$ y $\delta_2$ de $x:!A, \Gamma_2' \Sequent !C$ o de
+    $\Gamma_2' \Sequent !C$. En el último caso, tómese $\delta$ como~$\delta_2$.
+    En caso contrario, reemplácese cada axioma $x:!A \Sequent !A$ de
+    $\delta_2$ por $\delta_1$ para obtener~$\delta$ como la !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$ de $\Gamma_1',
+    \Gamma_2' \Sequent !C$.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

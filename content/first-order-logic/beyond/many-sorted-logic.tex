@@ -1,0 +1,67 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: many-sorted-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{byd}{msl}
+
+\olsection{Lógica multiclase}
+
+En la lógica de primer orden, las variables y los cuantificadores recorren
+un solo !!{domain}. Sin embargo, a menudo resulta útil disponer de varios
+!!{domain}s (disjuntos): por ejemplo, podríamos querer !!a{domain} de
+números, !!a{domain} de objetos geométricos, !!a{domain} de funciones
+de números en números, !!a{domain} de grupos abelianos, etcétera.
+
+La lógica multiclase proporciona este tipo de marco. Se parte de una lista
+de «clases»: la «clase» de un objeto indica el «!!{domain}» al que se
+supone que pertenece. Se tienen entonces !!{variable}s y cuantificadores
+para cada clase y, por lo general, un !!{identity} para cada una. Las
+funciones y relaciones también están «tipadas» por las clases de objetos que
+pueden tomar como argumentos; en el caso de las funciones, también se especifica la clase de sus valores. Por lo demás, se conservan las reglas usuales
+de la lógica de primer orden, con versiones de las reglas de cuantificación
+repetidas para cada clase.
+
+Por ejemplo, para estudiar relaciones internacionales podríamos elegir un
+lenguaje con dos clases de objetos: ciudadanía francesa y ciudadanía
+alemana. Podríamos tener una relación unaria, «bebe vino», para los objetos
+de la primera clase; otra relación unaria, «come salchicha», para los objetos
+de la segunda; y una relación binaria, «forma un matrimonio binacional», que
+toma dos argumentos, el primero de la primera clase y el segundo de la
+segunda. Si usamos las variables $a$, $b$, $c$ para recorrer la ciudadanía
+francesa y $x$, $y$, $z$ para recorrer la alemana, entonces
+\[
+\lforall[a][\lforall[x][(\Atom{\Obj{MarriedTo}}{a,x} \lif
+(\Atom{\Obj{DrinksWine}}{a} \lor \lnot \Atom{\Obj{EatsWurst}}{x}))]]
+\]
+afirma que, si una persona francesa está casada con una alemana, entonces la
+persona francesa bebe vino o la alemana no come salchicha.
+
+La lógica multiclase puede incrustarse de manera natural a la lógica de
+primer orden reuniendo todos los objetos de sus !!{domain}s en un único
+!!{domain} de primer orden, utilizando !!{predicate}s unarios para llevar
+cuenta de las clases y relativizando los cuantificadores. Por ejemplo, el
+lenguaje de primer orden correspondiente al ejemplo anterior tendría los
+!!{predicate}s unarios «$\Obj{German}$» y «$\Obj{French}$», además de las
+otras relaciones descritas, pero sin los requisitos de clase. Un
+cuantificador de una clase $\lforall[x][!A]$, donde $x$ es !!a{variable} de
+la clase alemana, se traduce como
+\[
+\lforall[x][(\Atom{\Obj{German}}{x} \lif !A)].
+\]
+Como los dominios de cada clase son no vacíos, debemos añadir un axioma de existencia para cada clase: en el ejemplo, $\lexists[x][\Atom{\Obj{German}}{x}]$ y $\lexists[x][\Atom{\Obj{French}}{x}]$. También debemos añadir axiomas que aseguren que las clases sean disjuntas ---por
+ejemplo, $\lforall[x][\lnot (\Atom{\Obj{German}}{x} \land
+  \Atom{\Obj{French}}{x})]$---, así como axiomas que garanticen que «bebe
+vino» solo se cumpla para objetos que satisfacen el predicado
+$\Atom{\Obj{French}}{x}$, etcétera. Con estas convenciones y axiomas, no es
+difícil mostrar que las !!{sentence}s multiclase se traducen en
+!!{sentence}s de primer orden y que las !!{derivation}s multiclase se
+traducen en !!{derivation}s de primer orden. Asimismo, las !!{structure}s
+multiclase se «traducen» en las correspondientes !!{structure}s de primer
+orden que satisfacen estos axiomas, y estas últimas dan lugar a estructuras multiclase tomando como dominios las extensiones de los predicados de clase. Los objetos que no pertenecen a ninguna clase se descartan. De este modo también obtenemos un teorema de completitud
+para la lógica multiclase.
+
+\end{document}

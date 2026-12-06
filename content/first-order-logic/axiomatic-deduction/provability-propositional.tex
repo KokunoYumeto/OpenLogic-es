@@ -1,0 +1,86 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-propositional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{axd}{ppr}}
+      {\olfileid[es]{pl}{axd}{ppr}}
+
+\olsection{\usetoken{S}{derivability} y las conectivas proposicionales}
+
+\begin{explain}
+  Establecemos que la relación de !!{derivability}~$\Proves$ de la
+  deducción axiomática es lo bastante fuerte para demostrar algunos hechos
+  básicos relativos a las conectivas proposicionales, como $!A \land !B
+  \Proves !A$ y $!A, !A \lif !B \Proves !B$ (modus ponens). Estos hechos son
+  necesarios para la demostración del teorema de completitud.
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} Se cumplen tanto $!A \land !B
+    \Proves !A$ como $!A \land !B \Proves !B$.
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item A partir de \olref[prp]{ax:land1} y \olref[prp]{ax:land2} mediante
+      modus ponens.
+  \item A partir de \olref[prp]{ax:land3} mediante dos aplicaciones de modus
+    ponens.
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ es inconsistente.
+  \item Se cumplen tanto $!A \Proves !A \lor !B$ como $!B \Proves !A \lor
+    !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item De \olref[prp]{ax:lnot2} obtenemos $\Proves \lnot !A \lif (!A \lif
+    \lfalse)$ y $\Proves \lnot !B \lif (!B \lif \lfalse)$. Por tanto, por
+    el teorema de deducción, tenemos $\{\lnot !A\} \Proves !A \lif \lfalse$
+    y $\{\lnot !B\} \Proves !B \lif \lfalse$. De
+    \olref[prp]{ax:lor3} obtenemos $\{\lnot !A, \lnot !B\} \Proves (!A \lor
+    !B) \lif \lfalse$. Por el teorema de deducción, $\{!A \lor !B, \lnot
+    !A, \lnot !B\} \Proves \lfalse$.
+  \item De \olref[prp]{ax:lor1} y \olref[prp]{ax:lor2} mediante modus
+    ponens.
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$.
+  \item \ollabel{prop:provability-lif-right}
+    Se cumplen tanto $\lnot !A \Proves !A \lif !B$ como $!B \Proves !A
+    \lif !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Podemos !!{derive}:
+    \begin{derivation}
+      1. & $!A$ & \Hyp\\
+      2. & $!A \lif !B$ & \Hyp\\
+      3. & $!B$ & 1, 2, \MP
+    \end{derivation}
+
+  \item Por \olref[prp]{ax:lnot2}, \olref[prp]{ax:lif1} y el teorema de
+    deducción, respectivamente.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

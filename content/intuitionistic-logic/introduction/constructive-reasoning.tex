@@ -1,0 +1,89 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: constructive-reasoning
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{int}{cr}
+
+\section{Razonamiento constructivo}
+
+A diferencia de las extensiones de la lógica clásica mediante operadores
+modales o cuantificadores de segundo orden, la lógica intuicionista es ``no
+clásica'' porque restringe la lógica clásica. La lógica clásica es
+\emph{no constructiva} de diversas maneras. La lógica intuicionista pretende
+captar un tipo más ``constructivo'' de razonamiento, característico de cierta
+matemática constructiva. Los siguientes ejemplos pueden servir para ilustrar
+algunas de las motivaciones subyacentes.
+
+Supongamos que alguien afirmara haber determinado un número natural~$n$ con
+la propiedad de que, si $n$ es par, la hipótesis de Riemann es verdadera y,
+si $n$ es impar, la hipótesis de Riemann es falsa. ¡Excelente noticia!{} Que
+la hipótesis de Riemann sea verdadera o no es uno de los grandes problemas
+abiertos de las matemáticas, y parece que esa persona ha reducido el problema
+a un cálculo: determinar si un número concreto es par o no.
+
+¿Cuál es el valor mágico de~$n$? Se lo describe así: $n$ es el número natural
+igual a $2$ si la hipótesis de Riemann es verdadera, y a $3$ en caso
+contrario.
+
+Con indignación, exige que le devuelvan su dinero. Desde un punto de vista
+clásico, la descripción anterior sí determina un valor único de $n$; pero lo
+que usted realmente desea es un valor de $n$ dado \emph{explícitamente}.
+
+Veamos otro ejemplo, quizá menos artificioso. Sabemos que es posible elevar
+un número irracional a una potencia racional y obtener un resultado racional.
+Por ejemplo, $\sqrt{2}^2 = 2$. Lo que está menos claro es si se puede elevar
+un número irracional a una potencia \emph{irracional} y obtener un resultado
+racional. El siguiente teorema da una respuesta afirmativa:
+
+\begin{thm}
+Existen números irracionales $a$ y $b$ tales que $a^b$ es racional.
+\end{thm}
+
+\begin{proof}
+Consideremos $\sqrt{2}^{\sqrt{2}}$. Si es racional, hemos terminado:
+podemos tomar $a = b = \sqrt{2}$. En caso contrario, es irracional. Entonces
+tenemos
+\[
+(\sqrt{2}^{\sqrt{2}})^{\sqrt{2}} = \sqrt{2}^{\sqrt{2} \cdot
+  \sqrt{2}} = \sqrt{2}^2 = 2,
+\]
+que es racional. Por tanto, en este caso, tomemos como $a$ a
+$\sqrt{2}^{\sqrt{2}}$ y como $b$ a~$\sqrt 2$.
+\end{proof}
+
+¿Constituye esto una demostración válida? La mayoría de los matemáticos
+considera que sí. Pero, de nuevo, hay algo un poco insatisfactorio: hemos
+demostrado la existencia de un par de números reales con cierta propiedad sin
+poder decir \emph{qué} par es. Se puede demostrar el mismo resultado de modo
+que el par $a$, $b$ \emph{sí} aparezca en la demostración: tómense
+$a = \sqrt{3}$ y $b = \log_3 4$. Entonces
+\[
+a^b = \sqrt{3}^{\log_3 4} = 3^{1/2 \cdot \log_3 4} = (3^{\log_3
+  4})^{1/2} = 4^{1/2}= 2,
+\]
+puesto que $3^{\log_3 x} = x$.
+
+La lógica intuicionista está concebida para captar un tipo de razonamiento en
+el que no se permiten pasos como el de la primera demostración. Demostrar la
+existencia de un $x$ que satisfaga~$!A(x)$ exige proporcionar un~$x$ concreto
+y una demostración de que satisface $!A$, como en la segunda demostración.
+Demostrar que se cumple $!A$ o $!B$ exige poder demostrar uno de los dos.
+
+Formalmente, la lógica intuicionista es lo que se obtiene al restringir de
+cierta manera un sistema de !!{derivation} para la lógica clásica. Desde el punto de vista
+matemático, estos son solo sistemas deductivos formales, pero, como ya se ha
+señalado, pretenden captar cierto tipo de razonamiento matemático. Se puede
+considerar que es el tipo de razonamiento justificado por determinada visión
+filosófica de las matemáticas (como el intuicionismo de Brouwer); se puede
+considerar que es un tipo de razonamiento matemático más ``concreto'' y
+satisfactorio (en la línea del constructivismo de Bishop); y se puede debatir
+si la descripción formal capta o no la motivación informal. Pero, sean cuales
+sean las posiciones filosóficas que adoptemos, podemos estudiar la lógica
+intuicionista como una lógica presentada formalmente; y, por diversas
+razones, a muchos lógicos matemáticos les resulta interesante hacerlo.
+
+\end{document}

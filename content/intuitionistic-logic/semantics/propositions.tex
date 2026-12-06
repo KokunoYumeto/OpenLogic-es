@@ -1,0 +1,53 @@
+% parte: lógica intuicionista
+% capítulo: semántica
+% sección: proposiciones
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sem}{pro}
+
+\olsection{Proposiciones}
+
+A veces resulta útil disponer de un nombre para el conjunto de mundos de
+!!a{relational model}~$\mModel{M}$ en los que !!a{formula}~$!A$ es verdadera.
+Lo llamamos la \emph{proposición} definida por~$!A$ y escribimos
+$\Prop{M}{!A}$.
+
+\begin{defn}
+  Extendemos la función $V$ a una función de $\Frm$ en $\Pow{W}$ que asigna
+  a cada fórmula $!A$ el conjunto $\Prop{M}{!A}$, definido inductivamente
+  como sigue:
+  \begin{enumerate}
+  \item $\Prop{M}{\lfalse} = \emptyset$
+  \item $\Prop{M}{p} = V(p)$
+  \item $\Prop{M}{\lnot !B} = {}$
+    \[
+      \Setabs{w \in W}{\text{para todo $w'$ tal que $Rww'$, $w'
+          \notin \Prop{M}{!B}$}}.
+    \]
+  \item $\Prop{M}{!B \land !C} = \Prop{M}{!B} \cap \Prop{M}{!C}$.
+  \item $\Prop{M}{!B \lor !C} = \Prop{M}{!B} \cup \Prop{M}{!C}$.
+  \item $\Prop{M}{!B \lif !C} = {}$
+    \[
+      \Setabs{w \in W}{\text{para todo $w'$ tal que $Rww'$, si $w'
+          \in \Prop{M}{!B}$, entonces $w' \in \Prop{M}{!C}$}}.
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+  \ollabel{prop:propositions-true}
+  $\mSat{M}{!A}[w]$ si y solo si $w \in \Prop{M}{!A}$
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[int][sem][pro]{prop:propositions-true}.
+\end{prob}
+
+\end{document}

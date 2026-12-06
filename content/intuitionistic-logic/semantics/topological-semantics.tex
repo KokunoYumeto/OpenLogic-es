@@ -1,0 +1,101 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: topological-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{sem}{top}
+
+\olsection{Semántica topológica}
+
+Otra manera de proporcionar una semántica para la lógica intuicionista
+consiste en usar el concepto matemático de topología.
+
+\begin{defn}
+  Sea $X$ un conjunto. Una \emph{topología sobre~$X$} es un conjunto
+  $\Top{O}
+  \subseteq \Pow{X}$ que satisface las propiedades siguientes. Los
+  !!{element}s de~$\Top{O}$ se denominan \emph{conjuntos abiertos} de la
+  topología. El conjunto $X$ junto con $\Top{O}$ se denomina
+  \emph{espacio topológico}.
+  \begin{enumerate}
+  \item El conjunto vacío y el espacio entero son abiertos: $\emptyset$, $X \in
+    \Top{O}$.
+  \item La colección de conjuntos abiertos es cerrada bajo intersecciones finitas: si
+    $U$, $V \in
+    \Top{O}$, entonces $U \cap V \in \Top{O}$
+  \item La colección de conjuntos abiertos es cerrada bajo uniones arbitrarias: si
+    $U_i \in
+    \Top{O}$ para todo $i \in I$, entonces $\bigcup \Setabs{U_i}{i \in
+      I} \in \Top{O}$.
+  \end{enumerate}
+\end{defn}
+
+Podemos escribir $X$ para referirnos a un espacio topológico si la colección de
+conjuntos abiertos puede inferirse del contexto; obsérvese que, aun así, $X$
+solo puede llamarse espacio topológico después de haber sido dotado de una
+topología.
+
+\begin{defn}
+  Un \emph{modelo topológico} de la lógica proposicional intuicionista es
+  una terna $\mModel{X} = \tuple{X, \Top{O}, V}$ donde $\Top{O}$ es una
+  topología sobre~$X$ y $V$ es una función que asigna un conjunto abierto de
+  $\Top{O}$ a cada variable proposicional.
+
+  Dado un modelo topológico~$\mModel{X}$, podemos definir
+  $\Prop{X}{!A}$ inductivamente como sigue:
+  \begin{enumerate}
+  \item $\Prop{X}{\lfalse} = \emptyset$
+  \item $\Prop{X}{p} = V(p)$
+  \item $\Prop{X}{!A \land !B} = \Prop{X}{!A} \cap \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lor !B} = \Prop{X}{!A} \cup \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lif !B} = \Interior{(X \setminus \Prop{X}{!A}) \cup
+    \Prop{X}{!B}}$
+  \end{enumerate}
+  Aquí, $\Interior{V}$ denota el \emph{interior} de un conjunto $V \subseteq X$,
+  es decir, la unión de todos los conjuntos abiertos que contiene. En otras palabras,
+  \[
+  \Interior{V} = \bigcup \Setabs{U}{U \subseteq V \text{ y } U \in \Top{O}}.
+  \]
+\end{defn}
+
+Obsérvese que el interior de todo conjunto siempre es abierto, pues es una
+unión de conjuntos abiertos. Por tanto, $\Prop{X}{!A}$ siempre es un conjunto
+abierto.
+
+Aunque la semántica topológica es sumamente abstracta, hay maneras de
+concebirla que podrían motivarla. Supongamos que los !!{element}s, o
+«puntos», de $X$ son puntos en los que pueden evaluarse enunciados. El conjunto
+de todos los puntos en los que $!A$ es verdadero es la proposición expresada
+por~$!A$. No todo conjunto de puntos es una proposición posible; solo lo son
+los !!{element}s de $\Top{O}$. $!A \Entails !B$ si y solo si $!B$ es
+verdadero en todo punto en el que~$!A$ es verdadero, es decir, $\Prop{X}{!A}
+\subseteq \Prop{X}{!B}$, para todo modelo topológico~$\mModel{X}$. El enunciado absurdo~$\lfalse$
+nunca es verdadero, por lo que $\Prop{X}{\lfalse} = \emptyset$.
+
+¿Qué relación deben guardar las proposiciones expresadas por
+$!B \land !C$, $!B \lor !C$ y $!B \lif !C$ con las expresadas por $!B$
+y~$!C$ para que se cumplan las leyes válidas intuicionistamente, es decir,
+para que $!A \Proves
+!B$ si y solo si $\Prop{X}{!A} \subseteq \Prop{X}{!B}$ en todo modelo topológico? Exigimos $\lfalse
+\Proves !A$ para todo $!A$, lo cual se satisface porque $\emptyset
+\subseteq U$ para todo $U$. Como $!B \land !C \Proves !B$, exigimos
+que $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!B}$ y, de modo análogo,
+$\Prop{X}{!B \land !C} \subseteq \Prop{X}{!C}$. El mayor conjunto que
+satisface $W \subseteq U$ y $W \subseteq V$ es $U \cap V$.
+Recíprocamente, $!B \Proves !B \lor !C$ y $!C \Proves !B \lor !C$, por lo que
+exigimos que $\Prop{X}{!B} \subseteq \Prop{X}{!B \lor !C}$ y
+$\Prop{X}{!C} \subseteq \Prop{X}{!B \lor !C}$. El menor conjunto~$W$
+tal que $U \subseteq W$ y $V \subseteq W$ es $U \cup V$.
+
+La definición de $\lif$ es delicada: $!A \lif !B$ expresa la proposición más
+débil que, combinada con $!A$, implica $!B$. Que $!A
+\lif !B$ combinado con $!A$ implica~$!B$ se desprende claramente de
+$(!A \lif !B)
+\land !A \Proves !B $. Por tanto, $\Prop{X}{!A \lif !B}$ debe ser el
+mayor conjunto abierto tal que $\Prop{X}{!A \lif !B} \cap \Prop{X}{!A}
+\subseteq \Prop{X}{!B}$, lo que conduce a nuestra definición.
+
+\end{document}

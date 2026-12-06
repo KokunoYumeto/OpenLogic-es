@@ -1,0 +1,100 @@
+% Part: turing-machines 
+% Chapter: undecidability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{und}{int} 
+\olsection{Introducción}
+
+Podría parecer evidente que no toda función, ni siquiera toda función
+aritmética, puede ser computable. Sencillamente hay demasiadas, y su
+comportamiento es demasiado complejo. Por ejemplo, funciones definidas a
+partir de la desintegración de partículas radiactivas, o de otro
+comportamiento caótico o aleatorio. Supóngase que comenzamos a contar
+intervalos de 1 segundo a partir de un instante dado y definimos la función
+$f(n)$ como el número de partículas del universo que se desintegran en el
+intervalo de 1 segundo que ocupa la posición $n$ después de ese instante
+inicial. Esta parece una candidata a función que nunca podemos aspirar a
+computar.
+
+Pero una cosa es no poder imaginar cómo se computarían tales funciones, y
+otra muy distinta demostrar realmente que no son computables. De hecho,
+incluso funciones que parecen irremediablemente complejas pueden ser
+computables en un sentido abstracto. Por ejemplo, supóngase que el universo
+es finito en el tiempo: algún día, en un futuro muy lejano, el universo se
+contraerá en un solo punto, como predicen algunas teorías cosmológicas.
+Entonces solo hay un número finito (aunque increíblemente grande) de
+segundos después del instante inicial para los que $f(n)$ está definida. Y
+toda función que esté definida únicamente para un número finito de entradas
+es computable: podríamos enumerar las salidas en una gran tabla o
+codificarlas en un diagrama de transición de estados muy grande de una
+máquina de Turing.
+
+A menudo nos interesan casos especiales de funciones cuyos valores dan las
+respuestas a preguntas de sí o no. Por ejemplo, la pregunta «¿es $n$ un
+número primo?» está asociada con la función
+\[
+\fn{isprime}(n) = \begin{cases}
+  1 & \text{si $n$ es primo}\\
+  0 & \text{en caso contrario.}
+  \end{cases}
+\]
+Decimos que una pregunta de sí o no puede \emph{decidirse efectivamente}
+si la función asociada con valores $1/0$ es efectivamente computable.
+
+Para demostrar matemáticamente que hay funciones que no pueden computarse
+efectivamente, o problemas que no pueden decidirse efectivamente, es
+esencial fijar un modelo de computación concreto y demostrar que hay
+funciones que no puede computar o problemas que no puede decidir. Podemos
+demostrar, por ejemplo, que no toda función puede ser computada por máquinas
+de Turing y que no todo problema puede ser decidido por máquinas de Turing.
+Entonces podemos apelar a la tesis de Church--Turing para concluir que no
+solo las máquinas de Turing carecen de potencia suficiente para computar
+toda función, sino que ningún procedimiento efectivo puede hacerlo.
+
+La clave para demostrar resultados negativos de este tipo es el hecho de
+que podemos asignar números a las propias máquinas de Turing. La manera más
+sencilla de hacerlo consiste en enumerarlas, quizá fijando una manera
+determinada de escribir las máquinas de Turing y sus programas, y
+listándolas después de forma sistemática. Una vez que vemos que esto puede
+hacerse, la existencia de funciones no computables por Turing se sigue de
+consideraciones sencillas de cardinalidad: el conjunto de funciones de
+$\Nat$ en~$\Nat$ (de hecho, incluso solo de $\Nat$ en $\{0, 1\}$) es
+!!{nonenumerable}, pero, como podemos enumerar todas las máquinas de Turing,
+el conjunto de funciones computables por Turing solo es !!{denumerable}.
+
+También podemos definir funciones y problemas \emph{concretos} cuya no
+computabilidad e indecidibilidad, respectivamente, podamos demostrar. Uno
+de estos problemas es el llamado \emph{problema de la parada}. Las máquinas
+de Turing pueden describirse de manera finita enumerando sus instrucciones.
+Naturalmente, una descripción de una máquina de Turing, es decir, un
+programa de máquina de Turing, puede usarse como entrada de otra máquina de
+Turing. Así, podemos considerar máquinas de Turing que deciden preguntas
+sobre otras máquinas de Turing. Una pregunta particularmente interesante
+es la siguiente: «¿Termina deteniéndose la máquina de Turing dada cuando se
+inicia con la entrada~$n$?». Sería conveniente que hubiera una máquina de
+Turing capaz de decidir esta pregunta: puede concebirse como una máquina de
+Turing de control de calidad que garantiza que las máquinas de Turing no
+queden atrapadas en bucles infinitos y situaciones semejantes. El hecho
+interesante, demostrado por Turing, es que no puede haber tal máquina de
+Turing. No puede haber una sola máquina de Turing que, cuando se inicie con
+una entrada formada por una descripción de una máquina de Turing $M$ y
+cierto número~$n$, se detenga siempre con salida $1$ o $0$ según que la
+máquina $M$ se hubiera detenido o no al iniciarse con la entrada $n$.
+
+Una vez que disponemos de ejemplos de problemas indecidibles concretos,
+podemos usarlos para demostrar que otros problemas también son indecidibles.
+Por ejemplo, un célebre problema indecidible es la pregunta: «¿Es válida la
+!!{formula} de primer orden~$!A$?». No hay ninguna máquina de Turing que,
+dada como entrada una !!{formula} de primer orden~$!A$, tenga garantizado
+detenerse con salida $1$ o $0$ según que $!A$ sea válida o no.
+Históricamente, la cuestión de encontrar un procedimiento que resolviera
+efectivamente este problema se denominó simplemente «el» problema de
+decisión; por eso decimos que el problema de decisión es irresoluble.
+Turing y Church demostraron este resultado independientemente casi al
+mismo tiempo, por lo que también se denomina teorema de Church--Turing.
+
+\end{document}

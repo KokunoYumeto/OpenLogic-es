@@ -1,0 +1,34 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: propositional-rules
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{tab}{prl}} {\olfileid[es]{pl}{tab}{prl}}
+
+\olsection{Reglas proposicionales}
+
+\subsection{Reglas para $\lnot$}
+
+\begin{defish} \AxiomC{\sFmla{\True}{\lnot !A}} \RightLabel{\TRule{\True}{\lnot}} \UnaryInfC{\sFmla{\False}{!A}} \DisplayProof \hfill \AxiomC{\sFmla{\False}{\lnot !A}} \RightLabel{\TRule{\False}{\lnot}} \UnaryInfC{\sFmla{\True}{!A}} \DisplayProof \end{defish}
+
+\subsection{Reglas para $\land$}
+
+\begin{defish}\noindent \AxiomC{\sFmla{\True}{!A \land !B}} \RightLabel{\TRule{\True}{\land}} \UnaryInfC{\sFmla{\True}{!A}} \noLine \UnaryInfC{\sFmla{\True}{!B}} \DisplayProof \hfill \AxiomC{\sFmla{\False}{!A \land !B}} \RightLabel{\TRule{\False}{\land}} \UnaryInfC{$\sFmla{\False}{!A} \quad \mid \quad \sFmla{\False}{!B}$} \DisplayProof \end{defish}
+
+\subsection{Reglas para $\lor$}
+
+\begin{defish} \AxiomC{\sFmla{\True}{!A \lor !B}} \RightLabel{\TRule{\True}{\lor}} \UnaryInfC{$\sFmla{\True}{!A} \quad \mid \quad \sFmla{\True}{!B}$} \DisplayProof \hfill \AxiomC{\sFmla{\False}{!A \lor !B}} \RightLabel{\TRule{\False}{\lor}} \UnaryInfC{\sFmla{\False}{!A}} \noLine \UnaryInfC{\sFmla{\False}{!B}} \DisplayProof \end{defish}
+
+\subsection{Reglas para $\lif$}
+
+\begin{defish} \AxiomC{\sFmla{\True}{!A \lif !B}} \RightLabel{\TRule{\True}{\lif}} \UnaryInfC{$\sFmla{\False}{!A} \quad \mid \quad \sFmla{\True}{!B}$} \DisplayProof \hfill \AxiomC{\sFmla{\False}{!A \lif !B}} \RightLabel{\TRule{\False}{\lif}} \UnaryInfC{\sFmla{\True}{!A}} \noLine \UnaryInfC{\sFmla{\False}{!B}} \DisplayProof \end{defish}
+
+\subsection{La regla de corte}
+
+\begin{defish} \AxiomC{} \RightLabel{\Cut} \UnaryInfC{$\sFmla{\True}{!A} \quad \mid \quad \sFmla{\False}{!A}$} \DisplayProof \end{defish}
+
+La regla \Cut{} no se aplica ``a'' una !!{signed formula} anterior; más bien, permite que cada rama en !!a{tableau} se divida en dos, una rama que contiene $\sFmla{\True}{!A}$ y la otra~$\sFmla{\False}{!A}$. No es necesaria---cualquier conjunto de !!{signed formula}s con un !!{tableau} cerrado tiene uno que no usa \Cut---pero nos permite combinar !!{tableau}s de una manera conveniente.
+
+\end{document}

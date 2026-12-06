@@ -1,0 +1,90 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{hartogs}
+\olsection{Comparabilidad y lema de Hartogs}
+
+Ese es el lado positivo. He aquí el lado negativo. Sin elección, las cosas se
+vuelven \emph{complicadas}. Para ver por qué, consideremos este elegante
+resultado de \cite{Hartogs1915}:
+
+\begin{lem}[\emph{en $\ZF$}]\ollabel{HartogsLemma}
+Para cualquier conjunto $A$, existe un ordinal $\alpha$ tal que
+$\cardnless{\alpha}{A}$
+\end{lem}
+
+\begin{proof}
+Si $B \subseteq A$ y $R \subseteq B^2$, entonces $\tuple{B, R} \subseteq
+V_{\setrank{A}+4}$ por
+\olref[ord-arithmetic][using-addition]{rankcomputation}. Así, usando
+separación, consideremos:
+\[
+	C = \Setabs{\tuple{B, R} \in V_{\setrank{A}+5}}{B\subseteq A 
+	\text{ y $\tuple{B, R}$ es un buen orden}}
+\]
+Usando el reemplazo y
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}, formemos el conjunto:
+\[
+	\alpha = \Setabs{\ordtype{B, R}}{\tuple{B, R} \in C}.
+\]
+Por \olref[ordinals][basic]{corordtransitiveord}, $\alpha$ es un ordinal, pues
+es un conjunto transitivo de ordinales. En efecto, si
+$\gamma \in \beta \in \alpha$, entonces $\beta = \ordtype{B, R}$ para algún
+$B \subseteq A$, tras lo cual $\gamma = \ordtype{B_b, R_b}$ para algún $b
+\in B$ por \olref[ordinals][iso]{wellordinitialsegment}, de modo que
+$\gamma \in \alpha$.
+
+Por reducción al absurdo, supongamos que existe !!a{injection} $f \colon \alpha \to A$.
+Definamos entonces:
+\begin{align*}
+	B &= \ran{f}\\
+	R &= \Setabs{\tuple{f(\gamma), f(\delta)} \in A \times A}{\gamma \in \delta}.
+\end{align*}
+Claramente, $\alpha = \ordtype{B, R}$ y $\tuple{B, R} \in C$. Por tanto, $\alpha
+\in \alpha$, lo cual es una contradicción.
+\end{proof}
+
+Esto implica un resultado profundo:
+
+\begin{thm}[\emph{en $\ZF$}]
+Las siguientes afirmaciones son equivalentes:
+\begin{enumerate}
+	\item\ollabel{equivwo} El axioma del buen orden
+	\item\ollabel{equivcompare} O bien $\cardle{A}{B}$ o bien
+	$\cardle{B}{A}$, para cualesquiera conjuntos $A$ y $B$
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{\olref{equivwo} $\Rightarrow$ \olref{equivcompare}.} Fijemos $A$ y
+$B$. Por \olref{equivwo}, existen buenos órdenes $\tuple{A, R}$
+y $\tuple{B, S}$. Aplicando
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}, sean $f \colon
+\alpha \to \tuple{A, R}$ y $g \colon \beta \to \tuple{B, S}$
+isomorfismos. Por \olref[sth][ordinals][basic]{ordinalsaresubsets}, o bien
+$\alpha \subseteq \beta$ o bien $\beta \subseteq \alpha$. Si
+$\alpha \subseteq \beta$, entonces $\comp{f^{-1}}{g} \colon A \to B$ es
+!!a{injection} y, por tanto, $\cardle{A}{B}$; análogamente, si
+$\beta \subseteq \alpha$, entonces $\cardle{B}{A}$.
+
+\emph{\olref{equivcompare} $\Rightarrow$ \olref{equivwo}.} Fijemos $A$; por
+\olref{HartogsLemma} existe algún ordinal $\beta$ tal que
+$\cardnless{\beta}{A}$. Aplicando \olref{equivcompare}, tenemos
+$\cardle{A}{\beta}$. Por tanto, existe alguna !!{injection} $f \colon A \to
+\beta$, y podemos usar esta inyección para ordenar bien los elementos de
+$A$, definiendo un orden $\Setabs{\tuple{a, b} \in A \times A}{f(a)
+\in f(b)}$.
+\end{proof}
+\noindent
+Como consecuencia inmediata, si falla el axioma del buen orden, entonces algunos
+conjuntos son \emph{literalmente incomparables} con respecto a su tamaño. Así,
+si falla el axioma del buen orden, la aritmética cardinal transfinita será
+complicada. Por ejemplo, tendremos que abandonar la idea de que, si $A$ y
+$B$ son infinitos, entonces $\cardeq{\cardeq{A \disjointsum B}{A \times
+B}}{M}$, donde $M$ es el mayor de $A$ y $B$ (véase
+\olref[card-arithmetic][simp]{cardplustimesmax}). El problema es sencillo: si
+no podemos \emph{comparar} el tamaño de $A$ y $B$, entonces carece de sentido
+preguntar cuál es mayor.
+
+\end{document}

@@ -1,0 +1,130 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: rice-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{rce}
+\olsection{Teorema de Rice}
+
+Si se reflexiona sobre ello, se verá que los detalles específicos de
+$\fn{Tot}$ no intervienen en la demostración de
+\olref[tot]{prop:total}. Diseñamos $h(x,y)$ para que se comportara como la
+función constante $j(y) = 0$ exactamente cuando $x$ perteneciera a $K$;
+pero, en esas circunstancias, podríamos haber hecho igualmente que se
+comportara como cualquier otra función computable parcial. Esta
+observación nos permite enunciar un teorema más general que dice, en
+términos aproximados, que ninguna propiedad no trivial de las funciones
+computables parciales es decidible a partir de sus índices.
+
+Téngase presente que $\cfind{0}$, $\cfind{1}$, $\cfind{2}$,~\dots es
+nuestra enumeración estándar de las funciones computables parciales.
+
+\begin{thm}[Teorema de Rice]
+  Sea $C$ un conjunto cualquiera de funciones computables parciales y sea
+  $A = \Setabs{n}{\cfind{n} \in C}$. Si $A$ es computable, entonces o bien
+  $C$ es vacío, o bien $C$ es el conjunto de todas las funciones
+  computables parciales.
+\end{thm}
+
+Un {\em conjunto de índices} es un conjunto $A$ con la propiedad de que,
+si $n$ y $m$ son índices que «computan» la misma función, entonces o bien
+$n$ y $m$ pertenecen ambos a $A$, o bien ninguno pertenece. No es difícil ver que
+el conjunto~$A$ del teorema tiene esta propiedad. Recíprocamente, si $A$~es
+un conjunto de índices y $C$~es el conjunto de funciones computadas por
+estos índices, entonces $A = \Setabs{n}{\cfind{n} \in C}$.
+
+\begin{explain}
+Con esta terminología, el teorema de Rice equivale a afirmar que ningún
+conjunto de índices no trivial es decidible. Para comprender qué dice el
+teorema, resulta útil recalcar la distinción entre \emph{programas} (por
+ejemplo, en el lenguaje de programación que se prefiera) y las funciones
+que computan. Ciertamente hay preguntas computables sobre programas
+(índices), que son objetos sintácticos: ¿tiene este programa más de 150
+símbolos? ¿Tiene más de 22 líneas? ¿Contiene una instrucción «while»?
+¿Aparece alguna vez la cadena «hello world» como argumento de una
+instrucción «print»? El teorema de Rice dice que ninguna pregunta no
+trivial sobre el \emph{comportamiento} del programa que dependa
+únicamente de la función parcial que computa es decidible. Esto
+incluye preguntas como estas: ¿se detiene el programa para la entrada $0$?
+¿Se detiene alguna vez? ¿Produce alguna vez un número par?
+\end{explain}
+
+\begin{proof}[Demostración del teorema de Rice]
+Supóngase que $C$ no es ni vacío ni el conjunto de todas las funciones
+computables parciales, y sea $A$ el conjunto de índices de las funciones
+de~$C$. Demostraremos que, si $A$ fuera computable, podríamos resolver el
+problema de la parada; por tanto, $A$~no es computable.
+
+Sin pérdida de generalidad, podemos suponer que la función $f$ que no está
+definida en ningún punto no pertenece a $C$ (en caso contrario,
+intercámbiense $C$ y su complemento en el argumento siguiente). Sea $g$
+una función cualquiera de~$C$. La idea es que, si pudiéramos decidir~$A$,
+podríamos distinguir entre los índices que computan~$f$ y los índices que
+computan~$g$; y entonces podríamos usar esa capacidad para resolver el
+problema de la parada.
+
+He aquí cómo. Usando las funciones computables parciales universales,
+podemos definir una función
+\[
+h(x,y) \simeq
+\begin{cases}
+\text{sin definir} & \text{si $\cfind{x}(x) \fundefined$} \\
+g(y) & \text{en caso contrario.}
+\end{cases}
+\]
+Para computar $h$, primero intentamos computar $\cfind{x}(x)$; si esa
+computación se detiene, pasamos a computar~$g(y)$; y, si {\em esa}
+computación se detiene, devolvemos la salida. Más formalmente, podemos escribir
+\[
+h(x,y) \simeq \Proj{2}{0}(g(y),\fn{Un}(x,x)).
+\]
+donde $\Proj{2}{0}(z_0, z_1) = z_0$ es la función de proyección binaria que devuelve el argumento que ocupa la posición $0$, la cual es
+computable.
+
+Entonces $h$ es una composición de funciones computables parciales, y el
+lado derecho está definido y es igual a~$g(y)$ exactamente cuando
+$\fn{Un}(x,x)$ y $g(y)$ están ambas definidas.
+
+Obsérvese que, para un~$x$ fijo, si $\cfind{x}(x)$ no está definida,
+entonces $h(x,y)$ no está definida para ningún~$y$; y, si $\cfind{x}(x)$
+está definida, entonces $h(x,y) \simeq g(y)$. Así, para cualquier valor
+fijo de~$x$, o bien $h(x,y)$ se comporta exactamente como $f$, o bien se
+comporta exactamente como $g$; y decidir si $\cfind{x}(x)$ está definida
+equivale a decidir cuál de estos dos casos se da. Pero esto equivale a
+decidir si $h_x(y) \simeq h(x,y)$ pertenece o no a~$C$, y, si $A$ fuera
+computable, podríamos hacer precisamente eso.
+
+Más formalmente, como $h$~es computable parcial, es igual a la función
+$\cfind{e}[2]$ para algún índice~$e$. Por el teorema $s$-$m$-$n$, existe una
+función recursiva primitiva~$s$ tal que, para cada~$x$,
+$\cfind{s(e,x)}(y) \simeq h_x(y)$. Ahora tenemos que, para cada $x$, si
+$\cfind{x}(x) \fdefined$, entonces $\cfind{s(e,x)}$ es la misma función
+que~$g$, de modo que $s(e,x)$ pertenece a $A$. Por otra parte, si
+$\cfind{x}(x) \uparrow$, entonces $\cfind{s(e,x)}$ es la misma función
+que~$f$, de modo que $s(e,x)$ no pertenece a~$A$. En otras palabras, para
+todo~$x$, $x \in K$ si y solo si $s(e,x) \in A$. Si $A$ fuera computable,
+$K$~también lo sería, lo cual es una contradicción. Por tanto, $A$ no es
+computable.
+\end{proof}
+
+El teorema de Rice es muy potente. El corolario inmediato siguiente
+muestra algunas aplicaciones de ejemplo.
+\begin{cor}
+Los conjuntos siguientes son indecidibles.
+\begin{enumerate}
+\item $\Setabs{x}{\text{$17$ pertenece a la imagen de $\cfind{x}$}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ es constante}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ es total}}$
+\item $\Setabs{x}{\text{siempre que $y < y'$, $\cfind{x}(y) \fdefined$, y
+    si $\cfind{x}(y') \fdefined$, entonces $\cfind{x}(y) < \cfind{x}(y')$}}$
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+  Todos ellos son conjuntos de índices no triviales.
+\end{proof}
+
+\end{document}

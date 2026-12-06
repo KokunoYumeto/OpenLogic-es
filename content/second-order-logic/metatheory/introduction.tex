@@ -1,0 +1,46 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{met}{int}
+
+\olsection{Introducción}
+
+La lógica de primer orden posee varias propiedades convenientes. Sabemos que
+no es decidible, pero al menos es axiomatizable. Es decir, existen sistemas
+de demostración para la lógica de primer orden que son correctos y completos; en
+otras palabras, dan lugar a una relación de !!{derivability}~$\Proves$ con la propiedad de que, para cualquier conjunto de
+!!{sentence}s~$\Gamma$ y
+cualquier !!{sentence}~$!A$, $\Gamma \Entails !A$ si y solo si
+$\Gamma \Proves !A$. Esto significa, en particular, que las oraciones
+válidas de la lógica de primer orden son !!{computably
+  enumerable}. Existe
+una función computable~$f\colon \Nat \to \Sent[L]$ tal que los valores
+de~$f$ son todas y solo las !!{sentence}s válidas de~$\Lang{L}$. Esto es así
+porque las
+!!{derivation}s pueden enumerarse, y aquellas que permiten derivar una única
+!!{sentence} se hacen corresponder entonces con esa !!{sentence}. La lógica
+de segundo orden es más expresiva que la lógica de primer orden y, por ello,
+en general es más complicado caracterizar sus oraciones válidas. De hecho,
+demostraremos que la lógica de segundo orden no solo es indecidible, sino que
+sus oraciones válidas ni siquiera son !!{computably
+  enumerable}. Esto
+significa que no puede existir un sistema de demostración correcto y completo para
+la lógica de segundo orden (aunque sí hay sistemas de demostración correctos pero
+incompletos que, de hecho, son importantes objetos de investigación).
+
+La lógica de primer orden posee además otras dos propiedades: es compacta
+(si todo subconjunto finito de un conjunto~$\Gamma$ de !!{sentence}s es
+satisfacible, entonces el propio $\Gamma$ es satisfacible) y satisface el
+teorema de L\"owenheim--Skolem (si un conjunto~$\Gamma$ de !!{sentence}s de
+un lenguaje !!{enumerable} tiene un modelo infinito, entonces tiene un
+modelo !!{denumerable}). Ambos resultados fallan para la
+lógica de segundo orden. De nuevo, la razón es que la lógica de segundo
+orden puede expresar hechos acerca del tamaño de los !!{domain}s que la
+lógica de primer orden no puede expresar.
+
+\end{document}

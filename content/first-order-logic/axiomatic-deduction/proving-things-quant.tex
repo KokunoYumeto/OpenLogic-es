@@ -1,0 +1,36 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{axd}{prq}
+
+\olsection{\usetoken{P}{derivation} con cuantificadores}
+
+\begin{ex}
+Proporcionemos !!a{derivation} de $(\lforall[x][!A(x)] \land
+\lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$.
+
+En este ejemplo, $!A(x)$ y $!B(y)$ no tienen otras variables libres. Las sustituciones por variables se realizan sin captura, renombrando las variables ligadas si hace falta. Elegimos un símbolo de constante $a$ que no aparezca en ninguna de esas fórmulas. Obsérvese primero que
+\begin{align*}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
+  \intertext{es una instancia de \olref[prp]{ax:land1}, y que}
+  \lforall[x][!A(x)] & \lif !A(a) \\
+  \intertext{es una instancia de \olref[qua]{ax:q1}. Así, por \olref[pro]{prop:chain}, sabemos que}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !A(a) \\
+  \intertext{es !!{derivable}. Del mismo modo, puesto que}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[y][!B(y)] \qquad\text{y}\\
+    \lforall[y][!B(y)] & \lif !B(a)\\
+    \intertext{son instancias de \olref[prp]{ax:land2} y \olref[qua]{ax:q1}, respectivamente,}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
+    \intertext{es derivable por \olref[pro]{prop:chain}. Utilizando una instancia adecuada de \olref[prp]{ax:land3} y \olref[pro]{prop:chain}, y luego una instancia de \olref[prp]{ax:lif2} y dos aplicaciones de~\MP, vemos que}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
+    \intertext{es derivable. Podemos aplicar ahora \QR{} para obtener}
+(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].
+\end{align*}
+\end{ex}
+
+\end{document}

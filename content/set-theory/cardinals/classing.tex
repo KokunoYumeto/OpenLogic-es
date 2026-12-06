@@ -1,0 +1,203 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{cardinals}{classing}
+\olsection{Finitos, \usetoken{p}{enumerable}, \usetoken{p}{nonenumerable}}
+
+Ahora que hemos presentado los cardinales, vale la pena dedicar un
+poco de tiempo a sus distintas clases; en concreto, los cardinales
+finitos, !!{enumerable}s y !!{nonenumerable}s.
+
+Nuestros dos primeros resultados implican que los cardinales finitos
+son precisamente los ordinales finitos, que definimos como nuestros
+\emph{números naturales} en
+\olref[z][infinity-again]{defnomega}:
+
+\begin{prop}\ollabel{finitecardisoequal}
+Sean $n, m \in \omega$. Entonces $n = m$ si y solo si
+$\cardeq{n}{m}$.
+\end{prop}
+
+\begin{proof}
+La dirección \emph{de izquierda a derecha} es trivial. Para demostrar
+la dirección \emph{de derecha a izquierda}, supongamos que
+$\cardeq{n}{m}$ aunque $n \neq m$. Por tricotomía, o bien $n \in m$
+o bien $m \in n$; sin pérdida de generalidad, supongamos $n \in m$.
+Entonces $n \subsetneq m$ y existe !!a{bijection} $f \colon m \to n$,
+de modo que $m$ es infinito en el sentido de Dedekind, en contradicción
+con \olref[z][infinity-again]{naturalnumbersarentinfinite}.
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+Si $n \in \omega$, entonces $n$ es un cardinal.
+\end{cor}
+
+\begin{proof}
+Es inmediato.
+\end{proof}
+\noindent
+También se sigue que coinciden varias nociones razonables de lo que
+podría significar describir un cardinal como «finito» o «infinito»:
+\begin{thm}\ollabel{generalinfinitycharacter}Para todo conjunto $A$,
+las afirmaciones siguientes son equivalentes:
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A} \notin \omega$, es
+	decir, $A$ no es equinumeroso con ningún número natural;
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
+	\item\ollabel{card:infinite} $A$ es infinito en el sentido de
+	Dedekind.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Se sigue de
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter},
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} y
+\olref{naturalsarecardinals}.
+\end{proof}
+
+Esto permite dar la siguiente \emph{definición} de algunas nociones
+que usamos de manera bastante informal en \olref[sfr][][]{part}:
+
+\begin{defn}\ollabel{defnfinite}
+Decimos que $A$ es \emph{finito} si y solo si $\card{A}$ es un número
+natural, es decir, $\card{A} \in \omega$. En caso contrario, decimos
+que $A$ es \emph{infinito}.
+\end{defn}
+\noindent
+Obsérvese, sin embargo, que esta definición se presenta en el contexto
+de $\ZFC$. Al fin y al cabo, necesitábamos el axioma del buen orden para
+garantizar que todo conjunto tuviera una cardinalidad. De hecho, sin
+el axioma del buen orden puede haber un conjunto que no sea finito ni infinito
+en el sentido de Dedekind. Volveremos sobre este tipo de cuestión en
+\olref[choice][]{chap}. Por ahora seguiremos suponiendo el axioma del
+buen orden.
+
+Pasemos de los cardinales finitos a los infinitos. He aquí dos
+observaciones elementales:
+
+\begin{cor}\ollabel{omegaisacardinal}
+$\omega$ es el menor cardinal infinito.
+\end{cor}
+
+\begin{proof}
+$\omega$ es un cardinal, pues $\omega$ es infinito en el sentido de
+Dedekind y, si $\cardeq{\omega}{n}$ para algún $n \in \omega$,
+entonces $n$ sería infinito en el sentido de Dedekind, en contradicción
+con \olref[z][infinity-again]{naturalnumbersarentinfinite}. Por
+definición, $\omega$ es el menor cardinal infinito.
+\end{proof}
+
+\begin{cor}
+Todo cardinal infinito es un ordinal límite.
+\end{cor}
+
+\begin{proof}
+Sea $\alpha$ un ordinal sucesor infinito, de modo que $\alpha = \beta
+\ordplus 1$ para algún $\beta$. Por \olref[z][infinity-again]{defnomega},
+$\beta$ también es infinito, por lo que
+$\cardeq{\beta}{\beta \ordplus 1}$ según
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}. Ahora,
+$\card{\beta} = \card{\beta\ordplus 1} = \card{\alpha}$ por
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}, de modo que
+$\alpha \neq \card{\alpha}$.
+\end{proof}
+
+Ya en \olref[sfr][siz][enm-alt]{defn:enumerable} señalamos que podemos
+distinguir los conjuntos infinitos !!{enumerable}s de los
+!!{nonenumerable}s. Esa definición conduce de forma natural a lo
+siguiente:
+
+\begin{prop}
+$A$ es !!{enumerable} si y solo si $\card{A} \leq \omega$, y $A$ es
+!!{nonenumerable} si y solo si $\omega < \card{A}$.
+\end{prop}
+
+\begin{proof}
+Por tricotomía, ambas afirmaciones son equivalentes, así que basta
+demostrar que $A$ es !!{enumerable} si y solo si $\card{A} \leq
+\omega$. Para la dirección \emph{de derecha a izquierda}: si
+$\card{A} \leq \omega$, entonces $\cardle{A}{\omega}$ por
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} y
+\olref{omegaisacardinal}. Para la dirección \emph{de izquierda a
+derecha}: supongamos que $A$ es !!{enumerable}; entonces, por
+\olref[sfr][siz][enm-alt]{defn:enumerable}, hay tres casos posibles:
+\begin{enumerate}
+	\item si $A = \emptyset$, entonces $\card{A} = 0 \in \omega$,
+	por \olref{naturalsarecardinals} y
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	\item si $\cardeq{n}{A}$, entonces $\card{A} = n \in \omega$,
+	por \olref{naturalsarecardinals} y
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	\item si $\cardeq{\omega}{A}$, entonces $\card{A} = \omega$,
+	por \olref{omegaisacardinal}.
+\end{enumerate}
+Así, en todos los casos $\card{A} \leq \omega$.
+\end{proof}
+\noindent
+En efecto, $\omega$ ocupa un lugar especial. Aunque hay muchos
+ordinales numerables:
+
+\begin{cor}
+$\omega$ es el único cardinal infinito !!{enumerable}.
+\end{cor}
+
+\begin{proof}
+Sea $\cardfont{a}$ un cardinal infinito !!{enumerable}. Como
+$\cardfont{a}$ es infinito, $\omega \leq \cardfont{a}$. Como
+$\cardfont{a}$ es un cardinal !!{enumerable},
+$\cardfont{a} = \card{\cardfont{a}} \leq \omega$. Por
+tricotomía, $\cardfont{a} = \omega$. \end{proof}
+
+Por supuesto, hay infinitos cardinales. Podemos, pues, preguntar:
+\emph{¿Cuántos cardinales hay?} Los resultados siguientes muestran
+que quizá convenga reconsiderar la pregunta.
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+Si todo miembro de $X$ es un cardinal, entonces $\bigcup X$ es un
+cardinal.
+\end{prop}
+
+\begin{proof}
+Es fácil comprobar que $\bigcup X$ es un ordinal. Sea $\alpha \in
+\bigcup X$ un ordinal; entonces $\alpha \in \cardfont{b} \in X$
+para algún cardinal $\cardfont{b}$. Puesto que $\cardfont{b}$ es un
+cardinal, $\cardless{\alpha}{\cardfont{b}}$. Como $\cardfont{b}
+\subseteq \bigcup X$, tenemos $\cardle{\cardfont{b}}{\bigcup X}$
+y, por tanto, $\cardneq{\alpha}{\bigcup X}$. Generalizando,
+$\bigcup X$ es un cardinal.
+\end{proof}
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+No existe un cardinal máximo.
+\end{thm}
+
+\begin{proof}
+Para cualquier cardinal $\cardfont{a}$, el teorema de Cantor
+(\olref[sfr][siz][car]{thm:cantor}) y
+\olref[cardinals][cardsasords]{lem:CardinalsExist} implican que
+$\cardfont{a} < \card{\Pow{\cardfont{a}}}$.
+\end{proof}
+
+\begin{thm}
+El conjunto de todos los cardinales no existe.
+\end{thm}
+
+\begin{proof}
+Por reducción al absurdo, supongamos
+\[
+C = \Setabs{\cardfont{a}}{\cardfont{a} \text{ es un cardinal}}.
+\]
+Ahora,
+$\bigcup C$ es un cardinal por \olref{unioncardinalscardinal}, así
+que, por \olref{lem:NoLargestCardinal}, existe un cardinal
+$\cardfont{b} > \bigcup C$. Por definición, $\cardfont{b} \in C$,
+de modo que $\cardfont{b} \subseteq \bigcup{C}$ y, por tanto,
+$\cardfont{b} \leq \bigcup C$, una contradicción.
+\end{proof}
+
+Conviene comparar esto tanto con la paradoja de Russell como con la de
+Burali-Forti.
+
+\end{document}

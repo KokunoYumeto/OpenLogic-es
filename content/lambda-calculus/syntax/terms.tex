@@ -1,0 +1,53 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{trm}
+\olsection{Términos}
+
+Los términos del cálculo lambda se construyen inductivamente a partir de una
+provisión infinita de variables $\Obj{v_0}$, $\Obj{v_1}$, \dots, del
+símbolo~«$\lambd$» y de paréntesis. Utilizaremos $x$, $y$, $z$, \dots{}
+para designar variables, y $M$, $N$, $P$, \dots{} para designar términos.
+
+\begin{defn}[Términos] \ollabel{defn:term}
+El conjunto de \emph{términos} del cálculo lambda se define inductivamente
+mediante:
+\begin{enumerate}
+  \item \ollabel{defn:term-var} Si $x$ es una variable, entonces $x$ es un
+    término.
+  \item \ollabel{defn:term-abs} Si $x$ es una variable y $M$ es un
+    término, entonces $(\lambd[x][M])$ es un término.
+  \item \ollabel{defn:term-app} Si tanto $M$ como $N$ son términos, entonces
+    $(MN)$ es un término.
+\end{enumerate}
+\end{defn}
+
+Si un término $(\lambd[x][M])$ se forma de acuerdo con
+\olref{defn:term-abs}, decimos que es el resultado de una
+\emph{abstracción}, y la $x$ de $\lambd[x]$ se denomina
+\emph{!!{parameter}}. Un término $(MN)$ formado de acuerdo con
+\olref{defn:term-app} es el resultado de una \emph{aplicación}.
+
+Los términos definidos anteriormente están completamente parentizados. Esto
+puede resultar bastante engorroso, como muestra el término
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. Introduciremos
+convenciones para evitar paréntesis. Sin embargo, la definición oficial
+permite determinar fácilmente cómo se construye un término de acuerdo con
+\olref{defn:term}. Por ejemplo, el último paso en la formación del término
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ debe ser una abstracción
+cuyo !!{parameter} es~$x$. Resulta de abstraer el término
+$((\lambd[x][x])(\lambd[x][(xx)]))$, que es una aplicación de dos términos.
+Cada uno de estos dos términos es el resultado de una abstracción, y así
+sucesivamente.
+
+\begin{prob}
+Describa la formación de $(\lambd[g][((\lambd[x][(g (x x))])
+  (\lambd[x][(g (x x))]))])$.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,125 @@
+
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{req}{int}
+\olsection{Introducción}
+
+Los teoremas de incompletitud se aplican a teorías en las que pueden expresarse
+y demostrarse hechos básicos sobre funciones computables. Describiremos una
+teoría mínima de este tipo denominada ``$\Th{Q}$'' (o, a veces, ``$Q$ de
+Robinson'', por Raphael Robinson). Diremos qué significa que una función sea
+\emph{representable} en $\Th{Q}$ y, después, demostraremos lo siguiente:
+\begin{quote}
+  Una función total es representable en $\Th{Q}$ si y solo si es computable.
+\end{quote}
+Por una parte, esto nos proporciona otro modelo de computabilidad. Pero también
+lo usaremos para mostrar que el conjunto $\Setabs{!A}{\Th{Q} \Proves !A}$ no
+es decidible, reduciendo a él el problema de la parada. Cuando terminemos,
+habremos demostrado resultados mucho más fuertes que este.
+
+El lenguaje de $\Th{Q}$ es el lenguaje de la aritmética; $\Th{Q}$ consta de
+los axiomas siguientes (que deben usarse junto con los demás axiomas y reglas
+de la lógica de primer orden con !!{identity}):
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}\\
+& \lforall[x][\eq[(x + \Obj 0)][x]] \tag{$!Q_4$}\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]] \tag{$!Q_5$}\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
+\end{align*}
+Para cada número natural $n$, definimos el numeral $\num{n}$ como el término
+$\Obj{0}^{\prime\prime\ldots\prime}$ que contiene $n$ primas en total. Así,
+$\num{0}$ es el !!{constant}~$\Obj{0}$ por sí solo, $\num{1}$ es
+$\Obj{0}'$, $\num{2}$ es $\Obj{0}''$, etc.
+
+Como teoría de la aritmética, $\Th{Q}$ es \emph{sumamente} débil; por ejemplo,
+ni siquiera pueden demostrarse hechos muy sencillos como
+$\lforall[x][\eq/[x][x']]$ o $\lforall[x][\lforall[y][(x + y) = (y +
+    x)]]$. Pero veremos que buena parte de la razón por la que $\Th{Q}$ es tan
+interesante es \emph{precisamente} su debilidad. De hecho, apenas tiene la
+potencia suficiente para que se cumpla el teorema de incompletitud. Otra razón
+por la que $\Th{Q}$ es interesante es que posee un conjunto \emph{finito} de
+axiomas.
+
+Una teoría más fuerte que $\Th{Q}$ (llamada \emph{aritmética de Peano}
+$\Th{PA}$) se obtiene añadiendo a~$\Th{Q}$ un esquema de inducción:
+\[
+(!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\]
+donde $!A(x)$ es cualquier fórmula. Si $!A(x)$ contiene !!{variable}s libres
+distintas de $x$, anteponemos cuantificadores universales para ligarlas a todas
+(de modo que la instancia correspondiente del esquema de inducción sea
+!!a{sentence}). Por ejemplo, si $!A(x, y)$ también contiene libre la
+!!{variable}~$y$, la instancia correspondiente es
+\[
+\lforall[y][((!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif
+  \lforall[x][!A(x)])]
+\]
+Mediante instancias del esquema de inducción puede demostrarse mucho más a
+partir de los axiomas de~$\Th{PA}$ que a partir de los de $\Th{Q}$. De hecho,
+¡encontrar afirmaciones ``naturales'' sobre los números naturales que no puedan
+demostrarse en la aritmética de Peano requiere bastante trabajo!{}
+
+\begin{defn}
+\ollabel{defn:representable-fn}
+  Se dice que una función total $f(x_0,\ldots,x_k)$ de los números naturales en los
+  números naturales es {\em representable en $\Th{Q}$} si existe una fórmula
+  $!A_f(x_0,\dots,x_k,y)$ tal que, siempre que $f(n_0,\dots,n_k) = m$,
+  $\Th{Q}$ demuestra
+\begin{enumerate}
+\item\ollabel{defn:rep:a} $!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$
+\item\ollabel{defn:rep:b} $\lforall[y][(!A_f(\num{n_0}, \dots,
+\num{n_k}, y) \lif \num{m} = y)]$.
+\end{enumerate}
+\end{defn}
+
+Hay otras maneras de enunciar la definición; por ejemplo, podríamos exigir de
+forma equivalente que $\Th{Q}$ demuestre $\lforall[y][(!A_f(\num{n_0}, \dots,
+\num{n_k}, y) \liff \eq[y][\num{m}])]$.
+
+\begin{thm}
+\ollabel{thm:representable-iff-comp}
+Una función total es representable en $\Th{Q}$ si y solo si es computable.
+\end{thm}
+
+La demostración del teorema tiene dos direcciones. La dirección de izquierda a
+derecha es bastante directa una vez disponible la aritmetización de la
+sintaxis. La otra dirección requiere más trabajo. La idea básica es la
+siguiente: elegimos la noción de ``recursiva general'' como manera de precisar
+``computable'' y mostramos que toda función recursiva general es representable
+en~$\Th{Q}$. Recuérdese que una función es recursiva general si puede definirse
+a partir de $\Zero$, la función sucesor~$\Succ$ y las funciones de
+proyección~$\Proj{n}{i}$, mediante composición, recursión primitiva y
+minimización regular. Por tanto, una manera de mostrar que toda función
+recursiva general es representable en~$\Th{Q}$ consiste en mostrar que las
+funciones básicas son representables y que, siempre que unas funciones sean
+representables, también lo son las funciones definidas a partir de ellas
+mediante composición, recursión primitiva y minimización regular. En otras
+palabras, podríamos mostrar que las funciones básicas son representables y que
+las funciones representables están ``cerradas bajo'' composición, recursión
+primitiva y minimización regular. Esto garantiza que toda función recursiva
+general sea representable.
+
+Resulta que el paso en el que mostraríamos que las funciones representables
+están cerradas bajo recursión primitiva es difícil. Para evitarlo, mostramos
+primero que, de hecho, podemos prescindir de la recursión primitiva. Es decir,
+mostramos que toda función recursiva general puede definirse a partir de
+funciones básicas usando solo composición y minimización regular. Para ello,
+mostramos que la recursión primitiva puede realizarse mediante una minimización
+regular específica. Sin embargo, para que esto funcione, debemos añadir
+algunas funciones básicas: suma, multiplicación y la función característica
+de la relación de identidad~$\Char{=}$. Después podemos demostrar el teorema
+mostrando que todas \emph{estas} funciones básicas son representables
+en~$\Th{Q}$ y que las funciones representables están cerradas bajo composición
+y minimización regular.
+
+\end{document}

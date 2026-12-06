@@ -1,0 +1,68 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{cmp}
+\olsection{Composición de funciones}
+
+\begin{explain}
+\oliflabeldef{sfr:fun:inv:sec}{Vimos en \olref[inv]{sec} que la inversa
+$f^{-1}$ de !!a{bijection}~$f$ es también una función. Otra operación con
+funciones es la composición: p}{P}odemos definir una función nueva
+componiendo dos funciones, $f$ y~$g$; es decir, aplicando primero $f$ y
+después~$g$. Naturalmente, esto solo es posible si las imágenes y los
+dominios son compatibles: la imagen de~$f$ debe ser un subconjunto del
+dominio de~$g$. \oliflabeldef{sfr:rel:ops:sec}{Esta operación con funciones
+es análoga a la operación de producto relativo de relaciones de
+\olref[rel][ops]{sec}.}{}
+
+Un diagrama puede ayudar a explicar la idea de composición. En
+\olref{fig:composition} representamos dos funciones $f \colon A \to B$ y
+$g \colon B \to C$, así como su composición~$(\comp{f}{g})$. La función
+$(\comp{f}{g}) \colon A \to C$ empareja cada !!{element} de~$A$ con
+!!a{element} de~$C$. Especificamos con qué !!{element} de~$C$ se empareja
+!!a{element} de~$A$ del modo siguiente: dada una entrada $x \in A$,
+aplicamos primero la función $f$ a~$x$, que produce algún $f(x) = y \in B$;
+después aplicamos la función $g$ a~$y$, que produce algún $g(f(x)) = g(y) =
+z \in C$.
+\begin{figure}
+  \olasset[2\olphotowidth]{assets/diagrams/composition.tikz}
+  \caption{La composición $g \circ f$ de dos funciones $f$ y~$g$.}
+  \ollabel{fig:composition}
+\end{figure}
+\end{explain}
+
+\begin{defn}[Composición]
+Sean $f\colon A \to B$ y $g\colon B \to C$ funciones. La
+\emph{composición} de $f$ con~$g$ es $\comp{f}{g} \colon A \to C$, donde
+$(\comp{f}{g})(x) = g(f(x))$.
+\end{defn}
+
+\begin{ex}
+Consideremos las funciones $f(x) = x + 1$ y $g(x) = 2x$. Puesto que
+$(\comp{f}{g})(x) = g(f(x))$, para cada entrada~$x$ hay que tomar primero su
+sucesor y multiplicar después el resultado por dos. Por tanto, su composición
+viene dada por $(\comp{f}{g})(x) = 2(x+1)$.
+\end{ex}
+
+\begin{prob}
+Demuestre que, si $f \colon A \to B$ y $g \colon B \to C$ son ambas
+!!{injective}s, entonces $\comp{f}{g}\colon A \to C$ es !!{injective}.
+\end{prob}
+
+\begin{prob}
+Demuestre que, si $f \colon A \to B$ y $g \colon B \to C$ son ambas
+!!{surjective}s, entonces $\comp{f}{g}\colon A \to C$ es
+!!{surjective}.
+\end{prob}
+
+\begin{prob}
+Suponga que $f \colon A \to B$ y $g \colon B \to C$. Demuestre que el
+grafo de $\comp{f}{g}$ es $R_f \mid R_g$.
+\end{prob}
+
+\end{document}

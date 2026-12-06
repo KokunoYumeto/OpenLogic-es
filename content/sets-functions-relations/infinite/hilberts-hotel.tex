@@ -1,0 +1,67 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: hilberts-hotel
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{infinite}{hilbert}
+\olsection{El hotel de Hilbert}
+
+El conjunto de los números naturales es evidentemente infinito. Por tanto,
+si no queremos \emph{dar por disponibles} los números naturales, nuestro
+primer paso debe consistir en caracterizar un conjunto infinito en términos
+que no requieran mencionar los propios números naturales. He aquí un enfoque
+elegante, presentado por Hilbert en una conferencia de 1924. Nos pide que
+imaginemos
+\begin{quote}
+[\ldots] un hotel con un número finito de habitaciones. Cada una de ellas
+debe estar ocupada exactamente por un huésped. Si los huéspedes cambian ahora
+de habitación de algún modo, [pero] de manera que cada habitación siga
+albergando como máximo a una persona, ninguna habitación quedará libre, y el
+propietario del hotel no podrá crear así una plaza nueva para un huésped que
+acaba de llegar [\ldots \textparagraph \ldots]
+
+Estipulemos ahora que el hotel tiene infinitas habitaciones numeradas $1$,
+$2$, $3$, $4$, $5$, \dots, cada una ocupada exactamente por un huésped. En
+cuanto llega un nuevo huésped, el propietario solo tiene que trasladar a cada
+huésped anterior a la habitación cuyo número es una unidad mayor, y la
+habitación~$1$ quedará libre para el huésped recién llegado.
+	\begin{center}
+		\begin{tikzpicture}[scale = .75]
+		\foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9}
+		{
+			\node (\x a) at (\x, 1) {\small{\x}};
+			\node (\x b) at (\x, 2) {\small{\x}};
+		}
+		\node (dotsa) at (10, 1) {\small{\ldots}};
+		\node (dotsb) at (10, 2) {\small{\ldots}};
+		\draw[->] (1b)--(2a);
+		\draw[->] (2b)--(3a);
+		\draw[->] (3b)--(4a);
+		\draw[->] (4b)--(5a);
+		\draw[->] (5b)--(6a);
+		\draw[->] (6b)--(7a);
+		\draw[->] (7b)--(8a);
+		\draw[->] (8b)--(9a);
+		\draw[->] (9b)--(dotsa);
+		\draw (1,1) circle (.4);
+		\end{tikzpicture}
+	\end{center}
+	(publicado en \citealt[730]{EwaldSieg2013}; traducción nuestra)
+\end{quote}
+El punto crucial es que el hotel de Hilbert tiene infinitas habitaciones, y
+podemos tomar su explicación como definición de lo que significa afirmarlo.
+En efecto, este fue el enfoque de Dedekind (presentado aquí, por supuesto,
+con un enorme anacronismo; la definición de Dedekind procede de
+\citeyear{Dedekind1888}):
+
+\begin{defn}\ollabel{defn:DedekindInfinite}
+Un conjunto $A$ es \emph{Dedekind-infinito} si y solo si existe
+!!a{injection} de~$A$ en un subconjunto propio de~$A$. Es decir, existen
+algún $o \in A$ y !!a{injection} $f \colon A \to A$ tales que $o \notin
+\ran{f}$.
+\end{defn}
+
+\end{document}

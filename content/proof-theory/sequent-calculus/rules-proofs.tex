@@ -1,0 +1,189 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{rp}
+
+\olsection{Reglas y \usetoken{P}{proof}}
+
+Se comienza ofreciendo algunas definiciones y fijando terminología.
+
+Considérense, por ejemplo, las dos reglas de \Log{G3c} que permiten demostrar
+secuentes que contienen $!A \land !B$ a partir de secuentes que contienen $!A$
+y~$!B$:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\DisplayProof
+\]
+Los secuentes situados sobre la línea se denominan \emph{premisas}, y el
+secuente situado bajo ella, \emph{conclusión}. Las !!{formula}s de $\Gamma$ y
+$\Delta$ en cada regla se denominan \emph{contexto} o \emph{!!{formula}s
+laterales}. La !!{formula} de la conclusión que no forma parte del contexto se
+denomina !!{formula} \emph{principal}, y las !!{formula}s de las premisas que
+no están en el contexto se denominan !!{formula}s \emph{activas} (o
+\emph{auxiliares}).
+
+Las reglas de los cuantificadores son algo más complicadas. Por ejemplo, las
+reglas de \Log{G1c} para $\lforall$ son:
+\[\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\]
+En la regla \LeftR{\lforall}, la !!{formula} activa es~$!A(t)$, donde $t$~es un
+término cerrado, es decir, un término sin variables. Tal inferencia es
+correcta---esto es, corresponde a la regla esquemática \LeftR{\lforall}---si
+existen alguna !!{formula}~$!A$, alguna variable~$x$ y algún término
+cerrado~$t$ tales que la !!{formula} principal de la conclusión sea
+$\lforall[x][!A]$ y la !!{formula} activa de la premisa sea~$\Subst{!A}{t}{x}$.
+La regla \RightR{\lforall} funciona del mismo modo, salvo que, en lugar de un
+término~$t$ cualquiera, la !!{formula} activa de la premisa debe
+ser~$\Subst{!A}{a}{x}$, donde $a$ es !!a{constant}. Esta constante se denomina
+\emph{variable propia} de la inferencia \RightR{\lforall}. La inferencia solo
+es correcta si el secuente inferior no contiene~$a$, es decir, si $a$ no aparece
+en $\Gamma$, $\Delta$ ni~$!A$. Esto se denomina \emph{condición de variable propia}.
+
+Los sistemas de secuentes como \Log{G1c} y \Log{G3c} constan de una colección
+de reglas especificadas esquemáticamente de este modo, junto con ciertos
+secuentes (también especificados esquemáticamente) que cuentan como axiomas.
+Las !!^{proof}s de tal sistema son árboles finitos de secuentes generados
+inductivamente a partir de axiomas mediante las reglas de inferencia. Cada hoja
+es un axioma, y todo otro secuente se sigue de los secuentes inmediatamente
+superiores por una de las reglas de inferencia del sistema.
+
+\begin{defn}\ollabel{defn:proof}
+Las \emph{!!^{proof}s} de un sistema de secuentes son árboles finitos de
+secuentes definidos inductivamente como sigue:
+\begin{enumerate}
+  \item\ollabel{defn:prf:axiom} Todo axioma es !!a{proof}.
+  \item\ollabel{defn:prf:one-prem} Si $\pi_1$ es !!a{proof} que termina en un
+  secuente~$S_1$, y $S$ es un secuente que se sigue de~$S_1$ por una regla de
+  una premisa~$R$, entonces
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$S$}
+  \DisplayProof
+  \]
+  es !!a{proof}.
+  \item\ollabel{defn:prf:two-prem} Si $\pi_1$ y $\pi_2$ son !!{proof}s que terminan en los secuentes~$S_1$ y~$S_2$, y $S$ es un
+  secuente que se sigue de~$S_1$ y~$S_2$ por una regla de dos premisas~$R$, entonces
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \DeduceC{$S_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$S$}
+  \DisplayProof
+  \]
+  es !!a{proof}.
+\end{enumerate}
+\end{defn}
+
+\Olref{defn:proof} define las !!{proof}s como árboles de secuentes. Se conciben
+estos árboles como si crecieran ``hacia arriba''. Los nodos superiores (hojas)
+del árbol son axiomas y se denominan \emph{secuentes iniciales}. El secuente
+inferior se denomina \emph{secuente final}. Si $\pi$ es !!a{proof} con secuente
+final~$S$, también se escribe $\pi \Proves S$. Si existe !!a{proof} de un
+secuente~$S$, se escribe $\Proves S$ y puede indicarse, a la izquierda del
+símbolo~$\Proves$, el sistema en el que existe la demostración; por ejemplo,
+$\Log{G1c} \Proves !A, !B \Sequent !A \land !B$. Todo secuente de !!a{proof},
+salvo los secuentes iniciales, es la \emph{conclusión} de una inferencia por
+alguna regla~$R$. El secuente o los dos secuentes situados inmediatamente sobre
+un secuente de !!a{proof} (es decir, los padres del nodo) se denominan
+\emph{premisas} de la inferencia.
+
+Las !!{proof}s utilizadas en la construcción inductiva de !!a{proof} se
+denominan sus \emph{subdemostraciones}. Las subdemostraciones que terminan en las
+premisas de una inferencia se denominan \emph{subdemostraciones inmediatas} de la
+inferencia.
+
+A menudo es necesario medir la complejidad de las !!{proof}s mediante un número
+natural. Podría contarse simplemente el número de secuentes de !!a{proof}, pero
+una medida más útil suele ser la !!{height} de !!a{proof}: es el número máximo
+de secuentes entre el secuente final y un secuente inicial. También puede darse
+una definición inductiva.
+
+\begin{defn}
+La \emph{!!{height}}~$\pheight{\pi}$ de !!a{proof}~$\pi$ se define
+inductivamente como sigue.
+\begin{enumerate}
+  \item Si $\pi$ consta de un solo axioma, $\pheight{\pi} = 0$.
+  \item Si $\pi$ termina en una inferencia con una premisa y subdemostración
+  inmediata~$\pi_1$, entonces $\pheight{\pi} = \pheight{\pi_1} + 1$.
+  \item Si $\pi$ termina en una inferencia con dos premisas y subdemostraciones
+  inmediatas~$\pi_1$ y~$\pi_2$, entonces $\pheight{\pi} =
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$.
+\end{enumerate}
+Si un secuente~$S$ tiene !!a{proof} de altura $\le n$, se escribe $\Proves[n] S$.
+\end{defn}
+
+\begin{ex}
+En \Log{G3c}, todo secuente de la forma $!C, \Gamma \Sequent \Delta, !C$ es un
+axioma, donde $!C$ debe ser atómica. Supóngase que $!D$ y $!E$ son oraciones
+atómicas. Entonces $!D, !E \Sequent !D$ y $!D, !E \Sequent !E$ son instancias
+del axioma $!C, \Gamma \Sequent \Delta, !C$. Por ejemplo, si se toma $!C
+\ident !E$, $\Gamma = \{!D\}$ y $\Delta = \emptyset$ en $!C, \Gamma \Sequent
+\Delta, !C$, se obtiene exactamente el secuente $!D, !E \Sequent !E$.
+(Recuérdese que se trabaja con multi\emph{conjuntos}, por lo que $!D, !E
+\Sequent !E$ y $!E, !D \Sequent !E$ son el mismo secuente.)
+
+Como $!D, !E \Sequent !D$ es una instancia de un axioma de~\Log{G3c}, cuenta
+(por sí solo) como !!a{proof} en~\Log{G3c}, y lo mismo ocurre con $!D, !E
+\Sequent !E$ por \olref{defn:proof}\olref{defn:prf:axiom}. Denomínense
+$\pi_1$ y~$\pi_2$. Por \olref{defn:prf:two-prem}, pueden tomarse estas dos
+!!{proof}s y generar una nueva ($\pi_3$) utilizando la regla de dos
+premisas~$\RightR{\land}$:
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\DisplayProof
+\]
+A partir de $\pi_3$ se obtiene a su vez la !!{proof}~$\pi_4$
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\insertBetweenHyps{\hspace{5ex}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\LeftSubproofLabel{$\pi_3$}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!D \land !E  \fCenter !D \land !E$
+\RightSubproofLabel{$\pi_4$}
+\DisplayProof
+\]
+utilizando la regla de una premisa~$\LeftR{\land}$ (mediante
+\olref{defn:proof}\olref{defn:prf:one-prem}). La subdemostración inmediata de la
+última inferencia de~$\pi_4$ es~$\pi_3$. Las subdemostraciones inmediatas de la
+inferencia $\RightR{\land}$ son $\pi_1$ y~$\pi_2$. Las subdemostraciones de
+$\pi_4$ son $\pi_1$, $\pi_2$, $\pi_3$ y la propia $\pi_4$. Se tiene
+$\pheight{\pi_1} = \pheight{\pi_2} = 0$, $\pheight{\pi_3} = 1$ y
+$\pheight{\pi_4} = 2$. Se ha mostrado que $\Log{G3c} \Proves[4] !D \land !E
+\fCenter !D \land !E$ para cualesquiera $!D$ y~$!E$ atómicas.
+\end{ex}
+
+\end{document}

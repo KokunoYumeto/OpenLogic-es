@@ -1,0 +1,83 @@
+% Section: truth-in-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{tru}
+
+\olsection{Verdad en un modelo}
+
+A veces nos interesa saber qué !!{formula}s son verdaderas en todos los
+mundos de un modelo dado. Introduzcamos una notación para ello.
+
+\begin{defn}
+  !!^a{formula}~$!A$ es \emph{verdadera en un modelo}
+  $M = \tuple{W, R, V}$, lo que se escribe $\mSat{M}{!A}$, si y solo si
+  $\mSat{M}{!A}[w]$ para todo $w \in W$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:truthfacts}
+  \begin{enumerate}
+  \item Si $\mSat{M}{!A}$, entonces $\mSat/{M}{\lnot !A}$, pero
+    \emph{no} a la inversa.
+  \item Si $\mSat{M}{!A \lif !B}$, entonces $\mSat{M}{!A}$ solo si
+    $\mSat{M}{!B}$, pero \emph{no} a la inversa.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Si $\mSat{M}{!A}$, entonces $!A$ es verdadera en todos los mundos
+    de $W$; y, como $W \neq \emptyset$, no puede darse
+    $\mSat{M}{\lnot!A}$, pues de lo contrario $!A$ tendría que ser a la vez
+    verdadera y falsa en algún mundo.
+
+    Por otra parte, si $\mSat/{M}{\lnot !A}$, entonces $!A$ es verdadera en
+    algún mundo $w \in W$. De ello no se sigue que $\mSat{M}{!A}[w]$ para
+    \emph{todo}~$w \in W$. Por ejemplo, en el modelo de
+    \olref[rel]{fig:simple}, $\mSat/{M}{\lnot p}$ y también $\mSat/{M}{p}$.
+  \item Supongamos que $\mSat{M}{!A \lif !B}$ y $\mSat{M}{!A}$; para
+    mostrar $\mSat{M}{!B}$, sea $w \in W$ un mundo arbitrario. Entonces
+    $\mSat{M}{!A \lif !B}[w]$ y $\mSat{M}{!A}[w]$, por lo que
+    $\mSat{M}{!B}[w]$; y, como $w$ era arbitrario, $\mSat{M}{!B}$.
+
+    Para mostrar que el recíproco falla, debemos encontrar un modelo
+    $\mModel{M}$ tal que $\mSat{M}{!A}$ solo si $\mSat{M}{!B}$, pero
+    $\mSat/{M}{!A \lif !B}$. Consideremos de nuevo el modelo de
+    \olref[rel]{fig:simple}: $\mSat/{M}{p}$ y, por tanto (vacuamente),
+    $\mSat{M}{p}$ solo si $\mSat{M}{q}$. Sin embargo, $\mSat/{M}{p \lif
+      q}$, pues $p$ es verdadera pero $q$ es falsa en~$w_1$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Considere el siguiente modelo $\mModel{M}$ para el lenguaje cuyas únicas
+  !!{propositional variable}s son $p_1$, $p_2$, $p_3$:
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]left:\mTrue{p_1}\\\mFalse{p_2}\\\mFalse{p_3}}]
+            {$w_1$} ; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mFalse{p_3}},
+        below right=of w1]  {$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mTrue{p_3}},
+        above right=of w2] {$w_3$};
+      \draw[reflexive above] (w3) to (w3); 
+      \draw[->] (w1) to (w2);
+      \draw[->] (w2) to (w3);
+      \draw[->] (w1) to (w3); 
+    \end{tikzpicture}
+  \end{center}
+  ¿Son verdaderos en el modelo $\mModel{M}$ las siguientes !!{formula}s y los siguientes
+  esquemas; es decir, son verdaderos en todo mundo de $\mModel{M}$? Explique.
+  \begin{enumerate}
+  \item $p\lif \Diamond p$ (para $p$ atómica);
+  \item $!A\lif \Diamond !A$ (para $!A$ arbitraria);
+  \item $\Box p \lif p$ (para $p$ atómica);
+  \item $\lnot p \lif \Diamond \Box p$ (para $p$ atómica);
+  \item $\Diamond \Box !A$ (para $!A$ arbitraria);
+  \item $\Box \Diamond p$ (para $p$ atómica).
+  \end{enumerate}
+\end{prob}
+
+\end{document}

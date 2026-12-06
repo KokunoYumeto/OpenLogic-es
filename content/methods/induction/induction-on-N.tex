@@ -1,0 +1,132 @@
+% Part: methods
+% Chapter: induction
+% Section: induction-on-N
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{ind}{inN}
+
+\olsection{Inducción sobre~$\Nat$}
+
+En su forma más sencilla, la inducción es una técnica utilizada para demostrar
+resultados sobre todos los números naturales. Se sirve del hecho de que,
+partiendo de $0$ y sumando~$1$ repetidamente, se alcanza finalmente todo número
+natural. Así, para demostrar que algo es verdadero para cada número, puede
+(1)~establecerse que lo es para $0$ y (2)~mostrarse que, siempre que sea
+verdadero para un número~$n$, también lo es para el siguiente número~$n+1$. Si
+se abrevia ``el número~$n$ tiene la propiedad $P$'' mediante $P(n)$ (y ``el
+número~$k$ tiene la propiedad $P$'' mediante $P(k)$, etc.), una demostración
+por inducción de $P(n)$ para todo $n \in \Nat$ consta de:
+\begin{enumerate}
+\item una demostración de $P(0)$, y
+\item una demostración de que, para todo~$k$, si $P(k)$, entonces $P(k+1)$.
+\end{enumerate}
+Para que esto quede del todo claro, supóngase que se tienen tanto (1) como~(2).
+Entonces (1) dice que $P(0)$ es verdadera. Si también se tiene~(2), se sabe en
+particular que, si $P(0)$, entonces $P(0+1)$, es decir, $P(1)$. Esto se sigue
+del enunciado general ``para todo~$k$, si $P(k)$, entonces $P(k+1)$'' al
+poner~$0$ en lugar de~$k$. Por modus ponens se tiene, pues, que~$P(1)$. De nuevo por
+(2), tomando ahora $1$ por~$k$, se obtiene: si $P(1)$, entonces~$P(2)$. Como
+acaba de establecerse~$P(1)$, por modus ponens se tiene~$P(2)$. Y así
+sucesivamente. Para todo número~$n$, después de hacer esto $n$~veces se llega
+finalmente a~$P(n)$. Por tanto, (1) y~(2) establecen conjuntamente~$P(n)$ para
+todo $n \in \Nat$.
+
+Considérese un ejemplo. Supóngase que se desea averiguar cuántas sumas distintas
+pueden obtenerse al lanzar $n$ dados. Aunque pueda parecer absurdo, comiéncese
+con $0$ dados. Si no hay dados, solo existe una suma posible que pueda
+``obtenerse'': ningún punto, cuya suma es~$0$. Por tanto, el número de
+resultados distintos posibles es~$1$. Con un solo dado, es decir, $n=1$, hay
+seis valores posibles, de $1$ a~$6$. Con dos dados puede obtenerse cualquier
+suma de $2$ a $12$, esto es, $11$ posibilidades. Con tres dados puede obtenerse
+cualquier número de $3$ a $18$, es decir, $16$ posibilidades distintas. $1$,
+$6$, $11$, $16$: parece haber un patrón; ¿quizá la respuesta sea $5n+1$? Por
+supuesto, $5n+1$ es el máximo posible, porque solo hay $5n+1$ números entre
+$n$, el menor valor que puede obtenerse con $n$ dados (todos $1$), y $6n$, el
+mayor que puede obtenerse (todos $6$).
+
+\begin{thm}
+  Con $n$ dados pueden obtenerse los $5n+1$ valores posibles entre $n$ y $6n$.
+\end{thm}
+
+\begin{proof}
+Sea $P(n)$ la afirmación: ``Es posible obtener cualquier número entre $n$
+y~$6n$ utilizando $n$~dados''. El caso $n=0$ ya se verificó al considerar la suma vacía. Para los
+casos $n\geq1$, utilizamos la inducción y demostramos:
+\begin{enumerate}
+\item La \emph{base de inducción} $P(1)$, es decir, con un solo dado puede
+  obtenerse cualquier número entre $1$ y $6$.
+\item El \emph{paso inductivo}: para todo $k$, si $P(k)$, entonces~$P(k+1)$.
+\end{enumerate}
+
+(1) Se demuestra examinando un dado de $6$ caras. Tiene las 6 caras y cada
+número entre $1$ y~$6$ aparece en una de ellas. Por tanto, es posible obtener
+cualquier número entre $1$ y~$6$ utilizando un solo dado.
+
+Para demostrar (2), se supone el antecedente del condicional, es decir,
+$P(k)$. Este supuesto se denomina \emph{hipótesis de inducción}. Se utiliza
+para demostrar~$P(k+1)$. La parte difícil consiste en encontrar una manera de
+concebir los valores posibles de un lanzamiento de $k+1$ dados en términos de
+los valores posibles de lanzamientos de $k$~dados más los lanzamientos del dado
+$k+1$-ésimo adicional; sin embargo, esto es lo que debe hacerse para utilizar
+la hipótesis de inducción.
+
+La hipótesis de inducción dice que pueden obtenerse todos los números entre
+$k$ y~$6k$ utilizando $k$~dados. Si se obtiene un~$1$ con el dado
+$(k+1)$-ésimo, esto suma $1$ al total. Por tanto, puede obtenerse cualquier valor entre
+$k+1$ y $6k+1$ lanzando $k$~dados y obteniendo después un~$1$ con el dado
+$(k+1)$-ésimo. ¿Qué queda? Los valores de $6k+2$ a $6k+6$. Se obtienen
+sacando un $6$ con cada uno de los $k$ dados y después un número entre $2$ y $6$ con el dado
+$(k+1)$-ésimo. En conjunto, esto significa que con $k+1$ dados puede obtenerse
+cualquiera de los números entre $k+1$ y $6(k+1)$, es decir, se ha
+demostrado~$P(k+1)$ utilizando el supuesto~$P(k)$, la hipótesis de inducción.
+\end{proof}
+
+La inducción se utiliza muy a menudo cuando se desea demostrar algo sobre una
+secuencia de objetos (números, conjuntos, etc.) definida a su vez
+``inductivamente'', es decir, definiendo el objeto $(n+1)$-ésimo en términos
+del $n$-ésimo. Por ejemplo, puede definirse la suma~$s_n$ de los números
+naturales hasta~$n$ mediante
+\begin{align*}
+  s_0 & = 0\\
+  s_{n+1} & = s_n + (n+1)
+\end{align*}
+Esta definición da:
+\begin{align*}
+  s_0 & = 0,\\
+  s_1 & = s_0 + 1 && = 1,\\
+  s_2 & = s_1 + 2 && = 1 + 2 = 3\\
+  s_3 & = s_2 + 3 && = 1 + 2 + 3 = 6, \text{ etc.}
+\end{align*}
+Ahora puede demostrarse por inducción que $s_n = n(n+1)/2$.
+
+\begin{prop}
+  $s_n = n(n+1)/2$.
+\end{prop}
+
+\begin{proof}
+  Hay que demostrar (1) que $s_0 = 0\cdot(0 + 1)/2$ y (2) que, si $s_k =
+  k(k+1)/2$, entonces $s_{k+1} = (k+1)(k+2)/2$. (1) es obvio. Para demostrar
+  (2), se supone la hipótesis de inducción: $s_k = k(k+1)/2$. Utilizándola,
+  hay que mostrar que $s_{k+1} = (k+1)(k+2)/2$.
+
+  ¿Qué es $s_{k+1}$? Por la definición, $s_{k+1} = s_k + (k+1)$. Por la
+  hipótesis de inducción, $s_k = k(k+1)/2$. Esto puede sustituirse en la
+  ecuación anterior, tras lo cual solo hace falta algo de aritmética de
+  fracciones:
+  \begin{align*}
+    s_{k+1} & = \frac{k(k+1)}{2} + (k+1) = {}\\
+    & = \frac{k(k+1)}{2} + \frac{2(k+1)}{2} = {}\\
+    & = \frac{k(k+1) + 2(k+1)}{2} = {}\\
+    & = \frac{(k+2)(k+1)}{2}.
+  \end{align*}
+\end{proof}
+
+La lección importante es que, si se demuestra algo sobre una secuencia $a_n$
+definida inductivamente, la inducción es el camino obvio. E incluso si no lo es
+(como en el caso de los resultados posibles al lanzar dados), puede utilizarse
+si de algún modo se relaciona el caso de~$k+1$ con el caso de~$k$.
+
+\end{document}

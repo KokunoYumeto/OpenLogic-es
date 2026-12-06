@@ -1,0 +1,104 @@
+% Complete 722-source-unit Spanish reader.  Translation files are unchanged;
+% this driver extends the configured 642-unit reader with its retained modules.
+
+\documentclass[10pt,openany]{memoir}
+\PassOptionsToPackage{spanish}{babel}
+
+\newcommand*{\olpath}{../..}
+\newcommand*{\ollangid}{es}
+\newcommand*{\ollanguage}{spanish}
+
+\usepackage{mathpazo}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\linespread{1.05}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{gitinfo2}
+\renewcommand{\gitAbbrevHash}{2026-09-20-r2}
+\renewcommand{\gitAuthorDate}{2026-09-20}
+\renewcommand{\gitBranch}{es}
+
+\input{\olpath/sty/open-logic.sty}
+% Preserve the established complete-reader tag profile even though this
+% closure build has its own job name.
+\input{\olpath/open-logic-complete-config.sty}
+\usepackage{\olpath/sty/open-logic-es-publication}
+\usepackage{hyperxmp}
+\hypersetup{
+  keeppdfinfo=true,
+  pdftitle={The Open Logic Text --- edición completa en español (722 archivos fuente)},
+  pdfauthor={The Open Logic Project},
+  pdfsubject={Libro de texto abierto de lógica formal y metalógica; lector completo de los 722 archivos fuente traducidos.},
+  pdfkeywords={lógica formal; metalógica; lógica matemática; teoría de modelos; computabilidad; incompletitud; lógica modal; teoría de conjuntos; teoría de la demostración},
+  pdflang={es},
+  pdfmetalang={es},
+  pdfcopyright={Creative Commons Atribución 4.0 Internacional (CC BY 4.0)},
+  pdflicenseurl={https://creativecommons.org/licenses/by/4.0/}
+}
+\input{\olpath/sty/open-logic-defer.sty}
+\AtBeginDocument{\shorthandoff{<>}}
+
+% Reader-only repairs for documented upstream reference namespace mismatches.
+% They reuse existing label data and do not alter translated wording.
+\makeatletter
+\def\tagpair#1/#2{\iftoggle{#1}{\edef\taglist@result{\taglist@result\csvcomma
+      #2}\def\csvcomma{,}}{}}
+\newcommand*{\olReaderAliasLabel}[2]{%
+  \@ifundefined{r@#2}{%
+    \PackageWarning{open-logic-reader-722}{Target label `#2' unavailable for alias `#1'}%
+  }{%
+    \expandafter\let\csname r@#1\expandafter\endcsname\csname r@#2\endcsname
+    \@ifundefined{r@#2@cref}{}{%
+      \expandafter\let\csname r@#1@cref\expandafter\endcsname\csname r@#2@cref\endcsname}}}
+\makeatother
+
+\problemsperchapter
+\let\cleardoublepage\clearpage
+\pagestyle{esplain}
+\newcommand*{\olReaderClosureHeading}{Módulos traducidos retenidos (OLP-0643--OLP-0722)}
+
+\begin{document}
+\olReaderAliasLabel{fol:seq:prv:prop:provability-lor-left}{fol:seq:ppr:prop:provability-lor}
+\olReaderAliasLabel{fol:ntd:prv:prop:provability-lor-left}{fol:ntd:ppr:prop:provability-lor}
+\olReaderAliasLabel{fol:seq:prv:prop:provability-lor-right}{fol:seq:ppr:prop:provability-lor}
+\olReaderAliasLabel{fol:ntd:prv:prop:provability-lor-right}{fol:ntd:ppr:prop:provability-lor}
+\olReaderAliasLabel{pl:prp:sem:prop:semanticalfacts}{pl:syn:sem:prop:semanticalfacts}
+\olReaderAliasLabel{pl:prp:axd:prop:phi}{pl:axd:prv:prop:provability-exhaustive}
+\olReaderAliasLabel{pl:prp:axd:prop:prov-incons}{pl:axd:prv:prop:prov-incons}
+\frontmatter
+
+\begin{titlingpage}
+\begin{center}
+\HUGE\selectfont\bfseries\sffamily\MakeUppercase{Texto de lógica abierta}
+\vskip 3ex
+\normalfont\huge Edición completa en español
+\vskip 4ex
+\textbf{\href{https://openlogicproject.org/}{\OLPname}}
+\vskip 4ex
+\Large
+Versión local 2026-09-20-r2\\
+722 archivos fuente traducidos\\
+Fuente 9620cc73f9c8e0ad003c514a5d3748f29611c4c0\\
+DOI conceptual: 10.5281/zenodo.21997720
+\vskip 3ex
+\large
+Traducción al español hecha por IA\\
+Revisión V2: GPT-6 Astra (modo Pro de ChatGPT)\\
+No se afirma revisión humana
+\end{center}
+\vfill
+\ollicense
+\end{titlingpage}
+
+\pagestyle{esheadings}
+\include{content/open-logic-about}
+\tableofcontents*
+\mainmatter
+\olimport[content]{content}
+\input{../../../../reader-closure-722.inc.tex}
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+\end{document}

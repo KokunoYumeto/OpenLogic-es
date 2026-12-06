@@ -1,0 +1,62 @@
+% Parte: teoría de la demostración
+% Capítulo: normalización
+% Sección: introducción
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nor}{int}
+
+\olsection{Introducción}
+
+Si ha demostrado un condicional~$!A \lif !B$, quizá pueda usarlo en
+!!a{proof} de~$!B$ mediante~\Elim{\lif}. Naturalmente, esto también requeriría
+!!a{proof}~$\delta_1$ de~$!A$. Su !!{proof} de~$!A \lif !B$
+termina, con toda probabilidad, en~\Intro{\lif}, que convierte !!a{proof}
+~$\delta_2$ de~$!B$ a partir del supuesto abierto~$!A$ en una de
+~$!A \lif !B$. Si es así, su !!{proof} final tiene la forma
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+Aunque su estrategia es eficiente porque reutiliza algo que ya tenía
+(!!a{proof} de~$!A \lif !B$), su !!{proof} no lo es. Parece un rodeo
+introducir $!A \lif !B$ solo para eliminarlo de inmediato. Debería haber una
+manera más directa de !!{prove}~$!B$.
+
+De hecho, siempre la hay. Los «rodeos» como el anterior ---una regla de
+!!{introduction} seguida inmediatamente de una regla de !!{elimination}---
+siempre pueden eliminarse de las !!{proof}s de deducción~natural. Esto se denomina
+\emph{normalización}, y el resultado es una !!{proof} \emph{normal} (o
+!!a{proof} \emph{en forma normal}).
+
+La demostración de este resultado, al igual que la del teorema de eliminación
+del corte en el cálculo de secuentes, es algo compleja y exige considerar
+muchos casos. Es más difícil demostrarlo para la lógica clásica \Log{N1c} que
+para la intuicionista \Log{N1i}. Así como la eliminación del corte muestra
+que la regla \Cut{} no permite !!{prove} más en el cálculo de secuentes, la
+normalización muestra que los rodeos no permiten demostrar más cosas que si
+se evitan. Hay otras semejanzas: las !!{proof}s normales pueden ser mucho más
+largas que la !!{proof} más corta con rodeos del mismo resultado, del mismo
+modo que las !!{proof}s del cálculo de secuentes con cortes pueden ser mucho
+más cortas que la !!{proof} sin cortes más corta. La propiedad de las
+subfórmulas se sigue de la normalización para la deducción natural del mismo
+modo que se sigue de la eliminación del corte para el cálculo de secuentes.
+En el fragmento proposicional intuicionista, las fórmulas de una demostración
+normal pueden elegirse entre las subfórmulas de la conclusión y de los
+supuestos abiertos, con la posible excepción de~$\lfalse$. En primer orden
+se admiten además las instancias de las subfórmulas cuantificadas; para la
+versión clásica hay que formular la propiedad teniendo en cuenta las reglas
+de absurdo.
+
+\end{document}

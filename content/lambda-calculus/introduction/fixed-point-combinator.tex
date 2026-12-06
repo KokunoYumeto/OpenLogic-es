@@ -1,0 +1,42 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: fixed-point-combinator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{fix}
+\olsection{Combinadores de punto fijo}
+
+Supóngase que se tiene un término lambda $g$ y se desea otro término $k$ con
+la propiedad de que $k$ sea $\beta$-equivalente a $gk$. Defínanse los
+términos
+\[
+\fn{diag}(x) = xx
+\]
+y
+\[
+l(x) = g(\fn{diag}(x))
+\]
+utilizando nuestras convenciones de notación; en otras palabras, $l$ es el
+término $\lambd[x][g(xx)]$. Sea $k$ el término $ll$. Entonces tenemos
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+Si se toma
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+entonces $Yg$ y $g(Yg)$ se reducen a un término común; por tanto,
+$Yg \equiv_\beta g(Yg)$. Esto se conoce como el «combinador de Curry». Si,
+en cambio, se toma
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+entonces, de hecho, $Yg$ se reduce a $g(Yg)$, lo cual es una afirmación más
+fuerte. Esta última versión de $Y$ se conoce como el «combinador de Turing».
+
+\end{document}

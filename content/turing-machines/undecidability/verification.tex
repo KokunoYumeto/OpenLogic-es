@@ -1,0 +1,331 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: verification
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{und}{ver} 
+\olsection{Verificación de la representación}
+
+\begin{explain}
+Para verificar que nuestra representación funciona, debemos demostrar dos
+cosas. Primero, debemos mostrar que, si $M$ se detiene con la entrada~$w$,
+entonces $!T(M, w) \lif !E(M, w)$ es válida. Después, debemos mostrar el
+recíproco, es decir, que, si $!T(M, w) \lif !E(M, w)$ es válida, entonces $M$
+acaba efectivamente por detenerse cuando se ejecuta con la entrada~$w$.
+
+Las estrategias para demostrar estos resultados son muy diferentes. Para el
+primero, debemos mostrar que !!a{sentence} de lógica de primer orden (a saber,
+$!T(M, w) \lif !E(M, w)$) es válida. La manera más sencilla de hacerlo es dar
+!!a{derivation}. Sin embargo, nuestra demostración debe funcionar para todos
+los $M$ y $w$, por lo que en realidad no hay una sola !!{sentence} para la que
+debamos dar !!a{derivation}, sino infinitas. Así pues, lo mejor que podemos
+hacer es demostrar por inducción que, cualesquiera que sean $M$ y~$w$, y sea
+cual sea el número de pasos que tarde $M$ en detenerse con la entrada~$w$,
+habrá !!a{derivation} de $!T(M, w) \lif !E(M, w)$.
+
+Naturalmente, nuestra inducción procederá sobre el número de pasos que da $M$
+antes de alcanzar una configuración de parada. En nuestra demostración
+inductiva estableceremos que, para cada paso~$n$ de la ejecución de $M$ con la
+entrada~$w$, $!T(M, w) \Entails !C(M, w, n)$, donde $!C(M, w, n)$ describe
+correctamente la configuración de $M$ ejecutada con~$w$ después de~$n$ pasos.
+Ahora bien, si $M$ se detiene con la entrada~$w$ después de, digamos, $n$ pasos,
+$!C(M, w, n)$ describirá una configuración de parada. También mostraremos que
+$!C(M, w, n) \Entails !E(M, w)$ siempre que $!C(M, w, n)$ describa una
+configuración de parada. Por tanto, si $M$ se detiene con la entrada~$w$,
+entonces, para algún~$n$, $M$ estará en una configuración de parada después de
+$n$~pasos. En consecuencia, $!T(M, w) \Entails !C(M, w, n)$, donde $!C(M, w,
+n)$ describe una configuración de parada, y, puesto que en ese caso $!C(M, w,
+n) \Entails !E(M, w)$, obtenemos que $!T(M, w) \Entails !E(M, w)$, es decir,
+que $\Entails !T(M, w) \lif !E(M, w)$.
+
+La estrategia para el recíproco es muy diferente. Aquí suponemos que
+$\Entails !T(M, w) \lif !E(M, w)$ y debemos demostrar que $M$ se detiene con
+la entrada~$w$. De la hipótesis obtenemos que $!T(M, w) \Entails !E(M, w)$,
+es decir, que $!E(M, w)$ es verdadera en toda !!{structure} en la que $!T(M,
+w)$ es verdadera. Por ello describiremos !!a{structure}~$\Struct{M}$ en la que
+$!T(M, w)$ es verdadera: su dominio será $\Nat$, y la interpretación de todos
+los $\Obj Q_q$ y $\Obj S_\sigma$ vendrá dada por las configuraciones de~$M$
+durante una ejecución con la entrada~$w$. Así, por ejemplo,
+$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ si y solo si $M$, al ejecutarse con la
+entrada~$w$ durante $n$ pasos, está en el estado~$q$ y examina la casilla~$m$.
+Ahora, como $!T(M, w) \Entails !E(M, w)$ por hipótesis y
+$\Sat{M}{!T(M, w)}$ por construcción, $\Sat{M}{!E(M, w)}$. Pero
+$\Sat{M}{!E(M, w)}$ si y solo si existe algún $n \in \Domain{M} = \Nat$ tal
+que $M$, ejecutada con la entrada~$w$, se encuentra en una configuración de
+parada después de~$n$ pasos.
+\end{explain}
+
+\begin{defn} 
+Sea $!C(M, w, n)$ la !!{sentence}
+\[ 
+\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
+\] 
+donde $q$ es el estado de $M$ en el instante~$n$, $M$ examina la casilla~$m$
+en el instante~$n$, la casilla~$i$ contiene el símbolo~$\sigma_i$ en el
+instante~$n$ para $0 \le i \le k$, y $k$ es el máximo entre la longitud
+de la entrada~$w$, el número~$1$ y el mayor índice de una casilla visitada
+por el cabezal hasta ese instante. Se incluyen así todas las posiciones
+de la entrada, aunque esta termine en casillas vacías.
+\end{defn}
+
+\begin{lem}\ollabel{lem:halt-config-implies-halt}
+Si $M$, ejecutada con la entrada~$w$, está en una configuración de parada
+después de $n$ pasos, entonces $!C(M, w, n) \Entails !E(M, w)$.
+\end{lem}
+
+\begin{proof}
+Supongamos que $M$ se detiene con la entrada~$w$ después de $n$ pasos.
+Existen algún estado~$q$, alguna casilla~$m$ y algún símbolo~$\sigma$ tales que:
+\begin{enumerate} 
+\item Después de $n$ pasos, $M$ está en el estado~$q$ y examina la casilla~$m$,
+  en la que aparece~$\sigma$.
+\item La función de transición $\delta(q, \sigma)$ no está definida.
+\end{enumerate}
+$!C(M, w, n)$ es la descripción de esta configuración e incluirá las cláusulas
+$\Obj Q_{q}(\num{m}, \num{n})$ y $\Obj S_{\sigma}(\num{m}, \num{n})$. Juntas,
+estas cláusulas implican $!E(M, w)$:
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+puesto que $\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
+\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$, ya que
+$\tuple{q,\sigma} \in X$. 
+\end{proof}
+
+\begin{explain}
+Así pues, si $M$ se detiene con la entrada $w$, existe algún~$n$ tal que
+$!C(M, w, n) \Entails !E(M,w)$. Mostraremos ahora que, para cualquier
+instante~$n$ de la ejecución, incluido el de la parada si la hay,
+$!T(M, w) \Entails !C(M, w, n)$.
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:config}
+Para cada $n$, si $M$ no se ha detenido antes del $n$-ésimo paso, $!T(M, w)
+\Entails !C(M, w, n)$.
+\end{lem}
+
+\begin{proof}
+Base de la inducción: si $n = 0$ y la entrada no es vacía, los miembros
+de la conjunción $!C(M, w, 0)$ son miembros de la conjunción $!T(M, w)$.
+Si la entrada es vacía, se toma $k=1$. El axioma de la cinta inicialmente
+vacía, junto con $\num{0}<\num{1}$, da el símbolo vacío de la casilla~$1$;
+la transitividad de~$<$ da también la condición de vacío a la derecha de
+esa casilla. En ambos casos, $!T(M,w)$ implica $!C(M,w,0)$.
+
+Hipótesis de inducción: si $M$ no se ha detenido antes del $n$-ésimo paso,
+entonces $!T(M,w) \Entails !C(M, w, n)$. Debemos mostrar que (a menos que
+$!C(M, w, n)$ describa una configuración de parada), $!T(M, w) \Entails
+!C(M, w, n+1)$.
+
+Supongamos que, después de $n$ pasos, $M$, iniciada con $w$, está
+en el estado~$q$ y examina la casilla~$m$. Puesto que $M$ no se detiene después
+de~$n$ pasos, en el programa de~$M$ debe haber una instrucción de una de las
+tres formas siguientes:
+
+\begin{enumerate} 
+\item \ollabel{right} $\delta(q, \sigma) = \tuple{q', \sigma', \TMright}$
+
+\item \ollabel{left} $\delta(q, \sigma) = \tuple{q', \sigma', \TMleft}$
+
+\item \ollabel{stay} $\delta(q, \sigma) = \tuple{q', \sigma', \TMstay}$
+\end{enumerate}
+
+Consideraremos sucesivamente cada uno de estos tres casos. 
+
+\begin{enumerate} 
+\item Supongamos que hay una instrucción de la forma~\olref{right}.
+  Por \olref[rep]{defn:tm-descr}\olref[rep]{rep-right}, esto significa que
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x,
+  y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x',
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))  
+\intertext{es un miembro de la conjunción $!T(M,w)$. Este implica la
+  !!{sentence} siguiente (instanciación universal, $\num{m}$ en lugar de~$x$ y
+  $\num{n}$ en lugar de~$y$):}
+& (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+\num{n})) \lif {}\\
+& \qquad (\Obj Q_{q'}(\num{m}', \num{n}') \land
+\Obj S_{\sigma'}(\num{m}, \num{n}') \land !A(\num{m}, \num{n})).
+\intertext{Por la hipótesis de inducción, $!T(M, w) \Entails !C(M, w, n)$,
+  es decir,}
+& \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
+& \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
+\intertext{Como, después de $n$ pasos, la casilla~$m$ de la cinta contiene
+  $\sigma$, el miembro correspondiente es~$\Obj S_\sigma(\num{m}, \num{n})$,
+  de modo que esto implica:}
+& \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+   \num{n})
+\intertext{Obtenemos ahora}
+& \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+& \qquad\bigwedge_{\substack{0\le i\le k\\i\ne m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
+& \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+de la manera siguiente: la primera línea procede directamente del consecuente
+del condicional anterior, por modus ponens. Cada miembro de la conjunción de la
+línea intermedia ---que excluye $S_{\sigma_m}(\num{m},\num{n}')$--- procede del
+miembro correspondiente de~$!C(M, w, n)$ junto con $!A(\num{m}, \num{n})$.
+
+Si $m < k$, $!T(M,w) \Proves \num{m} < \num {k}$
+(\olref[rep]{prop:mlessk}) y, por la transitividad de~$<$, tenemos
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$. Si $m = k$, entonces
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ únicamente por la lógica. La
+última línea procede entonces del miembro correspondiente de $!C(M, w, n)$,
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$, y $!A(\num{m}, \num{n})$. Si
+$m<k$, esto ya es $!C(M, w, n+1)$.
+
+Supongamos ahora que $m=k$. En tal caso, después de $n+1$ pasos, el cabezal de
+la cinta ha visitado también la casilla~$k+1$, que ahora es la casilla visitada
+situada más a la derecha. Por tanto, $!C(M, w, n+1)$ tiene un miembro nuevo,
+$\Obj S_\TMblank(\num{k}',\num{n}')$, y su último miembro es
+$\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$. Debemos
+verificar que estas dos !!{sentence}s también están implicadas.
+
+Ya tenemos $\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x,
+  \num{n}'))]$. En particular, esto nos da $\num{k} < \num{k}' \lif
+\Obj S_\TMblank(\num{k}', \num{n}')$. Del axioma $\lforall[x][x <
+  x']$ obtenemos $\num{k} < \num{k}'$. Por modus ponens, se sigue $\Obj
+S_\TMblank(\num{k}',\num{n}')$.
+
+Además, como $!T(M,w) \Proves \num{k} < \num{k}'$, el axioma de
+transitividad de~$<$ nos da $\lforall[x][(\num{k}' < x \lif \Obj
+  S_\TMblank(x, \num{n}'))]$. (Dejamos su verificación como ejercicio).
+
+\item Supongamos que hay una instrucción de la forma~\olref{left}.
+  Entonces, por \mbox{\olref[rep]{defn:tm-descr}}\olref[rep]{rep-left},
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
+    S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x, y') \land \Obj
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  \land !A(\num{0}, y)))
+\intertext{es un miembro de la conjunción $!T(M,w)$. Si $m>0$, sea $l = m - 1$
+  (es decir, $m = l+1$). El primer miembro de la conjunción de la !!{sentence}
+  anterior implica lo siguiente:}
+& (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
+\lif {} \\
+& \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
+\num{n}') \land !A(\num{l}', \num{n}))
+\intertext{De lo contrario, sea $l = m = 0$ y considérese la !!{sentence}
+  siguiente, implicada por el segundo miembro de la conjunción:}
+& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n}))) 
+\intertext{Junto con la hipótesis de inducción, cualquiera de las dos oraciones implica}
+&  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+&\qquad \bigwedge_{\substack{0\le i\le k\\i\ne m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {} \\
+& \qquad  \lforall[x][(\num{k} < x
+  \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+como antes. (Obsérvese que, en el primer caso, $\num{l}' \ident \num{l+1}
+\ident \num{m}$ y, en el segundo caso, $\num{l} \ident \num{0}$). Pero esto
+es precisamente $!C(M, w, n+1)$.
+
+\item El caso \olref{stay} se deja como ejercicio.
+\end{enumerate}
+Hemos mostrado que, para cualquier~$n$ antes del cual $M$ no se haya
+detenido, $!T(M, w) \Entails !C(M, w, n)$.
+\end{proof}
+
+\begin{prob}
+Complete el caso~\olref[tur][und][ver]{stay} de la demostración de
+\olref[tur][und][ver]{lem:config}.
+\end{prob}
+
+\begin{prob}
+Dé !!a{derivation} de $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ a partir de
+$\Obj S_{\sigma_i}(\num{i}, \num{n})$, $!A(\num{m}, \num{n})$ y
+$\num{i}<\num{m}\lor\num{m}<\num{i}$, suponiendo que $i\ne m$.
+La comparación correspondiente de los numerales se obtiene de $!T(M,w)$
+mediante \olref[rep]{prop:mlessk}.
+\end{prob}
+
+\begin{prob}
+Dé !!a{derivation} de $\lforall[x][(\num{k}' < x \lif \Obj
+  S_\TMblank(x, \num{n}'))]$ a partir de $\lforall[x][(\num{k} < x \lif \Obj
+  S_\TMblank(x, \num{n}'))]$, $\lforall[x][x < x']$ y
+$\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x <
+      z)]]]$.
+\end{prob}
+
+
+\begin{lem}
+\ollabel{lem:valid-if-halt}
+Si $M$ se detiene con la entrada~$w$, entonces $!T(M, w) \lif
+!E(M, w)$ es válida.
+\end{lem}
+
+\begin{proof}
+Por \olref{lem:config}, sabemos que, para cualquier instante~$n$ de la
+ejecución hasta la parada inclusive, la
+descripción~$!C(M, w, n)$ de la configuración de $M$ en el instante~$n$ está
+implicada por~$!T(M, w)$. Supongamos que $M$ se detiene después de $k$ pasos.
+En ese momento estará examinando la casilla~$m$, para algún~$m \in \Nat$.
+Entonces $!C(M, w, k)$ describe una configuración de parada de~$M$, es decir,
+contiene como miembros de la conjunción tanto $\Obj Q_q(\num{m}, \num{k})$
+como $\Obj S_\sigma(\num{m}, \num{k})$, con $\delta(q,\sigma)$ no definida.
+Así, por \olref{lem:halt-config-implies-halt}, $!C(M, w, k) \Entails !E(M,
+w)$. Pero, puesto que $!T(M, w) \Entails !C(M, w, k)$, tenemos $!T(M, w)
+\Entails !E(M, w)$ y, por tanto, $!T(M, w) \lif !E(M, w)$ es válida.
+\end{proof}
+
+
+\begin{explain} 
+Para completar la verificación de nuestra afirmación, también debemos
+establecer la dirección recíproca: si $!T(M, w) \lif !E(M, w)$ es válida,
+entonces $M$ se detiene efectivamente cuando se inicia con la entrada~$w$.
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:halt-if-valid}
+Si $\Entails !T(M, w) \lif !E(M, w)$, entonces $M$ se detiene con la entrada~$w$.
+\end{lem}
+
+\begin{proof}
+Considérese, para $\Lang L_M$, la !!{structure}~$\Struct M$ con dominio~$\Nat$,
+que interpreta $\Obj 0$ como~$0$, $\prime$~como la función sucesor y $<$~como
+la relación menor que, e interpreta los predicados $\Obj Q_q$ y~$\Obj S_\sigma$
+del modo siguiente. Si la máquina se ha detenido antes del instante~$n$,
+ningún par con segunda componente~$n$ se incluye en estas relaciones.
+\begin{align*}
+  \Assign{\Obj Q_q}{M} & =
+\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{iniciada con~$w$, después de~$n$ pasos,}\\ \text{$M$ está en el estado $q$
+  y examina la casilla~$m$}\end{array}} \\
+\Assign{\Obj S_\sigma}{M} & = \Setabs{\tuple{m, n}}{\begin{array}{ll}
+\text{iniciada con~$w$, después de $n$ pasos,}\\ \text{la casilla~$m$ de $M$ contiene el
+  símbolo~$\sigma$}\end{array}}
+\end{align*}
+En otras palabras, construimos la !!{structure}~$\Struct{M}$ de modo que
+describa lo que hace realmente $M$, iniciada con la entrada~$w$, paso a paso.
+Claramente, $\Sat{M}{!T(M, w)}$. Si $\Entails !T(M, w) \lif !E(M, w)$,
+entonces también $\Sat{M}{!E(M, w)}$, es decir,
+\[
+\Sat{M}{\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]}.
+\]
+Como $\Domain{M} = \Nat$, deben existir $m$, $n \in \Nat$ tales que
+$\Sat{M}{\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n})}$ para algún~$q$ y algún~$\sigma$ tales que $\delta(q, \sigma)$ no
+esté definida. Por la definición de~$\Struct M$, esto significa que $M$,
+iniciada con la entrada~$w$, después de~$n$ pasos está en el estado~$q$ y lee
+el símbolo~$\sigma$, y la función de transición no está definida, es decir,
+$M$~se ha detenido.
+\end{proof}
+
+\end{document}

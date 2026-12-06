@@ -1,0 +1,104 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: reflections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{arith}{ref}
+\olsection{Algunas reflexiones filosóficas}
+
+Hasta aquí los detalles técnicos. Pero ¿qué se consiguió con ellos?
+
+De manera casi indiscutible, nos proporcionaron algo de matemática pura
+{hermosa}. Además, hubo logros conceptuales profundos. Reconocer que la
+propiedad de completitud expresa la diferencia decisiva entre los reales y
+los racionales fue una intuición profunda. Asimismo, la construcción
+explícita de los reales como cortaduras de Dedekind proporciona una base
+firme al objeto de estudio del análisis. Sabemos que la noción de
+\emph{cuerpo ordenado completo} es coherente, pues las cortaduras forman
+precisamente un cuerpo de ese tipo.
+
+Con todo, conviene expresar algunas reservas acerca de estos logros.
+
+En primer lugar, no está claro que concebir los reales en términos de
+cortaduras sea \emph{más} riguroso que concebirlos mediante sus conocidas
+expansiones decimales (posiblemente infinitas). Esta última «construcción» de
+los reales guarda cierta semejanza con su construcción mediante secuencias
+de Cauchy; pero, de hecho, los matemáticos ya la conocían en lo esencial
+desde comienzos del siglo XVII (véase \olref[cauchy]{sec}). El verdadero
+aumento de rigor provino del reconocimiento de que los reales poseen la
+propiedad de completitud; la posibilidad de construir números reales como
+conjuntos particulares quizá no sea, por sí sola, tan interesante.
+
+Está aún menos claro que la aritmetización (mucho más sencilla) de los
+enteros o de los racionales aumente el rigor en esos ámbitos. Aquí conviene
+hacer una observación sencilla. Después de \emph{construir} los enteros como
+clases de equivalencia de pares ordenados de naturales, construir los
+racionales como clases de equivalencia de pares ordenados de enteros y
+construir los reales como conjuntos de racionales, inmediatamente
+\emph{olvidamos} esas construcciones. En particular, nadie querría jamás
+\emph{invocarlas} durante una demostración matemática (salvo, por supuesto,
+en una demostración de que las construcciones se comportan como se
+esperaba). Es mucho más fácil hablar directamente de un real que hablar de
+cierto conjunto de conjuntos de conjuntos de conjuntos de conjuntos de
+conjuntos de conjuntos de naturales.
+%(Pues los reales se construyeron como conjuntos de racionales; y estos se construyeron como clases de equivalencia de pares ordenados de enteros, es decir, conjuntos de conjuntos de conjuntos de enteros; etc.).
+%2/3 = [2,3]
+%	es decir, {<2,3>, ... }
+%	{ {{2},{2,3}}, ... }
+%
+%los reales son
+%	conjuntos de racionales
+%
+%los racionales son
+%	conjuntos de conjuntos de conjuntos de enteros
+%
+%los enteros son
+%	conjuntos de conjuntos de conjuntos de naturales
+	
+Lo más dudoso de todo es que estas definiciones nos digan qué \emph{son},
+\emph{metafísicamente hablando}, los enteros, los racionales o los reales.
+Es decir, resulta dudoso que los reales (por ejemplo) \emph{sean} ciertos
+conjuntos (de conjuntos de conjuntos\ldots). El principal obstáculo para tal
+concepción es que la construcción podría haberse llevado a cabo de muchas
+maneras distintas. En el caso de los reales existen algunas construcciones
+genuina e interesantemente diferentes (véase \olref[cauchy]{sec}). Pero he
+aquí una manera realmente trivial de obtener construcciones distintas: como
+en \olref[sfr][rel][ref]{sec}, podríamos haber definido los pares ordenados
+de una forma ligeramente diferente. Si hubiéramos utilizado esa noción
+alternativa de par ordenado, nuestras construcciones habrían funcionado
+exactamente igual de bien, pero habríamos obtenido objetos diferentes. Por
+tanto, existen muchas construcciones conjuntistas rivales de los enteros,
+los racionales y los reales. Sería entonces arbitrario (y embarazoso)
+afirmar que los enteros, por ejemplo, son \emph{estos} conjuntos y no
+\emph{aquellos}. (Como en \olref[sfr][rel][ref]{sec}, esta es una instancia
+de un argumento que hizo célebre \citealt{Benacerraf1965}.)
+
+Conviene plantear otra cuestión: hay algo bastante \emph{extraño} en
+nuestras construcciones. Comenzamos con los números naturales. Construimos
+después los enteros y construimos «el $0$ de los enteros», es decir,
+$\equivrep{0,0}{\Intequiv}$. Pero $0 \neq \equivrep{0,0}{\Intequiv}$. De
+hecho, dadas nuestras construcciones, \emph{ningún} número natural es un
+entero. Pero esto parece sumamente contrario a la intuición. En efecto, en
+\olref[sfr][set][imp]{sec} afirmamos, sin demasiado argumento, que $\Nat
+\subseteq \Rat$. Si las construcciones nos dicen exactamente \emph{qué} son
+los números, esa afirmación era trivialmente falsa.
+
+Visto con cierta perspectiva, ¿adónde hemos llegado? Trabajando en una
+teoría ingenua de conjuntos % Comando tipográfico conservado: \"
+ y dando por disponibles los naturales, podemos
+\emph{tratar} los enteros, los racionales y los reales como ciertos
+conjuntos. En ese sentido podemos \emph{incrustar} las teorías de estas
+entidades en una teoría de conjuntos. Pero la importancia filosófica de esta
+incrustación no es en absoluto tan sencilla.
+
+¡Por supuesto, nada de esto constituye la última palabra!{} La cuestión es
+únicamente la siguiente: mostrar que la aritmetización de los reales
+\emph{tiene} una profunda importancia filosófica requeriría algún argumento
+\emph{filosófico} adicional.
+
+%Además: durante todo este capítulo hemos tratado los números naturales como si simplemente nos fueran \emph{dados}. Pero ¿qué podemos hacer con ellos? Ese es el objeto de estudio del capítulo siguiente.
+
+\end{document}

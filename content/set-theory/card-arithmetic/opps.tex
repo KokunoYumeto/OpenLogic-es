@@ -1,0 +1,160 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{card-arithmetic}{opps}
+\olsection{Definición de las operaciones básicas}
+
+Como no necesitamos llevar la cuenta del orden, la aritmética cardinal
+es bastante más fácil de definir que la aritmética ordinal. Definiremos
+simultáneamente la suma, la multiplicación y la exponenciación.
+
+\begin{defn}
+Cuando $\cardfont{a}$ y $\cardfont{b}$ son cardinales:
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+donde $\funfromto{X}{Y} = \Setabs{f}{f \text{ es una función } X
+\to Y}$. (Es fácil demostrar que $\funfromto{X}{Y}$ existe para
+cualesquiera conjuntos $X$ e $Y$; lo dejamos como ejercicio).
+\end{defn}
+
+\begin{prob}
+Demuestre en $\Zminus$ que $\funfromto{X}{Y}$ existe para cualesquiera
+conjuntos $X$ e~$Y$. Trabajando en $\ZF$, obtenga una cota superior para
+$\setrank{\funfromto{X}{Y}}$ en función de $\setrank{X}$ y
+$\setrank{Y}$, como en
+\olref[sth][ord-arithmetic][using-addition]{rankcomputation}. Investigue
+si esos dos rangos bastan para determinar el rango exacto.
+\end{prob}
+
+Puede ser útil explicar esta definición. En cuanto a la suma: usa la
+noción de suma disjunta, $\disjointsum$, definida en
+\olref[ord-arithmetic][add]{defdissum}, y es fácil ver que da el
+resultado correcto en los casos finitos. En cuanto a la
+multiplicación: \olref[sfr][set][pai]{cardnmprod} nos dice que, si
+$A$ tiene $n$ miembros y $B$ tiene $m$, entonces $A \times B$ tiene
+$n \cdot m$ miembros; nuestra definición no hace más que generalizar
+esta idea a la multiplicación transfinita. La exponenciación es
+análoga: generalizamos el planteamiento del caso finito al transfinito.
+De hecho, en ciertos aspectos la aritmética cardinal transfinita se
+parece mucho más a la aritmética «ordinaria» que la aritmética ordinal
+transfinita:
+
+\begin{prop}\ollabel{cardplustimescommute}
+$\cardplus$ y $\cardtimes$ son conmutativas y asociativas.
+\end{prop}
+
+\begin{proof}
+Para la conmutatividad, por
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} basta observar
+que $\cardeq{(\cardfont{a} \disjointsum
+\cardfont{b})}{(\cardfont{b} \disjointsum \cardfont{a})}$ y
+$\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times
+\cardfont{a})}$. Dejamos la asociatividad como ejercicio.
+\end{proof}
+
+\begin{prob}
+Demuestre que $\cardplus$ y $\cardtimes$ son asociativas.
+\end{prob}
+
+\begin{prop}
+$A$ es infinito si y solo si $\card{A} \cardplus 1 = 1 \cardplus
+\card{A} = \card{A}$.
+\end{prop}
+
+\begin{proof}
+Como en \olref[cardinals][classing]{generalinfinitycharacter}, se
+sigue de
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} y
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+\end{proof}
+
+Esto explica por qué necesitamos símbolos distintos para la suma y la
+multiplicación ordinales y cardinales: son operaciones realmente
+\emph{diferentes}. Los dos resultados siguientes muestran que la
+exponenciación ordinal y la cardinal también son operaciones
+distintas. (Recuérdese que
+\olref[z][infinity-again]{defnomega} implica que $2 = \{0,1\}$):
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+$\card{\Pow{A}} = \cardexpo{2}{\card{A}}$, para todo $A$.
+\end{lem}
+
+\begin{proof}
+Para cada subconjunto $B \subseteq A$, sea $\chi_B \in
+\funfromto{A}{2}$ la función dada por:
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{si }x\in B\\
+		0 & \text{en caso contrario.}
+	\end{cases}
+\end{align*}
+Sea ahora $f(B) = \chi_B$; esto define !!a{bijection} $f \colon
+\Pow{A} \to \funfromto{A}{2}$. Por tanto,
+$\cardeq{\Pow{A}}{\funfromto{A}{2}}$. De aquí se sigue
+$\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$, y por ello
+$\card{\Pow{A}} = \card{\funfromto{\card{A}}{2}} =
+2^{\card{A}}$.
+\end{proof}
+
+Esta concisa demostración engloba esencialmente el análisis de
+\olref[sfr][siz][red-alt]{sec}. Allí mostramos cómo «reducir» la no
+numerabilidad de $\Pow{\omega}$ a la no numerabilidad del conjunto
+de cadenas binarias infinitas, $\Bin^\omega$. En efecto,
+$\Bin^{\omega}$ no es más que $\funfromto{\omega}{2}$, y la
+demostración anterior mostró que el razonamiento de
+\olref[sfr][siz][red-alt]{sec} funciona con cualquier conjunto~$A$
+en lugar de~$\omega$. El resultado proporciona asimismo un resultado
+inmediato sobre la exponenciación cardinal:
+
+\begin{cor}\ollabel{cantorcor}
+$\cardfont{a} < \cardexpo{2}{\cardfont{a}}$ para todo cardinal
+~$\cardfont{a}$.
+\end{cor}
+
+\begin{proof}
+Se sigue del teorema de Cantor
+(\olref[sfr][siz][car]{thm:cantor}) y
+\olref{lem:SizePowerset2Exp}.
+\end{proof}
+\noindent
+Así, $\omega < \cardexpo{2}{\omega}$. Pero obsérvese que este es un
+resultado sobre exponenciación \emph{cardinal}. Debe contrastarse con
+la exponenciación \emph{ordinal}, pues en ese caso
+$\omega = \ordexpo{2}{\omega}$ (véase
+\olref[ord-arithmetic][expo]{sec}).
+
+Ya que tratamos la exponenciación cardinal, podemos precisar un poco
+más el «modo» en que $\Real$ es !!{nonenumerable}.
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real} = \cardexpo{2}{\omega}$
+\end{thm}
+
+\begin{proof}[Esquema de demostración]
+Hay muchas maneras de demostrarlo. La más directa consiste en probar
+que $\cardle{\Pow{\omega}}{\Real}$ y
+$\cardle{\Real}{\Pow{\omega}}$, usar después
+Schr\"oder-Bernstein para inferir que
+$\cardeq{\Real}{\Pow{\omega}}$ y, por último,
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} para inferir que
+$\card{\Real} = \cardexpo{2}{\omega}$. Dejamos como ejercicio
+(instructivo) definir inyecciones $f \colon \Pow{\omega} \to
+\Real$ y $g \colon \Real \to \Pow{\omega}$.
+\end{proof}
+
+\begin{prob}
+Complete la demostración de
+\olref[sth][card-arithmetic][opps]{continuumis2aleph0} mostrando que
+$\cardle{\Pow{\omega}}{\Real}$ y
+$\cardle{\Real}{\Pow{\omega}}$.
+\end{prob}
+
+\end{document}

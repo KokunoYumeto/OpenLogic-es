@@ -1,0 +1,41 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: church-rosser
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{cr}
+\olsection{La propiedad de Church--Rosser}
+
+\begin{thm}
+\ollabel{thm:church-rosser}
+Sean $M$, $N_1$ y $N_2$ términos tales que $M \red N_1$ y $M \red
+N_2$. Entonces existe un término $P$ tal que $N_1 \red P$ y $N_2 \red P$.
+\end{thm}
+
+\begin{cor}
+Supóngase que $M$ puede reducirse a forma normal. Entonces esta forma normal
+es única.
+\end{cor}
+
+\begin{proof}
+Si $M \red N_1$ y $M \red N_2$, por el teorema anterior existe un
+término~$P$ tal que tanto $N_1$ como $N_2$ se reducen a~$P$. Si $N_1$
+y~$N_2$ están ambos en forma normal, esto solo puede ocurrir si $N_1 \ident P \ident
+N_2$.
+\end{proof}
+
+Por último, diremos que dos términos $M$ y~$N$ son
+\emph{$\beta$-equivalentes}, o simplemente \emph{equivalentes}, si se
+reducen a un término común; en otras palabras, si existe algún $P$ tal que
+$M \red P$ y $N \red P$. Esto se escribe $M \equal[\beta] N$. Mediante
+\olref{thm:church-rosser}, puede comprobarse que $\equal[\beta]$ es una
+relación de equivalencia con la propiedad adicional de que, para todos $M$
+y~$N$, si $M \red N$ o $N \red M$, entonces $M \equal[\beta] N$. (De hecho,
+puede demostrarse que $\equal[\beta]$ es la \emph{menor} relación de
+equivalencia que posee esta propiedad.)
+
+\end{document}
+

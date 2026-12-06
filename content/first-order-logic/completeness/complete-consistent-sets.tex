@@ -1,0 +1,226 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: complete-sets
+
+% Definition of complete consistent sets. Properties of complete sets required
+% for completeness proved are in provability.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{com}{ccs}}
+      {\olfileid[es]{pl}{com}{ccs}}
+      
+\olsection{Conjuntos consistentes completos de \usetoken{p}{sentence}}
+
+\begin{defn}[Conjunto completo]
+\ollabel{def:complete-set} Un conjunto~$\Gamma$ de !!{sentence}s es
+\emph{!!{complete}} si y solo si, para cualquier !!{sentence}~$!A$, se
+cumple $!A \in \Gamma$ o bien $\lnot !A \in \Gamma$.
+\end{defn}
+
+\begin{explain}
+Los conjuntos !!{complete}s de oraciones no dejan ninguna pregunta sin
+respuesta. Para cualquier !!{sentence}~$!A$, $\Gamma$ «dice» si $!A$ es
+verdadera o falsa. La importancia de los conjuntos !!{complete}s va más allá
+de la demostración del teorema de completitud. Por ejemplo, una teoría que
+sea completa y axiomatizable siempre es decidible.
+\end{explain}
+
+\begin{explain}
+Los conjuntos consistentes !!{complete}s son importantes en la demostración
+de completitud, pues podemos garantizar que todo conjunto consistente de
+!!{sentence}s~$\Gamma$ está contenido en un conjunto consistente !!{complete}
+$\Gamma^*$. Un conjunto consistente !!{complete} contiene, para cada
+!!{sentence}~$!A$, o bien $!A$ o bien su negación $\lnot !A$, pero no ambas.
+Esto vale, en particular, para \iftag{FOL}{las !!{sentence}s
+atómicas}{las variables proposicionales}; por tanto, a partir de
+un conjunto consistente !!{complete}\iftag{FOL}{ en un lenguaje ampliado
+adecuadamente mediante !!{constant}s}{}, podemos construir
+\iftag{FOL}{!!a{structure}}{!!a{valuation}} en la que la
+\iftag{FOL}{interpretación de los !!{predicate}s}{asignación de valores de
+verdad a las variables proposicionales} se define de acuerdo con cuáles
+\iftag{FOL}{!!{sentence}s atómicas}{!!{propositional variable}s} pertenecen
+a~$\Gamma^*$. Entonces puede demostrarse que esta
+\iftag{FOL}{!!{structure}}{!!{valuation}} hace verdaderas todas las
+!!{sentence}s de~$\Gamma^*$ (y, por ello, también todas las de~$\Gamma$).
+La demostración de este último hecho requiere que $\lnot !A \in \Gamma^*$
+si y solo si $!A \notin \Gamma^*$, que $(!A \lor !B) \in \Gamma^*$ si y
+solo si $!A \in \Gamma^*$ o $!B \in \Gamma^*$, etc.
+\end{explain}
+
+En lo que sigue, utilizaremos a menudo de manera tácita las propiedades de
+reflexividad, monotonía y transitividad de $\Proves$ (véase
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ptn:sec},prfND/{fol:ntd:ptn:sec},prfAX/{fol:axd:ptn:sec},prfTab/{fol:tab:ptn:sec}}}{%
+  \tagrefs{prfSC/{pl:seq:ptn:sec},prfND/{pl:ntd:ptn:sec},prfAX/{pl:axd:ptn:sec},prfTab/{pl:tab:ptn:sec}}}).
+
+\begin{prop}
+\ollabel{prop:ccs}
+Supóngase que $\Gamma$ es !!{complete} y consistente. Entonces:
+\begin{enumerate}
+\item \ollabel{prop:ccs-prov-in} Si $\Gamma \Proves !A$, entonces $!A \in
+  \Gamma$.
+
+\tagitem{prvAnd}{\ollabel{prop:ccs-and} $!A \land !B \in \Gamma$
+  si y solo si tanto $!A \in \Gamma$ como $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:ccs-or} $!A \lor !B \in \Gamma$ si y solo si
+  $!A \in \Gamma$ o $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:ccs-if} $!A \lif !B \in \Gamma$ si y solo si
+  $!A \notin \Gamma$ o $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Supongamos en todo lo que sigue que $\Gamma$ es !!{complete} y consistente.
+\begin{enumerate}
+\item Si $\Gamma \Proves !A$, entonces $!A \in \Gamma$.
+
+Supóngase que $\Gamma \Proves !A$. Supóngase, por reducción al absurdo, que
+$!A \notin \Gamma$. Como $\Gamma$ es !!{complete}, $\lnot !A \in \Gamma$.
+Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:prv:prop:explicit-inc},
+    prfND/{fol:ntd:prv:prop:explicit-inc},
+    prfAX/{fol:axd:prv:prop:explicit-inc},
+    prfTab/{fol:tab:prv:prop:explicit-inc}}}{%
+  \tagrefs{prfSC/{pl:seq:prv:prop:explicit-inc},
+    prfND/{pl:ntd:prv:prop:explicit-inc},
+    prfAX/{pl:axd:prv:prop:explicit-inc},
+    prfTab/{pl:tab:prv:prop:explicit-inc}}},
+$\Gamma$ es inconsistente. Esto contradice el supuesto de que $\Gamma$ es
+consistente. Por consiguiente, no puede ocurrir que $!A \notin \Gamma$, de
+modo que $!A \in \Gamma$.
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{Ejercicio.}{%
+$!A \land !B \in \Gamma$ si y solo si tanto $!A \in \Gamma$ como
+$!B \in \Gamma$:
+
+Para la implicación de izquierda a derecha, supóngase que $!A \land !B \in
+\Gamma$. Entonces, por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
+    prfND/{fol:ntd:ppr:prop:provability-land},
+    prfAX/{fol:axd:ppr:prop:provability-land},
+    prfTab/{fol:tab:ppr:prop:provability-land}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-land},
+    prfND/{pl:ntd:ppr:prop:provability-land},
+    prfAX/{pl:axd:ppr:prop:provability-land},
+    prfTab/{pl:tab:ppr:prop:provability-land}}}, apartado~(1),
+$\Gamma \Proves !A$ y $\Gamma \Proves !B$. Por
+\olref{prop:ccs-prov-in}, $!A \in \Gamma$ y $!B \in \Gamma$, como se
+requería.
+
+Para la implicación recíproca, sean $!A \in \Gamma$ y $!B \in \Gamma$.
+Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
+    prfND/{fol:ntd:ppr:prop:provability-land},
+    prfAX/{fol:axd:ppr:prop:provability-land},
+    prfTab/{fol:tab:ppr:prop:provability-land}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-land},
+    prfND/{pl:ntd:ppr:prop:provability-land},
+    prfAX/{pl:axd:ppr:prop:provability-land},
+    prfTab/{pl:tab:ppr:prop:provability-land}}}, apartado~(2),
+$\Gamma \Proves !A \land !B$. Por \olref{prop:ccs-prov-in}, $!A \land
+!B \in \Gamma$.}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{Ejercicio.}{%
+Primero mostramos que, si $!A \lor !B \in \Gamma$, entonces $!A \in
+\Gamma$ o $!B \in \Gamma$. Supóngase que $!A \lor !B \in \Gamma$, pero
+$!A \notin \Gamma$ y $!B \notin \Gamma$. Como $\Gamma$ es !!{complete},
+$\lnot !A \in \Gamma$ y $\lnot !B \in \Gamma$. Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
+    prfND/{fol:ntd:ppr:prop:provability-lor},
+    prfAX/{fol:axd:ppr:prop:provability-lor},
+    prfTab/{fol:tab:ppr:prop:provability-lor}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lor},
+    prfND/{pl:ntd:ppr:prop:provability-lor},
+    prfAX/{pl:axd:ppr:prop:provability-lor},
+    prfTab/{pl:tab:ppr:prop:provability-lor}}},
+apartado (1), $\Gamma$ es inconsistente, lo cual es una contradicción. Por
+consiguiente, $!A \in \Gamma$ o $!B \in \Gamma$.
+
+Para la implicación recíproca, supóngase que $!A \in \Gamma$ o $!B \in
+\Gamma$. Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
+    prfND/{fol:ntd:ppr:prop:provability-lor},
+    prfAX/{fol:axd:ppr:prop:provability-lor},
+    prfTab/{fol:tab:ppr:prop:provability-lor}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lor},
+    prfND/{pl:ntd:ppr:prop:provability-lor},
+    prfAX/{pl:axd:ppr:prop:provability-lor},
+    prfTab/{pl:tab:ppr:prop:provability-lor}}}, apartado (2),
+$\Gamma \Proves !A \lor !B$. Por \olref{prop:ccs-prov-in}, $!A \lor
+!B \in \Gamma$, como se requería.}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{Ejercicio.}{%
+Para la implicación de izquierda a derecha, supóngase que $!A \lif !B \in
+\Gamma$ y, por reducción al absurdo, que $!A \in \Gamma$ y $!B \notin
+\Gamma$. Bajo estos supuestos, $!A \lif !B \in \Gamma$ y $!A \in
+\Gamma$. Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif}}}, apartado (1),
+$\Gamma \Proves !B$. Pero entonces, por \olref{prop:ccs-prov-in}, $!B \in
+\Gamma$, lo cual contradice el supuesto de que $!B \notin \Gamma$.
+
+Para la implicación recíproca, considérese primero el caso en el que $!A
+\notin \Gamma$. Como $\Gamma$ es !!{complete}, $\lnot !A \in \Gamma$.
+Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif}}}, apartado (2),
+$\Gamma \Proves !A \lif !B$. De nuevo por \olref{prop:ccs-prov-in},
+obtenemos que $!A \lif !B \in \Gamma$, como se requería.
+
+Considérese ahora el caso en el que $!B \in \Gamma$. Por
+\iftag{FOL}{%
+  \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif}}}{%
+  \tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif}}},
+de nuevo por el apartado (2), $\Gamma \Proves !A \lif !B$. Por
+\olref{prop:ccs-prov-in}, $!A \lif !B \in \Gamma$.}}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Complete la demostración de \olref[fol][com][ccs]{prop:ccs}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Complete la demostración de \olref[pl][com][ccs]{prop:ccs}.
+\end{prob}
+\tagendprob
+
+\end{document}

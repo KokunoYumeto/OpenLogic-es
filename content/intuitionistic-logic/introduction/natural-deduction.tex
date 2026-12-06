@@ -1,0 +1,259 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{int}{ntd}
+
+\olsection{Deducción natural}
+
+La deducción natural sin las reglas $\FalseCl$ es un sistema estándar de
+!!{derivation} para la lógica intuicionista. Se repiten aquí las reglas y se
+explica su motivación mediante la interpretación BHK. En cada caso puede
+entenderse la regla como aquello que permite concluir que, si las premisas
+tienen construcciones, la conclusión también las tiene.
+
+Como las !!{derivation}s de deducción natural tienen supuestos no descargados,
+debe considerarse !!a{derivation} de ese tipo, por ejemplo de $!A$ a partir
+de supuestos~$\Gamma$ !!{undischarged}s, como una función que transforma
+construcciones de todas las fórmulas $!B \in \Gamma$ en una construcción de~$!A$. Si hay
+!!a{derivation} de~$!A$ sin supuestos !!{undischarged}s, entonces existe una
+construcción de~$!A$ en el sentido de la interpretación BHK. Sin embargo, para
+esta exposición se omitirá~$\Gamma$ cuando no sea necesario.
+
+Un supuesto~$!A$ por sí solo es !!a{derivation} de~$!A$ a partir del supuesto
+!!{undischarged}~$!A$. Esto concuerda con la interpretación BHK: la función
+identidad sobre construcciones transforma cualquier construcción de~$!A$ en
+una construcción de~$!A$.
+
+\subsection{Conjunción}
+
+\begin{defish}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\DisplayProof
+\hfill
+\begin{tabular}{l}
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+Supóngase que se tienen construcciones $N_1$, $N_2$ de $!A_1$ y $!A_2$,
+respectivamente. Entonces también se tiene una construcción de $!A_1 \land !A_2$,
+a saber, el par $\tuple{N_1, N_2}$.
+
+Una construcción de $!A_1 \land !A_2$ según la interpretación BHK es un par
+$\tuple{N_1, N_2}$. Supóngase, pues, que se tiene un par de este tipo. Entonces
+también se tiene una construcción de cada miembro de la conjunción: $N_1$ es
+una construcción de~$!A_1$ y $N_2$ es una construcción de $!A_2$.
+
+\subsection{Condicional}
+
+\begin{defish}
+  \AxiomC{$\Discharge{!A}{u}$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{u}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof
+\hfill
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+\end{defish}
+
+Si se tiene !!a{derivation} de~$!B$ a partir del supuesto~$!A$
+!!{undischarged}, existe una función~$f$ que transforma construcciones de~$!A$
+en construcciones de~$!B$. Esa misma función es una construcción de $!A \lif
+!B$. Por tanto, si la premisa de $\Intro\lif$ tiene una construcción
+condicionada a una construcción de~$!A$, la conclusión $!A \lif !B$ tiene una
+construcción.
+
+Por otra parte, supóngase que existen construcciones~$N$ de $!A$ y $f$ de $!A
+\lif !B$. Una construcción de $!A \lif !B$ es una función que transforma
+construcciones de $!A$ en construcciones de~$!B$. Por tanto, $f(N)$ es una
+construcción de~$!B$; es decir, la conclusión de $\Elim\lif$ tiene una
+construcción.
+
+\subsection{Disyunción}
+
+\begin{defish}
+\begin{tabular}{l}
+\AxiomC{$!A$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!B$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\end{tabular}
+\hfill
+\AxiomC{$!A \lor !B$}
+\AxiomC{$\Discharge{!A}{n}$}
+\DeduceC{$!C$}
+\AxiomC{$\Discharge{!B}{n}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lor}}{n}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+Si se tiene una construcción~$N_i$ de~$!A_i$, puede transformarse en una
+construcción~$\tuple{i, N_i}$ de~$!A_1 \lor !A_2$. Por otra parte, supóngase que
+se tiene una construcción de~$!A_1 \lor !A_2$, es decir, un par $\tuple{i,
+N_i}$ donde $N_i$ es una construcción de~$!A_i$, y también funciones $f_1$,
+$f_2$, que transforman construcciones de $!A_1$, $!A_2$, respectivamente, en
+construcciones de~$!C$. Entonces $f_i(N_i)$ es una construcción de~$!C$, la
+conclusión de~$\Elim\lor$.
+
+\subsection{Absurdo}
+
+\begin{defish}
+  \AxiomC{$\lfalse$}
+  \RightLabel{\FalseInt}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\end{defish}
+
+Si se tiene !!a{derivation} de~$\lfalse$ a partir de los supuestos
+!!{undischarged}s~$!B_1$, \dots, $!B_n$, existe una función~$f(M_1, \dots, M_n)$
+que transforma construcciones de $!B_1$, \dots, $!B_n$ en una construcción
+de~$\lfalse$. Como $\lfalse$ no tiene ninguna construcción, tampoco puede haber
+construcciones de todos los $!B_1$, \dots, $!B_n$. Por tanto, $f$ posee además
+la propiedad de que \emph{si} $M_1$, \dots, $M_n$ son construcciones de $!B_1$,
+\dots, $!B_n$, respectivamente, \emph{entonces} $f(M_1, \dots, M_n)$ es una
+construcción de~$!A$.
+
+\subsection{Reglas para $\lnot$}
+
+Como $\lnot !A$ se define como $!A \lif \lfalse$, en sentido estricto no se
+necesitan reglas para~$\lnot$. Pero, si se utilizaran, tendrían este aspecto:
+
+\begin{defish}
+\AxiomC{$\Discharge{!A}{n}$}
+\noLine
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{n}
+\UnaryInfC{$\lnot !A$}
+\DisplayProof
+\hfill
+\AxiomC{$\lnot !A$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DisplayProof
+\end{defish}
+
+
+\subsection{Ejemplos de \usetoken{P}{derivation}}
+
+\begin{enumerate}
+  \item $\Proves !A \lif (\lnot !A \lif \lfalse)$, es decir, $\Proves !A
+  \lif ((!A \lif \lfalse) \lif \lfalse)$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!A \lif \lfalse}{1}$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \lif \lfalse)\lif \lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!A \lif \lfalse) \lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves ((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{(!A \land !B) \lif !C}{3}$}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!B}{1}$}
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$!C$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!B \lif !C$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!B \lif !C)$}
+    \DischargeRule{\Intro\lif}{3}
+    \UnaryInfC{$((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$}
+  \end{prooftree}
+
+\item $\Proves \lnot(!A \land \lnot !A)$, es decir, $\Proves (!A \land (!A
+  \lif \lfalse))\lif \lfalse$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \land (!A \lif \lfalse))\lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves \lnot\lnot(!A \lor \lnot !A)$, es decir, $\Proves ((!A \lor
+  (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$
+  \begin{prooftree}\hskip-3em
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{!A}{1}$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \insertBetweenHyps{\hskip -4em}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$((!A \lor (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$}
+  \end{prooftree}
+\end{enumerate}
+
+\begin{prop}
+  Si $\Gamma \Proves !A$ en la deducción natural para la lógica intuicionista,
+  $\Gamma \Proves !A$ en la lógica clásica. En particular, si $!A$ es un
+  teorema intuicionista, también es un teorema clásico.
+\end{prop}
+
+\begin{proof}
+  Toda regla de deducción natural es también una regla de la deducción natural
+  clásica, por lo que toda !!{derivation} de la lógica intuicionista es también
+  !!a{derivation} de la lógica clásica.
+\end{proof}
+
+\begin{prob}
+  Dé !!{derivation}s en lógica intuicionista de las siguientes !!{formula}s:
+  \begin{enumerate}
+    \item $(\lnot !A \lor !B) \lif (!A \lif !B)$
+    \item $\lnot\lnot\lnot !A \lif \lnot !A$
+    \item $\lnot\lnot (!A \land !B) \liff (\lnot\lnot !A\land \lnot \lnot !B)$
+    \item $\lnot (!A \lor !B) \liff (\lnot !A \land \lnot !B)$
+    \item $(\lnot !A \lor \lnot !B) \lif \lnot (!A \land !B)$
+    \item $\lnot\lnot ( !A \land !B) \lif  (\lnot\lnot !A \lor
+    \lnot\lnot !B)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

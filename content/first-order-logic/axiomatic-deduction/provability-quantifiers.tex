@@ -1,0 +1,51 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-quantifiers
+
+% verificación de propiedades de la demostrabilidad necesarias para los
+% conjuntos maximalmente consistentes del capítulo sobre completitud.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{axd}{qpr}
+
+\olsection{\usetoken{S}{derivability} y cuantificadores}
+
+\begin{explain}
+  El teorema de completitud requiere asimismo que las deducciones axiomáticas
+  produzcan los hechos acerca de~$\Proves$ establecidos en esta sección.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} Si $c$ es !!a{constant} que no aparece
+en $\Gamma$ ni en $!A(x)$, y $\Gamma \Proves !A(c)$, entonces $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{thm}
+
+\begin{proof}
+Por el teorema de deducción, $\Gamma \Proves \ltrue \lif !A(c)$. Como $c$
+no aparece en $\Gamma$, en~$!A(x)$ ni en~$\top$, obtenemos $\Gamma \Proves \ltrue \lif
+\lforall[x][!A(x)]$. Como $\Proves \ltrue$ por \olref[prp]{ax:ltrue}, \olref[ded]{prop:mp} da $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+Para cualquier término cerrado~$t$:
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Por \olref[qua]{ax:q2} y el teorema de deducción.}{}
+\tagitem{prvAll}{Por \olref[qua]{ax:q1} y el teorema de deducción.}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

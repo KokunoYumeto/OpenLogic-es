@@ -1,0 +1,214 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: non-enumerability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{nen}
+
+\olsection{Conjuntos \printtoken{s}{nonenumerable}}
+
+\begin{editorial}
+  Esta sección demuestra la no numerabilidad de $\Bin^\omega$ y
+  $\Pow{\PosInt}$ utilizando la definición de \olref[enm]{sec}. Está
+  concebida para ser algo más elemental y detallada que la versión de
+  \olref[nen-alt]{sec}.
+\end{editorial}
+
+Algunos conjuntos, como el conjunto $\PosInt$ de los enteros positivos, son
+infinitos. Hasta ahora hemos visto ejemplos de conjuntos infinitos que eran
+todos !!{enumerable}s. Sin embargo, también hay conjuntos infinitos que no
+poseen esta propiedad. Tales conjuntos se denominan \emph{!!{nonenumerable}s}.
+
+Para empezar, quizá ya resulte sorprendente que existan conjuntos
+!!{nonenumerable}s. Para todo conjunto !!{enumerable} no vacío~$A$ existe
+una función !!{surjective} $f \colon \PosInt \to A$. Si un conjunto es
+!!{nonenumerable}, no existe tal función. Es decir, ninguna función que
+aplique los infinitos !!{element}s de~$\PosInt$ a~$A$ puede agotar todo~$A$.
+Por tanto, hay «más» !!{element}s de~$A$ que los infinitos enteros
+positivos.
+
+¿Cómo se demuestra que un conjunto es !!{nonenumerable}? Hay que mostrar que
+no puede existir ninguna función sobreyectiva de ese tipo. De manera
+equivalente, hay que mostrar que los elementos de~$A$ no pueden enumerarse en
+una lista infinita en una sola dirección. La mejor manera de hacerlo consiste
+en mostrar que toda lista de !!{element}s de~$A$ debe dejar fuera al menos
+un elemento; o que ninguna función $f\colon \PosInt \to A$ puede ser
+!!{surjective}. Podemos hacerlo mediante el \emph{método diagonal} de
+Cantor. Dada una lista de !!{element}s de~$A$, digamos $x_1$, $x_2$,
+\dots, construimos otro elemento de~$A$ que, por su propia construcción, no
+puede encontrarse en esa lista.
+
+Nuestro primer ejemplo es el conjunto~$\Bin^\omega$ de todas las secuencias
+infinitas, sin huecos, de ceros y unos.
+
+\begin{thm}
+\ollabel{thm:nonenum-bin-omega}
+$\Bin^\omega$ es !!{nonenumerable}.
+\end{thm}
+
+\begin{proof}
+Supongamos, por reducción al absurdo, que $\Bin^\omega$ es !!{enumerable}; es
+decir, supongamos que existe una lista $s_{1}$, $s_{2}$, $s_{3}$, $s_{4}$,
+\dots{} de todos los !!{element}s de~$\Bin^\omega$. Cada uno de estos
+$s_i$ es a su vez una secuencia infinita de ceros y unos. Denotemos por
+$s_i(j)$ el $j$-ésimo elemento de la $i$-ésima secuencia de esta lista.
+Entonces la $i$-ésima secuencia~$s_i$ es
+\[
+s_i(1), s_i(2), s_i(3), \dots
+\]
+
+Podemos disponer esta lista y los elementos de cada secuencia $s_i$ que
+contiene en una tabla:
+\[
+\begin{array}{c|c|c|c|c|c}
+& 1 & 2 & 3 & 4 & \dots \\\hline
+1 & \mathbf{s_{1}(1)} & s_{1}(2) & s_{1}(3) & s_1(4) & \dots \\\hline
+2 & s_{2}(1)& \mathbf{s_{2}(2)} & s_2(3) & s_2(4) & \dots \\\hline
+3 & s_{3}(1)& s_{3}(2) & \mathbf{s_3(3)} & s_3(4) & \dots \\\hline
+4 & s_{4}(1)& s_{4}(2) & s_4(3) & \mathbf{s_4(4)} & \dots \\\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \mathbf{\ddots}
+\end{array}
+\]
+Los rótulos del margen izquierdo dan el número de la secuencia en la lista
+$s_1$, $s_2$, \dots; los números de la parte superior rotulan los
+!!{element}s de cada secuencia. Por ejemplo, $s_{1}(1)$ designa el número,
+un $0$ o un~$1$, que sea el primer !!{element} de la secuencia $s_{1}$, y
+así sucesivamente.
+
+Ahora construimos una secuencia infinita $\overline{s}$ de ceros y unos que
+no puede encontrarse en esta lista. La definición de $\overline{s}$
+dependerá de la lista $s_1$, $s_2$, \dots. Toda lista infinita de secuencias
+infinitas de ceros y unos da lugar a una secuencia infinita~$\overline{s}$
+que con seguridad no aparece en la lista.
+
+Para definir $\overline{s}$ especificamos todos sus !!{element}s; es decir,
+especificamos $\overline{s}(n)$ para todo $n \in \PosInt$. Lo hacemos
+leyendo hacia abajo la diagonal de la tabla anterior (de ahí el nombre
+«método diagonal») y cambiando después cada $1$ por un $0$ y cada $0$ por
+un~$1$. En términos más abstractos, definimos $\overline{s}(n)$ como $0$ o
+$1$ según que el $n$-ésimo !!{element} de la diagonal, $s_n(n)$, sea $1$ o
+$0$.
+\[
+\overline{s}(n) =
+\begin{cases}
+1 & \text{si $s_{n}(n) = 0$}\\
+0 & \text{si $s_{n}(n) = 1$}.
+\end{cases}
+\]
+Si se prefieren las fórmulas a las definiciones por casos, también se puede
+definir $\overline{s}(n) = 1 - s_n(n)$.
+
+Es evidente que $\overline{s}$ es una secuencia infinita de ceros y unos,
+pues es simplemente la secuencia complementaria de la secuencia de ceros y
+unos que aparecen en la diagonal de nuestra tabla. Por tanto,
+$\overline{s}$ es !!a{element} de~$\Bin^\omega$. Pero no puede encontrarse
+en la lista $s_1$, $s_2$, \dots{} ¿Por qué no?
+
+No puede ser la primera secuencia de la lista, $s_1$, porque difiere de $s_1$
+en el primer !!{element}. Sea cual sea $s_1(1)$, hemos definido
+$\overline{s}(1)$ como el valor opuesto. No puede ser la segunda secuencia de
+la lista, porque $\overline{s}$ difiere de $s_2$ en el segundo elemento: si
+$s_2(2)$ es $0$, $\overline{s}(2)$ es $1$, y viceversa. Y así
+sucesivamente.
+
+Con mayor precisión: si $\overline{s}$ se encontrara en la lista, existiría
+algún $k$ tal que $\overline{s} = s_{k}$. Dos secuencias son idénticas si y
+solo si coinciden en cada posición; es decir, para todo~$n$,
+$\overline{s}(n) = s_{k}(n)$. En particular, tomando $n = k$ como caso
+especial, tendría que cumplirse $\overline{s}(k) = s_{k}(k)$. El valor
+$s_k(k)$ es $0$ o~$1$. Si es $0$, entonces $\overline{s}(k)$ debe ser~$1$:
+así definimos $\overline{s}$. Pero si $s_k(k) = 1$, entonces, de nuevo por
+la manera en que definimos $\overline{s}$, $\overline{s}(k) = 0$. En ambos
+casos, $\overline{s}(k) \neq s_{k}(k)$.
+
+Comenzamos suponiendo que existe una lista de !!{element}s de
+$\Bin^\omega$, $s_1$, $s_2$, \dots{} A partir de esta lista construimos una
+secuencia~$\overline{s}$ que, como demostramos, no puede estar en la lista.
+Pero sin duda es una secuencia de ceros y unos si todos los $s_i$ son
+secuencias de ceros y unos; es decir, $\overline{s} \in \Bin^\omega$. Esto
+muestra, en particular, que no puede existir una lista de \emph{todos} los
+!!{element}s de~$\Bin^\omega$, pues a partir de cualquier lista semejante
+podríamos construir además una secuencia~$\overline{s}$ que con seguridad no
+estaría en ella. Por tanto, la suposición de que existe una lista de todas
+las secuencias de~$\Bin^\omega$ conduce a una contradicción.
+\end{proof}
+
+\begin{explain}
+Este método de demostración se denomina «diagonalización» porque utiliza la
+diagonal de la tabla para definir~$\overline{s}$. La diagonalización no
+requiere que haya una tabla: podemos mostrar que ciertos conjuntos no son
+!!{enumerable}s mediante una idea semejante aunque no intervengan ninguna
+tabla ni ninguna diagonal propiamente dicha.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:nonenum-pownat}
+$\Pow{\PosInt}$ no es !!{enumerable}.
+\end{thm}
+
+\begin{proof}
+Procedemos del mismo modo, mostrando que para toda lista de subconjuntos
+de~$\PosInt$ existe un subconjunto de $\PosInt$ que no puede estar en la
+lista. Supongamos dada la siguiente lista de subconjuntos de~$\PosInt$:
+\[
+Z_{1}, Z_{2}, Z_{3}, \dots
+\]
+Definimos ahora un conjunto $\overline{Z}$ tal que, para todo $n \in
+\PosInt$, $n \in \overline{Z}$ si y solo si $n \notin Z_{n}$:
+\[
+\overline{Z} = \Setabs{n \in \PosInt}{n \notin Z_n}
+\]
+Es evidente que $\overline{Z}$ es un conjunto de enteros positivos, pues por
+hipótesis cada~$Z_n$ lo es, y por tanto $\overline{Z} \in \Pow{\PosInt}$.
+Pero $\overline{Z}$ no puede estar en la lista. Para demostrarlo,
+estableceremos que, para cada $k \in \PosInt$, $\overline{Z} \neq Z_k$.
+
+Sea, pues, $k \in \PosInt$ arbitrario. Hemos definido $\overline{Z}$ de
+modo que, para todo $n \in \PosInt$, $n \in \overline{Z}$ si y solo si
+$n \notin Z_n$. En particular, tomando $n=k$, $k \in \overline{Z}$ si y
+solo si $k \notin Z_k$. Pero esto muestra que $\overline{Z} \neq Z_k$, pues
+$k$ es !!a{element} de uno de los conjuntos pero no del otro, de modo que
+$\overline{Z}$ y $Z_k$ tienen !!{element}s distintos. Como $k$ era
+arbitrario, $\overline{Z}$ no está en la lista $Z_1$, $Z_2$, \dots
+\end{proof}
+
+\begin{explain}
+La demostración anterior no mencionó ninguna diagonal, pero puede entenderse
+como si interviniera una si se representa del siguiente modo: imagínense los
+conjuntos $Z_1$, $Z_2$, \dots, escritos en una tabla, donde cada
+!!{element}~$j \in Z_i$ aparece en la columna~$j$. Supongamos que los
+primeros cuatro conjuntos de la lista son $\{1,2,3,\dots\}$, $\{2, 4, 6,
+\dots\}$, $\{1,2,5\}$ y $\{3,4,5,\dots\}$. Entonces la tabla comenzaría así:
+\[
+\begin{array}{r@{}rrrrrrr}
+  Z_1 = \{ & \mathbf{1}, & 2, & 3, & 4, & 5, & 6, & \dots\}\\
+  Z_2 = \{ &  & \mathbf{2}, &  & 4, &  & 6, & \dots\}\\
+  Z_3 = \{ & 1, & 2, &  &  & 5\phantom{,} &  & \}\\
+  Z_4 = \{ &  &  & 3, & \mathbf{4}, & 5, & 6, & \dots\}\\
+  \vdots & & & & & \ddots
+\end{array}
+\]
+Entonces $\overline{Z}$ es el conjunto que se obtiene recorriendo la
+diagonal, excluyendo los números que aparecen en ella e incluyendo aquellos
+$j$ para los que la tabla presenta un hueco en la fila y columna $j$. En el
+caso anterior excluiríamos $1$ y $2$, incluiríamos~$3$, excluiríamos~$4$,
+etc.
+\end{explain}
+
+\begin{prob}
+Demuestre mediante un argumento diagonal que $\Pow{\Nat}$ es
+!!{nonenumerable}.
+\end{prob}
+
+\begin{prob}\label{sfr:siz:nen:prob:f-posint}
+Demuestre mediante un argumento diagonal explícito que el conjunto de
+funciones $f \colon \PosInt \to \PosInt$ es !!{nonenumerable}. Es decir,
+demuestre que, si $f_1$, $f_2$, \dots, es una lista de funciones y cada
+$f_i\colon \PosInt \to \PosInt$, entonces existe alguna
+$\overline{f}\colon \PosInt \to \PosInt$ que no está en la lista.
+\end{prob}
+
+\end{document}

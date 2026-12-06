@@ -1,0 +1,66 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: non-comp-set
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{ncp}
+\olsection{Hay conjuntos no computables}
+
+
+Vimos antes que todo conjunto computable es computablemente enumerable.
+¿Es verdadero el recíproco? El resultado siguiente demuestra que, en
+general, no lo es.
+
+\begin{thm}\ollabel{thm:K-0}
+Sea $K_0$ el conjunto $\Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined}$.
+Entonces $K_0$ es computablemente enumerable, pero no computable.
+\end{thm}
+
+\begin{proof}
+Para ver que $K_0$ es computablemente enumerable, obsérvese que es el
+dominio de la función~$f$ definida mediante
+\[
+f(z) = \umin{y}{(z = \tuple{(z)_0, (z)_1} \land T((z)_0, (z)_1, y))}.
+\]
+En efecto, si $\cfind{e}(x)$ está definida, $f(\tuple{e, x})$ encuentra una
+secuencia de computación que se detiene; si $\cfind{e}(x)$ no está definida,
+tampoco lo está $f(\tuple{e, x})$; y, si $z$ ni siquiera codifica un par,
+entonces $f(z)$ tampoco está definida.
+
+El hecho de que $K_0$ no sea computable es simplemente la indecidibilidad
+del problema de la parada, \olref[hlt]{thm:halting-problem}.
+\end{proof}
+
+El conjunto $K_0$ es el conjunto de pares $\tuple{e,x}$ tales que
+$\cfind{e}(x) \fdefined$, es decir, $\tuple{e,x} \in K_0$ si y solo si
+$\cfind{e}$ está definida (se detiene) para la entrada~$x$, por lo que
+también se denomina «conjunto de parada». El conjunto
+$K = \Setabs{e}{\cfind{e}(e) \fdefined}$ es el «conjunto de autoparada».
+Se usa a menudo como conjunto indecidible canónico.
+
+\begin{thm}\ollabel{thm:K}
+El conjunto de autoparada $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ es
+!!{c.e.}, pero no decidible.
+\end{thm}
+
+\begin{proof}
+  Supóngase que $K$ es decidible, es decir, que su función característica
+  $\Char{K}$ es computable. Sea
+  \[d(e) = \begin{cases}
+  1 & \text{si\/ $\Char{K}(e) = 0$}\\
+  \fundefined & \text{en caso contrario.}
+  \end{cases}
+  \] 
+  Sea $k$ el índice de~$d$, es decir, $d \simeq \cfind{k}$. Entonces $d(k)
+  \simeq \cfind{k}(k)$. Esto contradice el hecho de que $d(k) \fdefined$
+  si y solo si $\cfind{k}(k) \fundefined$, que se sigue de la definición
+  de~$d$.
+
+  $K$ es el dominio de $f(x) = \umin{y}{T(x,x,y)}$ y, por tanto, es
+  !!{c.e.}
+\end{proof}
+
+\end{document}

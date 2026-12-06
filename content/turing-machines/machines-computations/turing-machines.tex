@@ -1,0 +1,62 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: turing-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{tur}
+\olsection{Máquinas de Turing}
+
+\begin{explain}
+La definición formal de lo que constituye una máquina de Turing parece
+abstracta, pero en realidad es sencilla: se limita a reunir en una sola
+estructura matemática toda la información necesaria para especificar el
+funcionamiento de una máquina de Turing. Esto incluye (1) en qué estados
+puede encontrarse la máquina, (2) qué símbolos se permiten en la cinta,
+(3) en qué estado debe comenzar la máquina y (4) cuál es el conjunto de
+instrucciones de la máquina.
+\end{explain}
+
+\begin{defn}[Máquina de Turing]
+Una \emph{máquina de Turing} $M$ es una tupla $\langle Q, \Sigma, q_0,
+\delta\rangle$ que consta de
+\begin{enumerate}
+\item un conjunto finito de \emph{estados}~$Q$,
+\item un \emph{alfabeto} finito $\Sigma$ que incluye $\TMendtape$ y
+  $\TMblank$,
+\item un \emph{estado inicial}~$q_0 \in Q$,
+\item un \emph{conjunto de instrucciones} finito~$\delta\colon Q \times
+  \Sigma \pto Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$.
+\end{enumerate}
+La función parcial~$\delta$ también se denomina \emph{función de
+transición} de~$M$.
+\end{defn}
+
+\begin{explain}
+Suponemos que la cinta es infinita en una sola dirección. Por esta razón,
+resulta útil designar un símbolo especial~$\TMendtape$ como marcador del
+extremo izquierdo de la cinta. Esto facilita que los programas de máquinas
+de Turing sepan cuándo están «en peligro» de salirse de la cinta. Podríamos
+suponer que este símbolo nunca se sobrescribe, es decir, que
+$\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$ si
+$\delta(q,\TMendtape)$ está definida. Algunos libros de texto lo hacen;
+nosotros no. Al construir una máquina de Turing, basta con tener cuidado de
+que nunca sobrescriba~$\TMendtape$. Además, hay casos en los que permitir
+tal sobrescritura proporciona una flexibilidad conveniente.
+\end{explain}
+
+\begin{ex}
+\emph{Máquina de paridad:} La máquina de paridad es formalmente la
+cuádrupla $\tuple{Q, \Sigma, q_0, \delta}$, donde
+\begin{align*}
+Q & = \{ q_0, q_1 \} \\
+\Sigma & = \{ \TMendtape, \TMblank, \TMstroke \}, \\
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}.
+\end{align*}
+\end{ex}
+
+\end{document}

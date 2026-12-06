@@ -1,0 +1,52 @@
+% Part: applied-modal-logics
+% Chapter: epistemic-logic
+% Section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{el}{rel}
+
+\olsection{Modelos relacionales}
+
+El concepto semántico básico de las lógicas epistémicas es el mismo que el
+de las lógicas modales ordinarias. Los modelos relacionales siguen constando
+de un conjunto de mundos y una valuación que determina qué
+!!{propositional
+variable}s cuentan como ``verdaderas'' en cada mundo. Si
+solo tratamos con un agente, tenemos, como de costumbre, una única relación
+de accesibilidad. Sin embargo, si tenemos una lógica epistémica multiagente,
+nuestra única relación de accesibilidad se convierte en un conjunto de
+relaciones de accesibilidad, una para cada~$a$ de nuestro conjunto de
+símbolos de agente~$G$.
+
+Un \emph{modelo relacional} consta de un conjunto de mundos relacionados por
+relaciones binarias de accesibilidad---una para cada agente---junto con una
+valuación que determina qué !!{propositional variable}s son verdaderas en
+cada mundo.
+
+\begin{defn}
+  Un \emph{modelo} para el lenguaje epistémico multiagente es una terna
+  $\mModel{M} = \tuple{W, R, V}$, donde
+  \begin{enumerate}
+  \item $W$ es un conjunto no vacío de ``mundos'',
+  \item $R$ es una familia indexada por los agentes: para cada $a \in G$, ${R}_a$ es una relación binaria de accesibilidad
+  sobre~$W$, y
+  \item $V$ es una función que asigna a cada !!{propositional
+    variable}~$p$ un conjunto $V(p)$ de mundos posibles.
+  \end{enumerate}
+  Cuando se cumple $R_a ww'$, decimos que $w'$ es \emph{accesible para el agente a
+    desde}~$w$. Cuando $w \in V(p)$, decimos que $p$ es \emph{verdadera
+    en}~$w$.
+\end{defn}
+
+El funcionamiento es igual que en la lógica modal normal, solo que se
+agregan más relaciones de accesibilidad. Para un agente dado, por lo general
+interpretaremos su relación de accesibilidad como la representación de algún
+aspecto de sus estados de información. Por ejemplo, a menudo interpretamos
+$R_a ww'$ como la afirmación de que $w'$ es compatible con la información
+de~$a$ en~$w$. Dicho de otro modo, en~$w$ el agente no puede distinguir el
+mundo~$w$ del mundo~$w'$.
+
+\end{document}

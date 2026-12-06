@@ -1,0 +1,138 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{cardinals}{cardsasords}
+\olsection{Los cardinales como ordinales}
+
+De hecho, nuestra teoría de los cardinales hará uso (sin ningún
+reparo) de nuestra teoría de los ordinales. Es decir, definiremos los
+cardinales como determinados ordinales. En concreto, propondremos lo
+siguiente:
+
+\begin{defn}\ollabel{defcardinalasordinal}
+Si $A$ puede ordenarse bien, entonces $\card{A}$ es el menor ordinal
+$\gamma$ tal que $\cardeq{A}{\gamma}$. Para cualquier ordinal
+$\gamma$, decimos que $\gamma$ es un \emph{cardinal} si y solo si
+$\gamma = \card{\gamma}$.
+\end{defn}
+
+Acabamos de emplear la expresión «$A$ puede ordenarse bien». Como
+sucede casi siempre en matemáticas, la locución modal no es más que
+una glosa informal de una afirmación existencial: decir «$A$ puede
+ordenarse bien» equivale a decir «existe una relación que ordena bien
+a~$A$».
+
+Pero \olref{defcardinalasordinal} presenta una dificultad. Querríamos
+que \emph{todo} conjunto tuviese un tamaño, es decir, que $\card{A}$
+existiese para todo~$A$. Sin embargo, la definición que acabamos de
+dar comienza con una condición: «\emph{Si} $A$ puede ordenarse
+bien\ldots». Si existe algún conjunto $A$ que no pueda ordenarse bien,
+nuestra definición sencillamente no definirá ningún objeto~$\card{A}$.
+
+Por tanto, para usar \olref{defcardinalasordinal}, necesitamos la
+garantía de que todo conjunto puede ordenarse bien. Por desgracia, esa
+garantía no está disponible en~$\ZF$. Así pues, si queremos usar
+\olref{defcardinalasordinal}, no queda más remedio que añadir un
+axioma nuevo, como el siguiente:
+\begin{axiom}[Buen orden]
+Todo conjunto puede ordenarse bien.
+\end{axiom}
+En \olref[choice][]{chap} examinaremos si el axioma del buen orden
+es aceptable. A partir de ahora, sin embargo, lo daremos por supuesto.
+Con él resulta bastante sencillo demostrar que los cardinales (tal
+como se definen en \olref{defcardinalasordinal}) existen y se
+comportan adecuadamente:
+
+\begin{lem}\ollabel{lem:CardinalsExist}
+Para todo conjunto $A$:
+\begin{enumerate}
+	\item\ollabel{cardaexists} $\card{A}$ existe y es único;
+	\item\ollabel{cardaapprox} $\cardeq{\card{A}}{A}$;
+	\item\ollabel{cardaidem} $\card{A}$ es un cardinal, es decir,
+	$\card{A} = \card{\card{A}}$;
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Fijemos $A$. Por el axioma del buen orden, existe un buen orden $\tuple{A,
+R}$. Según
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}, $\tuple{A,R}$
+es isomorfo a un único ordinal, $\beta$. Por tanto,
+$\cardeq{A}{\beta}$. Por inducción transfinita, existe un menor
+ordinal $\gamma$ tal que $\cardeq{A}{\gamma}$, y es único. Así,
+$\card{A} = \gamma$, lo cual demuestra \olref{cardaexists} y
+\olref{cardaapprox}. Para demostrar \olref{cardaidem}, obsérvese que
+si $\delta \in \gamma$, entonces $\cardless{\delta}{A}$ por
+nuestra elección de $\gamma$, y por ello también
+$\cardless{\delta}{\gamma}$, pues la equinumerosidad es una relación
+de equivalencia
+(\olref[sfr][siz][equ]{equinumerosityisequi}). Por tanto, $\gamma =
+\card{\gamma}$.
+%So, for reductio, suppose that there is some ordinal $\delta \in \gamma$ such that $\cardeq{\gamma}{\delta}$. Then, $\cardeq{\cardeq{A}{\gamma}}{\delta}$ so that $\cardeq{A}{\delta}$ by \olref[sfr][set][equ]{equinumerosityisequi}, which contradicts the choice of $\gamma$ as the least ordinal such that $\cardeq{A}{\gamma}$.
+\end{proof}
+
+El resultado siguiente garantiza el principio de Cantor, y algo más.
+(Obsérvese que los cardinales heredan su orden de los ordinales,
+es decir, $\cardfont{a} < \cardfont{b}$ si y solo si
+$\cardfont{a} \in \cardfont{b}$. Al formular esto usaremos letras
+Fraktur para los objetos que sabemos que son cardinales, una
+convención bastante habitual. Otra alternativa común consiste en usar
+letras griegas, puesto que los cardinales son ordinales, pero
+escogerlas de la zona central del alfabeto, por ejemplo:
+$\kappa, \lambda$):
+\begin{lem}\ollabel{lem:CardinalsBehaveRight}
+Para cualesquiera conjuntos $A$ y $B$:
+\begin{align*}
+	\cardeq{A}{B} &\text{ si y solo si } \card{A} = \card{B}\\
+	\cardle{A}{B} &\text{ si y solo si } \card{A} \leq \card{B}\\
+	\cardless{A}{B}&\text{ si y solo si } \card{A} < \card{B}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Demostraremos de izquierda a derecha la segunda afirmación (los demás
+casos son similares y se dejan como ejercicio). Consideremos el
+diagrama siguiente:
+\begin{center}
+	\begin{tikzpicture}
+	\node (nodea) {$A$};
+	\node[right = 6em of nodea] (nodeb) {$B$};
+	\node[below = 2em of nodea] (nodecarda) {$\card{A}$};
+	\node[below = 2em of nodeb] (nodecardb) {$\card{B}$};
+	\draw[->] (nodea)--(nodeb);
+	\draw[<->] (nodea)--(nodecarda);
+	\draw[<->] (nodeb)--(nodecardb);
+	\draw[->, dashed] (nodecarda)--(nodecardb);
+\end{tikzpicture}
+\end{center}
+Las flechas de dos puntas indican !!{bijection}s, cuya existencia está
+garantizada por \olref{lem:CardinalsExist}. Al suponer que
+$\cardle{A}{B}$, existe !!a{injection} $A\to B$. Siguiendo ahora las
+flechas desde $\card{A}$ hasta $A$, luego hasta $B$ y finalmente hasta
+$\card{B}$, obtenemos !!a{injection} $\card{A} \to \card{B}$ (la
+flecha discontinua).
+\end{proof}\noindent También podemos usar
+\olref{lem:CardinalsBehaveRight} para volver a demostrar
+Schr\"{o}der--Bernstein. Se trata de la afirmación de que si
+$\cardle{A}{B}$ y $\cardle{B}{A}$, entonces $\cardeq{A}{B}$. La
+enunciamos como \olref[sfr][siz][sb]{thm:schroder-bernstein}, pero la
+demostramos primero---con cierto esfuerzo---en
+\olref[sfr][infinite][card-sb]{sec}. Consideremos ahora:
+
+\begin{proof}[Nueva demostración de Schr\"oder-Bernstein]
+Si $\cardle{A}{B}$ y $\cardle{B}{A}$, entonces $\card{A} \leq
+\card{B}$ y $\card{B} \leq \card{A}$ por
+\olref{lem:CardinalsBehaveRight}. Por tanto, $\card{A} = \card{B}$ y
+$\cardeq{A}{B}$ por tricotomía y
+\olref{lem:CardinalsBehaveRight}.
+\end{proof}
+\noindent
+Aunque esta demostración es muy sencilla, depende de forma implícita
+tanto del reemplazo (para obtener
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}) como del axioma del
+buen orden (para garantizar \olref{lem:CardinalsBehaveRight}). En
+cambio, la demostración de \olref[sfr][infinite][card-sb]{sec} era
+mucho más autónoma (de hecho, puede llevarse a cabo en~$\Zminus$).
+
+\end{document}

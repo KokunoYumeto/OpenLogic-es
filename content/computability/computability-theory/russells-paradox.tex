@@ -1,0 +1,75 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: russells-paradox
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{rus}
+\olsection{Comparación con la paradoja de Russell}
+
+Resulta instructivo comparar y contrastar los argumentos de esta sección
+con la paradoja de Russell:
+\begin{enumerate}
+\item Paradoja de Russell: sea $S = \Setabs{x}{x \notin x}$. Entonces $S
+  \in S$ si y solo si $S \notin S$, una contradicción.
+
+  \emph{Conclusión:} No existe tal conjunto~$S$. Suponer que existe un
+  «conjunto de todos los conjuntos» es incompatible con los demás axiomas
+  de la teoría de conjuntos.
+
+\item Una modificación de la paradoja de Russell: sea $F$ la «función» del
+  conjunto de todas las funciones en $\{ 0, 1 \}$ definida mediante
+  \[
+  F(f) =
+  \begin{cases}
+    1 & \text{si $f$ pertenece al dominio de $f$ y $f(f) = 0$} \\
+    0 & \text{en caso contrario}
+  \end{cases}
+  \]
+  Un argumento análogo demuestra que $F(F) = 0$ si y solo si $F(F) = 1$,
+  una contradicción.
+
+  \emph{Conclusión:} $F$ no es una función. El «conjunto de todas las
+  funciones» es demasiado grande para ser el dominio de una función.
+
+\item El argumento de diagonalización: sean $f_0$, $f_1$, \dots la
+  enumeración de las funciones computables parciales, y sea $G \colon \Nat
+  \to \{ 0, 1 \}$ la función definida mediante
+  \[
+  G(x) =
+  \begin{cases}
+    1 & \text{si $f_x(x)\downarrow = 0$} \\
+    0 & \text{en caso contrario}
+  \end{cases}
+  \]
+  Si $G$ es computable, entonces es la función $f_k$ para algún $k$. Pero
+  entonces $G(k) = 1$ si y solo si $G(k) = 0$, una contradicción.
+
+  \emph{Conclusión:} $G$ no es computable. Obsérvese que, según los axiomas
+  de la teoría de conjuntos, $G$ sigue siendo una función; aquí no hay
+  ninguna paradoja, sino tan solo una aclaración.
+\end{enumerate}
+
+Hablar de funciones parciales, funciones computables, funciones
+computables parciales, etc., puede resultar confuso. El conjunto de todas
+las funciones parciales de $\Nat$ en $\Nat$ es una gran colección de
+objetos. Algunas son totales, algunas son computables, algunas son a la vez
+totales y computables, y otras no son ninguna de las dos cosas. Téngase
+presente que, cuando decimos «función» sin más, nos referimos a una función
+total. Por tanto, tenemos:
+\begin{enumerate}
+\item funciones computables;
+\item funciones computables parciales que no son totales;
+\item funciones que no son computables;
+\item funciones parciales que no son ni totales ni computables.
+\end{enumerate}
+Para ordenar estas nociones puede ser útil dibujar un cuadrado grande que
+represente todas las funciones parciales de $\Nat$ en $\Nat$ y marcar
+después dos regiones superpuestas, correspondientes, respectivamente, a
+las funciones totales y a las funciones computables parciales. Es un buen
+ejercicio comprobar si puede describirse un objeto en cada una de las
+regiones resultantes del diagrama.
+
+\end{document}

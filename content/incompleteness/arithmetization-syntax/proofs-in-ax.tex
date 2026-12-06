@@ -1,0 +1,244 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-ax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{pax}
+\olsection{\usetoken{P}{derivation} axiomáticas}
+
+\begin{explain}
+Para aritmetizar las !!{derivation}s axiomáticas, debemos representar las
+!!{derivation}s como números. Puesto que las !!{derivation}s son simplemente
+secuencias de !!{formula}s, el enfoque evidente consiste en codificar cada
+!!{derivation} como el código de la secuencia de códigos de las !!{formula}s
+que contiene. En esta aritmetización usaremos derivaciones cuyas líneas
+son oraciones. Para derivar oraciones basta esta versión: las variables
+libres auxiliares de una derivación pueden reemplazarse por constantes
+nuevas.
+\end{explain}
+
+\begin{defn}
+Si $\delta$ es una !!{derivation} axiomática que consta de las !!{formula}s
+$!A_1$, \dots,~$!A_n$, entonces $\Gn{\delta}$ es
+\[
+\tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}.
+\]
+\end{defn}
+
+\begin{ex}
+  Considérese la siguiente !!{derivation} sencilla:
+  \begin{derivation}
+  1. & $!B \lif (!B \lor !A)$ \\
+  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
+  3. & $!A  \lif (!B \lif (!B \lor !A))$
+  \end{derivation}
+  El número de G\"odel de esta !!{derivation} sería
+  \begin{align*}
+  \openTuple\, 
+    & \Gn{!B \lif (!B \lor !A)}, \\
+    &\Gn{(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))},\\
+    & \Gn{!A  \lif (!B \lif (!B \lor !A))} \,\closeTuple.
+  \end{align*}
+\end{ex}
+
+\begin{explain}
+Una vez fijada una representación de las !!{derivation}s, también debemos
+mostrar que podemos manipular mediante funciones recursivas primitivas tales
+!!{derivation}s y expresar del mismo modo sus propiedades y relaciones
+esenciales. Algunas operaciones son sencillas: por ejemplo, dado un número de
+G\"odel~$d$ de !!a{derivation}, $(d)_{\len{d}-1}$ nos da el número de G\"odel
+de su !!{formula} final. Otras operaciones son mucho más difíciles. Al menos
+esbozaremos cómo realizarlas. El objetivo es mostrar que, si $\Gamma$ es
+un conjunto recursivo primitivo de !!{sentence}s, la relación
+``$\delta$ es !!a{derivation} de~$!A$ a partir de~$\Gamma$'' es recursiva
+primitiva respecto de los números de G\"odel de $\delta$ y~$!A$.
+Usaremos $\fn{Seq}(u)$ para comprobar que $u$ es el código canónico de una
+secuencia: partimos de $\emptyseq$, añadimos sus $\len{u}$ elementos
+extraídos y comparamos el código reconstruido con $u$. Este control es
+recursivo primitivo.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:followsby}
+Las relaciones siguientes son recursivas primitivas:
+\begin{enumerate}
+\item $!A$ es un axioma.
+\item La $i$-ésima línea de $\delta$ está justificada por modus ponens.
+\item La $i$-ésima línea de $\delta$ está justificada por \QR.
+\item $\delta$ es una !!{derivation} correcta.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Debemos mostrar que las relaciones correspondientes entre números de G\"odel
+de !!{formula}s y números de G\"odel de !!{derivation}s son recursivas
+primitivas.
+\begin{enumerate}
+\item Tenemos una lista dada de esquemas de axiomas, y $!A$ es un axioma si
+  tiene la forma dada por uno de estos esquemas. Puesto que la lista de
+  esquemas es finita, basta mostrar que podemos comprobar mediante un procedimiento recursivo
+  primitivo, para cada esquema de axiomas, si $!A$ tiene esa forma. Por
+  ejemplo, considérese el esquema de axiomas
+  \[
+  !B \lif (!C \lif !B).
+  \]
+  $!A$ es una instancia de este esquema de axiomas si existen !!{formula}s
+  $!B$ y $!C$ tales que obtenemos $!A$ al concatenar `$($' con $!B$, con
+  `$\lif$', con `$($', con $!C$, con `$\lif$', con $!B$ y con~`$))$'. Podemos
+  comprobar la propiedad correspondiente del número de G\"odel $n$ de~$!A$,
+  pues la concatenación de secuencias es recursiva primitiva y los números de
+  G\"odel de $!B$ y $!C$ deben ser menores que el número de G\"odel de~$!A$,
+  dado que, cuando la relación se cumple, tanto $!B$ como $!C$ son
+  !!{subformula}s de~$!A$. Por consiguiente, podemos definir:
+  \begin{multline*}
+  \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
+    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+  \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
+  \Gn{\lif} \concat b \concat \Gn{))}).
+  \end{multline*}
+  Si tenemos una definición de este tipo para cada esquema de axiomas, su
+  disyunción define la propiedad $\fn{IsAx}(n)$, ``$n$~es el número de G\"odel
+  de un axioma''.
+\item La $i$-ésima línea de $\delta$ está justificada por modus ponens si y
+  solo si hay líneas $j$ y $k < i$ en las que la !!{sentence} de la línea~$j$
+  es alguna fórmula $!A$, la oración de la línea~$k$ es $!A \lif !B$, y la
+  oración de la línea~$i$ es~$!B$.
+  \begin{multline*}
+    \fn{MP}(d, i) \defiff \bexists{j < i}{\bexists{k < i}{}}\\
+    (d)_k = \Gn{(} \concat (d)_j
+      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
+  \end{multline*}
+  Puesto que la cuantificación acotada, la concatenación y $=$ son recursivas
+  primitivas, esto define una relación recursiva primitiva.
+\item Una línea de $\delta$ está justificada por \QR{} si tiene la forma
+  $!B \lif \lforall[x][!A(x)]$, una línea anterior es $!B \lif !A(c)$ para
+  algún !!{constant}~$c$, y $c$ no aparece en~$!B$ ni en~$!A(x)$. Esto ocurre si y solo si
+  \begin{enumerate}
+  \item existe !!a{sentence}~$!B$ y
+  \item !!a{formula}~$!A(x)$ sin variables libres distintas de~$x$, de modo que
+  \item la línea $i$ contiene $!B \lif \lforall[x][!A(x)]$,
+  \item alguna línea $j < i$ contiene $!B \lif \Subst{!A}{c}{x}$ para un
+    símbolo de constante~$c$,
+  \item que no aparece en~$!B$ ni en~$!A(x)$.
+  \end{enumerate}
+  Todo esto puede comprobarse mediante funciones y relaciones recursivas
+  primitivas. Los números de G\"odel de $!B$, $!A(x)$ y $x$ son menores
+  que el número de G\"odel de la fórmula de la línea~$i$. Para la constante,
+  si $N=\len{a}+\len{b}$, alguna de las constantes con índices entre $0$ y
+  $N$ no aparece en las fórmulas con códigos $a$ y $b$. Por la codificación
+  de símbolos y términos, su número de G\"odel es a lo sumo
+  $C(a,b)=2^{8\cdot3^{\len{a}+\len{b}+1}+1}$. Esta cota recursiva primitiva
+  permite elegir una constante fresca cuando $x$ no aparece libre. Si $x$
+  aparece libre, la constante que da lugar a la premisa sí aparece en ella,
+  por lo que su código es menor que $(d)_j$. En ambos casos basta la cota
+  $(d)_j+C(a,b)$.
+  \begin{multline*}
+    \fn{QR}_1(d,i) \defiff i<\len{d} \land
+    \bexists{j<i}{\bexists{b<(d)_i}{\bexists{x<(d)_i}{
+    \bexists{a<(d)_i}{\bexists{c\le (d)_j+C(a,b)}{(}}}}}\\
+    \fn{Var}(x) \land \fn{Const}(c) \land \fn{Frm}(a) \land {}\\
+    (d)_i = \Gn{(} \concat b \concat \Gn{\lif} \concat
+    \Gn{\lforall} \concat x \concat a \concat \Gn{)} \land {}\\
+    (d)_j = \Gn{(} \concat b \concat \Gn{\lif} \concat
+    \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\
+    \fn{Sent}(b) \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {}\\
+    \bforall{k<\len{b}}{(b)_k\neq(c)_0} \land
+    \bforall{k<\len{a}}{(a)_k\neq(c)_0}).
+  \end{multline*}
+  Aquí suponemos que $c$ y $x$ son los números de G\"odel del símbolo de constante y de la
+  variable considerados como términos (es decir, no sus códigos de símbolo).
+  Comprobamos que $!A(x)$ no tiene variables libres distintas de $x$
+  comprobando si
+  $\Subst{!A(x)}{c}{x}$ es !!a{sentence}, y garantizamos que $c$ no aparece en
+  $!B$ ni en~$!A(x)$ exigiendo que cada código de símbolo de ambas fórmulas
+  sea distinto del código de símbolo de~$c$.
+
+  Dejamos como ejercicio la otra versión de \QR{}.
+\item $d$ es el número de G\"odel de una !!{derivation} correcta si y solo si
+  es el código canónico de una secuencia no vacía de oraciones y cada línea
+  que contiene es un axioma o está justificada por modus ponens o por~\QR.
+  Por tanto:
+  \[
+  \fn{Deriv}(d) \defiff \fn{Seq}(d) \land 0<\len{d} \land
+  \bforall{i < \len{d}}{(\fn{Sent}((d)_i) \land (\fn{IsAx}((d)_i) \lor
+    \fn{MP}(d,i) \lor \fn{QR}(d, i)))}
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Defina las relaciones siguientes como en
+\olref[inc][art][pax]{prop:followsby}:
+\begin{enumerate}
+\item $\fn{IsAx}_{!A \lif (!B \lif (!A \land !B))}(n)$,
+\item $\fn{IsAx}_{\lforall[x][!A(x)] \lif !A(t)}(n)$,
+\item $\fn{QR}_{2}(d, i)$ (para la otra versión de \QR).
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+Supongamos que $\Gamma$ es un conjunto recursivo primitivo de !!{sentence}s.
+Existe una relación recursiva primitiva $\Prf[\Gamma](x,y)$ de
+certificación de derivabilidad: $y$ es el número de G\"odel de~$!A$, y $x$
+codifica una derivación, sin hipótesis, de un condicional anidado cuyos
+antecedentes pertenecen a~$\Gamma$ y cuyo consecuente es~$!A$. Con esta
+codificación, $\Gamma\Proves !A$ si y solo si existe un~$x$ tal que
+$\Prf[\Gamma](x,\Gn{!A})$.
+\end{prop}
+
+\begin{proof}
+Supongamos que ``$y \in \Gamma$'' viene dado por el predicado recursivo
+primitivo~$R_\Gamma(y)$. Debemos mostrar que la relación $\Prf[\Gamma](x, y)$
+es recursiva primitiva para la codificación por condicionales anidados
+descrita en el enunciado. El teorema de deducción relaciona estos certificados
+con la existencia de derivaciones a partir de~$\Gamma$.
+
+Por la proposición anterior, la propiedad $\fn{Deriv}(x)$, que se cumple si y
+solo si $x$ es el código de una !!{derivation} correcta~$\delta$, es recursiva
+primitiva. Sin embargo, esa definición no tuvo en cuenta el conjunto $\Gamma$
+como manera adicional de justificar líneas de la !!{derivation}. Nuestra
+comprobación recursiva primitiva de si una línea está justificada por \QR{} también
+omitió el requisito de que el símbolo de constante~$c$ no pueda aparecer
+en las hipótesis del soporte finito utilizado, contenido en~$\Gamma$. Es
+posible modificar nuestra definición para que tenga directamente en cuenta
+$\Gamma$, pero resulta más sencillo usar $\fn{Deriv}$ y el teorema de
+deducción. $\Gamma \Proves !A$ si y solo si existe alguna lista finita de
+!!{sentence}s $!B_1$, \dots, $!B_n \in \Gamma$ tal que $\{!B_1, \dots,
+!B_n\} \Proves !A$. Y, por el teorema de deducción, este es el caso si
+$\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$. Puede
+comprobarse recursivamente de manera primitiva si !!a{sentence} con número de
+G\"odel~$z$ tiene esta forma. Por tanto, en lugar de considerar $x$ como el
+número de G\"odel de !!a{derivation} de la !!{sentence} con número de
+G\"odel~$y$ \emph{a partir de $\Gamma$}, consideramos $x$ como el número de
+G\"odel de !!a{derivation} de un condicional anidado de la forma anterior a
+partir de~$\emptyset$.
+
+Primero, si tenemos una secuencia de !!{sentence}s, podemos formar
+mediante recursión primitiva el condicional que tiene todas estas
+oraciones como antecedentes y una !!{sentence} dada como consecuente.
+La recursión antepone los elementos en orden inverso; para obtener el
+orden $!B_1,\dots,!B_n$ de la expresión anterior, codificamos la lista
+$!B_n,\dots,!B_1$:
+\begin{align*}
+  \fn{hCond}(s, y, 0) & = y \\
+  \fn{hCond}(s, y, n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif}
+  \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
+  \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
+  \intertext{Por tanto, podemos definir $\Prf[\Gamma](x, y)$ mediante}
+  \Prf[\Gamma](x, y) & \defiff \fn{Sent}(y) \land
+  \bexists{s \le \fn{sequenceBound}(x,x)}{(\fn{Seq}(s) \land {}} \\
+  &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
+  &\qquad\bforall{i<\len{s}}{R_\Gamma((s)_i)} \land {} \\
+  &\qquad\fn{Deriv}(x)).
+\end{align*}
+La cota sobre~$s$ se obtiene observando que cada $(s)_i$ es el número de
+G\"odel de una sub!!{formula} de la última línea de la !!{derivation}, es
+decir, es menor que $(x)_{\len{x}-1}$. El número de antecedentes $!B \in
+\Gamma$, es decir, la longitud de~$s$, es menor que la longitud de la última
+línea de~$x$.
+\end{proof}
+
+\end{document}

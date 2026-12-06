@@ -1,0 +1,104 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{cardinals}{hp}
+\olsection{Apéndice: el principio de Hume}
+
+En \olref[cp]{sec} describimos el principio de Cantor:
+\begin{align*}
+	\card{A} = \card{B} & \text{ si y solo si } A \approx B.
+\intertext{Esto se parece mucho a lo que hoy se denomina
+\emph{principio de Hume}, que afirma:}
+	\fregenum{x} {F(x)} = \fregenum{x}{G(x)} & \text{ si y solo si } F \sim G
+\end{align*}
+donde «$F \sim G$» abrevia que hay exactamente tantos $F$ como $G$,
+es decir, que los $F$ pueden ponerse en biyección con los $G$:
+\begin{align*}
+	\exists R(&\forall v\forall y(Rvy \lif (Fv \land Gy)) \land {}\\
+		&\forall v(Fv \lif \lexists![y][Rvy]) \land {}\\
+		&\forall y(Gy \lif \lexists![v][Rvy]))
+\end{align*}
+Pero hay una diferencia de tipos entre el principio de Hume y el de
+Cantor. En el enunciado del principio de Cantor, las variables «$A$» y
+«$B$» son términos de primer orden que representan \emph{conjuntos}.
+En el enunciado del principio de Hume, «$F$», «$G$» y «$R$» \emph{no}
+son términos de primer orden, sino que ocupan una \emph{posición de
+predicado}. (Quizá representen \emph{propiedades}). Podemos glosar el
+principio de Hume así: el número de los $F$ es el número de los $G$ si
+y solo si los $F$ están en biyección con los~$G$. Se lo llama
+\emph{principio de Hume} porque Hume escribió en cierta ocasión:
+\begin{quote}
+  Cuando dos números están combinados de tal modo que cada unidad de
+  uno tiene siempre una unidad correspondiente en el otro, declaramos
+  que son iguales.
+  \citep[parte III, libro I, \S1]{Hume1740}
+\end{quote}
+El principio de Hume alcanzó relevancia en la lógica matemática
+contemporánea gracias a \citet[\S63]{Frege1884}, quien citó este
+pasaje de Hume antes de esbozar, en efecto, lo que hemos llamado el
+principio de Hume.
+
+Conviene observar la semejanza estructural entre el principio de Hume
+y la ley básica~V. En \olref[story][blv]{sec} formulamos esta última
+así:
+\[
+	\fregeext{x}{F(x)} = \fregeext{x}{G(x)} \text{si y solo si } \lforall[x][(F(x) \liff G(x))].
+\]
+En este punto puede ser útil añadir algunos comentarios y comparaciones.
+
+Hay dos maneras de entender un principio como el de Hume o la ley
+básica~V: de forma \emph{predicativa} o \emph{impredicativa}
+(recuérdese \olref[story][predicative]{sec}). En la lectura
+impredicativa de la ley básica~V, para cada~$F$, el objeto
+$\fregeext{x}{F(x)}$ pertenece al dominio de cuantificación que usamos
+para formular la propia ley básica~V. De manera análoga, en la lectura
+impredicativa del principio de Hume, para cada~$F$, el objeto
+$\fregenum{x}{F(x)}$ pertenece al dominio de cuantificación utilizado
+para formular el propio principio de Hume. En cambio, en la
+interpretación \emph{predicativa}, los objetos
+$\fregeext{x}{F(x)}$ y~$\fregenum{x}{F(x)}$ serían entidades de algún
+dominio \emph{distinto}.
+
+Si leemos la ley básica~V de forma impredicativa, conduce a una
+inconsistencia por medio de la comprensión ingenua (véanse los detalles
+en \olref[story][blv]{sec}). Al igual que la comprensión ingenua, puede
+hacerse consistente mediante una lectura \emph{predicativa}, aunque
+probablemente no hará todo lo que queríamos que hiciera.
+
+El principio de Hume, sin embargo, \emph{sí puede} leerse de forma
+impredicativa sin inconsistencia. Y, entendido así, es bastante
+potente.
+
+Para ilustrarlo, consideremos el predicado «$x \neq x$», que
+evidentemente no satisface ningún objeto. El principio de Hume produce
+un objeto $\# x( x\neq x)$, que podemos tratar como el número~$0$.
+Ahora bien, bajo la interpretación \emph{impredicativa}---y
+\emph{solo} bajo ella---esta entidad $0$ pertenece a nuestro dominio
+original de cuantificación. Por ello podemos aplicar con sentido el
+principio de Hume al predicado «$x = 0$» para obtener un objeto
+$\#x (x = 0)$, que podemos tratar como el número~$1$. Además, el
+principio de Hume implica que $0 \neq 1$, pues no puede haber una
+biyección de los objetos no idénticos a sí mismos a los objetos
+idénticos a $0$ (no hay ninguno de los primeros, pero sí uno de los
+segundos). Trabajando de nuevo impredicativamente, $1$~pertenece a
+nuestro dominio original de cuantificación. Por tanto, podemos aplicar
+el principio de Hume al predicado «$(x = 0 \lor x = 1)$» para obtener
+un objeto $\#x(x = 0 \lor x = 1)$, que podemos tratar como el
+número~$2$; además, podemos demostrar que $0\neq 2$, que $1 \neq 2$,
+y así sucesivamente.
+
+En suma, interpretado impredicativamente, el principio de Hume implica
+que existen \emph{infinitos objetos}. Esto ha animado a los
+\emph{logicistas neofregeanos} a adoptar el principio de Hume como
+fundamento de la aritmética.
+
+Frege \emph{mismo}, sin embargo, no adoptó el principio de Hume como
+fundamento de la aritmética. En su lugar, Frege lo demostró a partir
+de una definición explícita: $\fregenum{x}{F(x)}$ se define como la
+extensión del concepto $F \sim \Phi$. En términos modernos, podríamos
+intentar expresarlo como $\fregenum{x}{F(x)} =
+\Setabs{G}{F \sim G}$; pero esto nos devolvería a los problemas de la
+comprensión ingenua.
+
+\end{document}

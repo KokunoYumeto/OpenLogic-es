@@ -1,0 +1,44 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{cardinals}{cp}
+\olsection{Principio de Cantor}
+
+Recordemos \olref[ordinals][vn]{sec}. Estábamos examinando conjuntos bien
+ordenados y sugerimos que sería conveniente disponer de objetos que
+representaran los buenos órdenes. Con esto en mente, introdujimos los
+ordinales y después mostramos en
+\olref[ordinals][ordtype]{ordtypesworklikeyouwant} que se comportan como
+queríamos, es decir:
+\[
+	\ordtype{A, <} = \ordtype{B, \lessdot}
+	\text{ si y solo si } \tuple{A, <} \isomorphic \tuple{B, \lessdot}.
+\]
+Recordemos algo aún anterior, en \olref[sfr][siz][equ]{sec}. Allí,
+trabajando ingenuamente, % conserva el comando de acento TeX de na\"ively
+introdujimos la noción de ``tamaño'' de un conjunto. En concreto, dijimos
+que dos conjuntos son equinumerosos, $\cardeq{A}{B}$, precisamente cuando
+existe !!a{bijection} $f \colon A \to B$. Esta noción es intrínsecamente
+{más sencilla} que la de buen orden: solo nos interesan las
+!!{bijection}s, y no (como ocurre con los isomorfismos de orden) si las
+!!{bijection}s ``preservan alguna estructura''.
+
+Todo esto da lugar a una idea evidente. Del mismo modo que introdujimos
+ciertos objetos, los \emph{ordinales}, para calibrar los buenos órdenes,
+podemos introducir ciertos objetos, los \emph{cardinales}, para calibrar
+el tamaño. Ese es el objetivo de este capítulo.
+
+Antes de explicar qué serán estos cardinales, debemos establecer un
+principio que deberían satisfacer. Si escribimos $\card{X}$ para la
+cardinalidad del conjunto $X$, queremos que se cumpla:
+\[
+	\card{A} = \card{B} \text{ si y solo si } \cardeq{A}{B}.
+\]
+Lo llamaremos principio de \emph{Cantor}, pues Cantor fue probablemente el
+primero que lo tuvo muy claramente en mente. (Diremos más sobre su relación
+con el principio de \emph{Hume} en \olref[hp]{sec}.) Así, nuestro objetivo
+es definir $\card{X}$, para cada $X$, de modo que satisfaga el principio de
+Cantor.
+
+\end{document}

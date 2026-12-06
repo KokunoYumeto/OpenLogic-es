@@ -1,0 +1,83 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind-induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{infinite}{induction}
+\olsection[Inducción aritmética]{Álgebras de Dedekind e inducción aritmética}
+
+De manera decisiva, un álgebra de Dedekind ---en realidad,
+\emph{cualquier} álgebra de Dedekind--- servirá ahora como sustituto de los
+números naturales. Esto se debe a la siguiente consecuencia inmediata:
+
+\begin{thm}[Inducción aritmética]\ollabel{thm:dedinfiniteinduction}
+Supongamos que $N, s, o$ forman un álgebra de Dedekind. Entonces, para cualquier conjunto
+$X$:
+	\begin{center}
+		si $o \in X$ y $(\forall {n} \in N \cap X){s}({n}) \in X$, {entonces} $N \subseteq X$.
+	\end{center}
+\end{thm}
+
+\begin{proof}
+Por la definición de álgebra de Dedekind, $N = \closureofunder{s}{o}$.
+Ahora bien, si se cumplen tanto ${o} \in X$ como $(\forall {n} \in N)(n \in
+X \lif {s}({n}) \in X)$, entonces $N = \closureofunder{s}{o} \subseteq X$.
+\end{proof}
+
+Puesto que la inducción es característica de los números naturales, la
+cuestión es la siguiente. Dado cualquier conjunto Dedekind-infinito, podemos
+formar un álgebra de Dedekind y utilizarla como sustituto de los números
+naturales.
+
+Es cierto que \olref{thm:dedinfiniteinduction} formula la inducción en
+términos \emph{conjuntistas}. Pero podemos expresar fácilmente el principio
+en términos quizá más familiares:
+
+\begin{cor}\ollabel{natinductionschema}
+Supongamos que $N, s, o$ forman un álgebra de Dedekind. Entonces, para cualquier fórmula
+$\phi(x)$, que puede contener parámetros:
+\begin{center}
+	si $\phi(o)$ y $(\forall {n} \in N)(\phi(n)\lif
+	\phi({s}({n})))$, {entonces} $(\forall n \in N)\phi(n)$.
+\end{center}
+\end{cor}
+
+\begin{proof}
+Sea $X = \Setabs{n \in N}{\phi(n)}$ y utilícese ahora
+\olref{thm:dedinfiniteinduction}.
+\end{proof}
+
+En este resultado hablamos de una fórmula «con parámetros». Esto significa,
+aproximadamente, que, para cualesquiera objetos $c_1, \ldots, c_k$, podemos
+trabajar con $\phi(x, c_1, \ldots, c_k)$. Con mayor precisión, podemos
+enunciar el resultado sin mencionar «parámetros» del siguiente modo. Para
+cualquier fórmula $\phi(x, v_1, \ldots, v_k)$ cuyas variables libres sean
+todas las que se muestran, tenemos:
+	\begin{align*}
+			\forall v_1 \ldots \forall v_k((&\phi(o, v_1,\ldots, v_k) \land {}\\
+			&	(\forall x \in N)(\phi(x,v_1, \ldots, v_k) \lif \phi(s(x), v_1,\ldots, v_k))) \lif {}\\
+			&\hspace{3em} (\forall x \in N)\phi(x, v_1,\ldots, v_k))
+	\end{align*}
+Es evidente que hablar de «contener parámetros» puede facilitar mucho la
+lectura. (En \olref[sth][][]{part} utilizaremos este recurso con bastante
+frecuencia.)
+
+Volviendo a las álgebras de Dedekind: dada cualquier álgebra de Dedekind,
+también podemos definir las funciones aritméticas habituales de suma,
+multiplicación y exponenciación. Sin embargo, esto no es trivial y requiere
+la técnica de la \emph{definición recursiva}. Introduciremos y justificaremos
+esta técnica mucho más adelante y en un contexto mucho más general. (Quienes
+tengan especial interés quizá deseen volver sobre esta cuestión después de
+\olref[sth][ord-arithmetic][]{chap}, o leer un tratamiento alternativo, como
+\citealt[pp.~95--8]{Potter2004}.) Pero, si $N, s, o$ forman un álgebra
+de Dedekind, finalmente podremos estipular lo siguiente:
+\begin{align*}
+	{a} + {o} &= {a} & & & {a} \times {o} &= {o} & & & {a}^{o} &= s(o)\\
+{a} + {s}({b}) &= {s}({a}+{b}) &&& {a} \times {s}({b}) &= ({a}\times {b}) + {a}  & & & {a}^{{s}({b})} &= {a}^{b} \times {a}
+\end{align*}
+y mostrar que estas operaciones se comportan como cabe esperar.
+
+\end{document}

@@ -1,0 +1,51 @@
+
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: oconsis-ext-of-q-undec
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{tcp}{oqn}
+
+\olsection{Las extensiones $\omega$-consistentes de $\Th{Q}$ son indecidibles}
+
+\begin{explain}
+La demostración de que $\Th{Q}$ es c.e.-completo se apoyaba en el hecho de que
+toda oración demostrable en $\Th{Q}$ es ``verdadera'' en el modelo estándar de los números
+naturales. La definición y el teorema siguientes refuerzan este teorema al
+señalar precisamente los aspectos de la ``verdad'' que se necesitaban en la
+demostración anterior. Sin embargo, no dediquemos demasiado tiempo a este
+teorema, porque pronto lo reforzaremos aún más. Lo incluimos principalmente por
+razones históricas: el artículo original de G\"odel utilizaba la noción de
+$\omega$-consistencia, pero poco después su resultado se reforzó sustituyendo
+la $\omega$-consistencia por la consistencia ordinaria.
+\end{explain}
+
+\begin{defn}
+Una teoría $\Th{T}$ es $\omega$-consistente si se cumple lo siguiente: si
+$\lexists[x][!A(x)]$ es una oración cualquiera y $\Th{T}$ demuestra $\lnot
+!A(\num 0)$, $\lnot !A(\num 1)$, $\lnot !A(\num 2)$, \dots, entonces $\Th{T}$
+no demuestra $\lexists[x][!A(x)]$.
+\end{defn}
+
+\begin{thm}
+  \ollabel{thm:oconsis-q}
+  Sea $\Th{T}$ cualquier teoría $\omega$-consistente que incluya $\Th{Q}$.
+  Entonces $\Th{T}$ no es decidible.
+\end{thm}
+
+\begin{proof}
+Si $\Th{T}$ incluye $\Th{Q}$, entonces $\Th{T}$ representa las funciones y
+relaciones computables. Solo debemos modificar la demostración anterior. Como
+antes, si $x \in K$, entonces $\Th{T}$ demuestra
+$\lexists[s][!A_T(\num x,\num x, s)]$. Recíprocamente, supongamos que $\Th{T}$
+demuestra $\lexists[s][!A_T(\num x, \num x, s)]$. Entonces $x$ debe pertenecer
+a $K$: de lo contrario, no hay ninguna computación de parada de la máquina $x$ con
+entrada $x$; puesto que $!A_T$ representa la relación $T$ de Kleene, $\Th{T}$
+demuestra $\lnot !A_T(\num x, \num x, \num 0)$, $\lnot !A_T(\num x, \num
+x, \num 1)$, \dots, lo que hace a $\Th{T}$ $\omega$-inconsistente. Así, la misma función computable de la demostración anterior reduce $K$ a $\Th{T}$; como $K$ es indecidible, $\Th{T}$ también lo es.
+\end{proof}
+
+\end{document}

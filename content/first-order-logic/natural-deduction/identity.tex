@@ -1,0 +1,72 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: identity
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{ntd}{ide}
+
+\olsection{\usetoken{P}{derivation} con \usetoken{s}{identity}}
+
+Las !!{derivation}s con !!{identity} requieren reglas de inferencia adicionales.
+
+\begin{defish} \AxiomC{} \RightLabel{\Intro{\eq}} \UnaryInfC{$\eq[t][t]$} \DisplayProof \hfill \begin{tabular}{r} \AxiomC{$\eq[t_1][t_2]$} \AxiomC{$!A(t_1)$} \RightLabel{\Elim{\eq}} \BinaryInfC{$!A(t_2)$} \DisplayProof \\[3ex] \AxiomC{$\eq[t_1][t_2]$} \AxiomC{$!A(t_2)$} \RightLabel{\Elim{\eq}} \BinaryInfC{$!A(t_1)$} \DisplayProof \end{tabular} \end{defish}
+
+En las reglas anteriores, $t$, $t_1$ y $t_2$ son términos cerrados. En los ejemplos y ejercicios, $!A(x)$ no tiene variables libres distintas de $x$, y las sustituciones por otras variables se realizan sin captura, renombrando antes las variables ligadas cuando sea necesario. La regla \Intro{\eq} nos permite !!{derive} cualquier oración de identidad de la forma $\eq[t][t]$ directamente, sin supuestos.
+
+\begin{ex} Si $s$ y $t$ son términos cerrados, entonces $!A(s), \eq[s][t] \Proves !A(t)$: \begin{prooftree}
+\AxiomC{$\eq[s][t]$}
+\AxiomC{$!A(s)$}
+\RightLabel{$\Elim{\eq}$}
+\BinaryInfC{$!A(t)$}
+\end{prooftree} Esto puede resultar familiar como el «principio de sustituibilidad de idénticos» o ley de Leibniz. \end{ex}
+
+\begin{prob} Demuestre que la relación $=$ es simétrica y transitiva, es decir, proporcione !!{derivation}s de $\lforall[x][\lforall[y][(\eq[x][y] \lif
+    \eq[y][x])]]$ y $\lforall[x][\lforall[y][\lforall[z]((\eq[x][y]
+    \land \eq[y][z]) \lif \eq[x][z])]]$. \end{prob}
+
+\begin{ex} Derivamos la !!{sentence} \begin{align*}
+& \lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]
+\intertext{a partir de la !!{sentence}}
+& \lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
+\end{align*} Elegimos símbolos de constante $a$, $b$ y $c$ distintos entre sí y que no aparezcan en $!A(x)$. Desarrollamos la !!{derivation} hacia atrás: \begin{prooftree}
+\AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
+\quad \Discharge{!A(a) \land !A(b)}{1}$}
+\DeduceC{$\eq[a][b]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$((!A(a) \land !A(b)) \lif \eq[a][b])$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
+\end{prooftree} Ahora tendremos que usar el supuesto principal: al ser una !!{formula} existencial, usamos \Elim{\lexists} para !!{derive} la conclusión intermedia $\eq[a][b]$. \begin{prooftree}
+\AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]$}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
+\noLine
+\UnaryInfC{$\Discharge{!A(a) \land !A(b)}{1}$}
+\DeduceC{$\eq[a][b]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\eq[a][b]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$((!A(a) \land !A(b)) \lif \eq[a][b])$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
+\end{prooftree} La subderivación de la parte superior derecha se completa utilizando sus supuestos para mostrar que $\eq[a][c]$ y $\eq[b][c]$. Esto requiere dos !!{derivation}s separadas. La !!{derivation} de $\eq[a][c]$ es la siguiente: \begin{prooftree}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(a) \lif \eq[a][c]$}
+\AxiomC{$\Discharge{!A(a) \land !A(b)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\eq[a][c]$}
+\end{prooftree} De $\eq[a][c]$ y $\eq[b][c]$ derivamos $\eq[a][b]$ por \Elim{\eq}. \end{ex}
+
+\begin{prob} Dé !!{derivation}s de las siguientes !!{formula}s: \begin{enumerate} \item $\lforall[x][\lforall[y][((\eq[x][y] \land !A(x)) \lif !A(y))]]$ \item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif \eq[y][z])]] \lif \lexists[x][(!A(x) \land
+  \lforall[y][(!A(y) \lif \eq[y][x])])]$ \end{enumerate} \end{prob}
+
+\end{document}

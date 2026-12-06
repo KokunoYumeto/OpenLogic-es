@@ -1,0 +1,91 @@
+
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{art}{int}
+\olsection{Introducción}
+
+Para conectar la computabilidad y la lógica, necesitamos una manera de hablar
+de los objetos de la lógica (símbolos, términos, !!{formula}s,
+!!{derivation}s), de las operaciones sobre ellos y de sus propiedades y
+relaciones, de una manera susceptible de tratamiento computacional. Podemos
+hacerlo directamente considerando funciones y relaciones computables sobre
+símbolos, secuencias de símbolos y otros objetos construidos a partir de ellos.
+Puesto que los objetos de la sintaxis lógica son todos finitos y se construyen
+a partir de conjuntos numerables de símbolos, esto es posible para algunos
+modelos de computación. Pero otros modelos de computación ---como las
+funciones recursivas--- están restringidos a los números, sus relaciones y
+sus funciones. Además, en última instancia queremos también poder tratar la
+sintaxis dentro de ciertas teorías, en concreto, de teorías formuladas en el
+lenguaje de la aritmética. En estos casos es necesario \emph{aritmetizar} la
+sintaxis, es decir, representar los objetos sintácticos, las operaciones sobre
+ellos y sus relaciones como números, funciones aritméticas y relaciones
+aritméticas, respectivamente. La idea, que se remonta a Leibniz, consiste en
+asignar números a los objetos sintácticos.
+
+Es relativamente sencillo asignar números a los símbolos como sus ``códigos''.
+Algunos símbolos plantean cierta dificultad, pues, por ejemplo, hay infinitas
+!!{variable}s e incluso infinitos !!{function}s de cada aridad~$n$. Pero, por
+supuesto, es posible asignar números a los símbolos sistemáticamente, de tal
+modo que, por ejemplo, a $\Obj v_2$ y $\Obj v_3$ se les asignen códigos
+diferentes. Las secuencias de símbolos (como los términos y las !!{formula}s)
+plantean una dificultad mayor. Pero, si podemos tratar las secuencias de
+números de manera puramente aritmética (por ejemplo, mediante la codificación
+de secuencias por potencias de primos), podemos extender la codificación de
+símbolos individuales a la codificación de secuencias de símbolos, y después a
+secuencias u otras disposiciones de !!{formula}s, como las !!{derivation}s.
+Esta codificación extendida se denomina ``numeración de G\"odel''. A cada
+término, !!{formula} y !!{derivation} se le asigna un número de G\"odel.
+
+Al codificar las secuencias de símbolos como secuencias de sus códigos y elegir
+un sistema de codificación de secuencias que pueda tratarse mediante funciones
+computables, podemos tratar también los números de G\"odel mediante funciones
+computables. En la práctica, todas las funciones pertinentes serán recursivas
+primitivas. Por ejemplo, tanto computar la longitud de una secuencia como
+computar el $i$-ésimo elemento de una secuencia a partir del código de la
+secuencia son operaciones recursivas primitivas. Si el número que codifica la
+secuencia es, por ejemplo, el número de G\"odel de !!a{formula}~$!A$, vemos de
+inmediato que la longitud de !!a{formula} y el código de su $i$-ésimo símbolo también pueden computarse a partir del número de G\"odel
+de~$!A$. Es algo más difícil demostrar que, por ejemplo, la propiedad de ser
+el número de G\"odel de un término correctamente formado o de una
+!!{derivation} correcta es recursiva primitiva. No obstante, es posible porque
+las secuencias que nos interesan (términos, !!{formula}s, !!{derivation}s) se
+definen inductivamente.
+
+Como ejemplo, considérese la operación de sustitución. Si $!A$ es una fórmula,
+$x$ una variable y $t$ un término, entonces $\Subst{!A}{t}{x}$ es el resultado
+de sustituir toda aparición libre de~$x$ en~$!A$ por~$t$. Supongamos ahora que
+hemos asignado números de G\"odel a $!A$, $x$, $t$, por ejemplo, $k$, $l$ y
+$m$, respectivamente. El mismo esquema asigna un número de G\"odel a
+$\Subst{!A}{t}{x}$, digamos~$n$. Esta correspondencia ---de $k$, $l$ y $m$ a
+$n$--- es el análogo aritmético de la operación de sustitución. Cuando la
+operación de sustitución hace corresponder $!A$, $x$, $t$ con
+$\Subst{!A}{t}{x}$, la función de sustitución aritmetizada hace corresponder
+los números de G\"odel $k$, $l$, $m$ con el número de G\"odel~$n$. Veremos que
+esta función es recursiva primitiva.
+
+La aritmetización de la sintaxis no solo tiene interés abstracto, aunque
+originalmente fue una idea nada trivial que lenguajes como el lenguaje de la
+aritmética, que no vienen provistos de mecanismos para ``hablar de''
+lenguajes, puedan a fin de cuentas formalizar propiedades complejas de las
+expresiones. De ahí solo hay un pequeño paso a preguntar qué puede
+\emph{demostrar} sobre su propio lenguaje una teoría formulada en este
+lenguaje, como la aritmética de Peano (incluido, por ejemplo, si las
+!!{sentence}s son demostrables o verdaderas). Esto nos conduce a los célebres
+teoremas limitativos de G\"odel (sobre la indemostrabilidad) y Tarski (sobre la
+indefinibilidad de la verdad). Pero el recurso de aritmetizar la sintaxis
+también es importante para demostrar algunos resultados importantes de la
+teoría de la computabilidad, por ejemplo, acerca de la potencia computacional
+de las teorías o de la relación entre distintos modelos de computabilidad. La
+aritmetización de la sintaxis sirve como modelo para aritmetizar otros objetos
+y propiedades. Por ejemplo, es posible aritmetizar de manera semejante
+configuraciones y computaciones (por ejemplo, de máquinas de Turing). Esto permite
+simular computaciones de un modelo (por ejemplo, máquinas de Turing) en otro (por
+ejemplo, funciones recursivas).
+
+\end{document}

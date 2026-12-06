@@ -1,0 +1,76 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: modal-validity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{val}
+
+\olsection{Validez}
+
+\begin{explain}
+  Son especialmente interesantes las !!{formula}s verdaderas en todos los
+  modelos; es decir, en todos los mundos de todos los modelos. Representan
+  las proposiciones modales verdaderas con independencia de cómo se
+  interpreten $\Box$ y $\Diamond$, siempre que la interpretación sea
+  «normal» en el sentido de estar generada por alguna relación de
+  accesibilidad sobre mundos posibles. Llamamos \emph{válidas} a tales
+  !!{formula}s. Por ejemplo, $\Box(p \land q) \lif \Box p$ es válida. Sin
+  embargo, algunas !!{formula}s que cabría esperar que fueran válidas a
+  partir de la interpretación alética de $\Box$, como $\Box p \lif p$, no
+  lo son. Parte del interés de los modelos relacionales reside en que
+  distintos tipos de relaciones de accesibilidad permiten representar
+  diferentes interpretaciones de $\Box$ y $\Diamond$. Esto sugiere que no
+  debemos definir la validez solo con respecto a \emph{todos} los modelos,
+  sino con respecto a todos los modelos \emph{de cierto tipo}. Resultará,
+  por ejemplo, que $\Box p \lif p$ es verdadera en todos los modelos donde
+  cada mundo es accesible desde sí mismo; es decir, donde $R$ es reflexiva.
+  Definir la validez con respecto a clases de modelos nos permite formularlo
+  sucintamente: $\Box p \lif p$ es válida en la clase de modelos reflexivos.
+\end{explain}
+
+\begin{defn}
+  !!^a{formula}~$!A$ es \emph{válida} en una clase $\mClass{C}$ de modelos
+  si es verdadera en todo modelo de~$\mClass{C}$ (es decir, en todo mundo de
+  todo modelo de~$\mClass{C}$). Si $!A$ es válida en~$\mClass{C}$,
+  escribimos $\mClass{C} \Entails !A$; y escribimos $\Entails !A$ si $!A$ es
+  válida en la clase de \emph{todos} los modelos.
+\end{defn}
+
+\begin{prop}\ollabel{prop:subset-class}
+  Si $!A$ es válida en $\mClass{C}$, también es válida en toda clase
+  $\mClass{C}' \subseteq \mClass{C}$.
+\end{prop}
+
+\begin{prop}\ollabel{prop:Nec-rule}
+  Si $!A$ es válida, entonces $\Box!A$ también lo es.
+\end{prop}
+
+\begin{proof}
+  Supongamos que $\Entails !A$. Para mostrar que $\Entails \Box!A$, sean
+  $\mModel{M} = \tuple{W, R, V}$ un modelo y $w \in W$. Si $Rww'$, entonces
+  $\mSat{M}{!A}[w']$, pues $!A$ es válida; por tanto, también
+  $\mSat{M}{\Box!A}[w]$. Como $\mModel{M}$ y $w$ eran arbitrarios,
+  $\Entails \Box!A$.
+\end{proof}
+
+\begin{prob}
+  Demuestre que las siguientes fórmulas son válidas:
+  \begin{enumerate}
+  \item $\Box p \lif \Box (q \lif p)$;
+  \item $\Box \lnot \lfalse$;
+  \item $\Box p \lif (\Box q \lif \Box p)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Demuestre que $!A \lif \Box!A$ es válida en la clase $\mClass{C}$ de
+  modelos $\mModel{M} = \tuple{W, R, V}$ donde $W = \{w\}$. Análogamente,
+  demuestre que $!B \lif \Box !A$ y $\Diamond !A \lif !B$ son válidas en
+  la clase de modelos $\mModel{M} = \tuple{W, R, V}$ donde
+  $R = \emptyset$.
+\end{prob}
+
+\end{document}

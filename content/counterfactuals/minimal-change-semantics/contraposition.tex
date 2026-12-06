@@ -1,0 +1,64 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: transitivity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{min}{cpo}
+
+\olsection{Contraposición}
+
+Los condicionales materiales y los estrictos son equivalentes a sus
+contrapositivas. Los contrafácticos no lo son. He aquí un ejemplo debido a
+Kratzer:
+\begin{quote}
+  Si Goethe no hubiera muerto en 1832, (aun así) estaría muerto ahora.
+
+  Si Goethe no estuviera muerto ahora, habría muerto en 1832.
+\end{quote}
+La primera oración es verdadera: los seres humanos no viven cientos de años. La
+segunda es claramente falsa: si Goethe no estuviera muerto ahora, seguiría
+vivo y, por tanto, no podría haber muerto en 1832.
+
+\begin{ex}\ollabel{ex:contraposition-counterex}
+  La semántica de esferas invalida la contraposición; es decir, tenemos $p
+  \cif q \Entails/ \lnot q \cif \lnot p$. Interprétese $p$ como ``Goethe
+  no murió en 1832'' y $q$ como ``Goethe está muerto ahora''. Podemos
+  representar esto en un modelo $\mModel{M} = \tuple{W, O, V}$ con $W =
+  \{w, w_1, w_2\}$, $O_w = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$ y $V(q) = \{w, w_1\}$. Así, $w$ es el mundo actual
+  en el que Goethe murió en 1832 y sigue muerto; $w_1$ es el
+  mundo (cercano) en el que Goethe murió, digamos, en 1833 y sigue muerto;
+  y $w_2$ es un mundo (remoto) en el que Goethe sigue vivo.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6,layerwidth=1.5]\tiny
+  \spheresystem{3}
+  \begin{scope}
+    \clip \propositionplot{0}{.8}{50}{4.5} -- (4.5,-4.5) -- (-4.5,-4.5) -- (-4.5,4.5) -- (4.5,4.5);
+    \spherelayer{3}
+  \end{scope}
+  \propositionintersect{0}{2}{110}{5.5}
+  \proposition{0}{.8}{50}{4.5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{0}{2}{node[world] {$w_1$}}
+  \spherepos{-50}{3}{node[world] {$w_2$}}
+  \spherepos{28}{3}{node {$q$}}
+  \spherepos{42}{3}{node {$\lnot q$}}
+  \spherepos{-55}{4}{node {$p$}}
+  \spherepos{-67}{4}{node {$\lnot p$}}
+\end{tikzpicture}
+\caption{Contraejemplo a la contraposición}
+\ollabel{fig:contraposition}
+\end{center}
+\end{figure}
+Hay una esfera que admite $p$, $S =
+\{w, w_1\}$, y $p \lif q$ es verdadera en todos los mundos que contiene, de modo que $\mSat{M}{p
+  \cif q}[w]$. Sin embargo, la única esfera que admite $\lnot q$, $\{w, w_1,
+w_2\}$, contiene un mundo, a saber,~$w_2$, en el que $q$ es falso y $p$ es
+verdadero, de modo que $\mSat/{M}{\lnot q \lif \lnot p}[w_2]$.
+\end{ex}
+
+\end{document}

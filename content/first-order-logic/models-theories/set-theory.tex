@@ -1,0 +1,182 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: set-theory
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{mat}{set}
+
+\olsection{La teoría de conjuntos}
+
+Casi todas las matemáticas pueden desarrollarse en la teoría de conjuntos.
+Desarrollarlas en esta teoría supone varias cosas. En primer lugar, requiere
+un conjunto de axiomas para la relación~$\in$. Se han elaborado diversos
+sistemas de axiomas, a veces con propiedades incompatibles de~$\in$. Entre
+ellos destaca el sistema axiomático conocido como $\Log{ZFC}$, la teoría de
+conjuntos de Zermelo--Fraenkel con el axioma de elección: es, con gran
+diferencia, el más utilizado y estudiado, porque resulta que sus axiomas
+bastan para demostrar casi todo cuanto los matemáticos esperan poder
+demostrar. Pero, antes de establecerlo, es preciso aclarar cómo podemos
+siquiera \emph{expresar} todo lo que los matemáticos desean expresar. Para
+empezar, el lenguaje no contiene !!{constant}s ni !!{function}s, por lo que
+a primera vista no está claro que podamos hablar de conjuntos particulares
+(como $\emptyset$ o $\Nat$), de operaciones con conjuntos (como $X \cup Y$
+y $\Pow{X}$), y mucho menos de otras construcciones que incluyen objetos
+distintos de los conjuntos, como relaciones y funciones.
+
+Para comenzar, «es elemento de» no es la única relación que nos interesa:
+«es subconjunto de» parece casi igual de importante. Sin embargo, podemos
+\emph{definir} «es subconjunto de» mediante «es elemento de». Para ello,
+debemos encontrar !!a{formula}~$!A(x, y)$ del lenguaje de la teoría de
+conjuntos que sea satisfecha por un par de conjuntos~$\tuple{X, Y}$ si y
+solo si $X \subseteq Y$. Pero $X$ es un subconjunto de $Y$ precisamente
+cuando todos los !!{element}s de~$X$ son también !!{element}s de~$Y$. Por
+tanto, podemos definir $\subseteq$ mediante la fórmula
+\[
+\lforall[z][(z \in x \lif z \in y)]
+\]
+Cada vez que queramos utilizar la relación~$\subseteq$ en una fórmula,
+podremos utilizar en su lugar esa fórmula (sustituyendo convenientemente
+$x$ e $y$ y renombrando la variable ligada~$z$ si fuera necesario). Por
+ejemplo, la extensionalidad de los conjuntos significa que, si dos
+conjuntos cualesquiera~$x$ e $y$ están contenidos el uno en el otro,
+entonces $x$ e $y$ deben ser el mismo conjunto. Esto puede expresarse como
+$\lforall[x][\lforall[y][((x \subseteq y \land y
+    \subseteq x) \lif x = y)]]$ o, si sustituimos $\subseteq$ por la
+definición anterior, como
+\[
+\lforall[x][\lforall[y][((\lforall[z][(z \in x \lif z \in y)] \land
+    \lforall[z][(z \in y \lif z \in x)]) \lif x = y)]]. 
+\]
+Este es, de hecho, uno de los axiomas de $\Log{ZFC}$: el «axioma de
+extensionalidad».
+
+No hay ningún !!{constant} para $\emptyset$, pero podemos expresar «$x$
+es vacío» mediante $\lnot \lexists[y][y \in x]$. Entonces «$\emptyset$
+existe» se convierte en la !!{sentence}~$\lexists[x][\lnot
+\lexists[y][y \in x]]$. Este es otro axioma de~$\Log{ZFC}$. (Obsérvese que
+el axioma de extensionalidad implica que solo hay un conjunto vacío.) Cada
+vez que queramos hablar de $\emptyset$ en el lenguaje de la teoría de
+conjuntos, lo escribiremos como «existe un conjunto que es vacío y \dots».
+Como ejemplo, para expresar que $\emptyset$ es un subconjunto de todo
+conjunto, podríamos escribir
+\[
+\lexists[x][(\lnot\lexists[y][y \in x] \land \lforall[z][x \subseteq
+    z])]
+\]
+donde, por supuesto, $x \subseteq z$ tendría a su vez que sustituirse por su
+definición.
+
+Para hablar de operaciones con conjuntos, como $X \cup Y$ y $\Pow{X}$,
+debemos emplear un procedimiento parecido. El lenguaje de la teoría de
+conjuntos no tiene símbolos de función, pero podemos expresar las relaciones
+funcionales $X \cup Y = Z$ y $\Pow{X} = Y$ mediante
+\begin{align*}
+& \lforall[u][((u \in x \lor u \in y) \liff u \in z)]\\
+& \lforall[u][(u \subseteq x \liff u \in y )]
+\end{align*}
+porque los !!{element}s de $X \cup Y$ son exactamente los conjuntos que son
+!!{element}s de~$X$ o !!{element}s de~$Y$, y los !!{element}s de $\Pow{X}$
+son exactamente los subconjuntos de~$X$. Sin embargo, esto no nos permite
+utilizar $x \cup y$ ni $\Pow{x}$ como si fueran términos: solo podemos
+utilizar las !!{formula}s completas que definen las relaciones $X \cup Y =
+Z$ y $\Pow{X} = Y$. De hecho, aún no hemos establecido que estas relaciones se satisfagan para cualesquiera conjuntos dados, es decir, que las uniones y los conjuntos potencia
+existan siempre. Por ejemplo, la !!{sentence}
+$\lforall[x][\lexists[y][\Pow{x} = y]]$ es otro axioma
+de~$\Log{ZFC}$ (el axioma del conjunto potencia).
+
+¿Y qué ocurre con los pares ordenados o las funciones? Aquí debemos explicar
+de qué manera podemos concebir los pares ordenados y las funciones como
+clases especiales de conjuntos. Una forma de definir el par ordenado
+$\tuple{x, y}$ es como el conjunto $\{\{x\}, \{x, y\}\}$. Pero, como antes,
+no podemos introducir !!a{function} que nombre este conjunto; solo podemos
+definir la relación $\tuple{x, y} = z$, es decir, $\{\{x\}, \{x, y\}\} = z$:
+\[
+\lforall[u][(u \in z \liff (\lforall[v][(v \in u \liff v = x)] \lor
+  \lforall[v][(v \in u \liff (v = x \lor v = y))]))]
+\]
+Esto dice que los !!{element}s~$u$ de~$z$ son exactamente aquellos
+conjuntos cuyo único !!{element} es $x$ o cuyos únicos !!{element}s son $x$
+e~$y$ (en otras palabras, aquellos conjuntos que son idénticos a $\{x\}$ o
+idénticos a $\{x, y\}$). Una vez establecido esto, podemos expresar otras
+cosas, por ejemplo, que $X \times Y = Z$:
+\[
+\lforall[z][(z \in Z \liff \lexists[x][\lexists[y][(x \in
+        X \land y \in Y \land \tuple{x, y} = z)]])]
+\]
+
+Una función $f \colon X \to Y$ puede concebirse como la relación $f(x) =
+y$, es decir, como el conjunto de pares~$\Setabs{\tuple{x,y}}{f(x) = y}$.
+Podemos decir entonces que un conjunto~$f$ es una función de $X$ en $Y$ si
+(a) es una relación $\subseteq X \times Y$, (b) es total, es decir, para
+todo $x \in X$ hay algún $y \in Y$ tal que $\tuple{x, y} \in f$, y (c) es
+funcional, es decir, siempre que $\tuple{x, y}, \tuple{x, y'} \in f$, se
+cumple $y = y'$ (porque los valores de las funciones deben ser únicos). Por
+tanto, «$f$ es una función de $X$ en $Y$» puede escribirse como:
+\begin{align*}
+ \lforall[u][(u \in f \lif {}] & \lexists[x][\lexists[y][(x \in X \land y \in
+      Y \land \tuple{x, y} = u)]]) \land {}\\
+ \lforall[x][(x \in X \lif {}] &
+      (\lexists[y][(y \in Y \land \mathrm{maps}(f, x, y))] \land {}\\
+& (\lforall[y][\lforall[y'][((\mathrm{maps}(f, x, y) \land
+    \mathrm{maps}(f, x, y')) \lif y = y')]])))
+\end{align*}
+donde $\mathrm{maps}(f, x, y)$ abrevia $\lexists[v][(v \in f \land
+  \tuple{x, y} = v)]$ (esta !!{formula} expresa «$f(x) = y$»).
+
+Tampoco es difícil expresar ahora que $f\colon X \to Y$ es
+!!{injective}; por ejemplo:
+\begin{multline*}
+ f \colon X \to Y \land \lforall[x][\lforall[x'][((x \in X \land x' \in
+     X \land {}]] \\
+ \lexists[y][(\mathrm{maps}(f, x, y) \land \mathrm{maps}(f,
+        x', y))]) \lif x = x')
+\end{multline*}
+Una función~$f\colon X \to Y$ es !!{injective} si y solo si, cuando $f$
+envía $x, x' \in X$ a un mismo~$y$, se cumple $x = x'$. Si abreviamos esta
+fórmula como $\mathrm{inj}(f, X, Y)$, ya estamos en condiciones de formular
+en el lenguaje de la teoría de conjuntos algo tan poco trivial como el
+teorema de Cantor: no existe ninguna función !!{injective} de $\Pow{X}$ en
+$X$:
+\[
+\lforall[X][\lforall[Y][(\Pow{X} = Y \lif
+    \lnot\lexists[f][\mathrm{inj}(f, Y, X)])]]
+\]
+
+Podría pensarse que la teoría de conjuntos requiere otro axioma que garantice
+la existencia de un conjunto para cada propiedad definitoria. Si $!A(x)$ es
+una fórmula de la teoría de conjuntos con la variable~$x$ libre, elegimos una variable $y$ distinta de $x$ que no aparezca libre en $!A(x)$ y podemos
+considerar el cierre universal de la fórmula siguiente respecto de sus demás variables libres
+\[
+\lexists[y][\lforall[x][(x \in y \liff !A(x))]].
+\]
+Esta !!{sentence} afirma que existe un conjunto~$y$ cuyos !!{element}s son
+todos y solo los $x$ que satisfacen~$!A(x)$. Este esquema se denomina
+«principio de comprensión». Parece muy útil; por desgracia, es
+inconsistente. Si tomamos $!A(x) \ident \lnot x \in x$, el principio de
+comprensión afirma
+\[
+\lexists[y][\lforall[x][(x \in y \liff x \notin x)]],
+\]
+es decir, afirma la existencia de un conjunto de todos los conjuntos que no
+son !!{element}s de sí mismos. Tal conjunto no puede existir: esta es la
+paradoja de Russell. De hecho, $\Log{ZFC}$ contiene una versión restringida
+---y consistente--- de este principio, el principio de separación:
+\[
+\lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
+      !A(x)))]]].
+\]
+También aquí se exige que $y$ no aparezca libre en $!A(x)$ y se toma el cierre universal respecto de las variables libres restantes.
+
+\begin{prob}
+Demuestre que el principio de comprensión es inconsistente dando
+!!a{derivation} que muestre
+\[
+\lexists[y][\lforall[x][(x \in y \liff x \notin x)]] \Proves \lfalse.
+\]
+Puede ser útil demostrar primero $(A \lif \lnot A) \land (\lnot A \lif A)
+\Proves \lfalse$.
+\end{prob}
+\end{document}

@@ -1,0 +1,150 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: comparing-sizes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{car}
+
+\olsection{Conjuntos de tamaños distintos y teorema de Cantor}
+
+\begin{explain}
+Hemos formulado con precisión la idea de que dos conjuntos tienen el mismo
+tamaño. También podemos formular con precisión la idea de que un conjunto es
+menor que otro. Nuestra definición de «es menor que (o equipotente a)»
+requerirá, en lugar de !!a{bijection} entre los conjuntos, !!a{injection} del
+primer conjunto en el segundo. Si existe tal función, el tamaño del primer
+conjunto es menor o igual que el del segundo. Intuitivamente, !!a{injection}
+de un conjunto en otro garantiza que la imagen de la función posee al menos
+tantos !!{element}s como el dominio, pues dos !!{element}s distintos del
+dominio no se aplican al mismo !!{element} de la imagen.
+\end{explain}
+
+\begin{defn}
+$A$ \emph{no es mayor que}~$B$, lo que se escribe $\cardle{A}{B}$, si y solo
+si existe !!a{injection} $f \colon A \to B$.
+\end{defn}
+
+Es evidente que esta relación es reflexiva y transitiva, pero no simétrica
+(esto se deja como ejercicio). También podemos introducir una noción que
+afirma que un conjunto es (estrictamente) menor que otro.
+
+\begin{defn}
+$A$ es \emph{menor que}~$B$, lo que se escribe $\cardless{A}{B}$, si y solo
+si existe !!a{injection}~$f\colon A \to B$, pero no existe ninguna
+!!{bijection}~$g\colon A \to B$; es decir, $\cardle{A}{B}$ y
+$\cardneq{A}{B}$.
+\end{defn}
+
+Es evidente que esta relación es irreflexiva y transitiva. (Esto se deja como
+ejercicio.) Mediante esta notación podemos decir que un conjunto $A$ es
+!!{enumerable} si y solo si $\cardle{A}{\Nat}$ y, usando el axioma de elección, que $A$ es
+!!{nonenumerable} si y solo si $\cardless{\Nat}{A}$. Esto nos permite
+reformular
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{%
+\olref[sfr][siz][nen-alt]{thm:nonenum-pownat}
+como la observación de que
+$\cardless{\Nat}{\Pow{\Nat}}$}{%
+\olref[sfr][siz][nen]{thm:nonenum-pownat}
+como la observación de que $\cardless{\PosInt}{\Pow{\PosInt}}$}. De hecho,
+\citet{Cantor1892} demostró que esta última afirmación es \emph{completamente
+general}:
+
+\begin{thm}[Cantor]\ollabel{thm:cantor}
+$\cardless{A}{\Pow{A}}$ para todo conjunto $A$.
+\end{thm}
+
+\begin{proof}
+La aplicación $f(x) = \{x\}$ es !!a{injection} $f \colon A \to \Pow{A}$,
+pues, si $x \neq y$, entonces también $\{x\} \neq \{y\}$ por
+extensionalidad, y por ello $f(x) \neq f(y)$. Así pues,
+$\cardle{A}{\Pow{A}}$.
+
+\begin{editorial}
+Presentamos la demostración detallada si está presente \olref[nen]{sec}; en
+caso contrario, presentamos una demostración más rápida, correspondiente a
+\olref[nen-alt]{sec}.
+\end{editorial}
+
+\oliflabeldef{sfr:siz:nen:sec}{%
+  Mostraremos ahora que no puede existir una función !!{surjective}~$g\colon A
+  \to \Pow{A}$, y mucho menos una función !!{bijective}, y por tanto que
+  $\cardneq{A}{\Pow{A}}$. Supongamos, en efecto, que $g\colon A \to
+  \Pow{A}$. Como $g$ es total, cada $x \in A$ se aplica a un subconjunto
+  $g(x) \subseteq A$. Podemos mostrar que $g$ no puede ser sobreyectiva.
+  Para ello, definimos un subconjunto~$\overline{A} \subseteq A$ que, por
+  definición, no puede pertenecer a la imagen de~$g$. Sea
+  \[
+  \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
+  \]
+  Como $g(x)$ está definido para todo $x \in A$, $\overline{A}$ es
+  claramente un subconjunto bien definido de~$A$. Pero no puede pertenecer
+  a la imagen de~$g$. Sea $x \in A$ arbitrario; mostraremos que
+  $\overline{A} \neq g(x)$. Si $x \in g(x)$, entonces no satisface $x
+  \notin g(x)$ y, por la definición de~$\overline{A}$, tenemos $x \notin
+  \overline{A}$. Si $x \notin g(x)$, satisface la propiedad que
+  define~$\overline{A}$; es decir, $x \in A$ y $x \notin g(x)$, por lo que $x \in \overline{A}$. Como $x$
+  era arbitrario, esto muestra que para cada $x \in A$, $x \in
+  g(x)$ si y solo si $x \notin \overline{A}$, y por tanto $g(x) \neq
+  \overline{A}$. En otras palabras, $\overline{A}$ no puede pertenecer a la
+  imagen de~$g$, lo que contradice la suposición de que~$g$ es sobreyectiva.}{
+  Queda por demostrar que $\cardneq{A}{\Pow{A}}$. Por reducción al absurdo,
+  supongamos que $\cardeq{A}{\Pow{A}}$; es decir, que existe alguna
+  !!{bijection} $g \colon A \to \Pow{A}$. Consideremos ahora:
+  \[
+    D = \Setabs{x \in A}{x \notin g(x)}
+  \]
+  Obsérvese que $D \subseteq A$, por lo que $D \in \Pow{A}$. Como $g$ es
+  !!a{bijection}, existe algún $y \in A$ tal que $g(y) = D$. Pero entonces
+  tenemos:
+  \[
+    y \in g(y) \text{ si y solo si } y \in D \text{ si y solo si } y \notin g(y).
+  \]
+  Esto es una contradicción; por tanto, $\cardneq{A}{\Pow{A}}$.}{}
+\end{proof}
+
+\begin{explain}
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{Es instructivo comparar la
+  demostración de \olref{thm:cantor} con la de
+  \olref[nen]{thm:nonenum-pownat}. Allí mostramos que, para cualquier lista
+  $Z_1$, $Z_2$, \dots, de subconjuntos de~$\PosInt$, puede construirse un
+  conjunto~$\overline{Z}$ de números que con seguridad no está en la lista.
+  La garantía se debía a que, para todo $n \in \PosInt$, $n \in Z_n$ si y
+  solo si $n \notin \overline{Z}$. De este modo siempre hay algún número que
+  es !!a{element} de uno de los conjuntos $Z_n$ y $\overline{Z}$, pero no
+  del otro. Aquí seguimos la misma idea, salvo que los índices~$n$ son ahora
+  !!{element}s de~$A$ en lugar de~$\PosInt$. El conjunto $\overline{A}$ se
+  define de modo que sea distinto de~$g(x)$ para cada $x \in A$, porque $x
+  \in g(x)$ si y solo si $x \notin \overline{A}$. De nuevo, siempre hay
+  !!a{element} de~$A$ que es !!a{element} de uno de $g(x)$ y
+  $\overline{A}$, pero no del otro. Y, así como $\overline{Z}$ no puede estar
+  en la lista $Z_1$, $Z_2$, \dots, $\overline{A}$ no puede pertenecer a la
+  imagen de~$g$.}{}
+
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{Es instructivo comparar la
+  demostración de \olref{thm:cantor} con la de
+  \olref[nen-alt]{thm:nonenum-pownat}. Allí mostramos que, para cualquier
+  lista $N_0$, $N_1$, $N_2$, \dots, de subconjuntos de~$\Nat$, podemos
+  construir un conjunto~$D$ de números que con seguridad no está en la
+  lista. La garantía se debía a que $n \in N_n$ si y solo si $n \notin D$,
+  para todo $n \in \Nat$. Aquí seguimos la misma idea, salvo que los
+  índices~$n$ son ahora !!{element}s de~$A$ en lugar de~$\Nat$. El conjunto
+  $D$ se define de modo que sea distinto de~$g(x)$ para cada $x \in A$,
+  porque $x \in g(x)$ si y solo si $x \notin D$.}{}
+
+También vale la pena comparar esta demostración con la de la paradoja de
+Russell, \olref[sfr][set][rus]{thm:russells-paradox}. De hecho, el teorema de
+Cantor inspiró la propia paradoja de Russell.
+\end{explain}
+
+\begin{prob}
+  Demuestre que no puede existir !!a{injection} $g\colon \Pow{A} \to A$ para
+  ningún conjunto~$A$. Sugerencia: suponga que $g\colon \Pow{A} \to A$ es
+  !!{injective}. Considere $D = \Setabs{g(B)}{B \subseteq A \text{ y }
+  g(B) \notin B}$. Sea $x = g(D)$. Utilice el hecho de que $g$ es
+  !!{injective} para obtener una contradicción.
+\end{prob}
+
+\end{document}

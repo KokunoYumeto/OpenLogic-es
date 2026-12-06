@@ -1,0 +1,111 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{fra}
+
+\olsection{Completitud respecto de marcos}
+
+El teorema de completitud para \Log{K} se puede extender a otros sistemas modales, una vez que demostramos que el modelo canónico para una lógica dada tiene la propiedad de marco correspondiente.
+
+\begin{thm}\ollabel{thm:completeframeprops} Si una lógica modal normal consistente $\Sigma$ contiene una de las !!{formula}s en el lado izquierdo de \olref{tab:correspondencetable}, entonces el modelo canónico para~$\Sigma$ tiene la propiedad correspondiente en el lado derecho. \end{thm}
+
+\begin{table}[htp] \centering \begin{tabular}{| l || l |} \hline \emph{Si $\Sigma$ contiene \dots} & \emph{\dots el modelo canónico para $\Sigma$ es:} \\ \hline \hline \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad serial; \\ \hline \Ax{T}:\;\; $\Box!A \lif !A$ &\quad reflexivo;\\ \hline \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad simétrico; \\ \hline \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad transitivo; \\ \hline \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad euclidiano.\\ \hline \end{tabular} \caption{Hechos básicos de correspondencia.} \ollabel{tab:correspondencetable} \end{table}
+
+\begin{proof} Consideramos cada caso por separado.
+
+  Supongamos que $\Sigma$ contiene \Ax{D} y sea $\Delta \in W^\Sigma$; necesitamos demostrar que existe un $\Delta'$ tal que $R^\Sigma
+  \Delta\Delta'$. Es suficiente demostrar que $\Box^{-1}\Delta$ es consistente con $\Sigma$, porque entonces, según el lema de Lindenbaum, hay un conjunto $\Sigma$-consistente completo $\Delta' \supseteq
+  \Box^{-1}\Delta$, y por definición de $R^\Sigma$ \iftag{prvBox}{}{y por \olref[mod]{lem:box-iff-diamond} }tenemos $R^\Sigma \Delta\Delta'$. Supongamos entonces, por reducción al absurdo, que $\Box^{-1}\Delta$ no es \emph{$\Sigma$-consistente}, es decir, que $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$. Por \olref[mod]{lem:box2}, $\Delta \Proves[\Sigma] \Box\lfalse$ y, dado que $\Sigma$ contiene \Ax{D}, también $\Delta \Proves[\Sigma] \Diamond\lfalse$. Pero $\Sigma$ es normal, de modo que $\Sigma \Proves \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot}); por tanto, también $\Delta
+  \Proves[\Sigma] \lnot\Diamond \lfalse$, en contra de la consistencia de~$\Delta$.
+
+  Ahora supongamos que $\Sigma$ contiene \Ax{T} y sea $\Delta \in
+  W^\Sigma$. Queremos mostrar $R^\Sigma \Delta\Delta$, es decir, \iftag{prvBox}{}{ por \olref[mod]{lem:box-iff-diamond},} $\Box^{-1}\Delta \subseteq \Delta$. Pero si $\Box!A \in \Delta$ entonces por \Ax{T} también $!A \in \Delta$, como se quería.
+
+  Ahora supongamos que $\Sigma$ contiene \Ax{B}, y supongamos $R^\Sigma
+  \Delta\Delta'$ para $\Delta$, $\Delta' \in W^\Sigma$. Necesitamos mostrar que $R^\Sigma \Delta'\Delta$, es decir, \iftag{prvBox}{ $\Box^{-1}\Delta' \subseteq \Delta$. Por \olref[mod]{lem:box-iff-diamond}, esto equivale a}{} $\Diamond\Delta \subseteq \Delta'$. Supongamos entonces $!A \in \Delta$. Por \Ax{B}, también $\Box\Diamond!A \in \Delta$. Por la hipótesis $R^\Sigma \Delta\Delta'$\iftag{prvBox}{}{ y por \olref[mod]{lem:box-iff-diamond}}, tenemos que $\Box^{-1}\Delta
+  \subseteq \Delta'$, y por tanto $\Diamond!A \in \Delta'$, como se requería.
+
+  Ahora supongamos que $\Sigma$ contiene \Ax{4} y supongamos $R^\Sigma
+  \Delta_1\Delta_2$ y $R^\Sigma \Delta_2\Delta_3$. Necesitamos mostrar $R^\Sigma \Delta_1\Delta_3$. De las hipótesis\iftag{prvBox}{}{ y \olref[mod]{lem:box-iff-diamond}} tenemos tanto $\Box^{-1}\Delta_1
+  \subseteq \Delta_2$ como $\Box^{-1}\Delta_2 \subseteq \Delta_3$. Para mostrar $R^\Sigma \Delta_1\Delta_3$ basta con mostrar $\Box^{-1}\Delta_1 \subseteq \Delta_3$. Sea $!B \in
+  \Box^{-1}\Delta_1$, es decir, $\Box!B \in \Delta_1$. Por \Ax{4}, también $\Box\Box!B \in \Delta_1$ y, por hipótesis, obtenemos primero que $\Box!B \in \Delta_2$ y después que $!B \in \Delta_3$, como se desea.
+
+  Ahora supongamos que $\Sigma$ contiene \Ax{5}, supongamos $R^\Sigma
+  \Delta_1\Delta_2$ y $R^\Sigma \Delta_1\Delta_3$. Necesitamos mostrar $R^\Sigma \Delta_2\Delta_3$. La primera hipótesis da $\Box^{-1}\Delta_1 \subseteq \Delta_2$\iftag{prvBox}{}{ por \olref[mod]{lem:box-iff-diamond}}, y la segunda hipótesis equivale a $\Diamond\Delta_3 \subseteq \Delta_1$\iftag{prvBox}{, por \olref[mod]{lem:box-iff-diamond}}{}.  Para mostrar $R^\Sigma
+  \Delta_2\Delta_3$\iftag{prvBox}{, por \olref[mod]{lem:box-iff-diamond}, basta con}{ tenemos que} mostrar $\Diamond\Delta_3 \subseteq \Delta_2$. Sea $\Diamond!A \in
+  \Diamond\Delta_3$, es decir, $!A \in \Delta_3$. Por la segunda hipótesis $\Diamond!A \in \Delta_1$ y por \Ax{5}, $\Box\Diamond!A \in
+  \Delta_1$ también. Pero ahora la primera hipótesis da $\Diamond!A \in
+  \Delta_2$, como se desea.   \end{proof}
+
+Como corolario obtenemos resultados de completitud para varios sistemas. Por ejemplo, sabemos que $\Log{S5} = \Log{KT5} =
+\Log{KTB4}$ es completo con respecto a la clase de todos los modelos reflexivos y euclidianos, que es la misma que la clase de todos los modelos reflexivos, simétricos y transitivos.
+
+\begin{thm}\ollabel{thm:generaldet} Sean $\mClass{C}_\Ax{D}$, $\mClass{C}_\Ax{T}$, $\mClass{C}_\Ax{B}$, $\mClass{C}_\Ax{4}$ y $\mClass{C}_\Ax{5}$ las clases de todos los modelos seriales, reflexivos, simétricos, transitivos y euclidianos, respectivamente. Entonces, para cualesquiera esquemas $!A_1$, \dots, $!A_n$ entre \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} y \Ax{5}, el sistema $\Log{K}!A_1 \dots !A_n$ está determinado por la clase de modelos $\mClass{C} = \mClass{C}_{!A_1} \cap \dots
+  \cap \mClass{C}_{!A_n}$.  \end{thm}
+
+\begin{prop} Sea $\Sigma$ una lógica modal normal consistente; entonces: \begin{enumerate} \item\ollabel{prop:anotherfive-a}%
+ Si $\Sigma$ contiene el esquema $\Diamond!A \lif \Box 
+    !A$ entonces el modelo canónico para $\Sigma$ es parcialmente funcional.    \item Si $\Sigma$ contiene el esquema $\Diamond!A \liff \Box 
+    !A$ entonces el modelo canónico para $\Sigma$ es funcional.    \item Si $\Sigma$ contiene el esquema $\Box\Box!A \lif \Box 
+    !A$ entonces el modelo canónico para $\Sigma$ es débilmente denso.    \end{enumerate} (consulte \olref[frd][acc]{tab:anotherfive} para obtener definiciones de estas propiedades de marco). \end{prop}
+
+\begin{proof} \begin{enumerate} \item Supongamos que $\Sigma$ contiene el esquema $\Diamond !A \lif
+    \Box !A$, para demostrar que $R^\Sigma$ es parcialmente funcional necesitamos demostrar que para cualquier $\Delta_1$, $\Delta_2$, $\Delta_3 \in
+    W^\Sigma$, si $R^\Sigma \Delta_1\Delta_2$ y $R^\Sigma
+    \Delta_1\Delta_3$ entonces $\Delta_2=\Delta_3$. De $R^\Sigma
+    \Delta_1\Delta_2$ se sigue $\Box^{-1}\Delta_1 \subseteq \Delta_2$ y de $R^\Sigma \Delta_1\Delta_3$ también se sigue $\Box^{-1}\Delta_1
+    \subseteq \Delta_3$\iftag{prvBox}{}{, ambos por \olref[mod]{lem:box-iff-diamond}}. La identidad $\Delta_2=\Delta_3$ seguirá si podemos establecer las dos inclusiones $\Delta_2 \subseteq \Delta_3$ y $\Delta_3 \subseteq
+    \Delta_2$. Para la primera inclusión, sea $!A \in \Delta_2$; luego $\Diamond!A \in \Delta_1$, y por el esquema y cierre deductivo de $\Delta_1$ también $\Box!A \in \Delta_1$, de donde por la hipótesis de que $R^\Sigma \Delta_1\Delta_3$, $!A \in \Delta_3$. La segunda inclusión es similar.
+
+  \item Esto se desprende inmediatamente de la parte~\olref{prop:anotherfive-a} y la demostración de serialidad en \olref{thm:completeframeprops}.\item Supongamos que $\Sigma$ contiene el esquema $\Box\Box!A \lif \Box!A$ y para mostrar que $R^\Sigma$ es débilmente denso, sea $R^\Sigma
+    \Delta_1\Delta_2$. Necesitamos demostrar que existe un conjunto $\Sigma$-consistente completo $\Delta_3$ tal que $R^\Sigma
+    \Delta_1\Delta_3$ y $R^\Sigma \Delta_3\Delta_2$. Sea: \[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \] Es suficiente demostrar que $\Gamma$ es consistente con $\Sigma$, pues luego, mediante el lema de Lindenbaum, se puede extender a un conjunto $\Sigma$-consistente completo~$\Delta_3$ tal que $\Box^{-1}\Delta_1
+    \subseteq \Delta_3$ y $\Diamond\Delta_2 \subseteq \Delta_3$, es decir, $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{ (por \olref[mod]{lem:box-iff-diamond})} y $R^\Sigma
+    \Delta_3\Delta_2$\iftag{prvBox}{ (por \olref[mod]{lem:box-iff-diamond})}{}.
+
+    Supongamos, por reducción al absurdo, que $\Gamma$ no es consistente. Entonces existen !!{formula}s $\Box!A_1$, \dots, $\Box!A_n \in \Delta_1$ y $!B_1$, \dots,~$!B_m \in \Delta_2$ tales que \[!A_1, \dots,
+    !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+    \lfalse.\] Podemos suponer que ambas listas son no vacías: si hace falta, añadimos una tautología a la lista de las $!A_i$ o de las $!B_j$. Su necesidad pertenece a $\Delta_1$ por normalidad, y la tautología pertenece a $\Delta_2$ por cierre deductivo; añadir premisas conserva la derivación. Dado que $\Diamond (!B_1 \land \dots \land !B_m) \to
+    (\Diamond!B_1 \land \dots \land \Diamond!B_m)$ es !!{derivable} en toda lógica modal normal, argumentamos lo siguiente, contradiciendo la consistencia de~$\Delta_2$: \begin{align*}
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{por el teorema de deducción}\\
+      & \qquad\text{\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction} y \Taut} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{ya que $\Sigma$ es normal} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{por \PL} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{por la equivalencia entre $\Box\lnot$ y $\lnot\Diamond$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{por \olref[mod]{lem:box1}} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{por esquema $\Box\Box!A \lif \Box!A$} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{por monotonía, \olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-monotonicity}} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{por cierre deductivo}; \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{por }
+      R^\Sigma \Delta_1\Delta_2. 
+    \end{align*} \end{enumerate} \end{proof}
+
+Sobre la base de estos ejemplos, uno podría pensar que cada sistema~$\Sigma$ de lógica modal es \emph{completo}, en el sentido de que demuestra cada fórmula que es válida en cada marco en el que cada teorema de $\Sigma$ es válido. Desgraciadamente existen muchos sistemas que no son completos en este sentido.
+
+\end{document}

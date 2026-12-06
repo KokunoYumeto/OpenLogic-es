@@ -1,0 +1,45 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{com}
+\olsection{Las funciones \usetoken{p}{lambda definable} están cerradas bajo composición}
+
+\begin{lem}
+Las funciones !!{lambda definable}s están cerradas bajo composición.
+\end{lem}
+
+\begin{proof}
+Consideremos primero el caso en que las funciones interiores son totales.
+Supóngase que $f$ se define por composición a partir de $h$, $g_0,$
+\dots,~$g_{k-1}$. Suponiendo que $h$, $g_0$, \dots,~$g_{k-1}$ son
+$\lambd$-definidas por $H$, $G_0$, \dots,~$G_{k-1}$, respectivamente,
+debemos encontrar un término~$F$ que $\lambd$-defina~$f$. Pero podemos
+definir simplemente~$F$ mediante
+\[
+F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
+\dots, G_{k-1}(x_0, \dots, x_{l-1})).
+\]
+En otras palabras, el lenguaje del cálculo lambda es muy adecuado para
+representar la composición.
+
+En este caso, cada término interior aplicado a numerales se reduce al
+numeral de su valor. Por tanto, la expresión anterior tiene exactamente el
+comportamiento de $H$ sobre esos valores, tanto si $h$ está definida como
+si no lo está. Para funciones interiores parciales, esta construcción por
+sí sola no basta: $H$ podría descartar un argumento sin forma normal.
+El caso general del lema se obtiene combinando
+\olref[lam][int][cmp]{thm:lambda-computable} con
+\olref[lam][int][lrp]{thm:computable-lambda}, pues las funciones computables
+parciales están cerradas bajo composición. Esta dependencia no es circular:
+la demostración del segundo teorema usa únicamente el caso de funciones
+interiores totales demostrado aquí, la recursión primitiva de funciones
+totales y la búsqueda con extracción del resultado en la rama de éxito.
+
+\end{proof}
+
+\end{document}

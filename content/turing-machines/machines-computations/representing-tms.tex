@@ -1,0 +1,300 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{rep}
+\olsection{Representación de máquinas de Turing}
+
+\begin{explain}
+Las máquinas de Turing pueden representarse visualmente mediante
+\emph{diagramas de estados}. Los diagramas se componen de celdas de estado
+conectadas por flechas. Como cabe esperar, cada celda de estado representa
+un estado de la máquina. Cada flecha representa una instrucción que puede
+ejecutarse desde ese estado, y los detalles de la instrucción se escriben
+encima o debajo de la flecha correspondiente. Considérese la máquina
+siguiente, que solo tiene dos estados internos, $q_0$ y $q_1$, y una
+instrucción:
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]   (A)              {$q_0$};
+  \node[state]   (B) [right of=A] {$q_1$};
+
+  \path (A) edge  node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (B);
+\end{tikzpicture}
+\]
+Recuérdese que la máquina de Turing tiene un cabezal de lectura y escritura
+y una cinta en la que está escrita la entrada. La instrucción puede leerse
+como \emph{si se lee un~$\TMblank$ en el estado $q_0$, escribir un
+~$\TMstroke$, desplazarse a la derecha y pasar al estado $q_1$}. Esto
+equivale a que la función de transición aplique $\tuple{q_0, \TMblank}$ a
+$\tuple{q_1, \TMstroke, \TMright}$.
+\end{explain}
+
+\begin{ex}
+\emph{Máquina de paridad}: La máquina de Turing siguiente se detiene si y
+solo si hay un número par de $\TMstroke$ en la cinta (bajo la suposición de
+que todos los $\TMstroke$ preceden al primer $\TMblank$ de la cinta).
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+
+El diagrama de estados corresponde a la función de transición siguiente:
+\begin{align*}
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}
+\end{align*}
+\end{ex}
+
+\begin{explain}
+La máquina anterior se detiene únicamente cuando la entrada consta de un
+número par de marcas. En caso contrario, la máquina continúa funcionando
+(en teoría) indefinidamente. Para cualquier máquina y entrada, es posible
+seguir paso a paso las \emph{configuraciones} de la máquina; si esta se
+detiene, así se determina su salida. Más adelante daremos una definición formal de las configuraciones.
+Por ahora, podemos concebirlas intuitivamente como una serie de diagramas
+que muestran el estado de la máquina en cualquier momento de su
+funcionamiento. Las configuraciones muestran el contenido de la cinta, el
+estado de la máquina y la posición del cabezal de lectura y escritura.
+
+Recorramos las configuraciones de la máquina de paridad cuando se inicia
+con una entrada de cuatro $\TMstroke$. En este caso esperamos que la
+máquina se detenga. Después ejecutaremos la máquina con una entrada de tres
+$\TMstroke$, caso en el que la máquina funcionará indefinidamente.
+
+La máquina comienza en el estado~$q_0$, examinando el~$\TMstroke$ del
+extremo izquierdo. Podemos representar la configuración inicial de la máquina
+como sigue:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
+\]
+La configuración anterior es directa. Como puede verse, la máquina
+comienza en el estado~$q_0$, examinando el~$\TMstroke$ del extremo izquierdo.
+Esto se representa mediante un subíndice con el nombre del estado sobre el
+primer~$\TMstroke$. La instrucción aplicable en este punto es
+$\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$, por lo que la
+máquina se desplaza a la derecha sobre la cinta y pasa al estado~$q_1$.
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
+\]
+Como la máquina se encuentra ahora en el estado~$q_1$ examinando
+un~$\TMstroke$, debemos «seguir» la instrucción $\delta(q_1, \TMstroke) =
+\tuple{q_0, \TMstroke, \TMright}$. Esto produce la configuración
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
+\]
+A medida que la máquina continúa, las reglas se aplican de nuevo en el
+mismo orden, lo que produce las dos configuraciones siguientes:
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke_1 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
+\]
+La máquina se encuentra ahora en el estado~$q_0$ examinando un~$\TMblank$.
+A partir del diagrama de transición, podemos ver fácilmente que no hay
+ninguna instrucción que ejecutar y, por tanto, la máquina se ha detenido.
+Esto significa que la entrada ha sido aceptada.
+
+Supóngase ahora que iniciamos la máquina con una entrada de tres
+$\TMstroke$. Las primeras configuraciones son similares, pues se ejecutan
+las mismas instrucciones, con solo una pequeña diferencia en la entrada de
+la cinta:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
+\]
+La máquina ha rebasado ya todos los $\TMstroke$ y está leyendo un
+~$\TMblank$ en el estado~$q_1$. Como muestra el diagrama, hay una
+instrucción de la forma $\delta(q_1, \TMblank) =\tuple{q_1, \TMblank,
+\TMright}$. Puesto que la cinta está llena de $\TMblank$ indefinidamente
+hacia la derecha, la máquina seguirá ejecutando esta instrucción
+\emph{para siempre}, permanecerá en el estado~$q_1$ y se desplazará cada
+vez más hacia la derecha. La máquina nunca se detendrá y no aceptará la
+entrada.
+\end{explain}
+
+\begin{explain}
+Es importante señalar que no todas las máquinas se detienen. Si detenerse
+significa que la máquina se queda sin instrucciones que ejecutar, podemos
+crear una máquina que nunca se detenga asegurándonos simplemente de que
+haya una flecha de salida para cada símbolo en cada estado. La máquina de
+paridad puede modificarse para que funcione indefinidamente añadiendo una
+instrucción para examinar un $\TMblank$ en~$q_0$.
+\end{explain}
+
+\begin{ex}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path
+  (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+      edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (A)
+  (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+      edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+Las tablas de máquinas son otra manera de representar máquinas de Turing.
+En ellas, el alfabeto de la cinta se muestra en el eje~$x$, y el conjunto
+de estados de la máquina a lo largo del eje~$y$. Dentro de la tabla, en la
+intersección de cada estado y símbolo, se escribe el resto de la
+instrucción: el nuevo símbolo, el nuevo estado y la dirección del
+movimiento. Las tablas de máquinas facilitan determinar en qué estado y
+para qué símbolo se detiene la máquina. Cada hueco de la tabla es un
+posible punto de parada de la máquina. A diferencia de los diagramas de
+estados y los conjuntos de instrucciones, donde los puntos en que se
+detiene la máquina no siempre resultan evidentes de inmediato, cualquier
+punto de parada se identifica rápidamente buscando los huecos de la tabla
+de la máquina.
+\end{explain}
+
+\begin{ex}
+La tabla de la máquina de paridad es:
+\[
+\centering
+\begin{tabular}{lllll}
+\cline{2-4}
+\multicolumn{1}{l|}{}      & \multicolumn{1}{c|}{$\TMblank$}                
+& \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}                          
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}} 
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\end{tabular}
+\]
+Como puede verse, la máquina se detiene cuando examina un~$\TMblank$ en el
+estado~$q_0$.
+\end{ex}
+
+\begin{explain}
+Hasta ahora nos hemos centrado en máquinas que leen y aceptan entradas.
+Sin embargo, las máquinas de Turing tienen capacidad tanto para leer como
+para escribir. Un ejemplo de una máquina de este tipo (aunque hay
+muchísimos) es un \emph{duplicador}. Un duplicador, cuando se inicia con un
+bloque de~$n$ $\TMstroke$ en la cinta, produce como salida un bloque de
+~$2n$ $\TMstroke$.
+\end{explain}
+
+\begin{ex}
+  \ollabel{ex:doubler} Antes de construir una máquina duplicadora, es
+  importante idear una \emph{estrategia} para resolver el problema. Como
+  la máquina (tal como la hemos formulado) no puede almacenar en su
+  estado un número arbitrariamente grande de $\TMstroke$ leídos, debemos
+  encontrar una manera de llevar la cuenta
+  de todos los $\TMstroke$ de la cinta. Una posibilidad consiste en
+  separar la salida de la entrada mediante un~$\TMblank$. La máquina puede
+  entonces borrar el primer $\TMstroke$ de la entrada, recorrer el resto
+  de la entrada, dejar un $\TMblank$ y escribir dos nuevos $\TMstroke$.
+  Después, la máquina vuelve atrás, encuentra el segundo $\TMstroke$ de la
+  entrada y también lo duplica. Por cada $\TMstroke$ de entrada, escribe
+  dos $\TMstroke$ de salida. Al ir borrando la entrada a medida que avanza
+  la máquina, podemos garantizar que ningún $\TMstroke$ se omita ni se
+  duplique dos veces. Cuando se haya borrado toda la entrada, quedarán
+  $2n$ $\TMstroke$ en la cinta. El diagrama de estados de la máquina de
+  Turing resultante se muestra en \olref{fig:doubler}.
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (1)              {$q_0$};
+  \node[state]         (2) [right of=1] {$q_1$};
+  \node[state]         (3) [right of=2] {$q_2$};
+  \node[state]         (4) [below of=3] {$q_3$};
+  \node[state]         (5) [left of=4]  {$q_4$};
+  \node[state]         (6) [left of=5]  {$q_5$};
+
+  \path (1) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (1);
+\end{tikzpicture}
+\]
+\caption{Una máquina duplicadora}
+\ollabel{fig:doubler}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+Elija una entrada arbitraria y recorra las configuraciones de la máquina
+duplicadora de \olref[tur][mac][rep]{ex:doubler}.
+\end{prob}
+
+\begin{prob}
+Diseñe una máquina de Turing con alfabeto $\{\TMendtape,\TMblank, A, B\}$
+que acepte (es decir, que se detenga ante) cualquier cadena de $A$ y $B$ en
+la que el número de $A$ sea igual al número de $B$ \emph{y} todas las $A$
+precedan a todas las $B$, y que rechace (es decir, que no se detenga ante)
+cualquier cadena en la que el número de $A$ no sea igual al número de~$B$
+o las $A$ no precedan a todas las~$B$. (Por ejemplo, la máquina debería
+aceptar $AABB$ y $AAABBB$, pero rechazar tanto $AAB$ como $AABBAABB$.)
+\end{prob}
+
+\begin{prob}
+Diseñe una máquina de Turing con alfabeto $\{\TMendtape,\TMblank, A, B\}$
+que reciba como entrada cualquier cadena $\alpha$ de $A$ y $B$ y la
+duplique para producir una salida de la forma $\alpha\alpha$. (Por ejemplo,
+la entrada $ABBA$ debería producir la salida $ABBAABBA$).
+\end{prob}
+
+\begin{prob}
+\emph{¿Alfabética?}: Diseñe una máquina de Turing con alfabeto
+$\{\TMendtape,\TMblank, A, B\}$ que, dada como entrada una secuencia finita
+de $A$ y $B$, compruebe si todas las $A$ aparecen a la izquierda de todas
+las $B$. La máquina debe dejar la cadena de entrada en la cinta y detenerse
+si la cadena está «ordenada alfabéticamente», o entrar en un bucle infinito
+si no lo está.
+\end{prob}
+
+\begin{prob}
+\emph{Ordenador alfabético}: Diseñe una máquina de Turing con alfabeto
+$\{\TMendtape,\TMblank, A, B\}$ que reciba como entrada una secuencia finita
+de $A$ y $B$ y las reordene de modo que todas las $A$ queden a la izquierda
+de todas las~$B$. (Por ejemplo, la secuencia $BABAA$ debería convertirse en
+$AAABB$, y la secuencia $ABBABB$ debería convertirse en $AABBBB$).
+\end{prob}
+
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{woproblem}
+\olsection{El problema del buen orden}
+
+Es evidente que aceptar o no el axioma del buen orden tiene consecuencias bastante
+importantes. Pero la discusión de este principio ha tendido a centrarse en un
+principio equivalente, el axioma de elección. Por tanto, dirigiremos ahora
+nuestra atención hacia este último (y demostraremos la equivalencia).
+
+En \citeyear{Cantor1883}, Cantor expresó su apoyo al axioma del
+buen orden, al que llamó «una ley del pensamiento que me parece fundamental,
+rica en sus consecuencias y particularmente notable por su validez general»
+(citado en \citeauthor{Potter2004} \citeyear[p.~243]{Potter2004}). Pero Cantor
+acabó convenciéndose de que el «axioma» necesitaba una demostración. La
+comunidad matemática llegó a la misma conclusión.
+
+Zermelo «resolvió» el problema en \citeyear{Zermelo1904}. Para explicar su
+solución, necesitamos algunas definiciones.
+
+\begin{defn}
+Una función $f$ es una \emph{función de elección} si y solo si $f(x) \in x$
+para todo $x \in \dom{f}$. Decimos que $f$ es una \emph{función de elección
+para $A$} si y solo si $f$ es una función de elección con
+$\dom{f} = A \setminus \{\emptyset\}$.
+\end{defn}
+
+Intuitivamente, para cada conjunto (no vacío) $x \in A$, una función de
+elección para $A$ \emph{elige} un elemento determinado, $f(x)$, de $x$. El
+axioma de elección es entonces:
+
+\begin{axiom}[Elección]
+	Todo conjunto tiene una función de elección.
+\end{axiom}
+
+Zermelo demostró que la elección implica el buen orden, y viceversa:
+
+\begin{thm}[en $\ZF$]\ollabel{thmwochoice}
+El buen orden y la elección son equivalentes.
+\end{thm}
+
+\begin{proof}
+\emph{De izquierda a derecha.} Sea $A$ un conjunto de conjuntos. Entonces
+$\bigcup A$ existe por el axioma de la unión y, por tanto, por el axioma del
+buen orden existe algún $<$ que ordena bien $\bigcup A$. Definamos ahora
+$f(x) = \text{el elemento mínimo según $<$ de }x$. Esta es una función de
+elección para $A$.
+
+\emph{De derecha a izquierda.} Fijemos $A$. Si $A=\emptyset$, el orden vacío basta; supongamos, pues,
+que $A\neq\emptyset$. Por elección, existe una función
+de elección, $f$, para $\Pow{A} \setminus \{\emptyset\}$. Usando recursión
+transfinita, definamos un término:
+\begin{align*}
+	g(0) &= f(A)\\
+	g(\alpha) &= 
+		\begin{cases}
+			\text{¡detenerse!{}} &\text{si }A = \funimage{g}{\alpha}\\
+			f(A \setminus \funimage{g}{\alpha}) & \text{en otro caso}\\	
+		\end{cases}
+\end{align*}
+La indicación de «¡detenerse!» es solo una abreviatura de lo que, de otro modo,
+sería una definición más extensa. Es decir, cuando $A =
+\funimage{g}{\alpha}$ por primera vez, sea $g(\delta) = A$ para todo
+$\delta \geq \alpha$. Ahora bien, en primera instancia, solo podemos estar
+seguros de que esto define un \emph{término} (véanse las observaciones que
+siguen a \olref[sth][spine][recursion]{transrecursionschema}); pero demostraremos
+que, al restringirlo al segmento anterior a la detención, tenemos una función.
+
+Como $f$ es una función de elección, para cada $\alpha$ anterior a la primera detención
+tenemos $g(\alpha) =
+f(A \setminus \funimage{g}{\alpha}) \in A \setminus
+\funimage{g}{\alpha}$; es decir, $g(\alpha) \notin \funimage{g}{\alpha}$.
+Así, si $g(\alpha) = g(\beta)$, entonces $g(\beta) \notin
+\funimage{g}{\alpha}$, es decir, $\beta \notin \alpha$, y análogamente
+$\alpha \notin \beta$. Por tanto, $\alpha = \beta$, por tricotomía. Así, $g$ es
+!!{injective} antes de la detención.
+
+A continuación, obsérvese que ¡sí nos detenemos!{}, es decir,\ que existe algún
+ordinal (mínimo) $\alpha$ tal que $A = g[\alpha]$. Supongamos lo contrario;
+entonces, como $g$ es !!{injective}, tendríamos
+$\cardle{\alpha}{A}$ para todo ordinal
+$\alpha$, lo que contradice \olref[hartogs]{HartogsLemma}. Por tanto, al restringir $g$ a ese ordinal mínimo, obtenemos una función
+cuya imagen es $A$.
+
+Reuniendo estos hechos, esa restricción es !!a{bijection} de un ordinal en
+$A$. Puede usarse para ordenar bien $A$.
+\end{proof}
+
+Así, el buen orden y la elección se sostienen o caen juntos. Pero la
+pregunta permanece: ¿se sostienen o caen?
+
+\end{document}

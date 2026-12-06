@@ -1,0 +1,138 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: reduction-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{red-alt}
+
+\olsection{Reducción}
+
+\begin{editorial}
+  Esta sección demuestra la no numerabilidad por reducción, de acuerdo con
+  los resultados de \olref[nen-alt]{sec}. En \olref[red]{sec} se ofrece una
+  versión alternativa algo más desarrollada, correspondiente a los
+  resultados de \olref[nen]{sec}.
+\end{editorial}
+
+Demostramos mediante un argumento de diagonalización que $\Bin^\omega$ es
+!!{nonenumerable}. Utilizamos un argumento de diagonalización semejante para
+mostrar que $\Pow{\Nat}$ es !!{nonenumerable}. Pero he aquí otra manera de
+demostrar que $\Pow{\Nat}$ es !!{nonenumerable}: mostrar que \emph{si
+$\Pow{\Nat}$ es !!{enumerable}, entonces $\Bin^\omega$ también es
+!!{enumerable}}. Como sabemos que $\Bin^\omega$ es !!{nonenumerable}, se
+seguirá que $\Pow{\Nat}$ también lo es.
+
+Esto se denomina \emph{reducir} un problema a otro. En este caso reducimos el
+problema de enumerar $\Bin^\omega$ al problema de enumerar $\Pow{\Nat}$. Una
+solución de este último ---una enumeración de $\Pow{\Nat}$--- produciría una
+solución del primero ---una enumeración de $\Bin^\omega$---.
+
+Para reducir el problema de enumerar un conjunto~$B$ al de enumerar un
+conjunto~$A$, proporcionamos una manera de convertir una enumeración de~$A$
+en una enumeración de~$B$. La forma más sencilla de hacerlo es definir
+!!a{surjection} $f\colon A \to B$. Si $x_1$, $x_2$, \dots{} enumera~$A$,
+entonces $f(x_1)$, $f(x_2)$, \dots{} enumeraría~$B$. En nuestro caso
+buscamos !!a{surjection} $f\colon \Pow{\Nat} \to \Bin^\omega$.
+
+\begin{prob}
+Demuestre que, si existe una función !!{injective} $g\colon B \to A$ y $B$ es
+!!{nonenumerable}, entonces $A$ también lo es. Hágalo mostrando cómo puede
+utilizarse~$g$ para convertir una enumeración de~$A$ en una de~$B$.
+\end{prob}
+
+\begin{proof}[Demostración de {\olref[nen-alt]{thm:nonenum-pownat}} por reducción]
+Para efectuar la reducción, supongamos que $\Pow{\Nat}$ es !!{enumerable} y,
+por tanto, que existe una enumeración suya, $N_{1}$, $N_{2}$, $N_{3}$,
+\dots
+
+Definimos la función $f \colon \Pow{\Nat} \to \Bin^\omega$ haciendo que
+$f(N)$ sea la cadena $s$ tal que $s(n) = 1$ si y solo si $n \in N$,
+y $s(n) = 0$ en caso contrario.
+
+Esto define claramente una función, pues, siempre que $N \subseteq \Nat$,
+todo $n \in \Nat$ o bien es !!a{element} de $N$ o bien no lo es. Por
+ejemplo, el conjunto $2\Nat = \Setabs{2n}{n \in \Nat} = \{0,2, 4, 6,
+\dots\}$ de los naturales pares se aplica a la cadena $1010101\dots$;
+$\emptyset$ se aplica a $0000\dots$ y $\Nat$ se aplica a $1111\dots$.
+
+También es !!{surjective}: cada cadena de ceros y unos corresponde a algún
+conjunto de números naturales, a saber, el que tiene por miembros los
+números naturales correspondientes a las posiciones donde la cadena
+contiene un~$1$. Con mayor precisión, si $s \in \Bin^\omega$, definimos $N
+\subseteq \Nat$ por:
+\[
+N = \Setabs{n \in \Nat}{s(n) = 1}
+\]
+Entonces $f(N) = s$, como puede comprobarse consultando la definición de~$f$.
+
+Consideremos ahora la lista
+\[
+f(N_1), f(N_2), f(N_3), \dots
+\]
+Como $f$ es !!{surjective}, cada miembro de $\Bin^\omega$ debe aparecer
+como valor de~$f$ para algún argumento y, por tanto, debe aparecer en la
+lista. Así pues, esta lista debe enumerar todo~$\Bin^\omega$.
+
+Por consiguiente, si $\Pow{\Nat}$ fuera !!{enumerable}, $\Bin^\omega$ sería
+!!{enumerable}. Pero $\Bin^\omega$ es !!{nonenumerable}
+(\olref[nen-alt]{thm:nonenum-bin-omega}). En consecuencia, $\Pow{\Nat}$ es
+!!{nonenumerable}.
+\end{proof}
+
+%\begin{explain}
+%Es fácil confundirse acerca de la dirección de la reducción. Por ejemplo,
+%!!a{función sobreyectiva} $g \colon \Bin^\omega \to X$ \emph{no} establece
+%que $X$ sea !!{no numerable}. (Considérese $g \colon \Bin^\omega \to \Bin$
+%definida por $g(s) = s(1)$, la función que aplica una sucesión de ceros y
+%unos a su primer !!{elemento}. Es sobreyectiva, pues algunas sucesiones
+%comienzan con $0$ y otras con $1$. Pero $\Bin$ es finito.) Obsérvese también
+%que la función $f$ debe ser sobreyectiva; de lo contrario, el argumento no
+%funciona: no estaría garantizado que $f(x_1)$, $f(x_2)$, \dots{} incluyera
+%todos los !!{elementos} de~$Y$. Por ejemplo, la función $h\colon \Nat \to
+%\Bin^\omega$ definida por
+%\[
+%h(n) = \underbrace{000\dots0}_{\text{$n$ ceros}}
+%\]
+%es una función, pero $\Nat$ es !!{numerable}.
+%\end{explain}
+
+\begin{prob}\label{sfr:siz:red-alt:prob:nat-nat}
+  Demuestre mediante un argumento de reducción que el conjunto~$X$ de todas
+  las funciones $f\colon \Nat \to \Nat$ es !!{nonenumerable}. (Sugerencia:
+  proporcione una función sobreyectiva de $X$ a~$\Bin^\omega$.)
+\end{prob}
+
+\begin{prob}
+Demuestre mediante un argumento de reducción que el conjunto de todos los
+\emph{conjuntos de} pares de números naturales, es decir, $\Pow{\Nat \times
+\Nat}$, es !!{nonenumerable}.
+\end{prob}
+
+\begin{prob}
+Demuestre mediante un argumento de reducción que $\Nat^\omega$, el conjunto
+de las secuencias infinitas de números naturales, es !!{nonenumerable}.
+\end{prob}
+
+%\begin{prob}
+%Sea $P$ el conjunto de funciones de $\Nat$ al conjunto $\{0\}$, y sea $Q$
+%el conjunto de las funciones \emph{parciales} del conjunto de los enteros
+%positivos al conjunto $\{0\}$. Demuestre que $P$ es !!{numerable} y que $Q$
+%no lo es. (Sugerencia: reduzca el problema de enumerar $\Bin^\omega$ al de
+%enumerar~$Q$.)
+%\end{prob}
+
+\begin{prob}
+Sea $S$ el conjunto de todas las !!{surjection}s de $\Nat$ al conjunto
+$\{0,1\}$; es decir, $S$ consta de todas las !!{surjection}s~$f \colon
+\Nat \to \Bin$. Demuestre que $S$ es !!{nonenumerable}.
+\end{prob}
+
+\begin{prob}
+Demuestre que el conjunto~$\Real$ de todos los números reales es
+!!{nonenumerable}.
+\end{prob}
+
+\end{document}

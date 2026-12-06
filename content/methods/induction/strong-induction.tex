@@ -1,0 +1,51 @@
+% Part: methods
+% Chapter: induction
+% Section: strong-induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{ind}{str}
+
+\olsection{Inducción fuerte}
+
+En el principio de inducción expuesto anteriormente, demostramos $P(0)$ y
+también que, si $P(k)$, entonces $P(k+1)$. En la segunda parte, suponemos que
+$P(k)$ es verdadera y usamos este supuesto para demostrar $P(k+1)$.
+De manera equivalente, por supuesto, podríamos suponer $P(k-1)$ y usarla para
+demostrar $P(k)$---lo importante es que podamos llevar a cabo la inferencia
+desde cualquier número hasta su sucesor; que podamos demostrar la afirmación
+en cuestión para cualquier número bajo el supuesto de que se cumple para su
+predecesor.
+
+Existe una variante del principio de inducción en la que no solo suponemos que
+la afirmación se cumple para el predecesor $k-1$ de $k$, sino para todos los
+números menores que~$k$, y usamos este supuesto para establecer la afirmación
+para~$k$. Esto también nos da la afirmación $P(n)$ para todo~$n \in
+\Nat$. Pues, una vez que hemos establecido $P(0)$, con ello hemos establecido
+que $P$ se cumple para todos los números menores que~$1$. Y si sabemos que, si
+$P(l)$ para todo $l<k$, entonces $P(k)$, lo sabemos en particular para $k=1$.
+Por tanto, podemos concluir $P(1)$. Con esto hemos demostrado $P(0)$ y $P(1)$,
+es decir, $P(l)$ para todo $l<2$, y, puesto que también tenemos el condicional
+según el cual, si $P(l)$ para todo $l<2$, entonces $P(2)$, podemos
+concluir~$P(2)$, y así sucesivamente.
+
+De hecho, si podemos establecer el condicional general «para todo $k$, si
+$P(l)$ para todo $l<k$, entonces $P(k)$», ya no tenemos que establecer
+$P(0)$ por separado, pues se sigue de aquel. Recordemos que una afirmación
+general como «para todo $l<k$, $P(l)$» es verdadera si no hay ningún $l<k$.
+Este es un caso de cuantificación vacía: «todos los $A$ son $B$» es verdadero
+si no hay ningún $A$; $\lforall[x][(!A(x) \lif !B(x))]$ es verdadero si
+ningún $x$ satisface~$!A(x)$. En este caso, la versión formalizada sería
+«$\lforall[l][(l < k \lif P(l))]$»---y esto es verdadero si no hay ningún
+$l < k$. Y si $k=0$, ese es exactamente el caso: no hay ningún $l<0$, por lo
+que «para todo $l<0$, $P(l)$» es verdadero, sea cual sea $P$. Por tanto, una
+demostración de «si $P(l)$ para todo $l<k$, entonces $P(k)$» establece
+automáticamente~$P(0)$.
+
+Esta variante es útil si el establecimiento de la afirmación para~$k$ no puede
+basarse únicamente en la afirmación para $k-1$, sino que puede requerir el
+supuesto de que es verdadera para uno o más $l<k$.
+
+\end{document}

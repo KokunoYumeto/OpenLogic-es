@@ -1,0 +1,52 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{seq}{int}
+
+\olsection{Introducción}
+
+El cálculo de secuentes para la lógica proposicional puede ampliarse
+mediante reglas adicionales que traten
+con~\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ y~}{}}{}%
+\iftag{prvDiamond}{$\Diamond$}{}. Por ejemplo, para~$\Log{K}$, tenemos
+\Log{LK} junto con:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{% <> and [] primitive
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{% only Box primitive
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{% only <> primitive
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+Para las extensiones de~$\Log{K}$, también deben agregarse reglas
+adicionales.
+
+No toda lógica modal posee un cálculo de secuentes de este tipo. Incluso
+$\Log{S5}$, que es semánticamente sencilla (puede definirse sin usar
+relaciones de accesibilidad), no es completa sin la regla~\Cut{} en el
+cálculo de secuentes obtenido a continuación a partir de~$\Log{LK}$; los
+cálculos de secuentes sin corte para ella necesitan reglas o recursos
+adicionales. Sin embargo, sí posee un cálculo de \emph{hipersecuentes}
+completo y sin corte.
+
+\end{document}

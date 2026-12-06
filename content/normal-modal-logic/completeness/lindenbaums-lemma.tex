@@ -1,0 +1,109 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{com}{lin}
+
+\olsection{Lema de Lindenbaum}
+
+El lema de Lindenbaum establece que todo conjunto $\Sigma$-consistente de
+!!{formula}s está contenido en al menos un conjunto \emph{completo} y
+$\Sigma$-consistente. Nuestra construcción del modelo canónico mostrará que, para
+cada conjunto $\Sigma$-consistente completo~$\Delta$, hay un mundo en el
+modelo canónico en el que son verdaderas todas y solo las !!{formula}s
+de~$\Delta$. Por tanto, el lema de Lindenbaum garantiza que todo conjunto
+$\Sigma$-consistente es verdadero en algún mundo del modelo canónico.
+
+\begin{thm}[Lema de Lindenbaum]\ollabel{thm:lindenbaum}
+  Si $\Gamma$ es $\Sigma$-consistente, entonces existe un conjunto
+  $\Sigma$-consistente completo $\Delta$ que extiende a~$\Gamma$.
+\end{thm}
+
+\begin{proof}
+Sean $!A_0$, $!A_1$, \dots{} una enumeración exhaustiva de todas las fórmulas
+del lenguaje (se permiten repeticiones). Por ejemplo, comiéncese enumerando
+$\Obj p_0$ y, en cada etapa $n \ge 1$, enumérense las finitas fórmulas de
+longitud a lo sumo~$n$ que usan únicamente variables entre $\Obj p_0$,
+\dots,~$\Obj p_n$. Definimos conjuntos de !!{formula}s $\Delta_n$ por
+inducción sobre~$n$, y después ponemos $\Delta = \bigcup_n \Delta_n$.
+Primero ponemos $\Delta_0 = \Gamma$. Suponiendo definido $\Delta_n$,
+definimos $\Delta_{n+1}$ mediante:
+\[
+\Delta_{n+1} =
+\begin{cases}
+  \Delta_n \cup \{!A_n\}, & \text{si $\Delta_n \cup \{ !A_n\}$
+    es $\Sigma$-consistente;} \\
+  \Delta_n \cup \{ \lnot !A_n\}, & \text{en caso contrario.}
+\end{cases}
+\]
+Sea ahora $\Delta = \bigcup_{n=0}^\infty \Delta_n$.
+
+Debemos mostrar que esta definición produce efectivamente un conjunto
+$\Delta$ con las propiedades requeridas, es decir, $\Gamma \subseteq \Delta$
+y $\Delta$ es $\Sigma$-consistente completo.
+
+Es evidente que $\Gamma \subseteq \Delta$, pues por construcción
+$\Delta_0 \subseteq \Delta$ y $\Delta_0 = \Gamma$. De hecho, $\Delta_n
+\subseteq \Delta$ para todo~$n$, ya que $\Delta$ es la unión de todos
+los~$\Delta_n$. (Como en cada paso de la construcción añadimos
+!!a{formula} al conjunto ya construido, $\Delta_n \subseteq
+\Delta_{n+1}$; por la transitividad de $\subseteq$, $\Delta_n \subseteq
+\Delta_{m}$ siempre que $n \le m$.) En cada etapa de la construcción
+añadimos $!A_n$ o $\lnot !A_n$, y toda !!{formula} aparece (al menos una vez)
+en la lista de todas las fórmulas~$!A_n$. Por tanto, para cada $!A$, o bien $!A
+\in \Delta$ o bien $\lnot !A \in \Delta$, de modo que $\Delta$ es completo
+por definición.
+
+Por último, debemos mostrar que $\Delta$ es $\Sigma$-consistente. Para ello
+mostramos que (a), si $\Delta$ fuera $\Sigma$-inconsistente, algún
+$\Delta_n$ sería $\Sigma$-inconsistente, y (b) todos los $\Delta_n$ son
+$\Sigma$-consistentes.
+
+Supongamos, pues, que $\Delta$ fuera $\Sigma$-inconsistente. Entonces $\Delta
+\Proves[\Sigma] \lfalse$, es decir, existen $!A_1$, \dots,~$!A_k \in
+\Delta$ tales que $\Sigma \Proves !A_1 \lif (!A_2 \lif \cdots (!A_k
+\lif \lfalse)\dots)$. Como $\Delta = \bigcup_{n=0}^\infty \Delta_n$, cada
+$!A_i \in \Delta_{n_i}$ para algún~$n_i$. Sea $n$ el mayor de estos
+índices, o $n=0$ si $k=0$. Como $n_i \le n$, $\Delta_{n_i} \subseteq \Delta_n$. Así, todas
+las $!A_i$ pertenecen a un mismo~$\Delta_n$. Esto significaría que
+$\Delta_n \Proves[\Sigma] \lfalse$, es decir, que $\Delta_n$ es
+$\Sigma$-inconsistente.
+
+Para mostrar que cada $\Delta_n$ es $\Sigma$-consistente, usamos una
+inducción sencilla sobre~$n$. Se tiene $\Delta_0 = \Gamma$, y supusimos que
+$\Gamma$ era $\Sigma$-consistente. Por tanto, la afirmación vale para
+$n = 0$. Supongamos ahora que vale para $n$, es decir, que $\Delta_n$ es
+$\Sigma$-consistente. $\Delta_{n+1}$ es $\Delta_n \cup \{!A_n\}$ si este
+conjunto es $\Sigma$-consistente; en caso contrario, es
+$\Delta_n \cup \{\lnot!A_n\}$. En el primer caso, $\Delta_{n+1}$ es
+claramente $\Sigma$-consistente. Sin embargo, por
+\olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-c},
+o bien $\Delta_n \cup \{!A_n\}$ o bien
+$\Delta_n \cup \{\lnot!A_n\}$ es consistente, de modo que
+$\Delta_{n+1}$ también es consistente en el otro caso.
+\end{proof}
+
+\begin{cor}\ollabel{cor:provability-characterization}
+  $\Gamma \Proves[\Sigma] !A$ si y solo si $!A \in \Delta$ para
+  todo conjunto $\Sigma$-consistente completo $\Delta$ que extienda a
+  $\Gamma$ (también cuando $\Gamma = \emptyset$, caso en el cual obtenemos
+  otra caracterización del sistema modal $\Sigma$).
+\end{cor}
+
+\begin{proof}
+  Supongamos que $\Gamma \Proves[\Sigma] !A$, y sea $\Delta$ cualquier
+  conjunto $\Sigma$-consistente completo que extienda a $\Gamma$. Si $!A
+  \notin \Delta$, entonces, por maximalidad, $\lnot!A \in \Delta$ y, por
+  tanto, $\Delta \Proves[\Sigma] !A$ (por monotonía) y $\Delta
+  \Proves[\Sigma] \lnot!A$ (por reflexividad), de modo que $\Delta$ es
+  inconsistente. Recíprocamente, si $\Gamma \Proves/[\Sigma] !A$, entonces
+  $\Gamma \cup \{ \lnot!A\}$ es $\Sigma$-consistente y, por el lema de
+  Lindenbaum, existe un conjunto consistente completo $\Delta$ que extiende
+  a $\Gamma \cup \{ \lnot!A \}$. Por consistencia, $!A \notin \Delta$.
+\end{proof}
+
+\end{document}

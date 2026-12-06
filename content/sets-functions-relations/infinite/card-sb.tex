@@ -1,0 +1,108 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{infinite}{card-sb}
+
+\olsection{Apéndice: demostración del teorema de Schr\"oder-Bernstein}
+
+Antes de abandonar la teoría ingenua de conjuntos, debemos considerar una
+última demostración ingenua (¡pero sofisticada!). Se trata de una
+% Grafías tipográficas del original, no aplicables al español: na\"ive, na\"ive.
+demostración del teorema de Schr\"oder-Bernstein
+(\olref[sfr][siz][sb]{thm:schroder-bernstein}): si $\cardle{A}{B}$ y
+$\cardle{B}{A}$, entonces $\cardeq{A}{B}$; es decir, dadas !!{injection}s
+$f \colon A \to B$ y $g \colon B \to A$, existe !!a{bijection} $h \colon A
+\to B$.
+
+En este capítulo seguimos la noción de \emph{clausura} de Dedekind. De
+hecho, Dedekind proporcionó una elegante demostración del teorema de
+Schr\"oder-Bernstein mediante esta noción, y la presentaremos aquí. La
+demostración sigue de cerca a \citet[pp.~157--8]{Potter2004}, por si se desea
+consultar un tratamiento ligeramente distinto pero esencialmente semejante.
+Una breve búsqueda en Internet también mostrará que este es un teorema
+---como la irracionalidad de $\sqrt{2}$--- para el que existen
+\emph{muchas} demostraciones interesantes y diferentes.
+
+Utilizando una notación semejante a la de
+\olref[sfr][infinite][dedekind]{Closure}, sea
+\[
+\Closureofunder{f}{B} = \bigcap \Setabs{X \subseteq D}{B \subseteq X
+\text{ y $X$ es $f$-cerrado}}
+\]
+para cada función $f\colon D \to D$ y cada conjunto $B \subseteq D$. Así
+definido,
+$\Closureofunder{f}{B}$ es el menor conjunto $f$-cerrado que contiene~$B$,
+en el siguiente sentido:
+
+\begin{lem}\ollabel{Closureprops}
+	Para cualquier función $f\colon D \to D$ y cualquier $B \subseteq D$:
+	\begin{enumerate}
+		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$;
+		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ es $f$-cerrado; y
+		\item\ollabel{Closuresmallest} si $X$ es $f$-cerrado y $B \subseteq X$, entonces $\Closureofunder{f}{B} \subseteq X$.
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Exactamente como en \olref[sfr][infinite][dedekind]{closureproperties}.
+\end{proof}
+
+Necesitamos un último hecho para llegar al teorema de
+Schr\"oder-Bernstein:
+
+\begin{prop}\ollabel{sbhelper}
+Si $A \subseteq B \subseteq C$ y $\cardeq{A}{C}$, entonces
+$\cardeq{A}{B}$ y~$\cardeq{B}{C}$.
+\end{prop}
+
+\begin{proof}
+Dada !!a{bijection} $f \colon C \to A$, sea $F =
+\Closureofunder{f}{C \setminus B}$ y definamos una función $g$ con dominio
+$C$ del siguiente modo:
+\[
+	g(x) =
+	\begin{cases}
+			f(x) &\text{si $x \in F$}\\
+			x & \text{en caso contrario}
+		\end{cases}
+\]
+Mostraremos que $g$ es !!a{bijection} de $C \to B$ (es decir,
+$\cardeq{B}{C}$). De ello se seguirá que $\comp{f^{-1}}{g} \colon A \to B$
+es !!a{bijection}, completando la demostración ($\cardeq{A}{B}$).
+
+Afirmamos primero que, si $x \in F$ pero $y\notin F$, entonces $g(x) \neq
+g(y)$. Por reducción al absurdo, supongamos lo contrario; entonces $y = g(y)
+= g(x) = f(x)$. Como $x \in F$ y $F$ es $f$-cerrado por
+\olref{Closureprops}, tenemos $y = f(x) \in F$, una contradicción.
+
+Supongamos ahora que $g(x) = g(y)$. Por lo anterior, $x \in F$ si y solo si
+$y \in F$. Si $x, y \in F$, entonces $f(x) = g (x) = g(y) = f(y)$, por lo
+que $x = y$, ya que $f$ es !!a{bijection}. Si $x, y \notin F$, entonces $x
+= g(x) = g(y) = y$. Por tanto, $g$ es !!a{injection}.
+
+Queda por demostrar que $\ran{g} = B$. Fijemos, pues, $x \in B \subseteq C$.
+Si $x \notin F$, entonces $g(x) = x$. Si $x \in F$, entonces $x = f(y)$
+para algún $y \in F$, pues, de lo contrario, $F \setminus \{x\}$ sería
+$f$-cerrado y contendría $C\setminus B$, lo cual es imposible por
+\olref{Closureprops}; ahora $g(y) = f(y) = x$.
+\end{proof}
+
+Finalmente, he aquí la demostración del resultado principal. Recuérdese que,
+dada una función $h$ y un conjunto $D$, definimos $\funimage{h}{D} =
+\Setabs{h(x)}{x \in D}$.
+
+\begin{proof}[Demostración del teorema de Schr\"oder-Bernstein]
+Sean $f \colon A \to B$ y $g \colon B \to A$ !!{injection}s. Como
+$\funimage{f}{A} \subseteq B$, tenemos que
+$\funimage{g}{\funimage{f}{A}} \subseteq g[B] \subseteq A$. Además,
+$\comp{f}{g} \colon A \to \funimage{g}{\funimage{f}{A}}$ es
+!!a{injection}, pues tanto $g$ como $f$ lo son; y, de hecho,
+$\comp{f}{g}$ es !!a{bijection} por la propia manera en que definimos su
+codominio. Por tanto, $\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$, y en
+consecuencia, por \olref{sbhelper}, existe !!a{bijection} $h \colon A \to
+\funimage{g}{B}$. Además, $g^{-1}$ es !!a{bijection} $\funimage{g}{B} \to
+B$. Así, $\comp{h}{g^{-1}} \colon A \to B$ es !!a{bijection}.
+\end{proof}
+
+\end{document}

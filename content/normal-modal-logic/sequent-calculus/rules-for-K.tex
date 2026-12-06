@@ -1,0 +1,133 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{seq}{rul}
+
+\olsection{Reglas para \Log{K}}
+
+Las reglas para las conectivas proposicionales ordinarias son las mismas que
+para el cálculo de secuentes ordinario~$\Log{LK}$. Los axiomas también son los
+mismos: todo secuente de la forma $!A \Sequent !A$ cuenta como axioma.
+
+Para tratar\iftag{prvBox}{\iftag{prvDiamond}{~$\Box$
+y}{~$\Box$}}{}\iftag{prvDiamond}{~$\Diamond$}{}, se dispone
+\iftag{notprvBox,notprvDiamond}{de la siguiente regla adicional}{de las siguientes
+reglas adicionales}:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{% <> and [] primitive
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{% only Box primitive
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{% only <> primitive
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+Aquí, \iftag{prvBox}{$\Box\Gamma$ significa la secuencia de !!{formula}s que
+resulta de~$\Gamma$ al anteponer $\Box$ a cada !!{formula}
+de~$\Gamma$\iftag{prvDiamond}{ y
+}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$ es la secuencia de
+!!{formula}s que resulta de~$\Delta$ al anteponer $\Diamond$ a cada
+!!{formula} de~$\Delta$}{}. \iftag{notprvDiamond}{El lado derecho de la
+premisa de la regla $\Box$ debe contener exactamente una
+!!{formula}~$!A$. }{}%
+\iftag{notprvBox}{El lado izquierdo de la premisa de la regla $\Diamond$
+debe contener exactamente una !!{formula}~$!A$. }{}%
+Se permiten secuencias vacías para
+\iftag{prvBox}{$\Gamma$\iftag{prvDiamond}{~y~}{}}{}\iftag{prvDiamond}{$\Delta$}{};
+en ese caso, la parte correspondiente
+\iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{~y~}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$}{}
+del secuente de conclusión también está vacía.
+
+La restricción de añadir
+\iftag{prvBox}{$\Box$ a la derecha\iftag{prvDiamond}{ y
+}{}}{}\iftag{prvDiamond}{$\Diamond$ a la izquierda}{}
+a una única !!{formula}~$!A$ es necesaria. Si se permitiera
+\iftag{prvBox}{añadir $\Box$ a cualquier número de !!{formula}s a la
+derecha\iftag{prvDiamond}{ o }{}}{}\iftag{prvDiamond}{añadir $\Diamond$
+a cualquier número de !!{formula}s a la izquierda}{}, se podría
+!!{derive}:
+  \[
+    \iftag{prvBox}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\fCenter !A, \lnot !A$
+      \RightLabel{$\Box*$}
+      \UnaryInf$\fCenter \Box!A, \Box\lnot !A$
+      \doubleLine
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$\fCenter \Box!A \lor \Box \lnot !A$
+      \DisplayProof}{}
+    \iftag{notprvBox,notprvDiamond}{}{\qquad}
+    \iftag{prvDiamond}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \RightLabel{$\Diamond*$}
+      \UnaryInf$\Diamond\lnot !A,\Diamond!A \fCenter $
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\Diamond!A \fCenter \lnot\Diamond\lnot !A$
+      \RightLabel{\RightR{\lif}}
+      \UnaryInf$ \fCenter \Diamond!A \lif \lnot\Diamond\lnot !A$
+      \DisplayProof}{}
+  \]
+Pero \iftag{prvBox}{$\Box!A \lor \Box \lnot !A$\iftag{prvDiamond}{ y
+$\Diamond!A \lif \lnot\Diamond\lnot !A$ carecen}{ carece}}{$\Diamond!A \lif
+\lnot\Diamond\lnot !A$ carece} de validez en~$\Log{K}$.
+
+Si se permitieran fórmulas laterales además de~$!A$ en la premisa, y se
+permitiera
+\iftag{prvBox}{a la regla $\Box$ añadir $\Box$ solo a~$!A$ a la
+derecha\iftag{prvDiamond}{, o se permitiera }{}}{}\iftag{prvDiamond}{a la
+regla $\Diamond$ añadir $\Diamond$ solo a~$!A$ a la izquierda}{} (sin hacer
+nada a las fórmulas laterales), se podría !!{derive}:
+\[
+  \iftag{prvBox}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\fCenter !A, \lnot !A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$\fCenter \lnot !A, !A$
+    \RightLabel{$\Box*$}
+    \UnaryInf$\fCenter \lnot!A, \Box !A$
+    \doubleLine
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\fCenter \lnot!A \lor \Box !A$
+    \DisplayProof}{}
+  \iftag{notprvBox,notprvDiamond}{}{\qquad}
+  \iftag{prvDiamond}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{$\Diamond*$}
+    \UnaryInf$\Diamond\lnot !A, !A \fCenter $
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$!A \fCenter \lnot\Diamond\lnot !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif \lnot\Diamond\lnot !A$
+    \DisplayProof}{}
+\]
+Pero \iftag{prvBox}{$\lnot!A \lor \Box !A$ (que equivale a $!A
+\lif \Box!A$)\iftag{prvDiamond}{ y $!A \lif \lnot\Diamond\lnot !A$
+carecen}{ carece}}{$!A \lif \lnot\Diamond\lnot !A$ carece} de validez
+en~$\Log{K}$.
+
+\end{document}

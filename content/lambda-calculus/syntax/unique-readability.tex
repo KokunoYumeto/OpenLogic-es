@@ -1,0 +1,97 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{unq}
+\olsection{Lectura única}
+
+Podemos preguntarnos si cada término tiene una única manera de formarse, y
+así es. Para cada término lambda solo hay una manera de construirlo e
+interpretarlo. En lo que sigue, una \emph{formación} es el procedimiento de
+construir un término utilizando una o varias veces las reglas de formación
+de \olref[trm]{defn:term}.
+
+\begin{lem}\ollabel{lem:term-start}
+Un término comienza por una variable o por un paréntesis.
+\end{lem}
+
+\begin{proof}
+Algo cuenta como término solo si se construye de acuerdo con
+\olref[trm]{defn:term}. Si es el resultado de
+\olref[trm]{defn:term-var}, debe ser una variable. Si es el resultado de
+\olref[trm]{defn:term-abs} o \olref[trm]{defn:term-app}, comienza por un
+paréntesis.
+\end{proof}
+
+\begin{lem}\ollabel{lem:app-start}
+El resultado de una aplicación comienza por dos paréntesis o por un
+paréntesis y una variable.
+\end{lem}
+
+\begin{proof}
+Si $M$ es el resultado de una aplicación, tiene la forma $(PQ)$, por lo que
+comienza por un paréntesis. Puesto que $P$ es un término, por
+\olref{lem:term-start}, comienza por un paréntesis o por una variable.
+\end{proof}
+
+\begin{lem}\ollabel{lem:initial}
+Ninguna parte inicial propia de un término es a su vez un término.
+\end{lem}
+
+\begin{prob}
+Demuestre \olref[lam][syn][unq]{lem:initial} por inducción sobre la longitud
+de los términos.
+\end{prob}
+
+\begin{prop}[Lectura única] \ollabel{prop:unq}
+Cada término tiene una formación única. En otras palabras, si un término
+$M$ es producido por una formación, esta es la única formación que puede
+producir dicho término.
+\end{prop}
+
+\begin{proof}
+  Lo demostramos por inducción sobre la formación de los términos.
+  \begin{enumerate}
+    \item $M$ tiene la forma $x$, donde $x$ es alguna variable. Como los
+      resultados de las abstracciones y las aplicaciones siempre comienzan
+      por paréntesis, no pudieron utilizarse para construir $M$. Por tanto,
+      la formación de $M$ debe consistir en un único paso de
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var}.
+    \item $M$ tiene la forma $(\lambd[x][N])$, donde $x$ es alguna variable
+      y $N$ es un término. No pudo construirse de acuerdo con
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var}, porque no es una sola
+      variable. Por \olref{lem:app-start}, tampoco es el resultado de una
+      aplicación. Por tanto, $M$ solo puede ser el resultado de una
+      abstracción sobre~$N$. Por hipótesis de inducción, sabemos que la
+      formación de $N$ es única.
+    \item $M$ tiene la forma $(PQ)$, donde $P$ y $Q$ son términos. Como
+      comienza por un paréntesis, tampoco puede construirse mediante
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var}. Por
+      \olref{lem:term-start}, $P$ no puede comenzar por $\lambd$, de modo que
+      $(PQ)$ no puede ser el resultado de una abstracción. Supóngase ahora
+      que hubiera otra manera de construir $M$ mediante aplicación; por
+      ejemplo, que también tuviera la forma $(P'Q')$. Entonces $P$ sería un
+      segmento inicial propio de $P'$ (o viceversa), lo cual es imposible
+      por \olref{lem:initial}. Por tanto, $P$ y $Q$ están determinados de
+      manera única y, por hipótesis de inducción, sabemos que las formaciones
+      de $P$ y $Q$ son únicas.
+  \end{enumerate}
+\end{proof}
+
+Una paráfrasis más legible de la proposición anterior es la siguiente:
+\begin{prop}
+  Un término $M$ solo puede tener una de las formas siguientes:
+  \begin{enumerate}
+    \item $x$, donde $x$ es una variable determinada de manera única por $M$.
+    \item $(\lambd[x][N])$, donde $x$ es una variable y $N$ es otro término,
+      ambos determinados de manera única por $M$.
+    \item $(PQ)$, donde $P$ y $Q$ son dos términos determinados de manera
+      única por $M$.
+  \end{enumerate}
+\end{prop}
+
+\end{document}

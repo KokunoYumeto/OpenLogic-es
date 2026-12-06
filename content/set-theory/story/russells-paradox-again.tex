@@ -1,0 +1,64 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{story}{rus}
+\olsection{La paradoja de Russell (de nuevo)}
+
+En \olref[sfr][][]{part}, trabajamos con una teoría ingenua de conjuntos. Pero,
+según una concepción \emph{muy} ingenua, los conjuntos son simplemente las
+extensiones de los predicados. Esta idea ingenua exigiría el
+siguiente principio:
+
+\begin{defish}
+  \emph{Comprensión ingenua.} $\Setabs{x}{\phi(x)}$ existe para cualquier fórmula $\phi$.
+\end{defish}
+
+Por tentador que sea este principio, se puede demostrar que es inconsistente. Ya vimos esto en \olref[sfr][set][rus]{sec}, pero el resultado es tan importante y tan directo que merece la pena repetirlo. Textualmente.
+
+\begin{thm}[Paradoja de Russell]
+No existe ningún conjunto $R = \Setabs{x}{x \notin x}$
+\end{thm}
+
+\begin{proof}
+Si existe $R = \Setabs{x}{x \notin x}$, entonces
+$R \in R$ si y solo si $R \notin R$, lo cual es una contradicción.
+\end{proof}
+
+Russell descubrió este resultado en junio de 1901. (Sin embargo, no
+formuló la paradoja exactamente en la forma en que acabamos de presentarla, pues
+estaba considerando la teoría de conjuntos de Frege, tal como se expone en \emph{Grundgesetze}. Volveremos
+sobre esto en \olref[blv]{sec}.) Russell escribió a
+Frege el 16 de junio de 1902 para explicarle la inconsistencia de su
+sistema. Para consultar la correspondencia y algo de contexto, véase
+\citet[pp.~124--8]{Heijenoort1967}. 
+
+Conviene destacar que esta demostración de dos líneas es un resultado de
+\emph{lógica pura}. Es cierto que, en nuestra notación $\Setabs{x}{x \notin x}$, usamos implícitamente un axioma (¿no lógico?)\ de extensionalidad; pues $\Setabs{x}{\phi(x)}$ ha de ser \emph{el único} conjunto (por extensionalidad) formado por los objetos que satisfacen $\phi$, si existe alguno. Pero podemos evitar incluso la insinuación de la extensionalidad con solo formular el resultado así:
+\emph{no existe ningún conjunto cuyos elementos sean exactamente los conjuntos
+que no se pertenecen a sí mismos}. Y esto no tiene mucho que ver con los conjuntos. Como observó el propio Russell, un razonamiento exactamente análogo
+lleva a concluir: \emph{ningún hombre afeita exactamente a los hombres que no
+se afeitan a sí mismos}. O bien: \emph{ningún carlino olfatea exactamente a los carlinos que
+no se olfatean a sí mismos}. Y así sucesivamente. Esquemáticamente, la forma del
+resultado es simplemente: 
+\[
+\lnot \exists x \forall z(Rzx \liff \lnot R zz).
+\]
+Y eso es simplemente un teorema (esquema) de la lógica de primer orden. En consecuencia,
+no podemos evitar la paradoja de Russell limitándonos a retocar nuestra teoría de
+conjuntos; surge antes incluso de que \emph{lleguemos} a la teoría de conjuntos. Si vamos
+a usar la lógica (clásica) de primer orden, sencillamente debemos
+\emph{aceptar} que no existe ningún conjunto $R = \Setabs{x}{x\notin x}$. 
+
+La conclusión es la siguiente. Si se quiere aceptar la comprensión ingenua
+y al mismo tiempo \emph{evitar} la inconsistencia, no basta con retocar la
+\emph{teoría de conjuntos}. En su lugar, habría que revisar a fondo la
+\emph{lógica}.
+
+Por supuesto, se han presentado teorías de conjuntos con lógicas no clásicas.
+Pero son, por decirlo suavemente, no estándar. El enfoque habitual
+de la paradoja de Russell consiste en tratarla como una demostración directa de inexistencia
+y tratar luego de aprender a convivir con ella. Ese es el
+enfoque que seguiremos.
+
+\end{document}

@@ -1,0 +1,144 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{axd}{ptn}}
+      {\olfileid[es]{pl}{axd}{ptn}}
+
+\olsection{Nociones de teoría de la demostración}
+
+\begin{explain}
+Así como hemos definido varias nociones semánticas importantes
+(\iftag{FOL}{validez}{tautología}, consecuencia lógica, satisfacibilidad), ahora
+definimos las \emph{nociones de teoría de la demostración} correspondientes.
+Estas no se definen apelando a la satisfacción de !!{sentence}s en
+!!{structure}s, sino a la !!{derivability} o !!{nonderivability} de
+ciertas fórmulas. Fue un descubrimiento importante que estas nociones
+coinciden. Que efectivamente coincidan es el contenido de los \emph{teoremas
+de corrección} y \emph{de completitud}.
+\end{explain}
+
+\begin{defn}[!!^{derivability}]
+!!^a{formula}~$!A$ es \emph{!!{derivable}} a partir de $\Gamma$, lo que se
+escribe $\Gamma \Proves !A$, si existe !!a{derivation} a partir de~$\Gamma$
+que termina en~$!A$.
+\end{defn}
+
+\begin{defn}[Teoremas]
+!!^a{formula}~$!A$ es un \emph{teorema} si existe !!a{derivation} de $!A$ a
+partir del conjunto vacío. Escribimos $\Proves !A$ si $!A$ es un teorema y
+$\Proves/ !A$ si no lo es.
+\end{defn}
+
+\begin{defn}[Consistencia]
+Un conjunto $\Gamma$ de !!{formula}s es \emph{consistente} si y solo si
+$\Gamma\Proves/ \lfalse$; en caso contrario es \emph{inconsistente}.
+\end{defn}
+
+\begin{prop}[Reflexividad]
+\ollabel{prop:reflexivity}
+Si $!A \in \Gamma$, entonces $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+  La !!{formula}~$!A$ por sí sola es !!a{derivation} de~$!A$ a partir
+  de~$\Gamma$.
+\end{proof}
+
+\begin{prop}[Monotonía]
+\ollabel{prop:monotonicity}
+Si $\Gamma \subseteq \Delta$ y $\Gamma \Proves !A$, entonces $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Toda !!{derivation} de $!A$ a partir de $\Gamma$ es también !!a{derivation}
+de $!A$ a partir de~$\Delta$.
+\end{proof}
+
+\begin{prop}[Transitividad]
+\ollabel{prop:transitivity}
+Si $\Gamma \Proves !A$ y $\{!A\} \cup \Delta \Proves !B$, entonces
+$\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  \iftag{FOL}{Usamos los conjuntos finitos de hipótesis que intervienen
+  realmente en ambas derivaciones. Antes de combinarlas, renombramos, si
+  hace falta, las constantes propias en las subderivaciones pertinentes por
+  constantes auxiliares nuevas, de modo que no aparezcan en ninguno de esos
+  conjuntos ni en las conclusiones. Esto conserva las conclusiones y hace
+  que las condiciones de las reglas de cuantificadores sigan cumpliéndose
+  al reunir las hipótesis. }{}Supongamos que $\{!A\} \cup \Delta \Proves !B$. Entonces existe
+  !!a{derivation} $!B_1$, \dots, $!B_l = !B$ a partir de~$\{!A\} \cup
+  \Delta$. Algunos pasos de esa !!{derivation} serán correctos en virtud de
+  una regla que remite a una línea anterior~$!B_i = !A$. Por hipótesis,
+  existe !!a{derivation} de~$!A$ a partir de~$\Gamma$; es decir,
+  !!a{derivation}~$!A_1$, \dots, $!A_k = !A$ en la que cada $!A_i$ es un
+  axioma, !!a{element} de~$\Gamma$ o es correcta en virtud de una regla de
+  inferencia. Consideremos ahora la secuencia
+  \[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  Esta es una !!{derivation} correcta de~$!B$ a partir de $\Gamma \cup
+  \Delta$, pues cada $!B_i = !A$ está ahora justificada por la misma regla que
+  justifica~$!A_k = !A$.
+\end{proof}
+
+Obsérvese que esto significa, en particular, que, si $\Gamma \Proves !A$ y
+$!A \Proves !B$, entonces $\Gamma \Proves !B$. También se sigue que, si
+$!A_1, \dots, !A_n \Proves !B$ y $\Gamma \Proves !A_i$ para cada~$i$,
+entonces $\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ es inconsistente si y solo si $\Gamma \Proves !A$ para toda~$!A$.
+\end{prop}
+
+\begin{proof}
+Ejercicio.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre \olref[fol][axd][ptn]{prop:incons}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Demuestre \olref[pl][axd][ptn]{prop:incons}.
+\end{prob}
+\tagendprob
+
+\begin{prop}[Compacidad]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Si $\Gamma \Proves !A$, entonces existe un subconjunto finito
+    $\Gamma_0 \subseteq \Gamma$ tal que $\Gamma_0 \Proves !A$.
+  \item Si todo subconjunto finito de~$\Gamma$ es consistente, entonces
+    $\Gamma$ es consistente.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Si $\Gamma \Proves !A$, entonces existe una secuencia finita de
+      !!{formula}s $!A_1$, \dots,~$!A_n$ tal que $!A \ident !A_n$ y cada
+      $!A_i$ es un axioma lógico, !!a{element} de~$\Gamma$ o se sigue de
+      !!{formula}s anteriores por una regla de inferencia. Tomemos como $\Gamma_0$
+      el conjunto de las $!A_i$ cuya justificación es ser hipótesis
+      de~$\Gamma$. Entonces la !!{derivation}
+      es también !!a{derivation} a partir de~$\Gamma_0$, por lo que
+      $\Gamma_0 \Proves !A$.
+    \item Esta es la contraposición de~(1) para el caso especial $!A \ident
+      \lfalse$.
+\end{enumerate}
+\end{proof}
+
+\end{document}

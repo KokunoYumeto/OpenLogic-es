@@ -1,0 +1,82 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: partial-iso
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{dlo}
+\section{Órdenes lineales densos}
+
+\begin{defn}
+  Un \emph{orden lineal denso sin extremos} es !!a{structure}
+  $\Struct{M}$ para el !!{language} que contiene un único
+  !!{predicate}~$<$ de 2 lugares y que satisface las oraciones siguientes:
+  \begin{enumerate}
+  \item $\lforall[x][\lnot x < x]$;
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
+    <z ))]]]$;
+  \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$;
+  \item $\lforall[x][\lexists[y][x < y]]$;
+  \item $\lforall[x][\lexists[y][y < x]]$;
+  \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
+        z < y))]]]$.
+ \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:cantorQ}
+  Dos órdenes lineales densos !!{enumerable}s cualesquiera sin extremos son
+  isomorfos.
+\end{thm}
+
+\begin{proof}
+  Sean $\Struct{M_1}$ y $\Struct{M_2}$ órdenes lineales densos
+  !!{enumerable}s sin extremos, con ${<_1} = \Assign{<}{M_1}$ y ${<_2} =
+  \Assign{<}{M_2}$, y sea $\PIso{I}$ el conjunto de todos los isomorfismos
+  parciales entre ellos. $\PIso{I}$ no está vacío, pues al menos
+  $\emptyset \in \PIso{I}$. Mostramos que $\PIso{I}$ satisface la propiedad
+  de ida y vuelta. Entonces $\Struct{M_1} \iso[p] \Struct{M_2}$, y el teorema
+  se sigue de \olref[pis]{thm:p-isom1}.
+
+  Para mostrar que $\PIso{I}$ satisface la propiedad de ida, sea $p \in
+  \PIso{I}$ y supongamos que $p(a_i) = b_i$ para $i = 1$, \dots,~$n$ y,
+  sin pérdida de generalidad, que $a_1 <_1 a_2 <_1 \cdots <_1 a_n$. Dado
+  $a \in \Domain{M_1}$, si $a=a_i$ para algún $i$, basta tomar $q=p$.
+  En otro caso, encontremos $b \in \Domain{M_2}$ del modo siguiente:
+  \begin{enumerate}
+  \item si $p=\emptyset$, tómese cualquier $b\in\Domain{M_2}$;
+  \item si $a <_1 a_1$, tómese $b \in \Domain{M_2}$ tal que $b <_2 b_1$;
+  \item si $a_n <_1 a$, tómese $b \in \Domain{M_2}$ tal que $b_n <_2 b$;
+  \item si $a_i <_1 a <_1 a_{i+1}$ para algún $i$, tómese $b \in
+    \Domain{M_2}$ tal que $b_i <_2 b <_2 b_{i+1}$.
+  \end{enumerate}
+  Siempre es posible encontrar un $b$ con la propiedad deseada, pues
+  $\Struct{M_2}$ es un orden lineal denso sin extremos. Definamos
+  $q = p \cup \{ \langle a, b \rangle \}$, de modo que $q \in \PIso{I}$ sea
+  la extensión buscada de $p$. Esto establece la propiedad de ida. La
+  propiedad de vuelta es análoga. Así, $\Struct{M_1} \iso[p] \Struct{M_2}$;
+  por \olref[pis]{thm:p-isom1}, $\Struct{M_1} \iso \Struct{M_2}$.
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[mod][bas][dlo]{thm:cantorQ} verificando
+  que $\PIso{I}$ satisface la propiedad de vuelta.
+\end{prob}
+
+\begin{rem}
+  Sea $\Struct{S}$ un orden lineal denso !!{enumerable} cualquiera sin
+  extremos. Entonces (por \olref{thm:cantorQ}) $\Struct{S} \iso
+  \Struct{Q}$, donde $\Struct{Q} = (\Rat, <)$ es el orden lineal denso
+  !!{enumerable} cuyo dominio es el conjunto $\Rat$ de los números
+  racionales. Considérese de nuevo la !!{structure}~$\Struct{R} =
+  (\Real, <)$ de \olref[thm]{remark:R}. Vimos que existe
+  !!a{structure}~$\Struct{S}$ !!{enumerable} tal que $\Struct{R}
+  \elemequiv \Struct{S}$. Pero $\Struct{S}$ es un orden lineal
+  denso !!{enumerable} sin extremos, por lo que es isomorfo (y, por tanto, elementalmente
+  equivalente) a la !!{structure}~$\Struct{Q}$. Por transitividad de la
+  equivalencia elemental, $\Struct{R} \elemequiv \Struct{Q}$. (Podríamos
+  haberlo mostrado directamente estableciendo $\Struct{R} \iso[p]
+  \Struct{Q}$ mediante el mismo argumento de ida y vuelta.)
+\end{rem}
+\end{document}

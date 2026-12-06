@@ -1,0 +1,42 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: duals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{dua}
+
+\olsection{\usetoken{P}{formula} duales}
+
+\begin{defn}\ollabel{def:duals}
+  Cada una de las !!{formula}s \Ax{T}, \Ax{B}, \Ax{4} y
+  \Ax{5} tiene una \emph{dual}, denotada mediante un diamante como
+  subíndice, como sigue:
+  \begin{align}
+    \tag{\Ax{T_\Diamond}} p & \lif \Diamond p\\
+    \tag{\Ax{B_\Diamond}} \Diamond\Box p & \lif p\\
+    \tag{\Ax{4_\Diamond}} \Diamond\Diamond p & \lif \Diamond p\\
+    \tag{\Ax{5_\Diamond}} \Diamond\Box p & \lif \Box p
+    \end{align}
+\end{defn}
+
+Cada una de las !!{formula}s duales anteriores se obtiene de la
+!!{formula} correspondiente sustituyendo $p$ por $\lnot p$, aplicando
+contraposición, reemplazando $\lnot\Box\lnot$ por $\Diamond$ y
+reemplazando $\lnot\Diamond\lnot$ por~$\Box$. \Ax{D}, es decir,
+$\Box!A \lif \Diamond!A$, es su propia dual en este sentido.
+
+\begin{prop}\ollabel{prop:dualsys}
+  Para cada !!{formula}~$!A$ de \olref[nml][prf][dua]{def:duals}:
+  $\Log{K}!A = \Log{K}!A_{\Diamond}$.
+\end{prop}
+\begin{proof}
+  Ejercicio.
+\end{proof}
+\begin{prob}
+  Demuestre \olref[nml][prf][dua]{prop:dualsys}.
+\end{prob}
+
+\end{document}

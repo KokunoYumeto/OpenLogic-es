@@ -1,0 +1,169 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{prr}
+\olsection{Relaciones recursivas primitivas}
+
+
+\begin{defn}
+Se dice que una relación $R(\vec x)$ es recursiva primitiva si su función
+característica,
+\[
+\Char{R}(\vec x) = \left\{
+  \begin{array}{ll}
+  1 & \mbox{si $R(\vec x)$} \\
+  0 & \mbox{en caso contrario}
+  \end{array}
+\right.
+\]
+es recursiva primitiva.
+\end{defn}
+
+En otras palabras, cuando se habla de una relación recursiva primitiva
+$R(\vec x)$, se hace referencia a una relación de la forma $\Char{R}(\vec
+x) = 1$, donde $\Char{R}$ es una función recursiva primitiva que, para
+cualquier entrada, devuelve 1 o 0. Por ejemplo, la relación
+$\fn{IsZero}(x)$, que se cumple si y solo si $x = 0$, corresponde a la
+función $\Char{\fn{IsZero}}$, definida mediante recursión primitiva por
+\begin{align*}
+\Char{\fn{IsZero}}(0) & = 1,\\
+\Char{\fn{IsZero}}(x+1) & = 0.
+\end{align*}
+
+Debe quedar claro que se pueden componer relaciones con otras funciones
+recursivas primitivas. Por tanto, las siguientes también son recursivas
+primitivas:
+\begin{enumerate}
+\item La relación de igualdad, $x = y$, definida por
+  $\fn{IsZero}(\left|x - y\right|)$
+\item La relación menor o igual que, $x \leq y$, definida por $\fn{IsZero}(x
+  \tsub y)$
+\end{enumerate}
+
+
+\begin{prop}
+  El conjunto de las relaciones recursivas primitivas es cerrado respecto de
+  las operaciones booleanas; es decir, si $P(\vec x)$ y $Q(\vec x)$ son
+  recursivas primitivas, también lo son
+  \begin{enumerate}
+  \item $\lnot P(\vec x)$
+  \item $P(\vec x) \land Q(\vec x)$
+  \item $P(\vec x) \lor Q(\vec x)$
+  \item $P(\vec x) \lif Q(\vec x)$
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Supongamos que $P(\vec x)$ y $Q(\vec x)$ son recursivas primitivas; es
+  decir, que sus funciones características $\Char{P}$ y $\Char{Q}$ lo son.
+  Debemos mostrar que las funciones características de $\lnot P(\vec x)$,
+  etc., también son recursivas primitivas.
+  \[
+  \Char{\lnot P}(\vec x) = \begin{cases}
+    0 & \text{si $\Char{P}(\vec x) = 1$}\\
+    1 & \text{en caso contrario}
+  \end{cases}
+  \]
+  Podemos definir $\Char{\lnot P}(\vec x)$ como
+  $1 \tsub \Char{P}(\vec x)$.
+  \[
+  \Char{P \land Q}(\vec x) = \begin{cases}
+    1 & \text{si $\Char{P}(\vec x) = \Char{Q}(\vec x) = 1$}\\
+    0 & \text{en caso contrario}
+  \end{cases}
+  \]
+  Podemos definir $\Char{P \land Q}(\vec x)$ como $\Char{P}(\vec x) \cdot
+  \Char{Q}(\vec x)$ o como $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec
+  x))$. De modo análogo,
+  \begin{align*}
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ y}\\
+    \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
+  \Char{P}(\vec x), \Char{Q}(\vec x)).
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  El conjunto de las relaciones recursivas primitivas es cerrado respecto de
+  la cuantificación acotada; es decir, si $R(\vec x, z)$ es una relación
+  recursiva primitiva, también lo son las relaciones
+  \begin{align*}
+    & \bforall{z < y}{R(\vec x, z)} \text{ y}\\
+    & \bexists{z < y}{R(\vec x, z)}.
+  \end{align*}
+  $\bforall{z < y}{R(\vec x, z)}$ se cumple para $\vec x$ e $y$ si y solo si
+  $R(\vec x, z)$ se cumple para todo~$z$ menor que~$y$, y de modo análogo
+  para $\bexists{z < y}{R(\vec x, z)}$.
+\end{prop}
+
+\begin{proof}
+  Por convención, consideramos verdadera $\bforall{z < 0}{R(\vec x, z)}$
+  (por la razón trivial de que no hay ningún $z$ menor que~$0$) y falsa
+  $\bexists{z < 0}{R(\vec x, z)}$. Un cuantificador universal acotado
+  funciona igual que un producto finito o un mínimo iterado; es decir, si
+  $P(\vec x, y) \defiff \bforall{z < y}{R(\vec x, z)}$, entonces
+  $\Char{P}(\vec x, y)$ puede definirse mediante
+  \begin{align*}
+    \Char{P}(\vec x, 0) & = 1\\
+    \Char{P}(\vec x, y+1) & =
+    \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
+  \end{align*}
+  La cuantificación existencial acotada puede definirse de forma análoga
+  utilizando $\fn{max}$. Como alternativa, puede definirse a partir de la
+  cuantificación universal acotada mediante la equivalencia
+  $\bexists{z < y}{R(\vec x, z)} \liff \lnot \bforall{z < y}{\lnot R(\vec x,
+  z)}$. Obsérvese que, por ejemplo, un cuantificador acotado de la forma
+  $\bexists{x \leq y}{\dots x\dots}$ es equivalente a
+  $\bexists{x < y+1}{\dots x \dots}$.
+\end{proof}
+
+\begin{prob}
+  Demuestre que la relación ternaria $x \equiv y \mod n$
+  (congruencia módulo~$n$) es recursiva primitiva.
+\end{prob}
+
+Otra función recursiva primitiva útil es la función condicional
+$\fn{cond}(x,y,z)$, definida por
+\begin{align*}
+  \fn{cond}(x,y,z) & = \begin{cases}
+  y & \text{si $x = 0$} \\
+  z & \text{en caso contrario}.
+\end{cases}
+\intertext{Esta se define recursivamente mediante}
+\fn{cond}(0,y,z) & = y,\\
+\fn{cond}(x+1,y,z) & = z.
+\end{align*}
+Esto permite justificar definiciones por casos de funciones recursivas
+primitivas a partir de relaciones recursivas primitivas:
+
+\begin{prop}
+Si $g_0(\vec x)$, \dots,~$g_m(\vec x)$ son funciones recursivas primitivas y
+$R_0(\vec x)$, \dots, $R_{m-1}(\vec x)$ son relaciones recursivas
+primitivas, entonces la función $f$ definida por
+\[
+f(\vec x) = \begin{cases}
+    g_0(\vec x) & \text{si $R_0(\vec{x})$} \\
+    g_1(\vec x) & \text{si $R_1(\vec{x})$ y no $R_0(\vec{x})$} \\
+    \vdots & \\
+    g_{m-1}(\vec x) & \text{si $R_{m-1}(\vec{x})$ y no se cumple ninguna de
+      las anteriores}
+    \\
+    g_m(\vec x) & \mbox{en caso contrario}
+\end{cases}
+\]
+también es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Cuando $m = 1$, esta no es más que la función definida por
+  \[
+  f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
+  x)).
+  \]
+  Para $m$ mayor que $1$, basta componer definiciones de esta forma.
+\end{proof}
+\end{document}

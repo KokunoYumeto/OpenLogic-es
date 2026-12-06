@@ -1,0 +1,50 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: substructures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mod}{bas}{sub}
+\olsection{Sub\printtoken{p}{structure}}
+
+El !!{domain} de !!a{structure}~$\Struct{M}$ puede ser un subconjunto del
+dominio de otra~$\Struct{M'}$. Pero, evidentemente, solo deberíamos
+considerar que $\Struct{M}$ es una «parte» de $\Struct{M'}$ si no solo se
+cumple $\Domain{M} \subseteq \Domain{M'}$, sino que además $\Struct{M}$ y
+$\Struct{M'}$ «coinciden» en la interpretación de los símbolos del
+lenguaje, al menos sobre la parte compartida~$\Domain{M}$.
+
+\begin{defn}
+\ollabel{defn:substructure}
+Dadas unas !!{structure}s $\Struct M$ y $\Struct M'$ para el mismo
+lenguaje~$\Lang L$, decimos que $\Struct M$ es una
+\emph{sub!!{structure}} de $\Struct M'$, y que $\Struct M'$ es una
+\emph{extensión} de $\Struct M$, lo que se escribe $\Struct M \substruct
+\Struct M'$, si y solo si
+\begin{enumerate}
+\item $\Domain{M} \subseteq \Domain{M'}$,
+\item para todo símbolo de constante $c \in \Lang L$, $\Assign{c}{M} =
+    \Assign{c}{M'}$;
+\item para todo !!{function} de $n$ lugares $f \in \Lang L$,
+  $\Assign{f}{M}(a_1, \dots, a_n) = \Assign{f}{M'}(a_1, \dots, a_n)$
+  para todos $a_1$, \dots, $a_n \in \Domain{M}$;
+\item para todo !!{predicate} de $n$ lugares $R \in \Lang L$, $\langle
+  a_1, \dots, a_n\rangle \in \Assign{R}{M}$ si y solo si $\langle a_1,
+  \dots, a_n\rangle \in \Assign{R}{M'}$ para todos $a_1$, \dots,
+  $a_n \in \Domain{M}$.
+\end{enumerate}
+\end{defn}
+
+\begin{rem}
+\ollabel{rem:substructure}
+Si el lenguaje no contiene símbolos de constante ni !!{function}s, entonces todo $N
+\subseteq \Domain{M}$ no vacío determina una sub!!{structure}~$\Struct{N}$ de
+$\Struct M$ con !!{domain}~$\Domain{N} = N$ si se define $\Assign{R}{N} =
+\Assign{R}{M} \cap N^n$.
+\end{rem}
+
+% prove something about this? Examples?
+
+\end{document}

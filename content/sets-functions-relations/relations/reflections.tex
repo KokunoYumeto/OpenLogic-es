@@ -1,0 +1,74 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: reflections
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{ref}
+\olsection{Reflexiones filosóficas}
+
+En \olref[set]{sec} definimos las relaciones como ciertos conjuntos. Conviene
+detenernos y plantear una breve pregunta filosófica: ¿qué \emph{hace} una
+definición así? Resulta muy dudoso que queramos decir que hemos
+\emph{descubierto} hechos metafísicos de identidad; por ejemplo, que la
+relación de orden sobre $\Nat$ \emph{resultó ser} el conjunto $R=
+\Setabs{\tuple{n,m}}{n, m \in \Nat\text{ y } n < m}$ que definimos en
+\olref[set]{sec}. Hay tres razones para dudarlo.
+
+Primera: en \olref[set][pai]{wienerkuratowski} definimos $\tuple{a, b} =
+\{\{a\}, \{a, b\}\}$. Consideremos en cambio la definición $\lVert a,
+b\rVert = \{\{b\}, \{a, b\}\} = \tuple{b,a}$. Cuando $a \neq b$, tenemos
+$\tuple{a, b} \neq \lVert a,b\rVert$. Pero también podríamos haber adoptado
+$\lVert a,b\rVert$, en lugar de $\tuple{a,b}$, como definición de par
+ordenado. Ambas definiciones habrían funcionado igual de bien. Tenemos, pues,
+dos candidatos igualmente buenos a ``ser'' la relación de orden sobre los
+números naturales, a saber:
+\begin{align*}
+		R &= \Setabs{\tuple{n,m}}{n, m \in \Nat \text{ y }n < m}\\
+		S &= \Setabs{\lVert n,m\rVert}{n, m \in \Nat \text{ y }n < m}.
+\end{align*}
+Como $R \neq S$, por extensionalidad está claro que no pueden ser \emph{ambos}
+idénticos a la relación de orden sobre~$\Nat$. Pero afirmar que, de hecho, es
+$R$ y no $S$ (o viceversa) el que \emph{es} la relación de orden sería
+meramente arbitrario y, por tanto, algo incómodo. (Este es un caso muy sencillo
+de un argumento contra el reduccionismo conjuntista que Benacerraf hizo
+célebre en \citeyear{Benacerraf1965}. Volveremos a él varias veces.)
+
+Segunda: si pensamos que \emph{toda} relación debe identificarse con un
+conjunto, entonces la propia relación de pertenencia conjuntista, $\in$,
+debería ser un conjunto particular. En efecto, tendría que ser el conjunto
+$\Setabs{\tuple{x,y}}{x \in y}$. Pero ¿existe este conjunto? A la luz de la
+paradoja de Russell, afirmar que existe dista de ser trivial. De hecho,
+\oliflabeldef{cumul:::part}{la teoría de conjuntos que desarrollamos en
+\olref[cumul][][]{part} \emph{negará} la existencia de este
+conjunto.\footnote{Anticipemos la razón. Para una reducción al absurdo,
+supongamos que existe $I = \Setabs{\tuple{x,y}}{x \in y}$. Entonces $\bigcup
+\bigcup I$ es el conjunto universal, lo cual contradice
+\olref[sfr][z][sep]{thm:NoUniversalSet}.}}{es posible desarrollar
+rigurosamente la teoría de conjuntos como teoría axiomática, y esa teoría
+negará la existencia de este conjunto.} Por tanto, aunque algunas relaciones
+puedan tratarse como conjuntos, la relación de pertenencia conjuntista tendrá
+que ser un caso especial.
+
+Tercera: al ``identificar'' relaciones con conjuntos dijimos que nos
+permitiríamos escribir $Rxy$ en lugar de $\tuple{x,y} \in R$. Esto no plantea
+problemas siempre que la relación de pertenencia, ``$\in$'', se trate
+\emph{como} un predicado. Pero si pensamos que ``$\in$'' denota cierta clase
+de conjunto, entonces la expresión ``$\tuple{x,y} \in R$'' consta simplemente
+de tres términos singulares que denotan conjuntos: ``$\tuple{x,y}$'',
+``$\in$'' y ``$R$''. Tal lista de nombres no es más capaz de expresar una
+proposición que la cadena sin sentido ``la taza portalápices la mesa''. Una
+vez más, aunque algunas relaciones puedan tratarse como conjuntos, la relación
+de pertenencia conjuntista debe ser un caso especial. (Aquí se combinan una
+versión sencilla de la paradoja del concepto \emph{caballo} de Frege y una
+célebre objeción que Wittgenstein formuló en cierta ocasión contra Russell.)
+
+¿A qué conclusión llegamos? No hay nada \emph{incorrecto} en decir que las
+relaciones sobre los números son conjuntos. Solo debemos entender el sentido
+en que se hace esa afirmación. No estamos enunciando un hecho metafísico de
+identidad; simplemente observamos que, en ciertos contextos, podemos (y vamos
+a) \emph{tratar} ciertas relaciones como ciertos conjuntos.
+
+\end{document}

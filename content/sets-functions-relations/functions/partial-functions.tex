@@ -1,0 +1,73 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{par}
+
+\olsection{Funciones parciales}
+
+\begin{explain}
+En ocasiones resulta útil relajar la definición de función para no exigir
+que la salida esté definida para todas las entradas posibles. Estas
+aplicaciones se llaman \emph{funciones parciales}.
+\end{explain}
+
+\begin{defn}
+Una \emph{función parcial} $f \colon A \pto B$ es una aplicación que asigna
+a cada !!{element} de~$A$ a lo sumo un !!{element} de~$B$. Si $f$ asigna
+un elemento de~$B$ a $x \in A$, decimos que $f(x)$ está \emph{definida}; en
+caso contrario, está \emph{indefinida}. Si $f(x)$ está definida, escribimos
+$f(x) \fdefined$; en caso contrario, $f(x) \fundefined$. El \emph{dominio}
+de una función parcial~$f$ es el subconjunto de~$A$ donde está definida; es
+decir, $\dom{f} = \Setabs{x \in A}{f(x) \fdefined}$.
+\end{defn}
+
+\begin{ex}
+Toda función $f\colon A \to B$ es también una función parcial. Las funciones
+parciales definidas en todo~$A$---es decir, aquello que hasta ahora hemos
+llamado simplemente función---también se llaman funciones \emph{totales}.
+\end{ex}
+
+\begin{ex}
+La función parcial $f \colon \Real \pto \Real$ dada por $f(x) = 1/x$ está
+indefinida para $x = 0$ y definida en todos los demás puntos.
+\end{ex}
+
+\begin{prob}
+Dada $f\colon A \pto B$, defina la función parcial $g\colon B \pto A$ de la
+manera siguiente: para todo $y \in B$, si existe un único $x \in A$ tal que
+$f(x) = y$, entonces $g(y) = x$; en caso contrario, $g(y) \fundefined$.
+Demuestre que, si $f$ es inyectiva, entonces $g(f(x)) = x$ para todo $x \in
+\dom{f}$ y $f(g(y)) = y$ para todo $y \in \ran{f}$.
+\end{prob}
+
+\begin{defn}[Grafo de una función parcial]
+Sea $f\colon A \pto B$ una función parcial. El \emph{grafo} de~$f$ es la
+relación $R_f \subseteq A \times B$ definida por
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{prop}
+Supongamos que $R \subseteq A \times B$ tiene la propiedad de que, siempre
+que $Rxy$ y $Rxy'$, se cumple $y = y'$. Entonces $R$ es el grafo de la
+función parcial $f\colon A \pto B$ definida así: si existe un $y$ tal que
+$Rxy$, entonces $f(x) = y$; en caso contrario, $f(x) \fundefined$. Si $R$
+es además \emph{serial}, es decir, si para cada $x \in A$ existe un $y \in
+B$ tal que $Rxy$, entonces $f$ es total.
+\end{prop}
+
+\begin{proof}
+Supongamos que existe un $y$ tal que $Rxy$. Si hubiera otro $y' \neq y$ tal
+que $Rxy'$, se incumpliría la condición impuesta a $R$. Por tanto, si existe
+un $y$ tal que $Rxy$, ese $y$ es único, de modo que $f$ está bien definida.
+Es evidente que $R_f = R$ y que $f$ es total si~$R$ es serial.
+\end{proof}
+
+\end{document}

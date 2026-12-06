@@ -1,0 +1,155 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proving-things-quant
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{ntd}{prq}
+
+\olsection{\usetoken{P}{derivation} con cuantificadores}
+
+\begin{ex} Cuando trabajamos con cuantificadores, tenemos que asegurarnos de no violar la condición de variable propia, y a veces esto requiere que ajustemos el orden en que realizamos ciertas inferencias. En general, es útil intentar ocuparse primero de las reglas sujetas a la condición de variable propia (estarán más abajo en la demostración terminada).
+
+Veamos cómo daríamos !!a{derivation} de la !!{formula} $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$. Empezando como siempre, escribimos \begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree} Empezamos anotando lo que haría falta para justificar ese último paso usando la regla \Intro{\lif}. \begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\DeduceC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree} Dado que no existe una regla obvia para aplicar a $\lnot \lforall[x][!A(x)]$, procederemos organizando la !!{derivation} para que podamos usar la regla \Elim{\lexists}. Aquí debemos prestar atención a la condición de variable propia y elegir una constante que no aparezca en $\lexists[x][!A(x)]$ ni en ningún supuesto del que dependa. (Elegimos un símbolo de constante nuevo que no aparezca en $!A(x)$; si fuera necesario, ampliamos el lenguaje con él.) \begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}$}
+\DeduceC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree} Para derivar $\lnot \lforall[x][!A(x)]$, intentaremos usar la regla \Intro{\lnot}: esto requiere que derivemos una contradicción, posiblemente usando $\lforall[x][!A(x)]$ como supuesto adicional. Por supuesto, esta contradicción puede implicar el supuesto $\lnot !A(a)$ que será descargado por la inferencia \Elim{\lexists}. Podemos configurarlo de la siguiente manera: \begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}, \Discharge{\lforall[x][!A(x)]}{3}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{3}
+\UnaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree} Parece que estamos cerca de obtener una contradicción. La regla más fácil de aplicar es la \Elim{\lforall}, que no tiene condiciones de variables propias. Dado que podemos sustituir la variable cuantificada universalmente~$x$ por cualquier término cerrado, tiene más sentido continuar usando~$a$ para que podamos llegar a una contradicción. \begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{3}$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(a)$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{3}
+\UnaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+
+Es importante, especialmente cuando se trata de cuantificadores, volver a verificar en este punto que no se haya violado la condición de variable propia. Dado que la única regla que aplicamos que está sujeta a la condición de variable propia fue \Elim{\exists}, y la variable propia~$a$ no ocurre en ningún supuesto del que dependa, esta es una !!{derivation} correcta. \end{ex}
+
+\begin{ex} En ocasiones podemos derivar !!a{formula} de otras !!{formula}s. En estos casos, es posible que tengamos supuestos no descargados. Es importante realizar un seguimiento de nuestros supuestos y del objetivo final.
+
+Veamos cómo daríamos !!a{derivation} de la !!{formula} $\lexists[x][!C(x,b)]$ a partir de los supuestos $\lexists[x][(!A(x) 
+\land !B(x))]$ y $\lforall[x][(!B(x) \lif !C(x,b))]$. Comenzando como de costumbre, escribimos la conclusión en la parte inferior. \begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+
+Disponemos de dos premisas. Para usar la primera, es decir, intentar encontrar !!a{derivation} de $\lexists[x][!C(x, b)]$ a partir de $\lexists[x][(!A(x)
+  \land !B(x))]$ usaríamos la regla \Elim{\lexists}. Como tiene una condición de variable propia, aplicaremos esa regla primero. Elegimos $a$ distinto de $b$ y que no aparezca en las dos premisas ni en la conclusión; se permite ampliar el lenguaje con ese símbolo si hace falta. Obtenemos lo siguiente: \begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree} Los dos supuestos con los que estamos trabajando comparten~$!B$.  Puede resultar útil en este punto aplicar \Elim{\land} para separar~$!B(a)$. \begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x)])$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+
+El segundo supuesto con la que tenemos que trabajar es~$\lforall[x][(!B(x) \lif
+  !C(x,b))]$. Como no existe una condición de variable propia, podemos sustituir $x$ por el !!{constant}~$a$ usando \Elim{\lforall} para obtener $!B(a) \lif !C(a, b)$.  Ahora tenemos $!B(a) \lif !C(a,b)$ y $!B(a)$. Nuestro próximo paso debería ser una aplicación sencilla de la regla \Elim{\lif}. \begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(a) \lif !C(a,b)$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C(a,b)$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\insertBetweenHyps{\hspace{-5em}}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree} ¡Estamos muy cerca!{} Una aplicación de \Intro{\lexists} y hemos alcanzado nuestra meta. \begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(a) \lif !C(a,b)$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C(a,b)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\insertBetweenHyps{\hspace{-5em}}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree} Dado que nos aseguramos en cada paso de que no se violaran las condiciones de variable propia, podemos estar seguros de que se trata de una !!{derivation} correcta. \end{ex}
+
+\begin{ex} Dé !!a{derivation} de la !!{formula} $\lnot\lforall[x][!A(x)]$ de los supuestos $\lforall[x][!A(x)] 
+\lif \lexists[y][!B(y)]$ y $\lnot\lexists[y][!B(y)]$. Empezando como siempre, escribimos la !!{formula} objetivo en la parte inferior. \begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree} La última línea de la !!{derivation} es una negación, así que intentemos usar \Intro{\lnot}. Esto requerirá que descubramos cómo !!{derive} una contradicción. \begin{prooftree}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree} Hasta ahora todo bien. Podemos usar \Elim{\lforall} pero no es obvio si eso nos ayudará a alcanzar nuestro objetivo. En lugar de eso, usemos uno de nuestros supuestos. $\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$ junto con $\lforall[x][!A(x)]$ nos permitirán utilizar la regla \Elim{\lif}. \begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\lexists[y][!B(y)]$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree} Ahora tenemos un último supuesto con el que trabajar, y parece que esto nos ayudará a alcanzar una contradicción al usar \Elim{\lnot}. \begin{prooftree}
+\AxiomC{$\lnot\lexists[y][!B(y)]$}
+\AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\lexists[y][!B(y)]$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree} \end{ex}
+
+\begin{prob} Dé !!{derivation}s que muestren lo siguiente. En estos ejercicios, las únicas variables libres posibles de cada fórmula son las mostradas entre paréntesis, y $!B$ sin argumentos es una oración. Las sustituciones por variables deben evitar la captura, renombrando antes las variables ligadas si es necesario: \begin{enumerate} \item $\Proves (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$. \item $\Proves (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$. \item $\lforall[x][(!A(x) \lif !B)] \Proves \lexists[y][!A(y)] \lif !B$. \item $\lforall[x][\lnot !A(x)] \Proves \lnot\lexists[x][!A(x)]$. \item $\Proves \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$. \item $\Proves \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$. \end{enumerate} \end{prob}
+
+\begin{prob} Dé !!{derivation}s que muestren lo siguiente. En estos ejercicios, las únicas variables libres posibles de cada fórmula son las mostradas entre paréntesis, y $!B$ sin argumentos es una oración. Las sustituciones por variables deben evitar la captura, renombrando antes las variables ligadas si es necesario: \begin{enumerate} \item $\Proves \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$. \item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$. \item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$. \end{enumerate} (Utilice la regla $\FalseCl$ en estas derivaciones.) \end{prob}
+
+\end{document}
+

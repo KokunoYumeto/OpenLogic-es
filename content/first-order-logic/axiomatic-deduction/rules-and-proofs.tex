@@ -1,0 +1,108 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[es]{fol}{axd}{rul}}
+      {\olfileid[es]{pl}{axd}{rul}}
+
+\olsection{Reglas y \usetoken{p}{derivation}}
+
+\begin{explain}
+  Las !!{derivation}s axiomáticas son quizá el sistema de !!{derivation}
+  más sencillo para la lógica. !!^a{derivation} no es más que una secuencia
+  de !!{formula}s. Para contar como !!a{derivation}, cada !!{formula} de la
+  secuencia debe ser una instancia de un axioma o seguirse, mediante una regla
+  de inferencia, de una o más !!{formula}s anteriores en la secuencia.
+  !!^a{derivation} deriva su última !!{formula}.
+\end{explain}
+
+\begin{defn}[!!^{derivation}]
+Si $\Gamma$ es un conjunto de !!{formula}s de $\Lang L$, entonces una
+\emph{!!{derivation}} a partir de~$\Gamma$ es una secuencia finita $!A_1$,
+\dots,~$!A_n$ de !!{formula}s tal que, para cada $i \le n$, se cumple una de
+las condiciones siguientes:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; o
+\item $!A_i$ es un axioma; o
+\item $!A_i$ se sigue de alguna $!A_j$ (y alguna $!A_k$), con $j < i$ (y $k < i$),
+  mediante una regla de inferencia.
+\end{enumerate}
+\end{defn}
+
+Lo que cuenta como una !!{derivation} correcta depende de las reglas de
+inferencia que admitamos (y, por supuesto, de lo que tomemos como axiomas).
+Una regla de inferencia es un enunciado condicional que nos dice que, bajo
+ciertas condiciones, un paso~$!A_i$ de !!a{derivation} es un paso de
+inferencia correcto.
+
+\iftag{FOL}{En primer orden, permitimos que una derivación use constantes
+auxiliares nuevas, añadidas al lenguaje~$\Lang L$; su conclusión y sus
+hipótesis siguen siendo fórmulas de~$\Lang L$. Las hipótesis que se usan
+realmente forman un conjunto finito $\Gamma_0 \subseteq \Gamma$. Las
+condiciones sobre las constantes propias de las reglas de cuantificadores
+se comprueban respecto de ese conjunto finito de hipótesis, no respecto de
+las fórmulas de~$\Gamma$ que no se usan. Así, derivar una fórmula a partir
+de~$\Gamma$ significa derivarla a partir de algún soporte finito
+$\Gamma_0 \subseteq \Gamma$, con estas condiciones. Siempre podemos añadir
+más constantes auxiliares cuando hagan falta.}{}
+
+\begin{defn}[Regla de inferencia]
+Una \emph{regla de inferencia} proporciona una condición suficiente para que
+algo cuente como un paso de inferencia correcto en !!a{derivation} a partir
+de~$\Gamma$.
+\end{defn}
+
+Por ejemplo, puesto que cualquier secuencia de un solo elemento $!A$ con $!A
+\in \Gamma$ cuenta trivialmente como !!a{derivation}, la siguiente podría
+ser una regla de inferencia muy sencilla:
+\begin{quote}
+  Si $!A \in \Gamma$, entonces $!A$ es siempre un paso de inferencia correcto
+  en toda !!{derivation} a partir de~$\Gamma$.
+\end{quote}
+De manera análoga, si $!A$ es uno de los axiomas, entonces $!A$ por sí sola
+es !!a{derivation}, de modo que esta también es una regla de inferencia:
+\begin{quote}
+  Si $!A$ es un axioma, entonces $!A$ es un paso de inferencia correcto.
+\end{quote}
+La situación se vuelve más interesante si la regla de inferencia apela a
+!!{formula}s que aparecen antes del paso considerado. La regla siguiente se
+denomina \emph{modus ponens}:
+\begin{quote}
+  Si $!B \lif !A$ y $!B$ aparecen más arriba en la !!{derivation}, entonces
+  $!A$ es un paso de inferencia correcto.
+\end{quote}
+Si esta es la única regla de inferencia, nuestra definición anterior de
+!!{derivation} equivale a lo siguiente: $!A_1$, \dots,~$!A_n$ es
+!!a{derivation} si y solo si, para cada $i \le n$, se cumple una de las
+condiciones siguientes:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; o
+\item $!A_i$ es un axioma; o
+\item para algún $j < i$, $!A_j$ es $!B \lif !A_i$, y para algún $k < i$,
+  $!A_k$ es~$!B$.
+\end{enumerate}
+La última cláusula dice que $!A_i$ se sigue de~$!A_j$ ($!B \lif !A_i$) y
+$!A_k$ ($!B$) por modus ponens. Si podemos avanzar de $1$ a~$n$ y en cada
+paso encontramos !!a{formula}~$!A_i$ que pertenece a~$\Gamma$, es un axioma
+o es declarada paso de inferencia correcto por una regla de inferencia,
+entonces la secuencia completa cuenta como una !!{derivation} correcta.
+
+\begin{defn}[!!^{derivability}]
+Una !!{formula}~$!A$ es \emph{!!{derivable}} a partir de $\Gamma$, lo que se
+escribe $\Gamma \Proves !A$, si existe !!a{derivation} a partir de $\Gamma$
+que termina en $!A$.
+\end{defn}
+
+\begin{defn}[Teoremas]
+!!^a{formula}~$!A$ es un \emph{teorema} si existe !!a{derivation} de~$!A$ a
+partir del conjunto vacío. Escribimos $\Proves !A$ si $!A$ es un teorema y
+$\Proves/ !A$ si no lo es.
+\end{defn}
+
+
+\end{document}

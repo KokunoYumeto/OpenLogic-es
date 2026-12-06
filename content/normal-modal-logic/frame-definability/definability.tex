@@ -1,0 +1,170 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{frd}{def}
+
+\olsection{Definibilidad de marcos}
+
+Aunque las implicaciones recíprocas de \olref[acc]{thm:soundschemas}
+fallan, sí se cumplen si reemplazamos «modelo» por «marco»: para las
+propiedades consideradas en \olref[acc]{thm:soundschemas}, \emph{sí} es cierto que,
+si !!a{formula} es válida en un \emph{marco}, la relación de
+accesibilidad de ese marco tiene la propiedad correspondiente. Por
+tanto, las !!{formula}s consideradas \emph{definen} las clases de marcos
+que poseen la propiedad correspondiente.
+
+\begin{defn}
+  Si $\mClass{F}$ es una clase de marcos, decimos que $!A$
+  \emph{define}~$\mClass{F}$ si y solo si $\mModel{F} \Entails !A$
+  exactamente para los marcos~$\mModel{F} \in \mClass{F}$.
+\end{defn}
+
+Pasamos ahora a establecer los resultados completos de definibilidad
+para marcos.
+
+\begin{thm}\ollabel{thm:fullCorrespondence}
+Si la !!{formula} del lado derecho de \olref[acc]{tab:five} es válida en
+un marco~$\mModel{F}$, entonces $\mModel{F}$ tiene la propiedad del lado
+izquierdo.
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Supongamos que \Ax{D} es válido en $\mModel{F} = \tuple{W, R}$,
+    es decir, $\mModel{F} \Entails \Box p \lif \Diamond p$. Sea
+    $\mModel{M} = \tuple{W, R, V}$ un modelo basado en~$\mModel{F}$, y
+    sea $w \in W$. Debemos mostrar que existe un $v$ tal que~$Rwv$.
+    Supongamos que no: entonces se cumplen tanto $\mSat{M}{\Box !A}[w]$
+    como $\mSat/{M}{\Diamond !A}[w]$ para cualquier fórmula~$!A$, incluida~$p$.
+    Pero entonces $\mSat/{M}{\Box p \lif \Diamond p}[w]$, lo que
+    contradice la hipótesis $\mModel{F} \Entails \Box p \lif \Diamond p$.
+  \item Supongamos que \Ax{T} es válido en $\mModel{F}$, es decir,
+    $\mModel{F} \Entails \Box p \lif p$. Sea $w \in W$ un mundo
+    arbitrario; debemos mostrar $Rww$. Estipulemos que $u \in V(p)$ si
+    y solo si $Rwu$ (si $q$ es distinto de $p$, $V(q)$ es arbitrario;
+    por ejemplo, $V(q) = \emptyset$). Sea $\mModel{M} = \tuple{W, R,
+    V}$. Por construcción, para todo $u$ tal que $Rwu$,
+    $\mSat{M}{p}[u]$, y por tanto $\mSat{M}{\Box p}[w]$. Pero, por
+    hipótesis, $\Box p \lif p$ es verdadera en~$w$, de modo que
+    $\mSat{M}{p}[w]$; por definición de $V$, esto solo es posible
+    si~$Rww$.
+  \item Demostramos la contraposición. Supongamos que $\mModel{F}$ no
+    es simétrico; mostraremos que \Ax{B}, es decir, $p \lif
+    \Box\Diamond p$, no es válido en $\mModel{F}= \tuple{W, R}$. Si
+    $\mModel{F}$ no es simétrico, existen $u$, $v \in W$ tales que
+    $Ruv$ pero no $Rvu$. Definamos $V$ de modo que $w \in V(p)$ si y
+    solo si no $Rvw$ (y sea $V$ arbitraria en lo demás). Sea
+    $\mModel{M} =\tuple{W, R, V}$. Por definición de $V$,
+    $\mSat{M}{p}[w]$ para todo $w$ tal que no $Rvw$; en particular,
+    $\mSat{M}{p}[u]$, pues no~$Rvu$. Además, como $Rvw$ si y solo si
+    $w \notin V(p)$, no existe~$w$ tal que $Rvw$ y $\mSat{M}{p}[w]$;
+    por tanto, $\mSat/{M}{\Diamond p}[v]$. Como~$Ruv$, también
+    $\mSat/{M}{\Box\Diamond p}[u]$. Se sigue que $\mSat/{M}{p \lif
+      \Box\Diamond p}[u]$, por lo que $\Ax{B}$ no es válido
+    en~$\mModel{F}$.
+  \item Supongamos que \Ax{4} es válido en $\mModel{F} = \tuple{W,R}$,
+    es decir, $\mModel{F} \Entails \Box p \lif \Box\Box p$, y sean $u$,
+    $v$, $w \in W$ mundos arbitrarios tales que $Ruv$ y $Rvw$; debemos
+    mostrar que $Ruw$. Definamos $V$ de modo que $z \in V(p)$ si y solo
+    si $Ruz$ (y sea $V$ arbitraria en lo demás). Sea $\mModel{M}
+    =\tuple{W, R, V}$. Por definición de $V$, $\mSat{M}{p}[z]$ para
+    todo $z$ tal que $Ruz$, y por tanto $\mSat{M}{\Box p}[u]$. Pero,
+    por hipótesis, \Ax{4}, $\Box p \lif \Box \Box p$, es verdadero en
+    $u$, de modo que $\mSat{M}{\Box \Box p}[u]$. Como $Ruv$ y $Rvw$,
+    tenemos $\mSat{M}{p}[w]$; por definición de~$V$, esto solo es
+    posible si $Ruw$, como se quería.
+  \item Procedemos por contraposición: suponemos que el marco
+    $\mModel{F} = \tuple{W, R}$ no es euclidiano y mostramos que
+    falsifica~\Ax{5}, es decir, $\mModel{F} \Entails/ \Diamond p \lif
+      \Box\Diamond p$. Supongamos que existen mundos $u$, $v$, $w \in W$
+    tales que $Rwu$ y $Rwv$, pero no~$Ruv$. Definamos $V$ de modo que,
+    para todo mundo $z$, $z \in V(p)$ si y solo si \emph{no} ocurre que
+    $Ruz$. Sea $\mModel{M} =\tuple{W, R, V}$. Entonces, por hipótesis,
+    $\mSat{M}{p}[v]$ y, como $Rwv$, también $\mSat{M}{\Diamond p}[w]$.
+    Sin embargo, no existe ningún mundo $y$ tal que $Ruy$ y
+    $\mSat{M}{p}[y]$, de modo que $\mSat/{M}{\Diamond p}[u]$. Como
+    $Rwu$, se sigue que $\mSat/{M}{\Box\Diamond p}[w]$, por lo que
+    \Ax{5}, $\Diamond p \lif \Box\Diamond p$, falla en~$w$.
+  \end{enumerate}
+\end{proof}
+
+Se observará una diferencia entre la demostración para \Ax{D} y los
+demás casos: no se hizo mención de la valuación~$V$. En efecto,
+demostramos que, si $\mSat{M}{\Ax{D}}$, entonces $\mModel{M}$ es serial.
+Así pues, \Ax{D} define la clase de \emph{modelos} seriales, y no solo la
+de marcos.
+
+\begin{cor}\ollabel{prop:D-serial}
+  Todo modelo en el que \Ax{D} es verdadero es serial.
+\end{cor}
+
+\begin{cor}
+Cada !!{formula} del lado derecho de \olref[acc]{tab:five} define la
+clase de marcos que tienen la propiedad del lado izquierdo.
+\end{cor}
+
+\begin{proof}
+  En \olref[acc]{thm:soundschemas} demostramos que, si un modelo tiene
+  la propiedad de la izquierda, la !!{formula} de la derecha es
+  verdadera en él. Por tanto, si un marco~$\mModel{F}$ tiene la
+  propiedad de la izquierda, la !!{formula} de la derecha es válida
+  en~$\mModel{F}$. En \olref{thm:fullCorrespondence} demostramos las
+  implicaciones recíprocas: si !!a{formula} de la derecha es válida
+  en~$\mModel{F}$, $\mModel{F}$ tiene la propiedad de la izquierda.
+\end{proof}
+
+\begin{prob}
+Muestre que, si la !!{formula} del lado derecho de
+\olref[nml][frd][acc]{tab:anotherfive} es válida en un marco~$\mModel{F}$,
+entonces $\mModel{F}$ tiene la propiedad del lado izquierdo. Para ello,
+considere un marco que \emph{no} satisfaga la propiedad de la izquierda
+y defina una~$V$ adecuada tal que la !!{formula} de la derecha sea falsa
+en algún mundo.
+\end{prob}
+
+\olref{thm:fullCorrespondence} muestra también que las propiedades se
+pueden combinar: por ejemplo, si tanto \Ax{B} como \Ax{4} son válidos
+en~$\mModel{F}$, entonces el marco es a la vez simétrico y transitivo.
+Muchas lógicas modales importantes se caracterizan como el conjunto de
+!!{formula}s válidas en todos los marcos que combinan ciertas
+propiedades, por lo que podemos caracterizarlas como el conjunto de
+!!{formula}s válidas en todos los marcos en los que son válidas las
+!!{formula}s definitorias correspondientes. Por ejemplo, el sistema
+clásico \Log{S4} es el conjunto de todas las !!{formula}s válidas en
+todos los marcos reflexivos y transitivos, es decir, en todos aquellos
+donde son válidos tanto \Ax{T} como~\Ax{4}. \Log{S5} es el conjunto de
+todas las fórmulas válidas en todos los marcos reflexivos, simétricos y
+euclidianos, es decir, en todos aquellos donde son válidos \Ax{T},
+\Ax{B} y \Ax{5}.
+
+Las relaciones lógicas entre propiedades de $R$ corresponden, en
+general, a relaciones entre las !!{formula}s definitorias
+correspondientes. Por ejemplo, toda relación reflexiva es serial; por
+tanto, siempre que \Ax{T} es válido en un marco, también lo es~\Ax{D}.
+(Obsérvese que esta relación \emph{no} es la de consecuencia lógica: no
+ocurre que siempre que $\mSat{M}{\Ax{T}}[w]$, entonces
+$\mSat{M}{\Ax{D}}[w]$.) Recogemos algunas de estas relaciones.
+
+\begin{prop}\ollabel{prop:relation-facts}
+  Sea $R$ una relación binaria sobre un conjunto $W$. Entonces:
+  \begin{enumerate}
+  \item Si $R$ es reflexiva, entonces es serial.
+  \item Si $R$ es simétrica, entonces es transitiva si y solo si es
+    euclidiana.
+  \item Si $R$ es simétrica o euclidiana, entonces es débilmente dirigida
+    (tiene la «propiedad del diamante»).
+  \item Si $R$ es euclidiana, entonces es débilmente conexa.
+  \item Si $R$ es funcional, entonces es serial.  
+  \end{enumerate}
+\end{prop}
+
+\begin{prob}
+  Demuestre \olref[nml][frd][def]{prop:relation-facts}.
+\end{prob}
+
+\end{document}

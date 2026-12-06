@@ -1,0 +1,155 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{spine}{recursion}
+\olsection{Teoremas de recursión transfinita}
+
+Lo primero que debemos hacer es confirmar que
+\olref[valpha]{defValphas} constituye una definición válida. De manera más
+general, tenemos que demostrar que cualquier intento de ofrecer una
+definición transfinita por recursión (transfinita) tendrá éxito. Ese es el
+objetivo de esta sección.
+
+\emph{Advertencia: este material es complicado}. Sin embargo, la conclusión
+general es bastante sencilla: la inducción transfinita, junto con el
+reemplazo, garantiza la legitimidad de (varias versiones de) la recursión
+transfinita.\footnote{Recordatorio: todas las fórmulas y todos los términos
+pueden contener parámetros (a menos que se indique explícitamente lo
+contrario).}
+
+\begin{defn}
+	Sea $\tau(x)$ un término; sea $f$ una función; sea $\alpha$ un ordinal.
+	Decimos que $f$ es una \emph{$\alpha$-aproximación} para $\tau$ si y solo
+	si se cumplen tanto $\dom{f} = \alpha$ como $(\forall \beta \in
+	\alpha)f(\beta) = \tau(\funrestrictionto{f}{\beta})$.
+\end{defn}
+
+\begin{lem}[Recursión acotada]\ollabel{transrecursionfun}
+Para cualquier término $\tau(x)$ y cualquier ordinal $\alpha$, existe una
+única $\alpha$-aproximación para $\tau$.
+\end{lem}
+\begin{proof}
+Demostraremos que, para cualquier $\gamma \leq \alpha$, existe una única
+$\gamma$-aproximación.
+
+Primero establecemos la unicidad. Sean $g$ y $h$ (respectivamente) una
+$\gamma$-aproximación y una $\delta$-aproximación. Una inducción
+transfinita sobre sus argumentos muestra que $g(\beta) = h(\beta)$ para
+cualquier $\beta \in \dom{g} \cap \dom{h} = \gamma \cap \delta =
+\min(\gamma, \delta)$. Por tanto, nuestras aproximaciones son únicas (si
+existen) y coinciden en todos sus valores.
+
+Para establecer la existencia, usamos ahora una inducción transfinita
+simple (\olref[ordinals][opps]{simpletransrecursion}) sobre los ordinales
+$\delta \leq \alpha$.
+
+La función vacía es, de manera trivial, una $\emptyset$-aproximación.
+
+Si $g$ es una $\gamma$-aproximación, entonces
+\[
+g \cup \{\tuple{\gamma, \tau(g)}\}
+\]
+es una $\ordsucc{\gamma}$-aproximación.
+
+Si $\gamma$ es un ordinal límite y $g_\delta$ es una
+$\delta$-aproximación para todo $\delta < \gamma$, sea $g =
+\bigcup_{\delta \in \gamma} g_\delta$. Esta es una función, pues los
+distintos $g_\delta$ coinciden en todos los valores. Y, si $\delta \in
+\gamma$, entonces $g(\delta) = g_{\ordsucc{\delta}}(\delta) =
+\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta}) =
+\tau(\funrestrictionto{g}{\delta})$.
+
+Esto completa la demostración por inducción transfinita.
+\end{proof}
+
+Si nos permitimos definir un \emph{término} en vez de una función, podemos
+eliminar la cota $\alpha$ del resultado anterior. En el enunciado y la
+demostración del resultado siguiente, cuando $\sigma$ es un término,
+definimos $\funrestrictionto{\sigma}{\alpha} = \Setabs{\tuple{\beta,
+\sigma(\beta)}}{\beta \in \alpha}$.
+
+\begin{thm}[Recursión general]\ollabel{transrecursionschema}
+Para cualquier término $\tau(x)$, podemos definir explícitamente un
+término $\sigma(x)$ tal que $\sigma(\alpha) =
+\tau(\funrestrictionto{\sigma}{\alpha})$ para cualquier ordinal~$\alpha$.
+\end{thm}
+
+\begin{proof}
+Para cada $\alpha$, por \olref{transrecursionfun} existe una única
+$\alpha$-aproximación, $f_\alpha$, para~$\tau$. Definamos $\sigma(\alpha)$
+como $f_{\ordsucc{\alpha}}(\alpha)$. Entonces:
+	\begin{align*}
+		\sigma(\alpha) &=
+		f_{\ordsucc{\alpha}}(\alpha) \\&=
+		\tau(\funrestrictionto{f_{\ordsucc{\alpha}}}{\alpha}) \\&=
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\alpha}}(\beta)}}{\beta \in \alpha}) \\&=
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\beta}}(\beta)}}{\beta \in \alpha})\\&=
+		\tau(\funrestrictionto{\sigma}{\alpha})
+	\end{align*}
+teniendo en cuenta que $f_{\ordsucc{\beta}}(\beta) =
+f_{\ordsucc{\alpha}}(\beta)$ para todo $\beta < \alpha$, como en
+\olref{transrecursionfun}.
+\end{proof}
+\noindent
+Obsérvese que \olref{transrecursionschema} es un \emph{esquema}. Es
+fundamental que no podamos esperar que $\sigma$ defina una función, es
+decir, cierto tipo de \emph{conjunto}, pues entonces $\dom{\sigma}$ sería
+el conjunto de todos los ordinales, lo cual contradiría la paradoja de
+Burali--Forti (\olref[ordinals][basic]{buraliforti}).
+
+Queda todavía por demostrar que \olref{transrecursionschema} justifica
+nuestra definición de los $V_\alpha$. Puede que esto no resulte evidente
+de inmediato, pero quedará claro con una última versión sencilla de la
+recursión transfinita.
+
+\begin{thm}[Recursión simple]\ollabel{simplerecursionschema}
+Para cualesquiera términos $\tau(x)$ y $\theta(x)$ y cualquier conjunto
+$A$, podemos definir explícitamente un término $\sigma(x)$ tal que:
+\begin{align*}
+	\sigma(\emptyset) &= A\\
+	\sigma(\ordsucc{\alpha}) &= \tau(\sigma(\alpha)) &&
+		\text{para cualquier ordinal }\alpha\\
+	\sigma(\alpha) &= \theta(\ran{\funrestrictionto{\sigma}{\alpha}})&&
+	\text{cuando }\alpha\text{ es un ordinal límite}
+\end{align*}
+\end{thm}
+
+\begin{proof}
+Empezamos por definir un término, $\xi(x)$, del modo siguiente:
+%t $\xi(x) = A$ if $x$ is not a function whose domain is an ordinal;
+%otherwise let:
+\[
+	\xi(x) =
+	\begin{cases}
+			A &\text{si $x = \emptyset$, o si $x$ no es una función}\\
+			&\hspace{1em}\text{cuyo dominio es un ordinal; en caso contrario:}\\
+			\tau(x(\alpha)) & \text{si $\dom{x} = \ordsucc{\alpha}$}\\
+			\theta(\ran{x}) & \text{si $\dom{x}$ es un ordinal límite}
+	\end{cases}
+\]
+Por \olref{transrecursionschema}, existe un término $\sigma(x)$ tal que
+$\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha})$ para todo
+ordinal $\alpha$; además, $\funrestrictionto{\sigma}{\alpha}$ es una
+función con dominio $\alpha$. Mostramos que $\sigma$ tiene las propiedades
+requeridas mediante inducción transfinita simple
+(\olref[ordinals][opps]{simpletransrecursion}).
+
+Primero, $\sigma(\emptyset) = \xi(\emptyset) = A$.
+
+Después, $\sigma(\ordsucc{\alpha}) =
+\xi(\funrestrictionto{\sigma}{\ordsucc{\alpha}}) =
+\tau(\funrestrictionto{\sigma}{\ordsucc{\alpha}}(\alpha)) =
+\tau(\sigma(\alpha))$.
+
+Por último, $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha}) =
+\theta(\ran{\funrestrictionto{\sigma}{\alpha}})$, cuando $\alpha$ es un
+límite.
+\end{proof}
+\noindent
+Ahora, para justificar \olref[valpha]{defValphas}, basta tomar $A
+= \emptyset$, $\tau(x) = \Pow{x}$ y $\theta(x) = \bigcup x$. ¡Por fin,
+esto justifica la definición de los $V_\alpha$!{}
+
+
+\end{document}

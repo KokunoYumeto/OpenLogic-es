@@ -1,0 +1,62 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{syn}{int}
+
+\olsection{Introducción}
+
+En la lógica clásica tratamos con !!{formula}s construidas a partir de
+!!{propositional variable}s mediante las conectivas proposicionales
+$\lnot$, $\land$, $\lor$, $\lif$ y $\liff$. La semántica de la lógica
+clásica se define usando los dos valores de verdad $\True$ y $\False$.
+Interpretamos las !!{propositional variable}s mediante !!a{valuation}
+~$\pAssign{v}$, que asigna los valores de verdad $\True$, $\False$ a las
+!!{propositional variable}s.
+Cada !!{valuation} determina entonces un valor de verdad
+$\pValue{v}(!A)$ para toda !!{formula}~$!A$; y !!a{formula} se
+satisface en !!a{valuation}~$\pAssign{v}$, $\pSat{v}{!A}$, si y solo si
+$\pValue{v}(!A) = \True$.
+
+Las lógicas plurivalentes generalizan la lógica clásica bivalente al admitir
+más valores de verdad que $\True$ y $\False$. Por ello, en la lógica
+plurivalente, !!a{valuation}~$\pAssign{v}$ es una función que asigna a cada
+!!{propositional variable}~$p$ uno de varios valores de verdad posibles. En
+general llamaremos~$V$ al conjunto de valores de verdad admitidos. La lógica
+clásica es una lógica plurivalente en la que $V = \{\True, \False\}$, y el
+valor de verdad~$\pValue{v}(!A)$ se calcula mediante las conocidas tablas de
+verdad características de las conectivas.
+
+Al añadir otros valores de verdad, disponemos de más de una opción natural
+para calcular~$\pValue{v}(!A)$ con las conectivas que leemos «y», «o», «no»
+y «si---entonces». Por tanto, una lógica plurivalente no queda determinada
+solo por el conjunto de valores de verdad, sino también por las
+\emph{funciones de verdad} que decidimos usar para cada conectiva. Sin
+embargo, una vez seleccionadas estas para una lógica plurivalente~$\Log L$,
+la valuación determina de manera única el valor de verdad
+$\pValue{v}(!A)[\Log L]$, igual que en la lógica clásica. Las lógicas
+plurivalentes, como la lógica clásica, son \emph{veritativo-funcionales}.
+
+Con estos elementos semánticos podemos definir los análogos de los conceptos
+semánticos de tautología, consecuencia lógica y satisfacibilidad. En la lógica
+clásica, !!a{formula} es una tautología si su valor de verdad
+$\pValue{v}(!A) = \True$ para toda~$\pAssign{v}$. En la lógica plurivalente
+también debemos generalizar un poco esta noción. En primer lugar, no se exige
+que el conjunto de valores de verdad~$V$ contenga~$\True$. Por ejemplo,
+algunas lógicas plurivalentes usan como valores de verdad números, como todos
+los racionales entre $0$ y~$1$. En tal caso, $1$~suele desempeñar el papel
+de~$\True$. En otras lógicas no lo desempeña uno solo, sino varios valores de
+verdad. Por ello exigimos que toda lógica plurivalente tenga un conjunto
+~$V^+$ de \emph{valores designados}. Podemos decir entonces que !!a{formula}
+se satisface en !!a{valuation}~$\pAssign{v}$, $\pSat{v}{!A}[\Log L]$, si y solo si
+$\pValue{v}(!A)[\Log L] \in V^+$. !!^a{formula}~$!A$ es una tautología de
+la lógica, $\Entails[\Log L] !A$, si y solo si $\pValue{v}(!A) \in V^+$ para toda
+~$\pAssign{v}$. Por último, decimos que $!A$ es consecuencia de un conjunto
+de !!{formula}s, $\Gamma \Entails[\Log L] !A$, si toda !!{valuation} que
+satisface todas las !!{formula}s de~$\Gamma$ también satisface~$!A$.
+
+\end{document}

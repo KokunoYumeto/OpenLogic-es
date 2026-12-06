@@ -1,0 +1,198 @@
+% Parte: teoría de la demostración
+% Capítulo: búsqueda de demostraciones
+% Sección: completitud
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{ps}{cpl}[es]
+
+\olsection{Completitud}
+
+Trabajamos, como en el algoritmo anterior, en el lenguaje de primer orden
+sin identidad, con los símbolos lógicos de las reglas de \Log{G3c}.
+Mostramos ahora que el algoritmo de búsqueda de demostraciones es infalible, es decir, que si
+aborta o nunca se detiene, no hay ninguna !!{proof} del secuente
+inicial~$\Gamma \Sequent \Delta$. Para ello, definimos
+!!a{structure}~$\Struct M$ tal que para todo $!A \in \Gamma$,
+$\Sat{M}{!A}$, y para todo~$!A \in \Delta$, $\Sat/{M}{!A}$. En otras
+palabras, todas las !!{formula}s de~$\Gamma$ son verdaderas y todas las !!{formula}s
+de~$\Delta$ son falsas en~$\Struct M$, es decir, $\Gamma \Sequent \Delta$
+no es válido. Como \Log{G3c} es correcto, $\Gamma \Sequent \Delta$ no tiene
+ninguna !!{proof}.
+
+Definimos $\Struct{M}$ a partir de un par $\Theta, \Xi$ de conjuntos de !!{formula}s y un
+conjunto~$C$ de !!{constant}s. Obtenemos $\Theta, \Xi$ y~$C$ de una
+\emph{rama de fallo} de la ejecución fallida (abortada o no terminante)
+de la búsqueda de demostraciones. Una rama de fallo es una secuencia $\Pi_n \Sequent
+\Lambda_n$ de secuentes y conjuntos de !!{constant}s~$C_n$ tal que
+$\Pi_0 \Sequent \Lambda_0$ es el secuente final $\Gamma \Sequent
+\Delta$, y $\Pi_{n+1} \Sequent \Lambda_{n+1}$ es una premisa de $\Pi_n
+\Sequent \Lambda_n$ generada en la etapa~$n+1$ para la cual el algoritmo
+no encuentra !!a{proof}. Evidentemente, tal premisa debe existir para
+cada~$n$ antes de un posible extremo finito de la rama; en la búsqueda
+infinita, la existencia de una rama que continúa indefinidamente se
+justifica a continuación mediante el lema de K\H{o}nig.
+Sea $C_n$ el conjunto de !!{constant}s asociado a~$\Pi_n
+\Sequent \Lambda_n$.
+
+Si el algoritmo aborta en un secuente superior que consta solo de
+!!{formula}s atómicas, la rama que termina en ese secuente es una rama de
+fallo. Si el algoritmo nunca termina, continúa generando
+árboles cada vez mayores. Puede considerarse que estos forman un árbol infinito
+(el árbol que se tendría después de que se hubieran ejecutado infinitos pasos del algoritmo).
+Este sería un árbol infinito que, sin embargo, tendría ramificación finita (cada nodo
+tiene a lo sumo dos hijos---los secuentes situados inmediatamente
+encima de él). Todo árbol infinito de ramificación finita debe
+tener una rama infinita por el lema de K\H{o}nig. Tal rama infinita
+sería una rama de fallo en el caso en que el algoritmo de búsqueda se ejecutara
+indefinidamente.
+
+Si la secuencia de $\Pi_n \Sequent \Lambda_n$ y $C_n$ es una rama de
+fallo, sea $\Theta = \bigcup_n \Pi_n$ y $\Xi = \bigcup_n \Lambda_n$
+(eliminando los índices y las apariciones múltiples de !!{formula}s), y $C =
+\bigcup_n C_n$.
+
+Estamos listos para definir~$\Struct{M}$.
+\begin{enumerate}
+\item El dominio $\Domain{M}$ es el
+conjunto de términos que pueden formarse a partir de~$C$ y de los !!{function}s
+de~$\Gamma \Sequent \Delta$, si los hay, pero sin !!{variable}s. 
+\item Si $c \in \Domain{M}$, $\Assign{c}{M} = c$.
+\item Si $f$ es un !!{function} de $m$ lugares en $\Gamma \Sequent \Delta$, y $t_1$,
+\dots, $t_m \in \Domain{M}$, entonces $\Assign{f}{M}(t_1, \dots, t_m) =
+f(t_1, \dots, t_m)$.
+\item Si $R$ es un !!{predicate} de $m$ lugares en $\Gamma \Sequent
+\Delta$, entonces $\Assign{R}{M} = \Setabs{\tuple{t_1, \dots, t_m} \in
+\Domain{M}^m}{R(t_1, \dots, t_m) \in \Theta}$.
+\end{enumerate}
+$\Struct{M}$ es un \emph{modelo de términos} porque su dominio es un conjunto de
+términos, y los !!{constant}s y !!{function}s se interpretan de modo que
+se garantice que $\Value{t}{M} = t$. Las !!{formula}s atómicas
+de~$\Theta$ se usan para definir $\Assign{R}{M}$ de modo que se
+garantice que $\Sat{M}{R(t_1, \dots, t_n)}$ si y solo si $R(t_1, \dots, t_n)
+\in \Theta$. 
+
+\begin{lem}\ollabel{lem:truth}
+Para todo $!A \in \Theta \cup \Xi$:
+\begin{enumerate}
+  \item Si $!A \in \Theta$, entonces $\Sat{M}{!A}$.
+  \item Si $!A \in \Xi$, entonces $\Sat/{M}{!A}$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+  Por inducción sobre $\depth{!A}$.
+
+Supongamos primero que $!A$ es atómica, es decir, que $!A \ident \lfalse$ o $!A
+\ident R(t_1, \dots, t_m)$.
+
+Como $\Pi_n \Sequent \Lambda_n$ es una rama de fallo, ningún $\Pi_n$ puede
+contener $\lfalse$ (de otro modo, $\Pi_n \Sequent \Lambda_n$ sería un
+axioma). $\Sat{M}{R(t_1, \dots, t_m)}$ si y solo si $R(t_1, \dots, t_m) \in
+\Theta$ por definición de~$\Struct{M}$. En conjunto, tenemos: si $!A \in
+\Theta$, entonces $\Sat{M}{!A}$.
+
+Si $!A$ es atómica y $!A \in \Pi_n$, entonces $!A \in \Pi_{n+1}$, y si
+$!A \in \Lambda_n$, entonces $!A \in \Lambda_{n+1}$. (Esto se sigue de la
+forma en que el algoritmo de búsqueda de demostraciones genera secuentes sucesores.) Por tanto,
+si $!A \in \Theta \cap \Xi$, entonces, para algún~$n$, $!A \in \Pi_n \cap
+\Lambda_n$. Esto significa que $\Pi_n \Sequent \Lambda_n$ es un axioma,
+y la rama de fallo no puede contener axiomas. Así, $!A \notin \Theta
+\cap \Xi$ para una~$!A$ atómica por construcción y, por consiguiente, si $!A \in
+\Xi$, entonces $!A \notin \Theta$. Esto implica que, si $!A \in \Xi$, entonces
+$\Sat/{M}{!A}$ por definición de~$\Struct{M}$.
+
+Para el paso inductivo, supongamos que (1) y (2) se cumplen para todas las !!{formula}s
+de !!{depth} menor que~$!A$. Demostramos (1) y (2) para $!A$
+distinguiendo casos.
+
+Obsérvese primero que, para $!A$ no atómica, cuando $!A^i$ aparece en $\Pi_n \Sequent \Lambda_n$, entonces
+$!A^i$ también aparece en $\Pi_{n+1} \Sequent \Lambda_{n+1}$, salvo que $i$ sea
+el índice más pequeño entre las fórmulas no atómicas de $\Pi_n \Sequent \Lambda_n$.
+Como ese mínimo entre las fórmulas no atómicas aumenta en los secuentes superiores añadidos en cada etapa, finalmente
+llegamos a un $\Pi_n \Sequent \Lambda_n$ en el que aparece $!A^i$ e $i$ es
+el índice más pequeño entre las fórmulas no atómicas. En la etapa $n+1$, el algoritmo reduce~$!A^i$. En
+otras palabras, si $!A \in \Theta$, entonces, para algún $n$, $\Pi_n = \Pi_n',
+!A^i$ e $i$ es el índice más pequeño entre las fórmulas no atómicas. Y si $!A \in \Xi$, entonces, para
+algún $n$, $\Lambda_n = \Lambda_n', !A^i$ e $i$~es el índice más pequeño entre las fórmulas no atómicas.
+En los casos siguientes, $k$ denota el índice máximo del secuente que se reduce.
+
+\begin{enumerate}
+  \item $!A \in \Theta$ y $!A \ident !B \land !C$. Entonces, para algún
+  $n$, $\Pi_n = \Pi_n', (!B \land !C)^i$. $\Pi_{n+1} \Sequent
+  \Lambda_{n+1}$ es la premisa correspondiente de~\LeftR{\land}, es decir,
+  $\Pi_{n+1} = \Pi_n', !B^{k+1}, !C^{k+2}$. Por consiguiente, $!B, !C \in
+  \Theta$. Por hipótesis de inducción, $\Sat{M}{!B}$ y $\Sat{M}{!C}$.
+  Por definición de $\Sat{M}{}$, tenemos $\Sat{M}{!B \land !C}$.
+
+  \item $!A \in \Xi$ y $!A \ident !B \land !C$. Entonces, para algún $n$,
+  $\Lambda_n = \Lambda_n', !B \land !C$. $\Pi_{n+1} \Sequent
+  \Lambda_{n+1}$ es una de las dos premisas de~\RightR{\land} con
+  conclusión $\Pi_n \Sequent \Lambda'_n, !B \land !C$, es decir,
+  $\Lambda_{n+1} = \Lambda_n', !B^{k+1}$ o $\Lambda_{n+1} = \Lambda_n',
+  !C^{k+1}$. Por consiguiente, o bien $!B \in \Xi$, o bien $!C \in \Xi$. Por
+  hipótesis de inducción, o bien $\Sat/{M}{!B}$, o bien $\Sat/{M}{!C}$. Por
+  definición de $\Sat{M}{}$, tenemos $\Sat/{M}{!B \land !C}$.
+  
+  \item Los casos en que $!A \ident \lnot !B$, $!A \ident !B \lor !C$
+  y $!A \ident !B \lif !C$ son similares y se dejan como ejercicios.
+
+  \item $!A \in \Theta$ y $!A \ident \lexists[x][!B(x)]$. Entonces, para
+  algún $n$, $\Pi_n = \Pi_n', \lexists[x][!B(x)]^i$. $\Pi_{n+1}
+  \Sequent \Lambda_{n+1}$ es la premisa correspondiente
+  de~\LeftR{\lexists}, es decir, $\Pi_{n+1} = \Pi_n', !B(c)^{k+1}$ para
+  algún~$c$. Por consiguiente, $!B(c) \in \Theta$ y~$c \in C$. Por
+  hipótesis de inducción, $\Sat{M}{!B(c)}$. Por definición de
+  $\Sat{M}{}$, tenemos $\Sat{M}{\lexists[x][!B(x)]}$.
+
+  \item $!A \in \Xi$ y $!A \ident \lexists[x][!B(x)]$. Entonces, para algún
+  $n$, $\Lambda_n = \Lambda_n', \lexists[x][!B(x)]^i$. Como cada vez que
+  se reduce $\lexists[x][!B(x)]$, $\lexists[x][!B(x)]$ permanece en el
+  lado derecho del secuente premisa con un nuevo índice,
+  $\lexists[x][!B(x)]$ se reduce infinitas veces a la derecha
+  en una rama de fallo si aparece allí. Todo término $t \in
+  \Domain{M}$ acaba siendo «el primer término que solo contiene constantes
+  de~$C_n$ que aún no se haya usado en una reducción de $\lexists[x][!B(x)]$ a
+  la derecha» en una rama de fallo. Por tanto, para todo $t \in \Domain{M}$,
+  $!B(t) \in \Lambda_n$ para algún~$n$ y, por consiguiente, $!B(t) \in \Xi$.
+  Por hipótesis de inducción, $\Sat/{M}{!B(t)}$ para todo $t \in
+  \Domain{M}$. Por definición de $\Sat{M}{}$, tenemos
+  $\Sat/{M}{\lexists[x][!B(x)]}$.
+
+  \item Los casos en que $!A \ident \lforall[x][!B(x)]$ son similares y
+  se dejan como ejercicios.
+\end{enumerate}
+\end{proof}
+
+\begin{cor}\ollabel{cor:complete} El algoritmo de búsqueda de demostraciones para
+\Log{G3c} es completo: si aborta o nunca se detiene, el secuente
+inicial~$\Gamma \Sequent \Delta$ no es válido y, por tanto, no tiene
+ninguna !!{proof}.
+\end{cor}
+
+\begin{proof}
+  Si el algoritmo aborta o nunca se detiene, hay una rama de fallo
+  a partir de la cual puede definirse $\Struct{M}$. Por \olref{lem:truth}, para
+  todo $!A \in \Gamma$, $\Sat{M}{!A}$, y para todo $!A \in \Delta$,
+  $\Sat/{M}{!A}$. (Recuérdese que $\Pi_0 = \Gamma$ y $\Lambda_0 =
+  \Delta$, por lo que $\Gamma \subseteq \Theta$ y $\Delta \subseteq \Xi$.)
+  Así, $\Gamma \Sequent \Delta$ no es válido. Por la corrección de~\Log{G3c},
+  $\Gamma \Sequent \Delta$ no tiene ninguna !!{proof}.
+\end{proof}
+
+\begin{cor}
+\Log{G3c} es completo: si $\Gamma \Sequent \Delta$ es válido,
+$\Log{G3c} \Proves \Gamma \Sequent \Delta$.
+\end{cor}
+
+\begin{proof}
+  Demostramos la contrapositiva. Supongamos que $\Log{G3c} \Proves/ \Gamma
+  \Sequent \Delta$. Entonces el algoritmo de búsqueda de demostraciones debe abortar o
+  no detenerse nunca, pues no hay ninguna !!{proof} que encontrar. Por \olref{cor:complete}, $\Gamma \Sequent \Delta$ no es
+  válido.
+\end{proof}
+
+
+\end{document}

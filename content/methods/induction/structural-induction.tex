@@ -1,0 +1,107 @@
+% Part: methods
+% Chapter: induction
+% Section: structural-induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mth}{ind}{sti}
+
+\olsection{Inducción estructural}
+
+Hasta ahora hemos utilizado la inducción para establecer resultados acerca
+de todos los números naturales. Sin embargo, puede utilizarse directamente
+un principio correspondiente para demostrar resultados acerca de todos los
+!!{element}s de un conjunto definido inductivamente. Esto suele llamarse
+inducción \emph{estructural}, porque depende de la estructura de los objetos
+definidos inductivamente.
+
+En general, una definición inductiva viene dada por (a)~una lista de
+!!{element}s «iniciales» del conjunto y (b)~una lista de operaciones que
+producen nuevos !!{element}s del conjunto a partir de otros anteriores. En el
+caso de los términos admisibles, por ejemplo, los objetos iniciales son las
+letras. Solo tenemos una operación:
+\begin{align*}
+  o(s_1, s_2) = & [s_1 \circ s_2]
+\end{align*}
+Incluso se puede pensar que los propios números naturales~$\Nat$ vienen dados
+por una definición inductiva: el objeto inicial es~$0$, y la operación es la
+función sucesor~$x + 1$.
+
+Para demostrar algo acerca de todos los elementos de un conjunto definido
+inductivamente, es decir, que todo !!{element} del conjunto tiene una
+propiedad~$P$, debemos:
+\begin{enumerate}
+\item Demostrar que los objetos iniciales tienen~$P$.
+\item Demostrar que, para cada operación~$o$, si los argumentos tienen~$P$,
+  el resultado también la tiene.
+\end{enumerate}
+Por ejemplo, para demostrar algo acerca de todos los términos admisibles,
+demostraríamos que es verdadero para todas las letras y que es verdadero para
+$[s_1 \circ s_2]$ siempre que lo sea para $s_1$ y $s_2$ por separado.
+
+\begin{prop}
+  El número de $[$ es igual al número de $]$ en cualquier término admisible~$t$.
+\end{prop}
+
+\begin{proof}
+Utilizamos inducción estructural. Los términos admisibles se definen
+inductivamente, con las letras como objetos iniciales y la operación $o$ para
+construir nuevos términos admisibles a partir de otros anteriores.
+\begin{enumerate}
+\item La afirmación es verdadera para toda letra, pues el número de $[$ en una
+  letra por sí sola es~$0$ y el número de $]$ que contiene también es~$0$.
+\item Supongamos que el número de $[$ en $s_1$ es igual al número de $]$, y
+  que lo mismo vale para $s_2$. El número de $[$ en $o(s_1, s_2)$, es decir, en
+    $[s_1 \circ s_2]$, es la suma del número de $[$ en $s_1$ y
+      $s_2$ más uno. El número de $]$ en $o(s_1, s_2)$ es la suma del número
+    de $]$ en $s_1$ y $s_2$ más uno. Por tanto, el número de $[$ en $o(s_1, s_2)$
+    es igual al número de $]$ en $o(s_1,s_2)$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Demuestre por inducción estructural que ningún término admisible comienza por~$]$.
+\end{prob}
+
+Demos otra demostración por inducción estructural: un segmento inicial propio
+de una cadena~$t$ de símbolos es cualquier cadena no vacía~$s$ que coincide con
+$t$ símbolo por símbolo, leída desde la izquierda, pero $t$ es más larga. Así,
+por ejemplo, $[a \circ {}$ es un segmento inicial propio de $[a \circ b]$, pero
+no lo son $[b \circ {}$ (difieren en el segundo símbolo) ni $[a
+\circ b]$ (tienen la misma longitud).
+
+\begin{prop}\ollabel{prop:initial}
+  Todo segmento inicial propio de un término admisible~$t$ tiene más símbolos
+  $[$ que símbolos $]$.
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre~$t$:
+  \begin{enumerate}
+  \item $t$ es una letra por sí sola: entonces $t$ no tiene segmentos iniciales propios.
+  \item $t = [s_1 \circ s_2]$ para ciertos términos admisibles $s_1$ y~$s_2$. Si $r$ es
+    un segmento inicial propio de $t$, hay varias
+    posibilidades:
+    \begin{enumerate}
+    \item $r$ es simplemente $[$: entonces $r$ tiene un símbolo $[$ más que símbolos~$]$.
+    \item $r$ es $[r_1$, donde $r_1$ es un segmento inicial propio
+      de~$s_1$: puesto que $s_1$ es un término admisible, por hipótesis de inducción, $r_1$
+      tiene más símbolos $[$ que $]$, y lo mismo vale para $[r_1$.
+    \item $r$ es $[s_1$ o $[s_1 \circ {}$: por el resultado anterior, el
+      número de $[$ y $]$ en~$s_1$ es el mismo; por tanto, el número de $[$
+      en $[s_1$ o $[s_1 \circ {}$ supera en uno al número de~$]$.
+    \item $r$ es $[s_1 \circ r_2$, donde $r_2$ es un segmento inicial propio
+      de~$s_2$: por hipótesis de inducción, $r_2$ contiene más símbolos $[$ que
+      $]$. Por el resultado anterior, el número de $[$ y de
+      $]$ en~$s_1$ es el mismo. Por tanto, el número de $[$ en $[s_1 \circ r_2$
+      es mayor que el número de~$]$.
+    \item $r$ es $[s_1 \circ s_2$: por el resultado anterior, el número de
+      $[$ y $]$ en $s_1$ es el mismo, y también en~$s_2$. Por tanto, hay
+      un símbolo $[$ más en $[s_1 \circ s_2$ que símbolos~$]$.
+    \end{enumerate}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

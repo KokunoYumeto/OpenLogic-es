@@ -1,0 +1,71 @@
+En este fragmento se considera el cálculo intuicionista de conclusiones
+múltiples $\Log{mG3i}$; en la regla \RightR{\lif} se tiene
+$\Delta=\emptyset$. Si $!A \ident (!B \lif !C)$, entonces $\pi$ termina en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Pi \fCenter \Lambda$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+La !!{proof} que termina en \Cut,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\DisplayProof
+\]
+tiene menor !!{height} de corte que~$\pi$. La hipótesis de inducción proporciona
+!!a{proof}~$\pi_1''$ de $\Gamma, \Pi \fCenter \Delta, \Lambda, !B$.
+La !!{proof} que termina en \Cut,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+tiene tanto un rango de corte como una !!{height} de corte menores que el rango
+de corte y la !!{height} de~$\pi$, por lo que la hipótesis de inducción
+proporciona una !!{proof} en $\Log{mG3i}$~$\pi_2'''$ de $!B, \Gamma, \Pi \fCenter \Delta, \Lambda$. Ahora aplicamos la hipótesis de inducción a la !!{proof} que termina
+en \Cut,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Gamma, \Pi, \Pi \fCenter \Delta, \Delta, \Lambda, \Lambda$
+\DisplayProof
+\]
+(su rango de corte es $< \cutr{\pi}$) para obtener !!a{proof} de $\Gamma,
+\Gamma, \Pi, \Pi \fCenter \Delta, \Delta, \Lambda, \Lambda$. Obtenemos la
+!!{proof} $\pi'$ de $\Gamma, \Pi \fCenter \Delta, \Lambda$ mediante la admisibilidad de la contracción para la versión intuicionista,
+que se demuestra de manera análoga a \olref[seq][inv]{prop:G3c-cont-adm}.

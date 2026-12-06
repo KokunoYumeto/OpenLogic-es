@@ -1,0 +1,273 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{vitali}
+\olsection{Apéndice: paradoja de Vitali}
+
+Para hacerse una idea cabal de si la construcción de Banach--Tarski es aceptable
+o no, debería examinarse su \emph{demostración}. Por desgracia, esto exigiría
+mucha más álgebra de la que puede presentarse aquí. No obstante, pueden ofrecerse
+algunas observaciones breves que quizá arrojen luz sobre la demostración de
+Banach--Tarski,\footnote{Para un tratamiento mucho más completo, véase
+\cite{Weston2003} o \cite{Wagon2016}.} centrándose en el resultado siguiente:
+
+\begin{thm}[Paradoja de Vitali (en $\ZFC$)]\ollabel{vitaliparadox}
+Toda circunferencia puede descomponerse en una cantidad numerable de piezas que
+pueden recomponerse (mediante rotación y traslación) para formar dos copias de
+esa circunferencia.
+\end{thm}
+
+La paradoja de Vitali es mucho más fácil de demostrar que la paradoja de
+Banach--Tarski. Se la ha llamado ``paradoja de Vitali'' porque se sigue de la
+construcción de un conjunto no medible dada por Vitali en
+\citeyear{Vitali1905}. Pero los aspectos conjuntistas de las demostraciones de
+la paradoja de Vitali y de la paradoja de Banach--Tarski son muy semejantes. La
+diferencia esencial entre los resultados es simplemente que Banach--Tarski
+considera una descomposición \emph{finita}, mientras que la paradoja de Vitali
+considera una descomposición \emph{infinita numerable}. Como dice
+\citet{Weston2003}, la paradoja de Vitali ``sin duda no es ni de lejos tan
+sorprendente como la paradoja de Banach--Tarski, pero sí muestra que pueden
+producirse paradojas geométricas incluso en situaciones `sencillas'.'' 
+
+La paradoja de Vitali concierne a una figura bidimensional, una circunferencia.
+Por tanto, se trabajará en el plano, $\Real^2$. Sea $\rotationsgroup$ el
+conjunto de las rotaciones de puntos alrededor del origen (en sentido horario)
+por ángulos de $2\pi q$ radianes, con $q$ \emph{racional} y
+$0\leq q<1$. He aquí algunos
+hechos algebraicos sobre $\rotationsgroup$ (si no se entiende el enunciado del
+resultado, la demostración aclarará su significado):
+
+\begin{lem}\ollabel{rotationsgroupabelian}
+$\rotationsgroup$ forma un {grupo} abeliano bajo la composición de funciones.
+\end{lem}
+
+\begin{proof}
+Si se escribe $0_{\rotationsgroup}$ para la rotación de $0$ radianes, este es
+un elemento identidad de $\rotationsgroup$, pues
+$\comp{0_{\rotationsgroup}}{\rho} = \comp{\rho}{0_{\rotationsgroup}} =
+\rho$ para todo $\rho \in \rotationsgroup$.
+
+Todo elemento tiene un inverso. Si $\rho \in \rotationsgroup$ gira $r$
+radianes, $\rho^{-1} \in \rotationsgroup$ gira $2\pi - r$ radianes, de modo que
+$\rho \circ \rho^{-1} = 0_\rotationsgroup$.
+
+La composición es asociativa: $\comp{\rho}{(\comp{\sigma}{\tau})} =
+\comp{(\comp{\rho}{\sigma})}{\tau}$ para cualesquiera $\rho, \sigma, \tau \in
+\rotationsgroup$
+
+La composición es conmutativa: $\comp{\rho}{\sigma} =
+\comp{\sigma}{\rho}$ para cualesquiera $\rho, \sigma \in \rotationsgroup$.
+\end{proof}
+
+De hecho, el grupo $\rotationsgroup$ puede dividirse por la mitad y utilizar
+cualquiera de las dos mitades para recuperar el grupo completo:
+
+\begin{lem}\ollabel{disjointgroup}
+Existe una partición de $\rotationsgroup$ en dos conjuntos disjuntos,
+$\rotationsgroup_{1}$ y $\rotationsgroup_{2}$, cada uno de los cuales es un
+conjunto generador de $\rotationsgroup$. 
+\end{lem}
+
+\begin{proof}
+Sea $\rotationsgroup_{1}$ el conjunto de las rotaciones por ángulos de $2\pi q$
+radianes, con $q$ racional y $0\leq q<\frac{1}{2}$; sea $\rotationsgroup_{2} = \rotationsgroup
+\setminus \rotationsgroup_1$. Por álgebra elemental,
+$\Setabs{\comp{\rho}{\rho}}{\rho \in \rotationsgroup_1} =
+\rotationsgroup$. Puede obtenerse un resultado semejante para
+$\rotationsgroup_2$.
+\end{proof}
+
+Se utilizará este hecho sobre grupos para establecer \olref{vitaliparadox}. Sea
+$\onesphere$ la circunferencia unidad, es decir, el conjunto de puntos situados
+exactamente a~$1$ unidad del origen del plano, es decir,
+$\Setabs{\tuple{r,s} \in \Real^2}{\sqrt{r^2+s^2}=1}$. Se dividirá $\onesphere$
+en partes considerando la siguiente relación sobre $\onesphere$:
+\[
+	r \sim s \emph{ si y solo si }(\exists \rho \in \rotationsgroup)\rho(r) = s.
+\]
+Es decir, los puntos de $\onesphere$ están relacionados por esta relación si y
+solo si puede pasarse de uno al otro mediante una rotación cuyo ángulo es un múltiplo racional de una vuelta
+alrededor del origen. Como era de esperar:
+
+\begin{lem}
+$\sim$ es una relación de equivalencia.
+\end{lem}
+
+\begin{proof}
+Es trivial, utilizando \olref{rotationsgroupabelian}. 
+\end{proof}
+
+Se invoca ahora elección para obtener un conjunto $C$ que contenga exactamente
+un miembro de cada clase de equivalencia de $\onesphere$ bajo $\sim$. Es decir,
+se considera una función de elección $f$ sobre el conjunto de clases de
+equivalencia,\footnote{Como $\rotationsgroup$ es !!{enumerable}, cada
+!!{element} de $E$ es !!{enumerable}. Como $\onesphere$ es !!{nonenumerable},
+se sigue de \olref{vitalicover} y
+\olref[card-arithmetic][simp]{kappaunionkappasize} que $E$ es
+!!{nonenumerable}. Por tanto, este es un uso de elección \emph{no} numerable.}
+\[
+	E = \Setabs{\equivrep{r}{\sim}}{r \in \onesphere},
+\]
+y sea $C = \ran{f}$. Para cada rotación $\rho \in \rotationsgroup$, el conjunto
+$\funimage{\rho}{C}$ consta de los puntos obtenidos aplicando la rotación $\rho$
+a cada punto de $C$. Los dos resultados siguientes muestran que estos conjuntos
+cubren por completo la circunferencia y no se solapan:
+
+\begin{lem}\ollabel{vitalicover}
+$\onesphere = \bigcup_{\rho \in \rotationsgroup} \funimage{\rho}{C}$.
+\end{lem}
+
+\begin{proof}
+Fíjese $s \in \onesphere$; existe algún $r \in C$ tal que $r \in
+\equivrep{s}{\sim}$, es decir, $r \sim s$, es decir, $\rho(r) = s$ para algún
+$\rho \in \rotationsgroup$. 
+\end{proof}
+
+\begin{lem}\ollabel{vitalinooverlap}
+Si $\rho_1 \neq \rho_2$, entonces $\funimage{\rho_1}{C} \cap \funimage{\rho_2}{C} = \emptyset$. 
+\end{lem}
+
+\begin{proof}
+Supóngase $s \in \funimage{\rho_{1}}{C} \cap \funimage{\rho_{2}}{C}$. Entonces
+$s = \rho_{1}(r_{1}) = \rho_{2}(r_{2})$ para algunos $r_{1}, r_{2} \in C$. Por
+consiguiente, $\rho^{-1}_2(\rho_1(r_1)) = r_2$ y
+$\comp{\rho_1}{\rho^{-1}_2} \in \rotationsgroup$, de modo que $r_{1} \sim
+r_{2}$. Así, $r_1 = r_2$, pues $C$ selecciona exactamente un miembro de cada
+clase de equivalencia bajo $\sim$. Por tanto, $s = \rho_1(r_1) = \rho_2(r_1)$
+y, en consecuencia, $\rho_1 = \rho_2$.
+\end{proof}
+
+Se aplican ahora a la circunferencia los hechos algebraicos anteriores:
+
+\begin{lem}\ollabel{pseudobanachtarski}
+Existe una partición de $\onesphere$ en dos conjuntos disjuntos, $D_{1}$ y
+$D_{2}$, tal que $D_{1}$ puede dividirse en una cantidad numerable de conjuntos
+que pueden rotarse para formar una copia de $\onesphere$ (y análogamente para
+$D_{2}$).
+\end{lem}
+
+\begin{proof}
+Utilizando $\rotationsgroup_{1}$ y $\rotationsgroup_{2}$ de \olref{disjointgroup}, sea:
+\begin{align*}
+	D_{1} &= \bigcup_{\rho \in \rotationsgroup_1} \funimage{\rho}{C} & 
+	D_{2} &= \bigcup_{\rho \in \rotationsgroup_2} \funimage{\rho}{C}
+\end{align*}
+Esta es una partición de $\onesphere$ por \olref{vitalicover}, y $D_1$ y $D_2$
+son disjuntos por \olref{vitalinooverlap}. Por construcción, $D_1$ puede
+dividirse en una cantidad numerable de conjuntos, $\funimage{\rho}{C}$ para cada
+$\rho \in \rotationsgroup_1$. Y estos pueden rotarse para formar una copia de $\onesphere$,
+pues $\onesphere = \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C} =
+\bigcup_{\rho \in
+\rotationsgroup_1}\funimage{(\comp{\rho}{\rho})}{C}$ por
+\olref{disjointgroup} y \olref{vitalicover}. El mismo razonamiento se aplica a
+$D_2$. \end{proof}\noindent Esto implica inmediatamente la paradoja de Vitali.
+En efecto, pueden generarse \emph{dos} copias de $\onesphere$ a partir de
+$\onesphere$ simplemente dividiéndola en una cantidad numerable de piezas (los
+diversos $\funimage{\rho}{C}$) y moviéndolas después rígidamente (basta rotar
+cada pieza de $D_1$, y trasladar primero y rotar después cada pieza de $D_2$).
+
+Recapitulemos la estrategia de la demostración. Se comenzó con algunos hechos
+algebraicos sobre el grupo de rotaciones del plano. Se utilizó este grupo para
+dividir $\onesphere$ en clases de equivalencia. Después se llegó a una
+``paradoja'' al utilizar elección para seleccionar elementos de cada clase.
+
+Se utiliza exactamente la misma estrategia para demostrar Banach--Tarski. La
+principal diferencia es que los hechos algebraicos empleados para demostrar
+Banach--Tarski son considerablemente más complicados que los empleados para
+demostrar la paradoja de Vitali. Pero esos hechos algebraicos no tienen nada
+que ver con elección. Se resumirán brevemente. 
+
+Para demostrar Banach--Tarski, se comienza estableciendo un análogo de
+\olref{disjointgroup}: todo \emph{grupo libre} con dos o más generadores puede dividirse en cuatro piezas
+que, intuitivamente, pueden ``moverse'' para recuperar dos copias del grupo
+completo.\footnote{El hecho de que puedan utilizarse \emph{cuatro} piezas se
+debe a \cite{Robinson1947}. Para una demostración reciente, véase
+\citet[Teorema 5.2]{Wagon2016}. Se sigue a \citet[p.~3]{Weston2003} al describir
+esto como ``mover'' las piezas del grupo.} A continuación se muestra que pueden
+utilizarse dos rotaciones particulares alrededor del origen de $\Real^3$ para
+generar un grupo libre de rotaciones, $F$.\footnote{Véase \citet[Teorema
+2.1]{Wagon2016}.} (Todavía sin elección.) Se consideran ahora ``semejantes'' dos
+puntos de la superficie de la esfera si y solo si uno puede obtenerse del otro
+mediante una rotación de~$F$. Después se \emph{utiliza elección} para
+seleccionar exactamente un punto de cada clase de equivalencia de puntos
+``semejantes''. Aplicando la división de $F$ a la superficie de la esfera, como
+en \olref{pseudobanachtarski}, se divide esa superficie (salvo los puntos, en cantidad numerable, que
+fija alguna rotación no trivial de~$F$ y que requieren un tratamiento
+aparte) en cuatro piezas que
+pueden ``moverse'' para obtener dos copias de la superficie de la esfera. Y así
+se establece \citep{Hausdorff1914}:
+
+\begin{thm}[Paradoja de Hausdorff (en $\ZFC$)] 
+La superficie de cualquier esfera puede descomponerse en una cantidad finita
+de piezas que pueden recomponerse (mediante rotación y traslación) para formar
+dos copias disjuntas de esa esfera.
+\end{thm}
+
+Para obtener el teorema completo de Banach--Tarski (que concierne no solo a la
+superficie de la esfera, sino también a su interior) se necesitan un par de
+trucos algebraicos más. Sin embargo, francamente, esto es solo la guinda del
+pastel algebraico. Por eso Weston escribe:
+\begin{quote}	
+  [\ldots] el resultado sobre grupos libres es el \emph{paso clave} de la
+  demostración de la paradoja de Banach--Tarski. Desde este punto de vista, la
+  paradoja de Banach--Tarski no es tanto una afirmación sobre $\Real^3$ como una
+  afirmación sobre la complejidad del grupo [de traslaciones y rotaciones en
+  $\Real^3$]. \cite[p.~16]{Weston2003}
+\end{quote}
+Es decir: que pueda ofrecerse una descomposición \emph{finita} (como en
+Banach--Tarski) o una descomposición \emph{infinita numerable} (como en la
+paradoja de Vitali) depende de ciertos hechos de teoría de grupos relativos al
+trabajo en dos dimensiones o en tres dimensiones.
+
+Es cierto que esta última observación estropea un poco la broma al final de
+\olref[banach]{sec}. Como es bidimensional, ``Banach--Tarski'' debe dividirse en
+una \emph{infinidad} numerable de piezas si se quieren reorganizar esas piezas
+para formar ``Banach--Tarski Banach--Tarski''. Para arreglar la broma hay que
+escribir en tres dimensiones. Se deja como ejercicio al lector.
+
+Un último comentario. En \olref[banach]{sec} se mencionó que las ``piezas'' de
+la esfera que se obtienen no pueden ser todas \emph{medibles}; algunas han de ser
+``dispersiones infinitas'' imposibles de representar. Lo mismo ocurre con el
+uso de elección para obtener \olref{pseudobanachtarski}. Y todo ello merece una
+explicación.
+
+De nuevo, debe esbozarse algo de contexto (pero esto es \emph{solo} un esbozo;
+puede ser conveniente consultar en un manual la entrada sobre \emph{medida}).
+En el caso de una medida finita, que es el que aquí interesa, definir una
+medida para un conjunto $X$ consiste en asignar un valor $\mu(E)
+\in \Real$, con $\mu(E)\geq0$, a cada $E$ de alguna ``$\sigma$-álgebra'' sobre $X$. Los detalles no
+son esenciales aquí, salvo que la función $\mu$ debe obedecer el principio de
+aditividad numerable: la medida de una unión numerable de conjuntos disjuntos
+es la suma de sus medidas individuales; es decir, $\mu(\bigcup_{n < \omega}
+X_n) = \sum_{n < \omega}\mu(X_n)$ siempre que los $X_n$ sean disjuntos. Decir
+que un conjunto es ``no medible'' respecto de una medida significa que no
+pertenece a la $\sigma$-álgebra en la que esta se define. Utilizando ahora el $\rotationsgroup$ anterior:
+
+\begin{cor}[Vitali]
+Sea $\mu$ una medida definida en una $\sigma$-álgebra de subconjuntos de
+$\onesphere$ estable bajo rotaciones, tal que $\mu(\onesphere) = 1$ y
+$\mu(X) = \mu(Y)$
+si $X$ y $Y$ son congruentes. Entonces, para todo $\rho \in \rotationsgroup$,
+$\funimage{\rho}{C}$ no es medible. 
+\end{cor}
+
+\begin{proof}
+Por reducción al absurdo, supóngase lo contrario. Sea, pues,
+$\mu(\funimage{\sigma}{C}) = r$ para algún $\sigma \in \rotationsgroup$ y algún
+$r \in \Real$. Para todo $\rho \in \rotationsgroup$, $\funimage{\rho}{C}$ y
+$\funimage{\sigma}{C}$ son congruentes y, por tanto,
+$\mu(\funimage{\rho}{C}) = r$ para todo $\rho \in \rotationsgroup$. Por \olref{vitalicover}
+y \olref{vitalinooverlap}, $\onesphere = \bigcup_{\rho \in
+\rotationsgroup}\funimage{\rho}{C}$ es una unión numerable de conjuntos
+disjuntos dos a dos. Por tanto, la aditividad numerable exige que
+$\mu(\onesphere) = 1$ sea la suma de las medidas de cada
+$\funimage{\rho}{C}$; es decir,
+\[
+	1 = \mu(\onesphere) = \sum_{\rho \in \rotationsgroup}\mu(\funimage{\rho}{C}) = \sum_{\rho \in \rotationsgroup}r
+\]
+Pero, si $r = 0$, entonces $\sum_{\rho \in \rotationsgroup}r = 0$, y si $r >
+0$, entonces $\sum_{\rho \in \rotationsgroup}r = \infty$. 
+\end{proof}
+
+\end{document}

@@ -1,0 +1,111 @@
+% Part: computability
+% Chapter: machines-computations
+% Section: configuration
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{tur}{con}
+\olsection{Configuraciones y computaciones}
+
+\begin{explain}
+Recuérdese cómo recorrimos antes las configuraciones de la máquina de
+paridad. El mecanismo imaginario que consta de cinta, cabezal de lectura y
+escritura y programa de máquina de Turing es en realidad solo una manera
+intuitiva de visualizar qué es la computación de una máquina de Turing.
+Formalmente, podemos definir la computación de una máquina de Turing para una
+entrada dada como una secuencia de \emph{configuraciones}; a su vez, una
+configuración es una secuencia de símbolos (que corresponde al contenido
+de la cinta en un punto dado de la computación), un número que indica la posición
+del cabezal de lectura y escritura, y un estado. Con estos elementos,
+podemos definir qué computa la máquina de Turing~$M$ para una entrada dada.
+\end{explain}
+
+\begin{defn}[Configuración]
+Una \emph{configuración} de la máquina de Turing $M = \tuple{Q, \Sigma,
+q_0, \delta}$ es una terna $\tuple{C, m, q}$, donde
+\begin{enumerate}
+\item $C \in \Sigma^*$ es una secuencia finita de símbolos de $\Sigma$,
+\item $m \in \Nat$ es un número $< \len{C}$, y
+\item $q \in Q$.
+\end{enumerate}
+Intuitivamente, la secuencia~$C$ es el contenido de la cinta (los símbolos
+de todas las casillas desde la casilla del extremo izquierdo hasta la
+última casilla no vacía o visitada anteriormente), $m$~es el número de la
+casilla que examina el cabezal de lectura y escritura (comenzando por $0$
+como número de la casilla del extremo izquierdo), y $q$ es el estado actual
+de la máquina.
+\end{defn}
+
+\begin{explain}
+La entrada potencial de una máquina de Turing es una secuencia de símbolos,
+por lo general una secuencia que codifica un número de alguna manera. La
+configuración inicial de la máquina de Turing es aquella en la que ponemos
+en marcha la máquina de Turing para que trabaje sobre esa entrada: la cinta
+contiene el marcador de fin de cinta seguido inmediatamente por la entrada
+escrita en las casillas de la derecha; el cabezal de lectura y escritura
+examina la casilla del extremo izquierdo de la entrada (es decir, la
+casilla situada a la derecha del marcador del extremo izquierdo); y el
+mecanismo se encuentra en el estado inicial designado~$q_0$.
+\end{explain}
+
+\begin{defn}[Configuración inicial]
+La \emph{configuración inicial} de $M$ para la entrada $I \in \Sigma^*$ es
+\[
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
+\]
+\end{defn}
+
+\begin{explain}
+El símbolo~$\frown$ denota la \emph{concatenación}: la cadena de entrada
+comienza inmediatamente a la derecha del marcador del extremo izquierdo.
+El~$\TMblank$ final garantiza que exista la casilla~$1$ incluso cuando la
+entrada está vacía.
+\end{explain}
+
+\begin{defn}
+Decimos que una configuración $\tuple{C, m, q}$ \emph{produce la
+configuración $\tuple{C', m', q'}$ en un paso} (según~$M$) si y solo si
+\begin{enumerate}
+\item el símbolo en la posición $m$ de $C$ es $\sigma$,
+\item el conjunto de instrucciones de $M$ especifica $\delta(q, \sigma) =
+  \tuple{q', \sigma', D}$,
+\item el símbolo en la posición $m$ de $C'$ es $\sigma'$, y
+\item
+\begin{enumerate}
+\item $D = L$ y $m' = m - 1$ si $m>0$; en caso contrario, $m'=0$; o
+\item $D = R$ y $m' = m + 1$; o
+\item $D = N$ y $m' = m$,
+\end{enumerate}
+\item si $m' = \len{C}$, entonces $\len{C'} = \len{C} + 1$ y el símbolo en
+  la posición $m'$ de $C'$ es~$\TMblank$. En caso contrario,
+  $\len{C'}=\len{C}$.
+\item para todo $i$ tal que $i < \len{C}$ y $i \neq m$, $C'(i) = C(i)$,
+\end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:run-output}
+Una \emph{ejecución de $M$ para la entrada~$I$} es una secuencia finita o infinita $C_i$ de
+configuraciones de $M$, donde $C_0$ es la configuración inicial de $M$ para
+la entrada~$I$, y cada $C_i$ que tenga un término siguiente produce
+$C_{i+1}$ en un paso.
+
+Decimos que $M$ \emph{se detiene para la entrada $I$ después de $k$ pasos}
+si $C_k = \tuple{C, m, q}$, el símbolo en la posición $m$ de~$C$ es
+~$\sigma$, y $\delta(q, \sigma)$ no está definida. En ese caso, la
+\emph{salida} de~$M$ para la entrada~$I$ es~$O$, donde $O$ es una cadena de
+símbolos que no termina en~$\TMblank$ tal que $C = \sigma_0 \concat O
+\concat \TMblank^j$ para algún~$j \in \Nat$, donde $\sigma_0$ es el
+símbolo de la casilla~$0$. ($\TMblank^j$ es una
+secuencia de $j$ $\TMblank$.)
+\end{defn}
+
+\begin{explain}
+Según esta definición, la salida~$O$ de~$M$ siempre termina en un símbolo
+distinto de~$\TMblank$; o, si en el instante~$k$ toda la cinta está llena
+de~$\TMblank$ (salvo, quizá, la casilla~$0$), $O$~es la
+cadena vacía.
+\end{explain}
+
+\end{document}

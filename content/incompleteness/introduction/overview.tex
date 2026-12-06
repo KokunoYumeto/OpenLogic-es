@@ -1,0 +1,101 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: overview
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{int}{ovr}
+
+\olsection{Panorama de los resultados de incompletitud}
+
+Hilbert esperaba que las matemáticas pudieran formalizarse en una teoría
+!!{axiomatizable} cuya completitud y decidibilidad pudieran demostrarse.
+Además, aspiraba a demostrar la consistencia de esta teoría mediante recursos
+muy débiles, ``finitarios'', lo que defendería las matemáticas clásicas frente
+a los desafíos del intuicionismo. Los teoremas de incompletitud de G\"odel
+mostraron que estos objetivos no pueden alcanzarse.
+
+El primer teorema de incompletitud de G\"odel mostró que una versión de los
+\emph{Principia Mathematica} de Russell y Whitehead no es completa. Pero la
+demostración era en realidad muy general y se aplica a una gran variedad de
+teorías. Esto significa que el problema no era solo que los \emph{Principia
+Mathematica} no consiguieran dar cuenta por completo de las matemáticas, sino
+que \emph{ninguna} teoría aceptable lo consigue. Llevó algún tiempo aislar las
+características de las teorías que bastan para que se apliquen los teoremas de
+incompletitud y generalizar la demostración de G\"odel para hacer que dependiera
+únicamente de esas características. Pero ahora estamos en condiciones de
+enunciar una versión muy general del primer teorema de incompletitud para
+teorías en el lenguaje $\Lang L_A$ de la aritmética.
+
+\begin{thm}
+Si $\Gamma$ es una teoría consistente y !!{axiomatizable} en~$\Lang L_A$ que
+!!{represents} todas las funciones computables y las relaciones !!{decidable}s,
+entonces $\Gamma$ no es completa.
+\end{thm}
+
+Decir que $\Gamma$ no es completa equivale a decir que, para al menos una
+!!{sentence}~$!A$, $\Gamma \Proves/ !A$ y $\Gamma \Proves/ \lnot !A$. Una
+!!{sentence} de este tipo se denomina \emph{independiente} (de~$\Gamma$). De
+hecho, podemos demostrar con relativa rapidez que deben existir oraciones
+independientes. Pero la fuerza de la demostración de G\"odel reside en que
+construye una !!{sentence} concreta que no puede demostrarse. Para asegurar
+que tampoco pueda refutarse se requiere una hipótesis adicional; basta, por
+ejemplo, que todos los teoremas de~$\Gamma$ sean verdaderos en el modelo
+estándar. La construcción produce !!a{sentence}~$!G_\Gamma$, llamada
+\emph{oración de G\"odel} para~$\Gamma$, que no es demostrable porque, en
+$\Gamma$, $!G_\Gamma$ es equivalente a la afirmación de que $!G_\Gamma$ no es
+demostrable en~$\Gamma$. Lo hace de manera \emph{constructiva}, es decir, dada
+una axiomatización de~$\Gamma$ y una descripción del sistema de
+!!{derivation}, la demostración proporciona un método para escribir
+efectivamente~$!G_\Gamma$.
+
+La construcción de la demostración de G\"odel exige encontrar una manera de
+expresar en $\Lang L_A$ las propiedades y operaciones de los términos y las
+!!{formula}s del propio $\Lang L_A$. Estas incluyen propiedades tales como
+``$!A$ es !!a{sentence}'', ``$\delta$ es !!a{derivation} de~$!A$'', y
+operaciones tales como $\Subst{!A}{t}{x}$. Esta manera debe (a) expresar tales
+propiedades y relaciones mediante una ``codificación'' como números naturales
+de los símbolos y de sus secuencias (que es lo que son los términos, las
+!!{formula}s, las !!{derivation}s, etc.) (los números naturales son aquello de
+lo que $\Lang L_A$ puede hablar). Debe (b) hacerlo de tal modo que $\Gamma$
+demuestre los hechos pertinentes, por lo que debemos mostrar que estas
+propiedades están codificadas por propiedades !!{decidable}s de los números
+naturales y que las operaciones corresponden a funciones computables sobre
+los números naturales. Esto se denomina ``aritmetización de la sintaxis''.
+
+Para aplicar el resultado también debemos comprobar la condición de
+que~$\Gamma$ sea ``lo bastante fuerte'', es decir, que represente todas las
+funciones computables y las relaciones
+!!{decidable}. Esto exige dar una definición precisa de ``computable''. Puede
+hacerse de varias maneras, por ejemplo, mediante el modelo de las máquinas de
+Turing o como las funciones computables mediante programas en algún lenguaje
+de programación de propósito general. No obstante, dado que nuestro objetivo
+es representar estas funciones y relaciones en una teoría en el
+lenguaje~$\Lang L_A$, conviene elegir una definición sencilla de
+computabilidad de funciones numéricas. Se trata de la noción de \emph{función recursiva}.
+El estudio de las funciones recursivas proporciona, por tanto, la base
+necesaria. Mostraremos
+que $\Th{Q}$ ya !!{represents} todas las funciones y relaciones recursivas. Esto
+nos permitirá aplicar el teorema de incompletitud a teorías concretas como
+$\Th{Q}$ y $\Th{PA}$, pues habremos establecido que estas son ejemplos de
+teorías ``lo bastante fuertes''.
+
+El resultado final de la aritmetización de la sintaxis es
+!!a{formula} $\OProv[\Gamma](x)$ que, mediante la codificación de las
+!!{formula}s como números, expresa la demostrabilidad a partir de los axiomas
+de~$\Gamma$. En concreto, si $!A$ está codificada por el número~$n$ y $\Gamma
+\Proves !A$, entonces $\Gamma \Proves \Prov[\Gamma](\num{n})$. Este
+``predicado de demostrabilidad'' para $\Gamma$ también nos permite expresar,
+en cierto sentido, la consistencia de $\Gamma$ como !!a{sentence} de~$\Lang
+L_A$: sea la ``afirmación de consistencia'' para~$\Gamma$ la !!{sentence}
+$\lnot \Prov[\Gamma](\num{n})$, donde tomamos $n$ como el código de una
+contradicción, por ejemplo, de~$\lfalse$. El segundo teorema de incompletitud
+afirma que las teorías !!{axiomatizable}s consistentes tampoco demuestran sus
+propias afirmaciones de consistencia. Las condiciones exigidas para que se
+aplique este teorema son algo más estrictas que el mero hecho de que la teoría
+represente todas las funciones computables y las relaciones !!{decidable}s,
+pero mostraremos que $\Th{PA}$ las satisface.
+
+\end{document}

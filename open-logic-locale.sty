@@ -1,0 +1,115 @@
+% Localización española del Open Logic Project (es).
+
+% Nombres y encabezados de entornos.
+\setlocalecaption{spanish}{photocredits}{Créditos de las imágenes}
+\setlocalecaption{spanish}{history}{Notas históricas}
+\setlocalecaption{spanish}{reading}{Lecturas adicionales}
+\setlocalecaption{spanish}{appendix}{Apéndice}
+\setlocalecaption{spanish}{appendices}{Apéndices}
+
+\setlocalecaption{spanish}{theorem}{Teorema}
+\setlocalecaption{spanish}{example}{Ejemplo}
+\setlocalecaption{spanish}{definition}{Definición}
+\setlocalecaption{spanish}{lemma}{Lema}
+\setlocalecaption{spanish}{proposition}{Proposición}
+\setlocalecaption{spanish}{corollary}{Corolario}
+\setlocalecaption{spanish}{problem}{Problema}
+\setlocalecaption{spanish}{problems}{Problemas}
+\setlocalecaption{spanish}{remark}{Observación}
+\setlocalecaption{spanish}{axiom}{Axioma}
+\setlocalecaption{spanish}{note}{Nota}
+\setlocalecaption{spanish}{case}{Caso}
+\setlocalecaption{spanish}{convention}{Convención}
+
+\AtBeginDocument{\renewcommand*{\proofname}{Demostración}}
+
+\setlocalecaption{spanish}{OLP}{Open Logic Project}
+\setlocalecaption{spanish}{OLT}{Open Logic Text}
+\setlocalecaption{spanish}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+\setlocalecaption{spanish}{license}{Licencia Internacional Creative Commons Atribución 4.0}
+\setlocalecaption{spanish}{instigator}{Iniciador}
+\setlocalecaption{spanish}{editorialboard}{Consejo editorial}
+\setlocalecaption{spanish}{contributors}{Colaboradores}
+
+% Nombres que cleveref inserta automáticamente en las referencias.
+\addto\extrasspanish{%
+\crefname{page}{p.}{pp.}%
+\crefname{part}{parte}{partes}%
+\crefname{chapter}{capítulo}{capítulos}%
+\crefname{section}{sección}{secciones}%
+\crefname{thm}{teorema}{teoremas}%
+\crefname{ex}{ejemplo}{ejemplos}%
+\crefname{defn}{definición}{definiciones}%
+\crefname{lem}{lema}{lemas}%
+\crefname{prop}{proposición}{proposiciones}%
+\crefname{prob}{problema}{problemas}%
+\crefname{rem}{observación}{observaciones}%
+\crefname{cor}{corolario}{corolarios}%
+\crefname{axiom}{axioma}{axiomas}%
+\crefname{note}{nota}{notas}%
+\crefname{case}{caso}{casos}%
+\crefname{conv}{convención}{convenciones}%
+\crefname{figure}{figura}{figuras}%
+\crefname{table}{tabla}{tablas}%
+\Crefname{page}{P.}{Pp.}%
+\Crefname{part}{Parte}{Partes}%
+\Crefname{chapter}{Capítulo}{Capítulos}%
+\Crefname{section}{Sección}{Secciones}%
+\Crefname{thm}{Teorema}{Teoremas}%
+\Crefname{ex}{Ejemplo}{Ejemplos}%
+\Crefname{defn}{Definición}{Definiciones}%
+\Crefname{lem}{Lema}{Lemas}%
+\Crefname{prop}{Proposición}{Proposiciones}%
+\Crefname{prob}{Problema}{Problemas}%
+\Crefname{rem}{Observación}{Observaciones}%
+\Crefname{cor}{Corolario}{Corolarios}%
+\Crefname{axiom}{Axioma}{Axiomas}%
+\Crefname{note}{Nota}{Notas}%
+\Crefname{case}{Caso}{Casos}%
+\Crefname{conv}{Convención}{Convenciones}%
+\Crefname{figure}{Figura}{Figuras}%
+\Crefname{table}{Tabla}{Tablas}%
+}
+
+% Textos de licencia y portada.
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1}, de #2, se distribuye bajo la licencia #3.}
+\renewcommand*{\olshortlicensetext}[1]
+  {\textit{\href{\OLTlinkname}{\jobname}}, de #1 / 
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+\renewcommand*{\oluselicensetext}
+  {Esta obra se basa en
+  \textit{\href{\OLTlinkname}{\OLTname}}, del
+  \href{http://openlogicproject.org/}{\OLPname}, y se utiliza bajo una
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename}.}
+\renewcommand*{\olshortuselicensetext}[2]
+  {\textit{#1}, de #2, basado en
+  \href{http://openlogicproject.org/}{OLP} /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+
+\renewcommand*{\olremixedby}{Adaptación al español: \OLPauthor}
+\renewcommand*{\olacknowledgements}
+  {El Open Logic Project agradece el generoso apoyo del
+  \href{https://taylorinstitute.ucalgary.ca/}{Taylor Institute of Teaching
+  and Learning} de la Universidad de Calgary y de la iniciativa Alberta Open
+  Educational Resources (ABOER), posibilitada por una inversión del Gobierno
+  de Alberta.}
+\renewcommand*{\olillustrations}
+  {Ilustraciones de portada de
+  \href{http://mattleadbeater.com}{Matthew Leadbeater}, utilizadas bajo una
+  \href{https://creativecommons.org/licenses/by-nc/4.0/}{Licencia
+  Internacional Creative Commons Atribución--NoComercial 4.0}.}
+\renewcommand*{\olcolophon}{Compuesto con \LaTeX{} en Baskervald X y Nimbus Sans.}
+\renewcommand*{\olbookrevision}
+  {Esta versión de \emph{\OLPbooktitle} corresponde a la revisión
+  \gitAbbrevHash{} (\gitAuthorDate), con contenido generado a partir de la
+  revisión \OLPrevision{} de \emph{Open Logic Text}. Descarga gratuita en:\\[.5ex]
+  \url{\OLPsourcelink}}
+
+% Keep relation signs literal in formulas and aligned displays.
+\AtBeginDocument{\shorthandoff{<>}}
+
+% Keep the repository URL directly expandable in footer hyperlinks.
+\usetikzlibrary{babel}
+\AddToHook{begindocument/end}{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
+\expandafter\addto\csname extrasspanish\endcsname{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}

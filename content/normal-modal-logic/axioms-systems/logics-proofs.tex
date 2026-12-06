@@ -1,0 +1,98 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: logics-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{prf}
+
+\olsection{\usetoken{P}{derivation} y sistemas modales}
+
+Definimos primero qué es !!a{derivation} para las lógicas modales
+normales. A grandes rasgos, !!a{derivation} es una secuencia de
+!!{formula}s en la que cada !!{element} es o bien una instancia de
+sustitución de uno de varios \emph{axiomas}, o bien se sigue de
+!!{element}s anteriores mediante alguna de unas pocas reglas de
+inferencia. Para las lógicas modales normales, cuentan como axiomas
+todas las instancias de tautologías\iftag{prvDiamond}{, \Ax{K}
+y~\Dual{}}{ y~\Ax{K}}. Esto da como resultado el sistema modal
+$\Log{K}$, la lógica modal normal mínima. Podemos añadir axiomas para
+obtener otros sistemas. Las reglas son siempre modus ponens~\MP{}
+y necesitación~\Nec.
+
+\begin{defn}
+  Dados un sistema modal $\Log{K} !A_1 \dots !A_n$ y !!a{formula}~$!B$,
+  decimos que $!B$ es \emph{!!{derivable}} en $\Log{K} !A_1 \dots
+  !A_n$, y escribimos $\Log{K} !A_1 \dots !A_n \Proves !B$, si y solo
+  si existen !!{formula}s $!C_1$, \dots, $!C_k$ tales que $!C_k = !B$
+  y cada $!C_i$ es una instancia tautológica, una instancia de uno de
+  $\Ax{K}$,\iftag{prvDiamond}{ $\Dual$,}{} $!A_1$, \dots, $!A_n$, o se
+  sigue de !!{formula}s anteriores mediante las reglas \MP{} o~\Nec.
+\end{defn}
+
+La siguiente proposición nos permite mostrar que $!B \in \Sigma$
+exhibiendo una $\Sigma$-!!{derivation} de~$!B$.
+
+\begin{prop}
+  $\Log{K} !A_1 \dots !A_n = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B}$.
+\end{prop}
+
+\begin{proof}
+  Usamos inducción sobre la longitud de las !!{derivation}s para mostrar que
+  $\Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B} \subseteq
+  \Log{K} !A_1 \dots !A_n$.
+
+  Si la !!{derivation} de~$!B$ tiene longitud~$1$, contiene una única
+  !!{formula}. Esta !!{formula} no puede seguirse de fórmulas anteriores mediante
+  \MP{} o \Nec, por lo que debe ser una instancia tautológica, una
+  instancia de \Ax{K},\iftag{prvDiamond}{ $\Dual$,}{} o una instancia
+  de alguno de $!A_1$, \dots,~$!A_n$. Pero $\Log{K}!A_1\dots!A_n$
+  también contiene estas fórmulas, de modo que
+  $!B \in \Log{K}!A_1 \dots !A_n$.
+
+  Si la !!{derivation} de $!B$ tiene longitud~$> 1$, $!B$ puede además
+  obtenerse mediante \MP{} o \Nec{} a partir de !!{formula}s que no
+  ocupan la última línea de la !!{derivation}. Si $!B$ se sigue de $!C$
+  y $!C \lif !B$ (mediante \MP), entonces, por hipótesis de inducción,
+  $!C$ y $!C \lif !B \in \Log{K}!A_1 \dots !A_n$. Pero toda lógica
+  modal es cerrada bajo modus ponens, por lo que
+  $!B \in \Log{K}!A_1 \dots !A_n$. Si $!B \equiv \Box !C$ se sigue de
+  $!C$ mediante \Nec, entonces $!C \in \Log{K}!A_1 \dots !A_n$ por la
+  hipótesis de inducción. Pero toda lógica modal normal es cerrada bajo
+  $\Nec$, de modo que $!B \in \Log{K}!A_1\dots!A_n$.
+
+  La inclusión recíproca se obtiene mostrando que
+  $\Sigma = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B }$ es una
+  lógica modal normal que contiene todas las instancias de $!A_1$,
+  \dots, $!A_n$, junto con la observación de que
+  $\Log{K} !A_1 \dots !A_n$ es, por definición, la menor lógica de ese tipo.
+  \begin{enumerate}
+    \item Toda tautología~$!B$ es una instancia tautológica, de modo que
+      $\Log{K}!A_1\dots!A_n \Proves !B$; por tanto, $\Sigma$ contiene
+      todas las tautologías.
+    \item Si $\Log{K}!A_1\dots!A_n \Proves !C$ y
+      $\Log{K}!A_1\dots!A_n \Proves !C \lif !B$, entonces
+      $\Log{K}!A_1\dots!A_n \Proves !B$: combínese la !!{derivation} de
+      $!C$ con la de $!C \lif !B$ y añádase la línea~$!B$. La última
+      línea se justifica mediante \MP{}. Así, $\Sigma$ es cerrada bajo
+      modus ponens.
+    \item Si $!B$ tiene !!a{derivation}, entonces toda instancia de
+      sustitución de~$!B$ también tiene !!a{derivation}: aplíquese la
+      sustitución a cada !!{formula} de la !!{derivation}. (Ejercicio:
+      demuestre por inducción sobre la longitud de las !!{derivation}s
+      que el resultado también es una !!{derivation} correcta.) Por
+      tanto, $\Sigma$ es cerrada bajo sustitución uniforme. (Hemos
+      establecido ya que $\Sigma$ satisface todas las condiciones de
+      una lógica modal.)
+    \item Tenemos $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$, de modo que $K \in \Sigma$.
+    \tagitem{prvDiamond}{Tenemos
+      $\Log{K}!A_1\dots!A_n \Proves \Dual$, de modo que $\Dual \in \Sigma$.}{}
+    \item Si $\Log{K}!A_1\dots!A_n \Proves !C$, la línea adicional
+      $\Box !C$ se justifica mediante~\Nec. En consecuencia, $\Sigma$
+      es cerrada bajo~\Nec. Por tanto, $\Sigma$ es normal.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

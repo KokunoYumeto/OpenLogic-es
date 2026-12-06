@@ -1,0 +1,117 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{tar}
+
+\olsection{La indefinibilidad de la verdad}
+
+La noción de \emph{definibilidad} depende de disponer de una semántica
+formal para el lenguaje de la aritmética. Hemos descrito un conjunto de
+fórmulas y oraciones en el lenguaje de la aritmética. La «interpretación
+pretendida» consiste en leer tales oraciones como afirmaciones acerca de los
+números naturales, y una afirmación de ese tipo puede ser verdadera o falsa.
+Sea $\Struct{N}$ la !!{structure} con dominio $\Nat$ y la interpretación
+estándar de los símbolos del lenguaje de la aritmética. Entonces
+$\Sat{N}{!A}$ significa «$!A$ es verdadera en la interpretación estándar».
+
+\begin{defn}
+Una relación $R(x_1,\dots,x_k)$ entre números naturales es \emph{definible}
+en $\Struct{N}$ si y solo si existe una fórmula $!A(x_1,\dots,x_k)$
+del lenguaje de la aritmética cuyas variables libres estén entre $x_1,\dots,x_k$, tal que, para cualesquiera $n_1,\dots,n_k$,
+$R(n_1,\dots,n_k)$ si y solo si $\Sat{N}{!A(\num n_1,\dots,\num
+  n_k)}$.
+\end{defn}
+
+Dicho de otro modo, una relación es definible en $\Struct{N}$ si y solo
+si es representable en la teoría $\Th{TA}$, donde $\Th{TA} =
+\Setabs{!A}{\Sat{N}{!A}}$ es el conjunto de las oraciones verdaderas de la
+aritmética. (Si esto no resulta evidente de inmediato, conviene volver a las
+definiciones y comprobar que, en efecto, es así.)
+
+\begin{lem}
+Toda relación computable es definible en~$\Struct{N}$.
+\end{lem}
+
+\begin{proof}
+Es fácil comprobar que la fórmula que representa una relación en
+$\Th{Q}$ define la misma relación en $\Struct{N}$.
+\end{proof}
+
+Cabe preguntar ahora si también es cierta la recíproca. Es decir, ¿es
+computable toda relación definible en~$\Struct{N}$? La respuesta es negativa.
+Por ejemplo:
+
+\begin{lem}
+La relación de parada es definible en $\Struct{N}$.
+\end{lem}
+
+\begin{proof}
+Recordemos que el teorema de la forma normal de Kleene establece que toda
+función computable parcial~$f$ tiene un índice~$e$ tal que $f(x) =
+U(\umin{s}{T(e,x,s)})$ para todo $x \in \Nat$, donde $U$ y $T$ son
+recursivas primitivas y, por tanto, totales. Así, $f(x)$ está definida
+(es decir, la computación se detiene) si y solo si existe un~$s$ tal que se
+cumple $T(e,x,s)$.
+
+Sea ahora $H$ la relación de parada, es decir,
+\[
+H = \Setabs{\tuple{e,x}}{\lexists[s][T(e, x, s)]}.
+\]
+Sea $!D_T$ una fórmula que define $T$ en $\Struct{N}$. Entonces
+\[
+H = \Setabs{\tuple{e,x}}{\Sat{N}{\lexists[s][!D_T(\num e, \num x, s)]}},
+\]
+de modo que $\lexists[s][!D_T(z, x, s)]$ define~$H$ en $\Struct{N}$.
+\end{proof}
+
+\begin{prob}
+Demuestre que $Q(n) \defiff n \in \Setabs{\Gn{!A}}{\Th{Q} \Proves !A}$ es
+  definible en aritmética, donde $!A$ recorre las oraciones del lenguaje de $\Th{Q}$.
+\end{prob}
+
+¿Qué ocurre con la propia $\Th{TA}$? ¿Es definible en aritmética? Es decir,
+¿es definible en aritmética el conjunto
+$\Setabs{\Gn{!A}}{\Sat{N}{!A}}$? El teorema de Tarski responde
+negativamente.
+
+\begin{thm}
+\ollabel{thm:tarski}
+El conjunto de las !!{sentence}s verdaderas de la aritmética no es definible en aritmética.
+\end{thm}
+
+\begin{proof}
+Supongamos que $!D(x)$ lo definiera, es decir, que $\Sat{N}{!A}$ si y solo
+si $\Sat{N}{!D(\gn{!A})}$ para toda oración~$!A$. Por el lema del punto fijo, existe una oración
+$!A$ tal que $\Th{Q} \Proves !A \liff \lnot !D(\gn{!A})$ y, puesto que $\Struct{N}$ es un modelo de $\Th{Q}$,
+$\Sat{N}{!A \liff \lnot !D(\gn{!A})}$. Pero entonces $\Sat{N}{!A}$ si y
+solo si $\Sat{N}{\lnot !D(\gn{!A})}$, lo cual contradice que se supone que
+$!D(y)$ define el conjunto de las oraciones verdaderas de la aritmética.
+\end{proof}
+
+Tarski aplicó este análisis a una noción filosófica más general de la
+verdad. Dado cualquier lenguaje $L$, Tarski sostuvo que una noción adecuada
+de verdad para $L$ tendría que satisfacer, para cada oración $X$,
+\begin{quote}
+«$X$» es verdadera si y solo si $X$.
+\end{quote}
+El ejemplo de Tarski que se cita con frecuencia, traducido al español, es la
+oración
+\begin{quote}
+«La nieve es blanca» es verdadera si y solo si la nieve es blanca.
+\end{quote}
+Sin embargo, para cualquier lenguaje lo bastante expresivo como para
+representar la función diagonal y para cualquier predicado lingüístico
+$T(x)$, podemos construir una oración $X$ que satisfaga «$X$ si y solo si no
+$T(\text{«$X$»})$». Puesto que no queremos que un predicado de verdad declare
+que algunas oraciones son a la vez verdaderas y falsas, Tarski concluyó que
+no se puede especificar un predicado de verdad para todas las oraciones de un
+lenguaje con esta capacidad de diagonalización sin salir, de algún modo, de los límites de ese lenguaje. En otras
+palabras, en un lenguaje clásico con esta capacidad de diagonalización, un predicado que exprese la verdad de todas sus oraciones no puede definirse dentro del
+propio lenguaje.
+
+\end{document}

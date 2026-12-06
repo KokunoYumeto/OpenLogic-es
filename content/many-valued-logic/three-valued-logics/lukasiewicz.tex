@@ -1,0 +1,243 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{thr}{luk}
+
+\olsection{Lógica de \L ukasiewicz}
+
+Una de las primeras propuestas desarrolladas y publicadas de una lógica
+plurivalente se debe al filósofo polaco Jan \L ukasiewicz, en 1921. \L
+ukasiewicz se inspiró en el problema aristotélico de la batalla naval:
+parece que, \emph{hoy}, la oración «Mañana habrá una batalla naval» no es
+verdadera ni falsa, pues su valor de verdad aún no está determinado. \L
+ukasiewicz propuso introducir un tercer valor de verdad para tales oraciones
+«contingentes futuras».
+\begin{quote}
+Puedo suponer sin contradicción que mi presencia en Varsovia en cierto
+momento del año próximo, por ejemplo, al mediodía del 21 de diciembre, no
+está determinada en el momento presente ni positiva ni negativamente. Por
+tanto, es posible, pero no necesario, que yo esté presente en Varsovia en el
+momento indicado. Según este supuesto, la proposición «Estaré en Varsovia al
+mediodía del 21 de diciembre del año próximo» no puede ser en el momento
+presente ni verdadera ni falsa. Pues, si ahora fuera verdadera, mi futura
+presencia en Varsovia tendría que ser necesaria, lo que contradice el
+supuesto. Si ahora fuera falsa, por otra parte, mi futura presencia en
+Varsovia tendría que ser imposible, lo que también contradice el supuesto.
+Por tanto, la proposición considerada no es en este momento ni verdadera ni
+falsa y debe poseer un tercer valor, diferente de «0» o falsedad y de
+«1» o verdad. Podemos designar este valor mediante
+«$\frac{1}{2}$». Representa «lo posible» y se une a «lo verdadero» y
+«lo falso» como tercer valor.
+\end{quote}
+Usaremos $\Undef$ para el tercer valor de verdad de \L
+ukasiewicz.\footnote{\L ukasiewicz emplea aquí «posible» de una manera hoy
+poco habitual: con el sentido de posible pero no necesario.}
+
+Las funciones de verdad de las conectivas $\lnot$, $\land$ y $\lor$ son
+fáciles de determinar con esta interpretación: la negación de una oración
+contingente futura también es una oración contingente futura, por lo que
+$\tf{\lnot}(\Undef) = \Undef$. Si un miembro de una conjunción está
+indeterminado y el otro es verdadero, la conjunción también está
+indeterminada: al fin y al cabo, según cómo resulte el miembro contingente
+futuro, la conjunción podría resultar verdadera o falsa. Por tanto, \[
+    \tf{\land}(\True, \Undef) =
+\tf{\land}(\Undef, \True) =
+\Undef.
+\]
+Sin embargo, si el otro miembro es falso, la conjunción no puede resultar
+verdadera, por lo que \[\tf{\land}(\False, \Undef) =
+\tf{\land}(\Undef, \False) = \False.\]
+Los demás valores (cuando los argumentos son valores de verdad determinados,
+$\True$ o $\False$) son como en la lógica clásica.
+
+Para el condicional, la situación es algo más complicada. Supongamos que $q$
+es una oración contingente futura. Si $p$ es falso, entonces $p \lif q$
+será verdadero con independencia de cómo resulte $q$, por lo que debemos
+establecer $\tf{\lif}(\False, \Undef) = \True$. Y si $p$ es verdadero,
+entonces $q \lif p$ será verdadero con independencia de cómo resulte $q$, por
+lo que $\tf{\lif}(\Undef, \True) = \True$. Si $p$ es verdadero, entonces
+$p \lif q$ podría resultar verdadero o falso, por lo que
+$\tf{\lif}(\True, \Undef) = \Undef$. Análogamente, si $p$ es falso, entonces
+$q \lif p$ podría resultar verdadero o falso, por lo que
+$\tf{\lif}(\Undef, \False) = \Undef$. Queda el caso en que tanto $p$ como $q$
+son contingentes futuros. Atendiendo a la motivación, en este caso deberíamos
+asignar realmente $\Undef$. Sin embargo, esto haría que $!A \lif !A$
+\emph{no} fuese una tautología. \L ukasiewicz no tuvo inconveniente en
+renunciar a $!A \lor \lnot !A$ y $\lnot(!A \land \lnot !A)$, pero se resistió
+a renunciar a $!A \lif !A$. Por ello estipuló
+$\tf{\lif}(\Undef, \Undef) = \True$.
+
+\begin{defn}\ollabel{def:lukasiewicz}
+La lógica trivalente de \L ukasiewicz se define mediante la matriz:
+\begin{enumerate}
+  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
+  \item $\True$ es el único valor designado, es decir,
+  $V^+ = \{\True\}$.
+  \item Las funciones de verdad vienen dadas por las tablas siguientes:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+Como puede verse fácilmente, toda !!{formula}~$!A$ que contenga únicamente
+$\lnot$, $\land$ y $\lor$ tomará el valor de verdad~$\Undef$ si a todas sus
+!!{propositional variable}s se les asigna~$\Undef$. Así, por ejemplo, las
+tautologías clásicas $p \lor \lnot p$ y $\lnot(p \land \lnot p)$ no son
+tautologías de $\LogLuk[3]$, pues $\pValue{v}(!A) = \Undef$ siempre que
+$\pAssign v(p) = \Undef$.
+
+En las !!{valuation}s en las que $\pAssign v(p) = \True$ o $\False$,
+$\pValue v(!A)$ coincidirá con su valor de verdad clásico.
+
+\begin{prop}
+  Si $\pAssign v(p) \in \{\True, \False\}$ para todo $p$ de~$!A$, entonces
+  $\pValue v(!A)[\LogLuk[3]] = \pValue v(!A)[\LogCL]$.
+\end{prop}
+
+\begin{prob}\label{mvl:thr:luk:prob:luk-iff} Supongamos que definimos
+  $\pValue v(!A \liff !B) = \pValue v((!A \lif !B) \land (!B \lif
+  !A))$ en~$\LogLuk[3]$. ¿Qué tabla de verdad tendría $\liff$?
+\end{prob}
+
+Muchas tautologías clásicas \emph{sí} son también tautologías de
+\LogLuk[3], por ejemplo, $\lnot p \lif (p \lif q)$. Al igual que en la lógica
+clásica, podemos verificarlo mediante tablas de verdad:
+\begin{center}
+\begin{tabular}{cc|cccccc}
+  $p$ & $q$ & $\lnot$ & $p$ & $\lif$ & $\smash{(}p$ & $\lif$ & $q\smash{)}$ \\ \hline
+  \True & \True & \False & \True & \True & \True & \True & \True \\
+  \True & \Undef & \False & \True & \True & \True & \Undef & \Undef \\
+  \True & \False & \False & \True & \True & \True & \False & \False \\
+  \Undef & \True & \Undef & \Undef & \True & \Undef & \True & \True \\
+  \Undef & \Undef & \Undef & \Undef & \True & \Undef & \True & \Undef \\
+  \Undef & \False & \Undef & \Undef & \True & \Undef & \Undef & \False \\
+  \False & \True & \True & \False & \True & \False & \True & \True \\
+  \False & \Undef & \True & \False & \True & \False & \True & \Undef \\
+  \False & \False & \True & \False & \True & \False & \True & \False \\  
+\end{tabular}
+\end{center}
+
+\begin{prob}
+  Muestre que las siguientes son tautologías de \LogLuk[3]:
+  \begin{enumerate}
+    \item $p \lif (q \lif p)$
+    \item\label{mvl:thr:luk:prob:luk-taut-2} $\lnot(p \land q) \liff (\lnot p \lor \lnot q)$
+    \item\label{mvl:thr:luk:prob:luk-taut-3} $\lnot(p \lor q) \liff (\lnot p \land \lnot q)$
+  \end{enumerate}
+  (En \olref[mvl][thr][luk]{prob:luk-taut-2} y
+  \olref[mvl][thr][luk]{prob:luk-taut-3}, tome $!A \liff !B$ como abreviatura
+  de $(!A \lif !B) \land (!B \lif !A)$, o consulte su solución a
+  \olref[mvl][thr][luk]{prob:luk-iff}.)
+\end{prob}
+
+\begin{prob}
+  Muestre que las siguientes tautologías clásicas no son tautologías
+  de~\LogLuk[3]:
+  \begin{enumerate}
+    \item $(\lnot p \land p) \lif q$
+    \item $((p \lif q) \lif p) \lif p$
+    \item $(p \lif (p \lif q)) \lif (p \lif q)$
+  \end{enumerate}
+\end{prob}
+
+Por ello podría pensarse que, aunque no todas las tautologías clásicas son
+tautologías de~$\LogLuk[3]$, al menos deberían tomar el valor~$\True$ o el
+valor~$\Undef$ en toda !!{valuation}. No es así. Un contraejemplo viene dado
+por
+\[
+  \lnot(p \lif \lnot p) \lor \lnot(\lnot p \lif p)
+\]
+que es $\False$ si $p$ es~$\Undef$.
+
+\begin{prob}
+  ¿Cuáles de las relaciones siguientes son válidas en la lógica de
+  \L ukasiewicz? Proporcione una tabla de verdad para cada una.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot\lnot p \Entails p$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\L ukasiewicz esperaba construir una lógica de la posibilidad sobre la base
+de su sistema trivalente introduciendo una conectiva unaria $\Diamond !A$
+(para «$!A$ es posible») y una $\Box !A$ correspondiente (para «$!A$ es
+necesaria»):
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\Diamond}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+  \quad
+  \begin{tabular}{c|c} 
+    $\tf{\Box}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\False$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+En otras palabras, $p$ es posible si y solo si no está ya determinada como
+falsa; y $p$ es necesaria si y solo si ya está determinada como verdadera.
+
+\begin{prob}
+  Muestre que $\Box p \liff \lnot\Diamond \lnot p$ y $\Diamond p \liff
+  \lnot \Box \lnot p$ son tautologías de~\LogLuk[3] ampliada con las tablas
+  de verdad de $\Box$ y~$\Diamond$.
+\end{prob}
+
+Sin embargo, las deficiencias de esta propuesta de lógica modal pronto se
+hicieron evidentes: sea cual sea el resultado, $p \land \lnot p$ nunca puede
+resultar verdadera. Por ello, aunque ahora no esté determinada (y, por tanto,
+esté indeterminada), debería contar como imposible; es decir,
+$\lnot \Diamond(p \land \lnot p)$ debería ser una tautología. Sin embargo,
+si $\pAssign v(p) = \Undef$, entonces
+$\pValue v(\lnot \Diamond(p \land \lnot p)) = \False$. Aunque \L ukasiewicz
+tenía razón en que dos valores de verdad no bastan para dar cabida a
+distinciones modales como la posibilidad y la necesidad, introducir un
+tercer valor de verdad tampoco basta.
+
+\end{document}

@@ -1,0 +1,128 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: sequent-natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{snd}
+
+\olsection{Deducción natural con secuentes}
+
+Escribamos $\Gamma \Sequent !A$ si existe una !!{derivation} de deducción
+natural con $\Gamma$ como supuestos !!{undischarged}s y $!A$ como conclusión;
+o $\Sequent !A$ si $\Gamma$ está vacío.
+
+Escribimos $\Gamma, !A_1, \dots, !A_n$ para $\Gamma \cup \{!A_1, \dots,
+!A_n\}$, y $\Gamma, \Delta$ para $\Gamma \cup \Delta$.
+
+Obsérvese que, cuando tenemos $\Gamma \Sequent !A \land !B$, lo que significa
+que tenemos !!a{derivation} con $\Gamma$ como supuestos !!{undischarged}s y
+$!A \land !B$ como !!{formula} final, al aplicar $\Elim{\land}$ en la parte
+inferior podemos obtener !!a{derivation} con los mismos supuestos
+!!{undischarged}s y $!A$ como conclusión. En otras palabras, si $\Gamma
+\Sequent !A \land !B$, entonces $\Gamma \Sequent !A$.
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof\qquad\bottomAlignProof
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !B$
+\end{prooftree}
+La etiqueta $\Elim{\land}$ indica la relación con la regla del mismo nombre
+de la deducción natural.
+
+Del mismo modo, supongamos que tenemos $\Gamma, !A \Sequent !B$, lo que
+significa que tenemos !!a{derivation} con supuestos !!{undischarged}s
+$\Gamma, !A$ y !!{formula} final~$!B$. Si aplicamos la regla
+$\Intro{\lif}$, tenemos !!a{derivation} con $\Gamma$ como supuestos
+!!{undischarged}s y $!A
+\lif !B$ como !!{formula} final, es decir, $\Gamma \Sequent !A \lif
+!B$. Obsérvese que esto ha hecho más explícita la !!{discharge} de supuestos.
+\begin{prooftree}
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+\end{prooftree}
+
+Podemos extraer conclusiones de las demás reglas del mismo modo, como se
+expone a continuación:
+\begin{gather*}
+  \Axiom $\Gamma \fCenter !A$
+  \Axiom $\Delta \fCenter !B$
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInf $\Gamma,\Delta \fCenter !A \land !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_1$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+  \qquad
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_2$}
+  \UnaryInf $\Gamma \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Intro{\lor}_1$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\qquad
+  \Axiom $\Gamma \fCenter !B$
+  \RightLabel{$\Intro{\lor}_2$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \lor !B$
+  \Axiom $\Delta, !A \fCenter !C$
+  \Axiom $\Delta', !B \fCenter !C$
+  \RightLabel{$\Elim{\lor}$}
+  \TrinaryInf $\Gamma, \Delta, \Delta' \fCenter !C$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+  \DisplayProof
+  \qquad
+  \Axiom $\Delta \fCenter !A \lif !B$
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInf $\Gamma, \Delta \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter \lfalse$
+  \RightLabel{$\FalseInt$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+\end{gather*}
+
+Todo supuesto es por sí mismo !!a{derivation} de $!A$ a partir de~$!A$, es
+decir, siempre tenemos $!A \Sequent !A$.
+
+\begin{prooftree}
+  \AxiomC{$ $}
+  \UnaryInfC{$!A \fCenter !A$}
+\end{prooftree}
+
+En conjunto, estas reglas pueden tomarse como un cálculo acerca de qué
+!!{derivation}s de deducción natural existen. También pueden tomarse como una
+variante notacional de la deducción natural en la que cada paso registra no
+solo la !!{formula} derivada, sino también los supuestos
+!!{undischarged}s a partir de los cuales fue derivada.
+
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom $!B \fCenter !B$
+  \BinaryInf$!A, !B \fCenter \lfalse$
+  \UnaryInf$!B \fCenter !A \lif \lfalse$
+  \UnaryInf$!B \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom$!B \fCenter !B$
+  \BinaryInf$!B \fCenter \lfalse$
+  \UnaryInf$\fCenter !B \lif \lfalse$
+\end{prooftree}
+donde $!B$ es una abreviatura de $(!A \lor (!A \lif \lfalse))\lif \lfalse$.
+
+\end{document}

@@ -1,0 +1,161 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: non-enumerability-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{nen-alt}
+
+\olsection{Conjuntos \printtoken{s}{nonenumerable}}
+
+\begin{editorial}
+  Esta sección demuestra la no numerabilidad de $\Bin^\omega$ y
+  $\Pow{\Nat}$ utilizando las definiciones de \olref[enm-alt]{sec}; es
+  decir, exigiendo una biyección con~$\Nat$ en lugar de una sobreyección
+  desde $\PosInt$.
+\end{editorial}
+
+\begin{explain}
+El conjunto $\Nat$ de los números naturales es infinito. También es
+trivialmente !!{enumerable}. Pero el hecho notable es que existen conjuntos
+\emph{!!{nonenumerable}s}; es decir, conjuntos que no son !!{enumerable}s
+(véase \olref[sfr][siz][enm-alt]{defn:enumerable}).
+
+Esto puede resultar sorprendente. Después de todo, si $A$ es infinito, decir que es
+!!{nonenumerable} significa que \emph{no} existe ninguna !!{bijection} $f
+\colon \Nat \to A$; es decir, ninguna función que aplique los infinitos
+!!{element}s de~$\Nat$ a~$A$ agota todo~$A$. Por tanto, si $A$ es
+!!{nonenumerable}, hay «más» !!{element}s de~$A$ que números naturales.
+
+Para demostrar que un conjunto es !!{nonenumerable}, hay que mostrar que no
+puede existir ninguna !!{bijection} apropiada. La mejor manera de hacerlo
+consiste en mostrar que todo intento de enumerar los !!{element}s de~$A$
+debe dejar fuera al menos un !!{element}; esto muestra que ninguna función
+$f\colon \Nat \to A$ es !!{surjective}. Una estrategia general para
+establecerlo es utilizar el \emph{método diagonal} de Cantor. Dada una lista
+de !!{element}s de $A$, digamos $x_1$, $x_2$, \dots, construimos otro
+!!{element} de~$A$ que, por su propia construcción, no puede encontrarse en
+la lista.
+
+Pero todo esto se entiende mejor con un ejemplo. Nuestro primer ejemplo es,
+pues, el conjunto~$\Bin^\omega$ de todas las cadenas infinitas de ceros y
+unos. (El símbolo «$\Bin$» alude a «binario», y podemos pensar simplemente
+en él como el conjunto de dos elementos
+$\{0,1\}$.)\oliflabeldef{sth:card-arithmetic:opps:sec}{\footnote{Con
+mayor precisión, deberíamos estipular que $\Bin^\omega$ es el conjunto de
+todas las secuencias de ceros y unos de longitud $\omega$; es decir, el
+conjunto $\funfromto{\omega}{\{0,1\}}$. Pero el significado de esto solo
+quedará claro en \olref[sth][card-arithmetic][opps]{sec}. Esta
+formulación ligeramente imprecisa no debería causar ninguna confusión por
+ahora.}}{}
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:nonenum-bin-omega}
+$\Bin^\omega$ es !!{nonenumerable}.
+\end{thm}
+
+\begin{proof}
+Considérese una enumeración cualquiera de un subconjunto de $\Bin^\omega$.
+Tenemos, pues, una lista $s_{0}$, $s_{1}$, $s_{2}$, \dots{} donde cada $s_n$
+es una cadena infinita de ceros y unos. Sea $s_n(m)$ el $m$-ésimo dígito de
+la $n$-ésima cadena de esta lista. Podemos pensar ahora en nuestra lista como
+una tabla en la que $s_n(m)$ se sitúa en la fila $n$ y la columna $m$:
+\[
+\begin{array}{c|c|c|c|c|c}
+& 0 & 1 & 2 & 3 & \dots \\\hline
+0 & \mathbf{s_{0}(0)} & s_{0}(1) & s_{0}(2) & s_0(3) & \dots \\\hline
+1 & s_{1}(0)& \mathbf{s_{1}(1)} & s_1(2) & s_1(3) & \dots \\\hline
+2 & s_{2}(0)& s_{2}(1) & \mathbf{s_2(2)} & s_2(3) & \dots \\\hline
+3 & s_{3}(0)& s_{3}(1) & s_3(2) & \mathbf{s_3(3)} & \dots \\\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \mathbf{\ddots}
+\end{array}
+\]
+Construiremos ahora una cadena infinita $d$ de ceros y unos que no se
+encuentra en esta lista. Lo haremos especificando cada una de sus entradas;
+es decir, especificamos $d(n)$ para todo $n \in \Nat$. Intuitivamente, lo
+hacemos leyendo hacia abajo la diagonal de la tabla anterior (de ahí el
+nombre «método diagonal») y cambiando después cada $0$ por un $1$ y cada $1$
+por un~$0$. En términos más abstractos, definimos $d(n)$ como $0$ o $1$
+según que el $n$-ésimo !!{element} de la diagonal, $s_n(n)$, sea $1$ o $0$;
+es decir:
+\[
+d(n) =
+\begin{cases}
+1 & \text{si $s_{n}(n) = 0$}\\
+0 & \text{si $s_{n}(n) = 1$}
+\end{cases}
+\]
+Es evidente que $d \in \Bin^\omega$, pues es una cadena infinita de ceros y
+unos. Pero hemos construido $d$ de modo que $d(n) \neq s_n(n)$ para todo $n
+\in \Nat$. Es decir, $d$ difiere de $s_n$ en su entrada $n$-ésima. Por
+tanto, $d \neq s_n$ para todo $n\in \Nat$. Así pues, $d$ no puede
+encontrarse en la lista $s_0$, $s_1$, $s_2$, \dots
+
+Hemos mostrado que toda enumeración arbitraria de algún subconjunto de
+$\Bin^\omega$ omite algún !!{element} de $\Bin^\omega$. Por tanto, no
+existe ninguna enumeración del conjunto $\Bin^\omega$; es decir,
+$\Bin^\omega$ es !!{nonenumerable}.
+\end{proof}
+
+\begin{explain}
+Este método de demostración se denomina «diagonalización» porque utiliza la
+diagonal de la tabla para definir~$d$. Sin embargo, la diagonalización no
+requiere que haya una tabla. En efecto, podemos mostrar que un conjunto es
+!!{nonenumerable} mediante una idea semejante aun cuando no intervengan
+ninguna tabla ni ninguna diagonal propiamente dicha. El resultado siguiente
+ilustra cómo hacerlo.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:nonenum-pownat}
+$\Pow{\Nat}$ no es !!{enumerable}.
+\end{thm}
+
+\begin{proof}
+Procedemos del mismo modo, mostrando que toda lista de subconjuntos de~$\Nat$
+omite algún subconjunto de $\Nat$. Supongamos, pues, que tenemos una lista
+$N_0, N_1, N_2, \ldots$ de subconjuntos de $\Nat$. Definimos un conjunto $D$
+como sigue: $n \in D$ si y solo si $n \notin N_{n}$:
+\[
+D = \Setabs{n \in \Nat}{n \notin N_n}
+\]
+Es evidente que $D\subseteq \Nat$. Pero $D$ no puede encontrarse en la
+lista. En efecto, por construcción, $n \in D$ si y solo si $n\notin N_n$, de
+modo que $D \neq N_n$ para todo $n \in \Nat$.
+\end{proof}
+
+\begin{explain}
+La demostración anterior no mencionó ninguna diagonal. No obstante, puede
+entenderse como si interviniera una si se representa de este modo: imagínense
+los conjuntos $N_0$, $N_1$, \dots, escritos en una tabla, donde escribimos
+$N_n$ en la fila $n$ colocando $m$ en la columna $m$ si y solo si $m \in
+N_n$. Por ejemplo, supongamos que los primeros cuatro conjuntos de la lista
+son $\{0,1,2,\dots\}$, $\{1, 3, 5, \dots\}$, $\{0,1,4\}$ y
+$\{2,3,4,\dots\}$; entonces nuestra tabla comenzaría así:
+\[
+\begin{array}{r@{}rrrrrrr}
+  N_0 = \{ & \mathbf{0}, & 1, & 2, & 3, & 4, & 5, & \dots\}\\
+  N_1 = \{ &  & \mathbf{1}, &  & 3, &  & 5, & \dots\}\\
+  N_2 = \{ & 0, & 1, &  &  & 4\phantom{,} &  & \}\\
+  N_3 = \{ &  &  & 2, & \mathbf{3}, & 4, & 5, & \dots\}\\
+  &\vdots & & & & & & \ddots\phantom{\}}
+  \end{array}
+\]
+Entonces $D$ es el conjunto que se obtiene recorriendo la diagonal y
+colocando $n \in D$ si y solo si $n$ \emph{no} está en la diagonal. Así, en
+el caso anterior excluiríamos $0$ y $1$, incluiríamos~$2$, excluiríamos~$3$,
+etc.
+\end{explain}
+
+\begin{prob}
+Demuestre mediante un argumento diagonal explícito que el conjunto de todas
+las funciones $f \colon \Nat \to \Nat$ es !!{nonenumerable}. Es decir,
+demuestre que, si $f_1$, $f_2$, \dots, es una lista de funciones y cada
+$f_i\colon \Nat \to \Nat$, entonces existe alguna $g \colon \Nat \to \Nat$
+que no está en la lista.
+\end{prob}
+
+\end{document}

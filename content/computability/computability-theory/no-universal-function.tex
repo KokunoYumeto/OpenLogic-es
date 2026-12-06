@@ -1,0 +1,52 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: no-universal-function
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{nou}
+\olsection{Inexistencia de una función computable universal}
+
+Aunque hay una función computable parcial que es universal para las funciones
+computables parciales, no hay ninguna función computable total que sea
+universal para las funciones computables totales.
+
+\begin{thm}
+\ollabel{thm:no-univ}
+No existe ninguna función computable universal. En otras palabras, toda
+función $\fn{Un}'(k, x)$ tal que, si $f(x)$ es una función computable total,
+existe un número natural~$k$ para el cual $f(x) = \fn{Un}'(k,x)$ para todo
+~$x$, no es computable.
+\end{thm}
+
+\begin{proof}
+La demostración es una diagonalización sencilla: si $\fn{Un}'(k,x)$ fuera
+total y computable, entonces
+\[
+d(x) = \fn{Un}'(x, x) + 1
+\]
+también sería total y computable. Sin embargo, por definición, $d(k)$ no
+es igual a $\fn{Un}'(k,k)$. Por tanto, para cada $k$, los valores de $d(x)$
+y~$\fn{Un}'(k, x)$ difieren para al menos un~$x$, a saber, $x = k$.
+\end{proof}
+
+\begin{explain}
+El \olref[uni]{thm:univ-comp} anterior muestra que podemos eludir este
+argumento de diagonalización, pero solo a costa de permitir que la función
+universal sea parcial. Es decir, $\fn{Un}$ es universal para las funciones
+computables totales, solo que no es total. El argumento de diagonalización
+no funciona en el caso parcial.
+\end{explain}
+
+\begin{prob}
+  Para comprender por qué el argumento de diagonalización de la
+  demostración de \olref{thm:no-univ} no funciona en el caso parcial,
+  considérese la función $f(x) \simeq \fn{Un}(x,x)+1$. ¿Es computable
+  parcial? Si lo es, tiene un índice~$e$, es decir, $f(x) \simeq
+  \fn{Un}(e,x)$. ¿Qué puede decirse de~$f(e)$?
+\end{prob}
+
+
+\end{document}

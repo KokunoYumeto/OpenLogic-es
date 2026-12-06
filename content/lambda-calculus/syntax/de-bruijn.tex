@@ -1,0 +1,84 @@
+% Parte: lambda-calculus
+% Capítulo: syntax
+% Sección: de-bruijn
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{deb}
+
+\olsection{El índice de De Bruijn}
+
+La equivalencia-$\alpha$ es muy natural, pues los términos
+$\alpha$-equivalentes ``significan lo mismo''. De hecho, es posible dar una
+sintaxis para los términos lambda que no distinga entre términos convertibles
+entre sí por $\alpha$. La más conocida reemplaza las variables por su
+\emph{índice de De Bruijn}.
+
+Cuando escribimos $\lambd[x][M]$, indicamos expresamente que $x$ es el
+parámetro de la función, de modo que podemos usar $x$ en $M$ para referirnos a
+ese parámetro. En la notación de índices de De Bruijn, en cambio, los
+parámetros no tienen nombre y la referencia a ellos en el cuerpo de la
+función se denota mediante un número que indica los niveles de abstracción
+que los separan. Por ejemplo, considérese $\lambd[x][\lambd[y][y x]]$: la
+abstracción exterior liga la variable~$x$; la abstracción interior liga la
+variable~$y$; el subtérmino $y x$ se encuentra en el alcance de la abstracción
+interior: no hay ninguna abstracción entre $y$ y su abstracción~$\lambd[y]$,
+pero hay una abstracción entre $x$ y su abstracción~$\lambd[x]$. Por tanto,
+escribimos $0\, 1$ para $y x$, y $\lambd[][\lambd[][01]]$ para el término
+completo.
+
+\begin{defn}
+  Los términos de De Bruijn se definen inductivamente como sigue:
+  \begin{enumerate}
+  \item $n$, donde $n$ es cualquier número natural.
+  \item $PQ$, donde $P$ y $Q$ son ambos términos de De Bruijn.
+  \item $\lambd[][N]$, donde $N$ es un término de De Bruijn.
+  \end{enumerate}
+\end{defn}
+
+Una traducción formalizada de términos lambda ordinarios a términos con
+índices de De Bruijn es la siguiente:
+\begin{defn}
+  \begin{align*}
+    F_\Gamma(x) &= \Gamma(x) \\
+    F_\Gamma(PQ) &= F_\Gamma(P)F_\Gamma(Q) \\
+    F_\Gamma(\lambd[x][N]) &= \lambd[][F_{x,\Gamma}(N)]
+  \end{align*}
+  donde $\Gamma$ es una lista de variables indexada desde cero, y
+  $\Gamma(x)$ denota la posición de la primera aparición de la variable
+  $x$ en $\Gamma$, contada desde el comienzo de la lista.
+  Por ejemplo, si $\Gamma$ es $x,y,z$, entonces $\Gamma(x)$ es $0$ y
+  $\Gamma(z)$ es $2$.
+  
+  $x,\Gamma$ denota la lista que resulta de insertar $x$ al comienzo de
+  $\Gamma$; por ejemplo, si continuamos con la $\Gamma$ del ejemplo anterior,
+  $w,\Gamma$ es $w,x,y,z$.
+\end{defn}
+
+La recuperación de un término lambda estándar a partir de un término de De
+Bruijn se realiza como sigue:
+
+\begin{defn}
+  \begin{align*}
+    G_\Gamma(n) &= \Gamma[n] \\
+    G_\Gamma(PQ) &= G_\Gamma(P) G_\Gamma(Q) \\
+    G_\Gamma(\lambd[][N]) &= \lambd[x][G_{x,\Gamma}(N)]
+  \end{align*}
+  donde $\Gamma$ vuelve a ser una lista de variables indexada desde cero, y
+  $\Gamma[n]$ denota la variable situada en la posición~$n$. Por ejemplo,
+  si $\Gamma$ es $x,y,z$, entonces $\Gamma[1]$ es $y$.
+
+  En la última ecuación, la variable $x$ se elige como cualquier variable que
+  no pertenezca a $\Gamma$.
+\end{defn}
+
+A continuación presentamos algunos resultados sin demostrarlos:
+
+\begin{prop}
+  Si $M \aconvone M'$ y $\Gamma$ es cualquier lista que contiene $\FV{M}$,
+  entonces $F_\Gamma(M) \eqs F_\Gamma(M')$.
+\end{prop}
+
+\end{document}

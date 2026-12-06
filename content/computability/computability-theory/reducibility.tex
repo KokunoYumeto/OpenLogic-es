@@ -1,0 +1,78 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: reducibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{red}
+\olsection{Reducibilidad}
+
+\begin{explain}
+Ahora sabemos que hay al menos un conjunto, $K_0$, que es computablemente
+enumerable, pero no computable. Debería estar claro que hay otros. La
+reducibilidad proporciona un método eficaz para demostrar
+que otros conjuntos tienen estas propiedades sin tener que volver
+constantemente a los primeros principios.
+
+En términos generales, una «reducción» de un conjunto $A$ a un conjunto~$B$
+es un método para transformar respuestas a preguntas sobre si
+!!{element}s pertenecen o no a~$B$ en respuestas a preguntas sobre si
+!!{element}s pertenecen o no a~$A$. Nos centraremos en una noción llamada
+«reducibilidad muchos a uno», pero hay muchas otras nociones de
+reducibilidad, con propiedades diferentes. Las nociones de reducibilidad
+también son fundamentales para el estudio de la complejidad computacional,
+donde además hay que tener en cuenta cuestiones de eficiencia. Por
+ejemplo, se dice que un conjunto es «NP-completo» si pertenece a NP y todo
+problema de NP puede reducirse a él mediante una noción de reducción
+semejante a la que se describe abajo, pero con el requisito adicional de
+que la reducción pueda computarse en tiempo polinómico.
+
+Ya hemos usado implícitamente la noción de reducción. Defínase el
+conjunto~$K$ mediante
+\[
+K = \Setabs{x}{\cfind{x}(x) \fdefined},
+\]
+es decir, $K = \Setabs{x}{x \in W_x}$. Nuestra demostración de que el
+problema de la parada es irresoluble (\olref[hlt]{thm:halting-problem})
+demuestra de la manera más directa que $K$ no es computable. Recuérdese
+que $K_0$ es el conjunto
+\[
+K_0 = \Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined },
+\]
+es decir, $K_0 = \Setabs{\tuple{e,x}}{x \in W_e}$. Es fácil extender
+cualquier demostración de la no computabilidad de~$K$ a la no
+computabilidad de~$K_0$: si $K_0$ fuera computable, podríamos decidir si
+!!a{element}~$x$ pertenece a $K$ preguntando simplemente si el par
+$\tuple{x, x}$ pertenece a $K_0$. La función~$f$ que aplica $x$ a
+$\tuple{x, x}$ es un ejemplo de una \emph{reducción} de $K$ a $K_0$.
+\end{explain}
+
+\begin{defn}
+Sean $A$ y $B$ conjuntos de números naturales. Una función
+computable~$f\colon \Nat \to \Nat$ es una \emph{reducción muchos a uno} de
+$A$ a~$B$ si y solo si, para todo número natural~$x$,
+\[
+x \in A \quad \text{si y solo si} \quad f(x) \in B.
+\]
+Si existe tal reducción $f$, decimos que $A$ es \emph{reducible
+muchos a uno} a~$B$, y escribimos $A \leq_m B$. Si $A$ es reducible
+muchos a uno a $B$ y viceversa, se dice que $A$ y $B$ son
+\emph{equivalentes muchos a uno}, y se escribe $A \equiv_m B$.
+\end{defn}
+
+Si la función $f$ de la definición anterior resulta ser inyectiva, se dice
+que $A$~es \emph{reducible uno a uno} a~$B$. La mayoría de las reducciones
+que se describen abajo satisfacen este requisito más fuerte, pero no
+usaremos este hecho.
+
+\begin{digress}
+Es cierto, aunque no es en absoluto evidente, que la reducibilidad
+uno a uno es realmente un requisito más fuerte que la reducibilidad
+muchos a uno. En otras palabras, existen conjuntos infinitos $A$ y~$B$
+tales que $A$ es reducible muchos a uno a~$B$, pero no reducible uno a uno
+a~$B$.
+\end{digress}
+
+\end{document}

@@ -1,0 +1,105 @@
+% Part: applied-modal-logics
+% Chapter: epistemic-logic
+% Section: bisimulations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{el}{bsd}
+
+\olsection{Bisimulaciones}
+
+Una cuestión que aún podríamos plantearnos sobre el poder expresivo de
+nuestro lenguaje epistémico tiene que ver con la relación entre los modelos y
+las fórmulas que se cumplen en ellos. Nuestros resultados sobre
+correspondencia de marcos nos han mostrado que, cuando ciertas fórmulas
+son válidas en un marco, también garantizan que esos marcos satisfagan
+ciertas propiedades. Pero ¿nos permite nuestro lenguaje modal, por ejemplo,
+distinguir entre un mundo en el que hay una flecha reflexiva y una cadena
+infinita de mundos, cada uno de los cuales conduce al siguiente? Es decir,
+¿existe alguna fórmula $A$ que pueda cumplirse solo en uno de estos dos
+mundos?
+
+La bisimulación es una relación que podemos definir entre modelos relacionales
+para afirmar que tienen, en efecto, la misma estructura. Y, como veremos,
+captará un sentido de equivalencia entre modelos respecto de lo que puede expresarse en
+nuestro lenguaje epistémico.
+
+\begin{defn}[Bisimulación]
+Sean $M_1 = \tuple{W_1, R_1, V_1}$ y $M_2 = \tuple{W_2, R_2, V_2}$ dos
+modelos relacionales. Y sea $\mathcal{R} \subseteq W_1 \times W_2$
+una relación binaria. Decimos que $\mathcal{R}$ es una
+\emph{bisimulación} cuando, para cada $\tuple{w_1, w_2} \in \mathcal{R}$,
+se cumple lo siguiente:
+
+\begin{enumerate}
+  \item $w_1 \in V_1(p)$ si y solo si $w_2 \in V_2(p)$ para todas las
+  !!{propositional variable}s~$p$.
+  \item Para todos los agentes $a \in G$ y los mundos $v_1 \in W_1$, si
+  $R_{1_a} w_1 v_1$, entonces existe algún $v_2 \in W_2$ tal que
+  $R_{2_a} w_2 v_2$, y $\tuple{v_1, v_2} \in
+  \mathcal{R}$.
+  \item Para todos los agentes $a \in G$ y los mundos $v_2 \in W_2$, si
+   $R_{2_a} w_2 v_2$, entonces existe algún $v_1 \in W_1$ tal que
+   $R_{1_a} w_1 v_1$, y $\tuple{v_1, v_2} \in
+   \mathcal{R}$.
+\end{enumerate}
+
+Cuando existe una bisimulación entre $M_1$ y $M_2$ que enlaza los mundos
+$w_1$ y $w_2$, también podemos escribir $\tuple{M_1, w_1} \leftrightarroweq
+\tuple{M_2, w_2}$, y decimos que $\tuple{M_1, w_1}$ y $\tuple{M_2, w_2}$ son
+\emph{bisimilares}.
+\end{defn}
+
+Las distintas cláusulas de la relación de bisimulación garantizan cosas
+distintas. La cláusula 1 garantiza que los mundos bisimilares satisfagan las
+mismas fórmulas sin operadores modales, pues garantiza la coincidencia
+respecto de todas las !!{propositional variable}s. Las otras dos cláusulas, a
+veces denominadas «ida» y «vuelta», respectivamente, garantizan que las
+relaciones de accesibilidad tengan la misma estructura.
+
+\begin{thm}
+Si $\tuple{M_1, w_1} \leftrightarroweq \tuple{M_2, w_2}$, entonces, para
+toda !!{formula}~$!A$, se tiene $\mSat{M_1}{!A}[w_1]$ si y solo si
+$\mSat{M_2}{!A}[w_2]$.
+\end{thm}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) {$w_1$}; 
+      \node[world] (w2) [above left=of w1]{$w_2$}; 
+      \node[world] (w3) [above right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop below] (w1) to node {$a$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.5in]{$v_1$};
+      \node[world](v2)[above of=v1]{$v_2$};
+      \draw[<->] (v1) to node {$a$} (v2);
+      \draw[->,loop below] (v1) to node {$a$} (v1);
+      \draw[->,loop above] (v2) to node {$a$} (v2) ;
+
+      \draw[-,dotted] (w1) to (v1) ;
+      \draw[-,dotted,bend left=45] (w2) to (v2) ;
+      \draw[-,dotted,bend left=30] (w3) to (v2) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{Dos modelos bisimilares.}
+  \ollabel{fig:bisimilar}
+\end{figure}
+
+En la figura consideramos solo el agente $a$ y suponemos que las valuaciones
+coinciden en los mundos enlazados por líneas punteadas. Aunque los dos modelos
+representados en \olref{fig:bisimilar} no son
+exactamente iguales, existe una bisimulación que enlaza los mundos
+$w_1$ y~$v_1$. Esta bisimulación también enlaza tanto $w_2$ como $w_3$
+con~$v_2$, pues la idea es que no hay nada expresable en nuestro lenguaje
+modal que realmente permita distinguirlos. Sin embargo, la situación sería
+distinta si $w_2$ y~$w_3$ satisficieran diferentes
+!!{propositional variable}s. 
+
+\end{document}

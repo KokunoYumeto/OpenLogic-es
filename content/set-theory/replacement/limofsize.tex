@@ -1,0 +1,68 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{replacement}{limofsize}
+\olsection{Limitación de tamaño}
+
+Quizá el intento más común de ofrecer una justificación «intrínseca» del
+reemplazo recurra a la noción siguiente:
+\begin{enumerate}
+	\item[] \limofsize. Cualesquiera objetos forman un conjunto, siempre que
+	no sean demasiados.
+\end{enumerate}
+Si se supone además el axioma de elección, este principio justificará de
+inmediato el reemplazo. Al fin y al cabo,
+ningún conjunto formado mediante reemplazo puede ser mayor que el conjunto
+a partir del cual se formó. Dicho con precisión: supongamos que se forma un
+conjunto $\funimage{\tau}{A} = \Setabs{\tau(x)}{x \in A}$ mediante
+reemplazo; entonces $\cardle{\funimage{\tau}{A}}{A}$; por tanto, si los
+!!{element}s de $A$ no eran demasiado numerosos para formar un conjunto,
+sus imágenes tampoco son demasiado numerosas para formar
+$\funimage{\tau}{A}$.
+
+La dificultad evidente de invocar \limofsize{} para justificar el
+reemplazo es que todavía \emph{no} hemos establecido ningún principio como
+\limofsize. Además, cuando contamos nuestra historia sobre la concepción
+acumulativa e iterativa de conjunto en
+\crefrange{sth:story::chap}{sth:z::chap}, nada \emph{sugería} una idea como
+\limofsize. Esta es precisamente la razón por la que Boolos escribió en
+cierta ocasión: ``Quizá pueda concluirse que hay al menos dos ideas
+`detrás' de la teoría de conjuntos'' \citeyearpar[p.~19]{Boolos1989}. Por
+un lado, las ideas que rodean la concepción acumulativa e iterativa de
+conjunto pretenden justificar~$\Z$. Por otro, \limofsize{} pretende
+justificar el reemplazo.
+
+Pero el problema no consiste solo en que hasta ahora hayamos guardado
+\emph{silencio} sobre \limofsize. El problema es, más bien, que
+\limofsize{} (tal como acaba de formularse) parece encajar bastante mal
+con la noción acumulativa e iterativa de conjunto. Al fin y al cabo, no
+menciona en absoluto la idea de que los conjuntos se forman en
+\emph{etapas}.
+
+Esto no resulta muy sorprendente, dada la historia de estas ``dos ideas''
+(es decir, la concepción acumulativa e iterativa de conjunto y
+\limofsize). En última instancia, estas ``dos ideas'' corresponden a dos
+proyectos bastante distintos para bloquear las paradojas de la teoría de
+conjuntos. La noción acumulativa e iterativa de conjunto bloquea la
+paradoja de Russell diciendo, a grandes rasgos: \emph{nunca deberíamos
+haber esperado que existiera un conjunto de Russell, porque no se habría
+``formado'' en ninguna etapa}. En cambio, \limofsize{} pretende excluir el
+conjunto de Russell diciendo, también a grandes rasgos: \emph{nunca
+deberíamos haber esperado que existiera un conjunto de Russell, porque
+habría sido demasiado grande}.
+
+Planteado así, seamos francos: considerado como respuesta a las paradojas,
+\limofsize{} necesita \emph{mucha} más justificación. Consideremos, por
+ejemplo, esta versión de la paradoja de Russell: \emph{ningún carlino
+olfatea exactamente a los carlinos que no se olfatean a sí mismos} (véase
+\olref[sth][story][rus]{sec}). Si se pregunta ``¿por qué no existe tal
+carlino?'', no es una buena respuesta decir que tendría que olfatear a
+demasiados carlinos. Entonces, ¿por qué sería una buena explicación
+intuitiva de la inexistencia de un conjunto de Russell afirmar que tendría
+que ser ``demasiado grande'' para existir?
+
+En suma, es comprensible sentir cierta perplejidad ante la motivación
+«intuitiva» de \limofsize.
+
+\end{document}

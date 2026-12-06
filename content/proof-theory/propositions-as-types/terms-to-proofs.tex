@@ -1,0 +1,100 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{tp}
+
+\olsection{Recuperación de \usetoken{P}{derivation} a partir de términos de demostración}
+
+Consideremos ahora la dirección contraria: traducir un término de
+demostración~$N$ de vuelta a !!a{proof} en \Log{N2i}. En general, solo es
+posible hacerlo con respecto a un contexto que contenga pares $x : !A$ para
+cada variable~$x$ que aparezca libre en el término de demostración dado. Pero
+comencemos con un ejemplo en el que no hay variables libres, a saber, el
+término
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+Tiene la forma $\lambd[\typeof{x}{!A \land !B}][N_1]$. Como la única
+regla de \Log{tN2i} que produce un término de esta forma
+es~\Intro{\lif}, sabemos que la !!{proof} codificada por~$N$ debe terminar
+con~\Intro{\lif}, es decir, termina en
+  \[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+Todavía no sabemos qué es $!C$, pero sí sabemos que el antecedente es
+$!A \land !B$ y que el contexto de la premisa debe incluir
+$x:!A \land !B$.
+
+El término de demostración asociado a la premisa ya está determinado:
+$\pair{\proj{2}{x}}{\proj{1}{x}}$. La !!{proof} que \emph{este} codifica
+debe terminar con \Intro{\land}. Todavía no sabemos qué es $!C$, pero,
+como es la conclusión de~\Intro{\land}, sabemos que debe ser una
+conjunción, es decir, $!C \ident (!C_1 \land !C_2)$. Continuamos la
+reconstrucción:
+  \[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+El término de demostración $\pi_2(x)$ significa que el secuente superior de
+la izquierda se obtuvo mediante \Elim{\land}[2], es decir, la premisa tiene
+la forma $!D
+\land !C_1$. A la derecha, podemos determinar que la inferencia que conduce
+a $!C_2$ debe ser \Elim{\land}[1] y que la premisa tiene la forma
+$!C_2 \land !E$.
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+Como los términos de demostración de los secuentes superiores son ahora
+variables, sabemos que deben ser axiomas. Esto determina $!C_1$, $!C_2$, $!D$ y
+$!E$: $!D \ident !A$ y $!C_1 \ident !B$; de lo contrario, el secuente de la
+izquierda no es un axioma, y $!C_2 \ident !A$ y $!E \ident !B$; de lo
+contrario, el secuente de la derecha no lo es. Hemos recuperado por completo
+la demostración:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

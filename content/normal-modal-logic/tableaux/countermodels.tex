@@ -1,0 +1,310 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: countermodels
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{tab}{cou}
+      
+\olsection{Contramodelos a partir de \usetoken{p}{tableau}}
+
+\begin{explain}
+  La demostración del teorema de completitud no solo muestra que, si
+  $\Entails !A$, entonces $\Proves !A$; también proporciona un método para
+  construir contramodelos de~$!A$ si $\Entails/ !A$. En el caso de~$\Log{K}$,
+  este método constituye un \emph{procedimiento de decisión}. En efecto,
+  supóngase $\Entails/ !A$. Entonces la demostración de
+  \olref[cpl]{prop:complete-tableau} proporciona un método para construir un
+  !!{tableau} completo. De hecho, el método siempre termina. Las reglas
+  proposicionales para~$\Log{K}$ solo añaden !!{formula}s con prefijo de menor
+  complejidad, es decir, basta aplicar cada regla proposicional una sola vez
+  en una rama para cualquier fórmula con signo $\sFmla{S}{!A}[\sigma]$. Solo
+  se generan prefijos nuevos mediante las aplicaciones de
+  \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    y }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
+  \iftag{notprvBox,notprvDiamond}{; basta aplicar esta regla}{; basta aplicar estas reglas}
+  una sola vez por fórmula con signo y prefijo (y cada aplicación produce
+  un único prefijo nuevo).
+  \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    y }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
+  \iftag{notprvBox,notprvDiamond}{debe}{deben} aplicarse potencialmente varias
+  veces, pero solo una vez por prefijo, y solo se genera un número finito de
+  prefijos nuevos. Por tanto, la construcción produce un tableau cerrado o uno con una
+  rama abierta completa después de un número finito de etapas.
+
+  Una vez construido un tableau con una rama abierta completa, la demostración
+  de \olref[cpl]{thm:tableau-completeness} proporciona un modelo explícito que
+  satisface el conjunto original de !!{formula}s con prefijo. Por tanto, para un conjunto finito de premisas, no
+  solo ocurre que, si $\Gamma \Entails !A$, existe un !!{tableau} cerrado y
+  $\Gamma \Proves !A$; si se busca el !!{tableau} cerrado de la manera correcta
+  y se termina con un !!{tableau} completo que tiene una rama abierta, no solo se sabrá que $\Gamma
+  \Entails/ !A$, sino que, de hecho, podrá construirse un contramodelo.
+\end{explain}
+
+\iftag{prvBox}{
+\begin{ex}
+  Se sabe que $\Proves/ \Box(p \lor q) \lif (\Box p \lor \Box q)$. La
+  construcción de un tableau comienza con:
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, 
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  El !!{tableau}, naturalmente, todavía no está terminado. En el paso
+  siguiente se considera la única línea sin marca de verificación: la
+  !!{formula} con prefijo $\sFmla{\True}{\Box(p \lor q)}[1]$ de la línea~$2$.
+  La construcción sistemática del tableau indica que se aplique la regla
+  $\TRule{\True}{\Box}$ para cada prefijo hijo de $1$ usado en la rama, es decir, tanto
+  para $1.1$ como para $1.2$:
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, 
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                  [\pFmla{\True}{p \lor q}{1.1}, 
+                    just = {\TRule{\True}{\Box}[2]}
+                    [\pFmla{\True}{p \lor q}{1.2}, 
+                      just = {\TRule{\True}{\Box}[2]}
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Ahora las líneas 2, 8 y 9 no tienen marcas de verificación. Pero no se ha
+  añadido ningún prefijo nuevo, por lo que se aplica $\TRule{\True}{\lor}$ a
+  las líneas~8 y~9, en todas las ramas resultantes (siempre que no se cierren):
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                  [\pFmla{\True}{p \lor q}{1.1}, 
+                    just = {\TRule{\True}{\Box}[2]}, checked
+                    [\pFmla{\True}{p \lor q}{1.2}, 
+                      just = {\TRule{\True}{\Box}[2]}, checked
+                      [\pFmla{\True}{p}{1.1},
+                        just = {\TRule{\True}{\lor}[8]}, checked, close
+                      ]
+                      [\pFmla{\True}{q}{1.1},
+                        just = {\TRule{\True}{\lor}[8]}, checked
+                        [\pFmla{\True}{p}{1.2},
+                          just = {\TRule{\True}{\lor}[9]}, checked]
+                        [\pFmla{\True}{q}{1.2},
+                          just = {\TRule{\True}{\lor}[9]}, checked, close]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Queda una rama abierta, y es completa. A partir de ella se define el modelo
+  con mundos $W = \{1, 1.1, 1.2\}$ (los únicos prefijos que aparecen en la
+  rama abierta), la relación de accesibilidad
+  $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$ y la valuación $V(p) =
+  \{1.2\}$ (porque la línea~11 contiene $\sFmla{\True}{p}[1.2]$) y
+  $V(q) = \{1.1\}$ (porque la línea~10 contiene
+  $\sFmla{\True}{q}[1.1]$). El modelo se representa en
+  \olref{fig:counter-Box}, y puede verificarse que es un contramodelo de
+  $\Box(p \lor q) \lif (\Box p \lor \Box q)$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w2) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
+        above left=of w1]{$1.1$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
+        above right=of w1] {$1.2$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Un contramodelo de $\Box(p \lor q) \lif (\Box p \lor \Box
+    q)$.}
+  \ollabel{fig:counter-Box}
+\end{figure}
+\end{ex}          
+}
+{
+\begin{ex}
+  Se sabe que $\Proves/ (\Diamond p \land \Diamond q) \lif \Diamond(p
+  \land q)$. La construcción de un tableau comienza con:
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond(p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  El !!{tableau}, naturalmente, todavía no está terminado. En el paso
+  siguiente se considera la única línea sin marca de verificación: la
+  !!{formula} con prefijo $\sFmla{\False}{\Diamond(p \land q)}[1]$ de la
+  línea~$3$. La construcción sistemática del tableau indica que se aplique la
+  regla $\TRule{\False}{\Diamond}$ para cada prefijo hijo de $1$ usado en la rama, es
+  decir, tanto para $1.1$ como para $1.2$:
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond (p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                  [\pFmla{\False}{p \land q}{1.1}, 
+                    just = {\TRule{\False}{\Diamond}[3]}
+                    [\pFmla{\False}{p \land q}{1.2}, 
+                      just = {\TRule{\False}{\Diamond}[3]}
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Ahora las líneas 3, 8 y 9 no tienen marcas de verificación. Pero no se ha
+  añadido ningún prefijo nuevo, por lo que se aplica $\TRule{\False}{\land}$
+  a las líneas~8 y~9, en todas las ramas resultantes (siempre que no se
+  cierren):
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond(p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                  [\pFmla{\False}{p \land q}{1.1}, 
+                    just = {\TRule{\False}{\Diamond}[3]}, checked
+                    [\pFmla{\False}{p \land q}{1.2}, 
+                      just = {\TRule{\False}{\Diamond}[3]}, checked
+                      [\pFmla{\False}{p}{1.1},
+                        just = {\TRule{\False}{\land}[8]}, checked, close
+                      ]
+                      [\pFmla{\False}{q}{1.1},
+                        just = {\TRule{\False}{\land}[8]}, checked
+                        [\pFmla{\False}{p}{1.2},
+                          just = {\TRule{\False}{\land}[9]}, checked]
+                        [\pFmla{\False}{q}{1.2},
+                          just = {\TRule{\False}{\land}[9]}, checked, close]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Queda una rama abierta, y es completa. A partir de ella se define el modelo
+  con mundos $W = \{1, 1.1, 1.2\}$ (los únicos prefijos que aparecen en la
+  rama abierta), la relación de accesibilidad
+  $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$ y la valuación $V(p) =
+  \{1.1\}$ (porque la línea~6 contiene $\sFmla{\True}{p}[1.1]$) y
+  $V(q) = \{1.2\}$ (porque la línea~7 contiene
+  $\sFmla{\True}{q}[1.2]$). El modelo se representa en
+  \olref{fig:counter-Diamond}, y puede verificarse que es un contramodelo de
+  $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
+        above left=of w1]{$1.1$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
+        above right=of w1] {$1.2$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Un contramodelo de $(\Diamond p \land \Diamond q) \lif
+    \Diamond (p \land q)$.}
+  \ollabel{fig:counter-Diamond}
+\end{figure}
+\end{ex}          
+}
+
+\end{document}

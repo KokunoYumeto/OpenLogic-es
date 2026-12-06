@@ -1,0 +1,110 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[es]{sth}{replacement}{finiteaxiomatizability}
+\olsection{Apéndice: Axiomatizabilidad finita}
+Se cierra este capítulo extrayendo algunos resultados del reemplazo. El primer
+resultado se debe a \citet{Montague1961}; obsérvese que no es una demostración
+\emph{dentro de} $\ZF$, sino una demostración \emph{acerca de} $\ZF$:
+\begin{thm}\ollabel{zfnotfinitely}
+	Si $\ZF$ es consistente, no es finitamente axiomatizable. Más en general: si $\Th{T}$ es finita
+	y $\Th{T} \Proves \ZF$, entonces $\Th{T}$ es inconsistente.
+	
+	(Aquí se restringe tácitamente la atención a oraciones de primer orden cuya
+	única primitiva no lógica es $\in$, y se escribe $\Th{T} \Proves \ZF$ para
+	indicar que $\Th{T} \Proves \phi$ para todo $\phi \in \ZF$.)
+\end{thm}
+\begin{proof}
+	Fíjese una $\Th{T}$ finita tal que $\Th{T} \Proves \ZF$. Entonces $\Th{T}$
+	demuestra la reflexión, es decir,\ \olref[sth][replacement][ref]{reflectionschema}.
+	Como $\Th{T}$ es finita, puede reescribirse como una única conjunción,
+	$\theta$. Reflejando con esta fórmula, $\Th{T} \Proves \exists \beta(\theta
+	\liff \theta^{V_\beta})$. Como trivialmente $\Th{T} \Proves \theta$, se
+	obtiene $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$. 
+	
+	Sea ahora $\psi(X)$ una abreviatura de:
+	\[
+		\theta^X \land X\text{ es transitivo} \land (\forall Y \in X)(Y\text{ es transitivo}\lif \lnot \theta^{Y})
+	\]
+	a grandes rasgos, esto dice que $X$ es un modelo transitivo de $\theta$ y
+	mínimo respecto de $\in$ en este sentido. Recordando ahora que $\Th{T}
+	\Proves \exists \beta\ \theta^{V_\beta}$, por hechos básicos sobre rangos
+	dentro de $\ZF$ y, por tanto, dentro de $\Th{T}$, se tiene:
+	\begin{equation}
+		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
+	\end{equation}
+	Utilizando el primer miembro de la conjunción $\psi(X)$, siempre que $\Th{T}
+	\Proves \sigma$, se tiene $\Th{T} \Proves \forall X(\psi(X) \lif
+	\sigma^X)$. Por tanto, por \eqref{Mpsi}:
+	\begin{align*}
+		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
+	\intertext{Utilizando esto y de nuevo \eqref{Mpsi}:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
+	\intertext{En particular:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ es transitivo})^M \land (\theta^N)^M))
+	\intertext{Por tanto, mediante un razonamiento elemental sobre la transitividad:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ es transitivo} \land \theta^N))
+	\end{align*} 
+	De modo que $\Th{T}$ es inconsistente.\footnote{Este ``razonamiento
+	elemental'' exige demostrar ciertos ``hechos de absolutidad'' para conjuntos
+	transitivos.}
+\end{proof}
+
+He aquí un resultado semejante, señalado por \citet[223]{Potter2004}:
+
+\begin{prop}\ollabel{finiteextensionofZ}
+	Sea $\Th{T}$ una extensión de $\Z$ con un número finito de axiomas nuevos. Si
+	$\Th{T} \Proves \ZF$, entonces $\Th{T}$ es inconsistente. (Aquí se utilizan
+	las mismas restricciones tácitas que en \olref{zfnotfinitely}.)
+\end{prop}
+\begin{proof}
+	Utilícese $\theta$ para la conjunción de todos los axiomas de $\Th{T}$
+	\emph{excepto} las instancias (infinitamente numerosas) de separación.
+	Definiendo $\psi$ a partir de $\theta$ como en \olref{zfnotfinitely}, pero
+	sustituyendo «transitivo» por «transitivo y potente» en sus dos apariciones, puede
+	mostrarse que $\Th{T} \Proves \exists M \psi(M)$. 
+	
+	Como en \olref{zfnotfinitely}, puede establecerse el esquema según el cual,
+	siempre que $\Th{T} \Proves \sigma$, se tiene $\Th{T} \Proves \forall
+	X(\psi(X) \lif \sigma^X)$. La demostración se termina entonces exactamente
+	como en \olref{zfnotfinitely}.
+	
+	Sin embargo, establecer el esquema requiere algo más de trabajo que en
+	\olref{zfnotfinitely}. Al fin y al cabo, las instancias de separación están en
+	$\Th{T}$, pero no son miembros de la conjunción $\theta$. Este obstáculo puede
+	superarse demostrando que $\Th{T} \Proves \forall X(X\text{ es transitivo y potente}
+	\lif \sigma^X)$ para toda instancia de separación $\sigma$. Se deja al lector.
+\end{proof}
+\begin{prob}
+	Muestre que, para toda instancia de separación $\sigma$, se tiene: $\Z
+	\Proves \forall X(X\text{ es transitivo y potente} \lif \sigma^X)$. (Este esquema se
+	utilizó en \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
+\end{prob}
+\begin{prob}
+	Muestre que, para todo $\phi \in \Z$, se tiene $\ZF \Proves \phi^{V_{\omega+\omega}}$.
+\end{prob}
+\begin{prob}
+	Confirme los restantes resultados esquemáticos invocados en las demostraciones
+	de \olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} y
+	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.
+\end{prob}
+
+Como se señaló en \olref[sth][replacement][absinf]{sec}, esto muestra que
+el reemplazo es estrictamente más fuerte que
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}. O, con algo más de
+precisión: si $\Z$ + ``todo buen orden es isomorfo a un único ordinal'' es
+consistente, entonces hay alguna instancia de reemplazo que no demuestra.
+
+
+	%	By assumption, $\psi^{V_\alpha}$ has the form: 
+	%	\[
+	%		(\forall A \in V_\alpha)(\exists S \in V_\alpha)(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A))
+	%	\]
+	%	To establish this holds, fix $A \in V_\alpha$. Using Separation, obtain: 
+	%	\[
+	%		S = \Setabs{x \in A}{\phi^{V_\alpha}(x)}
+	%	\]
+	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A)$.
+
+\end{document}

@@ -1,0 +1,107 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: equinumerous-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{equ}
+
+\olsection{Equipotencia}
+
+Tenemos una noción intuitiva del «tamaño» de los conjuntos que funciona bien
+para los conjuntos finitos. Pero ¿qué ocurre con los conjuntos infinitos? Si
+queremos formular una manera rigurosa de comparar los tamaños de dos
+conjuntos de \emph{cualquier} tamaño, conviene comenzar por definir cuándo
+dos conjuntos tienen el mismo tamaño. Dice Frege:
+\begin{quote}
+  Si un camarero quiere asegurarse de haber puesto exactamente tantos
+  cuchillos como platos sobre la mesa, no necesita contar ni los unos ni los
+  otros si se limita a colocar un cuchillo a la derecha de cada plato, de
+  modo que cada cuchillo de la mesa quede a la derecha de algún plato. Los
+  platos y los cuchillos quedan así correlacionados de manera unívoca, y
+  precisamente mediante esa misma relación espacial.
+  \citep[\S70]{Frege1884}
+\end{quote}
+La idea de este pasaje puede expresarse mediante una definición formal:
+
+\begin{defn}\ollabel{comparisondef}
+  $A$ es \emph{equipotente} con $B$, lo que se escribe $\cardeq{A}{B}$, si y
+  solo si existe !!a{bijection} $f \colon A \to B$.
+\end{defn}
+
+\begin{prop}\ollabel{equinumerosityisequi}
+La equipotencia es una relación de equivalencia.
+\end{prop}
+
+\begin{proof}
+Debemos demostrar que la equipotencia es reflexiva, simétrica y transitiva.
+Sean $A$, $B$ y $C$ conjuntos.
+
+\emph{Reflexividad.} La aplicación identidad $\Id{A} \colon A \to A$, donde
+$\Id{A} (x) = x$ para todo $x \in A$, es !!a{bijection}. Por tanto,
+$\cardeq{A}{A}$.
+
+\emph{Simetría.} Supongamos que $\cardeq{A}{B}$; es decir, existe
+!!a{bijection} $f\colon A \to B$. Puesto que $f$ es !!{bijective}, su
+inversa $f^{-1}$ existe y también es !!{bijective}. En consecuencia,
+$f^{-1}\colon B \to A$ es !!a{bijection}, por lo que $\cardeq{B}{A}$.
+
+\emph{Transitividad.} Supongamos que $\cardeq{A}{B}$ y $\cardeq{B}{C}$; es
+decir, existen !!{bijection}s $f\colon A \to B$ y $g\colon B \to C$.
+Entonces la composición $\comp{f}{g}\colon A \to C$ es !!{bijective}, por
+lo que $\cardeq{A}{C}$.
+\end{proof}
+
+\begin{prop}
+Si $\cardeq{A}{B}$, entonces $A$ es !!{enumerable} si y solo si $B$ lo es.
+\end{prop}
+
+\begin{editorial}
+La demostración siguiente utiliza \olref[enm]{defn:enumerable} si se incluye
+\olref[enm]{sec}, y \olref[enm-alt]{defn:enumerable} en caso contrario.
+\end{editorial}
+
+\begin{proof}
+Supongamos que $\cardeq{A}{B}$, de modo que existe alguna !!{bijection}
+$f \colon A \to B$, y supongamos que $A$ es !!{enumerable}.
+\oliflabeldef{sfr:siz:enm:defn:enumerable}{
+  Entonces, o bien $A = \emptyset$, o bien existe una función !!{surjective}
+  $g\colon \PosInt \to A$. Si $A = \emptyset$, entonces $B = \emptyset$
+  también (de lo contrario existiría !!a{element}~$y \in B$, pero ningún
+  $x \in A$ tal que $f(x) = y$). Si, por otra parte, $g\colon \PosInt \to A$
+  es !!{surjective}, entonces $\comp{g}{f} \colon \PosInt \to B$ es
+  !!{surjective}. Para verlo, sea $y \in B$. Como $f$ es
+  !!{surjective}, existe un $x \in A$ tal que $f(x) = y$. Como $g$ es
+  !!{surjective}, existe un $n \in \PosInt$ tal que $g(n) = x$. Por tanto,
+\[
+(\comp{g}{f})(n) = f(g(n)) = f(x) = y
+\]
+y así $\comp{g}{f}$ es !!{surjective}. Por consiguiente, $\comp{g}{f}$ es
+una enumeración de~$B$, y $B$ es !!{enumerable}.}
+{
+  Entonces, o bien $A = \emptyset$, o bien existe !!a{bijection}~$g$ cuya
+  imagen es $A$ y cuyo dominio es $\Nat$ o un segmento inicial de los números
+  naturales. Si $A = \emptyset$, entonces $B = \emptyset$ también (de lo
+  contrario existiría algún~$y \in B$ sin ningún $x \in A$ tal que $f(x) =
+  y$). Supongamos, pues, que tenemos nuestra !!{bijection}~$g$. Entonces
+  $\comp{g}{f}$ es !!a{bijection} con imagen~$B$ y con el mismo dominio que
+  $g$ (es decir, $\Nat$ o un segmento inicial suyo), de modo que $B$ es
+  !!{enumerable}.}
+
+Si $B$ es !!{enumerable}, obtenemos que $A$ es !!{enumerable} repitiendo el
+argumento con la !!{bijection} $f^{-1}\colon B \to A$ en lugar de~$f$.
+\end{proof}
+
+\begin{prob}
+Demuestre que, si $\cardeq{A}{C}$ y $\cardeq{B}{D}$, y $A \cap B = C \cap
+D = \emptyset$, entonces $\cardeq{A \cup B}{C \cup D}$.
+\end{prob}
+
+\begin{prob}
+Demuestre que, si $A$ es infinito y !!{enumerable}, entonces
+$\cardeq{A}{\Nat}$.
+\end{prob}
+
+\end{document}

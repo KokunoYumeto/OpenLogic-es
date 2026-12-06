@@ -1,0 +1,69 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: material-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cnt}{int}{mat}
+
+\olsection{El condicional material}
+
+En su forma más sencilla en español, un condicional es una oración de la
+forma ``Si \dots, entonces \dots'', donde los \dots{} son a su vez
+oraciones, como ``Si lo hizo el mayordomo, entonces el jardinero es
+inocente''. En los cursos introductorios de lógica aprendemos a simbolizar
+los condicionales mediante la conectiva $\lif$: se simbolizan las partes
+indicadas por \dots, por ejemplo, mediante !!{formula}s $!A$ y~$!B$, y el
+condicional entero se simboliza mediante $!A \lif !B$.
+
+La conectiva $\lif$ es \emph{veritativo-funcional}, es decir, el valor de
+verdad---$\True$ o $\False$---de $!A \lif !B$ está determinado por los
+valores de verdad de $!A$ y~$!B$: $!A \lif !B$ es verdadero si y solo si
+$!A$~es falso o $!B$~es verdadero, y es falso en caso contrario. Con
+respecto a una asignación de valores de verdad~$\pAssign v$, definimos
+$\pSat{v}{!A \lif !B}$ si y solo si $\pSat/{v}{!A}$ o $\pSat{v}{!B}$. El
+conectiva $\lif$ con esta semántica se denomina \emph{condicional material}.
+
+Esta definición da lugar a varios hechos lógicos elementales. En primer
+lugar, el teorema de deducción se cumple para el condicional material:
+\begin{align}
+  \text{Si } \Gamma, !A \Entails !B \text{ entonces } \Gamma \Entails !A \lif !B
+\end{align}
+Es veritativo-funcional: $!A \lif !B$ y $\lnot !A \lor !B$ son equivalentes:
+\begin{align}
+  !A \lif !B & \Entails \lnot !A \lor !B\\
+  \lnot !A \lor !B & \Entails !A \lif !B
+  \intertext{El condicional material es consecuencia lógica de su consecuente y,
+    también, de la negación de su antecedente:}
+  !B & \Entails !A \lif !B\\
+  \lnot !A & \Entails !A \lif !B
+  \intertext{Que un condicional material sea falso equivale a que sea verdadera la
+    conjunción de su antecedente y la negación de su consecuente: si $!A \lif !B$ es falso,
+    $!A \land \lnot !B$ es verdadero, y viceversa:}
+  \lnot(!A \lif !B) & \Entails !A \land \lnot !B\\
+  !A \land \lnot !B & \Entails \lnot(!A \lif !B)
+  \intertext{El condicional material admite modus ponens:}
+  !A, !A \lif !B & \Entails !B
+  \intertext{El condicional material permite la aglomeración:}
+  !A \lif !B,  !A \lif !C & \Entails !A \lif (!B \land !C)
+  \intertext{Siempre podemos fortalecer el antecedente, es decir, el
+    condicional es \emph{monótono}:}
+  !A \lif !B & \Entails (!A \land !C) \lif !B
+  \intertext{El condicional material es transitivo, es decir, la regla de la
+    cadena es válida:}
+  !A \lif !B, !B \lif !C & \Entails !A \lif !C
+  \intertext{El condicional material equivale a su contrapositiva:}
+  !A \lif !B & \Entails \lnot !B \lif \lnot !A\\
+  \lnot !B \lif \lnot !A & \Entails !A \lif !B
+\end{align}
+
+Todas estas inferencias son útiles y no presentan problemas en el
+razonamiento matemático. Sin embargo, la bibliografía filosófica y
+lingüística está repleta de supuestos contraejemplos a las inferencias
+equivalentes en contextos no matemáticos. Estos sugieren que el condicional
+material~$\lif$ no es---o al menos no siempre es---la conectiva apropiada para
+simbolizar enunciados españoles de la forma ``si \dots, entonces \dots''.
+
+\end{document}

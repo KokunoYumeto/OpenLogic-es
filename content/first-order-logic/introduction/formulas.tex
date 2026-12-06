@@ -1,0 +1,91 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{fml}
+
+\section{\usetoken{P}{formula}}
+
+Este es el enfoque que utilizaremos para especificar rigurosamente las
+!!{sentence}s de la lógica de primer orden y tratar las cuestiones que
+plantea el uso de !!{variable}s. Primero definimos un conjunto
+\emph{distinto} de expresiones: las !!{formula}s. Una vez hecho esto, podemos
+considerar el papel que desempeñan las !!{variable}s en ellas y, basándonos
+en otras ideas, a saber, las de !!{variable}s «libres» y «ligadas», definir
+qué es !!a{sentence} (a saber, !!a{formula} sin !!{variable}s libres). No lo
+hacemos únicamente porque vuelva más manejable la definición de
+«!!{sentence}», sino también porque será esencial para la manera en que
+definiremos la noción semántica de satisfacción.
+
+Definamos «!!{formula}» para un lenguaje de primer orden simple, que solo
+contiene un !!{predicate}~$\Obj P$ y un !!{constant}~$\Obj a$, y cuyos
+únicos símbolos lógicos son $\lnot$, $\land$ y~$\lexists$. Nuestras
+definiciones completas serán mucho más generales: permitiremos una cantidad
+infinita de !!{predicate}s y !!{constant}s. De hecho, también consideraremos
+!!{function}s que pueden combinarse con !!{constant}s y !!{variable}s para
+formar «términos». Por ahora, $\Obj a$ y las variables serán nuestros únicos
+términos. Sí necesitamos una cantidad infinita de !!{variable}s.
+Oficialmente utilizaremos como variables los símbolos $\Obj v_0$, $\Obj
+v_1$, \dots.
+
+\begin{defn}
+El conjunto de \emph{!!{formula}s}~$\Frm$ se define del modo siguiente:
+\begin{enumerate}
+\item\ollabel{fmls-atom} $\Atom{\Obj P}{\Obj a}$ y $\Atom{\Obj
+  P}{\Obj v_i}$ son !!{formula}s ($i \in \Nat$).
+
+\tagitem{prvNot}{\ollabel{fmls-not}Si $!A$ es !!a{formula}, entonces $\lnot !A$
+  es !!a{formula}.}{}
+
+\tagitem{prvAnd}{Si $!A$ y $!B$ son !!{formula}s, entonces $(!A \land
+  !B)$ es !!a{formula}.}{}
+
+\tagitem{prvEx}{\ollabel{fmls-ex}Si $!A$ es !!a{formula} y $x$ es
+  !!a{variable}, entonces $\lexists[x][!A]$ es !!a{formula}.}{}
+
+\tagitem{limitClause}{\ollabel{fmls-limit}Ninguna otra expresión es
+  !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+La cláusula \olref{fmls-atom} nos dice que $\Atom{\Obj P}{\Obj a}$ y
+$\Atom{\Obj P}{\Obj v_i}$ son !!{formula}s, para todo $i \in
+\Nat$. Estas son las llamadas !!{formula}s \emph{atómicas}. Nos dan un punto
+de partida. Las demás cláusulas proporcionan maneras de formar nuevas
+!!{formula}s a partir de otras que ya hemos formado. Así, por ejemplo,
+mediante \olref{fmls-not} obtenemos que $\lnot \Atom{\Obj P}{\Obj v_2}$ es
+!!a{formula}, puesto que $\Atom{\Obj P}{\Obj v_2}$ ya es !!a{formula} por
+\olref{fmls-atom}. Luego, mediante \olref{fmls-ex}, obtenemos que
+$\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ es otra
+!!{formula}, y así sucesivamente. La cláusula \olref{fmls-limit} nos dice
+que \emph{solo} las cadenas que podemos formar de este modo cuentan como
+!!{formula}s. En particular, $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ y
+$\lexists[\Obj v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]]$
+\emph{sí} cuentan como !!{formula}s, mientras que $(\lnot \Atom{\Obj
+P}{\Obj a})$ no cuenta como tal, debido a los paréntesis exteriores
+superfluos.
+
+Esta manera de definir las !!{formula}s se denomina \emph{definición
+inductiva} y nos permite demostrar propiedades de las !!{formula}s mediante
+una versión de la demostración por inducción llamada \emph{inducción
+estructural}. Estas ideas se examinan de manera general en
+\olref[mth][ind][idf]{sec} y \olref[mth][ind][sti]{sec}, que conviene
+repasar antes de adentrarse en las demostraciones posteriores. En esencia,
+si se quiere demostrar que algo es verdadero para todas las !!{formula}s,
+primero se muestra que lo es para las !!{formula}s atómicas y luego que,
+\emph{si} lo es para cualquier !!{formula}~$!A$ (y~$!B$), \emph{también}
+lo es para $\lnot !A$, $(!A \land !B)$ y $\lexists[x][!A]$. Por ejemplo,
+esto demuestra que es verdadero para $\lexists[\Obj v_2][\lnot
+\Atom{\Obj P}{\Obj v_2}]$: por la primera parte sabemos que es verdadero
+para la !!{formula} atómica~$\Atom{\Obj P}{\Obj v_2}$. Por la segunda parte
+obtenemos entonces que es verdadero para $\lnot \Atom{\Obj P}{\Obj v_2}$
+y, aplicándola una vez más, que lo es para la propia fórmula $\lexists[\Obj
+v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$. Como todas las !!{formula}s se
+generan inductivamente a partir de !!{formula}s atómicas, el procedimiento
+funciona para cualquiera de ellas.
+
+\end{document}

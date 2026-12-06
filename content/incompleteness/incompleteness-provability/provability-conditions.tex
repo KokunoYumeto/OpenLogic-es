@@ -1,0 +1,77 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: provability-conditions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{prc}
+
+\olsection{Las condiciones de \usetoken{s}{derivability} para $\Th{PA}$}
+
+La aritmética de Peano, o $\Th{PA}$, es la teoría que extiende $\Th{Q}$ con
+axiomas de inducción para todas las !!{formula}s. En otras palabras, se añaden
+a $\Th{Q}$ axiomas de la forma
+\[
+(!A(0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\]
+para cada !!{formula}~$!A$, tomando el cierre universal respecto de las demás variables libres de cada instancia. Obsérvese que esto es en realidad un
+\emph{esquema}, es decir, una cantidad infinita de axiomas (y resulta que
+$\Th{PA}$ {\em no} es finitamente axiomatizable). Pero, puesto que se puede
+determinar de manera efectiva si una cadena de símbolos es o no una instancia
+de un axioma de inducción, el conjunto de axiomas de $\Th{PA}$ es computable.
+$\Th{PA}$ es una teoría mucho más robusta que~$\Th{Q}$. Por ejemplo, usando la
+inducción de la manera habitual, puede demostrarse fácilmente que la suma y la
+multiplicación son conmutativas. De hecho, la mayoría de los argumentos
+finitarios de teoría de números y de combinatoria pueden desarrollarse
+en~$\Th{PA}$.
+
+Como $\Th{PA}$ está axiomatizada de manera computable, el predicado de
+!!{derivability} $\Prf[\Th{PA}](x,y)$ es computable y, por tanto, está
+representado en~$\Th{Q}$ (y, en consecuencia, en~$\Th{PA}$). Como antes,
+usaremos $\OPrf[\Th{PA}](x,y)$ para denotar la fórmula que representa la
+relación. Elegimos la representación aritmética usual de la comprobación de derivaciones, para la que se verifican las condiciones que se enumeran a continuación. Sea $\OProv[\Th{PA}](y)$ la fórmula
+$\lexists[x][\OPrf[\Th{PA}](x,y)]$, que intuitivamente dice: «$y$ es
+!!{derivable} a partir de los axiomas de $\Th{PA}$». La razón por la que
+necesitamos algo más que los axiomas de $\Th{Q}$ es que debemos saber que la
+teoría empleada es lo bastante fuerte como para !!{derive} algunos hechos
+básicos sobre este predicado de !!{derivability}. De hecho, necesitamos los
+siguientes hechos:
+\begin{enumerate}
+\item[P1.] Si $\Th{PA} \Proves !A$, entonces $\Th{PA} \Proves
+  \OProv[\Th{PA}](\gn{!A})$.
+\item[P2.] Para todas las !!{formula}s $!A$ y $!B$,
+  \[
+  \Th{PA} \Proves \OProv[\Th{PA}](\gn{!A \lif !B}) \lif
+  (\OProv[\Th{PA}](\gn{!A}) \lif \OProv[\Th{PA}](\gn{!B})).
+  \]
+\item[P3.] Para cada !!{formula}~$!A$,
+  \[
+  \Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})
+  \lif \OProv[\Th{PA}](\gn{\OProv[\Th{PA}](\gn{!A})}).
+  \]
+\end{enumerate}
+La única manera de verificar que se cumplen estas tres propiedades es
+describir cuidadosamente la !!{formula} $\OProv[\Th{PA}](y)$ y utilizar los
+axiomas de $\Th{PA}$ para describir las !!{derivation}s formales pertinentes.
+Las condiciones P1 y~P2 son fáciles; es realmente la condición~P3 la que
+requiere trabajo. (Piénsese en qué clase de trabajo supone \dots) Desarrollar
+los detalles sería tedioso y poco interesante, así que aquí pediremos que se
+acepte que $\Th{PA}$ tiene las tres propiedades enumeradas anteriormente. Una
+elección razonable de $\OProv[\Th{PA}](y)$ también satisfará
+\begin{enumerate}
+\item[P4.] Si $\Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})$, entonces
+  $\Th{PA} \Proves !A$.
+\end{enumerate}
+Pero no necesitaremos este hecho.
+
+\begin{digress}
+Por cierto, G\"odel fue perezoso del mismo modo que nosotros ahora. Al final
+del artículo de 1931, esboza la demostración del segundo teorema de
+incompletitud y promete ofrecer los detalles en un artículo posterior. Nunca
+llegó a hacerlo: todos los que entendían el argumento creían que podía
+llevarse a cabo, por lo que no necesitaba completar los detalles.
+\end{digress}
+
+\end{document}

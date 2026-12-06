@@ -1,0 +1,201 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+{\olfileid[es]{fol}{com}{com}}
+{\olfileid[es]{pl}{com}{com}}
+
+\olsection{Teorema de compacidad}
+
+Una consecuencia importante del teorema de completitud es el teorema de
+compacidad. Este afirma que, si todo subconjunto \emph{finito} de un conjunto
+de !!{sentence}s es satisfacible, entonces el conjunto entero es
+satisfacible, incluso si él mismo es infinito. Esto dista mucho de ser
+evidente. A primera vista, al menos, nada parece excluir la posibilidad de
+que existan conjuntos infinitos de !!{sentence}s que sean contradictorios,
+pero cuya contradicción solo surja, por así decirlo, de su cantidad infinita.
+El teorema de compacidad dice que esta situación puede descartarse: no hay
+conjuntos infinitos insatisfacibles de !!{sentence}s cuyos subconjuntos
+finitos sean todos satisfacibles. Como el teorema de completitud, tiene una
+versión relacionada con la consecuencia lógica: si una oración es consecuencia lógica de un conjunto infinito de
+!!{sentence}s, ya lo es de un subconjunto finito.
+
+\begin{defn}
+  Un conjunto $\Gamma$ de !!{formula}s es \emph{finitamente satisfacible} si
+  y solo si todo subconjunto finito $\Gamma_0 \subseteq \Gamma$ es
+  satisfacible.
+\end{defn}
+
+\begin{thm}[Teorema de compacidad]
+\ollabel{thm:compactness}
+Para cualquier conjunto de oraciones $\Gamma$ y cualquier oración $!A$ se
+cumple lo siguiente:
+\begin{enumerate}
+  \item $\Gamma \Entails !A$ si y solo si existe un
+    $\Gamma_0 \subseteq \Gamma$ finito tal que $\Gamma_0 \Entails !A$.
+  \item $\Gamma$ es satisfacible si y solo si es finitamente satisfacible.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Demostramos (2). Si $\Gamma$ es satisfacible, entonces existe
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} tal
+que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ para todo $!A \in \Gamma$.
+Naturalmente, esta $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ también satisface
+todo subconjunto finito de~$\Gamma$, por lo que $\Gamma$ es finitamente
+satisfacible.
+
+Supongamos ahora que $\Gamma$ es finitamente satisfacible. Entonces todo
+subconjunto finito~$\Gamma_0 \subseteq \Gamma$ es satisfacible. Por la
+corrección
+(\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+    prfSC/{fol:seq:sou:cor:consistency-soundness},
+    prfND/{fol:ntd:sou:cor:consistency-soundness},
+    prfTab/{fol:tab:sou:cor:consistency-soundness}}}{%
+  \tagrefs{prfAX/{pl:axd:sou:cor:consistency-soundness},
+    prfSC/{pl:seq:sou:cor:consistency-soundness},
+    prfND/{pl:ntd:sou:cor:consistency-soundness},
+    prfTab/{pl:tab:sou:cor:consistency-soundness}}}),
+todo subconjunto finito es consistente. Por tanto, el propio $\Gamma$ debe
+ser consistente por
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{%
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}.
+Por completitud (\olref[cth]{thm:completeness}), como $\Gamma$ es
+consistente, es satisfacible.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Demuestre (1) de \olref[fol][com][com]{thm:compactness}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Demuestre (1) de \olref[pl][com][com]{thm:compactness}.
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{ex}
+En todo modelo~$\Struct{M}$ de una teoría~$\Gamma$, cada término cerrado~$t$ designa,
+naturalmente, !!a{element} de~$\Domain{M}$. ¿Podemos garantizar que también
+sea cierto que cada !!{element} de~$\Domain{M}$ es designado por algún
+término cerrado? En otras palabras, ¿hay teorías~$\Gamma$ cuyos modelos sean todos
+cubiertos? El teorema de compacidad muestra que no es así si $\Gamma$
+tiene modelos infinitos. Para verlo, sea $\Struct{M}$ un modelo infinito
+de~$\Gamma$, y sea $c$ !!a{constant} que no está en el lenguaje de~$\Gamma$.
+Sea $\Delta$ el conjunto de todas las oraciones $\eq/[c][t]$, donde $t$ es
+un término cerrado del lenguaje~$\Lang{L}$ de~$\Gamma$; es decir,
+  \[
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L],\ t \text{ cerrado}}.
+  \]
+Un subconjunto finito de $\Gamma \cup \Delta$ puede escribirse como
+$\Gamma' \cup \Delta'$, con $\Gamma' \subseteq \Gamma$ y
+$\Delta' \subseteq \Delta$. Como $\Delta'$ es finito, solo puede contener
+un número finito de términos. Sea $a \in \Domain{M}$ !!a{element} de
+$\Domain{M}$ no designado por ninguno de ellos, y sea $\Struct{M'}$ la
+!!{structure} que es igual a $\Struct{M}$, pero que tiene además
+$\Assign{c}{M'} = a$. Como $a \neq \Value{t}{M}$ para todo~$t$ que aparece
+en~$\Delta'$, $\Sat{M'}{\Delta'}$. Como $\Sat{M}{\Gamma}$,
+$\Gamma' \subseteq \Gamma$ y $c$ no aparece en~$\Gamma$, también
+$\Sat{M'}{\Gamma'}$. En conjunto,
+$\Sat{M'}{\Gamma' \cup \Delta'}$ para todo subconjunto finito
+$\Gamma' \cup \Delta'$ de $\Gamma \cup \Delta$. Así, todo subconjunto
+finito de $\Gamma \cup \Delta$ es satisfacible. Por compacidad, el propio
+$\Gamma \cup \Delta$ es satisfacible. Por tanto, existen
+modelos~$\Sat{M}{\Gamma \cup \Delta}$. La restricción de cada una de estas $\Struct{M}$ al lenguaje original es un modelo
+de~$\Gamma$ que no está cubierto, pues
+$\Value{c}{M} \neq \Value{t}{M}$ para todos los términos cerrados~$t$ de~$\Lang{L}$.
+\end{ex}
+
+\begin{ex}
+Considérese !!a{language} $\Lang{L}$ que contiene el !!{predicate}~$<$,
+!!{constant}s $\Obj{0}$, $\Obj{1}$, y !!{function}s $+$, $\times$ y $-$.
+Sea $\Gamma$ el conjunto de todas las !!{sentence}s de este !!{language}
+que son verdaderas en la !!{structure}~$\Struct{Q}$ con dominio~$\Rat$ y las
+interpretaciones evidentes. $\Gamma$ es el conjunto de todas las
+!!{sentence}s de~$\Lang{L}$ verdaderas acerca de los números racionales.
+Naturalmente, en~$\Rat$ (e incluso en~$\Real$) no hay números~$r$ mayores
+que~$0$, pero menores que $1/k$ para todo $k \in \PosInt$. Tal número, si
+existiera, sería un \emph{infinitesimal:} no nulo, pero infinitamente
+pequeño. El teorema de compacidad puede utilizarse para mostrar que existen
+modelos de~$\Gamma$ en los que hay infinitesimales. No tenemos !!a{function}
+para la división en nuestro lenguaje (la división por cero no está definida,
+y los !!{function}s deben interpretarse mediante funciones totales). Sin
+embargo, podemos expresar que $r < 1/k$, pues esto se cumple si y solo si
+$r \cdot k < 1$. Sea ahora $c$ un nuevo !!{constant} y sea $\Delta$
+\[
+\{\Obj{0} < c\}
+\cup \Setabs{ c \times \num k < \Obj{1} }{k \in \PosInt}
+\]
+(donde $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
+\Obj{1})\dots))$ con $k$ apariciones de~$\Obj{1}$). Para todo subconjunto
+finito~$\Delta_0$ de~$\Delta$ existe un entero positivo~$K$ tal que todas las !!{sentence}s
+$c \times \num{k} < \Obj{1}$ de~$\Delta_0$ tienen $k < K$. Si ampliamos
+$\Struct{Q}$ a~$\Struct{Q'}$ con $\Assign{c}{Q'} = 1/K$, tenemos
+$\Sat{Q'}{\Gamma_0 \cup \Delta_0}$ para todo
+$\Gamma_0 \subseteq \Gamma$ finito, por lo que $\Gamma \cup \Delta$ es
+finitamente satisfacible (ejercicio: demuéstrelo en detalle). Por compacidad,
+$\Gamma \cup \Delta$ es satisfacible. Todo modelo~$\Struct{S}$ de
+$\Gamma \cup \Delta$ contiene un infinitesimal, a saber,~$\Assign{c}{S}$.
+\end{ex}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+En el modelo estándar de la aritmética~$\Struct{N}$ no hay ningún
+!!{element}~$k \in \Domain{N}$ que satisfaga todas las fórmulas~$\num{n}
+< x$ (donde $\num{n}$ es $\Obj{0}^{\prime\dots\prime}$ con $n$ apariciones
+de $\prime$). Utilice el teorema de compacidad para mostrar que las
+!!{sentence}s del lenguaje de la aritmética que son verdaderas en el
+modelo estándar de la aritmética $\Struct{N}$ también son verdaderas en
+!!a{structure}~$\Struct{N'}$ que contiene !!a{element} que
+\emph{sí} satisface toda fórmula $\num{n} < x$.
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+Sabemos que la lógica de primer orden con !!{identity} puede expresar que el
+!!{domain} debe tener cierto tamaño mínimo: la oración~$!A_{\ge n}$ (que
+dice «hay al menos $n$ objetos distintos») solo es
+verdadera en estructuras donde $\Domain{M}$ tiene al menos~$n$ objetos. Por
+tanto, si tomamos
+  \[
+  \Delta = \Setabs{!A_{\ge n}}{n \ge 1}
+  \]
+todo modelo de $\Delta$ debe ser infinito. Así, podemos garantizar que una
+teoría solo tenga modelos infinitos añadiéndole~$\Delta$: los modelos de
+$\Gamma \cup \Delta$ son todos y solo los modelos infinitos de~$\Gamma$.
+
+Por tanto, la lógica de primer orden puede expresar la infinitud. Sin
+embargo, el teorema de compacidad muestra que no puede expresar la finitud.
+En efecto, supongamos que algún conjunto de oraciones $\Lambda$ fuera
+satisfecho en todas y solo las !!{structure}s finitas. Entonces
+$\Delta \cup \Lambda$ es finitamente satisfacible. ¿Por qué? Supongamos que
+$\Delta' \cup \Lambda' \subseteq \Delta \cup \Lambda$ es finito, con
+$\Delta' \subseteq \Delta$ y $\Lambda' \subseteq \Lambda$. Si $\Delta'$ no es vacío, sea $n$ el mayor
+número tal que $!A_{\ge n} \in \Delta'$; si es vacío, tomemos $n=1$. Como $\Lambda$ se satisface en
+todas las estructuras finitas, tiene un modelo~$\Struct{M}$ con un número
+finito, pero $\ge n$, de !!{element}s. Pero entonces
+$\Sat{M}{\Delta' \cup \Lambda'}$. Por compacidad,
+$\Delta \cup \Lambda$ tiene un modelo infinito, lo que contradice la
+suposición de que $\Lambda$ solo se satisface en !!{structure}s finitas.
+\end{ex}
+}{}
+
+\end{document}

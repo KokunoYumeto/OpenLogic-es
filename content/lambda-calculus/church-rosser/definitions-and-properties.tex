@@ -1,0 +1,83 @@
+% Parte: lambda-calculus
+% Capítulo: church-rosser
+% Sección: definitions-and-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{cr}{dap}
+
+\olsection{Definición y propiedades}
+
+En este capítulo introducimos el concepto de propiedad de Church--Rosser y
+algunas de sus propiedades habituales.
+
+\begin{defn}[Propiedad de Church--Rosser, CR] Se dice que una relación
+  $\xredone$ sobre términos satisface la \emph{propiedad de Church--Rosser} si
+  y solo si, siempre que $M \xredone P$ y $M \xredone Q$, existe algún~$N$
+  tal que $P \xredone N$ y $Q \xredone N$.
+\end{defn}
+
+Podemos considerar el cálculo lambda como un modelo de computación en el que
+los términos en forma normal son ``valores'' y una relación de reducibilidad
+sobre términos constituye las ``reglas de cálculo''. La propiedad de
+Church--Rosser afirma que, cuando hay más de una manera de proceder con un
+cálculo, sigue habiendo un único valor de la expresión.
+
+Como ejemplo del álgebra elemental, hay más de una manera de calcular
+$4 \times (1+2) + 3$. Puede reducirse a $4 \times 3+3$ (si reducimos primero
+$1+2$ a~$3$) o a $4 \times 1+4 \times 2+3$ (si reducimos primero
+$4 \times (1+2)$ usando la distributividad). Sin embargo, ambas expresiones
+pueden reducirse después a $12+3$.
+
+Si tomamos $\xredone$ como la reducción-$\beta$, vemos fácilmente que una
+consecuencia de la propiedad de Church--Rosser es que, si un término tiene
+una forma normal, esta es única. Supóngase, en efecto, que $M$ puede reducirse
+a $P$ y a $Q$, y que ambos son formas normales. Por la propiedad de
+Church--Rosser, existe algún $N$ al que se reducen tanto $P$ como $Q$. Como,
+por hipótesis, $P$ y $Q$ son formas normales, la reducción de $P$ y $Q$ a $N$
+solo puede ser la reducción trivial; es decir, $P$, $Q$ y $N$ son idénticos.
+Esto justifica que hablemos de \emph{la} forma normal de un término.
+
+Al considerar el cálculo lambda como un modelo de computación, la forma
+normal de un término puede concebirse como el ``resultado final'' del cálculo
+que parte de ese término. El corolario anterior significa que hay, como
+máximo, un resultado final de un cálculo, del mismo modo que solo hay un
+resultado de calcular $4 \times (1+2)+3$, a saber,~$15$.
+
+\begin{thm} \ollabel{thm:str}
+  Si una relación $\xredone$ satisface la propiedad de Church--Rosser, y
+  $\xred$ es la menor relación transitiva que contiene $\xredone$, entonces
+  $\xred$ también satisface la propiedad de Church--Rosser.
+\end{thm}
+
+\begin{proof}
+  Supóngase que
+  \begin{align*}
+    M & \xredone P_1 \xredone \dots \xredone P_m \text{ y}\\
+    M & \xredone Q_1 \xredone \dots \xredone Q_n.
+  \end{align*}
+  Demostraremos el teorema construyendo una cuadrícula $N$ de términos de
+  altura $m + 1$ y anchura $n + 1$. Usamos $N_{i,j}$ para denotar el término
+  de la fila $i$ y la columna $j$.
+  
+  Construimos $N$ de manera que $N_{i,j} \xredone N_{i+1,j}$ y
+  $N_{i,j} \xredone N_{i,j+1}$. Se define como sigue:
+  \begin{align*}
+    N_{0,0} &= M \\
+    N_{i,0} &= P_i && \text{si } 1 \le i \le m \\
+    N_{0,j} &= Q_j && \text{si } 1 \le j \le n \\
+  \intertext{y, en los demás casos:}
+    N_{i,j} &= R
+  \end{align*}
+  donde $R$ es un término tal que $N_{i-1,j} \xredone R$ y $N_{i,j-1}
+  \xredone R$. Por la propiedad de Church--Rosser de $\xredone$, tal término
+  siempre existe.
+
+  Ahora tenemos $N_{m,0} \xredone \dots \xredone N_{m,n}$ y $N_{0,n}
+  \xredone \dots \xredone N_{m,n}$. Obsérvese que $N_{m,0}$ es $P$ y
+  $N_{0,n}$ es $Q$. El teorema se sigue de la definición de $\xred$.
+\end{proof}
+
+\end{document}

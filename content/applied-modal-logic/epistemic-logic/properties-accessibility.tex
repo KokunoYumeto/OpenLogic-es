@@ -1,0 +1,77 @@
+% Part: applied-modal-logics
+% Chapter: epistemic-logic
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{el}{acc}
+
+\olsection{Relaciones de accesibilidad y principios epistémicos}
+
+Dado lo que ya sabemos sobre la correspondencia de marcos en las lógicas
+modales normales, puede interesarnos ver qué forma adoptan las !!{formula}s
+características bajo interpretaciones epistémicas. Ya hemos dicho que las
+lógicas epistémicas suelen interpretarse en S5. Examinemos, pues, cómo se
+representan diversos principios epistémicos y consideremos cómo corresponden a
+diversas condiciones sobre los marcos.
+
+Recordemos de la lógica modal normal que distintas !!{formula}s modales
+caracterizaban distintas propiedades de las relaciones de accesibilidad. Esta
+tabla selecciona algunas que corresponden a determinados principios
+epistémicos.
+
+\begin{table}[t]
+    \begin{tabular}{| p{.48\textwidth} || p{.48\textwidth} |}
+      \hline
+      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots es verdadera en~$\mModel{M}$:}} \\
+      \hline \hline
+        
+      & $\Knows (p \lif q) \lif (\Knows p \lif \Knows q)$ 
+      \hfill \newline{(Clausura)} \\
+      \hline
+      \emph{reflexiva}: $\forall w Rww$  
+      & $\Knows p \lif p$ \hfill \newline{(Veridicidad)} \\
+      \hline
+      \emph{transitiva}: \newline
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & 
+      $\Knows p \lif \Knows \Knows p$ \hfill 
+           \newline{(Introspección positiva)} \\
+      \hline 
+      \emph{euclidiana}: \newline
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &  
+      $\lnot \Knows p \lif \Knows \neg \Knows p$ \hfill 
+        \newline{(Introspección negativa)} \\
+      \hline
+    \end{tabular}
+    \caption{Cuatro principios epistémicos.}
+    \ollabel{tab:four}
+  \end{table} 
+
+La veridicidad, que corresponde al axioma $T$, suele considerarse el menos
+controvertido de estos principios, pues representa la afirmación de que, si se
+conoce !!a{formula}, entonces debe ser verdadera. La clausura, así como las
+introspecciones positiva y negativa, son mucho más discutidas.
+
+La clausura, que corresponde al axioma $K$, representa la idea de que el
+conocimiento de un agente está cerrado bajo la implicación. Esto puede
+parecernos plausible en algunos casos. Por ejemplo, puedo saber que, si estoy
+en Victoria, entonces estoy en la isla de Vancouver. Salvo escenarios
+escépticos extraños, sé que estoy en Victoria, y esto también debería indicar
+que sé que estoy en la isla de Vancouver. Así, en este caso, la clausura lógica
+de mi conocimiento puede parecer relativamente intuitiva. Por otra parte, no
+siempre examinamos todas las consecuencias de nuestro conocimiento, por lo que
+esto puede producir resultados menos intuitivos en otros casos.
+
+La introspección positiva, a veces conocida como principio KK, se formula en
+ocasiones como la afirmación de que, si sé algo, entonces sé que lo sé. Es la
+contrapartida epistémica del axioma 4. De manera correspondiente, la
+introspección negativa se formula como la afirmación de que, si \emph{no} sé
+algo, entonces sé que no lo sé, lo cual constituye la contrapartida del axioma
+5. Ambos principios parecen admitir contraejemplos bastante ordinarios. Para la
+introspección positiva, puedo saber algo sin saber que lo sé. Para la
+introspección negativa, puedo no saber algo y tampoco saber que no lo sé.
+
+
+\end{document}

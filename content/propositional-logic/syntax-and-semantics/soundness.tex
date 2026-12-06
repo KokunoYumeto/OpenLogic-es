@@ -1,0 +1,35 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pl}{prp}{snd}
+
+\olsection{Corrección de la lógica proposicional}
+
+\begin{thm}[Corrección] 
+\ollabel{thm:soundness} 
+Si $\Gamma\Proves!A$, entonces
+$\Gamma \Entails !A$. 
+\end{thm}
+
+\begin{proof} 
+Por inducción sobre la longitud de las derivaciones. Si $!A$ es un axioma, entonces $\Entails
+!A$ y, por tanto, con mayor razón, $\Gamma \Entails!A$. De manera análoga, si
+$!A \in \Gamma$, entonces $\Gamma \Entails!A$. Para el paso inductivo,
+supóngase que $!A$ se obtiene mediante \emph{modus ponens} a partir de $!C$ y
+$!C\lif!A$; supóngase además, como hipótesis de inducción, que el teorema se
+cumple para $!C\lif !A$ y $!C$. El segundo inciso de
+\olref[pl][syn][sem]{prop:semanticalfacts} proporciona el resultado deseado. 
+\end{proof}
+
+\begin{cor} 
+Si $\Gamma$ es satisfacible, entonces $\Gamma$ es consistente. Por tanto,
+la lógica proposicional es consistente. 
+\end{cor}
+
+\end{document}
+

@@ -1,0 +1,103 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: non-pr-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{npr}
+\olsection{Funciones que no son recursivas primitivas}
+
+Las funciones recursivas primitivas no agotan las funciones intuitivamente
+computables. Debe resultar intuitivamente claro que podemos elaborar una
+lista de todas las funciones recursivas primitivas unarias $f_0$, $f_1$,
+$f_2$,~\dots de tal manera que podamos computar efectivamente el valor de
+$f_x$ para el argumento $y$; en otras palabras, la función $g(x,y)$
+definida por
+\[
+g(x,y) = f_x(y)
+\]
+es computable. Pero entonces también lo es la función
+\begin{eqnarray*}
+h(x) & = & g(x,x) + 1 \\
+& = & f_x(x) +1.
+\end{eqnarray*}
+Para cada función recursiva primitiva $f_i$, los valores de $h$ y $f_i$
+difieren en $i$. Por tanto, $h$ es computable, pero no recursiva
+primitiva; y lo mismo puede decirse de $g$. Esta es una versión «efectiva»
+del argumento de diagonalización de Cantor.
+
+Es posible dar ejemplos más explícitos de funciones computables que no son
+recursivas primitivas. Por ejemplo, sea la notación $g^n(x)$ la abreviatura
+de $g(g(\dots g(x)))$, con un total de $n$ apariciones de $g$; y defínase
+una secuencia $g_0,g_1,\dots$ de funciones mediante
+\begin{eqnarray*}
+g_0(x) & = & x+1 \\
+g_{n + 1}(x) & = & g_n^x(x)
+\end{eqnarray*}
+Puede comprobarse que cada función $g_n$ es recursiva primitiva. Cada
+función sucesiva crece mucho más deprisa que la anterior; $g_1(x)$ es igual
+a $2x$, $g_2(x)$ es igual a $2^x \cdot x$, y $g_3(x)$ crece
+aproximadamente como una torre exponencial de $x$ números $2$. La función de
+Ackermann--P\'eter es esencialmente la función $G(x) = g_x(x)$, y puede
+demostrarse que crece más deprisa que cualquier función recursiva
+primitiva.
+
+Volvamos a la cuestión de enumerar las funciones recursivas primitivas.
+Recuérdese que hemos asignado notaciones simbólicas a cada función
+recursiva primitiva; por tanto, basta con enumerar las notaciones. Podemos
+asignar recursivamente un número natural $\#(F)$ a cada notación $F$ como
+sigue:
+\begin{eqnarray*}
+\#(0) & = & \langle 0 \rangle \\
+\#(S) & = & \langle 1 \rangle \\
+\#(\Proj{n}{i}) & = & \langle 2, n, i \rangle \\
+\#(\fn{Comp}_{k,l}[H,G_0,\dots,G_{k-1}]) & = & \langle
+3,k,l,\#(H),\#(G_0),\dots,\#(G_{k-1}) \rangle \\
+\#(\fn{Rec}_l[G,H]) & = & \langle 4, l, \#(G), \#(H) \rangle
+\end{eqnarray*}
+Aquí usamos el hecho de que toda secuencia de números puede considerarse
+un número natural mediante los códigos de la sección anterior. La
+consecuencia es que se asigna un número natural a cada código. Por
+supuesto, algunas secuencias (y, por tanto, algunos números) no corresponden
+a notaciones; pero podemos hacer que $f_i$ sea la función recursiva
+primitiva unaria cuya notación está codificada por $i$, si $i$ codifica una
+notación de este tipo, y la función constante $0$ en caso contrario. El
+resultado final es que disponemos de un modo explícito de enumerar las
+funciones recursivas primitivas unarias.
+
+(De hecho, algunas funciones, como la función constante cero, aparecerán
+más de una vez en la lista. Esto no es solo un efecto accidental de
+nuestra codificación, sino también una consecuencia de que la función
+constante cero tiene más de una notación. Veremos más adelante que no puede decidirse de manera computable
+qué notaciones representan la misma función; por ejemplo, no hay
+ninguna función computable que decida si una notación dada representa o no
+la función constante cero.)
+
+Ahora podemos tomar la función $g(x,y)$ como $f_x(y)$, donde $f_x$ se
+refiere a la enumeración que acabamos de describir. ¿Cómo sabemos que
+$g(x,y)$ es computable? Intuitivamente, está claro: para computar $g(x,y)$,
+primero «desempaquetamos» $x$ y comprobamos si es una notación para una
+función unaria. Si lo es, computamos el valor de esa función para el
+argumento~$y$.
+
+\begin{tagblock}{TMs}
+\begin{digress}
+Puede que ya resulte convincente que (¡con algo de trabajo!) es posible
+escribir un programa (por ejemplo, en Java o C++) que haga esto; entonces
+podemos apelar a la tesis de Church--Turing, según la cual todo aquello que
+intuitivamente sea computable puede ser computado por una máquina de
+Turing.
+
+Por supuesto, una manera más directa de demostrar que $g(x,y)$ es
+computable sería describir explícitamente una máquina de Turing que la
+compute. Esto evitaría, en particular, la tesis de Church--Turing y las
+apelaciones a la intuición. Pronto habremos desarrollado herramientas
+suficientes para demostrar que $g(x,y)$ es computable apelando a un modelo
+de computación que puede \emph{simularse} en una máquina de Turing: a
+saber, las funciones recursivas.
+\end{digress}
+\end{tagblock}
+
+\end{document}

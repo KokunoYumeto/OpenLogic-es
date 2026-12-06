@@ -1,0 +1,128 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: first-incompleteness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{1in}
+
+\olsection{El primer teorema de incompletitud}
+
+Ahora podemos describir la demostración original de G\"odel del primer
+teorema de incompletitud. Sea $\Th{T}$ cualquier teoría axiomatizada de manera
+computable en un lenguaje que extienda el lenguaje de la aritmética, tal que
+$\Th{T}$ incluya los axiomas de $\Th{Q}$. Esto significa, en particular, que
+$\Th{T}$ representa funciones y relaciones computables.
+
+Hemos argumentado que, dada una codificación razonable de fórmulas y
+demostraciones mediante números, la relación $\Prf[\Th{T}](x,y)$ es
+computable, donde $\Prf[\Th{T}](x,y)$ se cumple si y solo si $x$ es el número
+de G\"odel de !!a{derivation} de la !!{formula} con número de G\"odel~$y$
+en~$\Th{T}$. De hecho, para la teoría concreta que G\"odel tenía en mente,
+G\"odel pudo demostrar que esta relación es recursiva primitiva usando la lista
+de 45 funciones y relaciones de su artículo. La relación número 45, $x B y$,
+es simplemente $\Prf[\Th{T}](x,y)$ para su elección concreta de~$\Th{T}$.
+Recuérdese que, donde G\"odel usa la palabra «recursiva» en su artículo, hoy
+usaríamos la expresión «recursiva primitiva».
+
+Como $\Prf[\Th{T}](x,y)$ es computable, es representable en $\Th{T}$.
+Usaremos $\OPrf[\Th{T}](x,y)$ para referirnos a la fórmula que la representa.
+Sea $\OProv[\Th{T}](y)$ la fórmula
+$\lexists[x][\OPrf[\Th{T}](x,y)]$. Esta describe la relación número 46,
+$\fn{Bew}(y)$, de la lista de G\"odel. Como señala G\"odel, esta es la única
+relación de la cual «no puede afirmarse que sea recursiva». Probablemente
+quería decir lo siguiente: a partir de la definición no es claro que sea
+computable; y, si la teoría considerada es consistente, los resultados de indecidibilidad muestran que no lo es.
+
+Sea $\Th{T}$ una teoría !!{axiomatizable} que contenga a~$\Th{Q}$. Entonces
+$\Prf[\Th{T}](x, y)$ es decidible y, por tanto, representable en~$\Th{Q}$
+mediante !!a{formula}~$\OPrf[\Th{T}](x, y)$. Sea $\OProv[\Th{T}](y)$ la
+fórmula descrita anteriormente. Por el lema del punto fijo, existe una oración
+$!G_\Th{T}$ tal que $\Th{Q}$ (y, por tanto, $\Th{T}$) deriva
+\begin{equation}
+\ollabel{eqn:qpf}
+!G_\Th{T} \liff \lnot \OProv[\Th{T}](\gn{!G_\Th{T}}).
+\end{equation}
+Obsérvese que $!G_\Th{T}$ dice, en esencia, «$!G_\Th{T}$ no es
+!!{derivable} en~$\Th{T}$».
+
+\begin{lem}\ollabel{lem:cons-G-unprov}
+Si $\Th{T}$ es una teoría consistente, !!{axiomatizable}, que
+extiende a~$\Th{Q}$, entonces $\Th{T} \Proves/ !G_\Th{T}$.
+\end{lem}
+
+\begin{proof}
+Supongamos que $\Th{T}$ deriva $!G_\Th{T}$. Entonces
+\emph{existe} !!a{derivation} y, por tanto, para algún número $m$, se cumple
+la relación $\Prf[\Th{T}](m, \Gn{!G_\Th{T}})$. Pero entonces $\Th{Q}$
+deriva la oración $\OPrf[\Th{T}](\num m, \gn{!G_\Th{T}})$. Así,
+$\Th{Q}$ deriva $\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$,
+que es, por definición, $\OProv[\Th{T}](\gn{!G_\Th{T}})$. Por
+\olref{eqn:qpf}, $\Th{Q}$ deriva $\lnot !G_\Th{T}$, y, como $\Th{T}$
+extiende a $\Th{Q}$, también lo hace~$\Th{T}$. Hemos demostrado que, si
+$\Th{T}$ deriva $!G_\Th{T}$, entonces también deriva
+$\lnot !G_\Th{T}$ y, por consiguiente, sería inconsistente.
+\end{proof}
+
+\begin{defn}
+\ollabel{thm:oconsis-q}
+Una teoría $\Th{T}$ es \emph{$\omega$-consistente} si se cumple lo siguiente:
+si $\lexists[x][!A(x)]$ es una oración cualquiera y $\Th{T}$ deriva
+$\lnot !A(\num 0)$, $\lnot !A(\num 1)$, $\lnot !A(\num 2)$, \dots,
+entonces $\Th{T}$ no demuestra $\lexists[x][!A(x)]$.
+\end{defn}
+
+Obsérvese que toda teoría $\omega$-consistente es también consistente. Esto
+se sigue simplemente del hecho de que, si $\Th{T}$ es inconsistente, entonces
+$\Th{T} \Proves !A$ para toda~$!A$. En particular, si $\Th{T}$ es
+inconsistente, deriva $\lnot !A(\num n)$ para todo~$n$ y
+también deriva~$\lexists[x][!A(x)]$. Por tanto, si $\Th{T}$ es
+inconsistente, es $\omega$-inconsistente. Por contraposición, si $\Th{T}$ es
+$\omega$-consistente, debe ser consistente.
+
+\begin{lem}\ollabel{lem:omega-cons-G-unref}
+Si $\Th{T}$ es una teoría $\omega$-consistente, !!{axiomatizable}, que
+extiende a~$\Th{Q}$, entonces $\Th{T} \Proves/ \lnot !G_\Th{T}$.
+\end{lem}
+
+\begin{proof}
+Demostramos que, si $\Th{T}$ deriva $\lnot !G_\Th{T}$,
+\linebreak[3] entonces es $\omega$-inconsistente. Supongamos que $\Th{T}$
+deriva $\lnot !G_\Th{T}$. Si $\Th{T}$ es inconsistente, es $\omega$-inconsistente,
+y hemos terminado. En caso contrario, $\Th{T}$ es consistente, de modo que no
+deriva $!G_\Th{T}$ por \olref{lem:cons-G-unprov}. Como no existe
+!!{derivation} de $!G_\Th{T}$ en $\Th{T}$, $\Th{Q}$ deriva
+\[
+\lnot \OPrf[\Th{T}](\num 0, \gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 1,
+\gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 2, \gn{!G_\Th{T}}), \dots
+\]
+y también lo hace~$\Th{T}$. Por otra parte, por \olref{eqn:qpf},
+$\lnot !G_\Th{T}$ equivale a
+$\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$. Por tanto, $\Th{T}$ es
+$\omega$-inconsistente.
+\end{proof}
+
+\begin{prob}
+  Toda teoría $\omega$-consistente es consistente. Demuestre que el recíproco
+  no se cumple, es decir, que existen teorías consistentes pero
+  $\omega$-inconsistentes. Hágalo demostrando que la teoría generada por $\Th{Q} \cup
+  \{\lnot !G_\Th{Q}\}$ es consistente pero $\omega$-inconsistente.
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:first-incompleteness} Sea $\Th{T}$ cualquier teoría
+$\omega$-consistente, !!{axiomatizable}, que extienda a~$\Th{Q}$. Entonces
+$\Th{T}$ no es completa.
+\end{thm}
+
+\begin{proof}
+  Si $\Th{T}$ es $\omega$-consistente, es consistente, por lo que $\Th{T}
+  \Proves/ !G_\Th{T}$ por \olref{lem:cons-G-unprov}. Por
+  \olref{lem:omega-cons-G-unref}, $\Th{T} \Proves/ \lnot !G_\Th{T}$.
+  Esto significa que $\Th{T}$ es incompleta, pues no deriva ni
+  $!G_\Th{T}$ ni $\lnot !G_\Th{T}$.
+\end{proof}
+
+\end{document}

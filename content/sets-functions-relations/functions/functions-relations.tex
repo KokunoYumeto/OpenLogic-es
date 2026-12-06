@@ -1,0 +1,106 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: functions-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[es]{sfr}{fun}{rel}
+
+\olsection{Las funciones como relaciones}
+
+\begin{explain}
+Una función que envía !!{element}s de~$A$ a !!{element}s de~$B$ define,
+evidentemente, una relación entre $A$ y~$B$: la relación que se da entre
+$x$ e $y$ si y solo si $f(x) = y$. De hecho, podríamos incluso---por
+ejemplo, si nos interesa reducir los componentes básicos de las
+matemáticas---\emph{identificar} la función~$f$ con esta relación, es decir,
+con un conjunto de pares. Esto plantea entonces la pregunta: ¿qué relaciones
+definen funciones de este modo?
+\end{explain}
+
+\begin{defn}[Grafo de una función] Sea $f\colon A \to B$ una función.
+El \emph{grafo} de~$f$ es la relación $R_f \subseteq A \times B$ definida
+por
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{explain}
+El grafo de una función queda determinado de manera única por la
+extensionalidad. Además, la extensionalidad (para conjuntos) justifica de
+inmediato el principio implícito de extensionalidad para funciones: si $f$
+y~$g$ tienen el mismo dominio y el mismo codominio, son idénticas cuando
+coinciden en todos sus valores.
+
+Análogamente, si una relación es «funcional», entonces es el grafo de una
+función.
+\end{explain}
+
+\begin{prop}\ollabel{prop:graph-function}
+Sea $R \subseteq A \times B$ tal que:
+\begin{enumerate}
+\item si $Rxy$ y $Rxz$, entonces $y = z$; y
+\item para todo $x \in A$ existe algún $y \in B$ tal que $\tuple{x,
+y} \in R$.
+\end{enumerate}
+Entonces $R$ es el grafo de la función $f\colon A \to B$ definida por
+$f(x) = y$ si y solo si $Rxy$.
+\end{prop}
+
+\begin{proof}
+Supongamos que existe un $y$ tal que $Rxy$. Si hubiera otro $z \neq y$ tal
+que $Rxz$, se incumpliría la condición impuesta a~$R$. Por tanto, si existe
+un $y$ tal que $Rxy$, ese $y$ es único, de modo que $f$ está bien definida.
+Es evidente que $R_f = R$.
+\end{proof}
+
+\begin{explain}
+Toda función $f\colon A \to B$ tiene un grafo, es decir, una relación entre
+$A$ y~$B$ definida por $f(x) = y$. Recíprocamente, toda relación~$R
+\subseteq A \times B$ con las propiedades dadas en
+\olref{prop:graph-function} es el grafo de una función~$f \colon A \to B$.
+Debido a esta estrecha conexión entre las funciones y sus grafos, podemos
+concebir una función simplemente como su grafo. En otras palabras, las
+funciones pueden identificarse con ciertas relaciones, es decir, con ciertos
+conjuntos de tuplas. \oliflabeldef{sfr:rel:ref:sec}{Obsérvese, sin embargo,
+que el sentido de esta «identificación» es el de
+\olref[sfr][rel][ref]{sec}: no se trata de una afirmación sobre la metafísica
+de las funciones, sino de la observación de que resulta conveniente
+\emph{tratar} las funciones como ciertos conjuntos. Una razón por la que
+esto resulta tan conveniente es que a}{A}hora podemos considerar operaciones
+sobre funciones semejantes a las que realizamos sobre relaciones (véase
+\olref[sfr][rel][ops]{sec}). En particular:
+\end{explain}
+
+\begin{defn}\ollabel{defn:funimage}
+Sea $f \colon A \to B$ una función y sea $C\subseteq A$.
+
+La \emph{restricción} de~$f$ a~$C$ es la función
+$\funrestrictionto{f}{C}\colon C \to B$ definida por
+$(\funrestrictionto{f}{C})(x) = f(x)$ para todo $x \in C$. En otras
+palabras, $\funrestrictionto{f}{C} = \Setabs{\tuple{x, y} \in R_f}{x \in
+C}$.
+
+La \emph{aplicación} de~$f$ a~$C$ es $\funimage{f}{C} =
+\Setabs{f(x)}{x \in C}$. También llamamos a este conjunto la \emph{imagen}
+de~$C$ por~$f$.
+\end{defn}
+
+\begin{explain}
+De estas definiciones se sigue que $\ran{f} =
+\funimage{f}{\dom{f}}$ para toda función~$f$.
+\oliflabeldef{sfr:rel:ops:sec}{La aplicación de~$f$ a~$C$ es exactamente la que cabría
+esperar dadas las definiciones de \olref[sfr][rel][ops]{sec} y nuestra
+identificación de las funciones con relaciones. Sin embargo, la restricción
+de~$f$ a~$C$ restringe solo la primera coordenada, por lo que, en general,
+no es $R_f \cap C^2$. Otras dos
+operaciones---las inversas y los productos relativos---requieren algo más de
+detalle. Lo proporcionaremos en \olref[inv]{sec} y
+\olref[cmp]{sec}.}{}
+\end{explain}
+
+\end{document}

@@ -1,0 +1,143 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: rosser-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{inp}{ros}
+
+\olsection{El teorema de Rosser}
+
+¿Podemos modificar la demostración de G\"odel para obtener un resultado más
+fuerte, reemplazando «$\omega$-consistente» simplemente por «consistente»?
+La respuesta es «sí», mediante un truco descubierto por Rosser. El truco de
+Rosser consiste en usar un predicado de !!{derivability} «modificado»
+$\ORProv_T(y)$ en lugar de $\OProv[\Th{T}](y)$.
+
+\begin{thm}
+\ollabel{thm:rosser}
+Sea $\Th{T}$ cualquier teoría consistente, !!{axiomatizable}, que
+extienda a $\Th{Q}$. Entonces $\Th{T}$ no es completa.
+\end{thm}
+
+\begin{proof}
+Recuérdese que $\OProv[\Th{T}](y)$ se define como
+$\lexists[x][\OPrf[\Th{T}](x, y)]$, donde $\OPrf[\Th{T}](x, y)$ representa
+la relación decidible que se cumple si y solo si $x$ es el número de G\"odel
+de !!a{derivation} de la !!{sentence} con número de G\"odel~$y$. La relación
+que se cumple entre $x$ e~$y$ si $x$~es el número de G\"odel de una
+\emph{refutación} de la oración con número de G\"odel~$y$ también es
+decidible. Sea $\fn{not}(x)$ la función recursiva primitiva que hace lo
+siguiente: si $x$ es el código de una fórmula $!A$, $\fn{not}(x)$ es un
+código de $\lnot !A$; si $x$ no codifica una fórmula, ponemos $\fn{not}(x)=0$. Para $y$ que codifique una oración, $\Refut[\Th{T}](x, y)$ se cumple si y solo si
+$\Prf[\Th{T}](x, \fn{not}(y))$; para los demás valores de $y$, es falsa. Sea $\ORefut[\Th{T}](x, y)$ una fórmula que
+la represente. Entonces, si $\Th{T} \Proves \lnot !A$ y $\delta$ es una
+!!{derivation} correspondiente, $\Th{Q} \Proves
+\ORefut[\Th{T}](\gn{\delta}, \gn{!A})$. Definimos $\ORProv[\Th{T}](y)$ como
+\[
+\lexists[x][(\OPrf[\Th{T}](x,y) \land \lforall[z][(z < x \lif \lnot
+  \ORefut[\Th{T}](z,y))])].
+\]
+A grandes rasgos, $\ORProv[\Th{T}](y)$ dice «hay una demostración de $y$ en
+$\Th{T}$ y no hay ninguna refutación de~$y$ con un número de G\"odel menor que el de esa demostración». Suponiendo que
+$\Th{T}$ sea consistente, $\ORProv[\Th{T}](y)$ es verdadera de los mismos
+números que $\OProv[\Th{T}](y)$; pero, desde el punto de vista de la
+\emph{demostrabilidad} en~$\Th{T}$ (¡y ahora sabemos que hay una diferencia
+entre verdad y demostrabilidad!), ambas tienen propiedades distintas. Si
+$\Th{T}$ es \emph{in}consistente, las dos pueden dejar de cumplirse de los mismos
+números; su coincidencia depende de la codificación de las demostraciones. ($\ORProv[\Th{T}](y)$ suele leerse como «$y$ es demostrable en el
+sentido de Rosser». Puesto que, como acabamos de explicar, la demostrabilidad
+de Rosser no coincide necesariamente con la demostrabilidad ordinaria---en las teorías
+inconsistentes puede haber !!{sentence}s demostrables pero no demostrables en el
+sentido de Rosser---, esto puede resultar confuso. Para evitar la confusión,
+podría leerse en cambio como «$y$ es shmovible».)
+
+Por el lema del punto fijo, existe una oración $!R_\Th{T}$ tal que
+\begin{equation}
+  \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
+  \ollabel{RT}
+\end{equation}
+A diferencia de la demostración de
+\olref[1in]{thm:first-incompleteness}, aquí afirmamos que, si $\Th{T}$ es
+consistente, $\Th{T}$ no deriva $!R_\Th{T}$, y $\Th{T}$ tampoco
+deriva $\lnot !R_\Th{T}$. (En otras palabras, no necesitamos el supuesto
+de $\omega$-consistencia.)
+
+Demostremos primero que $\Th{T} \Proves/ !R_{\Th{T}}$. Supongamos lo
+contrario, de modo que existe !!a{derivation} de~$!R_{\Th{T}}$ a partir
+de~$T$; sea $n$ su número de G\"odel. Entonces $\Th{Q} \Proves
+\OPrf[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, pues $\OPrf[\Th{T}]$ representa
+$\Prf[\Th{T}]$ en~$\Th{Q}$. Además, para cada $k < n$, $k$ no es el número
+de G\"odel de !!a{derivation} de $\lnot !R_{\Th{T}}$, puesto que $\Th{T}$ es
+consistente. Por tanto, para cada $k < n$, $\Th{Q} \Proves \lnot
+\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Por
+\olref[req][min]{lem:less-nsucc}, $\Th{Q} \Proves
+\lforall[z][(z < \num{n} \lif \lnot \ORefut[\Th{T}](z,
+  \gn{!R_{\Th{T}}}))]$. Así,
+\[
+\Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land \lforall[z][(z
+    < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+\]
+pero esto es simplemente $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$. Por
+\olref{RT}, $\Th{Q} \Proves \lnot !R_{\Th{T}}$. Como $\Th{T}$ extiende a
+$\Th{Q}$, también $\Th{T} \Proves \lnot !R_{\Th{T}}$. Hemos supuesto que
+$\Th{T} \Proves !R_{\Th{T}}$, de modo que $\Th{T}$ sería inconsistente, en
+contra del supuesto del teorema.
+
+Demostremos ahora que $\Th{T} \Proves/ \lnot !R_{\Th{T}}$. Supongamos de
+nuevo lo contrario, y supongamos que $n$ es el número de G\"odel de
+!!a{derivation} de~$\lnot !R_{\Th{T}}$. Entonces se cumple
+$\Refut[\Th{T}](n, \Gn{!R_{\Th{T}}})$, y, como $\ORefut[\Th{T}]$ representa
+$\Refut[\Th{T}]$ en $\Th{Q}$, $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$. Demostraremos de nuevo que
+$\Th{T}$ sería entonces inconsistente porque también podría !!{derive}
+~$!R_{\Th{T}}$. Puesto que
+\begin{align*}
+\Th{Q} & \Proves !R_{\Th{T}} \liff \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}), 
+\intertext{y puesto que $\Th{T}$ extiende a~$\Th{Q}$, basta demostrar que}
+\Th{Q} & \Proves \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}).
+\end{align*}
+La !!{sentence} $\lnot
+\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$, es decir,
+\begin{align*}
+  \lnot & \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land
+    \lforall[z][(z < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+  \intertext{es lógicamente equivalente a}
+  & \lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+    \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\end{align*}
+Argumentamos informalmente mediante la lógica, usando hechos sobre lo que
+$\Th{Q}$ deriva. Supongamos que $x$ es arbitrario y que
+$\OPrf[\Th{T}](x, \gn{!R_{\Th{T}}})$. Ya sabemos que $\Th{T} \Proves/
+!R_{\Th{T}}$, por lo que, para todo $k$, $\Th{Q} \Proves \lnot
+\OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Así, para cada uno de los finitos valores $k\leq n$ se obtiene
+$\eq/[x][\num{k}]$. En particular, tenemos (a) que
+$\eq/[x][\num{n}]$. También tenemos $\lnot(\eq[x][\num{0}]
+\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ y, por
+\olref[req][min]{lem:less-nsucc}, (b) $\lnot(x < \num{n})$. Por
+\olref[req][min]{lem:trichotomy}, $\num{n} < x$. Como $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, tenemos $\num{n} < x \land
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, y de ello
+$\lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$. Como
+$x$ era arbitrario obtenemos, según se requería, que
+\[
+\lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+  \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\]
+\end{proof}
+
+\begin{prob}
+Se dice que dos conjuntos $A$ y $B$ de números naturales son
+\emph{computablemente inseparables} si no existe ningún conjunto
+!!{decidable}~$X$ tal que $A \subseteq X$ y $B \subseteq \Complement{X}$
+($\Complement{X}$ es el complemento, $\Nat \setminus X$, de~$X$). Sea
+$\Th{T}$ una extensión consistente y !!{axiomatizable} de $\Th{Q}$.
+Supongamos que $A$ es el conjunto de números de G\"odel de las !!{sentence}s
+demostrables en~$\Th{T}$ y que $B$ es el conjunto de números de G\"odel de
+las oraciones refutables en~$\Th{T}$. Demuestre que $A$ y~$B$ son
+computablemente inseparables.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,133 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: enumerations-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{siz}{enm-alt}
+
+\olsection{Enumeraciones y conjuntos \usetoken{p}{enumerable}}
+
+\begin{editorial}
+  Esta sección define las enumeraciones como biyecciones con (segmentos
+  iniciales de) $\Nat$, tal como se hace en teoría de conjuntos. Por ello,
+  presenta una ligera incompatibilidad con las definiciones de
+  \olref[enm]{sec} y repite todos sus ejemplos. También es algo más concisa
+  que aquella sección.
+\end{editorial}
+
+Podemos especificar un conjunto finito enumerando simplemente sus
+!!{element}s. Eso hacemos cuando definimos un conjunto de este modo:
+\[
+  A = \{a_1, a_2, \ldots, a_n\}.
+\]
+Suponiendo que los !!{element}s $a_1$, \dots, $a_n$ son todos distintos,
+esto nos da !!a{bijection} entre $A$ y los primeros $n$ números naturales
+$0$, \dots, $n-1$. Recíprocamente, como todo conjunto finito tiene solo un
+número finito de !!{element}s, todo conjunto finito puede ponerse en tal
+correspondencia. En otras palabras, si $A$ es finito, existe !!a{bijection}
+entre $A$ y $\{0, \dots, n-1\}$, donde $n$ es el número de !!{element}s
+de~$A$.
+
+Si admitimos ciertas clases de conjuntos infinitos, también permitiremos que
+algunos conjuntos infinitos sean enumerados. Podemos precisarlo diciendo que
+un conjunto infinito es enumerado por !!a{bijection} entre él y todo~$\Nat$.
+
+\begin{defn}[Enumeración, en teoría de conjuntos]
+Una \emph{enumeración} de un conjunto $A$ es !!a{bijection} cuya imagen es
+$A$ y cuyo dominio es un conjunto inicial de números naturales $\{0, 1,
+\ldots, n\}$, o bien el conjunto completo de los números naturales~$\Nat$.
+\end{defn}
+
+\begin{explain}
+Este uso de la palabra \emph{enumeración} tiene un fundamento intuitivo.
+Decir que hemos enumerado un conjunto $A$ equivale a decir que existe
+!!a{bijection} $f$ que nos permite contar los elementos del conjunto $A$. El
+elemento número $0$ es $f(0)$; el número $1$ es $f(1)$; \ldots, el número
+$n$ es $f(n)$, \ldots.\footnote{Sí, contamos desde $0$. Por supuesto,
+también podríamos comenzar por~$1$. Esto no produciría ninguna diferencia
+importante: solo tendríamos que sustituir~$\Nat$ por~$\PosInt$.} La razón de
+ello puede verse aún más claramente si añadimos lo siguiente:
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:enumerable}
+  Un conjunto~$A$ es !!{enumerable} si y solo si $A = \emptyset$ o existe una
+  enumeración de~$A$. Decimos que $A$ es !!{nonenumerable} si y solo si $A$
+  no es !!{enumerable}.
+\end{defn}
+
+\begin{explain}
+Así pues, un conjunto es !!{enumerable} si y solo si es vacío o puede
+utilizarse una enumeración para contar sus !!{element}s.
+\end{explain}
+
+\begin{ex}
+Una función que enumera los números naturales es simplemente la función
+identidad $\Id{\Nat} \colon \Nat \to \Nat$ dada por $\Id{\Nat}(n) = n$.
+Una función que enumera los números naturales \emph{positivos}, $\Nat^+ =
+\Nat \setminus \{0\}$, es la función $g(n) = n + 1$, es decir, la función
+sucesor.
+\end{ex}
+
+\begin{prob}
+Demuestre que un conjunto $A$ es !!{enumerable} si y solo si $A = \emptyset$
+o existe !!a{surjection} $f\colon \Nat \to A$. Demuestre que $A$ es
+!!{enumerable} si y solo si existe !!a{injection} $g\colon A \to \Nat$.
+\end{prob}
+
+\begin{ex}
+Las funciones $f\colon \Nat \to \Nat$ y $g \colon \Nat \to \Nat$ dadas
+por
+\begin{align*}
+  f(n) & = 2n \text{ y}\\
+  g(n) & = 2n+1
+\end{align*}
+enumeran, respectivamente, los números naturales pares y los números
+naturales impares. Pero ninguna es !!{surjective}, de modo que ninguna es
+una enumeración de $\Nat$.
+\end{ex}
+
+\begin{prob}
+Defina una enumeración de los números cuadrados $1$, $4$, $9$, $16$, \dots
+\end{prob}
+
+\begin{ex}
+Sea $\lceil x \rceil$ la función \emph{techo}, que redondea $x$ hacia arriba
+al entero más próximo. Entonces la función $f \colon \Nat \to \Int$ dada
+por:
+\[
+  f(n) = (-1)^{n} \left\lceil\tfrac{n}{2}\right\rceil
+\]
+enumera el conjunto de los enteros~$\Int$ del siguiente modo:
+\[
+\begin{array}{c c c c c c c c}
+f(0) & f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & \dots \\ \\
+\big\lceil \tfrac{0}{2} \big\rceil & -\big\lceil \tfrac{1}{2}\big\rceil &  \big\lceil \tfrac{2}{2} \big\rceil & -\big\lceil \tfrac{3}{2} \big\rceil & \big\lceil \tfrac{4}{2} \big\rceil  & -\big\lceil \tfrac{5}{2}\big\rceil & \big\lceil \tfrac{6}{2} \big\rceil & \dots \\ \\
+0 & -1 & 1 & -2 & 2 & -3 & 3& \dots
+\end{array}
+\]
+Obsérvese cómo $f$ genera los valores de $\Int$ «saltando» de un lado a otro
+entre los enteros positivos y los negativos. También puede pensarse que $f$
+está definida por casos del siguiente modo:
+\[
+f(n) = \begin{cases}
+  \frac{n}{2} & \text{si $n$ es par}\\
+  -\frac{n+1}{2} & \text{si $n$ es impar}
+  \end{cases}
+\]
+\end{ex}
+
+\begin{prob}
+Demuestre que, si $A$ y $B$ son !!{enumerable}s, entonces $A \cup B$ también
+lo es.
+\end{prob}
+
+\begin{prob}
+Demuestre por inducción sobre $n$ que, si $A_1$, $A_2$, \dots, $A_n$ son
+todos !!{enumerable}s, entonces $A_1 \cup \dots \cup A_n$ también lo es.
+\end{prob}
+
+\end{document}

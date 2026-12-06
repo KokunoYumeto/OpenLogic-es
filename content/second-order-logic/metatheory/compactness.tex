@@ -1,0 +1,71 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sol}{met}{com}
+
+\olsection{La lógica de segundo orden no es compacta}
+
+\begin{explain}
+Un conjunto de oraciones~$\Gamma$ se denomina \emph{finitamente
+satisfacible} si cada uno de sus subconjuntos finitos es satisfacible.
+La lógica de primer orden tiene la propiedad de que, si un conjunto de
+!!{sentence}s~$\Gamma$ es finitamente satisfacible, entonces es
+satisfacible. Esta propiedad se denomina \emph{compacidad}. Tiene una
+versión equivalente formulada en términos de consecuencia: si
+$\Gamma \Entails !A$, entonces ya $\Gamma_0 \Entails !A$ para algún
+subconjunto finito~$\Gamma_0 \subseteq \Gamma$. En esta versión es un
+corolario inmediato del teorema de completitud: en efecto, si
+$\Gamma \Entails !A$, por completitud $\Gamma \Proves !A$. Pero una
+!!{derivation} solo puede usar un número finito de !!{sentence}s de~$\Gamma$.
+
+La compacidad no se cumple para la lógica de segundo orden. Hay conjuntos de
+!!{sentence}s de segundo orden que son finitamente satisfacibles pero no
+satisfacibles, y que tienen como consecuencia algún~$!A$ sin que ningún
+subconjunto finito tenga como consecuencia~$!A$.
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+La lógica de segundo orden no es compacta.
+\end{thm}
+
+\begin{proof}
+Recordemos que
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])]
+\]
+se satisface en !!a{structure} si y solo si su dominio es infinito. Sea
+$!A^{\ge n}$ una oración que afirma que el dominio tiene al menos
+$n$ !!{element}s, por ejemplo,
+\[
+!A^{\ge n} \ident \lexists[x_1][\dots\lexists[x_n][(\eq/[x_1][x_2]
+    \land \eq/[x_1][x_3] \land \dots \land \eq/[x_{n-1}][x_n])]].
+\]
+Consideremos el conjunto de !!{sentence}s
+\[
+\Gamma = \{\lnot \fn{Inf}, !A^{\ge 1}, !A^{\ge 2}, !A^{\ge 3}, \dots\}.
+\]
+Es finitamente satisfacible, pues para cualquier subconjunto finito
+$\Gamma_0 \subseteq \Gamma$ existe algún $k \ge 1$ tal que
+no hay ningún $!A^{\ge n} \in \Gamma_0$ con $n>k$; si no contiene
+ninguna oración de esta forma, podemos tomar $k=1$. Si $\Domain{M}$ tiene $k$ !!{element}s, $\Sat{M}{\Gamma_0}$. Pero
+$\Gamma$ no es satisfacible: si $\Sat{M}{\lnot \fn{Inf}}$, $\Domain{M}$
+debe ser finito, digamos de tamaño~$k$. Entonces
+$\Sat/{M}{!A^{\ge k+1}}$.
+\end{proof}
+
+\begin{prob}
+Dé un ejemplo de un conjunto~$\Gamma$ y !!a{sentence}~$!A$ tales que
+$\Gamma \Entails !A$, pero, para todo subconjunto finito
+$\Gamma_0 \subseteq \Gamma$, $\Gamma_0 \Entails/ !A$.
+\end{prob}
+
+
+\end{document}

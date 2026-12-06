@@ -1,0 +1,216 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: henkin-expansion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{com}{hen}
+
+\olsection{Expansión de Henkin}
+
+\begin{explain}
+Una parte del desafío de demostrar el teorema de completitud consiste en que
+el modelo que construimos a partir de un conjunto completo y consistente
+$\Gamma$ debe hacer verdaderas todas las !!{formula}s cuantificadas de
+$\Gamma$. Para garantizarlo, utilizamos un recurso debido a Leon Henkin. En
+esencia, el recurso consiste en ampliar el lenguaje con una cantidad infinita
+de !!{constant}s y añadir, para cada !!{formula} $!A(x)$ cuya única !!{variable} libre posible sea $x$, una fórmula de la forma
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c)$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
+donde $c$ es uno de los nuevos !!{constant}s. Cuando construyamos la
+!!{structure} que satisface~$\Gamma$, esto garantizará que cada
+\iftag{prvEx}
+{oración existencial verdadera tenga un testigo}
+{oración universal falsa tenga un contraejemplo}
+entre las nuevas constantes.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:lang-exp}
+Si $\Gamma$ es consistente en $\Lang L$ y $\Lang L'$ se obtiene de
+$\Lang L$ añadiendo un conjunto !!{denumerable} de nuevos !!{constant}s
+$\Obj d_0$, $\Obj d_1$, \dots, entonces $\Gamma$ es consistente
+en~$\Lang L'$.
+\end{prop}
+
+\begin{proof}
+Si una contradicción pudiera derivarse a partir de $\Gamma$ en el lenguaje ampliado, la derivación usaría solo un número finito de las constantes nuevas. La convención que permite constantes auxiliares en una derivación del lenguaje original admite esas mismas constantes. Como las hipótesis usadas pertenecen a $\Gamma$ y la contradicción está en el lenguaje original, también tendríamos una derivación de una contradicción a partir de $\Gamma$ en ese lenguaje, contra su consistencia.
+\end{proof}
+
+\begin{defn}[Conjunto saturado]
+Un conjunto $\Gamma$ de !!{formula}s de un lenguaje $\Lang {L}$ es
+\emph{saturado} si y solo si, para cada !!{formula}~$!A(x) \in \Frm[L]$ con
+a lo sumo la !!{variable}~$x$ libre, existe !!a{constant}~$c \in \Lang{L}$ tal que
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}.
+\end{defn}
+
+La siguiente definición se utilizará en la demostración del siguiente teorema.
+
+\begin{defn}
+\ollabel{defn:henkin-exp}
+Sea $\Lang L'$ como en \olref{prop:lang-exp}. Fijemos una enumeración
+$!A_0(x_0)$, $!A_1(x_1)$, \dots de todas las !!{formula}s~$!A_i(x_i)$
+de~$\Lang L'$ cuya única variable libre posible sea $x_i$. Definimos las
+!!{sentence}s~$!D_n$ por inducción sobre~$n$.
+
+Sea $c_0$ el primer !!{constant} entre los $\Obj d_i$ que añadimos
+a~$\Lang{L}$ y que no aparece en~$!A_0(x_0)$. Suponiendo que $!D_0$,
+\dots,~$!D_{n-1}$ ya se han definido, sea $c_n$ el primero de los nuevos
+!!{constant}s~$\Obj d_i$ que no aparece ni en $!D_0$, \dots,~$!D_{n-1}$
+ni en~$!A_n(x_n)$.
+
+Sea ahora $!D_{n}$ la !!{formula} \iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_{n})] \lif
+  !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
+  !A_{n}(c_{n})$}.
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:henkin}
+Todo conjunto consistente de oraciones~$\Gamma$ puede extenderse a un conjunto consistente
+saturado~$\Gamma'$.
+\end{lem}
+
+\begin{proof}
+Dado un conjunto consistente de oraciones~$\Gamma$ en un lenguaje~$\Lang{L}$, ampliemos el lenguaje añadiendo un conjunto !!{denumerable} de
+nuevos !!{constant}s para formar~$\Lang{L'}$. Por
+\olref{prop:lang-exp}, $\Gamma$ sigue siendo consistente en el lenguaje más
+rico. Además, sean los $!D_i$ como en \olref{defn:henkin-exp}. Sea
+\begin{align*}
+\Gamma_0 & = \Gamma \\
+\Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
+\end{align*}
+es decir, $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$, y sea
+$\Gamma' = \bigcup_{n} \Gamma_n$. Es evidente que $\Gamma'$ es saturado.
+
+Si $\Gamma'$ fuera inconsistente, entonces, para algún $n$, $\Gamma_n$ sería
+inconsistente (ejercicio: explique por qué). Por tanto, para mostrar que
+$\Gamma'$ es consistente basta mostrar, por inducción sobre~$n$, que cada
+conjunto~$\Gamma_n$ es consistente.
+
+La base de la inducción es simplemente la afirmación de que $\Gamma_0 =
+\Gamma$ es consistente, que es la hipótesis del teorema. Para el paso
+inductivo, supóngase que $\Gamma_{n}$ es consistente, pero $\Gamma_{n+1} =
+\Gamma_n \cup \{!D_n\}$ es inconsistente. Recuérdese que $!D_n$~es
+\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
+donde $!A_n(x_n)$ es !!a{formula} de $\Lang{L'}$ cuya única variable libre
+posible es~$x_n$. Por la manera en que elegimos~$c_n$ (véase
+\olref{defn:henkin-exp}), $c_n$ no aparece ni en~$!A_n(x_n)$ ni
+en~$\Gamma_n$.
+
+Si $\Gamma_n \cup \{!D_n\}$ es inconsistente, entonces $\Gamma_n
+\Proves \lnot !D_n$ y, por tanto, se cumplen las dos afirmaciones siguientes:
+\iftag{prvEx}{
+\[
+\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves \lnot !A_n(c_n)
+\]}{
+\[
+\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves !A_n(c_n)
+\]}
+Como $c_n$ no aparece en $\Gamma_n$ ni en~$!A_n(x_n)$,
+se aplica
+\tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}.
+De \iftag{prvEx}
+{$\Gamma_n \Proves \lnot !A_n(c_n)$}
+{$\Gamma_n \Proves !A_n(c_n)$},
+obtenemos
+\iftag{prvEx}
+{$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}.
+Así, tenemos a la vez
+\iftag{prvEx}
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ y
+$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ y
+$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$},
+por lo que el propio $\Gamma_n$ es inconsistente.
+\iftag{prvEx}
+{(Obsérvese que
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ se define como
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ y
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}.)}{}
+Contradicción: se suponía que $\Gamma_n$ era consistente. Por consiguiente,
+$\Gamma_n \cup \{ !D_n\}$ es consistente.
+\end{proof}
+
+\begin{explain}
+Ahora mostraremos que los conjuntos \emph{completos}, consistentes y
+saturados tienen la propiedad de que \iftag{prvAll}{contienen una
+  !!{sentence} universalmente cuantificada si y solo si contienen todas sus
+  instancias}{}\iftag{defAll,defEx}{}{ y de que }\iftag{prvEx}{contienen una
+  !!{sentence} existencialmente cuantificada si y solo si contienen al menos
+  una instancia}{}. Utilizaremos esto para mostrar que la !!{structure} que
+generaremos a partir de un conjunto completo, consistente y saturado hace
+verdaderas todas sus oraciones cuantificadas.
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}
+Supóngase que $\Gamma$ es un conjunto de oraciones completo, consistente y saturado, y que la única variable libre posible de $!A(x)$ es $x$.
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ si y solo si $!A(t) \in
+  \Gamma$ para al menos un término cerrado~$t$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ si y solo si $!A(t) \in
+  \Gamma$ para todo término cerrado~$t$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+  \tagitem{prvEx}{%
+    \iftag{probEx}{Ejercicio.}{Supóngase primero que
+      $\lexists[x][!A(x)] \in \Gamma$. Como $\Gamma$ es saturado,
+      $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$ para algún
+      !!{constant}~$c$. Por
+      \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}, apartado~(1),
+      y \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}, $!A(c)
+      \in \Gamma$.
+
+    Para la otra implicación no se necesita saturación: supóngase que
+    $!A(t) \in \Gamma$. Entonces $\Gamma \Proves \lexists[x][!A(x)]$ por
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}, apartado~(1). Por
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in},
+    $\lexists[x][!A(x)] \in \Gamma$.}}{}
+  \tagitem{prvAll}{%
+    \iftag{probAll}{Ejercicio.}{Supóngase que $!A(t) \in \Gamma$ para
+      todo término cerrado~$t$. Por reducción al absurdo, supóngase que
+      $\lforall[x][!A(x)] \notin \Gamma$. Como $\Gamma$ es completo,
+      $\lnot\lforall[x][!A(x)] \in \Gamma$. Por saturación,
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in
+        \Gamma$} para algún !!{constant}~$c$. Por hipótesis, como $c$
+      es un término cerrado, $!A(c) \in \Gamma$. Pero esto haría que
+      $\Gamma$ fuera inconsistente. (Ejercicio: dé la !!{derivation} que
+      muestra que
+      \[
+      \lnot \lforall[x][!A(x)],
+      \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
+        !A(c)}{\lnot\lforall[x][!A(x)] \lif \lnot
+        !A(c)}, !A(c)
+      \]
+      es inconsistente.)
+
+      Para la implicación recíproca no necesitamos saturación: supóngase que
+      $\lforall[x][!A(x)] \in \Gamma$. Entonces $\Gamma \Proves !A(t)$
+      por
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}},
+      apartado~(2). Obtenemos $!A(t) \in \Gamma$ por
+      \olref[ccs]{prop:ccs}.}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\end{document}

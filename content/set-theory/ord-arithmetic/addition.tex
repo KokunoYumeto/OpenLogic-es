@@ -1,0 +1,223 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{ord-arithmetic}{add}
+\olsection{Suma ordinal}
+
+Supongamos que queremos sumar $\alpha$ y $\beta$. Podemos colocar
+sencillamente una {copia} de $\beta$ inmediatamente después de una
+copia de $\alpha$. (Necesitamos tomar \emph{copias}, pues sabemos por
+\olref[ordinals][basic]{ordinalsaresubsets} que o bien $\alpha
+\subseteq \beta$ o bien $\beta \subseteq \alpha$). El efecto
+intuitivo consiste en recorrer una secuencia de pasos de tipo $\alpha$
+y, \emph{después}, recorrer una secuencia de tipo $\beta$. La secuencia
+resultante estará bien ordenada; por tanto, según
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}, es isomorfa a un
+ordinal (único). Ese ordinal puede considerarse la \emph{suma} de
+$\alpha$ y $\beta$.
+
+Esta es la idea intuitiva que subyace a la suma ordinal. Para definirla
+con rigor, partimos de la idea de tomar \emph{copias} de conjuntos.
+Usaremos etiquetas arbitrarias, $0$ y $1$, para llevar la cuenta del
+origen de cada objeto:
+
+\begin{defn}\ollabel{defdissum}
+La \emph{suma disjunta} de $A$ y $B$ es $A \disjointsum B = (A\times
+\{0\}) \cup (B \times \{1\})$.
+\end{defn}
+
+A continuación definimos un orden sobre pares de ordinales:
+
+\begin{defn}
+Para cualesquiera ordinales $\alpha_1, \alpha_2, \beta_1, \beta_2$,
+decimos que:
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}\text{ si y solo si }&
+	\text{o bien $\alpha_2 \in \beta_2$}\\
+	& \text{o bien $\alpha_2 = \beta_2$ y $\alpha_1 \in \beta_1$}
+\end{align*}
+\end{defn}
+
+Esta es un orden \emph{lexicográfico inverso}, pues se ordena
+primero por el segundo elemento y luego por el primero. Recordemos que
+queríamos definir $\alpha \ordplus \beta$ como el tipo de orden de
+una copia de $\alpha$ seguida de una copia de $\beta$. Para lograrlo,
+decimos:
+
+\begin{defn}\ollabel{defordplus}
+Para cualesquiera ordinales $\alpha$, $\beta$, su suma es $\alpha
+\ordplus \beta = \ordtype{\alpha \disjointsum \beta, \rlexless}$.
+\end{defn}
+\noindent
+Obsérvese que aquí hemos abusado ligeramente de la notación; en rigor,
+deberíamos escribir «$\Setabs{\tuple{x,y}\in
+(\alpha\disjointsum\beta)^2}{x \rlexless y}$» en lugar de
+«$\rlexless$». Por brevedad, seguiremos abusando de la notación de
+este modo en lo que sigue.
+
+El resultado siguiente, junto con
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}, confirma que
+la operación está bien definida:
+
+\begin{lem}\ollabel{ordsumlessiswo}
+$\tuple{\alpha \disjointsum \beta, \rlexless}$ es un buen orden,
+para cualesquiera ordinales $\alpha$ y $\beta$.
+\end{lem}
+
+\begin{proof}
+Es evidente que $\rlexless$ es conexa sobre $\alpha \disjointsum
+\beta$. Para mostrar que está bien fundada, fijemos un conjunto no
+vacío $X \subseteq \alpha \disjointsum \beta$. Sea $Y$ el
+subconjunto de $X$ cuyos elementos tienen la segunda coordenada lo
+menor posible, es decir, $Y = \Setabs{\tuple{\gamma, i} \in
+X}{(\forall \tuple{\delta, j} \in X)i \leq j}$. Elijamos ahora el
+elemento de $Y$ con la primera coordenada menor.
+\end{proof}
+\noindent
+Así obtenemos una definición explícita y adecuada de la suma ordinal.
+He aquí un hecho nada sorprendente (recordemos que $1 = \{0\}$, por
+\olref[z][infinity-again]{defnomega}):
+\begin{prop}
+$\alpha \ordplus  1 = \ordsucc{\alpha}$, para cualquier ordinal
+$\alpha$.
+\end{prop}
+
+\begin{proof}
+Consideremos el isomorfismo $f$ de $\ordsucc{\alpha} = \alpha \cup
+\{\alpha\}$ a $\alpha\disjointsum1 = (\alpha \times \{0\})
+\cup (\{0\} \times \{1\})$ dado por $f(\gamma) =
+\tuple{\gamma, 0}$ para $\gamma \in \alpha$, y por $f(\alpha) =
+\tuple{0, 1}$.
+\end{proof}
+\noindent
+Además, es fácil demostrar que la suma satisface ciertas condiciones
+recursivas:
+
+\begin{lem}\ollabel{ordadditionrecursion}
+Para cualesquiera ordinales $\alpha, \beta$, tenemos:
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{si $\beta $ es un ordinal límite}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Comprobamos los casos uno por uno; primero:
+\begin{align*}
+	\alpha \ordplus  0
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1)
+	%&= \ordtype{(\alpha\times \{0\}) \cup (\ordtype{\beta \ordplus  1}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+Sea ahora $\beta \neq \emptyset$ un ordinal límite. Si $\delta <
+\beta$, entonces también $\delta\ordplus 1 < \beta$, de modo que
+$\alpha \ordplus \delta$ es un segmento inicial propio de $\alpha
+\ordplus \beta$. Por tanto, $\alpha \ordplus \beta$ es una cota
+superior estricta de $X = \Setabs{\alpha \ordplus
+\delta}{\delta < \beta}$. Además, si $\alpha \leq \gamma <
+\alpha \ordplus \beta$, entonces es claro que $\gamma = \alpha
+\ordplus \delta$ para algún $\delta < \beta$. Así,
+$\alpha \ordplus \beta = \supstrict_{\delta<
+\beta}(\alpha\ordplus \delta)$.
+\end{proof}
+
+Pero hay un hecho llamativo. Para definir la suma ordinal, podríamos
+haber usado \emph{en su lugar} simplemente el teorema de recursión
+transfinita y haber establecido las ecuaciones recursivas exactamente
+como aparecen en \olref{ordadditionrecursion} (aunque usando
+«$\ordsucc{\beta}$» en vez de «$\beta \ordplus 1$»).
+
+Hay, pues, dos maneras distintas de definir operaciones sobre los
+ordinales. Podemos definirlas \emph{sintéticamente}, construyendo de
+forma explícita un conjunto bien ordenado y considerando su tipo de
+orden. O podemos definirlas \emph{recursivamente}, estableciendo solo
+las ecuaciones recursivas. Si se hace correctamente, el resultado es
+idéntico. En efecto,
+una inducción transfinita simple muestra que
+estas ecuaciones recursivas determinan ordinales \emph{únicos}.
+
+En muchos aspectos, la aritmética ordinal se comporta como la suma de
+los números naturales. Por ejemplo, podemos demostrar lo siguiente:
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+Si $\alpha, \beta, \gamma$ son ordinales, entonces:
+\begin{enumerate}
+	\item\ollabel{ordaddition1} si $\beta < \gamma$, entonces
+	$\alpha \ordplus  \beta < \alpha \ordplus  \gamma$
+	\item\ollabel{ordaddition2} si $\alpha \ordplus  \beta =
+	\alpha\ordplus \gamma$, entonces $\beta = \gamma$
+	\item\ollabel{ordaddition3} $\alpha \ordplus  (\beta \ordplus
+	\gamma) = (\alpha \ordplus  \beta) \ordplus  \gamma$, es
+	decir, la suma es asociativa
+	\item\ollabel{ordaddition4} si $\alpha \leq \beta$, entonces
+	$\alpha \ordplus  \gamma \leq \beta \ordplus \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Demostramos \olref{ordaddition3} y dejamos el resto como ejercicio. La
+demostración usa inducción transfinita simple sobre $\gamma$, junto
+con \olref{ordadditionrecursion}. Cuando $\gamma = 0$:
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+Cuando $\gamma = \delta\ordplus 1$, supongamos por inducción que
+$(\alpha \ordplus \beta) \ordplus \delta = \alpha \ordplus
+(\beta \ordplus \delta)$; usando ahora tres veces
+\olref{ordadditionrecursion}:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}
+Cuando $\gamma$ es un ordinal límite, supongamos por inducción que si
+$\delta \in \gamma$, entonces $(\alpha \ordplus \beta) \ordplus
+\delta = \alpha \ordplus (\beta \ordplus \delta)$; ahora:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+Demuestre el resto de
+\olref[sth][ord-arithmetic][add]{ordinaladditionisnice}.
+\end{prob}
+
+En estos aspectos, la suma ordinal debería resultar muy familiar. Sin
+embargo, hay una diferencia crucial: la suma ordinal \emph{no} es
+como la suma de los números naturales.
+
+\begin{prop}\ollabel{ordsumnotcommute}
+La suma ordinal {no} es conmutativa; $1 \ordplus  \omega = \omega <
+\omega \ordplus  1$.
+\end{prop}
+
+\begin{proof}
+Obsérvese que $1 \ordplus  \omega = \supstrict_{n < \omega} (1 \ordplus n)
+= \omega \in \omega \cup \{\omega\} = \ordsucc{\omega} = \omega
+\ordplus  1$.
+\end{proof}
+\noindent
+Aunque esto pueda sorprender al principio, \emph{no debería hacerlo}.
+Por una parte, al considerar $1 \ordplus \omega$, pensamos en el tipo
+de orden que se obtiene al colocar un elemento adicional \emph{antes}
+de todos los números naturales. Razonando como hicimos con el Hotel de
+Hilbert en \olref[sfr][infinite][hilbert]{sec}, intuitivamente este
+primer elemento adicional no debería alterar el tipo de orden global.
+Por otra parte, al considerar $\omega \ordplus 1$, pensamos en el
+tipo de orden que se obtiene al colocar un elemento adicional
+\emph{después} de todos los números naturales. ¡Y eso es algo
+radicalmente distinto!
+
+\end{document}

@@ -1,0 +1,110 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{tr}
+
+\olsection{Traducciones entre \Log{G1c} y \Log{G3c}}
+
+Hemos mencionado que tanto \Log{G1c} como \Log{G3c} son correctos y completos
+para la lógica clásica, es decir, cada uno demuestra todos y solo los secuentes
+verdaderos en toda !!{structure}. En particular, demuestran los mismos
+secuentes. Ahora estamos en condiciones de demostrar este hecho sin el rodeo
+por los teoremas de corrección y completitud, sino de manera puramente
+teórico-demostrativa. Una demostración de este tipo proporciona
+\emph{transformaciones} de !!{proof}s de \Log{G1c} en !!{proof}s de
+\Log{G3c}, y viceversa.
+
+\begin{prop}
+Si $\Log{G1c} \Proves S$, entonces $\Log{G3c} \Proves S$.
+\end{prop}
+
+\begin{proof}
+  Mostramos que, si $\pi$ es !!a{proof} en \Log{G1c}, entonces existe
+  !!a{proof}~$\pi'$ de~$S$ en \Log{G3c}. Lo hacemos por inducción sobre $n
+  = \pheight{\pi}$.
+
+  Si $n = 0$, entonces $\pi$ es un axioma. El axioma $\lfalse \Sequent
+  \quad$ también es un axioma de~\Log{G3c} (tómese vacío el contexto $\Gamma,
+  \Delta$). En \Log{G1c} se permiten axiomas $!A \Sequent !A$
+  con fórmulas~$!A$ arbitrarias, no solo atómicas. Pero demostramos en
+  \olref[ex]{prop:G3c-axioms} que todos esos secuentes son !!{provable}
+  en~\Log{G3c}.
+  
+  Si $n>0$, $\pi$ termina con una regla~$R$. La hipótesis de inducción
+  garantiza que existen !!{proof}s de las premisas de esa regla
+  en~\Log{G3c}, es decir, que las subdemostraciones inmediatas
+  tienen traducciones en~\Log{G3c}. Si la regla~$R$ también es una regla de
+  \Log{G3c}, la aplicamos a las !!{proof}s traducidas de las premisas.
+  Para las reglas que no son también reglas de~\Log{G3c}, ya hemos
+  mostrado que al menos son admisibles. Por tanto, si la regla~$R$ era
+  $\LeftR{\land}$ o $\RightR{\lor}$, se añade mediante debilitamiento
+  la otra fórmula activa a la premisa y se aplica la regla correspondiente
+  de~\Log{G3c}. Del mismo modo, para $\LeftR{\lforall}$ y
+  $\RightR{\lexists}$ se añade a la premisa la fórmula cuantificada
+  principal y se aplica la regla de~\Log{G3c}. Si era una regla de debilitamiento, aplíquese
+  \olref[adm]{prop:weak-G3c-adm}. Si era una regla de contracción, aplíquese
+  \olref[inv]{prop:G3c-cont-adm}.
+\end{proof}
+
+\begin{prop}
+Si $\Log{G3c} \Proves S$, entonces $\Log{G1c} \Proves S$.
+\end{prop}
+
+\begin{proof}
+  Procedemos nuevamente por inducción sobre la !!{height} de !!a{proof}~$\pi$
+  de $S$. Todo axioma de \Log{G3c} puede demostrarse en~\Log{G1c} a partir
+  de un axioma y varias aplicaciones de las reglas \LeftR{\Weakening} y
+  \RightR{\Weakening}:
+  \[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  Si $\pi$ termina con una regla~$R$, la hipótesis de inducción proporciona
+  !!{proof}s en \Log{G1c} de las premisas, y podemos aplicar la misma
+  regla~$R$ a esas !!{proof}s. Entre las excepciones están las reglas
+  \LeftR{\land} y \RightR{\lor}, que difieren entre \Log{G1c}
+  y~\Log{G3c}. Las versiones de \Log{G3c} son derivables en \Log{G1c},
+  como afirma \olref[adm]{prop:lor-G3-adm}, mediante las siguientes
+  demostraciones. También difieren $\LeftR{\lforall}$ y
+  $\RightR{\lexists}$: al aplicar la regla de~\Log{G1c} a la premisa
+  de la regla de~\Log{G3c}, quedan dos copias de la fórmula cuantificada
+  principal; una contracción elimina la copia adicional. Para las reglas
+  proposicionales mencionadas, las demostraciones son:
+  \[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

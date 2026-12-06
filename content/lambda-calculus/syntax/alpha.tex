@@ -1,0 +1,293 @@
+% Parte: lambda-calculus
+% Capítulo: syntax
+% Sección: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{syn}{alp}
+\olsection{Conversión-$\alpha$}
+
+¿Qué relación hay entre $\lambd[x][x]$ y $\lambd[y][y]$? Ambos
+representan la función identidad. Desde luego, son términos sintácticamente
+distintos. Solo difieren en el nombre de la variable ligada, y uno es el
+resultado de ``renombrar'' la variable ligada del otro. Esto se denomina
+\emph{conversión-$\alpha$}.
+
+\begin{defn}[Cambio de variable ligada, $\aconvone$]
+  Si un término $M$ contiene una aparición de $\lambd[x][N]$, $x \neq y$, $y \notin
+  \FV{N}$, y $\Subst{N}{y}{x}$ está definida, entonces reemplazar esta aparición
+  por
+  \begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  de modo que resulte $M'$, se denomina \emph{cambio de variable ligada}, y se
+  escribe $M \redone[\alpha] M'$.
+\end{defn}
+
+\begin{defn}[Compatibilidad de una relación]
+  Se dice que una relación $R$ sobre términos es \emph{compatible}
+  si satisface las condiciones siguientes:
+  \begin{enumerate}
+  \item Si $R N N'$, entonces $R \lambd[x][N] \lambd[x][N']$.
+  \item Si $R P P'$, entonces $R (PQ) (P'Q)$.
+  \item Si $R Q Q'$, entonces $R (PQ) (PQ')$.
+  \end{enumerate}
+\end{defn}
+
+Reformulemos, pues, la definición:
+\begin{defn}[Cambio de variable ligada, $\aconvone$]
+  El \emph{cambio de variable ligada} ($\redone[\alpha]$) es
+  la menor relación compatible sobre términos que satisface la condición
+  siguiente:
+  \begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{si
+      $x \neq y$, $y \notin \FV{N}$} \\
+    & &&\text{y $\Subst{N}{y}{x}$ está definida}
+  \end{align*}
+\end{defn}
+
+Aquí, ``menor'' significa que la relación contiene solo los pares exigidos
+por la compatibilidad y la condición adicional, y ningún otro. Por tanto,
+esta relación también puede definirse como sigue:
+
+\begin{defn}[Cambio de variable ligada, $\aconvone$] \ollabel{defn:aconvone}
+  El \emph{cambio de variable ligada} ($\aconvone$) se define
+  inductivamente como sigue:
+  \begin{enumerate}
+  \item Si $N \aconvone N'$, entonces $\lambd[x][N] \aconvone
+    \lambd[x][N']$. \ollabel{defn:aconvone1}
+  \item Si $P \aconvone P'$, entonces $(PQ) \aconvone (P'Q)$. \ollabel{defn:aconvone2}
+  \item Si $Q \aconvone Q'$, entonces $(PQ) \aconvone (PQ')$. \ollabel{defn:aconvone3}
+  \item Si $x \neq y$, $y \notin \FV{N}$ y $\Subst{N}{y}{x}$ está definida, entonces
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$.
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+Las definiciones son equivalentes, pero dejamos la demostración como
+ejercicio. En adelante usaremos la definición inductiva.
+
+\begin{defn}[Conversión-$\alpha$, $\aconv$]
+  La \emph{conversión-$\alpha$} ($\aconv$) es la menor relación reflexiva
+  y transitiva sobre términos que contiene $\aconvone$.
+\end{defn}
+
+Como antes, ``menor'' significa que la relación solo contiene los pares
+exigidos por la reflexividad, la transitividad y por $\aconvone$, lo que conduce a la
+siguiente definición equivalente:
+
+\begin{defn}[Conversión-$\alpha$, $\aconv$] \ollabel{defn:aconv}
+  La \emph{conversión-$\alpha$} ($\aconv$) se define inductivamente como sigue:
+  \begin{enumerate}
+  \item Si $P \aconv Q$ y $Q \aconv R$, entonces $P \aconv R$.
+    \ollabel{defn:aconv1}
+  \item Si $P \aconvone Q$, entonces $P \aconv Q$. \ollabel{defn:aconv2}
+  \item $P \aconv P$. \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  $\lambd[x][f x]$ se convierte por $\alpha$ en $\lambd[y][f
+  y]$, y recíprocamente. En términos informales, ambas son funciones que
+  aceptan un argumento y devuelven $f$ aplicada a ese argumento, haciendo
+  referencia a la variable de entorno~$f$.
+
+  $\lambd[x][f x]$ no se convierte por $\alpha$ en $\lambd[x][g
+    x]$. En términos informales, hacen referencia respectivamente a las
+  variables de entorno $f$ y~$g$, y esto las convierte en funciones distintas:
+  se comportan de manera diferente en entornos donde $f$ y $g$ son distintas.
+\end{ex}
+
+\begin{prob}
+  ¿Son convertibles por $\alpha$ los siguientes pares de términos?
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ y $\lambd[y][\lambd[x][y]]$.
+  \item $\lambd[x][\lambd[y][x]]$ y $\lambd[c][\lambd[b][a]]$.
+  \item $\lambd[x][\lambd[y][x]]$ y $\lambd[c][\lambd[b][a]]$.
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  Si $P \aconvone Q$, entonces $\FV{P} = \FV{Q}$.
+\end{lem}
+
+\begin{proof}
+  Por inducción sobre la !!{derivation} de $P \aconvone Q$.
+  \begin{enumerate}
+  \item Si la última regla es \olref{defn:aconvone4}, entonces $P$ es de la
+    forma $\lambd[x][N]$ y $Q$ de la forma
+    $\lambd[y][\Subst{N}{y}{x}]$, con $x \neq y$, $y \notin \FV{N}$
+    y $\Subst{N}{y}{x}$ definida. Distinguimos casos según si
+    $x \in \FV{N}$:
+    \begin{enumerate}
+    \item Si $x \in \FV{N}$, entonces:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+      La segunda igualdad se sigue de \olref[sub]{thm:infv}.
+    \item Si $x \notin \FV{N}$, entonces:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{por \olref[sub]{thm:notinfv}} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item Los otros tres casos quedan como ejercicios.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][syn][alp]{lem:fv-one}.
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  Si $P \aconvone Q$, entonces $Q \aconvone P$.
+\end{lem}
+
+\begin{proof}
+  Inducción sobre la !!{derivation} de $P \aconvone Q$.
+  \begin{enumerate}
+  \item Si la última regla es \olref{defn:aconvone4}, entonces $P$ es de la
+    forma $\lambd[x][N]$ y $Q$ de la forma
+    $\lambd[y][\Subst{N}{y}{x}]$, donde $x \neq y$, $y \notin \FV{N}$
+    y $\Subst{N}{y}{x}$ está definida. Primero, tenemos $x \notin
+    \FV{\Subst{N}{y}{x}}$ por \olref[sub]{thm:clr}. Por
+    \olref[sub]{thm:inv}, se tiene que
+    $\Subst{\Subst{N}{y}{x}}{x}{y}$ no solo está definida, sino que también
+    es igual a~$N$. Entonces, por \olref{defn:aconvone4}, tenemos
+    $\lambd[y][\Subst{N}{y}{x}]
+    \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] =
+    \lambd[x][N]$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][syn][alp]{lem:inv}.
+\end{prob}
+
+\begin{thm}
+  La conversión-$\alpha$ es una relación de equivalencia sobre términos; es
+  decir, es reflexiva, simétrica y transitiva.
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Para cada término $M$, se puede cambiar $M$ por $M$ mediante
+    \emph{cero} cambios de variables ligadas.
+  \item Si $P$ se convierte por $\alpha$ en $Q$ mediante una serie de cambios
+    de variables ligadas, entonces, a partir de $Q$, podemos simplemente
+    invertir esos cambios (por \olref{lem:inv}) en el orden opuesto para
+    obtener~$P$.
+  \item Si $P$ se convierte por $\alpha$ en $Q$ mediante una serie de cambios
+    de variables ligadas, y $Q$ en $R$ mediante otra serie, entonces podemos
+    cambiar $P$ por $R$ aplicando primero la primera serie y después la segunda.
+  \end{enumerate}
+\end{proof}
+
+En adelante decimos que $M$ y $N$ son \emph{$\alpha$-equivalentes}, $M
+\aeq N$, si y solo si $M$ se convierte por $\alpha$ en $N$ (lo cual, como
+acabamos de mostrar, sucede si y solo si $N$ se convierte por $\alpha$ en~$M$).
+
+\begin{thm}\ollabel{thm:fv}
+  Si $M \aeq N$, entonces $\FV{M} = \FV{N}$.
+\end{thm}
+
+\begin{proof}
+  Es inmediato a partir de \olref{lem:fv-one}.
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  Si $R \aeq R'$ y $\Subst{M}{R}{y}$ está definida, entonces
+  $\Subst{M}{R'}{y}$ está definida y es $\alpha$-equivalente a
+  $\Subst{M}{R}{y}$.
+\end{lem}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[lam][syn][alp]{lem:sub:R}.
+\end{prob}
+
+Recuérdese que, en \olref[sub]{sec}, la sustitución no está definida en
+algunos casos; sin embargo, usando la conversión-$\alpha$ sobre términos,
+podemos hacer que la sustitución siempre esté definida mediante el renombrado
+de variables ligadas. El resultado preserva la equivalencia-$\alpha$, como se
+muestra en este teorema:
+
+\begin{thm}\ollabel{thm:sub}
+  Para cualesquiera $M$, $R$ e~$y$, existe $M'$ tal que $M \aeq M'$ y
+  $\Subst{M'}{R}{y}$ está definida. Además, si hay otro par $M'' \aeq M$ y
+  $R''$ para el cual $\Subst{M''}{R''}{y}$ está definida y $R'' \aeq R$,
+  entonces $\Subst{M'}{R}{y} \aeq \Subst{M''}{R''}{y}$.
+\end{thm}
+
+\begin{proof}
+  Por inducción fuerte sobre el tamaño de $M$:
+  \begin{enumerate}
+  \item $M$ es una variable~$z$: ejercicio.
+  \item Supóngase que $M$ es de la forma $\lambd[x][N]$. Elíjase una
+    variable $z$ distinta de $x$ e $y$, con $z \notin \FV{N}$ y
+    $z \notin \FV{R}$. Por hipótesis de inducción existe $N' \aeq N$
+    tal que $\Subst{N'}{z}{x}$ está definida. Así,
+    $\lambd[x][N] \aeq \lambd[x][N'] \aeq
+    \lambd[z][\Subst{N'}{z}{x}]$, por
+    \olref{defn:aconvone}\olref{defn:aconvone1} y
+    \olref{defn:aconvone}\olref{defn:aconvone4}.
+    Escribamos $P=\Subst{N'}{z}{x}$. La sustitución de una variable
+    por otra preserva el tamaño, de modo que $P$ tiene el mismo tamaño
+    que $N$, menor que el de $M$. Aplicamos de nuevo la hipótesis
+    inductiva, ahora a $P$, $R$ e $y$: existe $P' \aeq P$ tal que
+    $\Subst{P'}{R}{y}$ está definida. Por tanto,
+    $M'=\lambd[z][P']$ es $\alpha$-equivalente a $M$, y
+    $\Subst{M'}{R}{y}$ está definida porque $z \neq y$,
+    $z \notin \FV{R}$ y la sustitución en el cuerpo está definida.
+
+    Para la unicidad, un cambio de variable ligada preserva el árbol
+    de aplicaciones y abstracciones, los nombres de las variables
+    libres y la abstracción que liga cada aparición ligada. Las
+    sustituciones definidas en representantes $\alpha$-equivalentes
+    reemplazan exactamente las mismas apariciones libres de $y$ por
+    copias de términos $\alpha$-equivalentes; las condiciones de la
+    definición impiden toda captura. Los resultados tienen, pues,
+    la misma estructura de ligadura. Renombrando de dentro hacia fuera
+    las variables ligadas correspondientes con los mismos nombres
+    nuevos, todos distintos y ausentes de los términos originales,
+    se obtienen términos idénticos. Por tanto, los resultados son
+    $\alpha$-equivalentes. En el caso de abstracciones, si
+    $M''=\lambd[w][Q]$ y $R'' \aeq R$, esto da
+    \begin{multline*}
+      \Subst{(\lambd[z][P'])}{R}{y} =
+      \lambd[z][\Subst{P'}{R}{y}] \aeq {} \\
+      \lambd[w][\Subst{Q}{R''}{y}] =
+      \Subst{(\lambd[w][Q])}{R''}{y}.
+    \end{multline*}
+  \item $M$ es de la forma $(PQ)$: ejercicio.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Complete la demostración de \olref[lam][syn][alp]{thm:sub}.
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  Para cualesquiera $M$, $R$ e~$y$, existe un par $M'$ y $R'$ tal que
+  $M' \aeq M$, $R \aeq R'$ y $\Subst{M'}{R'}{y}$ está definida. Además, si
+  hay otro par $M'' \aeq M$ y $R'' \aeq R$ con $\Subst{M''}{R''}{y}$ definida,
+  entonces $\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$.
+\end{cor}
+
+\begin{proof}
+  Es inmediato a partir de \olref{thm:sub}.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,84 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{mvl}{seq}{int}
+
+\olsection{Introducción}
+
+El cálculo de secuentes para la lógica clásica es un sistema de
+!!{derivation} sencillo y eficiente. Si una lógica plurivalente se define
+mediante una matriz con un número finito de valores de verdad, es decir, si
+$V$ es finito, es posible proporcionar un cálculo de secuentes para ella. La
+idea para hacerlo surge de considerar el significado de los secuentes y la
+forma de las reglas de inferencia en el caso clásico.
+
+Recordemos ahora que un secuente
+\begin{align*}
+    !A_1, \dots, !A_m & \Sequent !B_1, \dots, !B_n
+\intertext{puede interpretarse como la !!{formula}}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+En otras palabras, !!a{valuation}~$\pAssign{v}$ \emph{satisface} un
+secuente $\Gamma \Sequent \Delta$ si y solo si $\pValue{v}(!A) = \False$
+para algún $!A \in \Gamma$, o bien $\pValue{v}(!A) = \True$ para algún
+$!A \in \Delta$. Con esta interpretación, los secuentes iniciales
+$!A \Sequent !A$ siempre están satisfechos, porque o bien
+$\pValue v(!A) = \True$ o bien $\pValue v(!A) = \False$.
+
+Estas son las reglas de inferencia para el condicional en~$\Log{LK}$, con las
+fórmulas laterales $\Gamma$, $\Delta$ omitidas:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+Si aplicamos la interpretación semántica anterior de un secuente, podemos
+leer la regla $\LeftR{\lif}$ como la afirmación de que, si
+$\pValue v(!A) = \True$ y $\pValue v(!B) = \False$, entonces
+$\pValue v(!A \lif !B) = \False$. Análogamente, la regla
+$\RightR{\lif}$ afirma que, si $\pValue v(!A) = \False$ o
+$\pValue v(!B) = \True$, entonces $\pValue v(!A \lif !B) = \True$. De
+hecho, estos condicionales son en realidad bicondicionales. En el caso de las
+reglas $\LeftR{\land}$ y $\RightR{\lor}$ en su formulación estándar, los
+condicionales correspondientes no serían bicondicionales. Pero existen
+versiones alternativas de estas reglas en las que sí lo son:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+Esta idea básica, aplicada a una lógica de $n$ valores, da como resultado un
+cálculo de secuentes con $n$ posiciones en lugar de dos, una para cada valor
+de verdad. Para una lógica trivalente con
+$V = \{\False, \Undef, \True\}$, un secuente es una expresión
+$\Gamma \mid \Pi \mid \Delta$. Está satisfecho en !!a{valuation}
+~$\pAssign v$ si y solo si $\pValue{v}(!A) = \False$ para algún
+$!A \in \Gamma$, o bien $\pValue{v}(!A) = \True$ para algún
+$!A \in \Delta$, o bien $\pValue{v}(!A) = \Undef$ para algún
+$!A \in \Pi$. En consecuencia, los secuentes iniciales
+$!A \mid !A \mid !A$ siempre están satisfechos.
+
+\end{document}

@@ -1,0 +1,131 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{trw}
+
+\olsection{Verdad en un mundo}
+
+Todo modelo modal determina qué !!{formula}s modales son verdaderas en
+cuáles de sus mundos. La relación «el modelo $\mModel{M}$ hace verdadera
+la !!{formula}~$!A$ en el mundo~$w$» es la noción básica de la semántica
+relacional. Esta relación se define inductivamente y coincide, para los
+operadores no modales, con la caracterización usual mediante tablas de
+verdad.
+
+\begin{defn}\ollabel{defn:mmodels}
+  La \emph{verdad de !!a{formula}~$!A$ en~$w$} dentro de un~$\mModel M$,
+  en símbolos $\mSat{M}{!A}[w]$, se define inductivamente como sigue:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Nunca $\mSat{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Siempre $\mSat{M}{\ltrue}[w]$}.}{}
+  \item $\mSat{M}{p}[w]$ si y solo si $w \in V(p)$.
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w]$ o $\mSat{M}{!C}[w]$} (o ambos).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat/{M}{!B}[w]$ o $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    o bien se cumplen tanto $\mSat{M}{!B}[w]$ como $\mSat{M}{!C}[w]$, o
+    bien no se cumplen ni $\mSat{M}{!B}[w]$ ni $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Box !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w']$ para todo $w' \in W$ tal que $Rww'$.}
+  \item\ollabel{defn:sub:mmodels-diamond}
+    \indcase{!A}{\Diamond !B}{$\mSat{M}{\indfrm}[w]$ si y solo si
+    $\mSat{M}{!B}[w']$ para al menos un $w' \in W$ tal que $Rww'$.}
+  \end{enumerate}
+\end{defn}
+
+Obsérvese que, por la cláusula~\olref{defn:sub:mmodels-box},
+!!a{formula}~$\Box !B$ es verdadera en~$w$ siempre que no exista
+ningún~$w'$ tal que $Rww'$. En tal caso, $\Box !B$ es verdadera
+\emph{vacuamente} en~$w$. Además, $\Box !B$ puede satisfacerse en~$w$
+aunque $!B$ no se satisfaga allí. La verdad de~$!B$ en~$w$ no garantiza
+la verdad de~$\Diamond !B$ en~$w$. Sí la garantiza, sin embargo, cuando
+$Rww$, por ejemplo, si $R$ es reflexiva. Si no existe ningún $w'$ tal
+que $Rww'$, entonces $\mSat/{M}{\Diamond !A}[w]$, para cualquier~$!A$.
+
+\begin{prob}
+  Considérese el modelo de \olref[nml][syn][rel]{fig:simple}. ¿Cuáles de
+  las siguientes afirmaciones se cumplen?
+    \begin{enumerate}
+    \item $\mSat{M}{q}[w_1]$;
+    \item $\mSat{M}{\lnot q}[w_3]$;
+    \item $\mSat{M}{p \lor q}[w_1]$;
+    \item $\mSat{M}{\Box (p \lor q)}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_3]$;
+    \item $\mSat{M}{\Box \bot}[w_3]$;
+    \item $\mSat{M}{\Diamond q}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_1]$;
+    \item $\mSat{M}{\lnot \Box\Box \lnot q}[w_1]$.
+    \end{enumerate}
+\end{prob}
+
+% Prove duality of \Box and \Diamond
+\begin{tagblock}{prvDiamond}
+\begin{prop}\ollabel{prop:dual}
+  \begin{enumerate}
+  \item $\mSat{M}{\Box !A}[w]$ si y solo si $\mSat{M}{\lnot\Diamond\lnot !A}[w]$.
+  \item $\mSat{M}{\Diamond !A}[w]$ si y solo si $\mSat{M}{\lnot\Box\lnot !A}[w]$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ si y solo si
+      $\mSat/{M}{\Diamond\lnot !A}[w]$, por definición de
+      $\mSat{M}{}[w]$. $\mSat{M}{\Diamond\lnot !A}[w]$ si y solo si,
+      para algún $w'$ tal que $Rww'$, $\mSat{M}{\lnot !A}[w']$. Por
+      tanto, $\mSat/{M}{\Diamond\lnot !A}[w]$ si y solo si, para todo
+      $w'$ tal que $Rww'$, $\mSat/{M}{\lnot !A}[w']$. También tenemos
+      que $\mSat/{M}{\lnot !A}[w']$ si y solo si $\mSat{M}{!A}[w']$.
+      En conjunto, $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ si y solo si,
+      para todo $w'$ tal que $Rww'$, $\mSat{M}{!A}[w']$. De nuevo por
+      definición de $\mSat{M}{}[w]$, esto ocurre si y solo si
+      $\mSat{M}{\Box !A}[w]$.
+    \item \iftag{probDiamond}{Ejercicio.}{$\mSat{M}{\lnot\Box\lnot !A}[w]$
+      si y solo si $\mSat/{M}{\Box\lnot !A}[w]$. $\mSat{M}{\Box\lnot !A}[w]$
+      si y solo si, para todo $w'$ tal que $Rww'$, $\mSat{M}{\lnot
+      !A}[w']$. Por tanto, $\mSat/{M}{\Box\lnot !A}[w]$ si y solo si,
+      para algún $w'$ tal que $Rww'$, $\mSat/{M}{\lnot !A}[w']$. También
+      tenemos que $\mSat/{M}{\lnot !A}[w']$ si y solo si
+      $\mSat{M}{!A}[w']$. En conjunto,
+      $\mSat{M}{\lnot\Box\lnot !A}[w]$ si y solo si, para algún~$w'$ tal
+      que $Rww'$, $\mSat{M}{!A}[w']$. De nuevo por definición de
+      $\mSat{M}{}[w]$, esto ocurre si y solo si $\mSat{M}{\Diamond
+        !A}[w]$.}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probDiamond}
+  Complete la demostración de \olref[nml][syn][trw]{prop:dual}.
+\end{probtag}
+\end{tagblock}
+
+\begin{prob}
+  Sea $\mModel{M} = \tuple{W, R, V}$ un modelo, y supongamos que
+  $w_1, w_2 \in W$ cumplen:
+  \begin{enumerate}
+  \item $w_1 \in V(p)$ si y solo si $w_2 \in V(p)$ (para toda !!{propositional variable} $p$); y
+  \item para todo $w \in W$: $Rw_1w$ si y solo si $Rw_2w$.
+  \end{enumerate}
+  Mediante inducción sobre las !!{formula}s, muestre que, para toda
+  !!{formula} $!A$, $\mSat{M}{!A}[w_1]$ si y solo si
+  $\mSat{M}{!A}[w_2]$.
+\end{prob}
+
+\begin{probtag}{prvDiamond}
+  Sea $\mModel{M} = \tuple{W, R, V}$. Muestre que
+  $\mSat{M}{\lnot\Diamond !A}[w]$ si y solo si
+  $\mSat{M}{\Box\lnot!A}[w]$.
+\end{probtag}
+
+\end{document}

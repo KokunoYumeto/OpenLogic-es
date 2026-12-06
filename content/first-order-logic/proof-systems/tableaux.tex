@@ -1,0 +1,31 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: tableaux
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{prf}{tab}} {\olfileid[es]{pl}{prf}{tab}}
+
+\olsection{\usetoken{P}{tableau}}
+
+Mientras que muchos sistemas de !!{derivation} operan con disposiciones de !!{sentence}s, los !!{tableau}s operan con !!{signed formula}s. !!^a{signed formula} es un par que consta de un signo de valor de verdad ($\True$ o $\False$) y !!a{sentence} \[
+\sFmla{\True}{!A} \text{ o } \sFmla{\False}{!A}.
+\] !!^a{tableau} consta de !!{signed formula}s organizadas en un árbol que se ramifica hacia abajo. Comienza con una serie de \emph{supuestos} y continúa con !!{signed formula}s que resultan de una de las !!{signed formula}s anteriores al aplicar una de las reglas de inferencia. Cada regla nos permite agregar una o más !!{signed formula}s al final de una rama, o dos !!{signed formula}s una al lado de la otra; en este caso, una rama se divide en dos, y las dos !!{signed
+  formula}s añadidas forman los extremos de las dos ramas.
+
+Una regla aplicada a una !!{signed formula} compleja da como resultado la adición de !!{signed formula}s que son sub!!{formula}s inmediatas. Las reglas vienen por parejas, una regla para cada uno de los dos signos.  Por ejemplo, la regla $\TRule{\True}{\land}$ se aplica a $\sFmla{\True}{!A \land !B}$ y permite la adición de las dos !!{signed formula}s $\sFmla{\True}{!A}$ y~$\sFmla{\True}{!B}$ al final de cualquier rama que contenga $\sFmla{\True}{!A \land !B}$, y la regla $\TRule{\False}{\land}$ permite dividir una rama agregando $\sFmla{\False}{!A}$ y $\sFmla{\False}{!B}$ uno al lado del otro. !!^a{tableau} está cerrado si cada una de sus ramas contiene un par coincidente de !!{signed formula}s $\sFmla{\True}{!A}$ y $\sFmla{\False}{!A}$.
+
+La relación $\Proves$ basada en !!{tableau}s se define de la siguiente manera: $\Gamma \Proves !A$ si y solo si hay algún conjunto finito~$\Gamma_0 = \{!B_1,
+\dots, !B_n\} \subseteq \Gamma$ tal que haya un !!{tableau} cerrado para los supuestos \[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} 
+\] Por ejemplo, aquí hay un !!{tableau} cerrado que muestra que $\Proves
+(!A \land !B) \lif !A$: \begin{oltableau} [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]} [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]} [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]} [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close] ] ] ] ] \end{oltableau}
+
+Un conjunto $\Gamma$ es inconsistente en el cálculo de !!{tableau}s si existe un !!{tableau} cerrado para supuestos \[
+\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} 
+\] para algunos $!B_i \in \Gamma$.
+
+Los !!{tableau}s fueron inventados de manera independiente por Evert Beth y Jaakko Hintikka en la década de 1950, y Raymond Smullyan los simplificó y popularizó. Son fáciles de usar, pues construir !!a{tableau} es un procedimiento muy sistemático. Por la naturaleza sistemática de los !!{tableau}s, se prestan bien a su implementación informática. Sin embargo, !!a{tableau} puede ser difícil de leer, y su relación con las demostraciones no siempre resulta evidente. El método es bastante general, y muchas lógicas diferentes poseen sistemas de !!{tableau}. Los !!{tableau}s también ayudan a encontrar !!{structure}s que satisfagan !!{sentence}s dadas (o conjuntos de ellas): si el conjunto es satisfacible, no tendrá ningún !!{tableau} cerrado; por tanto, todo !!{tableau} tendrá una rama abierta. Una !!{structure} que lo satisfaga puede ``leerse'' a partir de una rama abierta, siempre que se hayan aplicado en ella todas las reglas posibles. También existe una relación muy estrecha con el cálculo de secuentes: en esencia, un !!{tableau} cerrado es una !!{derivation} condensada del cálculo de secuentes, escrita en sentido inverso.
+
+\end{document}

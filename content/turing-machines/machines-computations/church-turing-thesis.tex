@@ -1,0 +1,49 @@
+% Part: computability
+% Chapter: tm-computations
+% Section: church-turing-thesis
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{tur}{mac}{ctt}
+\olsection{La tesis de Church--Turing}
+
+Se supone que las máquinas de Turing son un sustituto preciso del concepto
+de procedimiento efectivo. Turing pensaba que cualquiera que comprendiera
+tanto el concepto de procedimiento efectivo como el de máquina de Turing
+tendría la intuición de que todo cuanto pudiera hacerse mediante un
+procedimiento efectivo podría hacerlo una máquina de Turing. Esta
+afirmación se ve respaldada por el hecho de que todos los demás sustitutos
+precisos propuestos para el concepto de procedimiento efectivo resultan
+ser extensionalmente equivalentes al concepto de máquina de Turing; es
+decir, pueden computar exactamente el mismo conjunto de funciones. Esta
+afirmación se denomina \emph{tesis de Church--Turing}.
+
+\begin{defn}[Tesis de Church--Turing]
+La \emph{tesis de Church--Turing} afirma que todo cuanto sea computable
+mediante un procedimiento efectivo es computable por Turing.
+\end{defn}
+
+Se apela a la tesis de Church--Turing de dos maneras. El primer tipo de uso
+de la tesis de Church--Turing sirve como excusa para la pereza. Supóngase
+que tenemos una descripción de un procedimiento efectivo para computar
+algo, por ejemplo en «pseudocódigo». Entonces podemos invocar la tesis de
+Church--Turing para justificar la afirmación de que alguna máquina de
+Turing computa la misma función, aunque no la hayamos construido
+efectivamente.
+
+El otro uso de la tesis de Church--Turing es más interesante desde el punto
+de vista filosófico. Puede demostrarse que hay funciones que no pueden ser
+computadas por máquinas de Turing. A partir de esto y usando la tesis de
+Church--Turing, puede concluirse que no pueden computarse efectivamente
+mediante procedimiento alguno. En efecto, si existiera un procedimiento
+efectivo para computar una de esas funciones, de la tesis de Church--Turing
+se seguiría que habría una máquina de Turing que la computara. Por tanto,
+si podemos demostrar que no hay ninguna máquina de Turing que la compute,
+tampoco puede haber un procedimiento efectivo para computarla. En
+particular, se invoca la tesis de Church--Turing para afirmar que el llamado
+problema de la parada no solo no puede ser resuelto por máquinas de Turing,
+sino que no puede resolverse efectivamente en absoluto.
+
+\end{document}

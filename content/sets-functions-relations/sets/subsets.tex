@@ -1,0 +1,103 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: subsets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{set}{sub}
+\olsection{Subconjuntos y conjuntos potencia}
+
+\begin{explain}
+A menudo querremos comparar conjuntos. Una comparación evidente que podemos
+hacer es la siguiente: \emph{todo lo que está en un conjunto está también en
+el otro}. Esta situación es lo bastante importante como para introducir una
+notación nueva.
+\end{explain}
+
+\begin{defn}[Subconjunto]
+Si todo !!{element} de un conjunto $A$ es también !!a{element} de~$B$,
+decimos que $A$ es un \emph{subconjunto} de~$B$ y escribimos $A \subseteq B$.
+Si $A$ no es un subconjunto de~$B$, escribimos $A \not\subseteq B$.
+Si $A \subseteq B$ pero $A \neq B$, escribimos $A \subsetneq B$ y decimos que
+$A$ es un \emph{subconjunto propio} de $B$.
+\end{defn}
+
+\begin{ex}
+Todo conjunto es subconjunto de sí mismo, y $\emptyset$ es subconjunto de todo
+conjunto. El conjunto de los números naturales pares es subconjunto del
+conjunto de los números naturales. Además, $\{ a, b \} \subseteq \{ a, b, c
+\}$. Sin embargo, $\{ a, b, e \}$ no es subconjunto de $\{ a, b, c \}$.
+\end{ex}
+
+\begin{ex}
+El número $2$ es un !!{element} del conjunto de los enteros, mientras que el
+conjunto de los números pares es un subconjunto del conjunto de los enteros.
+No obstante, un conjunto puede ser \emph{a la vez} !!a{element} y subconjunto
+de otro conjunto; por ejemplo, $\{0\} \in \{0, \{0\}\}$ y también $\{0\}
+\subseteq \{0, \{0\}\}$.
+\end{ex}
+
+La extensionalidad ofrece un criterio de identidad para los conjuntos: $A =
+B$ si y solo si todo !!{element} de~$A$ es también !!a{element} de~$B$, y
+viceversa. La definición de ``subconjunto'' define $A \subseteq B$ precisamente
+como la primera mitad de este criterio: todo !!{element} de~$A$ es también
+!!a{element} de~$B$. Por supuesto, la definición se aplica asimismo si
+intercambiamos $A$ y $B$: es decir, $B \subseteq A$ si y solo si todo
+!!{element} de~$B$ es también !!a{element} de~$A$. Esto, a su vez, es
+exactamente la parte ``y viceversa'' de la extensionalidad. En otras palabras,
+la extensionalidad implica que dos conjuntos son iguales si y solo si cada uno
+es subconjunto del otro.
+
+\begin{prop}
+$A = B$ si y solo si $A \subseteq B$ y $B \subseteq A$.
+\end{prop}
+
+Este es también un buen momento para introducir alguna notación útil. Al
+definir cuándo $A$ es subconjunto de~$B$ dijimos que ``todo !!{element}
+de~$A$ es \dots'', y completamos ``$\dots$'' con ``!!a{element} de $B$''.
+Pero esta \emph{forma} de expresión es tan común que conviene introducir una
+notación formal para ella.
+
+\begin{defn}\ollabel{forallxina}
+$(\forall x \in A)\phi$ abrevia $\forall x(x \in A \lif
+\phi)$. De modo análogo, $(\exists x \in A)\phi$ abrevia $\exists x(x
+\in A \land \phi)$.
+\end{defn}
+
+Con esta notación podemos decir que $A \subseteq B$ si y solo si $(\forall
+x \in A)x \in B$.
+
+Consideremos ahora un tipo particular de conjunto: el conjunto de todos los
+subconjuntos de un conjunto dado.
+
+\begin{defn}[Conjunto potencia]
+El conjunto formado por todos los subconjuntos de un conjunto~$A$ se llama
+\emph{conjunto potencia de}~$A$ y se escribe $\Pow{A}$.
+  \[
+    \Pow{A} = \Setabs{B}{B \subseteq A} 
+  \]
+\end{defn}
+
+\begin{ex}
+¿Cuáles son todos los subconjuntos posibles de $\{ a, b, c \}$? Son:
+$\emptyset$, $\{a \}$, $\{b\}$, $\{c\}$, $\{a, b\}$, $\{a, c\}$, $\{b,
+c\}$ y $\{a, b, c\}$. El conjunto de todos estos subconjuntos es
+$\Pow{\{a,b,c\}}$:
+\[
+\Pow{\{ a, b, c \}} = \{\emptyset, \{a \}, \{b\}, \{c\}, \{a, b\},
+\{b, c\}, \{a, c\}, \{a, b, c\}\}
+\]
+\end{ex}
+
+\begin{prob}
+Enumere todos los subconjuntos de $\{a, b, c, d\}$.
+\end{prob}
+
+\begin{prob}
+Demuestre que, si $A$ tiene $n$ !!{element}s, entonces $\Pow{A}$ tiene $2^n$
+!!{element}s.
+\end{prob}
+
+\end{document}

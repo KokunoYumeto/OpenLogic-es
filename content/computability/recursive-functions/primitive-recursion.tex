@@ -1,0 +1,130 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: primitive-recursion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{pre}
+\olsection{Recursión primitiva}
+
+Una característica de los números naturales es que todo número natural puede
+alcanzarse a partir de~$0$ aplicando un número finito de veces la operación
+sucesor~$+1$: todo número natural es~$0$ o el sucesor de \dots{} el sucesor
+de~$0$. Una manera de especificar una función~$h\colon\Nat \to \Nat$
+aprovechando este hecho es la siguiente: (a)~especificar cuál es el valor de
+$h$ para el argumento~$0$ y (b)~especificar también cómo computar, dado el
+valor de $h(x)$, el valor de $h(x+1)$. El punto (a) nos dice directamente
+cuál es $h(0)$, por lo que $h$~queda definida para~$0$. Utilizando ahora la
+instrucción dada por (b) para $x=0$, podemos computar
+$h(1) = h(0+1)$ a partir de~$h(0)$. Utilizando las mismas instrucciones para
+$x=1$, computamos $h(2) = h(1+1)$ a partir de~$h(1)$, y así sucesivamente.
+Para todo número natural~$x$, acabaremos alcanzando el paso en el que
+definimos $h(x+1)$ a partir de $h(x)$ y, por tanto, $h(x)$ queda definida
+para todo $x \in \Nat$.
+
+Por ejemplo, supongamos que especificamos $h\colon \Nat \to \Nat$ mediante
+las dos ecuaciones siguientes:
+\begin{align*}
+h(0) & =  1\\
+h(x+1) & =  2 \cdot h(x)
+\end{align*}
+Si ya sabemos multiplicar, estas ecuaciones nos proporcionan la información
+requerida para los puntos (a) y~(b) anteriores. Aplicando sucesivamente la
+segunda ecuación, obtenemos
+\begin{align*}
+  h(1) & = 2\cdot h(0) = 2,\\
+  h(2) & = 2\cdot h(1) = 2\cdot 2,\\
+  h(3) & = 2 \cdot h(2) = 2\cdot 2 \cdot 2,\\
+  & \vdots
+\end{align*}
+Vemos que la función~$h$ que hemos especificado es $h(x) = 2^x$.
+
+La propiedad característica de los números naturales garantiza que solo
+existe una función~$h$ que cumpla estos dos criterios. Un par de ecuaciones
+como estas se denomina \emph{definición por recursión primitiva} de la
+función~$h$. Se llama así porque definimos~$h$ «recursivamente», es decir,
+la definición, en concreto la segunda ecuación, incluye la propia $h$ en el
+lado derecho. Es «primitiva» porque, al definir $h(x+1)$, solo utilizamos el
+valor~$h(x)$, es decir, el valor inmediatamente anterior. Esta es la manera
+más sencilla de definir recursivamente una función sobre~$\Nat$.
+
+Podemos definir por recursión primitiva funciones aún más fundamentales,
+como la suma y la multiplicación. En estos casos, sin embargo, las funciones en cuestión son binarias. Fijamos una de las posiciones de
+argumento y utilizamos la otra para la recursión. Por ejemplo, para definir
+$\Add(x, y)$ podemos fijar~$x$ y definir primero el valor para $y=0$ y luego
+el de $y+1$ en términos de~$y$. Como $x$ está fijo, aparecerá tanto en el
+lado izquierdo como en el derecho de las ecuaciones definitorias.
+\begin{align*}
+\Add(x,0) & =  x\\
+\Add(x,y+1) & =  \Add(x,y)+1
+\end{align*}
+Estas ecuaciones especifican el valor de $\Add$ para todos los valores de
+$x$ \emph{y}~$y$. Para hallar $\Add(2,3)$, por ejemplo, aplicamos las
+ecuaciones definitorias para $x = 2$: usamos la primera para hallar
+$\Add(2,0) = 2$ y luego la segunda para hallar sucesivamente
+$\Add(2,1) = 2 + 1 = 3$, $\Add(2, 2) = 3 + 1 = 4$ y
+$\Add(2, 3) = 4 + 1 = 5$.
+
+En la definición de $\Add$ utilizamos $+$ en el lado derecho de la segunda
+ecuación, pero únicamente para sumar~$1$. En otras palabras, utilizamos la
+función sucesor $\Succ(z) = z+1$ y la aplicamos al valor anterior
+$\Add(x,y)$ para definir $\Add(x,y+1)$. Podemos concebir, por tanto, la
+definición recursiva como dada mediante una única función que aplicamos al
+valor anterior. Sin embargo, no causa ningún problema ---y a veces es
+necesario--- permitir que la función dependa no solo del valor anterior,
+sino también de $x$ y~$y$. Considérese:
+\begin{align*}
+  \Mult(x,0) & =  0 \\
+  \Mult(x,y+1) & =  \Add(\Mult(x,y),x)
+\end{align*}
+Esta es una definición recursiva primitiva de una función $\Mult$ obtenida
+aplicando la función $\Add$ tanto al valor anterior $\Mult(x,y)$ como al
+primer argumento~$x$. También define la función~$\Mult(x,y)$ para todos los
+argumentos $x$ e~$y$. Por ejemplo, $\Mult(2,3)$ queda determinada computando
+sucesivamente $\Mult(2,0)$, $\Mult(2,1)$, $\Mult(2,2)$ y~$\Mult(2,3)$:
+\begin{align*}
+  \Mult(2,0) & = 0\\
+  \Mult(2,1) & = \Mult(2,0+1) =
+  \Add(\Mult(2,0), 2) = \Add(0, 2) = 2\\
+  \Mult(2,2) & = \Mult(2,1+1) =
+  \Add(\Mult(2,1), 2) = \Add(2, 2) = 4\\
+  \Mult(2,3) & = \Mult(2,2+1) =
+  \Add(\Mult(2,2), 2) = \Add(4, 2) = 6
+\end{align*}
+
+El esquema general es el siguiente: para dar una definición recursiva
+primitiva de una función~$h(x_0, \dots, x_{k-1}, y)$, proporcionamos dos
+ecuaciones. La primera define el valor de $h(x_0, \dots, x_{k-1}, 0)$ sin
+hacer referencia a~$h$. La segunda define el valor de
+$h(x_0, \dots, x_{k-1}, y+1)$ en términos de
+$h(x_0, \dots, x_{k-1}, y)$, los otros argumentos $x_0$,
+\dots,~$x_{k-1}$ e~$y$. En esa segunda ecuación solo puede utilizarse el
+valor inmediatamente anterior de~$h$. Si concebimos las operaciones dadas
+por los lados derechos de estas dos ecuaciones como funciones $f$ y~$g$,
+entonces el esquema general para definir una función nueva~$h$ por recursión
+primitiva es:
+\begin{align*}
+  h(x_0, \dots, x_{k-1}, 0) & = f(x_0, \dots, x_{k-1})\\
+  h(x_0, \dots, x_{k-1}, y+1) & =
+  g(x_0, \dots, x_{k-1}, y, h(x_0, \dots, x_{k-1}, y))
+\end{align*}
+En el caso de $\Add$, tenemos $k=1$ y $f(x_0) = x_0$ (la función identidad),
+y $g(x_0, y, z) = z + 1$ (la función ternaria que devuelve el
+sucesor de su tercer argumento):
+\begin{align*}
+  \Add(x_0, 0) & = f(x_0) = x_0\\
+  \Add(x_0, y+1) & = g(x_0, y, \Add(x_0, y)) =
+  \Succ(\Add(x_0, y))
+\end{align*}
+En el caso de $\Mult$, tenemos $f(x_0) = 0$ (la función constante que siempre
+devuelve~$0$) y $g(x_0, y, z) = \Add(z,x_0)$ (la función ternaria
+que devuelve la suma de sus argumentos último y primero):
+\begin{align*}
+  \Mult(x_0,0) & =  f(x_0) = 0 \\
+  \Mult(x_0,y+1) & =  g(x_0, y, \Mult(x_0,y)) =
+  \Add(\Mult(x_0,y), x_0)
+\end{align*}
+
+\end{document}

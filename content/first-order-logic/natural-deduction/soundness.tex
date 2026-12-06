@@ -1,0 +1,115 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL} {\olfileid[es]{fol}{ntd}{sou}} {\olfileid[es]{pl}{ntd}{sou}} \olsection{Corrección}
+
+\begin{explain} Un sistema de !!{derivation}, como la deducción natural, es \emph{correcto} si no permite !!{derive} conclusiones que en realidad no se siguen de los supuestos. La corrección es, por tanto, una especie de propiedad de seguridad garantizada para los sistemas de !!{derivation}. Según la noción de teoría de la demostración considerada, queremos saber, por ejemplo, que \begin{enumerate} \item cada !!{sentence} !!{derivable} es \iftag{FOL}{válida}{una tautología}; \item si !!a{sentence} es !!{derivable} de otras, también es consecuencia lógica de ellas; \item si un conjunto de !!{sentence}s es inconsistente, es insatisfacible. \end{enumerate} Estas son propiedades fundamentales de un sistema de !!{derivation}. Si alguna falla, el sistema de !!{derivation} es defectuoso: permitiría !!{derive} demasiado. Por ello, establecer la corrección de un sistema de !!{derivation} es de suma importancia. \end{explain}
+
+\begin{thm}[Corrección] \ollabel{thm:soundness} Si $!A$ es !!{derivable} de los supuestos !!{undischarged}s $\Gamma$, entonces $\Gamma \Entails !A$. \end{thm}
+
+\begin{proof} Sea $\delta$ !!a{derivation} de $!A$. Procedemos por inducción sobre el número de inferencias en~$\delta$.
+
+Para la base de inducción mostramos la afirmación si el número de inferencias es~$0$. En este caso, $\delta$ consta únicamente de una única !!{sentence}~$!A$, es decir, un supuesto. Ese supuesto es !!{undischarged}, ya que los supuestos solo pueden ser !!{discharged}s mediante inferencias, y no hay inferencias.  Entonces, cualquier \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} que satisfaga todos los supuestos !!{undischarged}s de la demostración también satisface~$!A$.
+
+Ahora vamos al paso inductivo. Supongamos que $\delta$ contiene~$n$ inferencias. Las premisas de la inferencia más baja se pueden !!{derive} utilizando sub!!{derivation}s, cada una de las cuales contiene menos de~$n$ inferencias.  Asumimos la hipótesis de inducción: las premisas de la inferencia más baja se siguen lógicamente de los supuestos !!{undischarged}s de las sub!!{derivation}s que terminan en esas premisas.  Tenemos que demostrar que la conclusión~$!A$ se sigue lógicamente de los supuestos !!{undischarged}s de toda la demostración.
+
+Distinguimos los casos según el tipo de inferencia más baja. Primero, consideramos las posibles inferencias con una sola premisa.
+
+\begin{enumerate} \item Supongamos que la última inferencia es \Intro{\lnot}: La !!{derivation} tiene la forma \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Intro{\lnot}}{n}
+    \UnaryInfC{$\lnot !A$}
+  \end{prooftree} Por hipótesis de inducción, $\lfalse$ se sigue lógicamente de los supuestos !!{undischarged}s $\Gamma \cup \{!A\}$ de~$\delta_1$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}. Necesitamos demostrar que, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, entonces $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$. Supongamos, para obtener una contradicción, que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, pero $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$, es decir, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Esto significaría que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$. Esto es contrario a nuestra hipótesis de inducción. Entonces, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$.
+
+\item La última inferencia es \Elim{\land}: Hay dos variantes: $!A$ o $!B$ pueden inferirse de la premisa $!A \land !B$. Consideremos el primer caso. La !!{derivation}~$\delta$ se ve así: \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \land !B$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+  \end{prooftree} Por hipótesis de inducción, $!A \land !B$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma$ de~$\delta_1$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}. Necesitamos demostrar que, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, entonces $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Supongamos que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. Por nuestra hipótesis de inducción ($\Gamma \Entails !A \land !B$), sabemos que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$. Por definición, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ si y solo si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ y $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$.  (El caso en el que $!B$ se infiere de $!A \land !B$ se maneja de manera similar). \item La última inferencia es \Intro{\lor}: Hay dos variantes: $!A
+  \lor !B$ se puede inferir de la premisa~$!A$ o la premisa~$!B$. Consideremos el primer caso. La !!{derivation} tiene la forma \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \RightLabel{\Intro{\lor}}
+    \UnaryInfC{$!A \lor !B$}
+  \end{prooftree} Por hipótesis de inducción, $!A$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma$ de~$\delta_1$.  Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}. Necesitamos demostrar que, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, entonces $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. Supongamos que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$; entonces $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ puesto que $\Gamma \Entails !A$ (la hipótesis de inducción). Entonces también debe darse el caso de que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$.  (El caso en el que $!A
+  \lor !B$ se infiere de~$!B$ se maneja de manera similar). \item La última inferencia es \Intro{\lif}: $!A \lif !B$ se infiere de una subdemostración con supuesto~$!A$ y conclusión~$!B$, es decir, \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!B$}
+    \DischargeRule{\Intro{\lif}}{n}
+    \UnaryInfC{$!A \lif !B$}
+  \end{prooftree} Por hipótesis de inducción, $!B$ se sigue lógicamente de los supuestos !!{undischarged}s de~$\delta_1$, es decir, $\Gamma \cup \{!A\} \Entails
+  !B$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}. Los supuestos !!{undischarged}s de~$\delta$ son simplemente $\Gamma$, ya que $!A$ se descarga en la última inferencia. Entonces necesitamos demostrar que $\Gamma \Entails !A \lif !B$.  Para obtener una contradicción, supongamos que para alguna \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ pero $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Entonces, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ y $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Pero por hipótesis, $!B$ es consecuencia lógica de $\Gamma \cup \{!A\}$, es decir, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, lo cual es una contradicción. Entonces, $\Gamma \Entails !A \lif !B$.
+
+\item La última inferencia es \FalseInt: Aquí, $\delta$ termina en \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \RightLabel{\FalseInt}
+    \UnaryInfC{$!A$}
+  \end{prooftree} Por hipótesis de inducción, $\Gamma \Entails \lfalse$. Tenemos que demostrar que $\Gamma \Entails !A$. Supongamos que no; luego, para alguna~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ tenemos $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ y $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. Pero siempre tenemos $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$, por lo que esto significaría que $\Gamma \Entails/ \lfalse$, contrariamente a la hipótesis de inducción.
+
+\item La última inferencia es \FalseCl: Ejercicio.\iftag{FOL}{ \item La última inferencia es \Intro{\lforall}: Entonces $\delta$ tiene la forma \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+  \end{prooftree} La premisa $!A(a)$ es consecuencia lógica de los supuestos !!{undischarged}s $\Gamma$ por hipótesis de inducción.  Considere alguna estructura, $\Struct{M}$, tal que $\Sat{M}{\Gamma}$.  Necesitamos demostrar que $\Sat{M}{\lforall[x][!A(x)]}$. Dado que $\lforall[x][!A(x)]$ es !!a{sentence}, esto significa que tenemos que mostrar que para cada asignación de variables~$s$, $\Sat{M}{!A(x)}[s]$ (\olref[syn][ass]{prop:sat-quant}). Dado que $\Gamma$ se compone enteramente de oraciones, $\Sat{M}{!B}[s]$ para todo $!B \in \Gamma$ por \olref[syn][sat]{defn:satisfaction}.  Sea $\Struct{M'}$ como $\Struct{M}$ excepto que $\Assign{a}{M'} = s(x)$.  Dado que $a$ no aparece en~$\Gamma$, $\Sat{M'}{\Gamma}$ por \olref[syn][ext]{cor:extensionality-sent}. Puesto que $\Gamma \Entails
+  !A(a)$, $\Sat{M'}{!A(a)}$.  Ya que $!A(a)$ es !!a{sentence}, $\Sat{M'}{!A(a)}[s]$ por \olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!A(x)}[s]$ si y solo si $\Sat{M'}{!A(a)}$ por \olref[syn][ext]{prop:ext-formulas} (recordemos que $!A(a)$ es solo $\Subst{!A(x)}{a}{x}$). Entonces, $\Sat{M'}{!A(x)}[s]$. Dado que $a$ no aparece en~$!A(x)$, por \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!A(x)}[s]$. Pero $s$ era una asignación de variables arbitraria, por lo que $\Sat{M}{\lforall[x][!A(x)]}$.    \item La última inferencia es \Intro{\lexists}: Ejercicio.
+
+\item La última inferencia es \Elim{\forall}: Ejercicio. }{} \end{enumerate}
+
+Ahora consideremos las posibles inferencias con varias premisas: \Elim{\lor}, \Intro{\land}, \Elim{\lnot}, \iftag{FOL}{\Elim{\lif} y \Elim{\lexists}}{y \Elim{\lif}}. \begin{enumerate}
+
+\item La última inferencia es \Intro{\land}. $!A \land !B$ se infiere de las premisas $!A$ y $!B$ y $\delta$ tiene la forma \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+    \RightLabel{\Intro{\land}}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree} Por hipótesis de inducción, $!A$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma_1$ de~$\delta_1$ y $!B$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma_2$ de~$\delta_2$. Los supuestos !!{undischarged}s de~$\delta$ son $\Gamma_1 \cup
+  \Gamma_2$, por lo que tenemos que demostrar que $\Gamma_1 \cup \Gamma_2 \Entails
+  !A \land !B$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} con $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$, debe darse el caso de que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ como $\Gamma_1 \Entails !A$, y puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ puesto que $\Gamma_2 \Entails
+  !B$. Por ambas cosas, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.    \item La última inferencia es \Elim{\lor}: Ejercicio.
+
+\item La última inferencia es \Elim{\lif}. $!B$ se infiere de las premisas $!A \lif !B$ y~$!A$. La !!{derivation}~$\delta$ se ve así: \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \lif !B$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lif}}
+    \BinaryInfC{$!B$}
+  \end{prooftree} Por hipótesis de inducción, $!A \lif !B$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma_1$ de~$\delta_1$ y $!A$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma_2$ de~$\delta_2$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}. Necesitamos demostrar que, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup
+    \Gamma_2}$, entonces $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Supongamos que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Puesto que $\Gamma_1 \Entails !A \lif !B$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A
+    \lif !B}$. Puesto que $\Gamma_2 \Entails !A$, tenemos $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Esto significa que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ (porque si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, tendríamos $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, lo cual contradice~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$).
+
+\item La última inferencia es \Elim{\lnot}: Ejercicio.    \tagitem{FOL}{La última inferencia es \Elim{\lexists}: Ejercicio.}{} \end{enumerate} \end{proof}
+
+\tagprob{FOL} \begin{prob} Complete la demostración de \olref[fol][ntd][sou]{thm:soundness}. \end{prob}
+\tagendprob
+
+\tagprob{notFOL} \begin{prob} Complete la demostración de \olref[pl][ntd][sou]{thm:soundness}. \end{prob}
+\tagendprob
+
+\begin{cor} \ollabel{cor:weak-soundness} Si $\Proves !A$, entonces $!A$ es \iftag{FOL}{válida}{una tautología}. \end{cor}
+
+\begin{cor} \ollabel{cor:consistency-soundness} Si $\Gamma$ es satisfacible, entonces es consistente. \end{cor}
+
+\begin{proof} Demostramos la contraposición.  Supongamos que $\Gamma$ no es consistente. Entonces $\Gamma \Proves \lfalse$, es decir, hay !!a{derivation} de $\lfalse$ a partir de supuestos !!{undischarged}s en~$\Gamma$. Por \olref{thm:soundness}, cualquier \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} que satisfaga $\Gamma$ debe satisfacer $\lfalse$.  Dado que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ para cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, ninguna \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} puede satisfacer $\Gamma$, es decir, $\Gamma$ no es satisfacible. \end{proof}
+
+\end{document}

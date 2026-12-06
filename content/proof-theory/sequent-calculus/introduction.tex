@@ -1,0 +1,130 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{seq}{int}
+
+\olsection{Introducción}
+
+Los cálculos de secuentes son sistemas de !!{proof} que fueron introducidos
+en la década de 1930 por Gerhard Gentzen. No se concibieron tanto como un
+método práctico para demostrar resultados. Más bien, Gentzen los utilizó para
+poder demostrar ciertos resultados sobre la posible estructura de las
+!!{proof}s y sus propiedades. Esta clase de preguntas es precisamente la
+que ocupa a la teoría de la demostración.
+
+Los cálculos de secuentes operan con \emph{secuentes}, como su nombre indica,
+y no con !!{formula}s. Un secuente es un par de secuencias o multiconjuntos de
+!!{formula}s. Los sistemas originales de Gentzen (\Log{LK} y \Log{LJ}) usaban
+secuencias; en la actualidad, quienes estudian teoría de la demostración
+prefieren usar multiconjuntos. Un multiconjunto es como un conjunto, salvo que
+puede contener un !!{element} más de una vez. Sin embargo, al igual que en los
+conjuntos, el orden de los !!{element}s no importa. Así, las expresiones
+$\{!A, !A, !B\}$ y $\{!A, !B, !A\}$ describen el mismo multiconjunto, pero
+ese multiconjunto es distinto de $\{!A, !B\}$ y de $\{!A, !A, !B, !B\}$,
+pues estos últimos contienen cantidades de $!A$ y $!B$ distintas de las del
+primero.
+
+Tradicionalmente, los multiconjuntos de !!{formula}s de la teoría de la
+demostración se escriben con letras griegas mayúsculas. Por tanto, cuando
+escribimos $\Gamma$, $\Delta$, $\Pi$, $\Lambda$ o $\Theta$, entendemos que
+son multiconjuntos de !!{formula}s de la lógica con la que estemos trabajando.
+También por tradición, en lugar de escribir $\tuple{\Gamma, \Delta}$, se
+separan los dos componentes mediante un símbolo de secuente; usamos~$\Sequent$.
+
+\begin{defn}[Secuente]
+Un \emph{secuente} es una expresión de la forma
+\[
+\Gamma \Sequent \Delta
+\]
+donde $\Gamma$ y $\Delta$ son multiconjuntos finitos (posiblemente vacíos) de
+!!{formula}s. $\Gamma$ se denomina \emph{antecedente}, mientras que
+$\Delta$ se denomina \emph{sucedente}.
+\end{defn}
+
+Sea $!G$~la conjunción de las !!{formula}s de~$\Gamma$ (tomando como
+conjunción vacía~$\ltrue$) y sea $!D$~la disyunción de las !!{formula}s
+de~$\Delta$ (tomando como disyunción vacía~$\lfalse$). Entonces el secuente
+$\Gamma \Sequent \Delta$ es verdadero (en alguna estructura~$\Struct{M}$)
+si y solo si $!G \lif !D$ es verdadero. En lógica clásica, esto equivale a
+decir que alguna de las !!{formula}s de~$\Gamma$ es falsa o alguna de las
+!!{formula}s de~$\Delta$ es verdadera.
+
+Si $\Gamma$ es un multiconjunto de !!{formula}s, escribimos $\Gamma, !A$ (o
+$!A, \Gamma$) para el resultado de añadir $!A$ a~$\Gamma$. Si $\Delta$
+también es un multiconjunto de !!{formula}s, entonces $\Gamma, \Delta$ es la
+unión multiconjuntista de las dos secuencias: si $\Gamma$ contiene $!A$ con
+\emph{multiplicidad}~n (es decir, contiene $n$ copias de~$!A$) y $\Delta$
+con multiplicidad~$m$, entonces $\Gamma, \Delta$ contiene $!A$ con
+multiplicidad~$n+m$. Si el multiconjunto de uno de los lados de un secuente
+es vacío, normalmente dejamos un espacio en blanco. Por ejemplo,
+$\Sequent !A$ es el secuente con antecedente vacío cuyo sucedente contiene
+$!A$ con multiplicidad~$1$.
+
+!!^a{proof} del cálculo de secuentes es un árbol de secuentes, donde los
+secuentes superiores (o iniciales) son axiomas del sistema considerado y, si
+un secuente aparece debajo de uno o dos secuentes, debe seguirse correctamente
+de ellos mediante una regla de inferencia del sistema. Consideraremos primero
+dos sistemas de secuentes diferentes para la lógica clásica, $\Log{G1c}$
+y~$\Log{G3c}$. Sus axiomas y reglas aparecen en
+\cref{pt:seq:int:tab:G1c,pt:seq:int:tab:G3c}. \oliflabeldef{fol:seq::chap}{ (El
+sistema original de Gentzen \Log{LK} se describe en \olref[fol][seq][]{chap}.)}{}
+
+\subfile{rules-G1c}
+\subfile{rules-G3c}
+
+Los sistemas presentan diferencias sutiles, y estas diferencias hacen que
+tengan propiedades teórico-demostrativas distintas. \Log{G1c} tiene axiomas
+$!A \Sequent !A$ sin que se permitan otras !!{formula}s. \Log{G3c} tiene
+axiomas de la forma $!C, \Gamma \Sequent \Delta, !C$ con !!{formula}s
+«laterales» arbitrarias en $\Gamma$ y~$\Delta$, pero la !!{formula}~$!C$ que
+aparece a ambos lados debe ser \emph{atómica}. \Log{G1c} tiene dos versiones
+de cada una de las reglas $\LeftR{\land}$ y $\RightR{\lor}$, mientras que
+\Log{G3c} solo tiene una de cada una. Además, \Log{G1c} tiene «reglas
+estructurales» adicionales denominadas «contracción»
+(\LeftR{\Contraction}, \RightR{\Contraction}) y «debilitamiento»
+(\LeftR{\Weakening}, \RightR{\Weakening}).
+
+Los sistemas \Log{G1c} y \Log{G3c} resultan ser correctos y completos para
+la lógica clásica. En otras palabras, todo secuente !!{provable} en estos
+sistemas es verdadero en toda !!{structure}, y todo secuente verdadero en
+toda !!{structure} tiene !!a{proof}. Por tanto, la pregunta de
+\emph{si} un secuente tiene !!a{proof} también puede responderse mediante
+otros métodos de la lógica (por ejemplo, los de la teoría de modelos). Y,
+puesto que ambos sistemas demuestran exactamente los secuentes verdaderos en
+toda !!{structure}, en particular demuestran los mismos secuentes.
+
+Sin embargo, la teoría de la demostración no se ocupa solo de \emph{si} algo
+es demostrable, sino de \emph{cómo}. Quienes la estudian consideran preguntas
+como «¿Puede evitarse siempre cierta regla?», «¿Puede añadirse esta regla al
+sistema sin que con ello nuevos secuentes se vuelvan demostrables?» o «¿Pueden
+transformarse !!{proof}s de un sistema en !!{proof}s de otro?». Si la respuesta
+a una pregunta así es «sí», la demostración de este hecho suele hacerse por
+inducción sobre la complejidad de las !!{proof}s o, de manera equivalente, por
+inducción sobre la estructura de las !!{proof}s. Esto proporciona no solo una
+demostración del hecho (por ejemplo, si \Log{G1c} demuestra un secuente,
+entonces \Log{G3c} demuestra el mismo secuente), sino también un procedimiento
+(por ejemplo, para transformar !!{proof}s de~\Log{G1c} en !!{proof}s
+de~\Log{G3c}).
+
+Un resultado central de la teoría de la demostración es el \emph{teorema de
+eliminación del corte}. Este muestra que podemos añadir la regla de corte
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+a los sistemas de secuentes sin cambiar qué secuentes son !!{provable}.
+Además, la demostración proporciona un método que transforma cualquier
+!!{proof} que use las reglas de \Log{G1c} (o \Log{G3c}) junto con \Cut{} en
+otra que solo usa las reglas de \Log{G1c} (o \Log{G3c}). En otras palabras,
+este procedimiento «elimina» la regla \Cut{} de las !!{proof}s que la usan;
+de ahí el nombre.
+
+\end{document}

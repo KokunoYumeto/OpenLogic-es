@@ -1,0 +1,45 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{int}{sub}
+
+\olsection{Sustitución}
+
+Examinaremos un ejemplo para ilustrar cómo encajan las distintas piezas y
+cómo el desarrollo de la sintaxis y la semántica sienta las bases de
+nuestras investigaciones posteriores más avanzadas. Nuestros sistemas de !!{derivation} deben permitirnos !!{derive} $\Atom{\Obj P}{\Obj a}$ a partir
+de $\lforall[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$. Quizá incluso queramos
+formularlo como una regla de inferencia. Sin embargo, para hacerlo debemos
+poder enunciarla con la máxima generalidad: no solo para $\Obj P$, $\Obj a$
+y $\Obj v_0$, sino para cualquier !!{formula}~$!A$, cualquier término~$t$ y
+cualquier !!{variable}~$x$. (Recuérdese que los !!{constant}s son términos,
+pero también consideraremos términos más complejos construidos a partir de
+!!{constant}s y !!{function}s.) Así pues, queremos poder decir algo como:
+«siempre que se haya derivado $\lforall[x][!A(x)]$, está justificado
+inferir~$!A(t)$, que es el resultado de eliminar $\lforall[x]$ y reemplazar
+$x$ por~$t$». Pero ¿qué significa exactamente «reemplazar $x$ por~$t$»?
+¿Cuál es la relación entre $!A(x)$ y~$!A(t)$? ¿Funciona esto siempre?
+
+Para precisarlo, definimos la operación de \emph{sustitución}. En realidad,
+la sustitución es delicada, porque no podemos limitarnos a reemplazar todas
+las apariciones de~$x$ en~$!A$ por~$t$, y no todo~$t$ puede sustituir a
+cualquier~$x$. Volveremos a tratar esta cuestión mediante definiciones
+inductivas. Pero, una vez hecho esto, especificar una regla de inferencia
+como «inferir $!A(t)$ a partir de $\lforall[x][!A(x)]$» se convierte en una
+definición precisa. Además, podremos mostrar que se trata de una buena regla
+de inferencia, en el sentido de que $\lforall[x][!A(x)]$ tiene como
+consecuencia lógica~$!A(t)$. Sin embargo, para demostrarlo debemos probar de nuevo
+algo que, a primera vista, quizá suscite la pregunta «¿por qué hacemos
+esto?». El hecho de que $\lforall[x][!A(x)]$ tenga como consecuencia lógica~$!A(t)$
+se apoya en que, fijadas la estructura y la asignación~$s$, y siempre que $t$ sea libre para $x$ en $!A(x)$, la satisfacción $\Sat{M}{!A(t)}[s]$ depende del término~$t$ únicamente a través de su valor; es decir, si $m$ es el !!{element}
+de~$\Domain{M}$ designado por~$t$ respecto de~$s$, entonces $\Sat{M}{!A(t)}[s]$ si y solo si
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$. Esto se cumple incluso cuando $t$
+contiene !!{variable}s, aunque tendremos que formular el resultado con
+cuidado.
+
+\end{document}

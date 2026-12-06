@@ -1,0 +1,44 @@
+% Part: applied-modal-logics
+% Chapter: temporal-logic
+% Section: extra-operators
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{aml}{tl}{ext}
+
+\olsection{Operadores adicionales de lógica temporal}
+
+Además de los operadores unarios de pasado y futuro, las lógicas temporales
+incluyen a veces los operadores binarios $\Since $ y~$\Until$, destinados a
+simbolizar ``desde'' y ``hasta''. Esto supone agregar $\Since $ y~$\Until$
+al lenguaje de la lógica temporal e incorporar la siguiente cláusula a la
+definición de una !!{formula} temporal:
+
+\begin{itemize}
+\item[] Si $!A$ y $!B$ son !!{formula}s, entonces $(\Since  !A !B)$ y
+  $(\Until !A !B)$ son ambas !!{formula}s.
+\end{itemize}
+
+La semántica de estos operadores se define entonces como sigue:
+
+\begin{defn}\ollabel{defn:since-until}
+  \emph{Verdad de !!a{formula}~$!A$ en~$t$} en un~$\mModel M$:
+  \begin{enumerate}
+  \item\ollabel{defn:sub:mmodels-since} \indcase{!A}{\Since  !B
+    !C}{$\mSat{M}{\indfrm}[t]$ si y solo si $\mSat{M}{!B}[t']$ para algún
+    $t' \in T$ tal que $t' \prec t$, y para todo $s$ tal que
+    $t' \prec s \prec t$, $\mSat{M}{!C}[s]$}
+   \item\ollabel{defn:sub:mmodels-until} \indcase{!A}{\Until !B
+    !C}{$\mSat{M}{\indfrm}[t]$ si y solo si $\mSat{M}{!B}[t']$ para algún
+    $t' \in T$ tal que $t \prec t'$, y para todo $s$ tal que
+    $t \prec s \prec t'$, $\mSat{M}{!C}[s]$}
+  \end{enumerate} 
+\end{defn}
+
+La lectura intuitiva de $\Since  !B !C$ es ``Desde que se dio $!B$,
+$!C$~se ha dado''. Y la lectura intuitiva de $\Until !B !C$ es ``Hasta que
+se dé $!B$, se dará $!C$''.
+
+\end{document}

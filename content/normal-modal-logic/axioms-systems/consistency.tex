@@ -1,0 +1,30 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: consistency
+ \documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{prf}{con}
+
+\olsection{Consistencia}
+
+La consistencia es una propiedad importante de los conjuntos de !!{formula}s. Un conjunto de !!{formula}s es inconsistente si una contradicción, como~$\lfalse$, es !!{derivable} de él; en caso contrario, es consistente. Si un conjunto es inconsistente con respecto a un sistema, no todas sus !!{formula}s pueden ser verdaderas en un mundo de un modelo en el que sean verdaderas todas las instancias de los axiomas de ese sistema. Para el teorema de completitud demostramos el recíproco: todo conjunto consistente es verdadero en algún mundo de un modelo, a saber, en el ``modelo canónico''.
+
+\begin{defn} Un conjunto $\Gamma$ es \emph{consistente} relativamente a un sistema~$\Sigma$ o, como diremos, $\Sigma$-consistente, si y solo si $\Gamma
+  \Proves/[\Sigma] \lfalse$. \end{defn}
+
+Así, por ejemplo, el conjunto $\{ \Box(p \lif q), \Box p, \lnot\Box q \}$ es consistente respecto de la lógica proposicional, pero no respecto de \Log{K}. De manera similar, el conjunto $\{ \Diamond p, \Box\Diamond
+p \lif q, \lnot q \}$ no es consistente respecto de \Log{K5}.
+
+\begin{prop}\ollabel{prop:consistencyfacts} Sea $\Gamma$ un conjunto de !!{formula}s. Entonces: \begin{enumerate} \item $\Gamma$ es consistente con $\Sigma$ si y solo si existe alguna !!{formula}~$!A$ tal que $\Gamma \Proves/[\Sigma]
+    !A$.   \item \ollabel{prop:consistencyfacts-b}%
+ $\Gamma \Proves[\Sigma] !A$ si y solo si $\Gamma \cup \{
+    \lnot!A \}$ no es consistente con $\Sigma$.   \item \ollabel{prop:consistencyfacts-c}%
+ Si $\Gamma$ es consistente con $\Sigma$, entonces para cualquier !!{formula} $!A$, $\Gamma \cup \{ !A \}$ es consistente con $\Sigma$ o $\Gamma \cup \{ \lnot!A \}$ es consistente con $\Sigma$.   \end{enumerate} \end{prop}
+
+\begin{proof} Estos hechos se siguen fácilmente utilizando la lógica proposicional clásica. Damos el argumento de \olref{prop:consistencyfacts-c}. Procedamos por contraposición y supongamos que ni $\Gamma \cup \{ !A \}$ ni $\Gamma \cup \{ \lnot!A \}$ son consistentes con $\Sigma$. Entonces, por la definición de inconsistencia, tanto $\Gamma, !A \Proves[\Sigma]
+  \lfalse$ como $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$. Por el teorema de deducción $\Gamma \Proves[\Sigma] !A \to \lfalse$ y $\Gamma \Proves[\Sigma] \lnot!A \lif \lfalse$. Pero $(!A \lif
+  \lfalse) \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ es una instancia tautológica, por lo que, por \olref[prp]{prop:derivabilityfacts}\olref[prp]{prop:derivabilityfacts-ruleT}, $\Gamma \Proves[\Sigma] \lfalse$. \end{proof}
+
+\end{document}

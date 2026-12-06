@@ -1,0 +1,100 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{mat}{int}
+\olsection{Introducción}
+
+\begin{explain}
+El desarrollo del método axiomático es un logro importante de la historia de
+la ciencia y reviste especial importancia en la historia de las matemáticas.
+El desarrollo axiomático de una disciplina exige aclarar muchas cuestiones:
+¿cuál es el objeto de la disciplina?, ¿cuáles son sus conceptos más
+fundamentales?, ¿cómo se relacionan?, ¿pueden definirse todos los conceptos
+de la disciplina en función de esos conceptos fundamentales?, ¿qué leyes
+obedecen y deben obedecer dichos conceptos?
+
+El método axiomático y la lógica están hechos el uno para la otra. La lógica
+formal proporciona herramientas para formular teorías axiomáticas, demostrar
+teoremas a partir de los axiomas de la teoría de una manera especificada con
+precisión y estudiar sistemáticamente las propiedades de todos los sistemas
+que satisfacen los axiomas.
+\end{explain}
+
+\begin{defn}
+Un conjunto de !!{sentence}s~$\Gamma$ es \emph{cerrado} si y solo si, siempre que
+$\Gamma \Entails !A$, se tiene $!A \in \Gamma$. La \emph{clausura} de un
+conjunto de !!{sentence}s~$\Gamma$ es $\Setabs{!A}{\Gamma \Entails !A}$.
+
+Decimos que~$\Gamma$ está \emph{axiomatizado por} un conjunto de
+oraciones~$\Delta$ si $\Gamma$ es la clausura de~$\Delta$.
+\end{defn}
+
+\begin{explain}
+Podemos concebir una teoría axiomática como el conjunto de oraciones
+axiomatizado por su conjunto de axiomas~$\Delta$. En otras palabras, cuando
+disponemos de un lenguaje de primer orden que contiene símbolos no lógicos
+para los conceptos primitivos de la ciencia desarrollada axiomáticamente que
+deseamos estudiar, junto con un conjunto de !!{sentence}s que expresan las
+leyes fundamentales de esa ciencia, podemos considerar que la teoría está
+representada por todas las !!{sentence}s de ese lenguaje que son consecuencia
+de los axiomas. Esto abarca desde ejemplos sencillos con un único concepto
+primitivo y axiomas simples, como la teoría de los órdenes parciales, hasta
+teorías complejas como la mecánica newtoniana.
+
+Los hechos lógicos importantes que confieren tanta importancia a este
+enfoque formal del método axiomático son los siguientes. Supongamos que
+$\Gamma$ es un sistema de axiomas de una teoría, es decir, un conjunto de
+oraciones.
+\begin{enumerate}
+\item Podemos enunciar con precisión cuándo un sistema de axiomas capta una
+  clase pretendida de !!{structure}s. Es decir, si nos interesa cierta
+  clase de !!{structure}s, un sistema de axiomas~$\Gamma$ captará
+  correctamente esa clase si y solo si las !!{structure}s son exactamente aquellas
+  $\Struct M$ tales que $\Sat{M}{\Gamma}$.
+\item Podemos fracasar a este respecto porque existan $\Struct M$ tales que
+  $\Sat{M}{\Gamma}$, aunque $\Struct M$ no sea una de las !!{structure}s
+  pretendidas. Esto puede llevarnos a añadir axiomas que no sean verdaderos
+  en~$\Struct M$.
+\item Si al menos logramos que todas las oraciones de $\Gamma$ sean verdaderas en todas las
+  !!{structure}s pretendidas, entonces una oración~$!A$ será verdadera en
+  todas las !!{structure}s pretendidas siempre que $\Gamma \Entails !A$. Así, podemos utilizar
+  herramientas lógicas (como métodos de !!{derivation}) para mostrar que
+  ciertas oraciones son verdaderas en todas las !!{structure}s pretendidas,
+  simplemente mostrando que son consecuencia de los axiomas.
+\item A veces no tenemos en mente !!{structure}s pretendidas, sino que
+  partimos de los propios axiomas: comenzamos con algunos conceptos
+  primitivos que queremos que satisfagan ciertas leyes codificadas en un
+  sistema de axiomas. Una cuestión que queremos comprobar de inmediato es
+  que los axiomas no se contradigan entre sí: si lo hacen, no puede haber
+  conceptos que obedezcan esas leyes y habremos intentado construir una
+  teoría incoherente. Podemos comprobar que esto no ocurre encontrando un
+  modelo de~$\Gamma$. Y, si nuestra teoría tiene modelos, podemos emplear
+  métodos lógicos para investigarlos y también para construirlos.
+\item La independencia de los axiomas es asimismo una cuestión importante.
+  Puede suceder que uno de los axiomas sea en realidad consecuencia de los
+  demás y resulte, por tanto, redundante. Podemos demostrar que un axioma
+  $!A$ de $\Gamma$ es redundante demostrando $\Gamma \setminus \{!A\}
+  \Entails !A$. También podemos demostrar que un axioma no es redundante
+  mostrando que $(\Gamma \setminus \{!A\}) \cup \{\lnot !A\}$ es
+  satisfacible. Así se demostró, por ejemplo, que el postulado de las
+  paralelas es independiente de los demás axiomas de la geometría.
+\item Otra cuestión importante es la definibilidad de los conceptos de una
+  teoría: la elección del lenguaje determina de qué constan los modelos de
+  una teoría. Pero no todo aspecto de una teoría debe estar representado por
+  separado en sus modelos. Por ejemplo, todo orden $\le$ determina el orden
+  estricto correspondiente~$<$: dado uno de ellos, podemos definir el otro.
+  Por tanto, no es necesario que un modelo de una teoría que incluya tal
+  orden contenga \emph{también} el orden estricto correspondiente. En
+  general, ¿cuándo puede definirse una relación en función de otras?, ¿cuándo
+  es imposible definir una relación en función de otras (y, por ello, debe
+  añadirse a los conceptos primitivos del lenguaje)?
+\end{enumerate}
+\end{explain}
+
+
+\end{document}

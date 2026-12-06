@@ -1,0 +1,130 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: trees
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{tre}
+\olsection{Árboles}
+
+Una clase particular de orden parcial que desempeña un papel importante en
+todas las ramas de la lógica es el \emph{árbol}. Los árboles finitos aparecen
+en partes elementales de la lógica: por ejemplo, las !!{formula}s pueden
+entenderse mediante su descomposición en un árbol sintáctico, mientras que las
+!!{derivation}s de muchos sistemas de !!{derivation} también adoptan la forma
+de árboles finitos.
+%
+Los árboles infinitos aparecen ya en la demostración de los teoremas de
+completitud de la lógica proposicional y de primer orden, y se usan en toda la
+lógica matemática.
+
+El concepto conjuntista de árbol está estrechamente relacionado con la noción
+de árbol en teoría de grafos. Esta es la imagen de un árbol (finito):
+
+\begin{center}
+\begin{tikzpicture}[nodes={draw, circle}, -]
+\node{$r$} [grow'=up]
+    child { node {$a$} 
+        child { node {$c$} }
+        child { node {$d$} }
+        child { node {$e$} }
+    }
+    child { node {$b$} };
+\end{tikzpicture}
+\end{center}
+
+El nodo inferior~$r$ es la raíz. Todo nodo distinto de $r$ tiene exactamente
+un nodo padre inmediatamente debajo. La relación que un nodo~$x$ mantiene con
+un nodo~$y$ cuando se puede llegar a~$y$ desde~$x$ siguiendo las aristas hacia
+arriba puede entenderse diciendo que $x$ es un \emph{antepasado} de~$y$.
+
+La relación de antepasado en un árbol es un orden parcial estricto. Esto
+motiva la definición conjuntista. Para formularla necesitamos dos conceptos.
+Un \emph{elemento mínimo} de un conjunto~$A$ parcialmente ordenado por~$\le$
+es !!a{element} $x \in A$ tal que, para todo $y \in A$, se cumple $x \le y$.
+Un conjunto
+está \emph{bien ordenado} por~$\le$ si cada uno de sus subconjuntos no vacíos
+tiene un elemento mínimo.
+
+\begin{defn}[Árbol]
+Un \emph{árbol} es un par $T = \tuple{A, \le}$ tal que $A$ es un conjunto y
+$\le$ es un orden parcial sobre~$A$ con un único elemento mínimo $r \in A$
+(llamado la \emph{raíz}), y tal que, para todo $x \in A$, el conjunto
+$\Setabs{y}{y \le x}$ está bien ordenado por~$\le$.
+\end{defn}
+
+\begin{defn}[Sucesores]
+Supongamos que $T = \tuple{A, \le}$ es un árbol. Si $x,y \in A$, $x < y$, y
+no existe $z \in A$ tal que $x < z < y$, decimos que $y$ es un
+\emph{sucesor} de~$x$.
+\end{defn}
+
+Los sucesores de $x \in A$ también se llaman sus \emph{hijos}. Si $y$ es un
+sucesor de~$x$, llamamos a $x$ el \emph{predecesor} o \emph{padre} de~$y$.
+
+\begin{prop}
+Si $\tuple{A,\le}$ es un árbol, entonces todo $x \in A$ distinto de la raíz
+tiene a lo sumo un predecesor.
+\end{prop}
+
+\begin{proof}
+  Supongamos $y_1 < x$, $y_2 < x$ y $y_1 \neq y_2$. Entonces $\{y_1, y_2\}
+  \subseteq \Setabs{z}{z<x}$. Como $\Setabs{z}{z<x}$ está bien ordenado
+  por~$\le$, su subconjunto $\{y_1, y_2\}$ tiene un elemento mínimo, que
+  evidentemente debe ser $y_1$ o~$y_2$. Por tanto, $y_1 \le y_2$ o $y_2 \le
+  y_1$. Hemos supuesto que $y_1 \neq y_2$, así que en realidad $y_1 < y_2$ o
+  $y_2 < y_1$. Como también supusimos $y_1 < x$ y $y_2 < x$, tenemos $y_1 <
+  y_2 < x$ o $y_2 < y_1 < x$. Por consiguiente, $y_1$ e $y_2$ no pueden ser
+  ambos predecesores de~$x$.
+\end{proof}
+
+\begin{defn}
+Se dice que un árbol $T = \tuple{A, \le}$ es \emph{infinito} si $A$ es un
+conjunto infinito, y \emph{finito} en caso contrario. Si $T$ es tal que todo
+$x \in A$ tiene solo un número finito de sucesores, decimos que $T$ es de
+\emph{ramificación finita}.
+\end{defn}
+
+\begin{defn}[Ramas]
+Dado un árbol $T = \tuple{A, \le}$, una \emph{rama} de~$T$ es una cadena
+maximal en~$T$; es decir, un conjunto $B \subseteq A$ tal que, para
+cualesquiera $x, y \in B$, se cumple $x \le y$ o $y \le x$, y para todo $z
+\in A \setminus B$ existe $u \in B$ tal que no se cumple ni $z \le u$ ni $u
+\le z$.
+%
+Usamos $[T]$ para denotar el conjunto de todas las ramas de $T$.
+\end{defn}
+
+\begin{ex}
+Un ejemplo clásico de árbol de ramificación finita es el \emph{árbol binario
+infinito} de las secuencias finitas de símbolos $0$ y~$1$, denotado a veces por
+$\{0,1\}^*$ o~$\Bin^*$, ordenado por la relación de extensión $\sqsubseteq$
+(por ejemplo, $101 \sqsubseteq 101101$). Como toda cadena binaria puede
+extenderse siempre añadiendo un $0$ o un $1$ al final, este árbol contiene
+infinitos elementos: cada elemento~$s$ tiene exactamente dos sucesores, $s0$
+y~$s1$. Su raíz es la secuencia vacía $\emptyseq$.
+\end{ex}
+
+\begin{ex}
+De manera algo más general, el conjunto de las secuencias finitas de números
+naturales~$\Nat^*$ con la relación de extensión~$\sqsubseteq$ también es un
+árbol. Evidentemente, no es de ramificación finita: cada $s \in \Nat^*$ tiene
+infinitos sucesores~$sn$, uno por cada $n \in \Nat$. Todo $A \subseteq
+\Nat^*$ no vacío y cerrado bajo~$\sqsubseteq$ es un \emph{subárbol} de~$\Nat^*$. (Es
+decir, $A$ es tal que, si $s \in A$ y $s' \sqsubseteq s$, entonces también
+$s' \in A$.) Todos los árboles finitos pueden representarse como subárboles
+finitos de~$\Nat^*$.
+\end{ex}
+
+\begin{prop}[Lema de K\H{o}nig]
+Si $T = \tuple{A,\le}$ es un árbol infinito de ramificación finita, entonces
+$T$ tiene una rama infinita.
+\end{prop}
+
+Un caso particular del lema de K\H{o}nig, muy utilizado en teoría de la
+computabilidad y conocido como \emph{lema débil de K\H{o}nig}, es el
+siguiente: todo subárbol infinito de $\{0,1\}^*$ tiene una rama infinita.
+
+\end{document}

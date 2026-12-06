@@ -1,0 +1,196 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{exa}
+\olsection{Ejemplos de funciones recursivas primitivas}
+
+
+Ya tenemos algunos ejemplos de funciones recursivas primitivas: las
+funciones suma y multiplicación~$\Add$ y $\Mult$. La función identidad
+$\fn{id}(x) = x$ es recursiva primitiva, pues no es más que
+la función~$\Proj{1}{0}$. Las funciones constantes
+$\fn{const}_n(x) = n$ son recursivas primitivas, ya que pueden definirse a
+partir de $\Zero$ y $\Succ$ mediante composiciones sucesivas. Esto resulta
+útil cuando queremos usar constantes en definiciones recursivas primitivas.
+Por ejemplo, la función $f(x) = 2 \cdot x$ puede obtenerse por composición a
+partir de $\fn{const}_2(x)$ y de la multiplicación como $f(x) =
+\Mult(\fn{const}_2(x), \Proj{1}{0}(x))$. En adelante utilizaremos este
+recurso.
+
+\begin{prop}
+  La función exponenciación $\fn{exp}(x, y) = x^y$ es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Podemos definir $\fn{exp}$ por recursión primitiva como
+  \begin{align*}
+    \fn{exp}(x, 0) & = 1\\
+    \fn{exp}(x, y+1) & = \Mult(x, \fn{exp}(x,y)).
+    \intertext{En sentido estricto, esta no es una definición recursiva a
+      partir de funciones recursivas primitivas. Sin embargo, la definición
+      «oficial» es:}
+    \fn{exp}(x, 0) & = f(x)\\
+    \fn{exp}(x, y+1) & = g(x, y, \fn{exp}(x,y)).
+    \intertext{donde}
+    f(x) & = \Succ(\Zero(x)) = 1\\
+    g(x, y, z) & = \Mult(\Proj{3}{0}(x, y, z), \Proj{3}{2}(x, y, z)) = x \cdot z
+  \end{align*}
+  y, por tanto, $f$ y $g$ se definen por composición a partir de funciones
+  recursivas primitivas.
+\end{proof}
+
+\begin{prop}
+  La función predecesor $\fn{pred}(y)$ definida por
+  \[
+  \fn{pred}(y) = \begin{cases}
+    0 & \text{si $y=0$}\\
+    y-1 & \text{en caso contrario}
+  \end{cases}
+  \]
+  es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+ Obsérvese que
+ \begin{align*}
+   \fn{pred}(0) & = 0 \text{ y}\\
+   \fn{pred}(y+1) & = y.
+ \end{align*}
+ Esta es casi una definición recursiva primitiva. En sentido estricto, no se
+ ajusta al esquema de definición por recursión primitiva, pues este exige al
+ menos un argumento adicional~$x$. También resulta peculiar que no utilice
+ realmente $\fn{pred}(y)$ en la definición de $\fn{pred}(y+1)$. Pero podemos
+ definir primero $\fn{pred}'(x, y)$ mediante
+ \begin{align*}
+   \fn{pred}'(x, 0) & = \Zero(x) = 0,\\
+   \fn{pred}'(x, y+1) & = \Proj{3}{1}(x, y, \fn{pred'}(x, y)) = y.
+ \end{align*}
+y definir después $\fn{pred}$ a partir de ella por composición, por ejemplo,
+como $\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$.
+\end{proof}
+
+\begin{prop}
+  La función factorial $\fn{fac}(x) = \fact{x} = 1 \cdot 2 \cdot 3
+  \cdot \dots \cdot x$ es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  La definición recursiva primitiva evidente es
+  \begin{align*}
+    \fn{fac}(0) &= 1\\
+    \fn{fac}(y+1) & = \fn{fac}(y) \cdot (y+1).
+    \intertext{Oficialmente, primero debemos definir una función binaria $h$}
+    h(x, 0) & = \fn{const}_1(x)\\
+    h(x, y+1) & = g(x, y, h(x, y))
+    \intertext{donde $g(x, y, z) = \Mult(\Proj{3}{2}(x, y, z),
+      \Succ(\Proj{3}{1}(x, y, z)))$ y establecer después}
+    \fn{fac}(y) & = h(\Proj{1}{0}(y), \Proj{1}{0}(y)) = h(y,y).
+  \end{align*}
+  En adelante omitiremos los detalles de las definiciones formales por
+  composición y recursión primitiva.
+\end{proof}
+
+\begin{prop}
+  La sustracción truncada, $x \tsub y$, definida por
+  \[
+  x \tsub y = \begin{cases}
+    0 & \text{si $x < y$}\\
+    x-y & \text{en caso contrario}
+  \end{cases}
+  \]
+  es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Tenemos:
+  \begin{align*}
+    x \tsub 0 & = x\\
+    x \tsub (y+1) & = \fn{pred}(x \tsub y)
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+ La distancia entre $x$ e $y$, $\left|x-y\right|$, es recursiva primitiva.
+\end{prop}
+
+\begin{proof}
+  Tenemos $\left| x-y \right| = (x \tsub y) + (y \tsub x)$, de modo que la
+  distancia puede definirse por composición a partir de $+$ y $\tsub$, que
+  son recursivas primitivas.
+\end{proof}
+
+\begin{prop}
+  El máximo de $x$ e $y$, $\fn{max}(x,y)$, es recursivo primitivo.
+\end{prop}
+
+\begin{proof}
+  Podemos definir $\fn{max}(x,y)$ por composición a partir de $+$ y $\tsub$
+  mediante
+  \[
+  \fn{max}(x,y) \defis x + (y \tsub x).
+  \]
+  Si $x$ es el máximo, es decir, $x \ge y$, entonces $y \tsub x = 0$, de
+  modo que $x + (y \tsub x) = x + 0 = x$. Si $y$ es el máximo, entonces
+  $y \tsub x = y - x$ y, por tanto, $x + (y \tsub x) = x + (y - x) = y$.
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:min-pr}
+  El mínimo de $x$ e $y$, $\fn{min}(x,y)$, es recursivo primitivo.
+\end{prop}
+
+\begin{proof}
+  Ejercicio.
+\end{proof}
+
+\begin{prob}
+  Demuestre \olref[cmp][rec][exa]{prop:min-pr}.
+\end{prob}
+
+\begin{prob}
+Demuestre que \[
+f(x, y) =
+2^{(2^{\iddots^{2^{x}}})}\raisebox{1ex}{\bigg\rbrace}
+\raisebox{1ex}{\text {$y$ doses}}\] es recursiva primitiva.
+\end{prob}
+
+\begin{prob}
+Demuestre que la división entera $d(x, y) = \lfloor x/y \rfloor$ (es decir,
+la división en la que se descarta todo lo que sigue al separador decimal) es
+recursiva primitiva. Cuando $y = 0$, estipulamos que $d(x, y) = 0$. Dé una
+definición explícita de~$d$ mediante recursión primitiva y composición.
+\end{prob}
+
+\begin{prop}
+El conjunto de las funciones recursivas primitivas es cerrado bajo las dos
+operaciones siguientes:
+\begin{enumerate}
+\item Sumas finitas: si $f(\vec x, z)$ es recursiva primitiva, también lo es
+la función
+\[
+g(\vec x, y) \defis \sum_{z = 0}^y f(\vec x, z).
+\]
+\item Productos finitos: si $f(\vec x, z)$ es recursiva primitiva, también
+lo es la función
+\[
+h(\vec x, y) \defis \prod_{z = 0}^y f(\vec x, z).
+\]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Por ejemplo, las sumas finitas se definen recursivamente mediante las
+ecuaciones
+\begin{align*}
+  g(\vec x, 0) & = f(\vec x, 0)\\
+  g(\vec x, y+1) & = g(\vec x, y) + f(\vec x, y+1).
+\end{align*}
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,97 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{syn}{int}
+
+\olsection{Introducción}
+
+La lógica modal estudia las \emph{proposiciones modales} y las relaciones de
+consecuencia lógica entre ellas. Los siguientes son ejemplos de proposiciones
+modales:
+\begin{enumerate}
+\item Es necesario que $2+2=4$.
+\item Es necesariamente posible que mañana llueva.
+\item Si es necesariamente posible que~$!A$, entonces es posible
+  que~$!A$.
+\end{enumerate}
+La posibilidad y la necesidad no son las únicas modalidades: también se
+clasifican como modalidades otras conectivas unarias, por ejemplo, «debería
+ser el caso de que~$!A$», «será el caso de que~$!A$», «Dana sabe que~$!A$» o
+«Dana cree que~$!A$».
+
+La lógica modal aparece por primera vez en el \emph{De Interpretatione} de
+Aristóteles: fue el primero en advertir que la necesidad implica la
+posibilidad, pero no a la inversa; que la posibilidad y la necesidad son
+interdefinibles; que, si $!A \land !B$ es posiblemente verdadera, entonces
+$!A$ es posiblemente verdadera y $!B$ es posiblemente verdadera, pero no a
+la inversa; y que, si $!A \to !B$ es necesaria, entonces, si $!A$ es
+necesaria, también lo es~$!B$.
+
+El primer enfoque moderno de la lógica modal fue la obra de C.~I. Lewis, que
+culminó en \emph{Symbolic Logic} (1932), de Lewis y Langford. Lewis \&
+Langford no estaban satisfechos con la representación de la implicación
+mediante el condicional material: $!A \lif !B$ es un sustituto deficiente de
+«$!A$ implica $!B$». En su lugar propusieron caracterizar la implicación
+como «Necesariamente, si $!A$, entonces $!B$», simbolizada mediante
+$!A \strictif !B$. Al intentar distinguir las diferentes propiedades, Lewis
+identificó cinco sistemas modales diferentes, \Log{S1}, \ldots, \Log{S4},
+\Log{S5}; los dos últimos siguen utilizándose.
+
+El enfoque de Lewis y Langford era puramente \emph{sintáctico}: identificaron
+axiomas y reglas razonables e investigaron qué podía demostrarse con esos
+medios. Durante mucho tiempo no se encontró un enfoque semántico, hasta que
+Rudolf Carnap realizó un primer intento en \emph{Meaning and Necessity}
+(1947), valiéndose de la noción de \emph{descripción de estado}, es decir,
+una colección de oraciones atómicas (las que son «verdaderas» en esa
+descripción de estado). Tras extender la definición de verdad a oraciones
+arbitrarias $!A$, Carnap define que $!A$ es \emph{necesariamente verdadera}
+si es verdadera en todas las descripciones de estado. El enfoque de Carnap
+no podía tratar modalidades \emph{iteradas}, pues las oraciones de la forma
+«Posiblemente, necesariamente, \ldots, posiblemente $!A$» se reducen
+siempre a la modalidad más interna.
+
+El gran avance de la semántica modal llegó con el artículo de Saul Kripke
+«A Completeness Theorem in Modal Logic» (JSL 1959). Kripke basó su trabajo
+en la idea de Leibniz de que un enunciado es necesariamente verdadero si es
+verdadero «en todos los mundos posibles». Sin embargo, esta idea adolece de
+las mismas limitaciones que la de Carnap, pues la verdad de un enunciado de la forma «Necesariamente~$!A$» en
+un mundo $w$ (o en una descripción de estado $s$) no depende en absoluto de
+$w$. Por ello, Kripke supuso que los mundos están relacionados mediante una
+\emph{relación de accesibilidad} $R$, y que un enunciado de la forma
+«Necesariamente $!A$» es verdadero en un mundo $w$ si y solo si $!A$ es
+verdadero en todos los mundos $w'$ \emph{accesibles desde} $w$. Las
+semánticas que ofrecen alguna versión de este enfoque se denominan semánticas
+de Kripke e hicieron posible el vertiginoso desarrollo de las lógicas
+modales (en plural).
+
+Interpretada mediante la semántica de Kripke, la lógica modal nos muestra
+cómo se ven las \emph{estructuras relacionales} «desde dentro». Una
+estructura relacional es simplemente un conjunto dotado de una relación
+binaria (por ejemplo, el conjunto de estudiantes de una clase ordenados por
+su número de seguridad social es una estructura relacional). Pero, en
+realidad, las estructuras relacionales aparecen en toda clase de dominios:
+además de la posibilidad relativa de los estados del mundo, podemos tener
+estados epistémicos de un agente relacionados por la posibilidad epistémica,
+o estados de un sistema dinámico junto con sus transiciones de estado, etc.
+La lógica modal puede utilizarse para modelarlos todos: el primero nos da la
+lógica modal alética ordinaria; los demás nos dan la lógica epistémica, la
+lógica dinámica, etc.
+
+Nos concentramos en un enfoque particular, conocido entre quienes estudian
+la lógica modal como «teoría de la correspondencia». Uno de los primeros
+descubrimientos más importantes de Kripke es que muchas propiedades de la
+relación de accesibilidad~$R$ (si es transitiva, simétrica, etc.) pueden
+caracterizarse \emph{en el propio lenguaje modal} mediante «esquemas
+modales» adecuados. Se dice, por ejemplo, que la reflexividad de $R$
+«corresponde» al esquema «Si necesariamente~$!A$, entonces~$!A$».
+Exploramos principalmente la teoría de la correspondencia de varios sistemas
+clásicos de lógica modal (por ejemplo, \Log{S4} y \Log{S5}) obtenidos
+mediante una combinación de los esquemas \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4}
+y~\Ax{5}.
+
+\end{document}

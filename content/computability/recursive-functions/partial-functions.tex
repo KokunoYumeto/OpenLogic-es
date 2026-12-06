@@ -1,0 +1,117 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{rec}{par}
+\olsection{Funciones recursivas parciales}
+
+
+Para motivar la definición de las funciones recursivas, obsérvese que
+nuestra demostración de que hay funciones computables que no son recursivas
+primitivas establece en realidad mucho más. El argumento era sencillo:
+solo usamos el hecho de que es posible enumerar funciones totales $f_0,f_1,\dots$
+de tal modo que, como función de $x$ e $y$, $f_x(y)$ sea computable. Por
+tanto, el argumento se aplica a \emph{cualquier clase de funciones totales que
+  pueda enumerarse de este modo}. Esto nos coloca en un aprieto: querríamos
+describir explícitamente todas las funciones computables totales, pero
+ninguna enumeración de ellas con un evaluador computable total puede
+ser exhaustiva.
+
+La salida consiste en permitir que entren en juego funciones
+\emph{parciales}. Veremos que \emph{sí} es posible enumerar las funciones
+computables parciales.\iftag{TMs}{ De hecho, ya sabemos prácticamente que
+  es así, pues es posible enumerar sistemáticamente las máquinas de
+  Turing.}{} Volveremos más adelante a nuestro argumento diagonal y
+examinaremos por qué no funciona cuando se incluyen funciones parciales.
+
+La pregunta es ahora la siguiente: ¿qué debemos añadir a las funciones
+recursivas primitivas para obtener todas las funciones recursivas
+parciales? Debemos hacer dos cosas:
+\begin{enumerate}
+\item Modificar nuestra definición de las funciones recursivas primitivas
+  para admitir también funciones parciales.
+\item \emph{Añadir} algo a la definición, de modo que se incluyan algunas
+  funciones parciales nuevas.
+\end{enumerate}
+
+Lo primero es fácil. Como antes, partiremos de cero, sucesor y proyecciones,
+y cerraremos bajo composición y recursión primitiva. La única diferencia
+es que debemos modificar las definiciones de composición y recursión
+primitiva para admitir la posibilidad de que algunos de los términos de la
+definición no estén definidos. Si $f$ y $g$ son funciones parciales,
+escribiremos $f(x) \fdefined$ para indicar que $f$ está definida en $x$, es
+decir, que $x$ pertenece al dominio de $f$; y $f(x) \fundefined$ para
+indicar lo contrario, es decir, que $f$ no está definida en~$x$. Usaremos
+$f(x) \simeq g(x)$ para indicar que $f(x)$ y $g(x)$ o bien están ambas sin
+definir, o bien están ambas definidas y son iguales. Usaremos también estas
+notaciones para términos más complejos. Adoptaremos la convención de que,
+si $h$ y $g_0$, \dots,~$g_k$ son todas funciones parciales, entonces
+\[
+h(g_0(\vec x),\dots,g_k(\vec x))
+\]
+está definida si y solo si cada $g_i$ está definida en $\vec x$ y $h$ está
+definida en $g_0(\vec x)$, \dots,~$g_k(\vec x)$. Con esta interpretación,
+las definiciones de composición y recursión primitiva para funciones
+parciales son las mismas que las anteriores, salvo que debemos sustituir
+«$=$» por «$\simeq$».
+
+Lo que añadiremos a la definición de las funciones recursivas primitivas
+para obtener funciones parciales es el \emph{operador de búsqueda no
+  acotada}. Si $f(x,\vec z)$ es una función parcial cualquiera sobre los
+números naturales, defínase $\mu x \; f(x,\vec z)$ como
+\begin{quote}
+  el menor $x$ tal que $f(0,\vec z), f(1,\vec z), \dots, f(x,\vec z)$ están
+  todas definidas y $f(x,\vec z) = 0$, si tal $x$ existe,
+\end{quote}
+entendiendo que $\mu x \; f(x,\vec z)$ no está definida en caso contrario.
+Esto define $\mu x \; f(x,\vec z)$ de manera única.
+
+\begin{explain}
+Obsérvese que nuestra definición no hace referencia alguna a\iftag{TMs}{
+  máquinas de Turing ni a}{} algoritmos, ni a ningún modelo computacional
+específico. Pero, como ocurre con la composición y la recursión primitiva,
+tras la búsqueda no acotada hay una intuición operacional y computacional.
+Cuando se trata de la computabilidad de una función parcial, los argumentos
+en los que la función no está definida corresponden a entradas para las
+que la computación no se detiene. El procedimiento para computar $\mu x \;
+f(x,\vec z)$ será el siguiente: computar $f(0,\vec z), f(1,\vec z),
+f(2,\vec z)$ hasta que se devuelva el valor 0. Sin embargo, si alguna de
+las computaciones intermedias no se detiene, tampoco se detiene la computación de
+$\mu x \; f(x,\vec z)$.
+\end{explain}
+
+Si $R(x,\vec z)$ es una relación cualquiera, $\mu x \; R(x,\vec z)$ se
+define como $\mu x \; (1 \tsub \Char{R}(x,\vec z))$. En otras palabras,
+$\mu x \; R(x,\vec z)$ devuelve el menor valor de $x$ tal que se cumple
+$R(x,\vec z)$. Por tanto, si $f(x,\vec z)$ es una función total, $\mu x \;
+f(x,\vec z)$ es lo mismo que $\mu x \; (f(x,\vec z) = 0)$. Pero obsérvese
+que nuestra definición original es más general, pues permite la
+posibilidad de que $f(x,\vec z)$ no esté definida en todas partes (mientras
+que, en contraste, la función característica de una relación siempre es
+total).
+
+\begin{defn}
+El conjunto de las \emph{funciones recursivas parciales} es el menor
+conjunto de funciones parciales de los números naturales en los números
+naturales (de diversas aridades) que contiene cero, sucesor y proyecciones,
+y que es cerrado bajo composición, recursión primitiva y búsqueda no
+acotada.
+\end{defn}
+
+Por supuesto, algunas de las funciones recursivas parciales serán, de
+hecho, totales, es decir, estarán definidas para todo argumento.
+
+\begin{defn}
+\ollabel{defn:recursive-fn}
+El conjunto de las \emph{funciones recursivas} es el conjunto de las
+funciones recursivas parciales que son totales.
+\end{defn}
+
+Una función recursiva se denomina a veces «recursiva total» para recalcar
+que está definida en todas partes.
+
+\end{document}

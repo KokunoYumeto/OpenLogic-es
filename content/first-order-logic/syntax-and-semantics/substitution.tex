@@ -1,0 +1,125 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{syn}{sub}
+
+\olsection{Sustitución}
+
+\begin{defn}[Sustitución en un término]
+Definimos recursivamente $\Subst{s}{t}{x}$, el resultado de
+\emph{sustituir} por $t$ cada aparición de~$x$ en $s$:
+\begin{enumerate}
+\item \indcase{s}{c}{$\Subst{\indfrm}{t}{x}$ es simplemente $s$.}
+
+\item \indcase{s}{y}{$\Subst{\indfrm}{t}{x}$ también es simplemente~$s$,
+  siempre que $y$ sea una variable y $y \not\ident x$.}
+
+\item \indcase{s}{x}{$\Subst{\indfrm}{t}{x}$ es~$t$.}
+
+\item\indcase{s}{\Atom{f}{t_1, \dots, t_n}}{$\Subst{\indfrmp}{t}{x}$ es
+  $\Atom{f}{\Subst{t_1}{t}{x}, \dots, \Subst{t_n}{t}{x}}$.}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Un término~$t$ es \emph{!!{free for}} $x$ en $!A$ si ninguna de las
+apariciones libres de~$x$ en $!A$ se encuentra en el alcance de un
+cuantificador que liga una variable de~$t$.
+\end{defn}
+
+\begin{ex} ~
+\begin{enumerate}
+\item $\Obj v_8$ es libre para $\Obj v_1$ en $\lexists[\Obj
+  v_3]\Atom{\Obj A^2_4}{\Obj v_3,\Obj v_1}$
+
+\item $\Obj f^2_1(\Obj v_1, \Obj v_2)$ \emph{no} es libre para $\Obj
+  v_0$ en $\lforall[\Obj v_2]\Atom{\Obj A^2_4}{\Obj v_0,\Obj v_2}$
+\end{enumerate}
+\end{ex}
+
+\begin{defn}[Sustitución en !!a{formula}]
+Si $!A$ es !!a{formula}, $x$ es !!a{variable} y $t$ es un término
+!!{free for}~$x$ en~$!A$, entonces $\Subst{!A}{t}{x}$ es el resultado de
+sustituir por $t$ todas las apariciones libres de~$x$ en~$!A$.
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\Subst{\indfrm}{t}{x}$ es
+    $\lfalse$.}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\Subst{\indfrm}{t}{x}$ es
+    $\ltrue$.}}{}
+
+\item \indcase{!A}{\Atom{P}{t_1,\dots,
+    t_n}}{$\Subst{\indfrm}{t}{x}$ es $\Atom{P}{\Subst{t_1}{t}{x},
+    \dots, \Subst{t_n}{t}{x}}$.}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Subst{\indfrmp}{t}{x}$ es
+  $\Subst{t_1}{t}{x} = \Subst{t_2}{t}{x}$.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\Subst{\indfrmp}{t}{x}$ es
+    $\lnot \Subst{!B}{t}{x}$.}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land
+    !C)}{$\Subst{\indfrmp}{t}{x}$ es $(\Subst{!B}{t}{x} \land
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor
+    !C)}{$\Subst{\indfrmp}{t}{x}$ es $(\Subst{!B}{t}{x} \lor
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif
+    !C)}{$\Subst{\indfrmp}{t}{x}$ es $(\Subst{!B}{t}{x} \lif
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff
+    !C)}{$\Subst{\indfrmp}{t}{x}$ es $(\Subst{!B}{t}{x} \liff
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvAll}{
+\indcase{!A}{\lforall[y][!B]}{$\Subst{\indfrmp}{t}{x}$
+    es $\lforall[y][\Subst{!B}{t}{x}]$, siempre que $y$ sea una variable
+    distinta de $x$; de lo contrario, $\Subst{\indfrmp}{t}{x}$
+    es simplemente $\indfrm$.}}{}
+
+\tagitem{prvEx}{
+\indcase{!A}{\lexists[y][!B]}{$\Subst{\indfrmp}{t}{x}$
+    es $\lexists[y][\Subst{!B}{t}{x}]$, siempre que $y$ sea una variable
+    distinta de $x$; de lo contrario, $\Subst{\indfrmp}{t}{x}$
+    es simplemente $\indfrm$.}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Obsérvese que la sustitución puede ser vacua: si $x$ no aparece en absoluto
+en $!A$, entonces $\Subst{!A}{t}{x}$ es simplemente~$!A$.
+
+La restricción de que $t$ debe ser !!{free for}~$x$ en~$!A$ es necesaria
+para excluir casos como el siguiente. Si $!A \ident \lexists[y][x < y]$ y
+$t \ident y$, entonces $\Subst{!A}{t}{x}$ sería $\lexists[y][y < y]$. En
+este caso, la variable libre $y$ queda «capturada» por el cuantificador
+$\lexists[y]$ al realizar la sustitución, lo cual no es deseable. Por
+ejemplo, queremos que, siempre que se dé $\lforall[x][!B]$, también se dé
+$\Subst{!B}{t}{x}$. Pero considérese $\lforall[x][\lexists[y][x < y]]$
+(aquí $!B$ es $\lexists[y][x < y]$). Es una oración verdadera, por ejemplo,
+acerca de los números naturales: para todo número~$x$ existe un número~$y$
+mayor que él. Si permitiéramos $y$ como posible sustituto de~$x$,
+obtendríamos $\Subst{!B}{y}{x} \ident \lexists[y][y < y]$, que es falsa.
+Lo impedimos exigiendo que ninguna de las variables libres de~$t$ quede
+ligada por un cuantificador de~$!A$.
+\end{explain}
+
+A menudo utilizamos la convención siguiente para evitar una notación
+engorrosa: si $!A$ es !!a{formula} que puede contener libre la
+!!{variable}~$x$, también escribimos~$!A(x)$ para indicarlo. Cuando está
+claro qué $!A$ y~$x$ tenemos en mente, y $t$ es un término (que se supone
+libre para $x$ en $!A(x)$), escribimos $!A(t)$ como abreviatura de
+$\Subst{!A}{t}{x}$. Así, por ejemplo, podríamos decir: «decimos que $!A(t)$ es una
+instancia de~$\lforall[x][!A(x)]$». Con ello queremos decir que, si $!A$ es
+cualquier !!{formula}, $x$ es !!a{variable} y $t$ un término libre para~$x$
+en~$!A$, entonces $\Subst{!A}{t}{x}$ es una instancia de~$\lforall[x][!A]$.
+
+\end{document}

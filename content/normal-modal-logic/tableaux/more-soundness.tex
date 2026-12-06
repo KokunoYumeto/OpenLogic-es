@@ -1,0 +1,227 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: more-soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{nml}{tab}{msn}
+      
+\olsection{Corrección de las reglas adicionales}
+
+Se dice que una regla es correcta para una clase de modelos si, siempre que
+una rama de !!a{tableau} sea satisfacible en un modelo de esa clase, la rama
+que resulta de aplicar la regla también es satisfacible en un modelo de esa
+clase.
+
+\begin{prop}
+  \ollabel{prop:soundness-T} 
+  \iftag{prvBox}{\Ax{T}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ y }%
+  \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{es}{son}
+  de aplicación correcta en modelos reflexivos.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{La rama se expande aplicando T$\Box$ a
+  $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\True}{!B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular, $\mSat{M}{\Box
+      !B}[f(\sigma)]$. Puesto que $R$ es reflexiva, se sabe que
+    $Rf(\sigma)f(\sigma)$. Por tanto, $\mSat{M}{!B}[f(\sigma)]$, es decir,
+    $\mModel{M}, f$ satisface $\sFmla{\True}{!B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{La rama se expande aplicando T$\Diamond$ a
+  $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\False}{!B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular, $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$. Puesto que $R$ es reflexiva, se sabe que
+    $Rf(\sigma)f(\sigma)$. Por tanto, $\mSat/{M}{!B}[f(\sigma)]$, es decir,
+    $\mModel{M}, f$ satisface $\sFmla{\False}{!B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Complete la demostración de \olref[nml][tab][msn]{prop:soundness-T}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-D} 
+  \iftag{prvBox}{\Ax{D}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ y }%
+  \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{es}{son}
+  de aplicación correcta en modelos seriales.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{La rama se expande aplicando D$\Box$ a
+  $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\True}{\Diamond !B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular,
+    $\mSat{M}{\Box !B}[f(\sigma)]$. Puesto que $R$ es serial, hay un $w
+    \in W$ tal que $Rf(\sigma)w$. Entonces $\mSat{M}{!B}[w]$, y por tanto
+    $\mSat{M}{\Diamond !B}[f(\sigma)]$. Así, $\mModel{M}, f$ satisface
+    $\sFmla{\True}{\Diamond!B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{La rama se expande aplicando D$\Diamond$ a
+  $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\False}{\Box !B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular,
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$. Puesto que $R$ es serial, hay un $w
+    \in W$ tal que $Rf(\sigma)w$. Entonces $\mSat/{M}{!B}[w]$, y por tanto
+    $\mSat/{M}{\Box !B}[f(\sigma)]$. Así, $\mModel{M}, f$ satisface
+    $\sFmla{\False}{\Box!B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Complete la demostración de \olref[nml][tab][msn]{prop:soundness-D}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-B} 
+  \iftag{prvBox}{\Ax{B}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ y }%
+  \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{es}{son}
+  de aplicación correcta en modelos simétricos.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{La rama se expande aplicando B$\Box$ a
+  $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
+  \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\True}{!B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular, $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$. Puesto que $f$ es una interpretación de prefijos en
+    la rama en~$\mModel{M}$, se sabe que $Rf(\sigma)f(\sigma.n)$. Puesto que
+    $R$ es simétrica, $Rf(\sigma.n)f(\sigma)$. Puesto que
+    $\mSat{M}{\Box !B}[f(\sigma.n)]$, $\mSat{M}{!B}[f(\sigma)]$. Por tanto,
+    $\mModel{M}, f$ satisface $\sFmla{\True}{!B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{La rama se expande aplicando B$\Diamond$ a
+  $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
+  \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\False}{!B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular, $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$. Puesto que $f$ es una interpretación de prefijos en
+    la rama en~$\mModel{M}$, se sabe que $Rf(\sigma)f(\sigma.n)$. Puesto que
+    $R$ es simétrica, $Rf(\sigma.n)f(\sigma)$. Puesto que
+    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, $\mSat/{M}{!B}[f(\sigma)]$. Por
+    tanto, $\mModel{M}, f$ satisface $\sFmla{\False}{!B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Complete la demostración de \olref[nml][tab][msn]{prop:soundness-B}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4} 
+  \iftag{prvBox}{\Ax{4}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ y }%
+  \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{es}{son}
+  de aplicación correcta en modelos transitivos.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{La rama se expande aplicando 4$\Box$ a
+  $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\True}{\Box!B}[\sigma.n]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular,
+    $\mSat{M}{\Box !B}[f(\sigma)]$. Puesto que $f$ es una interpretación de
+    prefijos en la rama en~$\mModel{M}$ y $\sigma.n$ debe estar usado, se sabe
+    que $Rf(\sigma)f(\sigma.n)$. Sea ahora $w$ un mundo cualquiera tal que
+    $Rf(\sigma.n)w$. Puesto que $R$ es transitiva, $Rf(\sigma)w$. Puesto que
+    $\mSat{M}{\Box !B}[f(\sigma)]$, $\mSat{M}{!B}[w]$. Por tanto,
+    $\mSat{M}{\Box !B}[f(\sigma.n)]$, y $\mModel{M}, f$ satisface
+    $\sFmla{\True}{\Box !B}[\sigma.n]$.}}{}
+\tagitem{prvDiamond}{La rama se expande aplicando 4$\Diamond$ a
+  $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\False}{\Diamond!B}[\sigma.n]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular,
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$. Puesto que $f$ es una
+    interpretación de prefijos en la rama en~$\mModel{M}$ y $\sigma.n$ debe
+    estar usado, se sabe que $Rf(\sigma)f(\sigma.n)$. Sea ahora $w$ un mundo
+    cualquiera tal que $Rf(\sigma.n)w$. Puesto que $R$ es transitiva,
+    $Rf(\sigma)w$. Puesto que $\mSat/{M}{\Diamond !B}[f(\sigma)]$,
+    $\mSat/{M}{!B}[w]$. Por tanto,
+    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, y $\mModel{M}, f$ satisface
+    $\sFmla{\False}{\Diamond !B}[\sigma.n]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Complete la demostración de \olref[nml][tab][msn]{prop:soundness-4}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4r} 
+  \iftag{prvBox}{\Ax{4r}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ y }%
+  \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{es}{son}
+  de aplicación correcta en modelos euclidianos.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{La rama se expande aplicando 4r$\Box$ a
+  $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
+  \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\True}{\Box!B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular, $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$. Puesto que $f$ es una interpretación de prefijos en
+    la rama en~$\mModel{M}$, se sabe que $Rf(\sigma)f(\sigma.n)$. Sea ahora
+    $w$ un mundo cualquiera tal que $Rf(\sigma)w$. Puesto que $R$ es
+    euclidiana, $Rf(\sigma.n)w$. Puesto que
+    $\mSat{M}{\Box !B}[f(\sigma.n)]$, $\mSat{M}{!B}[w]$. Por tanto,
+    $\mSat{M}{\Box !B}[f(\sigma)]$, y $\mModel{M}, f$ satisface
+    $\sFmla{\True}{\Box !B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{La rama se expande aplicando 4r$\Diamond$ a
+  $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
+  \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
+      formula}~$\sFmla{\False}{\Diamond!B}[\sigma]$ en la rama. Supóngase
+    $\mSat{M}{\Gamma}[f]$, en particular, $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$. Puesto que $f$ es una interpretación de prefijos en
+    la rama en~$\mModel{M}$, se sabe que $Rf(\sigma)f(\sigma.n)$. Sea ahora
+    $w$ un mundo cualquiera tal que $Rf(\sigma)w$. Puesto que $R$ es
+    euclidiana, $Rf(\sigma.n)w$. Puesto que
+    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, $\mSat/{M}{!B}[w]$. Por tanto,
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$, y $\mModel{M}, f$ satisface
+    $\sFmla{\False}{\Diamond !B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Complete la demostración de \olref[nml][tab][msn]{prop:soundness-4r}
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:soundness-logics} Los sistemas de !!{tableau} indicados en
+\olref[mru]{tab:logics-rules} son correctos para las respectivas clases de
+modelos.
+\end{cor}
+
+\end{document}

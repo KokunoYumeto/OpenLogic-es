@@ -1,0 +1,44 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: computable-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{lam}{int}{lrp}
+\olsection{Las funciones computables son \usetoken{p}{lambda definable}}
+
+\begin{thm}
+\ollabel{thm:computable-lambda}
+Toda función computable parcial es !!{lambda definable}.
+\end{thm}
+
+\begin{proof}
+Debemos demostrar que toda función computable parcial~$f$ es
+$\lambd$-definida por un término lambda~$F$. Por el teorema de la forma
+normal de Kleene, basta demostrar que toda función recursiva primitiva es
+$\lambd$-definida por un término lambda y, después, que las funciones
+!!{lambda definable}s están cerradas bajo composición con funciones
+interiores totales y minimización de funciones totales. Para demostrar que toda función recursiva primitiva es
+$\lambd$-definida por un término lambda, basta demostrar que las funciones
+iniciales son !!{lambda definable}s y que las funciones totales
+!!{lambda definable}s están cerradas bajo composición y recursión primitiva.
+El teorema de la forma normal reduce después toda función computable
+parcial a una búsqueda sobre una función recursiva primitiva total. La
+función total que extrae el resultado se aplica en la rama donde la búsqueda
+termina, como se explica al final de la construcción de la minimización.
+\end{proof}
+
+Utilizaremos una notación más convencional para facilitar la lectura del
+resto de la demostración. Por ejemplo, escribiremos $M(x, y, z)$ en lugar
+de $Mxyz$. Aunque esta notación es sugerente, debe recordarse que los
+términos del cálculo lambda sin tipos no tienen aridades asociadas; por
+tanto, para el mismo término~$M$, tiene tanto sentido escribir $M(x,y)$ como
+$M(x,y,z,w)$. No obstante, usar esta notación indica que tratamos $M$ como
+una función de tres variables y ayuda a aclarar la intención de las
+definiciones. De modo análogo, diremos «defínase $M$ mediante
+$M(x,y,z) = \dots$» en lugar de «defínase $M$ mediante $M =
+\lambd[x][\lambd[y][\lambd[z][\dots]]]$».
+
+\end{document}

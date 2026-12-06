@@ -1,0 +1,163 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: orders
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sfr}{rel}{ord}
+\olsection{Órdenes}
+
+\begin{explain}
+Muchas de nuestras comparaciones describen ciertos objetos como ``menores
+que'', ``iguales a'' o ``mayores que'' otros objetos en algún aspecto. En
+ellas intervienen relaciones de \emph{orden}. Sin embargo, hay distintas
+clases de relaciones de orden. Algunas exigen, por ejemplo, que cualesquiera
+dos objetos sean comparables y otras no. Algunas incluyen la identidad
+(como~$\le$) y otras la excluyen (como~$<$). Nos será útil disponer de una
+clasificación.
+\end{explain}
+
+\begin{defn}[Preorden]
+Una relación que es a la vez reflexiva y transitiva se llama
+\emph{preorden}.
+\end{defn}
+
+\begin{defn}[Orden parcial]
+Un preorden que además es antisimétrico se llama \emph{orden parcial}.
+\end{defn}
+
+\begin{defn}[Orden lineal]\ollabel{def:linearorder}
+Un orden parcial que además es conexo se llama \emph{orden total} u
+\emph{orden lineal}.
+\end{defn}
+
+\begin{ex}
+Todo orden lineal es también un orden parcial, y todo orden parcial es también
+un preorden, pero las recíprocas no son válidas. La relación universal
+sobre~$A$ es un preorden, pues es reflexiva y transitiva. Sin embargo, si $A$
+tiene más de un !!{element}, la relación universal no es antisimétrica y, por
+tanto, no es un orden parcial.
+\end{ex}
+
+\begin{ex}
+Consideremos la relación \emph{no más larga que} $\preccurlyeq$
+sobre~$\Bin^*$: $x \preccurlyeq y$ si y solo si $\len{x} \le \len{y}$. Es un
+preorden (reflexivo y transitivo), e incluso es conexo, pero no es un orden
+parcial porque no es antisimétrico. Por ejemplo, $01 \preccurlyeq 10$ y $10
+\preccurlyeq 01$, pero $01 \neq 10$.
+\end{ex}
+
+\begin{ex}
+Un orden parcial importante es la relación $\subseteq$ sobre un conjunto de
+conjuntos. En general no es un orden lineal: si $a \neq b$ y consideramos
+$\Pow{\{a, b\}} = \{\emptyset, \{a\}, \{b\}, \{a,b\}\}$, vemos que $\{a\}
+\nsubseteq \{b\}$, $\{a\} \neq \{b\}$ y $\{b\} \nsubseteq \{a\}$.
+\end{ex}
+
+\begin{ex}
+La relación de \emph{divisibilidad exacta} proporciona un orden parcial que
+no es lineal. Para enteros $n$ y~$m$, escribimos $n \mid m$ para indicar que
+$n$ divide exactamente a $m$, es decir, que existe un entero~$k$ tal que $m =
+kn$. Sobre~$\Nat$ es un orden parcial, pero no lineal: por ejemplo, $2 \nmid
+3$ y también $3 \nmid 2$. Considerada como relación sobre $\Int$, la
+divisibilidad es solo un preorden, pues no es antisimétrica: $1 \mid -1$ y $-1
+\mid 1$, pero $1 \neq -1$.
+\end{ex}
+
+\begin{ex}
+La relación de \emph{extensión} sobre un conjunto de secuencias~$A^*$ es la
+siguiente: $s \sqsubseteq s'$ si y solo si $s = \emptyseq$ (la secuencia
+vacía), $s = s'$, o bien $s = \tuple{s_1, \dots, s_n}$ y $s' = \tuple{s_1,
+\dots, s_n, s_{n+1}, \dots, s_m}$. Si $s \sqsubseteq s'$, también decimos que
+$s$ es un \emph{segmento inicial} de~$s'$. La relación de extensión sobre
+$A^*$ es un orden parcial, pero en general no es lineal; por ejemplo, si $a \neq b$, entonces
+$ab \not\sqsubseteq ba$ y $ba \not\sqsubseteq ab$.
+\end{ex}
+
+\begin{defn}[Orden estricto]
+Un \emph{orden estricto} es una relación irreflexiva, asimétrica y transitiva.
+\end{defn}
+
+\begin{defn}[Orden lineal estricto]\ollabel{def:strictlinearorder}
+Un orden estricto que además es conexo se llama \emph{orden total estricto} u
+\emph{orden lineal estricto}.
+\end{defn}
+
+\begin{ex}
+$\le$ es el orden lineal correspondiente al orden lineal estricto~$<$.
+$\subseteq$ es el orden parcial correspondiente al orden estricto~$\subsetneq$.
+\end{ex}
+
+Todo orden estricto $R$ sobre~$A$ puede convertirse en un orden parcial
+añadiendo la diagonal $\Id{A}$, es decir, añadiendo todos los pares~$\tuple{x,
+x}$. (Esto se llama la \emph{clausura reflexiva} de~$R$.) A la inversa, a
+partir de un orden parcial puede obtenerse un orden estricto eliminando
+~$\Id{A}$. Los dos resultados siguientes precisan estas afirmaciones.
+
+\begin{prop}\ollabel{prop:stricttopartial}
+Si $R$ es un orden estricto sobre~$A$, entonces $R^+ = R \cup \Id{A}$ es un
+orden parcial. Además, si $R$ es un orden lineal estricto, entonces $R^+$ es
+un orden lineal.
+\end{prop}
+
+\begin{proof}
+Supongamos que $R$ es un orden estricto; es decir, $R \subseteq A^2$ y $R$ es
+irreflexiva, asimétrica y transitiva. Sea $R^+ = R \cup \Id{A}$. Debemos
+demostrar que $R^+$ es reflexiva, antisimétrica y transitiva.
+
+$R^+$ es claramente reflexiva, pues $\tuple{x, x} \in \Id{A} \subseteq R^+$
+para todo $x \in A$.
+
+Para demostrar que $R^+$ es antisimétrica, supongamos por reducción al absurdo
+que $R^+xy$ y $R^+yx$, pero $x \neq y$. Como $\tuple{x,y} \in R \cup
+\Id{A}$, pero $\tuple{x, y} \notin \Id{A}$, debe cumplirse $\tuple{x, y} \in
+R$, es decir, $Rxy$. De modo análogo, $Ryx$. Pero esto contradice la hipótesis
+de que $R$ es asimétrica.
+
+Para establecer la transitividad, supongamos que $R^+xy$ y $R^+yz$. Si tanto
+$\tuple{x, y} \in R$ como $\tuple{y,z} \in R$, entonces $\tuple{x, z} \in R$
+porque $R$~es transitiva. En caso contrario, o bien $\tuple{x, y} \in
+\Id{A}$, es decir, $x = y$, o bien $\tuple{y, z} \in \Id{A}$, es decir, $y =
+z$. En el primer caso, por hipótesis tenemos $R^+yz$ y $x = y$, de donde
+$R^+xz$. El segundo caso es análogo. En cualquiera de los casos se cumple
+$R^+xz$; por tanto, $R^+$ también es transitiva.
+
+Respecto de la cláusula ``además'', supongamos que $R$ también es conexa.
+Entonces, para todo $x \neq y$, se cumple $Rxy$ o~$Ryx$; es decir,
+$\tuple{x, y} \in R$ o $\tuple{y, x} \in R$. Como $R \subseteq R^+$, esto
+sigue siendo cierto para $R^+$, de modo que $R^+$ también es conexa.
+\end{proof}
+
+\begin{prop}\ollabel{prop:partialtostrict}
+Si $R$ es un orden parcial sobre~$A$, entonces $R^- = R \setminus \Id{A}$ es
+un orden estricto. Además, si $R$ es un orden lineal, entonces $R^-$ es un
+orden lineal estricto.
+\end{prop}
+
+\begin{proof}
+Se deja como ejercicio.
+\end{proof}
+
+\begin{prob}
+Dé una demostración de \olref[sfr][rel][ord]{prop:partialtostrict}.
+\end{prob}
+
+El sencillo resultado siguiente establece que los órdenes lineales estrictos
+satisfacen una propiedad análoga a la extensionalidad:
+
+\begin{prop}\ollabel{prop:extensionality-strictlinearorders}
+Si $<$ es un orden lineal estricto sobre $A$, entonces:
+\[
+  (\forall a, b \in A)((\forall x \in A)(x < a \liff x < b) \lif a = b).
+\]
+\end{prop}
+
+\begin{proof}
+Supongamos $(\forall x \in A)(x < a \liff x < b)$. Si $a < b$, entonces $a <
+a$, lo cual contradice que $<$ es irreflexiva; por tanto, $a \nless b$. Del
+mismo modo, $b \nless a$. Por tanto, $a = b$, pues $<$ es conexa.
+\end{proof}
+
+\end{document}

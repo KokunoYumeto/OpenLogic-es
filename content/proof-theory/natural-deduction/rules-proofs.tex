@@ -1,0 +1,293 @@
+% Parte: teoría de la demostración
+% Capítulo: deducción natural
+% Sección: reglas y demostraciones
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{pt}{nat}{rp}[es]
+
+\olsection{Reglas y \usetoken{P}{proof}}
+
+Comenzamos dando algunas definiciones y fijando cierta terminología.
+
+Considérense las dos reglas de \Log{N1c} y~\Log{N1i} que mencionan $!A
+\lif !B$.
+\[
+\bottomAlignProof
+\AxiomC{$\Discharge{!A}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+La regla \Elim{\lif} es bastante sencilla. Las !!{formula}s situadas sobre la línea
+son las \emph{premisas}. La !!{formula} de la izquierda es la
+!!{formula} \emph{principal}~$!A \lif !B$. Todas las reglas de !!{elimination}
+tienen una premisa de este tipo, siempre en el extremo izquierdo. Se denomina la
+premisa \emph{mayor} de la inferencia. Si hay otras, como ocurre en este
+caso, se denominan premisas \emph{menores}. Las premisas de las
+reglas de !!{introduction} también se denominan premisas mayores. La
+!!{formula} situada bajo la línea es la \emph{conclusión}.
+
+La regla \Intro{\lif} solo tiene una premisa, y aquí la conclusión
+es la fórmula principal~$!A \lif !B$. Todas las reglas de !!{introduction} son
+así: la conclusión es la fórmula principal; su operador principal
+es el que se está «introduciendo».
+
+La notación $\Discharge{!A}{x}$ significa lo siguiente. En !!a{proof},
+la inferencia \Intro{\lif} se aplica a !!a{formula}~$!B$ como premisa.
+La subdemostración que termina en~$!B$ tiene varias !!{formula}s iniciales.
+Estas se denominan \emph{supuestos}. !!^a{proof} de~$!B$ a partir de uno o
+más supuestos de la forma~$!A$ es !!a{proof} de que $!A$
+implica~$!B$. Cuando aplicamos la regla \Intro{\lif}, concluimos~$!A
+\lif !B$, y la conclusión ya no depende del supuesto~$!A$.
+Para indicarlo, los supuestos de la forma~$!A$ en la !!{proof}
+que incluye la inferencia~\Intro{\lif} se \emph{descargan} o
+\emph{cierran}. La regla indica qué supuestos pueden descargarse. En
+el caso de \Intro{\lif} con conclusión $!A \lif !B$, son los
+supuestos que tienen la forma~$!A$, es decir, que coinciden con el antecedente
+del condicional. A veces es importante indicar qué
+supuestos se descargan en cada regla, y esto se logra
+mediante la etiqueta de descarga~$x$. Es importante que las reglas que descargan
+supuestos no \emph{tengan que} descargar \emph{todos} los supuestos de la
+forma requerida, ni siquiera alguno. Por ejemplo, la siguiente es
+correcta, aunque la primera \Intro{\lif} no descarga ningún
+supuesto:
+\[
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\lif}}
+\UnaryInfC{$!B \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!B \lif !A)$}
+\DisplayProof
+\]
+Cuando una regla no descarga ningún supuesto, simplemente omitimos la
+etiqueta de descarga (como hicimos aquí).
+
+En la !!{proof}
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !A$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!A \lif !A)$}
+\DisplayProof
+\]
+la primera inferencia \Intro{\lif} descarga el supuesto izquierdo
+$!A^x$, y la segunda, el supuesto derecho~$!A^y$. Es decir, todos los
+supuestos etiquetados con~$x$ son descargados por la \Intro{\lif} con
+etiqueta~$x$, y todos los supuestos con etiqueta~$y$, por la que lleva la etiqueta~$y$.
+Para que esto funcione, es importante que todos los supuestos con la misma
+etiqueta sean también la misma !!{formula}.
+
+Las reglas de los cuantificadores son un poco más complicadas. Por ejemplo, las reglas de
+\Log{N1i} para $\lexists$ son:
+\[
+\bottomAlignProof
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$\lexists[x][!A(x)]$} 
+\AxiomC{$\Discharge{!A(c)}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!B$} \DisplayProof 
+\bottomAlignProof
+\] En la
+regla \Intro{\lexists}, la premisa es~$!A(t)$, donde $t$~es un término cerrado,
+es decir, un término sin variables. Una inferencia de este tipo es
+correcta---es decir, coincide con la regla esquemática \Intro{\lexists}---si
+existen alguna !!{formula}~$!A$, alguna variable~$x$ y algún término cerrado
+~$t$ tales que la conclusión sea $\lexists[x][!A]$ y la premisa
+sea~$\Subst{!A}{t}{x}$. \Elim{\lexists} nos permite descargar
+supuestos de la forma~$!A(c)$, es decir, para cada inferencia existe
+algún !!{constant}~$c$, y pueden descargarse supuestos de la forma $\Subst{!A}{c}{x}$.
+Todos los supuestos descargados por una inferencia deben
+usar el mismo~$c$. Esta constante se denomina la
+\emph{variable propia} de la inferencia \Elim{\lexists}. La inferencia
+solo es correcta si $c$~no aparece en ningún supuesto abierto distinto
+del supuesto descargado~$!A(c)$, no aparece en~$!B$ y no aparece
+en~$!A$. Esto se denomina la \emph{condición de variable propia}.
+
+Las !!{proof}s de \Log{N1c} y~\Log{N1i} son árboles finitos de fórmulas
+generados inductivamente a partir de supuestos mediante las reglas de
+inferencia. Cada hoja es un supuesto, posiblemente marcado con una
+etiqueta de descarga, y toda otra !!{formula} se sigue de las
+!!{formula}s situadas inmediatamente encima mediante una de las reglas de inferencia del
+sistema. Si una ocurrencia de una !!{formula} como supuesto en el árbol
+por encima de una inferencia no ha sido descargada por una inferencia situada sobre ella,
+se denomina \emph{abierta} (en la inferencia).
+
+\begin{defn}\ollabel{defn:proof}
+Las \emph{!!{proof}s} de \Log{N1c} y~\Log{N1i} son árboles finitos de
+!!{formula}s definidos inductivamente como sigue:
+\begin{enumerate}
+  \item\ollabel{defn:prf:assumption} Toda !!{formula} 
+  marcada con una etiqueta de descarga como $x$ o $y$, por sí sola, es
+  !!a{proof}. En !!a{proof} que consta de una sola !!{formula}, la
+  !!{formula} cuenta como supuesto abierto.
+  \item\ollabel{defn:prf:one-prem} Si $R$ es una regla con una, dos o
+  tres premisas $!A_1$, $!A_2$, $!A_3$, conclusión~$!A$, y
+  $\delta_1$, $\delta_2$, $\delta_3$ son !!{proof}s que terminan en $!A_1$,
+  $!A_2$, $!A_3$, respectivamente, entonces el árbol correspondiente de los siguientes
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \DeduceC{$!A_3$}
+  \RightLabel{$R$}
+  \TrinaryInfC{$!A$}
+  \DisplayProof
+  \]
+  es !!a{proof}, según el número de premisas, siempre que las etiquetas de los supuestos de las
+  !!{proof}s sean compatibles (ninguna pareja de !!{formula}s distintas tenga la
+  misma etiqueta de descarga) y las inferencias sean aplicaciones correctas
+  de~$R$.
+  \item Las ocurrencias superiores de !!{formula} en la nueva !!{proof} cuentan como
+  \emph{supuestos abiertos} de la !!{proof} si son supuestos abiertos
+  de $\delta_1$, $\delta_2$ o~$\delta_3$, salvo las ocurrencias
+  descargadas por la regla. Si la regla está etiquetada con~$x$ (o
+  $x\, y$), entonces, para \Intro{\lif}, \Intro{\lnot} y~\FalseCl, se trata de todos los supuestos
+  abiertos de~$\delta_1$ etiquetados con~$x$; para \Elim{\lexists}, de
+  todos los supuestos abiertos etiquetados con~$x$ en~$\delta_2$; para \Elim{\lor}, de
+  todos los supuestos abiertos etiquetados con~$x$ en~$\delta_2$ y todos los supuestos
+  abiertos etiquetados con~$y$ en~$\delta_3$.
+\end{enumerate}
+\end{defn}
+
+Las !!{proof}s usadas en la construcción inductiva de !!a{proof} se
+denominan sus \emph{subdemostraciones}. Las subdemostraciones que terminan en las
+premisas de una inferencia se denominan las \emph{subdemostraciones
+inmediatas} de la inferencia. Las reglas de \Log{N1c} y \Log{N1i}
+se dan en \olref{tab:N1}.
+
+\subfile{rules-N1}
+
+\begin{defn}
+La \emph{!!{height}}~$\pheight{\delta}$ de !!a{proof}~$\delta$ se
+define inductivamente como sigue.
+\begin{enumerate}
+  \item Si $\delta$ consta de un supuesto, $\pheight{\delta} = 0$.
+  \item Si $\delta$ termina en una inferencia con una premisa y subdemostración
+  inmediata~$\delta_1$, entonces $\pheight{\delta} = \pheight{\delta_1} + 1$.
+  \item Si $\delta$ termina en una inferencia con dos premisas y subdemostraciones
+  inmediatas~$\delta_1$ y~$\delta_2$, entonces $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}) + 1$.
+  \item Si $\delta$ termina en \Elim{\lor} con subdemostraciones
+  inmediatas~$\delta_1$, $\delta_2$ y~$\delta_3$, entonces $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$.
+\end{enumerate}
+Si un secuente~$S$ tiene !!a{proof} de altura $\le n$, escribimos $\Proves[n] S$.
+\end{defn}
+
+\begin{ex}
+En \Log{N1i}, toda !!{formula} cuenta como !!a{proof} a partir de sí misma como
+supuesto abierto. Así,
+\[
+!A \land !B^x
+\]
+es !!a{proof}~$\delta_1$. Su altura es~$0$.
+A partir de $\delta_1$ podemos obtener dos !!{proof}s~$\delta_2$ y~$\delta_3$
+aplicando una de las dos versiones de~\Elim{\land}
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\qquad
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\DisplayProof
+\]
+Las subdemostraciones inmediatas de la última inferencia de~$\delta_2$ y
+de~$\delta_3$ coinciden: $!A \land !B$. Ambas !!{proof}s tienen la
+ocurrencia de $!A\land !B$ como supuesto abierto. Tenemos
+$\pheight{\delta_2} = \pheight{\delta_3} = 1$.
+
+La regla \Intro{\land} exige dos premisas de la forma $!B$ y $!A$
+para justificar una conclusión de la forma~$!B \land !A$. Por tanto, la siguiente
+es !!a{proof}~$\delta_4$:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DisplayProof
+\]
+Su altura $\pheight{\delta_4} = \max(\pheight{\delta_2},
+\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$. Tiene dos ocurrencias de
+$!A \land !B$ como supuestos, ambas abiertas.
+
+Finalmente, podemos aplicar \Intro{\lif} para obtener $\delta_5$:
+\[
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+\DisplayProof
+\]
+Su altura es $\pheight{\delta_4} + 1 = 3$. La inferencia \Intro{\lif}
+descarga todas las ocurrencias de supuestos de la forma $!A \land !B$
+etiquetadas con~$x$, es decir, los dos supuestos que antes estaban abiertos de la subdemostración
+inmediata. Como esos son los únicos supuestos de $\delta_5$, esta no tiene
+supuestos abiertos y, por tanto, es !!a{proof} \emph{de} su !!{formula} final
+$(!A \land !B) \lif (!B \land !A)$.
+\end{ex}
+
+\end{document}

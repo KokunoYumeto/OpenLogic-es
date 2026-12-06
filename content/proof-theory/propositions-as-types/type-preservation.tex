@@ -1,0 +1,119 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{int}{pty}{tpr}
+
+\olsection{Preservación de tipos}
+
+Las conversiones de reducción y permutación consideradas también pueden
+definirse directamente para los sistemas \Log{tN2i} y \Log{tN3i}. El sistema
+\Log{tN3i} define el tipo de un término~$\lambd$~$N$ con respecto al
+contexto~$\Gamma$ como la !!{formula}~$!A$ tal que $\Gamma \Sequent N
+: !A$ tiene !!a{proof} en \Log{tN3i}. El hecho de que las reglas de
+reducción para los términos~$\lambd$, incluidas las de permutación, reflejen
+exactamente las conversiones de reducción y permutación de las !!{proof}s tiene una
+consecuencia importante: el tipo de un término~$\lambd$ con respecto a un
+contexto~$\Gamma$ permanece invariable después de la $\beta$-conversión. Esta
+propiedad se denomina \emph{preservación de tipos}.
+
+\begin{prop}
+Si $N$ tiene tipo~$!A$ con respecto
+a $\Gamma$ y $N \redone N'$, entonces $N'$ tiene tipo~$!A$ con respecto a~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+  Por inducción sobre~$N$ y sobre la altura de las !!{proof}s~$\delta$ de $\Gamma
+  \Sequent N : !A$, podemos establecer fácilmente lo siguiente: si $M$ es un
+  subtérmino de~$N$, entonces $\delta$ contiene una subdemostración~$\delta_1$
+  que termina en $\Gamma' \Sequent M : !B$. Si $M$ es un redex, entonces se
+  aplica una conversión a~$\delta_1$. Al aplicar la reducción a
+  $\delta_1$, obtenemos !!a{proof}~$\delta_1'$ de $\Gamma' \Sequent M'
+  : !B$. Al examinar las conversiones de \Log{tN3i}, se ve que $M'$ es el
+  reducto de~$M$. Sustituir $\delta_1$ en~$\delta$ por $\delta_1'$
+  da como resultado !!a{proof}~$\delta'$ de $\Gamma \Sequent N' : !A$, donde
+  $N'$ se obtiene de~$N$ sustituyendo el subtérmino~$M$ por~$M'$.
+
+  Por ejemplo, considérese la conversión de reducción para~\Intro{\land}
+  seguida de \Elim{\land}:
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  Vemos que el término de demostración de la !!{proof} de la derecha, es
+  decir, $\delta_1'$, es $N_i$. Es exactamente el resultado de aplicar la
+  $\beta$-conversión al término de demostración
+  $\proj{i}{\pair{N_1}{N_2}}$ de la !!{proof} de la izquierda~($\delta_1$).
+
+  O bien considérese una inferencia \Intro{\lif} seguida de una inferencia
+  \Elim{\lif}, y la conversión de reducción que se le aplica:
+  \begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  De nuevo, el término de demostración de la !!{proof} de la derecha es
+  exactamente el resultado de $\beta$-reducir el término de demostración de
+  la !!{proof} de la izquierda. Desde luego, habría que verificar
+  cuidadosamente (por inducción sobre la altura de~$\delta_2$) la sustitución
+  de demostraciones. Primero se renombran las variables ligadas para evitar
+  la captura, tomando $x$ fuera de $\Gamma$. En cada axioma
+  $\Gamma' \Sequent x:!B_1$ que corresponde a una aparición libre de $x$
+  en $N$, se inserta una copia de la !!{proof}~$\delta_3$ de
+  $\Gamma \Sequent M:!B_1$, debilitada al contexto local
+  $\Gamma' \setminus \{x:!B_1\}$. Se elimina también $x:!B_1$ de
+  los demás contextos y se reconstruyen las inferencias. Así se obtiene
+  !!a{proof} $\Subst{\delta_2}{\delta_3}{x:!B_1}$ de $\Gamma \Sequent
+  \Subst{N}{M}{x} : !B_2$.
+\end{proof}
+
+La estrecha correspondencia entre las !!{proof}s y los términos~$\lambd$
+tiene otra consecuencia. Si $N$ es un término~$\lambd$ de tipo $!A$ con
+respecto a un contexto~$\Gamma$ y contiene un redex~$M$ (es decir, no está en
+forma normal), entonces la demostración correspondiente de \Log{tN3i},~$\delta$,
+de $\Gamma \Sequent N : !A$ contiene una subdemostración (que termina
+en $\Gamma' \Sequent M: !B$) a la que puede aplicarse una conversión. Si
+$N \redone N'$ sustituyendo $M$ por su reducto, el resultado correspondiente
+de aplicar la reducción a~$\delta$ es !!a{proof} de $\Gamma \Sequent
+N' : !A$. Por tanto, todo término~$\lambd$ bien tipado que no esté en forma normal se
+reduce a otro mediante una reducción o una conversión de permutación. Esta propiedad se denomina \emph{progreso}.
+
+El progreso, junto con la preservación de tipos, garantiza que la relación
+$\redone$ para términos~$\lambd$ nunca «se atasca»: si un término está
+bien tipado y no se encuentra en forma normal, se reduce a otro término bien
+tipado (y ese término tiene el mismo tipo).
+
+\end{document}

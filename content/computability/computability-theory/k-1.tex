@@ -1,0 +1,89 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: k-1
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{cmp}{thy}{k1}
+\olsection{Un ejemplo de reducibilidad}
+
+Consideremos una aplicación de \olref[ppr]{prop:reduce}.
+
+\begin{prop}
+\ollabel{prop:k1}
+Sea
+\[
+K_1 = \Setabs{e}{\cfind{e}(0) \fdefined}.
+\]
+Entonces $K_1$ es computablemente enumerable, pero no computable.
+\end{prop}
+
+\begin{proof}
+Como $K_1 = \Setabs{e}{\lexists[s][T(e,0,s)]}$, $K_1$ es computablemente
+enumerable por \olref[eqc]{thm:exists-char}.
+
+Para demostrar que $K_1$ no es computable, demostremos que $K_0$ es
+reducible a él.
+
+\begin{explain}
+Esto es un poco difícil, pues usando $K_1$ solo podemos formular preguntas
+sobre computaciones que comienzan con una entrada determinada, $0$. Supóngase
+que se tiene un amigo capaz de responder preguntas de este
+tipo (a amigos así se los conoce como «oráculos»). Supóngase entonces
+que alguien nos pregunta si $\tuple{e, x}$ pertenece o no a $K_0$, es
+decir, si la máquina $e$ se detiene o no para la entrada $x$. Una cosa que
+podemos hacer es construir otra máquina, $e_x$, que, para \emph{cualquier}
+entrada, ignore esa entrada y ejecute en su lugar~$e$ para la entrada $x$.
+Entonces, evidentemente, la pregunta de si la máquina $e$ se detiene para
+la entrada $x$ equivale a la pregunta de si la máquina $e_x$ se detiene
+para la entrada $0$ (o cualquier otra entrada). Así pues, preguntamos a
+nuestro amigo si esta nueva máquina, $e_x$, se detiene para la entrada
+$0$; su respuesta a la pregunta modificada proporciona la respuesta a la
+pregunta original. Esto proporciona la reducción deseada de $K_0$ a~$K_1$.
+\end{explain}
+
+Usando la función computable parcial universal, sea $f$ la función ternaria
+definida por
+\[
+f(x,y,z) \simeq \cfind{x}(y).
+\]
+Obsérvese que $f$ ignora por completo su tercera entrada. Elíjase un índice
+$e$ tal que $f = \cfind{e}[3]$; de este modo tenemos
+\[
+\cfind{e}[3](x,y,z) \simeq \cfind{x}(y).
+\]
+Por el teorema $s$-$m$-$n$, existe una función recursiva primitiva $s(e,x,y)$ tal que, para
+todo $z$,
+\begin{align*}
+\cfind{s(e,x,y)}(z) & \simeq \cfind{e}[3](x,y,z) \\
+& \simeq \cfind{x}(y).
+\end{align*}
+
+\begin{explain}
+En términos del argumento informal anterior, $s(e,x,y)$ es un índice de la
+máquina que, para cualquier entrada $z$, ignora esa entrada y computa
+$\cfind{x}(y)$.
+\end{explain}
+
+En particular, tenemos
+\[
+\cfind{s(e,x,y)}(0) \fdefined \quad \text{si y solo si} \quad
+\cfind{x}(y) \fdefined.
+\]
+En otras palabras, $\tuple{x, y} \in K_0$ si y solo si $s(e,x,y) \in K_1$.
+Por tanto, la función $g$ definida mediante
+\[
+g(w) =
+\begin{cases}
+s(e,(w)_0,(w)_1) & \text{si $w = \tuple{(w)_0,(w)_1}$}\\
+a & \text{en caso contrario,}
+\end{cases}
+\]
+donde $a$ es un índice de la función indefinida en todos los argumentos,
+es una reducción de $K_0$ a~$K_1$. Si $w$ no codifica un par, entonces
+$w\notin K_0$ y $g(w)=a\notin K_1$.
+\end{proof}
+
+\end{document}

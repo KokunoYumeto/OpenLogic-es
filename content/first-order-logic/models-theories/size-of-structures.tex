@@ -1,0 +1,75 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: size-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{fol}{mat}{siz}
+
+\olsection{Expresar el tamaño de las \printtoken{p}{structure}}
+
+\begin{explain}
+Hay algunas propiedades de las estructuras que podemos expresar incluso sin
+utilizar los símbolos no lógicos de un lenguaje. Por ejemplo, hay
+!!{sentence}s que son verdaderas en !!a{structure} si y solo si el
+!!{domain} de la !!{structure} tiene al menos, a lo sumo o exactamente
+cierto número~$n$ de !!{element}s.
+\end{explain}
+
+Para $n \ge 1$, las conjunciones de desigualdades de las fórmulas siguientes recorren todos los pares de índices $i<j$ entre $1$ y $n$. Cuando $n=1$, esa conjunción es vacía y se interpreta como $\ltrue$. Para $n=0$, tomamos $!A_{\ge 0}\ident\ltrue$ y $!A_{=0}\ident\lfalse$.
+
+\begin{prop}
+La !!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+es verdadera en !!a{structure}~$\Struct M$ si y solo si $\Domain M$
+contiene al menos $n$ !!{element}s. Por consiguiente,
+$\Sat{M}{\lnot !A_{\ge n+1}}$ si y solo si $\Domain M$ contiene a lo
+sumo~$n$ !!{element}s.
+
+\end{prop}
+
+\begin{prop}
+La !!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+es verdadera en !!a{structure}~$\Struct M$ si y solo si $\Domain M$
+contiene exactamente $n$ !!{element}s.
+\end{prop}
+
+\begin{prop}
+Una !!{structure} es infinita si y solo si es un modelo de
+\[
+\{!A_{\ge 1}, !A_{\ge 2}, !A_{\ge 3}, \dots \}.
+\]
+\end{prop}
+
+No existe una sola oración puramente lógica que sea verdadera en~$\Struct
+M$ si y solo si $\Domain M$ es infinito. Sin embargo, se pueden dar
+!!{sentence}s con !!{predicate}s no lógicos que solo tienen modelos
+infinitos (aunque no toda !!{structure} infinita sea un modelo de ellas).
+Ni la propiedad de ser una estructura finita ni la propiedad de ser una
+estructura !!{nonenumerable} pueden expresarse siquiera mediante un conjunto
+infinito de !!{sentence}s. Estos hechos se siguen de los teoremas de
+compacidad y de L\"owenheim--Skolem.
+
+\end{document}

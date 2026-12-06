@@ -1,0 +1,160 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{sth}{choice}{countablechoice}
+\olsection{Elección numerable}
+
+Es fácil demostrar, sin utilizar elección ni el axioma del buen orden, que:
+
+\begin{lem}[en $\Zminus$]
+Todo conjunto finito tiene una función de elección. 
+\end{lem}
+
+\begin{proof}
+Sea $a = \{b_1, \ldots, b_n\}$. Supóngase, por simplicidad, que cada $b_i
+\neq \emptyset$. Existen entonces objetos $c_1, \ldots, c_n$ tales que
+$c_1 \in b_1, \ldots, c_n \in b_n$. Ahora, por
+\olref[z][pairs]{prop:pairsconsequences}, existe el conjunto $\{\langle b_1,
+c_1\rangle , \ldots, \langle b_n, c_n\rangle\}$, y este es una función de
+elección para~$a$.
+\end{proof}
+
+Pero la situación se vuelve más confusa en cuanto se consideran conjuntos
+infinitos. Por ejemplo, considérese esta extensión ``mínima'' de lo anterior:
+
+\begin{defish}
+\emph{Elección numerable.} Todo conjunto \emph{numerable} tiene una función de elección. 
+\end{defish}
+
+Este es un caso particular de elección. Resulta que este principio se invocó
+con bastante frecuencia sin que hubiera una conciencia clara de su uso. He
+aquí dos buenos ejemplos.\footnote{Debidos a
+\citet[\S9.4]{Potter2004} y Luca Incurvati.}
+
+\begin{ex}
+He aquí una idea natural: para todo conjunto $A$, o bien
+$\cardle{\omega}{A}$, o bien $\cardeq{A}{n}$ para algún $n \in \omega$. Esta
+es una manera de expresar la idea intuitiva de que todo conjunto es finito o
+infinito. Cantor y muchos otros matemáticos formularon esta afirmación sin
+demostrarla. Con la cautela debida, se demostró en
+\olref[cardinals][classing]{generalinfinitycharacter}. Pero en esa demostración
+se trabajaba en $\ZFC$, pues se suponía que todo conjunto $A$ puede ordenarse
+bien y, por tanto, que se garantiza la existencia de $\card{A}$. Es
+decir: se supuso explícitamente elección.
+
+De hecho, \citet{Dedekind1888} ofreció su propia demostración de esta
+afirmación, como sigue:
+
+\begin{thm}[en $\Zminus + \text{Elección numerable}$]
+Para todo $A$, o bien $\cardle{\omega}{A}$, o bien $\cardeq{A}{n}$ para algún
+$n \in \omega$.
+\end{thm}
+
+\begin{proof}
+Supóngase $\cardneq{A}{n}$ para todo $n \in \omega$. Entonces, en particular,
+para cada $n < \omega$ existe un subconjunto $A_n \subseteq A$ con exactamente
+$\cardexpo{2}{n}$ elementos. Utilizando esta secuencia $A_0, A_1, A_2,
+\ldots$, se define para cada $n$:
+\[
+	B_n = A_n \setminus \bigcup_{i < n} A_i.
+\]
+Obsérvese ahora lo siguiente:
+\begin{align*}
+	\card{\bigcup_{i < n}A_i} 
+	&\leq \card{A_0} + \card{A_1} + \ldots + \card{A_{n-1}}\\
+	&=1 + 2 + \ldots + 2^{n-1}\\
+	& = 2^n - 1\\
+	& < 2^n = \card{A_n}
+\end{align*}
+Por tanto, cada $B_n$ tiene al menos un miembro, $c_n$. Además, los $B_n$ son
+disjuntos dos a dos; así, si $c_n = c_m$, entonces $n = m$. Pero todo $c_n
+\in A$. Por consiguiente, la función $f(n) = c_n$ es una inyección $\omega \to A$.
+\end{proof}
+\noindent 
+Dedekind no señaló que había utilizado elección numerable. Pero ¿se ha
+advertido \emph{su} uso? Mírese de nuevo. (De verdad: \emph{mírese de nuevo}.)
+
+La demostración utilizó elección numerable dos veces. Se utilizó una vez para
+obtener la secuencia de conjuntos $A_0$, $A_1$, $A_2$, \dots\@ Después volvió
+a utilizarse para seleccionar los elementos $c_n$ de cada~$B_n$. Además, este
+uso de elección es ineliminable. \citet[p.~138]{Cohen1966} demostró que el
+resultado falla si no se dispone de ninguna versión de elección. Es decir: es
+consistente con $\ZF$ que haya conjuntos \emph{incomparables} con~$\omega$.
+\end{ex}
+
+\begin{ex} 
+En \citeyear{Cantor1878}, Cantor afirmó que una unión numerable de conjuntos
+numerables es numerable. No presentó una demostración, lo que quizá indique
+que la consideraba obvia. Con la cautela debida, se demostró una versión más
+general de este resultado en
+\olref[card-arithmetic][simp]{kappaunionkappasize}. Pero esa demostración
+suponía explícitamente elección. Incluso la demostración del resultado menos
+general requiere elección numerable.
+
+\begin{thm}[en $\Zminus + \text{Elección numerable}$]
+Si $A_n$ es numerable para cada $n \in \omega$, entonces $\bigcup_{n <
+\omega} A_n$ es numerable.
+\end{thm}
+
+\begin{proof}
+Sin pérdida de generalidad, supóngase que cada $A_n \neq \emptyset$. Entonces,
+para cada $n \in \omega$, existe !!a{surjection} $f_n \colon \omega
+\to A_n$. Defínase $f \colon \omega \times \omega \to \bigcup_{n <
+\omega} A_n$ mediante $f(m, n) = f_n(m)$. El resultado se sigue porque $\omega
+\times \omega$ es numerable
+(\olref[sfr][siz][zigzag]{natsquaredenumerable}) y $f$ es
+!!a{surjection}.
+\end{proof}
+\noindent 
+¿Se advirtió el uso de elección numerable? Se utiliza para elegir la secuencia
+de funciones $f_0$, $f_1$, $f_2$, \dots\footnote{Un uso semejante de elección
+apareció en \olref[card-arithmetic][simp]{kappaunionkappasize}, cuando se dio la
+instrucción ``Para cada $\beta \in \cardfont{a}$, fíjese !!a{injection}
+$f_\beta$''.} Una vez más, el resultado falla en ausencia de cualquier
+principio de elección. En concreto, \citet{FefermanLevy1963} demostró que es
+consistente con $\ZF$ que una unión numerable de conjuntos numerables pueda ser
+equinumerosa con~$\Pow{\omega}$. Pero Russell expresó la cuestión de manera mucho más
+divertida:
+\begin{quote}
+  Esto queda ilustrado por el millonario que compraba un par de calcetines
+  siempre que compraba un par de botas, y nunca en ninguna otra ocasión, y que
+  sentía tal pasión por comprar ambos que al final tenía $\aleph_0$ pares de
+  botas y $\aleph_0$ pares de calcetines\dots\@ Entre las botas puede
+  distinguirse la derecha de la izquierda y, por tanto, puede seleccionarse
+  una de cada par: pueden elegirse todas las botas derechas o todas las botas
+  izquierdas; pero con los calcetines no se presenta ningún principio de
+  selección semejante, y no puede asegurarse, a menos que se suponga el axioma
+  multiplicativo [es decir, en efecto elección], que exista una clase formada
+  por un calcetín de cada par.
+  \citep[p.~126]{Russell1919}
+\end{quote}
+En suma, se necesita alguna forma de elección para demostrar lo siguiente: si
+se tiene una cantidad numerable de pares de calcetines, entonces se tiene
+(solo) una cantidad numerable de calcetines. De hecho, sin elección numerable
+(o algo equivalente), una unión numerable de conjuntos numerables puede no ser
+numerable. 
+\end{ex}
+
+La conclusión es que elección numerable se utilizó repetidamente sin que sus
+usuarios fueran muy conscientes de ello. La pregunta filosófica es: ¿cómo
+podría \emph{justificarse} elección numerable? 
+
+Un intento de justificación intuitiva podría apelar a una supertarea.
+Supóngase que se hace la primera elección en $\nicefrac{1}{2}$ minuto, la
+segunda en $\nicefrac{1}{4}$ minuto, \dots, la elección $n$-ésima en
+$\nicefrac{1}{2^n}$ minuto, \dots\@ Entonces, en $1$~minuto, se habrá realizado
+una secuencia de elecciones de longitud $\omega$ y se habrá definido una función
+de elección. 
+
+Pero ¿qué podría decir realmente tal experimento mental? Para empezar, depende
+de tomar de manera bastante literal esta idea de ``elegir''. Además, parece
+ligar las matemáticas a la posibilidad metafísica. 
+
+Más importante aún: no proporcionará ninguna justificación de elección
+\emph{sin más}, en lugar de la \emph{mera} elección numerable. Pues, si se
+necesita que \emph{todo} conjunto tenga una función de elección, habrá que
+poder realizar una ``supertarea de longitud ordinal arbitraria''. Dicho sin
+rodeos, esa idea es risible.
+
+\end{document}
