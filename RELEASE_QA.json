@@ -3,8 +3,6 @@
   "scope": "Complete 722-file Spanish Open Logic finished reader",
   "publication_phase": "EXACT_FINISHED_READER_RELEASE_CANDIDATE",
   "release_version": "2026-08-20-r5",
-  "reserved_version_doi": "10.5281/zenodo.22036027",
-  "concept_doi": "10.5281/zenodo.21997720",
   "identities": {
     "source_commit": "9620cc73f9c8e0ad003c514a5d3748f29611c4c0",
     "source_tree": "f67757bb9305b173634082ab4cefd5601a707a34",
@@ -50,12 +48,28 @@
       "Subject": "Libro de texto abierto de lógica formal y metalógica: lógica proposicional y de primer orden, teoría de modelos, computabilidad, incompletitud, lógica modal, teoría de conjuntos y teoría de la demostración.",
       "Keywords": "lógica formal; metalógica; lógica matemática; teoría de modelos; computabilidad; incompletitud; lógica modal; teoría de conjuntos; teoría de la demostración"
     },
-    "media_box_expected_mm": [215.9, 279.4],
+    "media_box_expected_mm": [
+      215.9,
+      279.4
+    ],
     "wrong_page_boxes": 0,
     "visible_boundary_crossings": 0,
     "glyphs_scanned": 2022051,
     "vector_paths_scanned": 7654,
-    "visual_pages": [1, 2, 3, 4, 25, 26, 71, 371, 528, 653, 973, 1056],
+    "visual_pages": [
+      1,
+      2,
+      3,
+      4,
+      25,
+      26,
+      71,
+      371,
+      528,
+      653,
+      973,
+      1056
+    ],
     "visual_verdict": "PASS_NO_CLIPPING_COLLISION_OR_CENTERING_SHIFT"
   },
   "gates": {
