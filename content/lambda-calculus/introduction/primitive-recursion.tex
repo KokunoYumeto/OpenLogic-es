@@ -11,18 +11,18 @@
 
 Al llegar a la recursión primitiva, finalmente debemos trabajar un poco.
 Tendremos que proceder por etapas. Como antes, suponiendo que ya tenemos
-términos $G'$ y $H'$ que $\lambd$-definen las funciones totales $g$ y~$h$,
-respectivamente, queremos un término $F$ que $\lambd$-defina la
+términos $G$ y $H$ que $\lambd$-definen las funciones $g$ y~$h$,
+respectivamente, queremos un término $H$ que $\lambd$-defina la
 función~$f$ definida por
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
-f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
 \end{align*}
 Así pues, en general, dados los términos lambda $G'$ y~$H'$, basta encontrar
 un término~$F$ tal que
 \begin{align*}
-F(\num{0}, \vec z) & \equiv G'(\vec z) \\
-F(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F(\num{n}, \vec z), \vec z)
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
 \end{align*}
 para todo número natural~$n$; el hecho de que $G'$ y~$H'$ $\lambd$-definen
 $g$ y~$h$ significa que, siempre que introduzcamos los numerales
@@ -35,7 +35,7 @@ F(\num 0) & \equiv G \\
 F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
 \intertext{para todo número natural $n$, donde}
 G & = \lambd[\vec z][G'(\vec z)] \text{ y}\\
-H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
 \end{align*}
 En otras palabras, con este recurso lambda podemos evitar preocuparnos por
 los parámetros adicionales $\vec z$: simplemente quedan absorbidos en la
@@ -99,7 +99,6 @@ Los detalles son los siguientes. Se define $T(u)$ mediante
 \[
 T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
 \]
-Aquí $S$ es el término sucesor $\fn{Succ}$ definido anteriormente.
 Ahora es fácil comprobar que, para cualquier número~$n$,
 \[
 T(\tuple{\num{n}, M}) \red \tuple{\num{n+1}, H(\num{n}, M)}.
@@ -129,7 +128,7 @@ F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
 & \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
 & \equiv H(\num{n}, F(\num{n})).
 \end{align*}
-Aquí hemos utilizado la hipótesis de inducción en la tercera línea. Para la
+Aquí hemos utilizado la hipótesis de inducción en la penúltima línea. Para la
 primera cláusula, tenemos
 \begin{align*}
 \num{n+1} (T, \tuple{\num 0, G}) &
@@ -141,16 +140,7 @@ primera cláusula, tenemos
 Aquí hemos utilizado la segunda cláusula en la última línea. Por tanto, hemos
 demostrado $F(\num 0) \equiv G$ y, para todo $n$,
 $F(\num {n+1}) \equiv H(\num n, F(\num{n}))$, que es exactamente lo que
-necesitábamos. Para funciones iniciales totales, la inducción garantiza
-que todos los valores obtenidos son numerales, lo que demuestra el caso
-necesario para las funciones recursivas primitivas. Si las funciones
-iniciales son parciales, las igualdades anteriores por sí solas no
-controlan la ausencia de forma normal: un paso podría descartar un valor
-anterior indefinido. La clausura general enunciada en el lema se sigue,
-una vez establecido \olref[lam][int][lrp]{thm:computable-lambda}, de
-\olref[lam][int][cmp]{thm:lambda-computable} y del cierre de las funciones
-computables parciales bajo recursión primitiva. La demostración del
-teorema de equivalencia solo requiere el caso total demostrado aquí.
+necesitábamos.
 \end{proof}
 
 \end{document}

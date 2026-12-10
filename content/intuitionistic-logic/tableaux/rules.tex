@@ -88,16 +88,16 @@ si y solo si existe un tableau cerrado para los supuestos
 \]
 
 Para el condicional~$\lif$, las reglas difieren de las de los casos clásico y
-modal. La regla $\TRule{\True}{\lif}$ extiende una rama que contiene
+modal. La regla $\TRule{\lif}{\True}$ extiende una rama que contiene
 $\sFmla{\True}{!A \lif !B}[\sigma]$ mediante
-$\sFmla{\False}{!A}[\sigma.{*}]$ y $\sFmla{\True}{!B}[\sigma.{*}]$ en dos ramas
+$\sFmla{\True}{!A}[\sigma.{*}]$ y $\sFmla{\False}{!B}[\sigma.{*}]$ en dos ramas
 distintas. Solo puede aplicarse para un prefijo~$\sigma.{*}$ que \emph{ya}
 aparezca en la rama en la que se aplica. Se denominará ``usado'' a tal prefijo
 (en la rama). (Como $\sigma.{*}$ incluye el propio $\sigma$, la regla siempre
 puede aplicarse añadiendo las fórmulas signadas con prefijo
-$\sFmla{\False}{!A}[\sigma]$ y $\sFmla{\True}{!B}[\sigma]$ en ramas separadas.)
+$\sFmla{\True}{!A}[\sigma]$ y $\sFmla{\False}{!B}[\sigma]$ en ramas separadas.)
 
-La regla $\TRule{\False}{\lif}$ extiende una rama que contiene
+La regla $\TRule{\lif}{\False}$ extiende una rama que contiene
 $\sFmla{\False}{!A \lif !B}[\sigma]$ añadiendo tanto
 $\sFmla{\True}{!A}[\sigma.n]$ como $\sFmla{\False}{!B}[\sigma.n]$ en la misma
 rama, donde $\sigma.n$ es un prefijo nuevo en ella. 

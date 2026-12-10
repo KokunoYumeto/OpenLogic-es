@@ -33,8 +33,8 @@ producirse paradojas geométricas incluso en situaciones `sencillas'.''
 La paradoja de Vitali concierne a una figura bidimensional, una circunferencia.
 Por tanto, se trabajará en el plano, $\Real^2$. Sea $\rotationsgroup$ el
 conjunto de las rotaciones de puntos alrededor del origen (en sentido horario)
-por ángulos de $2\pi q$ radianes, con $q$ \emph{racional} y
-$0\leq q<1$. He aquí algunos
+por valores \emph{racionales} en radianes comprendidos en
+$[0,2\pi)$. He aquí algunos
 hechos algebraicos sobre $\rotationsgroup$ (si no se entiende el enunciado del
 resultado, la demostración aclarará su significado):
 
@@ -70,8 +70,8 @@ conjunto generador de $\rotationsgroup$.
 \end{lem}
 
 \begin{proof}
-Sea $\rotationsgroup_{1}$ el conjunto de las rotaciones por ángulos de $2\pi q$
-radianes, con $q$ racional y $0\leq q<\frac{1}{2}$; sea $\rotationsgroup_{2} = \rotationsgroup
+Sea $\rotationsgroup_{1}$ el conjunto de las rotaciones por valores racionales en
+radianes en $[0, \pi)$; sea $\rotationsgroup_{2} = \rotationsgroup
 \setminus \rotationsgroup_1$. Por álgebra elemental,
 $\Setabs{\comp{\rho}{\rho}}{\rho \in \rotationsgroup_1} =
 \rotationsgroup$. Puede obtenerse un resultado semejante para
@@ -87,7 +87,7 @@ en partes considerando la siguiente relación sobre $\onesphere$:
 	r \sim s \emph{ si y solo si }(\exists \rho \in \rotationsgroup)\rho(r) = s.
 \]
 Es decir, los puntos de $\onesphere$ están relacionados por esta relación si y
-solo si puede pasarse de uno al otro mediante una rotación cuyo ángulo es un múltiplo racional de una vuelta
+solo si puede pasarse de uno al otro mediante una rotación de valor racional
 alrededor del origen. Como era de esperar:
 
 \begin{lem}
@@ -156,7 +156,7 @@ Utilizando $\rotationsgroup_{1}$ y $\rotationsgroup_{2}$ de \olref{disjointgroup
 Esta es una partición de $\onesphere$ por \olref{vitalicover}, y $D_1$ y $D_2$
 son disjuntos por \olref{vitalinooverlap}. Por construcción, $D_1$ puede
 dividirse en una cantidad numerable de conjuntos, $\funimage{\rho}{C}$ para cada
-$\rho \in \rotationsgroup_1$. Y estos pueden rotarse para formar una copia de $\onesphere$,
+$\rho \in R_1$. Y estos pueden rotarse para formar una copia de $\onesphere$,
 pues $\onesphere = \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C} =
 \bigcup_{\rho \in
 \rotationsgroup_1}\funimage{(\comp{\rho}{\rho})}{C}$ por
@@ -179,7 +179,7 @@ demostrar la paradoja de Vitali. Pero esos hechos algebraicos no tienen nada
 que ver con elección. Se resumirán brevemente. 
 
 Para demostrar Banach--Tarski, se comienza estableciendo un análogo de
-\olref{disjointgroup}: todo \emph{grupo libre} con dos o más generadores puede dividirse en cuatro piezas
+\olref{disjointgroup}: todo \emph{grupo libre} puede dividirse en cuatro piezas
 que, intuitivamente, pueden ``moverse'' para recuperar dos copias del grupo
 completo.\footnote{El hecho de que puedan utilizarse \emph{cuatro} piezas se
 debe a \cite{Robinson1947}. Para una demostración reciente, véase
@@ -192,9 +192,7 @@ puntos de la superficie de la esfera si y solo si uno puede obtenerse del otro
 mediante una rotación de~$F$. Después se \emph{utiliza elección} para
 seleccionar exactamente un punto de cada clase de equivalencia de puntos
 ``semejantes''. Aplicando la división de $F$ a la superficie de la esfera, como
-en \olref{pseudobanachtarski}, se divide esa superficie (salvo los puntos, en cantidad numerable, que
-fija alguna rotación no trivial de~$F$ y que requieren un tratamiento
-aparte) en cuatro piezas que
+en \olref{pseudobanachtarski}, se divide esa superficie en cuatro piezas que
 pueden ``moverse'' para obtener dos copias de la superficie de la esfera. Y así
 se establece \citep{Hausdorff1914}:
 
@@ -234,30 +232,27 @@ explicación.
 
 De nuevo, debe esbozarse algo de contexto (pero esto es \emph{solo} un esbozo;
 puede ser conveniente consultar en un manual la entrada sobre \emph{medida}).
-En el caso de una medida finita, que es el que aquí interesa, definir una
-medida para un conjunto $X$ consiste en asignar un valor $\mu(E)
-\in \Real$, con $\mu(E)\geq0$, a cada $E$ de alguna ``$\sigma$-álgebra'' sobre $X$. Los detalles no
+Definir una medida para un conjunto $X$ consiste en asignar un valor $\mu(E)
+\in \Real$ a cada $E$ de alguna ``$\sigma$-álgebra'' sobre $X$. Los detalles no
 son esenciales aquí, salvo que la función $\mu$ debe obedecer el principio de
 aditividad numerable: la medida de una unión numerable de conjuntos disjuntos
 es la suma de sus medidas individuales; es decir, $\mu(\bigcup_{n < \omega}
 X_n) = \sum_{n < \omega}\mu(X_n)$ siempre que los $X_n$ sean disjuntos. Decir
-que un conjunto es ``no medible'' respecto de una medida significa que no
-pertenece a la $\sigma$-álgebra en la que esta se define. Utilizando ahora el $\rotationsgroup$ anterior:
+que un conjunto es ``no medible'' significa que no puede asignársele
+adecuadamente ninguna medida. Utilizando ahora el $\rotationsgroup$ anterior:
 
 \begin{cor}[Vitali]
-Sea $\mu$ una medida definida en una $\sigma$-álgebra de subconjuntos de
-$\onesphere$ estable bajo rotaciones, tal que $\mu(\onesphere) = 1$ y
-$\mu(X) = \mu(Y)$
-si $X$ y $Y$ son congruentes. Entonces, para todo $\rho \in \rotationsgroup$,
-$\funimage{\rho}{C}$ no es medible. 
+Sea $\mu$ una medida tal que $\mu(\onesphere) = 1$, y tal que
+$\mu(X) = \mu(Y)$ si $X$ y $Y$ son congruentes. Entonces
+$\funimage{\rho}{C}$ no es medible para todo $\rho \in \rotationsgroup$. 
 \end{cor}
 
 \begin{proof}
 Por reducción al absurdo, supóngase lo contrario. Sea, pues,
 $\mu(\funimage{\sigma}{C}) = r$ para algún $\sigma \in \rotationsgroup$ y algún
-$r \in \Real$. Para todo $\rho \in \rotationsgroup$, $\funimage{\rho}{C}$ y
+$r \in \Real$. Para todo $\rho \in C$, $\funimage{\rho}{C}$ y
 $\funimage{\sigma}{C}$ son congruentes y, por tanto,
-$\mu(\funimage{\rho}{C}) = r$ para todo $\rho \in \rotationsgroup$. Por \olref{vitalicover}
+$\mu(\funimage{\rho}{C}) = r$ para todo $\rho \in C$. Por \olref{vitalicover}
 y \olref{vitalinooverlap}, $\onesphere = \bigcup_{\rho \in
 \rotationsgroup}\funimage{\rho}{C}$ es una unión numerable de conjuntos
 disjuntos dos a dos. Por tanto, la aditividad numerable exige que

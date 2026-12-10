@@ -73,7 +73,7 @@ argumentos proporcionan algoritmos paso a paso para transformar !!{proof}s
 con \Cut{} en otras sin ella. Esto proporciona más información cuando los procedimientos de
 eliminación del corte se usan en aplicaciones. Por ejemplo, existen demostraciones
 teórico-modelísticas del lema de interpolación de la forma «si
-$!A \lif !B$» es válida, entonces existe un interpolante (no importa por el momento sea un interpolante). Un argumento teórico-demostrativo que use
+$!A \lif !B$ es válida, entonces existe un interpolante» (no importa por el momento qué sea un interpolante). Un argumento teórico-demostrativo que use
 la eliminación del corte proporciona un algoritmo que toma !!a{proof} de $!A
 \lif !B$ y devuelve un interpolante. A diferencia del argumento
 teórico-modelístico, el argumento teórico-demostrativo es
@@ -93,14 +93,14 @@ sino el \emph{corte con contexto compartido}~\CutCS:
 \[
 \Axiom$\Gamma \fCenter \Delta, !A$
 \Axiom$!A, \Gamma \fCenter \Delta$
-\RightLabel{\CutCS}
+\RightLabel{\Cut}
 \BinaryInf$\Gamma \fCenter \Delta$
 \DisplayProof
 \]
 Si un cálculo de secuentes permite debilitamiento y contracción (ya sea como
 reglas propiamente dichas, como en \Log{G1c}, o como reglas admisibles, como en
 \Log{G3c}), \Cut{} puede simular \CutCS, y viceversa. Elegimos
-\CutCS{} en lugar de \Cut porque la primera estrategia de eliminación del corte es
+\CutCS{} en lugar de \Cut{} porque la primera estrategia de eliminación del corte es
 más fácil de describir para~\CutCS, y la segunda estrategia solo funciona
 para~\CutCS.
 

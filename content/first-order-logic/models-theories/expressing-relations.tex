@@ -29,7 +29,7 @@ Rab \text{\quad si y solo si\quad} \Sat{M}{\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}
 \]
 Obsérvese que aquí debemos hacer intervenir las asignaciones de variables:
 no podemos limitarnos a decir «$Rab$ si y solo si
-$\Sat{M}{\Atom{\Obj A^2_0}{a, b}}$», porque $a$ y $b$ son !!{element}s de~$\Domain{M}$ y no puede suponerse que sean símbolos de nuestro lenguaje.
+$\Sat{M}{\Atom{\Obj A^2_0}{a, b}}$», porque $a$ y $b$ no son símbolos de nuestro lenguaje: son !!{element}s de~$\Domain{M}$.
 
 Como no solo disponemos de !!{formula}s atómicas, sino que podemos
 combinarlas mediante las conectivas lógicas y los cuantificadores, las
@@ -60,7 +60,7 @@ si $m$ es el sucesor de~$n$. La fórmula $\eq[\Obj v_1][\Obj v_2']$ expresa
 la relación predecesor. Las !!{formula}s
 $\lexists[\Obj v_3][(\eq/[\Obj v_3][\Obj 0] \land
   \eq[\Obj v_2][(\Obj v_1 + \Obj v_3)])]$ y $\lexists[\Obj
-  v_3][\eq[(\Obj v_1 + {\Obj v_3}')][v_2]]$ expresan ambas la relación
+  v_3][\eq[(\Obj v_1 + {\Obj v_3}')][\Obj v_2]]$ expresan ambas la relación
 $\Obj <$. Esto significa que el símbolo de predicado~$<$ es en realidad
 superfluo en el lenguaje de la aritmética: puede definirse.
 \end{ex}
@@ -82,7 +82,7 @@ Encuentre !!{formula}s de $\Lang L_A$ que definan las relaciones siguientes:
 \begin{enumerate}
 \item $n$ está entre $i$ y $j$;
 \item $n$ divide exactamente a $m$ (es decir, $m$ es múltiplo de $n$);
-\item $n$ es un número primo (es decir, $n > 1$ y ningún número distinto de $1$ y $n$
+\item $n$ es un número primo (es decir, ningún número distinto de $1$ y $n$
   divide exactamente a~$n$).
 \end{enumerate}
 \end{prob}

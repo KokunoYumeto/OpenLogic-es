@@ -20,7 +20,11 @@ axiomatizada por el conjunto
 & \lforall[x][\lforall[y][\lforall[z][((x < y
       \land y < z) \lif x < z)]]] \quad \}
 \end{align*}
-Este conjunto capta por completo las !!{structure}s pretendidas: si $R$ es un orden lineal estricto sobre un conjunto no vacío $X$, entonces la estructura $\Struct M$ con $\Domain M = X$ y $\Assign{<}{M} = R$ es un modelo de esta teoría; recíprocamente, si $\Struct M$ es un modelo de esta teoría, entonces $\Assign{<}{M}$ es un orden lineal estricto sobre~$\Domain M$.
+Este conjunto capta por completo las !!{structure}s pretendidas: todo orden
+lineal estricto es un modelo de este sistema de axiomas y, recíprocamente, si
+$R$ es un orden lineal sobre un conjunto $X$, entonces la estructura
+$\Struct M$ con $\Domain M = X$ y $\Assign{<}{M} = R$ es un modelo de esta
+teoría.
 \end{ex}
 
 \begin{ex}
@@ -50,9 +54,9 @@ siguientes del lenguaje de la aritmética~$\Lang L_A$.
 \end{align*}
 Como hay una cantidad infinita de oraciones de esta última forma, el sistema
 de axiomas es infinito. Esta última forma se denomina \emph{esquema de
-inducción}. En este esquema, $!A(x)$ puede tener otras variables libres; se incluye el cierre universal de cada instancia respecto de todas esas variables adicionales.
+inducción}. (En realidad, el esquema de inducción es un poco más complicado de lo que damos a entender aquí.)
 
-El último axioma anterior al esquema de inducción es una \emph{definición explícita} de~$<$.
+El último axioma es una \emph{definición explícita} de~$<$.
 \end{ex}
 
 \begin{ex}
@@ -83,7 +87,7 @@ el tercero, que para cualesquiera conjuntos $X$ e $Y$ existe el conjunto
 $\{X, Y\}$; el cuarto, que para todo conjunto $X$ existe el conjunto $\cup X$,
 donde $\cup X$ es la unión de todos los elementos de $X$.
 
-En el esquema anterior, $x$ no debe aparecer libre en $!A(y)$; si hay otras variables libres además de $y$, se toma el cierre universal de la instancia respecto de ellas. Las !!{sentence}s mencionadas en último lugar reciben conjuntamente el
+Las !!{sentence}s mencionadas en último lugar reciben conjuntamente el
 nombre de \emph{esquema de comprensión ingenua}. En esencia, este esquema
 afirma que, para todo $!A(x)$, existe el conjunto $\Setabs{x}{!A(x)}$; a
 primera vista, parece por tanto un axioma verdadero, útil e incluso

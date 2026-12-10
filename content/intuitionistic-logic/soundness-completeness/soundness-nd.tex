@@ -36,7 +36,7 @@ supuestos tiene como consecuencia lógica la !!{formula}.
       los supuestos~$\Delta$ !!{undischarged}s muestran que $\Gamma \Proves !B$
       y $\Delta \Proves !C$. Por hipótesis de inducción, se tiene $\Gamma
       \Entails !B$ y $\Delta \Entails !C$. Debe mostrarse que $\Gamma \cup
-      \Delta \Entails !B \land !C$, pues los supuestos !!{undischarged}s de la
+      \Delta \Entails !A \land !B$, pues los supuestos !!{undischarged}s de la
       !!{derivation} completa son $\Gamma$ junto con $\Delta$. Supóngase,
       entonces, que $\mSat{M}{\Gamma \cup \Delta}[w]$. También se tiene
       $\mSat{M}{\Gamma}[w]$. Como $\Gamma \Entails !B$, $\mSat{M}{!B}[w]$. De
@@ -59,8 +59,7 @@ supuestos tiene como consecuencia lógica la !!{formula}.
       inducción, $\Gamma \Entails !B$. Debe mostrarse que $\Gamma \Entails !B
       \lor !C$. Supóngase que $\mSat{M}{\Gamma}[w]$. Como $\Gamma \Entails !B$,
       $\mSat{M}{!B}[w]$. Pero entonces también $\mSat{M}{!B \lor !C}[w]$. De
-      manera análoga, si la premisa es~$!C$, se tiene $\Gamma \Entails !C$ y, por
-      tanto, $\Gamma \Entails !B \lor !C$.}
+      manera análoga, si la premisa es~$!C$, se tiene $\Gamma \Entails !C$.}
     
   \item La !!{derivation} termina en~$\Elim{\lor}$:
     \iftag{probOr}{Ejercicio.}{Las !!{derivation}s que terminan en las premisas
@@ -81,7 +80,7 @@ supuestos tiene como consecuencia lógica la !!{formula}.
     (a)~$\mSat{M}{!B}[w]$. Entonces $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$. Como
     $\Delta_1 \cup \{!B\} \Entails !D$, se tiene $\mSat{M}{!D}[w]$.
     (b)~$\mSat{M}{!C}[w]$. Entonces $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$. Como
-    $\Delta_2 \cup \{!C\} \Entails !D$, se tiene $\mSat{M}{!D}[w]$. Por tanto, en
+    $\Delta_2 \cup !C \Entails !D$, se tiene $\mSat{M}{!D}[w]$. Por tanto, en
     ambos casos, $\mSat{M}{!D}[w]$, como se quería demostrar.}
 
   \item La !!{derivation} termina con $\Intro{\lif}$ y concluye~$!B\lif !C$.

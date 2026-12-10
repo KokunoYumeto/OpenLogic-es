@@ -15,20 +15,11 @@
 
 \olsection{Propiedades de la \usetoken{s}{derivability}}
 
-\begin{explain}
-Esta unidad conserva una presentación axiomática anterior, con convenciones distintas de las reglas \QR{} de las otras secciones. Aquí se usan los siguientes esquemas: \textbf{Ax0} comprende las instancias de tautologías proposicionales; \textbf{Ax1} comprende $\lforall[x][!A] \lif \Subst{!A}{t}{x}$, con $t$ libre para $x$ en $!A$; \textbf{Ax2} es $\lforall[x][(!A\lif !B)]\lif(\lforall[x][!A]\lif\lforall[x][!B])$; y \textbf{Ax3} es $!A\lif\lforall[x][!A]$ cuando $x$ no aparece libre en $!A$. Se incluyen también todas las cuantificaciones universales de las instancias de estos esquemas, y la regla de inferencia es modus ponens. Para el caso existencial del último teorema se admite asimismo el esquema $\Subst{!A}{t}{x}\lif\lexists[x][!A]$, con la misma condición de sustitución libre de captura; puede considerarse la parte existencial de \textbf{Ax1}. Los términos de esta presentación pueden ser abiertos si cumplen la condición indicada.
-
-La notación $\mathsf{Thm}_\Gamma$ designa el conjunto de fórmulas derivables a partir de las hipótesis de $\Gamma$. En las tablas, «corte» designa la composición de derivaciones; «Taut» permite usar una tautología proposicional y modus ponens. El signo $\equiv$ de los enunciados sobre cambio de variable ligada expresa equivalencia bicondicional.
-\end{explain}
-
-
-
 \begin{prop}[Monotonía] Si $\Gamma \subseteq \Delta$ y $\Gamma \Proves !A$,
 entonces también $\Delta \Proves !A$. \end{prop}
 
 \begin{proof} Todo subconjunto finito $\Gamma_0 \subseteq \Gamma$ es también
-un subconjunto finito de~$\Delta$, de modo que !!a{derivation} de $!A$ a partir de
-$\Gamma_0$ muestra también que $\Delta \Proves !A$. \end{proof}
+un subconjunto finito de~$\Delta$, de modo que !!a{derivation} de $\Gamma_0 \Proves !A$ muestra también que $\Delta \Proves !A$. \end{proof}
 
 \begin{prop}\ollabel{prop:provability} $\Gamma \Proves !A$ si y solo si
 $\Gamma\cup \{\lnot!A \}$ es inconsistente. \end{prop}
@@ -69,7 +60,6 @@ $\Gamma \Proves !B$.}{}
 !A \lif !B$.}{} \end{enumerate} \end{prop}
 
 \begin{proof}
-En cada apartado, $\Gamma_0$ y, cuando se use, $\Gamma_1$ son subconjuntos finitos de $\Gamma$ que sirven de soporte a las derivaciones correspondientes. Si se necesita un soporte común, se toma su unión y se aplica monotonía.
 \begin{enumerate}
 \item Supongamos que $\Gamma_0 \cup \{!A\} \Proves \lfalse$.
 
@@ -83,17 +73,16 @@ Como $\Gamma_0 \subseteq \Gamma$ y $\Gamma_1 \subseteq \Gamma$,
 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$; por tanto,
 $\Gamma \Proves \lfalse$.
 
-\item Supongamos que $\Gamma_0 \cup\{!A\} \Proves \lfalse$.
+\item Supongamos que $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
 
 \begin{derivation}
-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hip. \\
-2. & $\Gamma_0 \Proves !A \lif \lfalse$ & Teorema de deducción\\
-3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\
-4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hip. \\
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & Teorema de deducción\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\
 \end{derivation}
-Por monotonía, $\Gamma\Proves\lnot !A$.
 
-\item Supongamos que $\Gamma_0 \cup \{ !A \} \Proves \lfalse$ y que
+\item Supongamos que $\Gamma \cup \{ !A \} \Proves \lfalse$ y que
 $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$.
 
 \begin{derivation}
@@ -133,7 +122,7 @@ Supongamos que $\Gamma_0 \Proves !A \land !B$.
 \begin{derivation}
 1. & $\Gamma_0 \Proves !A \land !B$ & hip \\
 2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\
-3. & $\Gamma_0 \Proves !A$ & MP 1, 2 \\
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
 \end{derivation}
 
 Por tanto, $\Gamma \Proves !A$. Una !!{derivation} similar muestra que
@@ -152,7 +141,7 @@ $\Gamma_0 \Proves !A$ como que $\Gamma_0 \Proves !A \lif !B $.
 3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
 \end{derivation}
 
-Como $\Gamma_0 \subseteq \Gamma$, esto significa que
+Como $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, esto significa que
 $\Gamma \Proves !B$.}}
 
 % prop:provability-lif 
@@ -177,7 +166,7 @@ La demostración para $\Gamma \Proves !B$ es similar:
 \end{proof}
 
 \begin{probtag}{probOr,probAnd,probIf} Complete la demostración de
-\olref{prop:provability-properties}.
+\olref[fol][axd][prv]{prop:provability-properties}.
 \end{probtag}
 
 \begin{thm}[Generalización] \ollabel{thm:Generalization} Si $\Gamma \Proves
@@ -209,14 +198,14 @@ $\Gamma$, de modo que $!A=!A_n$. Elijamos una variable $x$ que no aparezca en
 $!A_1,\ldots,!A_n$, y consideremos la nueva secuencia:
 $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ Tal secuencia es una demostración
 de $\Subst{!A}{x}{c}$ a partir de $\Gamma$. En efecto, para cada
-$i=1,\ldots,n$: \begin{itemize} \item si $!A_i$ es un axioma, también lo es
+$i=1,\ldots,n$: \begin{itemize} \item si $!A$ es un axioma, también lo es
 $\Subst{!A_i}{x}{c}$; \item si $!A_i \in \Gamma$, entonces, como $c$ no aparece
 en $\Gamma$, tenemos $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$; \item si $!A_i$
 se obtiene de $!A_j$ y $!A_j \lif !A_i$, entonces $\Subst{!A_i}{x}{c}$
 se sigue por MP de $\Subst{!A_j}{x}{c}$ y $\Subst{(!A_j \lif !A_i)}{x}{c}
 = \Subst{!A_j}{x}{c} \lif \Subst{!A_i}{x}{c}$. \end{itemize} Está claro
 que el !!{constant} $c$ ya no aparece en la nueva secuencia. Sea ahora
-$\Gamma'$ el conjunto finito de las hipótesis de $\Gamma$ usadas realmente en la derivación original. Como $c$ no aparece en ellas, la sustitución no las modifica; además, $x$ no aparece en ninguna de ellas, pues se eligió ausente de toda la derivación original. Por tanto, $x$ no está libre en ninguna
+$\Gamma'$ el conjunto formado por las !!{formula}s de $\Gamma$ que aparecen en la !!{derivation} de $\Subst{!A}{x}{c}$; entonces $x$ no está libre en ninguna
 !!{formula} de $\Gamma'$ y $\Gamma' \Proves \Subst{!A}{x}{c}$. Por
 generalización (\olref{thm:Generalization}), $\Gamma'
 \Proves \lforall[x][\Subst{!A}{x}{c}]$; de aquí, por monotonía, $\Gamma \Proves
@@ -237,12 +226,12 @@ Si $x$ es libre para $c$ en $!A$ y $y$ no está libre en $!A$, entonces $x$
 es !!{free for} $y$ en $\Subst{!A}{y}{c}$.
 \end{lem}
 
-\begin{proof} Si $x$ no es !!{free for} $y$ en $\Subst{!A}{y}{c}$, entonces
+\begin{proof} Si $x$ no es !!{free for} $y$ en $\Subst{!A}{y}{x}$, entonces
 alguna aparición libre de $y$ en $\Subst{!A}{y}{c}$ cae dentro del alcance de
-un cuantificador $\lforall[x]$ o $\lexists[x]$. Pero $y$ no está libre en $!A$, por hipótesis,
+un cuantificador $\lforall[x]$. Pero $y$ no está libre en $!A$, por hipótesis,
 de modo que todas esas apariciones proceden de la sustitución
 $\Subst{}{y}{c}$. Por tanto, alguna aparición de $c$ cae dentro del alcance de
-$\lforall[x]$ o $\lexists[x]$, y $x$ no es !!{free for} $c$ en $!A$.
+$\lforall[x]$, y $x$ no es !!{free for} $c$ en $!A$.
 \end{proof}
 
 \begin{lem}[Cambio de variable ligada]
@@ -294,7 +283,6 @@ ligada, de modo que $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
 
 \begin{thm}
 \ollabel{thm:provability-quantifiers}
-Supóngase que $t$ es libre para $x$ en $!A(x)$.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{Si $\Gamma \Proves !A(t)$, entonces $\Gamma \Proves
   \lexists[x][!A(x)]$.}{}

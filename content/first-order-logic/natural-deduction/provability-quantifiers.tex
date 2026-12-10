@@ -18,7 +18,7 @@
 
 \begin{proof} Sea $\delta$ !!a{derivation} de $!A(c)$ a partir de $\Gamma$.  Al agregar una inferencia \Intro{\lforall}, obtenemos !!a{derivation} de $\lforall[x][!A(x)]$. Dado que $c$ no ocurre en $\Gamma$ ni en $!A(x)$, se cumple la condición de variable propia. \end{proof}
 
-\begin{prop} \ollabel{prop:provability-quantifiers} Sea $t$ un término cerrado y sea $!A(x)$ una fórmula cuya única variable libre posible sea $x$. Entonces: \begin{tagenumerate}{prvEx,prvAll} \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\begin{prop} \ollabel{prop:provability-quantifiers} \begin{tagenumerate}{prvEx,prvAll} \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
 
 \tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{} \end{tagenumerate} \end{prop}
 

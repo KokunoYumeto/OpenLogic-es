@@ -52,7 +52,7 @@ en común.
 \end{defn}
 
 \begin{defn}
-Para un módulo positivo~$c$, los números naturales $a$ y $b$ son
+Los números naturales $a$ y $b$ son
 \emph{congruentes módulo~$c$},
 $a \equiv b \mod c$, si y solo si $c \mid (a-b)$, es decir, si $a$ y $b$
 tienen el mismo resto al dividirlos por~$c$.
@@ -60,8 +60,7 @@ tienen el mismo resto al dividirlos por~$c$.
 
 He aquí el teorema de Sunzi:
 \begin{thm}
-Supongamos que $x_0$, \dots,~$x_n$ son números positivos y primos entre sí
-dos a dos. Sean
+Supongamos que $x_0$, \dots,~$x_n$ son primos entre sí (dos a dos). Sean
 $y_0$, \dots,~$y_n$ números cualesquiera. Entonces existe un número $z$ tal que
 \begin{align*}
 z & \equiv y_0 \mod x_0 \\
@@ -96,7 +95,7 @@ Entonces se cumplen dos cosas:
 \item\ollabel{less} Para cada $i$, $y_i < x_i$.
 \end{enumerate}
 Para ver que \olref{rel-prime} es verdadera, obsérvese que, si $p$ es un número
-primo, $i\ne k$, y $p \mid x_i$ y $p \mid x_k$, entonces $p \mid 1 + (i+1) m$ y
+primo y $p \mid x_i$ y $p \mid x_k$, entonces $p \mid 1 + (i+1) m$ y
 $p \mid 1 + (k+1) m$. Pero entonces $p$ divide su diferencia,
 \[
 (1 + (i+1)m) - (1+ (k+1)m) = (i-k) m.
@@ -139,8 +138,7 @@ L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
 % \[
 % \bforall{y \leq x}{(y \mid x \lif y = 1 \lor y = x)}.
 % \]
-\item la función $\fn{rem}(x,y)$ que devuelve el resto de dividir $y$ por~$x$ cuando
-  $x>0$; para que sea total, fijamos $\fn{rem}(0,y)=0$.
+\item la función $\fn{rem}(x,y)$ que devuelve el resto de dividir $y$ por~$x$.
 \end{enumerate}
 Definimos ahora
 \begin{align*}

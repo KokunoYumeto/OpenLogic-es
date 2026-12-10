@@ -1,6 +1,6 @@
 % Part: proof-theory
 % Chapter: normalization
-% Section: introduction
+% Section: segments
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -63,8 +63,8 @@ en varios rodeos, pues sigue a más de una~\Intro{\lif}. Para tener en cuenta
 todas estas posibilidades, definimos los rodeos mediante ciertos tipos de
 secuencias de ocurrencias de !!{formula} en una demostración de \Log{N1i},
 llamadas \emph{segmentos}. En nuestro ejemplo, se trata de una secuencia de
-ocurrencias de~$!A \lif !B$, en la que la conclusión de $\Elim{\lor}$ o
-$\Elim{\lexists}$ sigue a una premisa menor. En el ejemplo hay dos segmentos
+ocurrencias de~$!A \lif !B$, en la que una premisa menor de $\Elim{\lor}$ o
+$\Elim{\lexists}$ sigue a su conclusión. En el ejemplo hay dos segmentos
 de este tipo, cada uno de los cuales contiene tres ocurrencias de~$!A \lif !B$.
 Esta es la definición oficial.
 
@@ -94,13 +94,13 @@ bien~$n>1$.
 Obsérvese que un segmento de corte no tiene por qué comenzar con la conclusión
 obtenida mediante una !!{introduction}. Solo se requiere que termine con la
 premisa mayor de una !!{elimination}. Sin embargo, un segmento de longitud~$1$ sí
-debe ser la conclusión de una regla de !!{introduction} o de~\FalseInt
+debe ser la conclusión de una regla de !!{introduction}
 para contar como corte.
 
 \begin{defn}
 El \emph{rango} de un corte es~$\depth{!A}$. El \emph{rango de
 corte}~$\cutrank{\delta}$ de !!a{proof}~$\delta$ es el rango máximo de los
-cortes de~$\delta$; si no hay cortes, fijamos este rango en~$0$. Un corte es \emph{máximo} en~$\delta$ si su rango
+cortes de~$\delta$. Un corte es \emph{máximo} en~$\delta$ si su rango
 es~$\cutrank{\delta}$, es decir, si tiene rango máximo. La \emph{longitud de
 corte} de~$\delta$ es la suma de las longitudes de todos sus cortes máximos.
 \end{defn}

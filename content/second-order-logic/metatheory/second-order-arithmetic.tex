@@ -112,9 +112,8 @@ si $n \le m$. Consideremos la fórmula
 \[
 !B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
 \]
-Si un conjunto $Y \subseteq \Nat$ satisface $!B(\num n, Y)$,
-entonces $\Setabs{m}{n \le m} \subseteq Y$. Además, el propio conjunto
-$\Setabs{m}{n \le m}$ satisface $!B(\num n, Y)$. Por tanto, podemos tomar
+Claramente, $!B(\num n, Y)$ es satisfecho por un conjunto $Y \subseteq \Nat$ si
+y solo si $\Setabs{m}{n \le m} \subseteq Y$, de modo que podemos tomar
 $!A_\le(x, y) \ident \lforall[Y][(!B(x, Y) \lif Y(y))]$.
 
 Para ver que la suma es definible, obsérvese que $k+l=m$ si y solo si existe
@@ -122,8 +121,8 @@ una función $u$ tal que $u(0)=k$, $u(n')=u(n)'$ para todo $n$, y
 $m = u(l)$. Podemos usar esta equivalencia para definir la suma en
 $\Th{PA^{2\dagger}}$ mediante la siguiente fórmula:
 \[
-!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
- (w)'] \land u(y)=z)]
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
+ (x)'] \land u(y)=z)]
 \] 
 Debe resultar claro que $\Sat{N}{!A_+(\num k, \num l, \num m)}$ si y solo
 si $k+l=m$.

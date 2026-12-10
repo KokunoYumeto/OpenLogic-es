@@ -27,7 +27,7 @@ Para la primera afirmación, considérese una función $f \colon
 «divídase», definiendo $f_\cardfont{b}(\beta) = f(\beta, 0)$ para cada
 $\beta \in \cardfont{b}$, y $f_\cardfont{c}(\gamma) = f(\gamma, 1)$
 para cada $\gamma \in \cardfont{c}$. La aplicación $f \mapsto
-\tuple{f_{\cardfont{b}}, f_\cardfont{c}}$ es !!a{bijection}
+(f_{\cardfont{b}} \times f_\cardfont{c})$ es !!a{bijection}
 $\funfromto{\cardfont{b} \disjointsum \cardfont{c}}{\cardfont{a}} \to
 (\funfromto{\cardfont{b}}{\cardfont{a}} \times
 \funfromto{\cardfont{c}}{\cardfont{a}})$. 
@@ -40,7 +40,7 @@ $f \colon \cardfont{c} \to
 para cada $\tuple{\beta, \gamma} \in \cardfont{b} \times \cardfont{c}$.
 La aplicación $f \mapsto f^*$ es !!a{bijection}
 $\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})}
-\to \funfromto{\cardfont{b} \times \cardfont{c}}{\cardfont{a}}$. 
+\to \funfromto{\cardfont{b} \cardtimes \cardfont{c}}{\cardfont{a}}$. 
 \end{proof}
 
 Ahora bien, lo que nos \emph{gustaría} es disponer de una manera sencilla de
@@ -62,14 +62,8 @@ infinito, entonces $\cardexpo{\cardfont{a}}{\cardfont{b}} =
 	&= \cardexpo{2}{\cardfont{a} \cardtimes \cardfont{b}}
 	\text{, por \olref{simplecardexpo}} \\
 	&= \cardexpo{2}{\cardfont{b}}
-	\text{, por la igualdad justificada a continuación}
+	\text{, por \olref[simp]{cardplustimesmax}}
 \end{align*}
-La última igualdad vale también si $\cardfont{a}$ es finito, pues
-$\cardfont{b} \leq \cardfont{a}\cardtimes\cardfont{b} \leq
-\cardfont{b}\cardtimes\cardfont{b}=\cardfont{b}$. La primera desigualdad
-se obtiene fijando un elemento de $\cardfont{a}$, y la segunda usa
-$\cardfont{a}\subseteq\cardfont{b}$; para la última igualdad sí se aplica
-\olref[simp]{cardplustimesmax} a dos cardinales infinitos.
 \end{proof}
 
 En realidad, no deberíamos esperar poder simplificar esto más, pues
@@ -81,7 +75,7 @@ $\cardexpo{\cardfont{a}}{\cardfont{b}}$ cuando $\cardfont{b} <
 qué hacer.
 
 \begin{prop}
-Si $\cardfont{a}$ es infinito y $0 < n \in \omega$, entonces
+Si $\cardfont{a}$ es infinito y $n \in \omega$, entonces
 $\cardexpo{\cardfont{a}}{n} = \cardfont{a}$
 \end{prop}
 

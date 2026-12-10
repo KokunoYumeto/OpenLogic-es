@@ -8,7 +8,7 @@
 Lo primero que debemos hacer es confirmar que
 \olref[valpha]{defValphas} constituye una definición válida. De manera más
 general, tenemos que demostrar que cualquier intento de ofrecer una
-definición transfinita por recursión (transfinita) tendrá éxito. Ese es el
+definición por recursión (transfinita) tendrá éxito. Ese es el
 objetivo de esta sección.
 
 \emph{Advertencia: este material es complicado}. Sin embargo, la conclusión
@@ -46,11 +46,8 @@ $\delta \leq \alpha$.
 
 La función vacía es, de manera trivial, una $\emptyset$-aproximación.
 
-Si $g$ es una $\gamma$-aproximación, entonces
-\[
-g \cup \{\tuple{\gamma, \tau(g)}\}
-\]
-es una $\ordsucc{\gamma}$-aproximación.
+Si $g$ es una $\gamma$-aproximación, entonces $g \cup
+\{\tuple{\gamma, \tau(g)}\}$ es una $\ordsucc{\gamma}$-aproximación.
 
 Si $\gamma$ es un ordinal límite y $g_\delta$ es una
 $\delta$-aproximación para todo $\delta < \gamma$, sea $g =
@@ -122,8 +119,8 @@ Empezamos por definir un término, $\xi(x)$, del modo siguiente:
 \[
 	\xi(x) =
 	\begin{cases}
-			A &\text{si $x = \emptyset$, o si $x$ no es una función}\\
-			&\hspace{1em}\text{cuyo dominio es un ordinal; en caso contrario:}\\
+			A &\text{si $x$ no es una función cuyo}\\
+			&\hspace{1em}\text{dominio es un ordinal; en caso contrario:}\\
 			\tau(x(\alpha)) & \text{si $\dom{x} = \ordsucc{\alpha}$}\\
 			\theta(\ran{x}) & \text{si $\dom{x}$ es un ordinal límite}
 	\end{cases}

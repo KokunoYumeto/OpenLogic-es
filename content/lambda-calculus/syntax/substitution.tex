@@ -36,9 +36,8 @@ por términos lambda se denomina sustitución.
 En \olref{defn:substitution}\olref{defn:substitution-4}, exigimos $x
 \neq y$ porque no queremos reemplazar las apariciones \emph{ligadas} de la
 variable~$x$ en~$M$ por~$N$. Por ejemplo, si calculamos la
-sustitución $\Subst{\lambd[x][x]}{y}{x}$, la definición anterior la deja
-sin definir. Intuitivamente, el resultado que se busca no es
-$\lambd[x][y]$, sino el término original $\lambd[x][x]$.
+sustitución $\Subst{\lambd[x][x]}{y}{x}$, el resultado no debería ser
+$\lambd[x][y]$, sino simplemente $\lambd[x][x]$.
 
 Al sustituir $x$ por~$N$ en $\lambd[y][P]$, también exigimos que
 $y \notin \FV{N}$. Por ejemplo, no podemos sustituir $x$ por $y$ en
@@ -74,9 +73,9 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
   \item $M$ es de la forma $\lambd[y][P]$ y, dado que
     $\Subst{\lambd[y][P]}{N}{x}$ está definida, debe ser
     $\lambd[y][\Subst{P}{N}{x}]$. Entonces $\Subst{P}{N}{x}$ debe estar
-    definida; además, $x \neq y$ y $x \notin \FV{P}$. Por tanto:
+    definida; además, $x \neq y$ y $x \notin \FV{Q}$. Por tanto:
     \begin{multline*}
-      \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
       \text{por \olref{defn:substitution-4}}\\
@@ -102,24 +101,24 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
   Por inducción sobre la formación de $M$.
   \begin{enumerate}
   \item $M$ es una variable: ejercicio.
-  \item $M$ es de la forma $PQ$: como $\Subst{(PQ)}{N}{x}$ está definida,
+  \item $M$ es de la forma $PQ$: como $\Subst{(PQ)}{N}{y}$ está definida,
     debe ser $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$, con ambas sustituciones
     definidas. Además, como $x \in \FV{PQ}$, se tiene $x \in \FV{P}$ o
     $x \in \FV{Q}$, o ambas cosas. El resto queda como ejercicio.
   \item $M$ es de la forma $\lambd[y][P]$. Como
     $\Subst{\lambd[y][P]}{N}{x}$ está definida, debe ser
     $\lambd[y][\Subst{P}{N}{x}]$, con $\Subst{P}{N}{x}$
-    definida, $x \neq y$ e $y \notin \FV{N}$; además, como $x \in
-    \FV{\lambd[y][P]}$, también se tiene $x \in \FV{P}$. Ahora:
+    definida, $x \neq y$ e $y \notin \FV{N}$; además, como $y \in
+    \FV{\lambd[x][P]}$, también se tiene $y \in \FV{P}$. Ahora:
     \begin{multline*}
-      \FV{\Subst{(\lambd[y][P])}{N}{x}} = \\
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
-      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
        && \text{por la hipótesis de inducción} \\
       & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
-       && y \notin \FV{N} \\
+       && x \notin \FV{N} \\
       & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
       \end{aligned}
       \end{multline*}
@@ -162,7 +161,7 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
     \end{align*}
   \item $M$ es de la forma $\lambd[z][N]$. Como
     $\Subst{\lambd[z][N]}{y}{x}$ está definida, sabemos
-    que $z \neq x$ y $z \neq y$. Por tanto:
+    que $z \neq y$. Por tanto:
     \begin{align*}
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
       & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\

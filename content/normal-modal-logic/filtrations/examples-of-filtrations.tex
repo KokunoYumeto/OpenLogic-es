@@ -9,7 +9,7 @@
 
 \olsection{Ejemplos de filtraciones}
 
-Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualquier modelo $\mModel{M}$ y cualquier conjunto $\Gamma$ cerrado bajo subfórmulas existe al menos una filtración de $\mModel{M}$ respecto de $\Gamma$. Destacamos dos construcciones, que pueden coincidir: la filtración más fina y la más gruesa. Las filtraciones de un mismo modelo diferirán en su relación de accesibilidad (pues \olref[fil]{defn:filtration} estipula directamente cuáles deben ser $W^*$ y~$V^*$). La filtración más fina tendrá el menor número posible de pares de mundos relacionados, mientras que la más gruesa tendrá tantos como sea posible.
+Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualquier modelo $\mModel{M}$, existen muchas filtraciones de $\mModel{M}$ respecto de $\Gamma$. Identificamos dos, en particular: la filtración más fina y la más gruesa. Las filtraciones de un mismo modelo diferirán en su relación de accesibilidad (pues \olref[fil]{defn:filtration} estipula directamente cuáles deben ser $W^*$ y~$V^*$). La filtración más fina tendrá el menor número posible de pares de mundos relacionados, mientras que la más gruesa tendrá tantos como sea posible.
 
 \begin{defn} Cuando $\Gamma$ está cerrado bajo subfórmulas, la filtración \emph{más fina} $\mModel{M^*}$ de un modelo $\mModel{M}$ se define poniendo: \[
   R^*[u][v] \quad \text{si y solo si} \quad \exists u'\in [u] \;
@@ -34,7 +34,7 @@ Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualqui
     \Gamma$ y $\mSat{M}{!A}[v]$. Entonces $\mSat{M}{\Diamond!A}[u]$ por~$Ruv$\iftag{prvBox}{, y se satisface \olref{defn:coarsest-Diamond}}{}.}{} \end{proof}
 
 \begin{ex} Sea $W = \PosInt$, $Rnm$ si y solo si $m = n + 1$, y $V(p) = \Setabs{2n}{n \in
-    \PosInt}$. El modelo $\mModel{M} = \tuple{W, R, V}$ se muestra en \olref{fig:ex-filtration}. Los mundos son $1$, $2$, etc.; cada mundo puede acceder exactamente a otro mundo---su sucesor---y $p$ es verdadero en todos y solo los números pares.
+    \Nat}$. El modelo $\mModel{M} = \tuple{W, R, V}$ se muestra en \olref{fig:ex-filtration}. Los mundos son $1$, $2$, etc.; cada mundo puede acceder exactamente a otro mundo---su sucesor---y $p$ es verdadero en todos y solo los números pares.
 
   \begin{figure} \centering \begin{tikzpicture}[modal]
       \node[world] (1) [label=below:\mFalse{p}] {$1$};
@@ -73,8 +73,8 @@ Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualqui
 
 \begin{prob} Considere el siguiente modelo $\mModel{M} = \tuple{W, R, V}$ donde $W
   = \Setabs{0\sigma}{\sigma \in \Bin^*}$, el conjunto de secuencias de símbolos $0$ y~$1$ que comienzan con~$0$, con $R\sigma\sigma'$ si y solo si $\sigma' =
-  \sigma 0$ o $\sigma' = \sigma 1$, y $V(p) = W \cap \Setabs{\sigma
-    0}{\sigma \in \Bin^*}$ y $V(q) = W \cap \Setabs{\sigma 1}{\sigma \in
+  \sigma 0$ o $\sigma' = \sigma 1$, y $V(p) = \Setabs{\sigma
+    0}{\sigma \in \Bin^*}$ y $V(q) = \Setabs{\sigma 1}{\sigma \in
     \Bin^* \setminus \{1\}}$. Aquí hay una imagen: \begin{center} \begin{tikzpicture}[modal,
         node distance=2cm
       ]

@@ -1,6 +1,6 @@
 % Part: first-order-logic
 % Chapter: syntax-and-semantics
-% Section: substitution
+% Section: extensionality
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -14,7 +14,7 @@
 La extensionalidad, denominada a veces relevancia, puede expresarse
 informalmente del modo siguiente: los únicos factores que influyen en la
 satisfacción de !!{formula}~$!A$ en !!a{structure}~$\Struct M$ con
-respecto a una asignación de variables~$s$ son el !!{domain} y
+respecto a una asignación de variables~$s$ son el tamaño del !!{domain} y
 las asignaciones que~$\Struct M$ y~$s$ hacen a los elementos del lenguaje
 que aparecen efectivamente en~$!A$.
 
@@ -37,7 +37,7 @@ $!A$ es verdadera.
 \end{prop}
 
 \begin{proof}
-  Demuéstrese primero (por inducción sobre~$t$) que, para todo término cuyos símbolos no lógicos aparezcan en~$!A$ y para toda asignación de variables $s$,
+  Demuéstrese primero (por inducción sobre~$t$) que, para todo término,
   $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$. Demuéstrese después la
   proposición por inducción sobre~$!A$, utilizando la afirmación recién
   demostrada para la base de inducción (donde $!A$ es atómica).
@@ -87,7 +87,7 @@ Por inducción sobre~$t$.
 
 \item Si $t \ident \Atom{f}{t_1,\dots,t_n}$, tenemos:
 \begin{multline*}
-  \Value{\Subst{t}{t'}{x}}{M}[s]  \\
+  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
   \begin{aligned}[b]
 & = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
 & \qquad    \text{ por definición de $\Subst{t}{t'}{x}$}\\
@@ -105,7 +105,7 @@ Por inducción sobre~$t$.
 \end{proof}
 
 \begin{prop}\ollabel{prop:ext-formulas} Sea $\Struct M$
-!!a{structure}, $!A$ !!a{formula}, $t'$ un término libre para $x$ en $!A$ y $s$ una asignación de
+!!a{structure}, $!A$ !!a{formula}, $t'$~un término y $s$~una asignación de
 variables. Entonces $\Sat{M}{\Subst{!A}{t'}{x}}[s]$ syss
 $\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
 \end{prop}
@@ -122,7 +122,7 @@ Demuestre \olref[fol][syn][ext]{prop:ext-formulas}.
   La idea de
   \cref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} es la
   siguiente. Supongamos que tenemos un término $t$ o !!a{formula}~$!A$, y
-  algún término~$t'$ (libre para $x$ en $!A$ en el caso de una fórmula), y queremos conocer el valor de $\Subst{t}{t'}{x}$ o
+  algún término~$t'$, y queremos conocer el valor de $\Subst{t}{t'}{x}$ o
   si $\Subst{!A}{t'}{x}$ se satisface en !!a{structure}~$\Struct M$ con
   respecto a una asignación de variables~$s$. Podemos efectuar primero la
   sustitución y considerar después el valor o la satisfacción con respecto a

@@ -16,7 +16,7 @@ resultado de ``renombrar'' la variable ligada del otro. Esto se denomina
 \emph{conversión-$\alpha$}.
 
 \begin{defn}[Cambio de variable ligada, $\aconvone$]
-  Si un término $M$ contiene una aparición de $\lambd[x][N]$, $x \neq y$, $y \notin
+  Si un término $M$ contiene una aparición de $\lambd[x][N]$, $y \notin
   \FV{N}$, y $\Subst{N}{y}{x}$ está definida, entonces reemplazar esta aparición
   por
   \begin{equation*}
@@ -75,7 +75,7 @@ ejercicio. En adelante usaremos la definición inductiva.
 \end{defn}
 
 Como antes, ``menor'' significa que la relación solo contiene los pares
-exigidos por la reflexividad, la transitividad y por $\aconvone$, lo que conduce a la
+exigidos por la transitividad y por $\aconvone$, lo que conduce a la
 siguiente definición equivalente:
 
 \begin{defn}[Conversión-$\alpha$, $\aconv$] \ollabel{defn:aconv}
@@ -122,16 +122,16 @@ siguiente definición equivalente:
     y $\Subst{N}{y}{x}$ definida. Distinguimos casos según si
     $x \in \FV{N}$:
     \begin{enumerate}
-    \item Si $x \in \FV{N}$, entonces:
+    \item Si $x \in FV(N)$, entonces:
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]} &=
         \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
-        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{ por \olref[sub]{thm:infv}} \\
         & = \FV{N} \setminus \{x\} \\
         & = \FV{\lambd[x][N]}
       \end{align*}
-      La segunda igualdad se sigue de \olref[sub]{thm:infv}.
-    \item Si $x \notin \FV{N}$, entonces:
+    \item Si $x \notin FV(N)$, entonces:
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]}
         & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
@@ -158,7 +158,7 @@ siguiente definición equivalente:
   \item Si la última regla es \olref{defn:aconvone4}, entonces $P$ es de la
     forma $\lambd[x][N]$ y $Q$ de la forma
     $\lambd[y][\Subst{N}{y}{x}]$, donde $x \neq y$, $y \notin \FV{N}$
-    y $\Subst{N}{y}{x}$ está definida. Primero, tenemos $x \notin
+    y $\Subst{N}{y}{x}$ está definida. Primero, tenemos $y \notin
     \FV{\Subst{N}{y}{x}}$ por \olref[sub]{thm:clr}. Por
     \olref[sub]{thm:inv}, se tiene que
     $\Subst{\Subst{N}{y}{x}}{x}{y}$ no solo está definida, sino que también
@@ -232,44 +232,33 @@ muestra en este teorema:
 \end{thm}
 
 \begin{proof}
-  Por inducción fuerte sobre el tamaño de $M$:
+  Por inducción sobre la formación de $M$:
   \begin{enumerate}
   \item $M$ es una variable~$z$: ejercicio.
   \item Supóngase que $M$ es de la forma $\lambd[x][N]$. Elíjase una
-    variable $z$ distinta de $x$ e $y$, con $z \notin \FV{N}$ y
-    $z \notin \FV{R}$. Por hipótesis de inducción existe $N' \aeq N$
-    tal que $\Subst{N'}{z}{x}$ está definida. Así,
-    $\lambd[x][N] \aeq \lambd[x][N'] \aeq
-    \lambd[z][\Subst{N'}{z}{x}]$, por
-    \olref{defn:aconvone}\olref{defn:aconvone1} y
-    \olref{defn:aconvone}\olref{defn:aconvone4}.
-    Escribamos $P=\Subst{N'}{z}{x}$. La sustitución de una variable
-    por otra preserva el tamaño, de modo que $P$ tiene el mismo tamaño
-    que $N$, menor que el de $M$. Aplicamos de nuevo la hipótesis
-    inductiva, ahora a $P$, $R$ e $y$: existe $P' \aeq P$ tal que
-    $\Subst{P'}{R}{y}$ está definida. Por tanto,
-    $M'=\lambd[z][P']$ es $\alpha$-equivalente a $M$, y
-    $\Subst{M'}{R}{y}$ está definida porque $z \neq y$,
-    $z \notin \FV{R}$ y la sustitución en el cuerpo está definida.
+    variable $z$ distinta de $x$ e $y$, y tal que $z \notin \FV{N}$ y
+    $z \notin \FV{R}$. Por hipótesis de inducción, existe $N'$ tal que
+    $N' \aeq N$ y $\Subst{N'}{z}{x}$ está definida. Entonces también
+    $\lambd[x][N] \aeq \lambd[x][N']$, por
+    \olref{defn:aconvone}\olref{defn:aconvone1}. Ahora bien,
+    $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$ por
+    \olref{defn:aconvone}\olref{defn:aconvone4}. Podemos hacer esto
+    porque $z \ne x$, $z \notin FV(N')$ y $\Subst{N'}{z}{x}$ está
+    definida. Finalmente, $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$
+    está definida, porque $z \neq y$ y $z \notin FV(R)$.
 
-    Para la unicidad, un cambio de variable ligada preserva el árbol
-    de aplicaciones y abstracciones, los nombres de las variables
-    libres y la abstracción que liga cada aparición ligada. Las
-    sustituciones definidas en representantes $\alpha$-equivalentes
-    reemplazan exactamente las mismas apariciones libres de $y$ por
-    copias de términos $\alpha$-equivalentes; las condiciones de la
-    definición impiden toda captura. Los resultados tienen, pues,
-    la misma estructura de ligadura. Renombrando de dentro hacia fuera
-    las variables ligadas correspondientes con los mismos nombres
-    nuevos, todos distintos y ausentes de los términos originales,
-    se obtienen términos idénticos. Por tanto, los resultados son
-    $\alpha$-equivalentes. En el caso de abstracciones, si
-    $M''=\lambd[w][Q]$ y $R'' \aeq R$, esto da
+    Además, si hay otros $N''$ y $R''$ que satisfacen las mismas
+    condiciones,
     \begin{multline*}
-      \Subst{(\lambd[z][P'])}{R}{y} =
-      \lambd[z][\Subst{P'}{R}{y}] \aeq {} \\
-      \lambd[w][\Subst{Q}{R''}{y}] =
-      \Subst{(\lambd[w][Q])}{R''}{y}.
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{por
+        \olref{lem:sub:R}}\\
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{por hipótesis de inducción}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
     \end{multline*}
   \item $M$ es de la forma $(PQ)$: ejercicio.
   \end{enumerate}
@@ -282,7 +271,7 @@ muestra en este teorema:
 \begin{cor}\ollabel{cor:sub}
   Para cualesquiera $M$, $R$ e~$y$, existe un par $M'$ y $R'$ tal que
   $M' \aeq M$, $R \aeq R'$ y $\Subst{M'}{R'}{y}$ está definida. Además, si
-  hay otro par $M'' \aeq M$ y $R'' \aeq R$ con $\Subst{M''}{R''}{y}$ definida,
+  hay otro par $M'' \aeq M$ y $R''$ con $\Subst{M'}{R'}{y}$ definida,
   entonces $\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$.
 \end{cor}
 

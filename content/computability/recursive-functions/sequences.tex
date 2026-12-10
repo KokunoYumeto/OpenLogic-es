@@ -142,7 +142,7 @@ Escribiremos $s \concat t$ en lugar de $\fn{concat}(s,t)$.
 
 Nos será útil poder acotar el código numérico de una secuencia en función
 de su longitud y de su mayor elemento. Supóngase que $s$ es una secuencia
-de longitud~$k>0$, cada uno de cuyos elementos es menor o igual que cierto
+de longitud~$k$, cada uno de cuyos elementos es menor o igual que cierto
 número~$x$. Entonces $s$ tiene a lo sumo $k$ factores primos, cada uno a lo
 sumo~$p_{k-1}$ y cada uno elevado, como máximo, a $x+1$ en la
 factorización prima de~$s$. En otras palabras, si definimos
@@ -150,25 +150,20 @@ factorización prima de~$s$. En otras palabras, si definimos
 \fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
 \]
 entonces el código numérico de la secuencia~$s$ descrita arriba es, a lo
-sumo, $\fn{sequenceBound}(x,k)$. Para $k=0$, definimos
-$\fn{sequenceBound}(x,0)=1$, que acota ambos códigos de la secuencia
-vacía.
+sumo, $\fn{sequenceBound}(x,k)$.
 
 Disponer de una cota de este tipo para las secuencias nos permite definir
 nuevas funciones mediante búsqueda acotada. Por ejemplo, podemos definir
 $\fn{concat}$ mediante búsqueda acotada. Solo tenemos que escribir una
 \emph{especificación} recursiva primitiva del objeto (el número de la
 secuencia concatenada) que buscamos, así como una cota de hasta dónde
-buscar. Si $\len{t}=0$, tomamos $\fn{concat}(s,t)=s$, como en la
-definición recursiva anterior. Para $\len{t}>0$, sirve la expresión
-siguiente:
+buscar. Sirve la expresión siguiente:
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
 \end{align*}
 
 \begin{prob}
@@ -192,8 +187,7 @@ propiedad
   \ollabel{prop:subseq}
   La función $\fn{subseq}(s, i, n)$, que devuelve la subsecuencia de $s$ de
   longitud~$n$ que comienza en el elemento situado en la posición $i$, es
-  recursiva primitiva. Si se rebasa el final de $s$, completamos con
-  ceros, de acuerdo con la convención para $(s)_j$.
+  recursiva primitiva.
 \end{prop}
 
 \begin{proof}

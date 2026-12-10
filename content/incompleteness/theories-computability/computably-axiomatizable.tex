@@ -13,7 +13,7 @@
 
 Se dice que una teoría $\Th{T}$ es \emph{!!{axiomatizable}} si posee un
 conjunto computable de axiomas~$A$. (Decir que $A$ es un conjunto de axiomas
-para $\Th{T}$ significa $T = \Setabs{!A}{A \Proves !A}$, donde $!A$ recorre las oraciones del lenguaje). Toda axiomatización
+para $\Th{T}$ significa $T = \Setabs{!A}{A \Proves !A}$). Toda axiomatización
 ``razonable'' de los números naturales tendrá esta propiedad. En particular,
 toda teoría con un conjunto finito de axiomas es !!{axiomatizable}.
 
@@ -25,13 +25,13 @@ enumerable}.
 
 \begin{proof}
 Supongamos que $A$ es un conjunto computable de axiomas para $\Th{T}$. Para
-semidecidir si una oración $!A$ pertenece a $T$, enumeramos las derivaciones a partir de los axiomas y aceptamos cuando encontramos una cuya conclusión es $!A$. Si $!A$ no pertenece a $T$, esta búsqueda no termina.
+determinar si $!A \in T$, basta buscar !!a{derivation} de $!A$ a partir de los axiomas.
 
 Dicho de manera ligeramente distinta, $!A$ pertenece a $\Th{T}$ si y solo si
 existe una lista finita de axiomas $!B_1$, \dots, $!B_k$ de $A$ y
 !!a{derivation} de $(!B_1 \land \dots \land !B_k) \lif !A$ en lógica de primer
-orden. Si $k=0$, la conjunción vacía se interpreta como $\ltrue$. Pero ya sabemos que todo conjunto con una definición de la forma
-``existe \dots tal que \dots'' es !!{c.e.}, siempre que el segundo ``\dots''
+orden. Pero ya sabemos que todo conjunto con una definición de la forma
+``existe \dots{} tal que \dots'' es !!{c.e.}, siempre que el segundo ``\dots''
 sea computable.
 \end{proof}
 

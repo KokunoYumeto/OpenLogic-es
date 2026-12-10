@@ -11,9 +11,9 @@
 
 El teorema de completitud para \Log{K} se puede extender a otros sistemas modales, una vez que demostramos que el modelo canónico para una lógica dada tiene la propiedad de marco correspondiente.
 
-\begin{thm}\ollabel{thm:completeframeprops} Si una lógica modal normal consistente $\Sigma$ contiene una de las !!{formula}s en el lado izquierdo de \olref{tab:correspondencetable}, entonces el modelo canónico para~$\Sigma$ tiene la propiedad correspondiente en el lado derecho. \end{thm}
+\begin{thm}\ollabel{thm:completeframeprops} Si una lógica modal normal $\Sigma$ contiene una de las !!{formula}s en el lado izquierdo de \olref{tab:correspondencetable}, entonces el modelo canónico para~$\Sigma$ tiene la propiedad correspondiente en el lado derecho. \end{thm}
 
-\begin{table}[htp] \centering \begin{tabular}{| l || l |} \hline \emph{Si $\Sigma$ contiene \dots} & \emph{\dots el modelo canónico para $\Sigma$ es:} \\ \hline \hline \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad serial; \\ \hline \Ax{T}:\;\; $\Box!A \lif !A$ &\quad reflexivo;\\ \hline \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad simétrico; \\ \hline \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad transitivo; \\ \hline \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad euclidiano.\\ \hline \end{tabular} \caption{Hechos básicos de correspondencia.} \ollabel{tab:correspondencetable} \end{table}
+\begin{table}[htp] \centering \begin{tabular}{| l || l |} \hline \emph{Si $\Sigma$ contiene \dots} & \emph{\dots{} el modelo canónico para $\Sigma$ es:} \\ \hline \hline \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad serial; \\ \hline \Ax{T}:\;\; $\Box!A \lif !A$ &\quad reflexivo;\\ \hline \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad simétrico; \\ \hline \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad transitivo; \\ \hline \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad euclidiano.\\ \hline \end{tabular} \caption{Hechos básicos de correspondencia.} \ollabel{tab:correspondencetable} \end{table}
 
 \begin{proof} Consideramos cada caso por separado.
 
@@ -47,7 +47,7 @@ Como corolario obtenemos resultados de completitud para varios sistemas. Por eje
 \begin{thm}\ollabel{thm:generaldet} Sean $\mClass{C}_\Ax{D}$, $\mClass{C}_\Ax{T}$, $\mClass{C}_\Ax{B}$, $\mClass{C}_\Ax{4}$ y $\mClass{C}_\Ax{5}$ las clases de todos los modelos seriales, reflexivos, simétricos, transitivos y euclidianos, respectivamente. Entonces, para cualesquiera esquemas $!A_1$, \dots, $!A_n$ entre \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} y \Ax{5}, el sistema $\Log{K}!A_1 \dots !A_n$ está determinado por la clase de modelos $\mClass{C} = \mClass{C}_{!A_1} \cap \dots
   \cap \mClass{C}_{!A_n}$.  \end{thm}
 
-\begin{prop} Sea $\Sigma$ una lógica modal normal consistente; entonces: \begin{enumerate} \item\ollabel{prop:anotherfive-a}%
+\begin{prop} Sea $\Sigma$ una lógica modal normal; entonces: \begin{enumerate} \item\ollabel{prop:anotherfive-a}%
  Si $\Sigma$ contiene el esquema $\Diamond!A \lif \Box 
     !A$ entonces el modelo canónico para $\Sigma$ es parcialmente funcional.    \item Si $\Sigma$ contiene el esquema $\Diamond!A \liff \Box 
     !A$ entonces el modelo canónico para $\Sigma$ es funcional.    \item Si $\Sigma$ contiene el esquema $\Box\Box!A \lif \Box 
@@ -71,7 +71,7 @@ Como corolario obtenemos resultados de completitud para varios sistemas. Por eje
 
     Supongamos, por reducción al absurdo, que $\Gamma$ no es consistente. Entonces existen !!{formula}s $\Box!A_1$, \dots, $\Box!A_n \in \Delta_1$ y $!B_1$, \dots,~$!B_m \in \Delta_2$ tales que \[!A_1, \dots,
     !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
-    \lfalse.\] Podemos suponer que ambas listas son no vacías: si hace falta, añadimos una tautología a la lista de las $!A_i$ o de las $!B_j$. Su necesidad pertenece a $\Delta_1$ por normalidad, y la tautología pertenece a $\Delta_2$ por cierre deductivo; añadir premisas conserva la derivación. Dado que $\Diamond (!B_1 \land \dots \land !B_m) \to
+    \lfalse.\] Dado que $\Diamond (!B_1 \land \dots \land !B_m) \to
     (\Diamond!B_1 \land \dots \land \Diamond!B_m)$ es !!{derivable} en toda lógica modal normal, argumentamos lo siguiente, contradiciendo la consistencia de~$\Delta_2$: \begin{align*}
       !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
       \Diamond!B_m \Proves[\Sigma] \lfalse \\

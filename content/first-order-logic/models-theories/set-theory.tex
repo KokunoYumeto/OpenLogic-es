@@ -82,7 +82,7 @@ porque los !!{element}s de $X \cup Y$ son exactamente los conjuntos que son
 son exactamente los subconjuntos de~$X$. Sin embargo, esto no nos permite
 utilizar $x \cup y$ ni $\Pow{x}$ como si fueran términos: solo podemos
 utilizar las !!{formula}s completas que definen las relaciones $X \cup Y =
-Z$ y $\Pow{X} = Y$. De hecho, aún no hemos establecido que estas relaciones se satisfagan para cualesquiera conjuntos dados, es decir, que las uniones y los conjuntos potencia
+Z$ y $\Pow{X} = Y$. De hecho, no sabemos que estas relaciones se satisfagan alguna vez, es decir, no sabemos que las uniones y los conjuntos potencia
 existan siempre. Por ejemplo, la !!{sentence}
 $\lforall[x][\lexists[y][\Pow{x} = y]]$ es otro axioma
 de~$\Log{ZFC}$ (el axioma del conjunto potencia).
@@ -147,8 +147,8 @@ $X$:
 
 Podría pensarse que la teoría de conjuntos requiere otro axioma que garantice
 la existencia de un conjunto para cada propiedad definitoria. Si $!A(x)$ es
-una fórmula de la teoría de conjuntos con la variable~$x$ libre, elegimos una variable $y$ distinta de $x$ que no aparezca libre en $!A(x)$ y podemos
-considerar el cierre universal de la fórmula siguiente respecto de sus demás variables libres
+una fórmula de la teoría de conjuntos con la variable~$x$ libre, podemos
+considerar la !!{sentence}
 \[
 \lexists[y][\lforall[x][(x \in y \liff !A(x))]].
 \]
@@ -168,7 +168,6 @@ paradoja de Russell. De hecho, $\Log{ZFC}$ contiene una versión restringida
 \lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
       !A(x)))]]].
 \]
-También aquí se exige que $y$ no aparezca libre en $!A(x)$ y se toma el cierre universal respecto de las variables libres restantes.
 
 \begin{prob}
 Demuestre que el principio de comprensión es inconsistente dando

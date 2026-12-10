@@ -12,14 +12,13 @@
 
 Si un corte de !!a{proof} en \Log{N1i} tiene longitud~$1$, es un segmento
 que consta de una sola ocurrencia de !!{formula}, y esa !!{formula} es
-a la vez la conclusión de una regla de !!{introduction} o de~\FalseInt
-y la premisa mayor de una regla de !!{elimination}. Consideremos primero
-el caso de una regla de introducción. En la demostración de normalización,
+a la vez la conclusión de una regla de !!{introduction}
+y la premisa mayor de una regla de !!{elimination}. En la demostración de normalización,
 tales cortes se «reducen» reemplazando la subdemostración que termina en
 tal par de !!{introduction}/!!{elimination} por una nueva !!{proof} en
 la que se ha eliminado el par de inferencias. Tal reemplazo
 puede producir nuevos cortes. Sin embargo, podemos convencernos de que los
-nuevos cortes tienen rango menor que el corte que se reduce. Si elegimos el corte con las precauciones que se explican a continuación,
+nuevos cortes tienen rango menor que el corte que se reduce. Así,
 la nueva !!{proof} o bien tiene una longitud de corte menor (porque se ha eliminado un corte máximo de
 longitud~$1$), o bien se ha reducido el rango de corte de la !!{proof}
 (si el corte máximo en cuestión era el único corte máximo).
@@ -51,29 +50,27 @@ reemplazamos la subdemostración~$\delta_1$ de~$\delta$ por la siguiente:
 \DisplayProof
 \]
 Por $\Subst{\delta_2}{\delta_3}{!B^x}$ entendemos la !!{proof} que
-resulta de~$\delta_2$ al reemplazar cada supuesto abierto~$!B$ etiquetado
-con~$x$ por la !!{proof} completa~$\delta_3$. Antes renombramos las
-etiquetas internas de descarga para evitar la captura de supuestos de
-$\delta_3$ y elegimos~$x$ de modo que no aparezca en~$\delta_3$. Esta !!{proof} ya no
+resulta de~$\delta_2$ al reemplazar cada supuesto~$!B$ etiquetado
+con~$x$ por la !!{proof} completa~$\delta_3$. Esta !!{proof} ya no
 tiene supuestos abiertos de la forma~$!B$ con etiqueta~$x$. No tiene
 ningún otro supuesto etiquetado con~$x$, pues suponemos, como de costumbre, que dos
 !!{formula}s distintas no aparecen como supuestos con la misma etiqueta. Por tanto, la nueva
-!!{proof} no tiene más supuestos abiertos que~$\delta_1$ (puede tener
-menos si la descarga original era vacua); cada inferencia
+!!{proof} tiene los mismos supuestos abiertos que~$\delta_1$; cada inferencia
 de~$\delta_2$ que descarga supuestos descarga los mismos
 supuestos en~$\Subst{\delta_2}{\delta_3}{!B^x}$, y cada inferencia
 de~$\delta_3$ que descarga supuestos da lugar a posiblemente varias
 copias, que descargan los supuestos correspondientes
 en~$\Subst{\delta_2}{\delta_3}{!B^x}$.
 
-Cada copia conservada de un corte que esté enteramente dentro de $\delta_2$
-o $\delta_3$, o enteramente fuera de~$\delta_1$ en~$\delta$, permanece
-inalterada:
+Todo corte que esté enteramente dentro de $\delta_2$, $\delta_3$ o
+$\delta_4$, o enteramente fuera de~$\delta_1$ en~$\delta$, permanece
+inalterado:
 sigue involucrando las mismas !!{formula}s y pasa por las mismas
 inferencias, por lo que, en particular, tiene el mismo rango y longitud que el
 corte correspondiente en~$\delta$. Hemos eliminado un corte máximo de
-longitud~$1$. Para concluir que disminuye la longitud o el rango de corte,
-debemos controlar también los efectos siguientes.
+longitud~$1$, de modo que o bien hemos reducido la longitud de corte, o bien
+hemos reducido el rango de corte (si la longitud de corte de~$\delta$ era~$1$
+y este era el único corte máximo).
 
 Sin embargo, pueden ocurrir dos cosas:
 \begin{enumerate}
@@ -82,22 +79,20 @@ Sin embargo, pueden ocurrir dos cosas:
   máximos, la longitud de corte de la nueva !!{proof} puede ser mayor que la longitud de corte
   de la antigua !!{proof}. Debemos garantizar que esto no
   ocurra. Lo hacemos aplicando conversiones de reducción solo a
-  cortes máximos situados lo más arriba posible y, entre los elegibles,
-\emph{lo más a la derecha posible}. La primera condición evita cortes
-máximos en las subdemostraciones que se copian; la segunda exige que
+  cortes máximos \emph{situados lo más a la derecha posible}, es decir, a cortes tales que
   ningún corte máximo se encuentre en una rama que atraviese~$\delta$ a la derecha del
-  corte que se reduce. Si hubiera un corte máximo en~$\delta_3$, estaría a
+  corte que se reduce. Si hubiera un corte en~$\delta_3$, estaría a
   la derecha del corte que se reduce aquí, de modo que no estaríamos
-  trabajando sobre un corte situado lo más a la derecha posible. Al seleccionar siempre estos cortes,
+  trabajando sobre un corte situado lo más a la derecha posible. Al seleccionar siempre cortes situados lo más a la derecha posible,
   garantizamos que o bien disminuye la longitud de corte de la !!{proof},
   o incluso se reduce el rango de corte.
   \item Si un supuesto $!B^x$ de $\delta_2$ es la premisa mayor de
   una inferencia de !!{elimination}, y la última inferencia de~$\delta_3$ es
-  \Elim{\lor}, \Elim{\lexists}, una inferencia de !!{introduction} o~\FalseInt, hemos
+  \Elim{\lor}, \Elim{\lexists} o una inferencia de !!{introduction}, hemos
   generado un nuevo corte al injertar~$\delta_3$ en $\delta_2$ en
   tal supuesto. Lo que era solo un supuesto en~$\delta_2$ es ahora
   un corte de longitud~$1$ (la conclusión de una inferencia de !!{introduction}
-  o de~\FalseInt y premisa mayor de una inferencia de !!{elimination}) o la última
+  y premisa mayor de una inferencia de !!{elimination}) o la última
   ocurrencia de !!{formula} de un segmento de corte (premisa mayor de
   una inferencia de !!{elimination} y conclusión de~\Elim{\lor} o
   \Elim{\lexists}). Si $!B^x$ era una premisa menor de \Elim{\lor} o
@@ -307,10 +302,10 @@ Debemos tener un poco de cuidado en los casos en que $!A \ident (!B \lor
 \AxiomC{$\Discharge{!B}{x}$}
 \RightLabel{$\delta_3$}
 \DeduceC{$!D$}
-\AxiomC{$\Discharge{!C}{y}$}
+\AxiomC{$\Discharge{!C}{x}$}
 \RightLabel{$\delta_4$}
 \DeduceC{$!D$}
-\DischargeRule{\Elim{\lor}}{x\,y}
+\RightLabel{\Elim{\lor}}
 \TrinaryInfC{$!D$}
 \DisplayProof
 \quad\text{por}\quad

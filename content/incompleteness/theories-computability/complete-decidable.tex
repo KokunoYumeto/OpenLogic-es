@@ -21,19 +21,19 @@ $\Th{T}$ es decidible.
 
 \begin{proof}
 Supongamos que $\Th{T}$ es completa y que $A$ es un conjunto computable de
-axiomas para $\Th{T}$. Primero se comprueba si la entrada codifica una oración; si no, se rechaza. Si $\Th{T}$ es inconsistente, es claramente computable: para toda entrada que sí codifique una oración, basta responder ``sí''. Por tanto, podemos suponer que $\Th{T}$
+axiomas. Si $\Th{T}$ es inconsistente, es claramente computable. (Algoritmo: ``simplemente responder sí.'') Por tanto, podemos suponer que $\Th{T}$
 también es consistente.
 
 Para decidir si una oración $!A$ pertenece o no a~$\Th{T}$, busque
-simultáneamente !!a{derivation} de~$!A$ y
-!!a{derivation} de~$\lnot !A$, ambas a partir del conjunto computable de axiomas~$A$. Puesto que $\Th{T}$ es completa, encontrará
+simultáneamente !!a{derivation} de~$!A$ a partir de~$\Th{T}$ y
+!!a{derivation} de~$\lnot !A$. Puesto que $\Th{T}$ es completa, encontrará
 necesariamente una u otra; y, puesto que $\Th{T}$ es consistente, si encuentra
 !!a{derivation} de~$\lnot !A$, no hay ninguna !!{derivation} de~$!A$.
 
 Dicho en otros términos, ya sabemos que $\Th{T}$ es !!{c.e.}; por tanto, por un
 teorema que demostramos antes, basta mostrar que el complemento de~$\Th{T}$
-también es !!{c.e.}. Para toda oración~$!A$, su código pertenece a~$\Th{\bar T}$ si y solo
-si el código de $\lnot !A$ pertenece a~$\Th{T}$. La reducción envía el código de cada oración al código de su negación y los números que no codifican oraciones al código de una oración lógicamente válida fija, por ejemplo $\ltrue$. Es una función computable total y, por consiguiente, $\Th{\bar T} \leq_m
+también es !!{c.e.} Pero !!a{formula}~$!A$ pertenece a~$\Th{\bar T}$ si y solo
+si $\lnot !A$ pertenece a~$\Th{T}$; por consiguiente, $\Th{\bar T} \leq_m
 \Th{T}$.
 \end{proof}
 

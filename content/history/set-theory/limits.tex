@@ -15,9 +15,9 @@ de los infinitesimales. Veamos cómo.
 
 Vimos que, a medida que $\beta$ se hace más pequeño, obtenemos mejores
 aproximaciones de la pendiente. En efecto, cuando $\beta$ se acerca
-arbitrariamente a $0$, el cociente $\frac{f(c+\beta)-f(c)}{\beta}$ tiende a la pendiente
+arbitrariamente a $0$, el valor de $f'(c)$ «tiende sin límite» a la pendiente
 que buscamos. Así pues, en lugar de considerar lo que ocurre \emph{en}
-$\beta = 0$, solo tenemos que considerar la \emph{tendencia} de ese cociente cuando
+$\beta = 0$, solo tenemos que considerar la \emph{tendencia} de $f'(c)$ cuando
 $\beta$ se aproxima a $0$. 
 
 Formulado de este modo, el desafío general consiste en dar sentido a
@@ -35,7 +35,7 @@ en efecto, que podemos hacer que $g(x)$ se acerque a~$\ell$ tanto como
 queramos haciendo que $x$ se acerque lo suficiente a~$c$. Más precisamente,
 estipulamos que $\lim_{x \rightarrow c} g(x) = \ell$ significará:
 \[
-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
 \]
 Las barras verticales indican aquí el valor absoluto. Es decir, $|x| = x$
 cuando $x \geq 0$, y $|x| =-x$ cuando $x < 0$; \emph{esa} función puede
@@ -56,8 +56,8 @@ representarse así:
 \end{center}
 Así, la definición dice aproximadamente lo siguiente: podemos hacer que
 nuestro «error» sea menor que $\epsilon$ (es decir, $|g(x) - \ell| < \epsilon$)
-eligiendo argumentos distintos de $c$ que estén a menos de $\delta$ de~$c$
-(es decir, $0 < |x - c| < \delta$). 
+eligiendo argumentos que no estén a más de $\delta$ de~$c$
+(es decir, $|x - c| < \delta$). 
 
 Una vez definida la noción de límite, podemos usarla para evitar por completo
 los infinitesimales, estipulando que la pendiente de $f$ en $c$ viene dada por:
@@ -70,7 +70,7 @@ $f(x) = |x|$, cuya gráfica acabamos de ver. Es evidente que $f'(0)$ no está
 bien definida: si nos aproximamos a $0$ «por la derecha», la pendiente es
 siempre $1$; si nos aproximamos a $0$ «por la izquierda», la pendiente es
 siempre $-1$; por tanto, el límite no está definido. En consecuencia, podemos
-añadir que una función~$f$ es \emph{diferenciable} en~$c$ si y solo si existe
+añadir que una función~$f$ es \emph{diferenciable} en~$x$ si y solo si existe
 tal límite.
 
 Hemos visto cómo tratar la diferenciación mediante la noción de

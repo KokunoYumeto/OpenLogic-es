@@ -26,11 +26,9 @@ no estándar}.
 \begin{explain}
 Por \olref[stm]{prop:standard-domain}, toda !!{structure} estándar
 para~$\Lang{L_A}$ contiene únicamente !!{element}s estándar. En
-consecuencia, la existencia de un !!{element} no estándar garantiza que
-la !!{structure} es no estándar. Recíprocamente, por
-\olref[stm]{prop:thq-standard}, todo modelo no estándar de $\Th{Q}$
-debe contener al menos un elemento no estándar; esto no vale para
-!!{structure}s arbitrarias.
+consecuencia, una !!{structure} no estándar debe contener al menos un
+elemento no estándar. De hecho, la existencia de un !!{element} no estándar
+garantiza que la !!{structure} es no estándar.
 \end{explain}
 
 \begin{prop}
@@ -91,15 +89,14 @@ conjunto de !!{sentence}s
 \eq/[c][\num{2}], \dots\}
 \]
 Todo modelo~$\Struct{M^c}$ de~$\Gamma$ contendría !!a{element}~$x =
-\Assign{c}{M^c}$ que sería no estándar, puesto que $x \neq
-\Value{\num{n}}{M^c}$ para todo $n \in \Nat$. Además, evidentemente,
+\Assign{c}{M}$ que sería no estándar, puesto que $x \neq
+\Value{\num{n}}{M}$ para todo $n \in \Nat$. Además, evidentemente,
 $\Sat{M^c}{\Th{TA}}$, ya que $\Th{TA} \subseteq \Gamma$. Si convertimos
 $\Struct{M^c}$ en !!a{structure}~$\Struct{M}$ para $\Lang{L_A}$ simplemente
 olvidando~$c$, su dominio sigue conteniendo al elemento no estándar~$x$ y
 también~$\Sat{M}{\Th{TA}}$. Esto último está garantizado porque $c$ no
 aparece en~$\Th{TA}$. Por tanto, basta con mostrar que $\Gamma$ tiene un
-modelo: como su lenguaje es numerable, por el teorema de L\"owenheim--Skolem
-también tendrá un modelo !!{enumerable}.
+modelo.
 
 Utilizamos el teorema de compacidad para mostrar que~$\Gamma$ tiene un
 modelo. Si todo subconjunto finito de~$\Gamma$ es satisfacible, también lo
@@ -107,8 +104,7 @@ es~$\Gamma$. Considérese un subconjunto finito cualquiera
 $\Gamma_0 \subseteq \Gamma$. $\Gamma_0$ incluye algunas !!{sentence}s
 de~$\Th{TA}$ y algunas de la forma~$\eq/[c][\num{n}]$, pero solo un número
 finito de ellas. Sea $k$ el mayor número tal que
-$\eq/[c][\num{k}] \in \Gamma_0$; si no hay ninguna oración de esa forma
-en $\Gamma_0$, tómese $k=0$. Definamos $\Struct{N_k}$
+$\eq/[c][\num{k}] \in \Gamma_0$. Definamos $\Struct{N_k}$
 ampliando~$\Struct{N}$ para incluir la interpretación~$\Assign{c}{N_k} = k+1$.
 $\Sat{N_k}{\Gamma_0}$: si $!A \in \Th{TA}$, entonces $\Sat{N_k}{!A}$, pues
 $\Struct{N_k}$ es exactamente como~$\Struct{N}$ en todos los aspectos salvo

@@ -16,21 +16,19 @@ $\Gamma \Proves !A \lif !B$.
 \end{thm}
 
 \begin{proof}
-Basta demostrar el resultado cuando $\Gamma$ es el conjunto finito de hipótesis usadas realmente, distintas de $!A$; el caso general se sigue de la convención de soporte finito y de la monotonía. Si $!A$ no se usa como hipótesis, ya tenemos $\Gamma\Proves !B$; una instancia de \olref[prp]{ax:lif1} y modus ponens dan directamente $\Gamma\Proves !A\lif !B$. En el otro caso, $!A$ forma parte del soporte de hipótesis, de modo que las constantes propias de las reglas \QR{} no aparecen en ella.
-
 Procedemos de nuevo por inducción sobre la longitud de la !!{derivation} de
 $!B$ a partir de $\Gamma \cup \{!A\}$.
 
 La demostración de la base de la inducción es idéntica a la de
-\olref[ded]{thm:deduction-thm}. El mismo argumento cubre cualquier derivación cuyo último paso sea un axioma o una hipótesis, con independencia de su longitud.
+\olref[ded]{thm:deduction-thm}.
 
 Para el paso inductivo, supongamos de nuevo que la !!{derivation} de $!B$ a
 partir de $\Gamma \cup \{!A\}$ termina con un paso~$!B$ justificado por una
 regla de inferencia. Si la regla de inferencia es modus ponens, procedemos
 como en la demostración de \olref[ded]{thm:deduction-thm}. Si la regla de
-inferencia es \QR{} y $!B \ident !C \lif \lforall[x][!D(x)]$, entonces
+inferencia es \QR{}, sabemos que $!B \ident !C \lif \lforall[x][!D(x)]$ y
 !!a{formula} de la forma $!C \lif !D(a)$ aparece antes en la !!{derivation},
-donde $a$ no aparece en~$!C$, en~$!A$, en~$!D(x)$ ni en~$\Gamma$. Tenemos entonces que
+donde $a$ no aparece en~$!C$, en~$!A$ ni en~$\Gamma$. Tenemos entonces que
 \begin{align*}
   \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
   \intertext{y se aplica la hipótesis de inducción; es decir, tenemos que}

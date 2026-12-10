@@ -13,12 +13,11 @@ La cuantificación acotada y la minimización acotada nos proporcionan
 muchas herramientas para demostrar que ciertas funciones y relaciones
 naturales son recursivas primitivas. Por ejemplo, considérese la relación
 «$x$ divide a $y$», que se escribe $x \mid y$. La relación $x \mid y$ se
-cumple si $y$ es un múltiplo entero de~$x$; cuando $x>0$, esto equivale
-a que la división de $y$ entre~$x$ tenga resto cero. Si la relación no se
-cumple, escribimos $x \nmid y$; para $x>0$, esto equivale a que el
-resto al dividir $y$ entre $x$ sea $>0$. En otras palabras,
-$x \mid y$ si y solo si, para algún~$z$, $x \cdot z = y$. Evidentemente,
-si existe un $z$ de este tipo, existe uno que es $\leq y$. Por tanto, $x \mid y$
+cumple si la división de $y$ entre~$x$ es posible sin resto, es decir, si
+$y$ es un múltiplo entero de~$x$. (Si no se cumple, es decir, si el resto
+al dividir $x$ entre $y$ es $> 0$, escribimos $x \nmid y$.) En otras
+palabras, $x \mid y$ si y solo si, para algún~$z$, $x \cdot z = y$.
+Evidentemente, todo $z$ de este tipo, si existe, debe ser $\leq y$. Por tanto, $x \mid y$
 si y solo si, para algún $z \le y$, $x \cdot z = y$. Podemos definir la
 relación $x \mid y$ mediante cuantificación existencial acotada a partir
 de $=$ y la multiplicación:
@@ -30,9 +29,8 @@ Así hemos demostrado que $x \mid y$ es recursiva primitiva.
 Un número natural~$x$ es \emph{primo} si no es ni $0$ ni $1$ y solo es
 divisible por $1$ y por sí mismo. En otras palabras, los números primos
 son tales que, siempre que $y \mid x$, o bien $y = 1$ o bien~$y=x$. Para
-comprobar si $x$~es primo, primero comprobamos que $x\ge2$ y luego
-examinamos sus divisores $y\le x$. Para $x\ge2$, si $y>x$,
-entonces automáticamente~$y\nmid x$.
+comprobar si $x$~es primo, solo tenemos que comprobar si $y \mid x$ para
+todo $y \le x$, puesto que, si $y > x$, entonces automáticamente~$y \nmid x$.
 Por tanto, la relación $\fn{Prime}(x)$, que se cumple si y solo si $x$ es
 primo, puede definirse mediante
 \[
@@ -66,8 +64,7 @@ Esto demuestra que $\fn{nextPrime}(x)$ y, por tanto, $p(x)$ son recursivas
 primitivas (y no meramente computables).
 
 (Para quien tenga curiosidad, he aquí una demostración breve del teorema
-de Euclides. Si $x=0$ o $x=1$, el primo $2$ satisface directamente la
-cota. Para $x\ge2$, supóngase que $p_n$ es el mayor primo $\le x$ y considérese el
+de Euclides. Supóngase que $p_n$ es el mayor primo $\le x$ y considérese el
 producto $p = p_0\cdot p_1 \cdot \dots \cdot p_n$ de todos los primos
 $\le x$. O bien $p+1$ es primo, o bien hay un primo entre $x$ y~$p+1$.
 ¿Por qué? Supóngase que $p+1$ no es primo. Entonces algún número primo

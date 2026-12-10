@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: models-of-arithmetic
 % Section: models-of-pa
 
@@ -60,7 +60,7 @@ $\Th{PA}$ demuestra:
 \ollabel{prop:M-discrete} $\nszero$ es el menor !!{element} de~$\Domain{M}$
 en el orden $\nsless$. Para todo $x$, $x \nsless x^\nssucc$, y
 $x^\nssucc$ es el menor !!{element} respecto de $\nsless$ con esa propiedad.
-Para todo $x$ distinto de $\nszero$ existe un único $y$ tal que $y^\nssucc = x$. (Llamamos a $y$
+Para todo $x$ existe un único $y$ tal que $y^\nssucc = x$. (Llamamos a $y$
 el «predecesor» de~$x$ en~$\Struct{M}$ y lo denotamos por~$^\nssucc x$.)
 \end{prop}
 
@@ -107,9 +107,9 @@ $x \nsplus n = y$ o $y \nsplus n = x$.
 \end{prop}
 
 \begin{proof}
-Es claro que tal conjunto~$[x]$ siempre existe, pues cada !!{element} no estándar~$y$ de
-$\Domain{M}$ tiene un sucesor único~$y^\nssucc$ y un predecesor único
-~$^\nssucc y$, ambos también no estándar. Para !!{element}s sucesivos $y$, $y^\nssucc$, tenemos
+Es claro que tal conjunto~$[x]$ siempre existe, pues cada !!{element}~$y$ de
+$\Domain{M}$ tiene un sucesor único~$y^\nssucc$ y un predecesor
+único~$^\nssucc y$. Para !!{element}s sucesivos $y$, $y^\nssucc$, tenemos
 $y \nsless y^\nssucc$, y $y^\nssucc$ es, respecto de $\nsless$, el menor
 !!{element} de~$\Domain{M}$ tal que $y$ es menor que él según
 $\nsless$. Como siempre $^\nssucc y \nsless y$ e $y \nsless y^\nssucc$,
@@ -163,8 +163,7 @@ si $y \nsless x$.
 
 \begin{explain}
 Esto significa que los propios bloques pueden ordenarse de un modo que
-respete $\nsless$: $[x] \nsless [y]$ si y solo si $[x]\neq[y]$ y
-$x \nsless y$, o,
+respete $\nsless$: $[x] \nsless [y]$ si y solo si $x \nsless y$, o,
 equivalentemente, si $u \nsless v$ para cualesquiera $u \in [x]$ y
 $v \in [y]$. Es claro que el bloque estándar $[0]$ es el menor bloque. No se
 corta con ningún bloque no estándar, y tampoco se cortan entre sí dos
@@ -206,7 +205,7 @@ $\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor
 \end{proof}
 
 \begin{prop}
-Si $\Struct{M}$ es no estándar, no existe un bloque máximo.
+No existe un bloque máximo.
 \end{prop}
 
 \begin{proof}
@@ -226,11 +225,10 @@ dos.
 \end{prop}
 
 \begin{proof}
-Supongamos que $x \nsless y$ y $[x]\neq[y]$. Como antes, $x \nsplus y$ es divisible por dos
+Supongamos que $x \nsless y$. Como antes, $x \nsplus y$ es divisible por dos
 (posiblemente con resto): existe un $z \in \Domain{M}$ tal que
-$x \nsplus y = z \nsplus z$ o $x \nsplus y = (z \nsplus z)^\nssucc$. El
-elemento $z$ es el «promedio» de $x$ e~$y$, redondeado hacia abajo
-si hay resto, y se cumplen $x \nsless z$ y
+$x \oplus y = z \oplus z$ o $x \oplus y = (z \oplus z)^\nssucc$. El
+elemento $z$ es el «promedio» de $x$ e~$y$, y se cumplen $x \nsless z$ y
 $z \nsless y$.
 \end{proof}
 
@@ -243,10 +241,9 @@ $[z] \neq [y]$?
 \end{prob}
 
 \begin{explain}
-Si $\Struct{M}$ es no estándar, sus bloques no estándar forman un orden
-lineal denso sin extremos. Si, además, $\Struct{M}$ es !!{enumerable},
-este orden es !!{denumerable} y, por tanto, es isomorfo al de los racionales.
-En efecto, cualesquiera dos órdenes !!{denumerable}s de este tipo son isomorfos. Se sigue
+Por tanto, los bloques no estándar están ordenados como los racionales:
+forman un orden lineal denso, sin extremos y !!{denumerable}. Puede mostrarse
+que cualesquiera dos órdenes !!{denumerable}s de este tipo son isomorfos. Se sigue
 que, para cualesquiera dos modelos no estándar !!{enumerable}s
 $\Struct{M}_1$ y $\Struct{M_2}$ de la aritmética verdadera, sus reductos al
 lenguaje que solo contiene $<$ y $=$ son isomorfos. En efecto, puede

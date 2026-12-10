@@ -13,7 +13,7 @@ Las !!{derivation}s con !!{identity} requieren secuentes iniciales y reglas de i
 
 \begin{defn}[Secuentes iniciales para $\eq$] Si $t$ es un término cerrado, entonces ${} \Sequent \eq[t][t]$ es un secuente inicial. \end{defn}
 
-Las reglas para $\eq$ son las siguientes: $t_1$ y $t_2$ son términos cerrados, y $!A(x)$ no tiene variables libres distintas de $x$.
+Las reglas para $\eq$ son ($t_1$ y $t_2$ son términos cerrados):
 
 \begin{defish} \Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $ \RightLabel{$\eq$} \UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$ \DisplayProof \hfill \Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $ \RightLabel{$\eq$} \UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$ \DisplayProof \end{defish}
 
@@ -42,7 +42,7 @@ $\Log{LK}$ demuestra que la relación $\eq$ es simétrica y transitiva: \begin{p
 \UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
 \end{prooftree} En la !!{derivation} de la izquierda, la !!{formula}~$\eq[x][t_1]$ es nuestra $!A(x)$. A la derecha, tomamos $!A(x)$ como~$\eq[t_1][x]$. \end{ex}
 
-\begin{prob} Dé !!{derivation}s de los siguientes secuentes. Las sustituciones por variables deben evitar la captura; renómbrese antes cualquier variable ligada que sea necesario: \begin{enumerate} \item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$ \item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+\begin{prob} Dé !!{derivation}s de los siguientes secuentes: \begin{enumerate} \item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$ \item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
     !A(z)) \lif y = z)]] \Sequent 
 \lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$ \end{enumerate} \end{prob}
 

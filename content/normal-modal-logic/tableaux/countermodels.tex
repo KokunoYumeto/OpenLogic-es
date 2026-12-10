@@ -23,7 +23,7 @@
   en una rama para cualquier fórmula con signo $\sFmla{S}{!A}[\sigma]$. Solo
   se generan prefijos nuevos mediante las aplicaciones de
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
-    y }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
+    y }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}%
   \iftag{notprvBox,notprvDiamond}{; basta aplicar esta regla}{; basta aplicar estas reglas}
   una sola vez por fórmula con signo y prefijo (y cada aplicación produce
   un único prefijo nuevo).
@@ -31,15 +31,15 @@
     y }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{debe}{deben} aplicarse potencialmente varias
   veces, pero solo una vez por prefijo, y solo se genera un número finito de
-  prefijos nuevos. Por tanto, la construcción produce un tableau cerrado o uno con una
-  rama abierta completa después de un número finito de etapas.
+  prefijos nuevos. Por tanto, la construcción produce una rama cerrada o una
+  rama completa después de un número finito de etapas.
 
   Una vez construido un tableau con una rama abierta completa, la demostración
   de \olref[cpl]{thm:tableau-completeness} proporciona un modelo explícito que
-  satisface el conjunto original de !!{formula}s con prefijo. Por tanto, para un conjunto finito de premisas, no
+  satisface el conjunto original de !!{formula}s con prefijo. Por tanto, no
   solo ocurre que, si $\Gamma \Entails !A$, existe un !!{tableau} cerrado y
   $\Gamma \Proves !A$; si se busca el !!{tableau} cerrado de la manera correcta
-  y se termina con un !!{tableau} completo que tiene una rama abierta, no solo se sabrá que $\Gamma
+  y se termina con un !!{tableau} «completo», no solo se sabrá que $\Gamma
   \Entails/ !A$, sino que, de hecho, podrá construirse un contramodelo.
 \end{explain}
 
@@ -73,8 +73,8 @@
   El !!{tableau}, naturalmente, todavía no está terminado. En el paso
   siguiente se considera la única línea sin marca de verificación: la
   !!{formula} con prefijo $\sFmla{\True}{\Box(p \lor q)}[1]$ de la línea~$2$.
-  La construcción sistemática del tableau indica que se aplique la regla
-  $\TRule{\True}{\Box}$ para cada prefijo hijo de $1$ usado en la rama, es decir, tanto
+  La construcción del tableau cerrado indica que se aplique la regla
+  $\TRule{\True}{\Box}$ para cada prefijo usado en la rama, es decir, tanto
   para $1.1$ como para $1.2$:
   \begin{oltableau}
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
@@ -203,12 +203,12 @@
   \end{oltableau}
   El !!{tableau}, naturalmente, todavía no está terminado. En el paso
   siguiente se considera la única línea sin marca de verificación: la
-  !!{formula} con prefijo $\sFmla{\False}{\Diamond(p \land q)}[1]$ de la
-  línea~$3$. La construcción sistemática del tableau indica que se aplique la
-  regla $\TRule{\False}{\Diamond}$ para cada prefijo hijo de $1$ usado en la rama, es
+  !!{formula} con prefijo $\sFmla{\True}{\Diamond(p \land q)}[1]$ de la
+  línea~$3$. La construcción del tableau cerrado indica que se aplique la
+  regla $\TRule{\True}{\Diamond}$ para cada prefijo usado en la rama, es
   decir, tanto para $1.1$ como para $1.2$:
   \begin{oltableau}
-    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -285,7 +285,7 @@
   $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$ y la valuación $V(p) =
   \{1.1\}$ (porque la línea~6 contiene $\sFmla{\True}{p}[1.1]$) y
   $V(q) = \{1.2\}$ (porque la línea~7 contiene
-  $\sFmla{\True}{q}[1.2]$). El modelo se representa en
+  $\sFmla{\True}{q}[1.1]$). El modelo se representa en
   \olref{fig:counter-Diamond}, y puede verificarse que es un contramodelo de
   $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$.
   \begin{figure}

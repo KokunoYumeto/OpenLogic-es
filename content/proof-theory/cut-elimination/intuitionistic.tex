@@ -1,6 +1,4 @@
-En este fragmento se considera el cálculo intuicionista de conclusiones
-múltiples $\Log{mG3i}$; en la regla \RightR{\lif} se tiene
-$\Delta=\emptyset$. Si $!A \ident (!B \lif !C)$, entonces $\pi$ termina en
+Si $!A \ident (!B \lif !C)$, entonces $\pi$ termina en
 \[
 \AxiomC{}
 \RightLabel{$\pi_1'$}
@@ -52,7 +50,8 @@ La !!{proof} que termina en \Cut,
 \]
 tiene tanto un rango de corte como una !!{height} de corte menores que el rango
 de corte y la !!{height} de~$\pi$, por lo que la hipótesis de inducción
-proporciona una !!{proof} en $\Log{mG3i}$~$\pi_2'''$ de $!B, \Gamma, \Pi \fCenter \Delta, \Lambda$. Ahora aplicamos la hipótesis de inducción a la !!{proof} que termina
+proporciona una \Log{G3c}-!!{proof}~$\pi_2'''$ de $!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$. Ahora aplicamos la hipótesis de inducción a la !!{proof} que termina
 en \Cut,
 \[
 \AxiomC{}
@@ -60,12 +59,12 @@ en \Cut,
 \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
 \AxiomC{}
 \RightLabel{$\pi_2'''$}
-\Deduce$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\Deduce$!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$
 \RightLabel{\Cut}
-\BinaryInf$\Gamma, \Gamma, \Pi, \Pi \fCenter \Delta, \Delta, \Lambda, \Lambda$
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
 \DisplayProof
 \]
 (su rango de corte es $< \cutr{\pi}$) para obtener !!a{proof} de $\Gamma,
-\Gamma, \Pi, \Pi \fCenter \Delta, \Delta, \Lambda, \Lambda$. Obtenemos la
-!!{proof} $\pi'$ de $\Gamma, \Pi \fCenter \Delta, \Lambda$ mediante la admisibilidad de la contracción para la versión intuicionista,
-que se demuestra de manera análoga a \olref[seq][inv]{prop:G3c-cont-adm}.
+\Gamma, \Pi, \Pi, \Pi \fCenter \Delta, \Lambda, \Lambda, \Lambda$. Obtenemos la
+!!{proof} $\pi'$ de $\Gamma, \Pi \fCenter \Delta, \Lambda$ aplicando \olref[seq][inv]{prop:G3c-cont-adm}.

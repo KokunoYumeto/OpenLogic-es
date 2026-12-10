@@ -10,8 +10,6 @@
 
 \olsection{Reglas para los cuantificadores}
 
-Las fórmulas con signo de estos tableaux son oraciones. En los esquemas siguientes, $!A(x)$ no tiene variables libres distintas de $x$. Se permite ampliar el lenguaje con símbolos de constante auxiliares para disponer de términos cerrados y variables propias nuevas; las oraciones iniciales permanecen en el lenguaje original.
-
 \subsection{Reglas para $\lforall$}
 
 \begin{defish}
@@ -82,7 +80,7 @@ usando~$\TRule{\False}{\lforall}$.
 
 \begin{explain}
 En \TRule{\True}{\lforall} y \TRule{\False}{\lexists} no hay
-restricciones adicionales sobre el término cerrado~$t$. En cambio, en las reglas
+restricciones sobre el término~$t$. En cambio, en las reglas
 \TRule{\True}{\lexists} y \TRule{\False}{\lforall}, la condición de
 variable propia exige que el !!{constant}~$a$ no aparezca en ningún lugar
 de las ramas por encima de la inferencia correspondiente. Esta condición es
@@ -107,7 +105,7 @@ $\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$:
 \end{tableau}
 \end{center}
 Sin embargo, $\lexists[x][\formula{A}(x)] \lif
-\lforall[x][\formula{A}(x)]$ no es válida en general.
+\lforall[x][\formula{A}(x)]$ no es válida.
 \end{explain}
 
 \end{document}

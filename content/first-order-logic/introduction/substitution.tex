@@ -36,8 +36,8 @@ de inferencia, en el sentido de que $\lforall[x][!A(x)]$ tiene como
 consecuencia lógica~$!A(t)$. Sin embargo, para demostrarlo debemos probar de nuevo
 algo que, a primera vista, quizá suscite la pregunta «¿por qué hacemos
 esto?». El hecho de que $\lforall[x][!A(x)]$ tenga como consecuencia lógica~$!A(t)$
-se apoya en que, fijadas la estructura y la asignación~$s$, y siempre que $t$ sea libre para $x$ en $!A(x)$, la satisfacción $\Sat{M}{!A(t)}[s]$ depende del término~$t$ únicamente a través de su valor; es decir, si $m$ es el !!{element}
-de~$\Domain{M}$ designado por~$t$ respecto de~$s$, entonces $\Sat{M}{!A(t)}[s]$ si y solo si
+se apoya en que el que $\Sat{M}{!A(t)}$ se cumpla o no depende únicamente del valor del término~$t$; es decir, si $m$ es el !!{element}
+de~$\Domain{M}$ designado por~$t$, entonces $\Sat{M}{!A(t)}[s]$ si y solo si
 $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$. Esto se cumple incluso cuando $t$
 contiene !!{variable}s, aunque tendremos que formular el resultado con
 cuidado.

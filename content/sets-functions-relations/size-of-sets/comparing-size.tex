@@ -40,7 +40,7 @@ $\cardneq{A}{B}$.
 
 Es evidente que esta relación es irreflexiva y transitiva. (Esto se deja como
 ejercicio.) Mediante esta notación podemos decir que un conjunto $A$ es
-!!{enumerable} si y solo si $\cardle{A}{\Nat}$ y, usando el axioma de elección, que $A$ es
+!!{enumerable} si y solo si $\cardle{A}{\Nat}$ y que $A$ es
 !!{nonenumerable} si y solo si $\cardless{\Nat}{A}$. Esto nos permite
 reformular
 \oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{%
@@ -84,9 +84,9 @@ caso contrario, presentamos una demostración más rápida, correspondiente a
   a la imagen de~$g$. Sea $x \in A$ arbitrario; mostraremos que
   $\overline{A} \neq g(x)$. Si $x \in g(x)$, entonces no satisface $x
   \notin g(x)$ y, por la definición de~$\overline{A}$, tenemos $x \notin
-  \overline{A}$. Si $x \notin g(x)$, satisface la propiedad que
-  define~$\overline{A}$; es decir, $x \in A$ y $x \notin g(x)$, por lo que $x \in \overline{A}$. Como $x$
-  era arbitrario, esto muestra que para cada $x \in A$, $x \in
+  \overline{A}$. Si $x \in \overline{A}$, debe satisfacer la propiedad que
+  define~$\overline{A}$; es decir, $x \in A$ y $x \notin g(x)$. Como $x$
+  era arbitrario, esto muestra que para cada $x \in \overline{A}$, $x \in
   g(x)$ si y solo si $x \notin \overline{A}$, y por tanto $g(x) \neq
   \overline{A}$. En otras palabras, $\overline{A}$ no puede pertenecer a la
   imagen de~$g$, lo que contradice la suposición de que~$g$ es sobreyectiva.}{

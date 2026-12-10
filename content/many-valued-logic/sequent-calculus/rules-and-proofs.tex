@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: many-valued-logic
 % Chapter: sequent-calculus
 % Section: rules-and-proofs
 
@@ -18,7 +18,7 @@ Un \emph{secuente de $n$ lados} es una expresión de la forma
 \[
 \Gamma_1 \nSequent \dots \nSequent \Gamma_n
 \]
-donde cada $\Gamma_i$ es una secuencia finita (posiblemente vacía) de
+donde cada $\Gamma_1$ es una secuencia finita (posiblemente vacía) de
 !!{sentence}s del lenguaje~$\Lang L$.
 \end{defn}
 
@@ -46,7 +46,7 @@ de~$\Log{L}$.
 !!^a{sentence}~$!A$ es un \emph{teorema} de una lógica de $n$
 valores~$\Log{L}$ si existe !!a{derivation} del secuente de $n$ lados que
 contiene $!A$ en cada posición correspondiente a un valor de verdad designado
-de~$\Log{L}$, y está vacío en las demás posiciones. Escribimos $\Proves[\Log{L}] !A$ si $!A$ es un teorema y
+de~$\Log{L}$. Escribimos $\Proves[\Log{L}] !A$ si $!A$ es un teorema y
 $\Proves/[\Log{L}] !A$ si no lo es.
 \end{defn}
 
@@ -67,8 +67,7 @@ Por ejemplo, la lógica de \L ukasiewicz de $3$ valores tiene un cálculo de
 secuentes de $3$ lados. En un secuente de $3$ lados
 $\Gamma \nSequent \Pi \nSequent \Delta$, $\Gamma$ corresponde a~$\False$,
 $\Delta$ a~$\True$ y $\Pi$ a~$\Undef$. Los axiomas son
-$!A \nSequent !A \nSequent !A$. Si $\Gamma$ es finito y se escribe como
-una secuencia, puesto que solo $\True$ está designado,
+$!A \nSequent !A \nSequent !A$. Puesto que solo $\True$ está designado,
 $\Gamma \Proves[\LogLuk[3]] !A$ si y solo si el secuente
 $\Gamma \nSequent \Gamma \nSequent !A$ tiene !!a{derivation}. (Si también
 se designara $\Undef$, necesitaríamos !!a{derivation} de

@@ -19,7 +19,7 @@ forma de las reglas de inferencia en el caso clásico.
 
 Recordemos ahora que un secuente
 \begin{align*}
-    !A_1, \dots, !A_m & \Sequent !B_1, \dots, !B_n
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
 \intertext{puede interpretarse como la !!{formula}}
     (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
 !B_n)
@@ -29,7 +29,7 @@ secuente $\Gamma \Sequent \Delta$ si y solo si $\pValue{v}(!A) = \False$
 para algún $!A \in \Gamma$, o bien $\pValue{v}(!A) = \True$ para algún
 $!A \in \Delta$. Con esta interpretación, los secuentes iniciales
 $!A \Sequent !A$ siempre están satisfechos, porque o bien
-$\pValue v(!A) = \True$ o bien $\pValue v(!A) = \False$.
+$\pValue v(!A) = \True$ o bien $\pValue(!A) = \False$.
 
 Estas son las reglas de inferencia para el condicional en~$\Log{LK}$, con las
 fórmulas laterales $\Gamma$, $\Delta$ omitidas:

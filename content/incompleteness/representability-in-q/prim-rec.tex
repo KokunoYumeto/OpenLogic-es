@@ -11,7 +11,7 @@
 
 Ahora podemos mostrar que la definición por recursión primitiva puede
 ``simularse'' mediante minimización regular usando la función beta. Supongamos
-que tenemos $f(\vec x)$ y $g(\vec x, y, z)$. Entonces la función~$h(\vec x,y)$
+que tenemos $f(\vec x)$ y $g(\vec x, y, z)$. Entonces la función~$h(x,\vec z)$
 definida a partir de $f$ y~$g$ por recursión primitiva es
 \begin{align*}
 h(\vec x, 0) & =  f(\vec x) \\
@@ -37,8 +37,8 @@ menor número~$d$ tal que $d$ codifica una secuencia que satisface
 \item $(d)_0 = f(\vec x)$, y
 \item para cada $i < y$, $(d)_{i+1} = g(\vec x, i, (d)_i)$,
 \end{enumerate}
-donde ahora $(d)_i$ abrevia $\beta(d,i)$. En otras palabras, $\hat h$ devuelve el menor código, respecto de $\beta$,
-de la secuencia $\tuple{h(\vec x, 0), h(\vec x, 1), \dots, h(\vec x, y)}$.
+donde ahora $(d)_i$ abrevia $\beta(d,i)$. En otras palabras, $\hat h$ devuelve
+la secuencia $\tuple{h(\vec x, 0), h(\vec x, 1), \dots, h(\vec x, y)}$.
 Podemos escribir $\hat h$ como
 \[
 \hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
@@ -46,13 +46,13 @@ Podemos escribir $\hat h$ como
 \]
 Obsérvese que aquí no se necesita recursión primitiva, sino solo minimización.
 La función que minimizamos es regular por el lema de la función beta
-\olref[bet]{lem:beta}.
+(\olref[bet]{lem:beta}).
 
 Pero ahora tenemos
 \[
 h(\vec x, y) = \beta(\hat h(\vec x, y), y),
 \]
-por lo que $h$ puede definirse a partir de $f$, $g$ y las funciones básicas usando
+por lo que $h$ puede definirse a partir de las funciones básicas usando
 únicamente composición y minimización regular.
 \end{proof}
 

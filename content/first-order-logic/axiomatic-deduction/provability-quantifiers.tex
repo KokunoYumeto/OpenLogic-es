@@ -26,14 +26,13 @@ en $\Gamma$ ni en $!A(x)$, y $\Gamma \Proves !A(c)$, entonces $\Gamma
 
 \begin{proof}
 Por el teorema de deducción, $\Gamma \Proves \ltrue \lif !A(c)$. Como $c$
-no aparece en $\Gamma$, en~$!A(x)$ ni en~$\top$, obtenemos $\Gamma \Proves \ltrue \lif
-\lforall[x][!A(x)]$. Como $\Proves \ltrue$ por \olref[prp]{ax:ltrue}, \olref[ded]{prop:mp} da $\Gamma
-\Proves \lforall[x][!A(x)]$.
+no aparece en $\Gamma$ ni en~$\top$, obtenemos $\Gamma \Proves \ltrue \lif
+\lforall[x][!A(x)]$. Por el teorema de deducción de nuevo, $\Gamma \Proves
+\lforall[x][!A(x)]$.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:provability-quantifiers}
-Para cualquier término cerrado~$t$:
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
 

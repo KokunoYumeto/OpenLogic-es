@@ -11,8 +11,8 @@
 \olsection{Reducción}
 
 En las !!{derivation}s de deducción natural, una regla de
-!!{introduction} cuya conclusión actúa como premisa mayor de la regla de
-!!{elimination} correspondiente forma un rodeo que puede «reducirse». Por ejemplo, una $\Intro{\land}$ seguida de una
+!!{introduction} seguida de una regla de
+!!{elimination} es un rodeo que puede «reducirse». Por ejemplo, una $\Intro{\land}$ seguida de una
 $\Elim{\land}$ «se cancelan», pues la conclusión de $\Elim{\land}$
 siempre es uno de los miembros de la conjunción que produce \Intro{\land}, y las
 premisas de $\Intro{\land}$ son ambos miembros de la conjunción. Por tanto, si necesitamos
@@ -47,7 +47,7 @@ de~$\delta_1$ y $N_2$ el de~$\delta_2$, entonces podemos decir
 que el término de demostración de la demostración de la izquierda se reduce (en un paso) al
 término de demostración de la demostración de la derecha:
 \[
-  \proj{i}{\pair{N_1}{N_2}} \redone N_i
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
 \]
 En el cálculo lambda tipado, esta es la regla de \emph{reducción beta} para
 el tipo producto.
@@ -59,7 +59,7 @@ de $\redone$ se denomina \emph{redex}, y el término situado a la derecha,
 \emph{reducto}. A diferencia del cálculo lambda no tipado, donde solo
 $(\lambd[x][N])Q$ se considera un redex, en el cálculo lambda tipado
 la sintaxis se amplía a términos que contienen $\pair{N}{M}$,
-$\proj{i}{N}$, $\inj[!A]{i}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ y
+$\proj{i}{N}$, $\inj{i}{!A}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ y
 $\abort{!A}{N}$, con los redexes correspondientes.
 
 De manera similar, tenemos una reducción para la disyunción:
@@ -91,13 +91,12 @@ De manera similar, tenemos una reducción para la disyunción:
 \end{gather*}
 Esto corresponde a una reducción sobre términos de demostración:
 \begin{gather*}
-  \dcase{\inj[!A_{3-i}]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
 \end{gather*}
 donde $M$ es el término de demostración de~$\delta$, y $N_i$ es el término de demostración
 de~$\delta_i$. Esta es la regla de reducción beta para los tipos suma.
-Aquí, $\Subst{N_i}{M}{x_i}$ significa reemplazar todas las apariciones libres de la
-variable~$x_i$ en $N_i$ por~$M$, renombrando antes las variables ligadas
-cuando sea necesario para evitar la captura.
+Aquí, $\Subst{M}{N_i}{x}$ significa reemplazar todas las apariciones libres de la
+variable~$x$ en $M$ por~$N_i$.
 
 La reducción del tipo función corresponde a eliminar
 un rodeo de $\Intro\lif$ seguido de una $\Elim\lif$.
@@ -132,7 +131,7 @@ Para los términos de demostración, esto equivale a la reducción beta ordinari
 
 Además de las conversiones de reducción sobre las !!{proof}s, podemos considerar
 conversiones de permutación. Estas se aplican a demostraciones o subdemostraciones
-que terminan en una \Elim{\lor} cuya conclusión actúa como premisa mayor
+que terminan en una \Elim{\lor} seguida
 de otra regla de !!{elimination}, por ejemplo:
 \begin{multline*}
   \bottomAlignProof
@@ -174,9 +173,8 @@ de otra regla de !!{elimination}, por ejemplo:
   \TrinaryInfC{$!C_i$}
   \DisplayProof
 \end{multline*}
-Si $M$ es el término de demostración de la premisa mayor $!A_1 \lor !A_2$
-(incluida la inferencia \Intro{\lor}) y $N_1$ y $N_2$ son los términos
-de demostración de $\delta_1$ y $\delta_2$, respectivamente, la regla de reducción correspondiente para
+Si los términos de demostración de $\delta$, $\delta_1$ y $\delta_2$ son $M$,
+$N_1$ y $N_2$, respectivamente, la regla de reducción correspondiente para
 términos de demostración, es decir, términos $\lambd$, es:
 \[
   \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
@@ -189,7 +187,7 @@ subdemostración que termine en un rodeo. De manera análoga, la reducción $\be
 a subtérminos de términos $\lambd$. Si $N$ es un subtérmino de $M$, $N \redone
 N'$, podemos reemplazar el subtérmino $N$ de~$M$ por $N'$ para obtener $M'$. En
 ese caso, también escribimos $M \redone M'$. Si hay una secuencia $M = M_1
-\redone M_2 \redone M_3 \redone \dots \redone M_k = M'$ (incluido
+\redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ (incluido
 el caso en que $k=1$, es decir, $M = M'$), escribimos $M \red M'$.
 
 Una !!{proof} en la que no puede aplicarse ninguna conversión a ninguna subdemostración

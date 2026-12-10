@@ -97,26 +97,9 @@ borde del cuadrado (mediante líneas de color !!{colorC}).
 	\end{tikzpicture}
 \end{center}
 Y ahora vemos el patrón general para definir $h_{n+1}$ a partir de $h_n$.
-Para que estas curvas geométricas definan funciones comparables, fijamos su
-parametrización. Ordenamos las $4^n$ celdas según el recorrido de la figura
-y asignamos a la celda número $k$ el intervalo cerrado
-$I_{n,k}=[(k-1)/4^n,k/4^n]$. En el punto medio de ese intervalo, $h_n$
-toma el valor del centro de la celda. Unimos linealmente los centros
-consecutivos y usamos los extremos de los segmentos rojos como valores
-en $0$ y $1$. Así, cada $h_n$ es continua.
-
-La construcción respeta la subdivisión: las cuatro subceldas de una celda
-se recorren en los cuatro subintervalos correspondientes. Por ello, para
-$m\geq n$, la imagen de $I_{n,k}$ por $h_m$ queda en la celda cerrada
-asignada a $I_{n,k}$. En los extremos compartidos, la imagen pertenece a
-las dos celdas correspondientes. En consecuencia, para todo $x\in\unitline$
-y $m\geq n$, los puntos $h_m(x)$ y $h_n(x)$ distan a lo sumo
-$\sqrt{2}\,2^{-n}$, la diagonal de una celda de nivel $n$. Esto demuestra
-que las funciones forman una secuencia uniformemente de Cauchy. Como
-$\Real^2$ es completo, existe su límite uniforme.
-
-Por fin, definimos la curva $h$ \emph{misma} mediante este límite.
-Es decir, para cada $x \in \unitline$:
+Por fin, definimos la curva $h$ \emph{misma} considerando el límite punto a
+punto de estas funciones sucesivas $h_1$, $h_2$, \dots\@ Es decir, para cada
+$x \in \unitsquare$:
 \begin{align*}
 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
 \end{align*}
@@ -129,21 +112,15 @@ longitud:
 \]
 y, evidentemente, $h_n$ pasa por todas las celdas de la cuadrícula. Por
 tanto, cada punto de $\unitsquare$ está a una distancia \emph{a lo sumo}
-igual a $2^{(\frac{1}{2}-n)}$ de algún punto de $h_n$. Estas cotas tienden
-a cero:
+igual a $2^{(\frac{1}{2}-n)}$ de algún punto de $h_n$. Ahora bien, $h$ se
+define como el límite de las funciones $h_1$, $h_2$, $h_3$, \dots\@ Así que
+la distancia máxima de cualquier punto a $h$ viene dada por:
 \[
 \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
 \]
-Para concluir que cada punto está realmente en la imagen del límite,
-fijemos $p\in\unitsquare$ y elijamos una secuencia de celdas cerradas
-encajadas que contengan $p$, una en cada nivel. Sus intervalos de parámetros
-también son cerrados y encajados, y sus longitudes $4^{-n}$ tienden a cero;
-por tanto, tienen un único punto común $x$. Para cada $n$, todos los valores
-$h_m(x)$ con $m\geq n$ pertenecen a la celda elegida de nivel $n$. Al pasar
-al límite, $h(x)$ pertenece a esa misma celda, porque es cerrada. Como las
-diagonales de las celdas tienden a cero y todas contienen $p$, obtenemos
-$h(x)=p$. Así, cada punto de $\unitsquare$ está \emph{sobre} la curva.
-¡Así que $h$ llena el espacio!{}
+Es decir: cada punto de $\unitsquare$ está a distancia $0$ de~$h$. En otras
+palabras, cada punto de $\unitsquare$ está \emph{sobre} la curva. ¡Así que
+$h$ llena el espacio!{}
 
 Queda por mostrar que $h$ es, efectivamente, una \emph{curva}. Para ello,
 debemos definir esta noción. La definición moderna se basa en una propuesta
@@ -154,35 +131,36 @@ primera curva que llena el espacio):
 Una curva es una aplicación continua de $\unitline$ en $\Real^2$.
 \end{defn}
 
-Esto es bastante intuitivo: una curva es una aplicación continua que lleva
-los puntos de un intervalo a puntos del plano $\Real^2$. Nuestra
+Esto es bastante intuitivo: una curva es, intuitivamente, una aplicación
+«suave» que lleva una línea canónica al plano $\Real^2$. Nuestra
 función, $h$, es efectivamente una aplicación de $\unitline$ en $\Real^2$.
 Así pues, solo tenemos que mostrar que $h$ es continua. Definimos la
 continuidad en \olref[limits]{sec} mediante la notación
 $\epsilon$/$\delta$. En lenguaje corriente, queremos establecer lo
-siguiente: \emph{para cada $x_0\in\unitline$ y cada $\epsilon>0$, hay un
-$\delta>0$ tal que, si $x\in\unitline$ y $|x-x_0|<\delta$, entonces
-$h(x)$ está a distancia menor que $\epsilon$ de $h(x_0)$.}
+siguiente: \emph{si especificamos un punto $p$ en $\unitsquare$, junto con
+cualquier grado de precisión deseado $\epsilon$, podemos hallar una sección
+abierta de $\unitline$ tal que, dado cualquier $x$ en esa sección abierta,
+$h(x)$ esté a menos de $\epsilon$ de $p$.}
 
-Así pues, fijemos $x_0$ y $\epsilon>0$, y pongamos $p=h(x_0)$. La condición
-pide que la imagen de un entorno de $x_0$ quede en el círculo de centro $p$
-y radio $\epsilon$. Elijamos $n$ tan grande que
-$\sqrt{2}\,2^{-n}<\epsilon/3$. Por la cota uniforme obtenida antes,
-$h_n(x)$ y $h(x)$ distan menos de $\epsilon/3$ para todo $x\in\unitline$.
-Como $h_n$ es continua, existe $\delta>0$ tal que, si
-$|x-x_0|<\delta$ y $x\in\unitline$, los puntos $h_n(x)$ y $h_n(x_0)$
-distan menos de $\epsilon/3$.
+Supongamos, pues, que hemos especificado $p$ y $\epsilon$. Esto equivale, en
+la práctica, a trazar un círculo de centro $p$ y radio $\epsilon$ sobre
+$\unitsquare$. (El círculo puede salirse del borde de $\unitsquare$, pero
+eso no importa.) Ahora recordemos que, al describir la función $h_n$,
+trazamos una cuadrícula de $2^n \times 2^n$ sobre $\unitsquare$. Es obvio
+que, por pequeño que sea $\epsilon$, existe algún $n$ tal que alguna celda
+individual de la cuadrícula de $2^n \times 2^n$ sobre $\unitsquare$ queda
+íntegramente dentro del círculo de centro $p$ y radio $\epsilon$.
 
-La desigualdad triangular da entonces
-\[
- \lVert h(x)-h(x_0)\rVert
- \leq \lVert h(x)-h_n(x)\rVert
-      +\lVert h_n(x)-h_n(x_0)\rVert
-      +\lVert h_n(x_0)-h(x_0)\rVert
- <\epsilon.
-\]
-Esto prueba la continuidad en cada punto del intervalo, incluidos sus
-extremos, donde los entornos se toman relativos a $\unitline$. Por tanto,
-$h$ es una curva continua que llena el cuadrado.
+Tomemos, pues, ese $n$, y sea $I$ la mayor parte abierta de $\unitline$ que
+$h_n$ aplica íntegramente en la celda correspondiente de la cuadrícula. (Es
+claro que $(a,b)$ existe, pues ya observamos que $h_n$ pasa por todas las
+celdas de la cuadrícula de $2^n\times 2^n$.) Basta ahora mostrar que,
+siempre que $x \in I$, el punto $h(x)$ se encuentra en esa misma celda de la
+cuadrícula. Y para hacer \emph{esto}, basta mostrar que $h_m(x)$ se
+encuentra en esa misma celda de la cuadrícula para cualquier $m > n$. Pero
+esto es obvio. Si consideramos qué ocurre con $h_m$ para $m > n$, vemos que
+exactamente la «misma parte» del intervalo unitario se aplica en la misma
+celda de la cuadrícula; simplemente la aplicamos en esa región de una manera
+cada vez más estirada y sinuosa.
 
 \end{document}

@@ -10,7 +10,7 @@
 \olsection{El problema de la parada}
 
 El \emph{problema de la parada}, en general, consiste en decidir, dada la
-especificación~$e$ (por ejemplo, un programa) de una función computable parcial y
+especificación~$e$ (por ejemplo, un programa) de una función computable y
 un número~$n$, si la computación de la función para el argumento~$n$ se
 detiene, es decir, si produce un resultado. Alan Turing demostró, en un
 resultado célebre, que este problema no puede resolverse mediante una
@@ -45,10 +45,8 @@ h(e, x) =
 0 & \text{en caso contrario.}
 \end{cases}
 \]
-Obsérvese que $h(e,x)=0$ si $\cfind{e}(x)\fundefined$. Esto incluye
-los números que no codifican programas admisibles: por nuestra
-convención, también son índices, pero de la función indefinida en
-todos los argumentos.
+Obsérvese que $h(e, x) = 0$ si $\cfind{e}(x) \fundefined$, pero también
+cuando~$e$ no es en absoluto el índice de una función recursiva parcial.
 
 \begin{thm}
 \ollabel{thm:halting-problem}
@@ -68,30 +66,27 @@ Como ningún número $x$ satisface $x \neq x$, no existe
 $\umin{x}{x \neq x}$, de modo que $d(y) \fundefined$ si y solo si
 $h(y,y) \neq 0$. De esta definición se sigue que
 \begin{enumerate}
-\item $d(y) \fdefined$ si y solo si $\cfind{y}(y) \fundefined$.
+\item $d(y) \fdefined$ si y solo si $\cfind{y}(y) \fundefined$ o $y$ no es
+  el índice de una función recursiva parcial.
 \item $d(y) \fundefined$ si y solo si $\cfind{y}(y) \fdefined$.
 \end{enumerate}
-Si $h$ fuera recursiva parcial, sería total por su definición, y
-podríamos escribir
-\[
-d(y)\simeq 1+\umin{t}{h(y,y)=0}.
-\]
-Esta expresión muestra que $d$ sería recursiva parcial: la búsqueda
-devuelve $0$ cuando $h(y,y)=0$ y no termina en caso contrario. Por tanto, por el teorema de la forma normal de Kleene, tendría un
+Si $h$ fuera recursiva parcial, entonces $d$ también sería recursiva
+parcial. Por tanto, por el teorema de la forma normal de Kleene, tiene un
 índice~$e_d$. Considérese el valor de $h(e_d, e_d)$. Hay dos casos
 posibles: $0$ y~$1$.
 \begin{enumerate}
 \item Si $h(e_d, e_d) = 1$, entonces $\cfind{e_d}(e_d) \fdefined$. Pero
   $\cfind{e_d} \simeq d$, y $d(e_d)$ está definida si y solo si
   $h(e_d, e_d) = 0$. Por tanto, $h(e_d, e_d) \neq 1$.
-\item Si $h(e_d, e_d) = 0$, entonces $\cfind{e_d}(e_d)\fundefined$.
-  Como $\cfind{e_d}\simeq d$, también $d(e_d)$ está indefinida.
-  Pero su definición da $d(e_d)=1$ cuando $h(e_d,e_d)=0$, otra
-  contradicción.
+\item Si $h(e_d, e_d) = 0$, entonces o bien $e_d$ no es el índice de una
+  función recursiva parcial, o bien lo es y $\cfind{e_d}(e_d) \fundefined$.
+  Pero de nuevo $\cfind{e_d} \simeq d$, y $d(e_d)$ está indefinida si y solo
+  si $\cfind{e_d}(e_d) \fdefined$.
 \end{enumerate}
-Ambos casos llevan a una contradicción. Bajo la hipótesis de que $h$
-es recursiva parcial, $d$ también lo sería y tendría el índice $e_d$.
-Por tanto, esa hipótesis es falsa: $h$ no es recursiva parcial.
+La conclusión es que $e_d$ no puede ser, después de todo, el índice de una
+función recursiva parcial. Pero si $h$ fuera recursiva parcial, $d$ también
+lo sería, por lo que nuestra definición de $e_d$ como índice suyo sería
+admisible. Debemos concluir que $h$ no puede ser recursiva parcial.
 \end{proof}
 
 \end{document}

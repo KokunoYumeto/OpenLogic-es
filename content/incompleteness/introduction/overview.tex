@@ -37,13 +37,11 @@ entonces $\Gamma$ no es completa.
 
 Decir que $\Gamma$ no es completa equivale a decir que, para al menos una
 !!{sentence}~$!A$, $\Gamma \Proves/ !A$ y $\Gamma \Proves/ \lnot !A$. Una
-!!{sentence} de este tipo se denomina \emph{independiente} (de~$\Gamma$). De
+!!{sentence} de este tipo se denomina \emph{independiente} (de~$\Gamma)$. De
 hecho, podemos demostrar con relativa rapidez que deben existir oraciones
-independientes. Pero la fuerza de la demostración de G\"odel reside en que
-construye una !!{sentence} concreta que no puede demostrarse. Para asegurar
-que tampoco pueda refutarse se requiere una hipótesis adicional; basta, por
-ejemplo, que todos los teoremas de~$\Gamma$ sean verdaderos en el modelo
-estándar. La construcción produce !!a{sentence}~$!G_\Gamma$, llamada
+independientes. Pero la fuerza de la demostración de G\"odel del teorema reside
+en que exhibe un \emph{ejemplo concreto} de tal !!{sentence} independiente. La
+fascinante construcción produce !!a{sentence}~$!G_\Gamma$, llamada
 \emph{oración de G\"odel} para~$\Gamma$, que no es demostrable porque, en
 $\Gamma$, $!G_\Gamma$ es equivalente a la afirmación de que $!G_\Gamma$ no es
 demostrable en~$\Gamma$. Lo hace de manera \emph{constructiva}, es decir, dada
@@ -65,18 +63,17 @@ propiedades están codificadas por propiedades !!{decidable}s de los números
 naturales y que las operaciones corresponden a funciones computables sobre
 los números naturales. Esto se denomina ``aritmetización de la sintaxis''.
 
-Para aplicar el resultado también debemos comprobar la condición de
-que~$\Gamma$ sea ``lo bastante fuerte'', es decir, que represente todas las
-funciones computables y las relaciones
-!!{decidable}. Esto exige dar una definición precisa de ``computable''. Puede
+Sin embargo, antes de investigar cómo puede aritmetizarse la sintaxis,
+consideraremos la condición de que~$\Gamma$ sea ``lo bastante fuerte'', es
+decir, que !!{represents} todas las funciones computables y las relaciones
+!!{decidable}s. Esto exige dar una definición precisa de ``computable''. Puede
 hacerse de varias maneras, por ejemplo, mediante el modelo de las máquinas de
 Turing o como las funciones computables mediante programas en algún lenguaje
 de programación de propósito general. No obstante, dado que nuestro objetivo
 es representar estas funciones y relaciones en una teoría en el
 lenguaje~$\Lang L_A$, conviene elegir una definición sencilla de
 computabilidad de funciones numéricas. Se trata de la noción de \emph{función recursiva}.
-El estudio de las funciones recursivas proporciona, por tanto, la base
-necesaria. Mostraremos
+Así pues, discutiremos primero las funciones recursivas. Luego mostraremos
 que $\Th{Q}$ ya !!{represents} todas las funciones y relaciones recursivas. Esto
 nos permitirá aplicar el teorema de incompletitud a teorías concretas como
 $\Th{Q}$ y $\Th{PA}$, pues habremos establecido que estas son ejemplos de

@@ -69,21 +69,21 @@ segundo orden $X$ o $u$.)
   Si $s$ es una asignación de variables para !!a{structure}~$\Struct M$
   y $m \in \Domain{M}$, entonces la asignación~$\Subst{s}{m}{x}$ es la
   asignación de variables definida por
-  \[\Subst{s}{m}{x}(y) = \begin{cases}
+  \[\Subst{s}{m}{y} = \begin{cases}
     m & \text{si } y \ident x\\
     s(y) & \text{en otro caso},
   \end{cases}\]
   Si $X$ es una !!{variable} de relación de $n$ argumentos y $M \subseteq
   \Domain{M}^n$, entonces $\Subst{s}{M}{X}$ es la asignación de variables
   definida por
-  \[\Subst{s}{M}{X}(y) = \begin{cases}
+  \[\Subst{s}{M}{y} = \begin{cases}
     M & \text{si } y \ident X\\
     s(y) & \text{en otro caso}. 
   \end{cases}\]
   Si $u$ es una !!{variable} de función de $n$ argumentos y
   $f\colon \Domain{M}^n \to \Domain{M}$, entonces $\Subst{s}{f}{u}$ es la
   asignación de variables definida por
-  \[\Subst{s}{f}{u}(y) = \begin{cases}
+  \[\Subst{s}{f}{y} = \begin{cases}
     f & \text{si } y \ident u\\
     s(y) & \text{en otro caso}.
   \end{cases}\]

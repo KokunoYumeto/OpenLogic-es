@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: cardinalities
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -20,10 +20,9 @@ subconjunto de~$\Domain{M}$ sea finito o infinito, !!{enumerable} o
 \begin{prop}
 La fórmula $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
-      \eq[x][y])]] \land {} \\
-\lexists[y][(X(y) \land \lforall[x][(X(x) \lif \eq/[y][u(x)])])])]
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+      \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
+      \lif \eq/[y][u(x)])]])]
 \end{multline*}
 se satisface con respecto a una asignación de variables~$s$ si y solo si
 $s(X)$ es infinito.
@@ -32,11 +31,9 @@ $s(X)$ es infinito.
 \begin{prop}
 La fórmula $\fn{Count}(X) \ident $
 \begin{multline*}
-\lnot \lexists[z][X(z)] \lor
-\lexists[z][\lexists[u][(X(z) \land
-    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-\lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
+\lexists[z][\lexists[u][(X(z) \land 
+    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
 \end{multline*}
 se satisface con respecto a una asignación de variables~$s$ si y solo si
 $s(X)$ es !!{enumerable}.
@@ -53,11 +50,12 @@ cardinalidad infinita, denominada~$\aleph_0$ (``álef subcero'' o
 tamaño que puede tener un conjunto sin ser numerable (es decir, de
 tamaño~$\aleph_0$). Podemos definir «$X$ tiene tamaño $\aleph_0$» como
 $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. $X$ tiene tamaño
-$\aleph_1$ si y solo si no es numerable y todos sus subconjuntos de
-cardinalidad estrictamente menor son numerables. Por tanto, podemos
-expresarlo mediante la fórmula
-$\fn{Aleph}_1(X) \ident \lnot\fn{Count}(X) \land
-\lforall[Y][(Y \subseteq X \lif (\fn{Count}(Y) \lor \cardeq{X}{Y}))]$.
+$\aleph_1$ si y solo si todos sus subconjuntos son finitos o tienen
+tamaño~$\aleph_0$, pero él mismo no tiene tamaño~$\aleph_0$. Por tanto,
+podemos expresarlo mediante la fórmula
+$\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
+\fn{Aleph}_0(X)$.
 Tener tamaño $\aleph_2$ se define de manera análoga, etc.
 
 Hay un tamaño de especial interés, la llamada cardinalidad del continuo. Es

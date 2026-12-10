@@ -31,11 +31,11 @@
 
 \begin{proof}
   \begin{enumerate}
-  \item Supongamos que $\mSat{M}{\Gamma}[w]$ y $\Gamma \Entails !A$.
-    Por la definición de consecuencia lógica, $\mSat{M}{!A}[w]$.
-  \item Si $\mSat{M}{\Gamma}$, entonces $\mSat{M}{\Gamma}[w]$ para
-    todo $w \in W$. Por \olref{prop:sat-entails1}, $\mSat{M}{!A}[w]$
-    para todo $w \in W$; por tanto, $\mSat{M}{!A}$.
+  \item Supongamos que $\mSat{M}{\Gamma}$. Como $\Gamma \Entails !A$,
+    sabemos que si $\mSat{M}{\Gamma}[w]$, entonces $\mSat{M}{!A}[w]$. Como
+    $\mSat{M}{\Gamma}[u]$ para todo $u \in W$, se cumple
+    $\mSat{M}{\Gamma}[w]$. Por tanto, $\mSat{M}{!A}[w]$.
+  \item Se sigue inmediatamente de \olref{prop:sat-entails1}.
   \end{enumerate}
 \end{proof}
 

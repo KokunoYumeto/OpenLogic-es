@@ -19,7 +19,7 @@ es !!{denumerable}, esto significa que existe una función !!{surjective} de
 por ejemplo, mediante el método de zigzag de Cantor. Nos proporciona una
 manera de enumerar todas las descripciones de máquinas de Turing. Si
 fijamos una enumeración de este tipo, tiene sentido hablar de la máquina de
-Turing número~$0$, la número~$1$, la número~$2$, \dots, la máquina de Turing que ocupa la
+Turing número~$1$, la número~$2$, \dots, la máquina de Turing que ocupa la
 posición $e$. Estos
 números se denominan \emph{índices}.
 
@@ -70,11 +70,11 @@ Un resultado notable es el siguiente:
 \end{thm}
 
 \begin{proof}
-  Escribir aquí todas las instrucciones de~$U$ sería muy laborioso.
-  Describiremos a grandes rasgos cómo funciona e invocaremos después la
-  tesis de Church--Turing. Cuando comienza,
+  Producir realmente~$U$ es prácticamente imposible, ya que es una máquina
+  sumamente compleja. Pero podemos describir a grandes rasgos cómo funciona e
+  invocar después la tesis de Church--Turing. Cuando comienza,
   la cinta de~$U$ contiene un bloque de $e$ $\TMstroke$ seguido por un
-  bloque de $n$~$\TMstroke$, separados por un~$\TMblank$. Primero «decodifica» el índice~$e$ a la
+  bloque de $n$~$\TMstroke$. Primero «decodifica» el índice~$e$ a la
   derecha de la entrada~$n$. Esto produce una lista de números (es decir,
   bloques de $\TMstroke$ separados por~$\TMblank$) que describe las
   instrucciones de la máquina~$M_e$. Después, $U$ escribe el número del
@@ -86,12 +86,9 @@ Un resultado notable es el siguiente:
   $\TMstroke$ es~$3$, que $1$ es el número de~$\TMendtape$ y $2$ es el
   número de~$\TMblank$). En el extremo izquierdo de esta secuencia de
   bloques (separados por símbolos $\TMblank$ en la cinta de~$U$), escribe
-  un solo~$\TMstroke$, el código de~$\TMendtape$. Al extremo derecho
-  añade un bloque de dos~$\TMstroke$, que codifica la casilla vacía
-  siguiente. Los bloques de esta «cinta» se numeran desde~$0$.
+  un solo~$\TMstroke$, el código de~$\TMendtape$.
 
-  $U$ tiene ahora en su cinta: el índice~$e$, el número~$n$, la descripción
-  de~$M_e$, el número de
+  $U$ tiene ahora en su cinta: el índice~$e$, el número~$n$, el número de
   código del estado inicial (el «estado actual»), el número de la posición
   inicial del cabezal~$1$ (la «posición actual del cabezal») y el contenido
   inicial de la «cinta» (una secuencia de bloques de~$\TMstroke$ que
@@ -115,12 +112,8 @@ Un resultado notable es el siguiente:
     actual y sustituir el número que hay allí por el número del nuevo
     estado,
     \item Desplazarse al lugar donde registra la «posición de la cinta» y
-    borrar un~$\TMstroke$ si la instrucción indica desplazarse a la
-    izquierda y $k>0$, o añadir un~$\TMstroke$ si indica desplazarse a la
-    derecha. Si indica permanecer inmóvil, o desplazarse a la izquierda
-    desde $k=0$, el contador no cambia. Cuando la nueva posición quede
-    fuera de la parte representada de la «cinta», se añade al final un
-    bloque de dos~$\TMstroke$ para representar la nueva casilla vacía.
+    borrar un~$\TMstroke$ o añadir un~$\TMstroke$ (si la instrucción indica
+    desplazarse a la izquierda o a la derecha, respectivamente).
     \item Repetir.\footnote{Aquí estamos pasando por alto algunas
     dificultades sutiles. Por ejemplo, $U$~puede necesitar espacio
     adicional cuando incrementa el contador en el que lleva la cuenta de
@@ -132,22 +125,17 @@ Un resultado notable es el siguiente:
 
   Si en el paso~\olref{find-inst} resulta que la descripción de~$M_e$ no
   contiene ninguna instrucción para el par «estado»/«símbolo» actual,
-  entonces $M_e$ se detendría. Si esto ocurre, $U$ descarta el bloque que
-  representa la casilla~$0$ de la «cinta» y los bloques finales que codifican
-  ~$\TMblank$. Estos últimos son bloques de dos~$\TMstroke$. Si todos
-  los bloques restantes constan de tres~$\TMstroke$, representan una
-  salida numérica: por cada uno de ellos, $U$ escribe un~$\TMstroke$ en
-  un bloque que comienza en la casilla~$1$ de su propia cinta. Borra el
-  resto de los datos de trabajo y se detiene. La salida es entonces un
-  bloque de~$m$ $\TMstroke$; si no queda ningún bloque por decodificar,
-  la salida es la cadena vacía, que representa~$0$.
+  entonces $M_e$ se detendría. Si esto ocurre, $U$ borra la parte de su cinta
+  situada a la izquierda de la «cinta». Por cada bloque de tres~$\TMstroke$
+  (que representa un~$\TMstroke$ en la cinta de~$M_e$), escribe un $\TMstroke$
+  en el extremo izquierdo de su propia cinta y borra sucesivamente la «cinta».
+  Cuando termina, la cinta de~$U$ contiene un único bloque de~$\TMstroke$ de
+  longitud~$m$.
 
-  Si alguno de los bloques restantes codifica un símbolo distinto
-  de~$\TMstroke$, la salida de~$M_e$ no representa un número natural.
-  En ese caso, $U$ borra sus datos de trabajo, deja como salida la cadena
-  ~$\TMblank\concat\TMstroke$ y se detiene. Esta salida tampoco es
-  numérica, de modo que $f(e,n)$ no está definida. Así, $U$ se detiene
-  exactamente cuando se detiene~$M_e$, incluso si la salida no es numérica.
+  Si $U$ encuentra algo distinto de un bloque de tres~$\TMstroke$ en la
+  «cinta», se detiene de inmediato. Como en este caso la cinta de~$U$ no
+  contiene un único bloque de~$\TMstroke$, su salida no es un número natural,
+  es decir, $f(e,n)$ no está definida en este caso.
 \end{proof}
 
 \end{document}

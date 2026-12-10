@@ -54,9 +54,9 @@ $\eq[(a' + \num{n}')][(a + \num{n}')']$. Tenemos:
 \begin{align}
   \Th{Q} & \Proves \eq[(a' + \num n')][(a' + \num n)'] \quad
   \text{por el axioma $!Q_5$} \ollabel{step5}\\
-  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
-  \text{por la hipótesis de inducción y $!Q_5$} \ollabel{step6}\\
   \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
+  \text{por la hipótesis de inducción} \ollabel{step6}\\
+  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
   \text{por \olref{step5} y \olref{step6}.} \notag
 \end{align}
 \end{proof}
@@ -171,7 +171,7 @@ esta propiedad. Si $\eq[(c' + b)][\num{m}]$, entonces también
 $\eq[(c' + b)'][\num{m}']$. Por $!Q_5$, $\eq[(c' + b)'][(c' + b')]$. Por
 tanto, $\eq[(c' + b')][\num{m}']$. Obtenemos
 $\lexists[u][\eq[(u' + b')][\num{m+1}]]$ generalizando existencialmente
-sobre~$c$ y recordando que $\num{m}' \ident \num{m+1}$. Por consiguiente, si
+sobre~$c'$ y recordando que $\num{m}' \ident \num{m+1}$. Por consiguiente, si
 $b < \num{m}$, entonces $b' < \num{m+1}$ y, por tanto, $a < \num{m+1}$.
 
 Supongamos ahora $\num{m} < b$, es decir, $\lexists[z][\eq[(z' +
@@ -190,7 +190,7 @@ el disyunto correspondiente para~$m+1$ y~$a$.
   
 \begin{prop}
 \ollabel{prop:rep-minimization}
-Si $g(x, z)$ es regular y $!A_g(x, z, y)$ la representa en~$\Th{Q}$, entonces
+Si $!A_g(x, z, y)$ representa $g(x, z)$ en~$\Th{Q}$, entonces
 \[
 !A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
   !A_g(w, z, \Obj 0))]

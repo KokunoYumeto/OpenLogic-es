@@ -96,30 +96,15 @@ Una vez fijada una representación de las !!{derivation}s, también debemos
 mostrar que podemos manipular mediante funciones recursivas primitivas tales
 !!{derivation}s y expresar del mismo modo sus propiedades y relaciones
 esenciales. Algunas operaciones son sencillas: por ejemplo, dado un número de
-G\"odel~$p$ de !!a{derivation}, $\fn{EndSequent}(p) = (p)_{(p)_0+1}$ nos da el
+G\"odel~$p$ de !!a{derivation}, $\fn{EndSeq}(p) = (p)_{(p)_0+1}$ nos da el
 número de G\"odel de su secuente final y $\fn{LastRule}(p) = (p)_{(p)_0+2}$ el
-código de su última regla. Escribiremos $\fn{Seq}(u)$ para expresar que
-$u$ es el código canónico de una secuencia. Esta propiedad es recursiva
-primitiva: partimos de $\emptyseq$, añadimos sucesivamente los $\len{u}$
-elementos extraídos de $u$ y comprobamos que el código reconstruido sea $u$.
-Así se excluyen los números que no codifican una secuencia.
-
-La propiedad $\fn{Sequent}(s)$ definida por
-\begin{multline*}
-  \fn{Seq}(s) \land \len{s} = 2 \land
-  \fn{Seq}((s)_0) \land \fn{Seq}((s)_1) \land {}\\
-  \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
-\end{multline*}
+código de su última regla. La propiedad $\fn{Sequent}(s)$ definida por
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\]
 se cumple para $s$ si y solo si $s$ es el número de G\"odel de un secuente
-formado por !!{sentence}s. También usaremos $\fn{Node}(p)$ para comprobar
-que $\fn{Seq}(p)$ y que la longitud del código sea exactamente $2$, $4$ o
-$5$ cuando $(p)_0$ sea $0$, $1$ o $2$, respectivamente; ningún otro valor
-de $(p)_0$ se admite. Esta propiedad reconoce la forma de un nodo candidato
-y es recursiva primitiva.
-
-Otras operaciones son mucho más difíciles. Al menos esbozaremos cómo
-realizarlas. El objetivo es mostrar que, si $\Gamma$ es un conjunto
-recursivo primitivo de !!{sentence}s, la relación ``$\pi$ es
+formado por !!{sentence}s. Otras operaciones son mucho más difíciles. Al menos
+esbozaremos cómo realizarlas. El objetivo es mostrar que la relación ``$\pi$ es
 !!a{derivation} de~$!A$ a partir de~$\Gamma$'' es una relación recursiva
 primitiva entre los números de G\"odel de $\pi$ y~$!A$.
 \end{explain}
@@ -133,20 +118,16 @@ primitiva entre los números de G\"odel de $\pi$ y~$!A$.
 \begin{proof}
   $\Gamma \Sequent \Delta$ es un secuente inicial si existe
   !!a{sentence}~$!A$ tal que $\Gamma \Sequent \Delta$ es $!A \Sequent !A$, o
-  si existe un término cerrado~$t$ tal que $\Gamma \Sequent \Delta$ es
+  si existe un término~$t$ tal que $\Gamma \Sequent \Delta$ es
   $\emptyset \Sequent \eq[t][t]$.
-  \iftag{prvTrue}{También es inicial $\Sequent \ltrue$.}{}
-  \iftag{prvFalse}{También es inicial $\lfalse \Sequent$.}{}
   En términos de números de G\"odel, $\fn{InitSeq}(s)$ se cumple si y solo si
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
-  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
-  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
+  \bexists{t<s}{} (\fn{Term}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
   \end{align*}
-  \iftag{prvTrue}{o bien $s=\tuple{0,\tuple{\Gn{\ltrue}}}$}{}
-  \iftag{prvFalse}{o bien $s=\tuple{\tuple{\Gn{\lfalse}},0}$}{}.
 
   También debemos mostrar que, para cada regla de inferencia~$R$, la relación
   $\fn{FollowsBy}_R(p)$ es recursiva primitiva, donde
@@ -178,9 +159,6 @@ primitiva entre los números de G\"odel de $\pi$ y~$!A$.
   entonces $(s)_0 = \Gn{\Gamma}$ y $(s)_1 = \Gn{\Delta}$. Por tanto,
   $\fn{FollowsBy}_{\RightR{\land}}(p)$ se cumple si y solo si
 \begin{align*}
-& \fn{Node}(p) \land \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
-& \fn{Sequent}(\fn{EndSequent}((p)_1)) \land
-  \fn{Sequent}(\fn{EndSequent}((p)_2)) \land {}\\
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
 & \qquad \fn{EndSequent}(p) = 
   \tuple{g, d \concat 
@@ -201,17 +179,13 @@ número~$10$)''.
 
 La última inferencia de~$\pi$ es una aplicación correcta de
 $\RightR\lexists$ si y solo si existen secuencias $\Gamma$ y $\Delta$,
-!!a{formula}~$!A$, una variable~$x$ y un término cerrado~$t$ libre para~$x$
-en~$!A$ tales que el secuente
+!!a{formula}~$!A$, una variable~$x$ y un término~$t$ tales que el secuente
 final de $\pi$ es $\Gamma \Sequent \Delta, \lexists[x][!A]$ y el secuente
 final de $\pi_1$ es $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$. Así pues, en
 términos de números de G\"odel, tenemos $\fn{FollowsBy}_{\RightR\lexists}(p)$
 si y solo si
 \begin{align*}
-  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\  & \fn{Node}(p) \land \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
-  & \fn{Sequent}(\fn{EndSequent}((p)_1)) \land {}\\
-  & \qquad \fn{Frm}(a) \land \fn{Var}(x) \land \fn{ClTerm}(t) \land
-    \fn{FreeFor}(a,t,x) \land {}\\
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
   & \qquad \fn{EndSequent}(p) = 
   \tuple{
     g,
@@ -226,13 +200,13 @@ si y solo si
 \end{align*}
 Definimos entonces $\fn{Correct}(p)$ como
 \begin{multline*}
-  \fn{Node}(p) \land \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
   [(\fn{LastRule}(p) = 1 \land 
   \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
   (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
-La primera línea garantiza que el secuente final de~$p$ sea efectivamente un
+La primera línea garantiza que el secuente final de~$d$ sea efectivamente un
 secuente formado por !!{sentence}s. La última línea cubre el caso en el que
 $p$ es tan solo un secuente inicial.
 \end{proof}
@@ -264,7 +238,7 @@ $p$ es tan solo un secuente inicial.
   !!^a{derivation}~$\pi$ es correcta si cada una de sus inferencias es una
   aplicación correcta de una regla, es decir, si cada una de sus
   subderivaciones termina en una inferencia correcta. Por tanto,
-  $\fn{Deriv}(p)$ si y solo si
+  $\fn{Deriv}(d)$ si y solo si
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
   \]
@@ -293,7 +267,7 @@ el código del secuente final de~$\pi$, de modo que
 $(\fn{EndSequent}(x))_0$ es el código del lado izquierdo del secuente final y
 $(\fn{EndSequent}(x))_1$ el del lado derecho. Así, podemos expresar ``el lado
 derecho del secuente final de~$\pi$ es~$!A$'' como
-$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y$. El
+$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = x$. El
 lado izquierdo del secuente final de $\pi$ es, por supuesto, automáticamente
 finito; solo debemos expresar que cada oración que contiene pertenece
 a~$\Gamma$. Por tanto, podemos definir $\Prf[\Gamma](x, y)$ mediante

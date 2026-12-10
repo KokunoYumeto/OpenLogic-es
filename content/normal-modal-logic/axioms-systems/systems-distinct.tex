@@ -15,7 +15,7 @@ En \olref[prs]{sec} vimos cómo demostrar que dos sistemas de lógica modal son 
 
 \begin{proof} Esta es la contraparte sintáctica del hecho semántico de que todas las relaciones reflexivas son seriales. Para mostrar $\Log{KD} \subseteq
   \Log{KT}$ necesitamos ver que $\Log{KD} \Proves !B$ implica $\Log{KT} \Proves !B$, que se deriva de $\Log{KT} \Proves
-  \Ax{D}$, como se muestra en \olref[prs]{prop:S5facts}\olref[prs]{prop:S5facts-KT-D}.  Para demostrar que la inclusión es estricta, por corrección (\olref[snd]{thm:soundness}), basta exhibir un modelo de \Log{KD} donde \Ax{T}, es decir, $\Box p \lif p$, falla (tarea fácil que queda como ejercicio), pues entonces, por corrección, $\Log{KD}
+  \Log{D}$, como se muestra en \olref[prs]{prop:S5facts}\olref[prs]{prop:S5facts-KT-D}.  Para demostrar que la inclusión es estricta, por corrección (\olref[snd]{thm:soundness}), basta exhibir un modelo de \Log{KD} donde \Ax{T}, es decir, $\Box p \lif p$, falla (tarea fácil que queda como ejercicio), pues entonces, por corrección, $\Log{KD}
   \Proves/ \Box p \lif p$. \end{proof}
 
 \begin{prop} $\Log{KB} \neq \Log{K4}$.  \end{prop}
@@ -29,7 +29,7 @@ En \olref[prs]{sec} vimos cómo demostrar que dos sistemas de lógica modal son 
       label=below:$\mSat/{{}}{\Box p}$, right=of w1]{$w_2$}; 
     \draw[->, bend left] (w1) to (w2); 
     \draw[->, bend left] (w2) to (w1); 
-  \end{tikzpicture} \caption{Un modelo simétrico que falsifica una instancia de \Ax{4}.} \ollabel{fig:Bnot4} \end{figure} \begin{thm}\ollabel{thm:KTBnot45} $\Log{KTB} \Proves/ \Ax{4}$ y $\Log{KTB} \Proves/ \Ax{5}$. \end{thm}
+  \end{tikzpicture} \caption{Un modelo simétrico que falsifica una instancia de \Ax{4}.} \ollabel{fig:Bnot4} \end{figure} \begin{thm}\ollabel{thm:KTBnot45} $\Log{KTB} \Proves/ \Log{4}$ y $\Log{KTB} \Proves/ \Log{5}$. \end{thm}
 
 \begin{proof} Por \olref[frd][acc]{thm:soundschemas} sabemos que todas las instancias de \Ax{T} y \Ax{B} son verdaderas en cada modelo reflexivo y simétrico, respectivamente. Entonces, por corrección, basta con encontrar un modelo reflexivo y simétrico que contenga un mundo en el que falle alguna instancia de~\Ax{4}, y proceder de manera análoga para~\Ax{5}.  Usamos el mismo modelo para ambas afirmaciones. Considere el modelo reflexivo y simétrico de \olref{fig:KTBnot45}.  Entonces $\mSat/{M}{\Box p \to \Box \Box
     p}[w_1]$, por lo que \Ax{4} falla en $w_1$. De manera similar, $\mSat/{M}{\Diamond

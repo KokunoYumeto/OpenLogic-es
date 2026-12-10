@@ -113,12 +113,9 @@ anuncio veraz de~$!A$ hará que $!A$ se convierta \emph{siempre} en conocimiento
 común. Aunque resulte sorprendente, la respuesta es negativa. De hecho, es
 posible anunciar verazmente !!{formula}s que dejarán de ser verdaderas una vez
 anunciadas. Por ejemplo, considérense los efectos de anunciar $p \land \lnot
-\Knows_b p$ en~$w_1$ en \olref{fig:announcement-example}. Como
-$\mSat{M}{\Knows_b p}[w_3]$, el modelo $\mModel M \mid (p \land \lnot \Knows_b p)$
-se obtiene de $\mModel M \mid p$ eliminando~$w'_3$. En ambos modelos, $w'_1$ es
-el único mundo accesible para $b$ desde~$w'_1$. Por ello, al igual que
-$\mSat{M \mid p}{\Knows_b p}[w'_1]$, también se cumple
-$\mSat{M \mid (p \land \lnot \Knows_b p)}{\Knows_b p}[w'_1]$. Por tanto,
+\Knows_b p$ en~$w_1$ en \olref{fig:announcement-example}. En efecto, $\mModel M
+\mid p$ y $\mModel M \mid (p \land \lnot \Knows_b p)$ son el mismo modelo. Sin
+embargo, como ya se ha señalado, $\mSat{M \mid p}{\Knows_b p}[w'_1]$. Por tanto,
 $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b
 p)}[w'_1]$, de modo que esta es !!a{formula} que se vuelve falsa una vez
 anunciada. 

@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: ls-property
 
@@ -22,8 +22,7 @@ $\Gamma_0 \subseteq \Gamma$ sea satisfacible.
 
 \begin{defn}
 $\tuple{L, \models_L}$ tiene la \emph{propiedad descendente de
-  L\"owenheim--Skolem} si todo conjunto satisfacible $\Gamma$ de oraciones de un lenguaje
-!!{enumerable} tiene un modelo !!{enumerable}.
+  L\"owenheim--Skolem} si todo $\Gamma$ satisfacible tiene un modelo !!{enumerable}.
 \end{defn}
 
 
@@ -53,12 +52,10 @@ tiene también $\Struct{M} \models_L !E$, mientras que
 $\Struct{N} \not\models_L !E$. Por la propiedad de isomorfismo podemos
 suponer que $\Domain{M}$ y $\Domain{N}$ son disjuntos, y por la propiedad de
 expansión podemos suponer que $!E \in L(\Lang{L})$ para un !!{language}
-finito~$\Lang{L}$. Sea $\mathcal{I}$ una familia no vacía de isomorfismos parciales
-entre $\Struct{M}$ y $\Struct{N}$ que tenga la propiedad de ida y vuelta y, sin pérdida de generalidad, supongamos
-también que, si $p \in \mathcal{I}$ y $q \subseteq p$, entonces
-$q \in \mathcal{I}$. En las uniones siguientes utilizamos copias
-etiquetadas disjuntas de los elementos y de sus códigos de secuencias;
-esto no cambia los tipos de isomorfismo de las estructuras originales.
+finito~$\Lang{L}$. Sea $\mathcal{I}$ un conjunto de isomorfismos parciales
+entre $\Struct{M}$ y $\Struct{N}$, y, sin pérdida de generalidad, supongamos
+también que, si $p \in \mathcal{I}$ y $q \subseteq p$, entonces también
+$q \in \mathcal{I}$.
 
 $\Domain{M}^{<\omega}$ es el conjunto de las secuencias finitas de
 !!{element}s de~$\Domain{M}$. Sea $S$ la relación ternaria sobre
@@ -67,38 +64,25 @@ $\mathbf{a}, \mathbf{b}, \mathbf{c} \in \Domain{M}^{<\omega}$, entonces
 $S(\mathbf{a}, \mathbf{b}, \mathbf{c})$ se cumple si y solo si
 $\mathbf{c}$ es la concatenación de $\mathbf{a}$ y $\mathbf{b}$. Sea $T$ la
 relación ternaria tal que $T(\mathbf{a}, b, \mathbf{c})$ se cumple para
-$b \in \Domain{M}$ y $\mathbf{a}, \mathbf{c} \in \Domain{M}^{<\omega}$ si y solo si
+$b \in M$ y $\mathbf{a}, \mathbf{c} \in \Domain{M}^{<\omega}$ si y solo si
 $\mathbf{a} = a_1, \dots a_n$ y
 $\mathbf{c} = a_1, \dots a_n, b$. Elijamos !!{predicate}s ternarios nuevos $P$ y $Q$, y formemos la !!{structure} $\Struct{M}^*$ cuyo
-universo es $\Domain{M} \cup \Domain{M}^{<\omega}$, cuyo reducto a
-$\Lang{L}$ tiene $\Struct{M}$ como subestructura e interpreta $P$ y $Q$ mediante las
+universo es $\Domain{M} \cup \Domain{M}^{<\omega}$, que tiene $\Struct{M}$ como subestructura e interpreta $P$ y $Q$ mediante las
 relaciones de concatenación $S$ y $T$ (por lo que $\Struct{M}^*$ está en el
 !!{language} $\Lang{L} \cup \{ P, Q\}$).
 
 Definamos $\Domain{N}^{<\omega}$, $S'$, $T'$, $P'$, $Q'$ y
 $\Struct{N}^*$ de manera análoga. Como por hipótesis
-$\Struct{M} \simeq_p \Struct{N}$, definimos una relación $I$ entre
-$\Domain{M}^{<\omega}$ y $\Domain{N}^{<\omega}$: se cumple
-$I(\mathbf{a},\mathbf{b})$ si ambas secuencias tienen la misma longitud
- y el conjunto de pares correspondientes es la gráfica de algún
-$p\in\mathcal{I}$. La propiedad de ida y vuelta pertenece a la familia
-$\mathcal{I}$, no a una pareja aislada de secuencias.
-
-Formamos ahora una estructura conjunta $\Struct{H}$. Antes de unir las
-copias, renombramos los símbolos de $\Lang{L}$, incluidos sus símbolos de
-constante, en dos vocabularios disjuntos. Así, cada copia conserva sus
-propias interpretaciones. El !!{domain} de $\Struct{H}$ es la unión
-disjunta de los dominios de $\Struct{M}^*$ y $\Struct{N}^*$; sus reductos
-a los vocabularios correspondientes contienen las copias de estas
-estructuras como subestructuras. Añadimos un !!{predicate} binario $R$ que interpreta $I$ y cuatro símbolos de predicado unarios
-que distinguen los dominios originales y los dos dominios de códigos
-de secuencias.
-
-Añadimos además un símbolo de predicado de cuatro lugares $G$. Si
-$I(\mathbf{a},\mathbf{b})$, entonces $G(\mathbf{a},\mathbf{b},a,b)$
-se cumple exactamente cuando $(a,b)$ pertenece a la gráfica del mapa
-codificado por esas dos secuencias. Esto permite expresar directamente
-las propiedades de los mapas mediante fórmulas de primer orden.
+$\Struct{M} \simeq_p \Struct{N}$, existe una relación $I$ entre
+$\Domain{M}^{<\omega}$ y $\Domain{N}^{<\omega}$ tal que
+$I(\mathbf{a}, \mathbf{b})$ se cumple si y solo si $\mathbf{a}$ y
+$\mathbf{b}$ son isomorfas y satisfacen la condición de ida y vuelta de
+\olref[bas][pis]{defn:partialisom}. Sea ahora $\Struct{M}$ la !!{structure}
+cuyo !!{domain} es la unión de los !!{domain}s de $\Struct{M}^*$ y
+$\Struct{N}^*$, que tiene $\Struct{M}^*$ y $\Struct{N}^*$ como
+subestructuras, en el !!{language} con un !!{predicate} binario adicional~$R$
+interpretado por la relación~$I$ y !!{predicate}s que denotan los !!{domain}s
+$\Domain{M}^*$ y~$\Domain{N}*$.
 
 \begin{figure}[h]
   \centering
@@ -108,7 +92,7 @@ las propiedades de los mapas mediante fórmulas de primer orden.
     \draw (2,2) circle (1.25cm);
     \draw (6,2) circle (0.5cm);
     \draw (6,2) circle (1.25cm);
-    \path node at (0.75,3.5) {\large $\Struct{H}$};
+    \path node at (0.75,3.5) {\large $\Struct{M}$};
     \path node at (2,2) {\large $\Struct{M}$};
     \path node at (6,2) {\large $\Struct{N}$};
     \path node at (3.5,1) {\large $\Struct{M}^*$};
@@ -117,45 +101,23 @@ las propiedades de los mapas mediante fórmulas de primer orden.
     \node (Irng) at (5.2,2) {};
     \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
   \end{tikzpicture} 
-  \caption{La !!{structure}~$\Struct{H}$ con la familia de isomorfismos parciales codificada.}
+  \caption{La !!{structure}~$\Struct{M}$ con el isomorfismo parcial interno.}
 \end{figure}
 
-La observación crucial es que en el !!{language} de
-$\Struct{H}$ existe una !!{sentence} $!D_1$ de la lógica~$L$, verdadera
-en $\Struct{H}$, que afirma que la copia del primer dominio satisface
-$!E$ y la del segundo no lo satisface. Se obtiene mediante las
-propiedades de renombramiento, relativización y cierre booleano.
-
-También hay una !!{sentence} \emph{de primer orden} $!D_2$, verdadera
-en $\Struct{H}$, que expresa lo siguiente: los dos dominios originales
-son no vacíos y contienen las interpretaciones de sus respectivos
-símbolos de constante; hay al menos una pareja de códigos relacionada
-por $R$; para cada pareja de códigos $u,v$ relacionada por $R$, la
-relación $G(u,v,a,b)$ es la gráfica de una función parcial inyectiva
-entre esos dominios que preserva los símbolos de constante cuando
-están en su dominio y preserva y refleja cada relación del lenguaje;
-y estas gráficas tienen las propiedades de extensión de ida y vuelta.
-Aquí una gráfica extiende otra si contiene todos sus pares. Estas
-condiciones son de primer orden y forman una conjunción finita,
-porque el vocabulario original es finito. No es necesario afirmar en
-primer orden que cada gráfica tenga un dominio finito.
-
-Por la propiedad de L\"owenheim--Skolem, $!D_1$ y $!D_2$ son
-conjuntamente verdaderas en un modelo !!{enumerable} $\Struct{H}_0$.
-Sean $\Struct{M}_0$ y $\Struct{N}_0$ las estructuras inducidas en los
-dos dominios originales, con sus respectivos vocabularios renombrados
-y restituyendo después los nombres originales. Por $!D_1$,
-$\Struct{M}_0\models_L !E$ y $\Struct{N}_0\not\models_L !E$.
-
-Las restricciones finitas de las gráficas codificadas en
-$\Struct{H}_0$ forman una familia no vacía de isomorfismos parciales
-con ida y vuelta: para extender una restricción finita, se usa la
-extensión de su gráfica codificada que garantiza $!D_2$ y se vuelve a
-restringir a los pares antiguos y al nuevo par requerido. Por tanto,
-$\Struct{M}_0$ y $\Struct{N}_0$ son parcialmente isomorfas. Como ambas
-son !!{enumerable}s, son isomorfas por \olref[bas][pis]{thm:p-isom1},
-lo que contradice la propiedad de isomorfismo de las lógicas abstractas
-normales.
+La observación crucial es que en el !!{language} de la
+!!{structure}~$\Struct{M}$ existe una !!{sentence} \emph{de primer orden}
+$!D_1$, verdadera en $\Struct{M}$, que afirma que $\Struct{M} \models_L !E$ y
+$\Struct{N} \not\models_L !E$ (esto requiere la propiedad de relativización),
+así como una !!{sentence} \emph{de primer orden} $!D_2$, verdadera en
+$\Struct{M}$, que afirma que $\Struct{M} \simeq_p \Struct{N}$ mediante el
+isomorfismo parcial~$I$. Por la propiedad de L\"owenheim--Skolem, $!D_1$ y
+$!D_2$ son conjuntamente verdaderas en un modelo !!{enumerable} $\Struct{M}_0$
+que contiene subestructuras parcialmente isomorfas $\Struct{M}_0$ y
+$\Struct{N}_0$ tales que $\Struct{M}_0 \models_L !E$ y
+$\Struct{N}_0 \not\models_L !E$. Pero las !!{structure}s !!{enumerable}s
+parcialmente isomorfas son de hecho isomorfas por
+\olref[bas][pis]{thm:p-isom1}, lo que contradice la propiedad de isomorfismo
+de las lógicas abstractas normales.
 \end{proof}
 
 \end{document}

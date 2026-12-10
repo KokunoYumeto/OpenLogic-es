@@ -1,6 +1,6 @@
 % Part: incompleteness
 % Chapter: theories-computability
-% Section: intepretability
+% Section: interpretability
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -30,11 +30,11 @@ de $\Th{Q}$ y $\Th{\bar Q}$. Podemos considerar que $\Th{ZFC}$, la teoría de
 conjuntos de Zermelo--Fraenkel con el axioma de elección, es un fundamento
 axiomático lo bastante potente como para desarrollar buena parte de las
 matemáticas ordinarias. En $\Th{ZFC}$ pueden definirse los números naturales y,
-mediante esta interpretación, las traducciones de los axiomas de $\Th{Q}$ son demostrables en $\Th{ZFC}$. Por
+mediante esta interpretación, los axiomas de $\Th{Q}$ son verdaderos. Por
 tanto, tenemos lo siguiente:
 
 \begin{cor}
-No existe ninguna extensión consistente y decidible de $\Th{ZFC}$.
+No existe ninguna extensión decidible de $\Th{ZFC}$.
 \end{cor}
 
 \begin{cor}
@@ -43,7 +43,7 @@ No existe ninguna extensión de $\Th{ZFC}$ que sea completa, consistente y
 \end{cor}
 
 El lenguaje de $\Th{ZFC}$ solo tiene una relación binaria, $\in$. (De hecho,
-ni siquiera se necesita la igualdad). Para aplicar el teorema a la lógica pura de este lenguaje no hace falta suponer la consistencia de $\Th{ZFC}$: la estructura de los conjuntos hereditariamente finitos, con la relación de pertenencia, toma como dominio de la interpretación los ordinales finitos de von Neumann. El cero es el conjunto vacío y el sucesor se obtiene adjuntando cada ordinal a sí mismo. La suma y el producto se definen mediante cardinalidades de uniones disjuntas y productos de conjuntos finitos; la igualdad puede expresarse por tener los mismos elementos. Esta estructura satisface la interpretación de los axiomas de $\Th{Q}$. Los axiomas traducidos, junto con las condiciones finitas de la interpretación, forman una teoría finitamente axiomatizada y consistente. Si la validez en este lenguaje binario fuera decidible, sus consecuencias se decidirían comprobando la validez de la implicación cuyo antecedente es la conjunción de esos axiomas. Esto contradice el teorema de interpretabilidad anterior. Por tanto, tenemos lo siguiente:
+ni siquiera se necesita la igualdad). Por tanto, tenemos lo siguiente:
 
 \begin{cor}
 La lógica de primer orden para cualquier lenguaje que tenga un símbolo de
@@ -64,7 +64,7 @@ y después se puede definir $+$ mediante $\times$ y $'$. Por tanto, es
 indecidible el conjunto de las oraciones verdaderas del lenguaje $\Obj 0$,
 $'$, $\times$. Por otra parte, Presburger demostró que es decidible el conjunto
 de las oraciones del lenguaje $\Obj 0$, $'$, $+$ verdaderas en el modelo
-estándar. Sin embargo, en el peor caso el procedimiento tiene un coste que lo hace impracticable desde el punto de
+estándar. Sin embargo, el procedimiento es impracticable desde el punto de
 vista computacional.
 
 \end{document}

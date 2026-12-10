@@ -30,7 +30,7 @@ siguientes:
   $\sFmla{S_i}{!A_i}$, una debajo de otra.
 \item Toda !!{signed formula} del árbol que no sea uno de los
   supuestos se obtiene mediante una aplicación correcta de una regla de
-  inferencia a !!a{signed formula} de la rama situada por encima de ella, o de una aplicación de la regla de corte.
+  inferencia a !!a{signed formula} de la rama situada por encima de ella.
 \end{enumerate}
 Una rama de !!a{tableau} es \emph{cerrada} si y solo si contiene tanto
 $\sFmla{\True}{!A}$ como~$\sFmla{\False}{!A}$, y es \emph{abierta} en
@@ -41,13 +41,13 @@ es \emph{abierto}.
 \end{defn}
 
 \begin{ex}
-  Todo conjunto finito no vacío de supuestos constituye por sí solo !!a{tableau}, pero
+  Todo conjunto de supuestos constituye por sí solo !!a{tableau}, pero
   por lo general no será cerrado. (Evidentemente, solo es cerrado si los
   supuestos ya contienen un par de !!{signed formula}s
   $\sFmla{\True}{!A}$ y~$\sFmla{\False}{!A}$.)
 
   A partir de !!a{tableau} (abierto o cerrado) podemos obtener uno nuevo y
-  mayor aplicando una de las reglas de inferencia a !!a{signed formula}~$!A$ que aparezca en él. La regla añadirá una o más !!{signed formula}s al final de cualquier rama que contenga la aparición de~$!A$ a la que
+  mayor aplicando una de las reglas de inferencia a !!a{signed formula}~$\sFmla{S}{!A}$ que aparezca en él. La regla añadirá una o más !!{signed formula}s al final de cualquier rama que contenga la aparición de~$!A$ a la que
   aplicamos la regla.
 
   Por ejemplo, considérese el supuesto $\sFmla{\True}{!A \land \lnot
@@ -77,7 +77,7 @@ es \emph{abierto}.
   !!{signed formula} de esa línea es el resultado de aplicar la regla
   $\TRule{\True}{\land}$ a la !!{signed formula} de la línea~$1$).
   Este nuevo !!{tableau} contiene ahora !!{signed formula}s adicionales,
-  pero basta aplicar una regla a una de ellas ($\sFmla{\True}{\lnot !A}$) (en este caso, la regla $\TRule{\True}{\lnot}$). El resultado es el
+  pero solo a una ($\sFmla{\True}{\lnot !A}$) podemos aplicarle una regla (en este caso, la regla $\TRule{\True}{\lnot}$). El resultado es el
   !!{tableau} cerrado
   \begin{center}
     \begin{tableau}{}

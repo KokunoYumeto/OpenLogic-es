@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: lindstrom-proof
 
@@ -26,18 +26,14 @@ Sea $n$ tal que cualesquiera dos !!{structure}s $n$-equivalentes
 $\Struct{M}$ y $\Struct{N}$ coinciden en el valor asignado a~$!E$. Recuérdese
 \olref[bas][pis]{prop:qr-finite}: solo hay, salvo equivalencia lógica, un
 número finito de !!{sentence}s de primer orden, en un !!{language} finito,
-con rango de cuantificadores no mayor que~$n$. Para cada !!{structure} fija
-~$\Struct{M}$, sea ahora $!D_{\Struct{M}}$ la conjunción de un representante de cada clase de equivalencia lógica
-de las !!{sentence}s de primer orden~$!A$ verdaderas en~$\Struct{M}$ con
-$\QuantRank{!A} \le n$ (solo hay finitas clases, por lo que la
-conjunción es finita), de modo que
-$\Struct{N} \models !D_{\Struct{M}}$ si y solo si
+con rango de cuantificadores no mayor que~$n$. Para cada !!{structure} fija~$\Struct{M}$, sea ahora $!D_{\Struct{M}}$ la
+conjunción de todas las !!{sentence}s de primer orden~$!E$ verdaderas
+en~$\Struct{M}$ con $\QuantRank{!E} \le n$ (esta conjunción es finita),
+de modo que $\Struct{N} \models !D_{\Struct{M}}$ si y solo si
 $\Struct{N} \equiv_n \Struct{M}$. Establezcamos entonces
 $!D = \textstyle\bigvee
-\Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$; esta disyunción también
-puede tomarse finita eligiendo también un representante de cada clase
-de equivalencia lógica. Si no hay ninguno, tomamos como disyunción
-una contradicción de primer orden.
+\Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$; esta disyunción
+también es finita (salvo equivalencia lógica).
 
 Se sigue la conclusión $\Mod(L){!E} = \Mod(L){!D}$. En efecto, si
 $\Struct{N} \models_L !D$, entonces, para alguna
@@ -50,7 +46,7 @@ $\Struct{N} \models_L !D$.
 \end{proof}
 
 \begin{thm}[Teorema de Lindstr\"om]
-  \ollabel{thm:lindstrom} Supongamos que $\tuple{L, \models_L}$ es normal y tiene las
+  \ollabel{thm:lindstrom} Supongamos que $\tuple{L, \models_L}$ tiene las
   propiedades de compacidad y de L\"owenheim--Skolem. Entonces
   $\tuple{L, \models_L} \le \tuple{F, \models}$ (por lo que
   $\tuple{L, \models_L}$ es equivalente a la lógica de primer orden).
@@ -64,120 +60,66 @@ $\Struct{M} \equiv_n \Struct{N}$, entonces $\Struct{M}$ y $\Struct{N}$
 coinciden respecto de~$!E$. Pues, en tal caso, $!E$ es equivalente a una
 !!{sentence} de primer orden, de donde se sigue
 $\tuple{L, \models_L} \le \tuple{F, \models}$. Como trabajamos en un
-!!{language} finito sin símbolos de función, la demostración de
-\olref[bas][pis]{thm:b-n-f}, que se extiende del mismo modo a los
-símbolos de constante, permite sustituir la afirmación
+!!{language} finito y puramente relacional, por
+\olref[bas][pis]{thm:b-n-f} podemos sustituir la afirmación de que
 $\Struct{M} \equiv_n \Struct{N}$ por la afirmación algebraica correspondiente
 de que $I_n(\emptyset,\emptyset)$.
 
 Dado $!E$, supongamos, para obtener una contradicción, que para cada $n$
 existen !!{structure}s $\Struct{M}_n$ y $\Struct{N}_n$ tales que
-$I_n(\emptyset, \emptyset)$, pero $\Struct{M}_n \models_L !E$ y
-$\Struct{N}_n \not\models_L !E$. Como el lenguaje es finito y no contiene
-símbolos de función, solo tiene una cantidad finita de oraciones atómicas.
-Podemos elegir una subsecuencia infinita de las parejas para la cual
-todas las $\Struct{M}_n$ satisfagan las mismas oraciones atómicas. Al
-renumerarla, elegimos los índices originales de modo que el de la nueva
-pareja número $n$ sea al menos $n$; así se conserva
-$I_n(\emptyset,\emptyset)$. Las $\Struct{N}_n$ satisfacen también esas
-mismas oraciones atómicas.
+$I_n(\emptyset, \emptyset)$, pero (digamos) $\Struct{M}_n \models_L !E$
+mientras que $\Struct{N}_n \not\models_L !E$. Por la propiedad de isomorfismo
+podemos suponer que todas las $\Struct{M}_n$ interpretan las constantes del
+lenguaje mediante los mismos objetos; además, como solo hay un número finito
+de !!{sentence}s atómicas en el lenguaje, podemos suponer también que
+satisfacen las mismas !!{sentence}s atómicas (de lo contrario, podemos tomar
+una subsecuencia de las $\Struct{M}_n$). Sea $\Struct{M}$ la unión de todas
+las $\Struct{M}_n$, es decir, la única !!{structure} mínima que tiene cada
+$\Struct{M}_n$ como subestructura. Como en la demostración de
+\olref[lsp]{thm:abstract-p-isom}, sea $\Struct{M}^*$ la extensión de
+$\Struct{M}$ con !!{domain} $\Domain{M} \cup \Domain{M}^{<\omega}$, en el
+!!{language} ampliado que comprende los predicados de concatenación $P$
+y~$Q$.
 
-Por la propiedad de isomorfismo, podemos entonces hacer que todas las
-$\Struct{M}_n$ interpreten cada símbolo de constante mediante el mismo
-objeto, y que sus dominios sean disjuntos fuera de esos objetos. La
-coincidencia de las oraciones atómicas garantiza que sus relaciones
-coinciden en la parte común. Sea $\Struct{M}$ la unión de todas las
-$\Struct{M}_n$: interpretamos cada predicado por la unión de sus
-interpretaciones. Esta es la estructura mínima que tiene todas las
-$\Struct{M}_n$ como subestructuras. Como en la demostración de
-\olref[lsp]{thm:abstract-p-isom}, sea $\Struct{M}^*$ la ampliación con
-dominio $\Domain{M}\cup\Domain{M}^{<\omega}$ y con los predicados de
-concatenación $P$ y $Q$, utilizando copias etiquetadas disjuntas para los
-elementos y sus códigos de secuencias. El reducto de $\Struct{M}^*$ al
-lenguaje original contiene $\Struct{M}$ como subestructura.
-
-Procedemos de modo análogo con las $\Struct{N}_n$ y obtenemos
-$\Struct{N}$ y $\Struct{N}^*$. Para reunir ambas construcciones,
-renombramos sus vocabularios, incluidos los símbolos de constante, en
-dos vocabularios disjuntos. Llamamos $\Struct{H}$ a la estructura cuyo
-dominio es la unión disjunta de los dominios de $\Struct{M}^*$ y
-$\Struct{N}^*$ y una copia de $\Nat$ con su orden natural~$\le$.
-Predicados adicionales distinguen los dominios originales, los dos
-dominios de códigos de secuencias y el dominio del orden. Otros
-predicados codifican cada componente y sus secuencias:
+De modo análogo, definimos $\Struct{N}_n$, $\Struct{N}$ y $\Struct{N}^*$.
+Sea ahora $\Struct{M}$ la !!{structure} cuyo !!{domain} comprende los
+!!{domain}s de $\Struct{M}^*$ y $\Struct{N}^*$ así como los números
+naturales~$\Nat$ junto con su orden natural~$\le$, en el !!{language} con
+predicados adicionales que representan los !!{domain}s $\Domain{M}$,
+$\Domain{N}$, $\Domain{M}^{<\omega}$ y $\Domain{N}^{<\omega}$, así como
+predicados que codifican los dominios de $\Struct{M}_n$ y $\Struct{N}_n$
+en el sentido de que:
 \begin{align*}
   \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; &
   \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
   \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
   \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}.
 \end{align*}
-Aquí los dos últimos conjuntos son los códigos de las secuencias de
-elementos de $\Domain{M_n}$ y $\Domain{N_n}$, respectivamente.
+La !!{structure}~$\Struct{M}$ tiene también una relación ternaria $J$ tal
+que $J(n, \mathbf{a}, \mathbf{b})$ se cumple si y solo si
+$I_n(\mathbf{a}, \mathbf{b})$.
 
-La estructura $\Struct{H}$ tiene también una relación $J$ de cuatro
-lugares: $J(m,n,\mathbf{a},\mathbf{b})$ se cumple si y solo si
-$\mathbf{a}$ y $\mathbf{b}$ son secuencias de elementos de
-$\Domain{M_m}$ y $\Domain{N_m}$, respectivamente, y
-$I_n(\mathbf{a},\mathbf{b})$ se cumple para $\Struct{M}_m$ y
-$\Struct{N}_m$. Como en la demostración anterior, añadimos un predicado
-$G(u,v,a,b)$ para la gráfica del mapa codificado por una pareja de
-códigos de secuencias $u,v$, y nombramos los dos códigos de la secuencia
-vacía.
+Ahora bien, existe !!a{sentence}~$!D$ en el !!{language}~$\Lang{L}$
+ampliado mediante $R$, $S$, $J$, etc., que dice que $\le$ es un orden
+lineal discreto con primer elemento pero sin último elemento y tal que
+$\Struct{M}_n \models !E$, $\Struct{N}_n \not\models !E$ y, para cada $n$
+del orden, $J(n, \mathbf{a}, \mathbf{b})$ se cumple si y solo si
+$I_n(\mathbf{a}, \mathbf{b})$.
 
-Existe una oración $!D$ de la lógica~$L$ en este lenguaje ampliado que
-expresa las siguientes condiciones. El dominio del orden es un orden
-lineal discreto con un primer elemento, sin último elemento y con
-predecesor inmediato para cada elemento distinto del primero. Cada
-componente definido por $R$ o $S$ es no vacío y contiene las
-interpretaciones de sus respectivos símbolos de constante. Para cada
-índice $m$, el primer componente satisface $!E$ y el segundo no lo
-satisface. Esta última condición se expresa mediante renombramiento,
-relativización a $R$ y $S$, y cuantificación sobre el índice.
-
-Incluimos además en $!D$ una conjunción finita de condiciones de primer
-orden para $J$, $G$ y la concatenación. Los códigos vacíos tienen gráfica
-vacía y satisfacen $J(m,m,\emptyseq,\emptyseq)$ para todo índice $m$.
-Toda gráfica asociada a $J(m,n,u,v)$ es la de un isomorfismo parcial entre
-los componentes de índice $m$: es funcional e inyectiva, respeta los
-símbolos de constante cuando están en su dominio y preserva y refleja
-cada predicado original. Aquí no se afirma que una gráfica arbitraria
-sea externamente finita. Si $n$ no es el primer elemento del orden,
-cada elemento del primer componente puede añadirse a esa gráfica junto
-con un elemento del segundo, y recíprocamente. Los códigos $u',v'$ que
-se obtienen por las correspondientes concatenaciones satisfacen
-$J(m,n-1,u',v')$, donde $n-1$ designa el predecesor inmediato, y su
-gráfica es exactamente la anterior junto con el nuevo par. Estas
-condiciones se expresan mediante una cantidad finita de fórmulas de
-primer orden, pues el vocabulario original es finito. La estructura
-$\Struct{H}$ las satisface por la definición recursiva de $I_n$.
-Así se expresa lo necesario de esa recursión sin presuponer una noción
-externa de $I_n$ para índices no estándar.
-
-Por compacidad, $!D$ tiene un modelo $\Struct{H}^*$ cuyo orden contiene
-un elemento $n^*$ mayor que todos los elementos estándar. En efecto,
-añadimos símbolos de constante para el primer elemento, sus sucesores
-finitos y $n^*$, las oraciones que identifican esos sucesores y las
-inecuaciones que sitúan $n^*$ por encima de cada uno de ellos. Todo
-subconjunto finito se satisface en $\Struct{H}$, interpretando $n^*$
-como un número natural suficientemente grande.
-
-Los componentes de índice $n^*$ de $\Struct{H}^*$, con los nombres
-originales restituidos, son estructuras $\Struct{M_{n^*}}$ y
-$\Struct{N_{n^*}}$ tales que $\Struct{M_{n^*}}\models_L !E$ y
-$\Struct{N_{n^*}}\not\models_L !E$. Formamos una familia
-$\mathcal{I}$ de mapas finitos del siguiente modo. Partimos de los
-códigos vacíos y, para cada $k\in\Nat$, consideramos todas las parejas
-de códigos obtenidas mediante $k$ aplicaciones de las condiciones de
-extensión anteriores, manteniendo fijo el primer índice $n^*$.
-Sus gráficas tienen a lo sumo $k$ pares, corresponden a pares de
-$k$-tuplas y satisfacen $J(n^*,n^*-k,u,v)$; las incorporamos a
-$\mathcal{I}$. Como $n^*-k>0$ para todo $k$ estándar, siempre podemos
-volver a extenderlas en cualquiera de las dos direcciones. Por tanto,
-$\mathcal{I}$ es una familia no vacía de isomorfismos parciales con la
-propiedad de ida y vuelta, y
-$\Struct{M_{n^*}}\simeq_p\Struct{N_{n^*}}$. Por
-\olref[lsp]{thm:abstract-p-isom}, estas dos estructuras son
-$L$-equivalentes, lo que contradice su desacuerdo sobre $!E$.
+Utilizando la propiedad de compacidad, podemos encontrar un modelo
+$\Struct{M}^*$ de $!D$ en el que el orden contiene un elemento no
+estándar~$n^*$. En particular, entonces $\Struct{M^*}$ contendrá
+subestructuras $\Struct{M_{n^*}}$ y $\Struct{N_{n^*}}$ tales que
+$\Struct{M_{n^*}} \models_L !E$ y $\Struct{N_{n^*}} \not\models_L !E$.
+Pero ahora podemos definir un conjunto $\mathcal{I}$ de pares de
+$k$-tuplas de $\Domain{M_{n^*}}$ y $\Domain{N_{n^*}}$ estableciendo
+$\tuple{\mathbf{a}, \mathbf{b}} \in \mathcal{I}$ si y solo si
+$J(n^*-k, \mathbf{a}, \mathbf{b})$, donde $k$ es la longitud de
+$\mathbf{a}$ y $\mathbf{b}$. Como $n^*$ es no estándar, para cada $k$
+estándar tenemos que $n^* - k > 0$, y el conjunto $\mathcal{I}$
+atestigua el hecho de que $\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$.
+Pero, por \olref[lsp]{thm:abstract-p-isom}, $\Struct{M_{n^*}}$ es
+$L$-equivalente a $\Struct{N_{n^*}}$, lo cual es una contradicción.
 \end{proof}
 
 \end{document}

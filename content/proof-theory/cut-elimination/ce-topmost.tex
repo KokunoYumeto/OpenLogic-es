@@ -68,19 +68,17 @@ termine en una única~\CutCS{} cuyo rango de corte sea $= \cutrank{\pi}$
 y cuya !!{height} de corte sea $< \cheight{\pi}$, o cuyo rango de corte sea~$<
 \cutrank{\pi}$. El caso en que $\cheight{\pi} = 0$ (ambas premisas son
 axiomas) queda cubierto por los casos~A y~B. Los casos en que $\cheight{\pi} >
-0$ quedan cubiertos por los casos C--E.
+0$ quedan cubiertos por los casos C--D.
 
 \paragraph{Caso A:}
-Si $\lfalse$ pertenece a~$\Gamma$, el secuente $\Gamma \Sequent \Delta$
-ya es un axioma. Supongamos ahora que algún $!B$ aparece tanto en
-$\Gamma$ como en~$\Delta$. 
+Algún $!B$ aparece tanto en $\Gamma$ como en~$\Delta$. 
 Entonces $\Gamma \Sequent \Delta$ es un axioma (si $!B$~es atómica), o tiene
 !!a{proof}~$\pi'$ en \Log{G3c} sin \CutCS{} por
 \olref[seq][ex]{prop:G3c-axioms}. Esto cubre el caso~(a) de la
 base de inducción, pues si $!A$ no es principal en $\Gamma
 \Sequent \Delta, !A$ o no es principal en $!A, \Gamma \Sequent \Delta$
 y estos son axiomas, entonces alguna otra fórmula atómica~$!B$ debe aparecer tanto en
-$\Gamma$ como en~$\Delta$, o bien $\lfalse$ pertenece a~$\Gamma$. También cubre el paso inductivo si una de las
+$\Gamma$ como en~$\Delta$. También cubre el paso inductivo si una de las
 premisas es un axioma en el que $!A$ no es principal (aunque la otra
 premisa sea la conclusión de una regla).
 
@@ -107,7 +105,7 @@ $\Gamma = \Gamma', !A$, o bien (si la premisa derecha es un axioma) $!A \in
 \Delta$ y $\Delta = \Delta', !A$. En el primer caso, $\pi_2$ es
 !!a{proof} de $!A, !A, \Gamma' \Sequent \Delta$ y, por la admisibilidad
 de \LeftR{\Contraction} (\olref[seq][inv]{prop:G3c-cont-adm}), existe
-!!a{proof} de $\Gamma \Sequent \Delta$. En el segundo caso, $\pi_1$ es
+!!a{proof} de $\Gamma \Sequent \Delta$. En el segundo caso, $\pi_2$ es
 !!a{proof} de $\Gamma \Sequent \Delta', !A, !A$ y, por la admisibilidad
 de \RightR{\Contraction}, obtenemos !!a{proof} de $\Gamma \Sequent
 \Delta$.
@@ -167,7 +165,7 @@ en la que $R$ sigue a~\CutCS{}:
 \RightLabel{\CutCS}
 \BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
 \RightLabel{$R$}
-\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
 \DisplayProof
 \]
 Usamos debilitamiento que preserva la !!{height} para obtener $\pi_1'$ y $\pi_3'$
@@ -260,7 +258,7 @@ Supongamos ahora que $\pi$ termina en:
 \UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
 \RightSubproofLabel{$\pi_2$}
 \RightLabel{\CutCS}
-\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\BinaryInf$\Gamma' \fCenter \Delta$
 \DisplayProof
 \]
 Aplicamos de nuevo la hipótesis de inducción a
@@ -323,7 +321,7 @@ y
 \[
 \AxiomC{}
 \RightLabel{$\pi_1''$}
-\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
 \AxiomC{}
 \RightLabel{$\pi_4'$}
 \Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
@@ -352,7 +350,7 @@ regla~$\RightR{\land}$:
 \RightLabel{$\pi_6$}
 \Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
 \RightLabel{\RightR{\land}}
-\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
 \DisplayProof
 \]
 Para obtener !!a{proof} de $\Gamma \Sequent \Delta$, es decir, $\Gamma \fCenter
@@ -478,15 +476,14 @@ inducción se aplica de nuevo y produce !!a{proof} $\pi'$ de $\Gamma
 \BinaryInf$\Gamma \fCenter \Delta$
 \DisplayProof
 \]
-Debilitamos primero $\pi_2''$ con $!B$ a la izquierda, sin aumentar su
-altura. La !!{proof} que termina en \CutCS,
+La !!{proof} que termina en \CutCS,
 \[
 \AxiomC{}
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
@@ -578,7 +575,7 @@ qué se debe demostrar, es decir, qué forma tiene $\pi$ en este caso.)
 \end{prob}
 
 \begin{prob}
-Verifique el subcaso del caso~C en la demostración de \olref{lem:cut-adm-G3c}
+Verifique el subcaso del caso~D en la demostración de \olref{lem:cut-adm-G3c}
 en el que $!A$ no es principal en la última inferencia de~$\pi_1$, que
 termina en~$\LeftR{\lforall}$.
 \end{prob}
@@ -608,13 +605,13 @@ inferencias \CutCS{},
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
 \RightLabel{\CutCS}
-\BinaryInf$\Gamma \fCenter \Delta$
+\BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
 La \CutCS{} superior entre $\pi_1'$ y $\pi_2''$ tiene tanto menor rango de corte

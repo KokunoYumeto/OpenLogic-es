@@ -71,7 +71,7 @@ entonces existe !!a{formula}~$!C$ en el !!{language}~$\Lang L(!C)
   $n=\pheight{\pi}$.
 
   Si $n=0$, entonces $\maeh{\Gamma_1}{\Gamma_2} \Sequent
-  \maeh{\Delta_1}{\Delta_2}$ es un axioma. Si es un axioma de identidad, alguna
+  \maeh{\Delta_1}{\Delta_2}$ es un axioma, y alguna
   !!{formula} atómica~$!A$ aparece tanto en $\Gamma_1, \Gamma_2$ como en $\Delta_1,
   \Delta_2$. Hay cuatro casos, según si $!A$~pertenece a
   la primera o a la segunda parte a la izquierda, y si pertenece a
@@ -81,7 +81,7 @@ entonces existe !!a{formula}~$!C$ en el !!{language}~$\Lang L(!C)
     que tanto $\Gamma_1 \Sequent \Delta_1, !C$ como $!C, \Gamma_2
     \Sequent \Delta_2$ sean demostrables. El primero ya es un axioma
     independientemente de cómo elijamos~$!C$, pues $!A$ aparece tanto a la izquierda
-    como a la derecha. Una opción que garantiza que $!C, \Gamma_2
+    como a la derecha. Nuestra única opción para garantizar que $!C, \Gamma_2
     \Sequent \Delta_2$ sea !!{provable} es tomar $!C \ident \lfalse$.
     \item $!A \in \Gamma_1$ y $!A \in \Delta_2$. Entonces $\Gamma_1
     \Sequent \Delta_1, !A$ y $!A, \Gamma_2 \Sequent \Delta_2$ son
@@ -134,8 +134,8 @@ entonces existe !!a{formula}~$!C$ en el !!{language}~$\Lang L(!C)
     primera parte, también hemos asignado la !!{formula} activa~$!A$ a la
     primera parte de la premisa. Esta es una elección que podemos hacer. La
     hipótesis de inducción también se aplicaría si asignáramos la fórmula activa
-    a la otra parte, pero entonces el argumento que sigue no daría
-    directamente el interpolante requerido (ejercicio: inténtelo).
+    a la otra parte, pero entonces no podríamos hallar un interpolante
+    (ejercicio: inténtelo).
 
     Consideremos primero la primera situación, en la que $\lnot !A$~pertenece
     a la primera parte. Por la hipótesis de inducción, existe un
@@ -224,7 +224,6 @@ entonces existe !!a{formula}~$!C$ en el !!{language}~$\Lang L(!C)
     \RightLabel{$\pi_2$}
     \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
       \maeh{\Delta_1}{\Delta_2}$
-    \RightLabel{\LeftR{\lif}}
     \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
       \maeh{\Delta_1}{\Delta_2}$
     \DisplayProof
@@ -402,7 +401,7 @@ entonces existe !!a{formula}~$!C$ en el !!{language}~$\Lang L(!C)
     L(!C_1)$ y $b \notin \Lang L(\Gamma_1, \Delta_1,
     \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$? En primer
     lugar, reemplazando todas las ocurrencias de~$b$ en~$!C_1$ por
-    !!a{variable} nueva~$y$ que no aparezca en~$!C_1$, podemos escribir $!C_1 \ident \Subst{!C_1'}{b}{y}$,
+    !!a{variable}~$y$ podemos escribir $!C_1 \ident \Subst{!C_1'}{b}{y}$,
     donde $!C_1'$~no contiene~$b$. Además, o bien $b \notin
     \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$, o bien $b \notin
     \Lang L(\Gamma_2, \Delta_2)$. Podemos tomar $!C \ident
@@ -502,7 +501,7 @@ R'(x_1, \dots, x_n))]],
 \intertext{donde $\Gamma'$ es $\Gamma$ con todas las
 ocurrencias de~$R$ reemplazadas por~$R' \notin \Lang L$. $\Gamma$
 \emph{define explícitamente}~$R$ si y solo si existe alguna fórmula~$!A(x_1, \dots, x_n)$
-del lenguaje~$\Lang L$ que no contiene~$R$ tal que}
+que no contiene~$R$ tal que}
 \Gamma &\Entails
 \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
 \dots, x_n))]].
@@ -516,13 +515,13 @@ El recíproco no es evidente, pero es cierto de todos modos:
 
 \begin{proof}
   Supongamos que $\Gamma$ define implícitamente~$R$. Sean $R'$, $\Gamma'$ como
-  antes, y sea $\Lang L' = (\Lang L \setminus \{R\})
-  \cup \{R'\}$ el lenguaje de la teoría~$\Gamma'$. Por hipótesis, tenemos
+  antes y $\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\}
+  \cup \{R'\}$. Por hipótesis, tenemos
   \begin{align*}
     \Gamma, \Gamma' & 
     \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
     \liff R'(x_1, \dots, x_n))]]
-  \intertext{Sean $c_1$, \dots,~$c_n$ !!{constant}s distintos entre sí que no aparecen en~$\Gamma$. Por el lema de invertibilidad tenemos}
+  \intertext{Sean $c_1$, \dots,~$c_n$ !!{constant}s que no aparecen en~$\Gamma$. Por el lema de invertibilidad tenemos}
     \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
   \intertext{Apliquemos el lema de Maehara a}
     \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
@@ -530,17 +529,13 @@ El recíproco no es evidente, pero es cierto de todos modos:
   \intertext{para hallar un~$!A \ident !A(x_1, \dots, x_n)$ tal que}
     \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
     !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
-  \intertext{tengan !!{proof}s. El interpolante solo contiene símbolos comunes a las
-  dos partes. Tras reemplazar las constantes nuevas por las variables
-  correspondientes, $\Lang L(!A) \subseteq \Lang L(\Gamma) \setminus \{R\}$;
-  en particular, $!A$~no contiene ni~$R$ ni~$R'$.
+  \intertext{tengan !!{proof}s. Como $\Lang L(!A) = \Lang L_1 \cap
+  \Lang L_2 = \Lang L(\Gamma) \setminus \{R\}$, $!A$~no contiene~$R$.
   Reemplacemos $R'$ en todas partes por~$R$ en la !!{proof} del segundo secuente
   para obtener !!a{proof} de}
     !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
   \end{align*}
-  Apliquemos \RightR{\lif} a cada uno de los dos secuentes, combinemos
-  las implicaciones con \RightR{\land}, usando la abreviatura del
-  bicondicional, y apliquemos \RightR{\lforall} para obtener !!a{proof} de
+  Apliquemos \RightR{\lif} y \RightR{\lforall} para obtener !!a{proof} de
   \[
     \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
   \]
@@ -551,7 +546,7 @@ El recíproco no es evidente, pero es cierto de todos modos:
 Un tercer resultado equivalente a la interpolación (y que, como ella, puede
 demostrarse usando el lema de Maehara) es el teorema siguiente: si dos teorías
 consistentes~$\Gamma_1$, $\Gamma_2$ contienen una teoría completa
-$\Gamma$ en el lenguaje~$\Lang L(\Gamma) = \Lang L(\Gamma_1)
+$\Gamma$ en el lenguaje~$\Lang L(\Gamma) \subseteq \Lang L(\Gamma_1)
 \cap \Lang L(\Gamma_2)$, entonces $\Gamma_1 \cup \Gamma_2$ es consistente.
 
 Recuérdese que una teoría completa es aquella en la que, para toda
@@ -565,7 +560,7 @@ $\Gamma_1 \Entails !A$, entonces $\Gamma \Entails !A$. De lo contrario, por la
 completitud de~$\Gamma$, $\Gamma \Entails \lnot !A$, y como
 $\Gamma \subseteq \Gamma_1$, $\Gamma_1 \Entails \lnot !A$, lo que haría
 inconsistente a $\Gamma_1$. Por tanto, $\Gamma \Entails !A$ y, como $\Gamma
-\subseteq \Gamma_2$, $\Gamma_2 \Entails !A$. Así, $\Gamma_2 \Entails/
+\subseteq \Gamma_2$, $\Gamma_2 \Entails !A$. Así, $\Gamma \Entails/
 \lnot !A$, o $\Gamma_2$ sería inconsistente.
 
 La inexistencia de !!a{sentence}~$!A$ en el

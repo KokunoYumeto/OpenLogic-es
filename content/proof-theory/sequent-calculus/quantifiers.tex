@@ -29,7 +29,7 @@ vuelva a utilizarse. Introduzcamos la siguiente definición.
 
 \begin{lem}\ollabel{lem:subst-regular} Si $\pi$ es regular, termina en
 $\Gamma \Sequent \Delta$, $c$ es !!a{constant} que no se usa como
-variable propia en~$\pi$, y $t$~es un término cerrado que no contiene ninguna
+variable propia en~$\pi$, y $t$~es un término que no contiene ninguna
 variable propia de~$\pi$, entonces $\Subst{\pi}{t}{c}$, que resulta de~$\pi$
 al reemplazar toda ocurrencia de~$c$ por~$t$, es una !!{proof} regular.
 El secuente final de $\Subst{\pi}{t}{c}$ es $\Subst{\Gamma}{t}{c}
@@ -78,7 +78,7 @@ El secuente final de $\Subst{\pi}{t}{c}$ es $\Subst{\Gamma}{t}{c}
     \AxiomC{}
     \RightLabel{$\pi'$}
     \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
-    \RightLabel{\LeftR{\lforall}}
+    \RightLabel{\RightR{\lforall}}
     \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
     \DisplayProof
     \]
@@ -90,7 +90,7 @@ El secuente final de $\Subst{\pi}{t}{c}$ es $\Subst{\Gamma}{t}{c}
     \AxiomC{}
     \RightLabel{$\Subst{\pi'}{t}{c}$}
     \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
-    \RightLabel{\LeftR{\lforall}}
+    \RightLabel{\RightR{\lforall}}
     \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
     \DisplayProof
     \]
@@ -124,7 +124,7 @@ número de inferencias de variable propia sucias de~$\pi$. Mostramos, por
 inducción sobre~$n$, que $\pi$~puede transformarse en la !!{proof} regular
 requerida~$\pi'$. Si $n=0$, todas las inferencias de variable propia de~$\pi$
 son limpias, así que $\pi$ es regular, y no hay nada que demostrar. En
-caso contrario, elíjase una inferencia de variable propia sucia situada a mayor
+caso contrario, elíjase una inferencia de variable propia situada a mayor
 altura, por ejemplo \RightR{\lforall}. La subdemostración~$\pi_1$ de~$\pi$
 que termina en ella tiene la forma
     \[
@@ -137,7 +137,7 @@ que termina en ella tiene la forma
     \]
 Obsérvese que, como $c$ es una variable propia, no aparece en~$\Gamma$,
 $\Delta$ ni $\lforall[x][!A(x)]$. La demostración $\pi_2$ es regular,
-pues todas sus inferencias de variable propia son limpias. Sea $a$
+pues no contiene ninguna inferencia de variable propia en absoluto. Sea $a$
 !!a{constant} que no aparezca en~$\pi$. Por
 \olref{lem:subst-regular}, $\Subst{\pi_2}{a}{c}$ es una demostración regular
 de $\Gamma \fCenter \Delta, !A(a)$, a la que podemos aplicar
@@ -153,7 +153,7 @@ $\pi_1'$,
     \]
 hemos reemplazado una inferencia de variable propia sucia por una limpia, y la
 única diferencia es el reemplazo de la variable propia $c$ por~$a$. La
-demostración resultante tiene a lo sumo $n-1$ inferencias de variable propia sucias, y el
+demostración resultante tiene $n-1$ inferencias de variable propia sucias, y el
 resultado se sigue de la hipótesis de inducción.
 \end{proof}
 

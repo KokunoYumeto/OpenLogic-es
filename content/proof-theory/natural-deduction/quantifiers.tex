@@ -29,7 +29,7 @@ Una !!{proof} de deducción natural~$\delta$ es \emph{regular} si
 
 \begin{lem}\ollabel{lem:subst-regular} Si $\delta$ es regular, termina
 en~$!C$, $c$ es !!a{constant} que no se usa como variable propia
-en~$\delta$, y $t$~es un término cerrado que no contiene ninguna variable propia
+en~$\delta$, y $t$~es un término que no contiene ninguna variable propia
 de~$\delta$, entonces $\Subst{\delta}{t}{c}$, que resulta de~$\delta$ al
 reemplazar cada ocurrencia de~$c$ por~$t$, es una !!{proof} regular. La
 !!{formula} final de $\Subst{\delta}{t}{c}$ es $\Subst{!C}{t}{c}$. Si
@@ -110,21 +110,18 @@ un supuesto abierto de~$\Subst{\delta}{t}{c}$.
     \]
     Por hipótesis de inducción, $\Subst{\delta_1'}{t}{c}$ y
     $\Subst{\delta_2'}{t}{c}$ son !!{proof}s regulares de
-    $\lexists[x][!A(x,t)]$ y de $\Subst{!C}{t}{c}$ a partir del supuesto abierto~$!A(a,t)$. Como $a$ es una variable propia de~$\delta$,
+    $\lexists[x][!A(x,c)]$ y de $!C$ a partir del supuesto abierto~$!A(a,t)$. Como $a$ es una variable propia de~$\delta$,
     $a$~no aparece en~$t$. Por tanto, la última inferencia de
     $\Subst{\delta}{t}{c}$,
     \[
     \AxiomC{}
-    \RightLabel{$\Subst{\delta_1'}{t}{c}$}
-    \DeduceC{$\lexists[x][!A(x,t)]$}
-    \AxiomC{$\Discharge{!A(a,t)}{x}$}
-    \RightLabel{$\Subst{\delta_2'}{t}{c}$}
-    \DeduceC{$\Subst{!C}{t}{c}$}
-    \DischargeRule{\Elim{\lexists}}{x}
-    \BinaryInfC{$\Subst{!C}{t}{c}$}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
     \DisplayProof
     \]
-    es correcta: $\Subst{!A(x,t)}{a}{x} \ident \Subst{!A(a,c)}{t}{c}$, y ni la premisa mayor, ni la conclusión~$\Subst{!C}{t}{c}$, ni ningún supuesto que permanezca abierto contiene~$a$. 
+    es correcta: $\Subst{!A(x,t)}{a}{x} \ident \Subst{!A(a,c)}{t}{c}$, ni la conclusión~$!C$ ni ningún supuesto abierto contiene~$a$. 
   \end{enumerate}
 \end{proof}
 
@@ -139,14 +136,13 @@ variables propias.
 Solo a efectos de la demostración, llamemos a una inferencia de variable propia
 de~$\delta$ \emph{limpia} si su variable propia no es la variable propia de
 otra inferencia ni aparece en ningún lugar de~$\delta$ salvo en la
-subdemostración inmediata que conduce a la premisa menor en \Elim{\lexists},
-o a la única premisa en \Intro{\lforall}, y \emph{sucia} en caso contrario.
+subdemostración inmediata de la inferencia, y \emph{sucia} en caso contrario.
 Sea $n$ el número de inferencias de variable propia sucias en~$\delta$. Mostramos,
 por inducción sobre~$n$, que $\delta$~puede transformarse en la
 !!{proof} regular requerida~$\delta'$. Si $n=0$, todas las inferencias de variable propia
 de~$\delta$ son limpias, por lo que $\delta$ es regular y no hay
 nada que demostrar. En caso contrario, elijamos una inferencia de variable propia
-sucia situada lo más arriba posible,
+situada lo más arriba posible,
 digamos \Intro{\lforall}. La subdemostración~$\delta_1$ de~$\delta$ que termina en ella
 tiene la forma
     \[
@@ -159,7 +155,7 @@ tiene la forma
     \]
 Obsérvese que, como $c$ es una variable propia, no aparece
 en~$\lforall[x][!A(x)]$ ni en un supuesto abierto. La demostración $\delta_2$ es
-regular, pues solo contiene inferencias de variable propia limpias. Sea $a$
+regular, pues no contiene ninguna inferencia de variable propia. Sea $a$
 !!a{constant} que no aparece en~$\delta$. Por
 \olref{lem:subst-regular}, $\Subst{\delta_2}{a}{c}$ es una demostración regular
 de $!A(a)$. Por la condición de variable propia, ningún supuesto abierto
@@ -183,7 +179,7 @@ y el resultado se sigue de la hipótesis de inducción.
 
 \begin{prob}
 Describa el caso de la demostración de \olref{prop:regular} en el que la
-inferencia sucia de variable propia elegida lo más arriba posible es~\Elim{\lexists}.
+inferencia de variable propia más alta es~\Elim{\lexists}.
 \end{prob}
 
 No invocaremos explícitamente la proposición que acabamos de demostrar, pero

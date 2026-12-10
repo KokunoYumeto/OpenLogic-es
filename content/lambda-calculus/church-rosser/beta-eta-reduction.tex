@@ -18,13 +18,10 @@ La propiedad de Church--Rosser se cumple para la reducción~$\beta\eta$
 \end{lem}
 
 \begin{proof} 
-  Por inducción sobre la !!{derivation} de $M \beredone M'$. En el caso
-  de una contracción $\eta$ en la raíz, $M = \lambd[x][Nx]$,
-  $M' = N$ y $x \notin FV(N)$, como en
-  \olref[syn][eta]{defn:beredone}. La reflexividad de
-  \olref[pbe]{thm:refl} y la regla \olref[pbe]{defn:beredpar5} dan
-  $M \beredpar M'$. El caso $\beta$ y los casos de compatibilidad
-  con la abstracción y la aplicación son como en \olref[b]{lem:one-par}.
+  Por inducción sobre la !!{derivation} de $M \beredone M'$. Si $M \bredone
+  M'$ mediante conversión $\eta$ (es decir, \olref[syn][eta]{defn:beredone}),
+  usamos \olref[pbe]{thm:refl}. Los demás casos son como en
+  \olref[b]{lem:one-par}.
 \end{proof}
 
 

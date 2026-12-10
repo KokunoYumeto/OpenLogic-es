@@ -51,7 +51,7 @@ futuro, la conjunción podría resultar verdadera o falsa. Por tanto, \[
 \]
 Sin embargo, si el otro miembro es falso, la conjunción no puede resultar
 verdadera, por lo que \[\tf{\land}(\False, \Undef) =
-\tf{\land}(\Undef, \False) = \False.\]
+\tf{\land}(\False, \Undef) = \False.\]
 Los demás valores (cuando los argumentos son valores de verdad determinados,
 $\True$ o $\False$) son como en la lógica clásica.
 
@@ -75,7 +75,7 @@ $\tf{\lif}(\Undef, \Undef) = \True$.
 \begin{defn}\ollabel{def:lukasiewicz}
 La lógica trivalente de \L ukasiewicz se define mediante la matriz:
 \begin{enumerate}
-  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
   $\lnot$, $\land$, $\lor$, $\lif$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ es el único valor designado, es decir,
@@ -235,7 +235,7 @@ resultar verdadera. Por ello, aunque ahora no esté determinada (y, por tanto,
 esté indeterminada), debería contar como imposible; es decir,
 $\lnot \Diamond(p \land \lnot p)$ debería ser una tautología. Sin embargo,
 si $\pAssign v(p) = \Undef$, entonces
-$\pValue v(\lnot \Diamond(p \land \lnot p)) = \False$. Aunque \L ukasiewicz
+$\pValue v(\lnot \Diamond(p \land \lnot p)) = \Undef$. Aunque \L ukasiewicz
 tenía razón en que dos valores de verdad no bastan para dar cabida a
 distinciones modales como la posibilidad y la necesidad, introducir un
 tercer valor de verdad tampoco basta.

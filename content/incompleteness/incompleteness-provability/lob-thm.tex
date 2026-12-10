@@ -15,8 +15,8 @@ La oración de G\"odel para una teoría~$\Th{T}$ es un punto fijo de $\lnot
 \[
 \Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
 \]
-Si $\Th{T}$ es consistente, no es !!{derivable}, porque si $\Th{T} \Proves !G$, (a) por la condición de
-!!{derivability}~P1, $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$, y (b)
+No es !!{derivable}, porque si $\Th{T} \Proves !G$, (a) por la condición de
+!!{derivability}~(1), $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$, y (b)
 $\Th{T} \Proves !G$ junto con $\Th{T} \Proves \lnot
 \OProv[\Th{T}](\gn{!G}) \liff !G$ da $\Th{T} \Proves \lnot
 \OProv[\Th{T}](\gn{!G})$, por lo que $\Th{T}$ sería inconsistente. Ahora es
@@ -26,7 +26,7 @@ decir, !!a{sentence}~$!H$ tal que
 \Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
 \]
 Si fuera !!{derivable}, $\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$ por la
-condición~P1, pero la misma conclusión se obtiene si se aplica modus ponens a
+condición~(1), pero la misma conclusión se obtiene si se aplica modus ponens a
 la equivalencia anterior. Por tanto, no se obtiene que $\Th{T}$ sea
 inconsistente, al menos no mediante el mismo argumento que en el caso de la
 oración de G\"odel. Esto, por supuesto, no muestra que $\Th{T}$
@@ -38,7 +38,7 @@ $\OProv[\Th{T}](\gn{!H}) \lif !H$, es una instancia de un esquema general
 denominado \emph{principio de reflexión}: $\OProv[\Th{T}](\gn{!A}) \lif !A$.
 Se lo denomina así porque expresa, en cierto sentido, que $\Th{T}$ puede
 «reflexionar» sobre lo que puede !!{derive}; en esencia dice: «Si $\Th{T}$
-puede !!{derive}~$!A$, entonces~$!A$ es verdadera», para cualquier~$!A$. La verdad de todas estas instancias en el modelo estándar requiere que la teoría sea correcta en él, y ello sugiere que, en
+puede !!{derive}~$!A$, entonces~$!A$ es verdadera», para cualquier~$!A$. Esto es verdadero solo para teorías correctas, por supuesto, y ello sugiere que, en
 general, las teorías no podrán !!{derive} todas sus instancias. Entonces,
 ¿cuáles instancias puede una teoría (suficientemente fuerte y que satisfaga las
 condiciones de !!{derivability}) !!{derive}? Sin duda, todas aquellas en las
@@ -48,7 +48,7 @@ siguiente.
 \begin{thm}\ollabel{thm:lob}
 Sea $\Th{T}$ una teoría !!{axiomatizable} que extienda $\Th{Q}$, y supóngase que
 $\OProv[\Th{T}](y)$ es una fórmula que satisface las condiciones P1--P3 de
-\olref[prc]{sec}. Para cualquier oración~$!A$, si $\Th{T}$ deriva $\OProv[\Th{T}](\gn{!A}) \lif !A$,
+\olref[prc]{sec}. Si $\Th{T}$ deriva $\OProv[\Th{T}](\gn{!A}) \lif !A$,
 entonces, de hecho, $\Th{T}$ deriva $!A$.
 \end{thm}
 

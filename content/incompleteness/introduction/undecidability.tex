@@ -35,9 +35,9 @@ D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
 El conjunto $D$ es !!{decidable}, pues podemos comprobar si $n \in D$
 computando primero $!A_n(x)$ y, a partir de ella, $\lnot !A_n(\num{n})$.
 Evidentemente, sustituir por el término $\num{n}$ cada aparición libre de $x$
-en $!A_n(x)$ y anteponer a $!A_n(\num{n})$ el símbolo $\lnot$ es una operación mecánica.
+en $!A_n(x)$ y anteponer a $!A(\num{n})$ el símbolo $\lnot$ es una operación mecánica.
 Por hipótesis, $\Gamma$ es !!{decidable}, así que podemos comprobar si $\lnot
-!A_n(\num{n}) \in \Gamma$. Si pertenece, $n \in D$; si no pertenece, $n \notin
+!A(\num{n}) \in \Gamma$. Si pertenece, $n \in D$; si no pertenece, $n \notin
 D$. Por tanto, $D$ también es !!{decidable}.
 
 Puesto que $\Gamma$ !!{represents} todas las propiedades !!{decidable}s,
@@ -60,9 +60,8 @@ El teorema anterior muestra que ninguna teoría consistente que !!{represents}
 todas las relaciones !!{decidable}s puede ser !!{decidable}. Mostraremos que
 $\Th{Q}$ sí !!{represents} todas las relaciones !!{decidable}s; esto significa
 que todas las teorías que incluyen $\Th{Q}$, como $\Th{PA}$ y $\Th{TA}$,
-también lo hacen y, por consiguiente, si son consistentes, tampoco son
-!!{decidable}s. (Como $\Th{Q}$, $\Th{PA}$ y $\Th{TA}$ son verdaderas en
-el modelo estándar, son consistentes).
+también lo hacen y, por consiguiente, tampoco son !!{decidable}s. (Como todas
+estas teorías son verdaderas en el modelo estándar, todas son consistentes).
 
 También podemos usar este resultado para obtener una versión débil del primer
 teorema de incompletitud. Toda teoría que sea !!{axiomatizable} y completa
@@ -87,7 +86,7 @@ completa. Puesto que $\Gamma$ es !!{axiomatizable}, es
 las !!{derivation}s correctas a partir de los axiomas de~$\Gamma$. A partir de
 una !!{derivation} correcta podemos computar la !!{sentence} que esta
 deriva y, por tanto, existe en conjunto una función computable que enumera
-todos los teoremas de~$\Gamma$. Una !!{sentence}~$!A$ es un teorema de~$\Gamma$ si y
+todos los teoremas de~$\Gamma$. Una !!{sentence} es un teorema de~$\Gamma$ si y
 solo si $\lnot !A$ no es un teorema, pues $\Gamma$ es consistente y
 completa. Por tanto, podemos decidir si $!A \in \Gamma$ como sigue.
 Enumeramos todos los teoremas de $\Gamma$. Cuando $!A$ aparece en esta lista,

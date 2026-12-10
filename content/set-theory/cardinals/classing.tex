@@ -43,7 +43,7 @@ podría significar describir un cardinal como «finito» o «infinito»:
 las afirmaciones siguientes son equivalentes:
 \begin{enumerate}
 	\item\ollabel{card:notinomega} $\card{A} \notin \omega$, es
-	decir, $A$ no es equinumeroso con ningún número natural;
+	decir, $A$ no es un número natural;
 	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
 	\item\ollabel{card:infinite} $A$ es infinito en el sentido de
 	Dedekind.
@@ -185,11 +185,7 @@ El conjunto de todos los cardinales no existe.
 \end{thm}
 
 \begin{proof}
-Por reducción al absurdo, supongamos
-\[
-C = \Setabs{\cardfont{a}}{\cardfont{a} \text{ es un cardinal}}.
-\]
-Ahora,
+Por reducción al absurdo, supongamos $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{ es un cardinal}}$. Ahora,
 $\bigcup C$ es un cardinal por \olref{unioncardinalscardinal}, así
 que, por \olref{lem:NoLargestCardinal}, existe un cardinal
 $\cardfont{b} > \bigcup C$. Por definición, $\cardfont{b} \in C$,

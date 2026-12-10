@@ -107,7 +107,8 @@ resultado se sigue de Schr\"oder-Bernstein.
 Por fin llegamos a nuestro resultado de simplificación:
 
 \begin{thm}\ollabel{cardplustimesmax}
-Si $\cardfont{a}, \cardfont{b}$ son cardinales infinitos, entonces:
+Si $\cardfont{a}, \cardfont{b}$ son cardinales distintos de~$0$, y al
+menos uno de ellos es infinito, entonces:
 \[
 	\cardfont{a}
 \cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
@@ -117,15 +118,16 @@ Si $\cardfont{a}, \cardfont{b}$ son cardinales infinitos, entonces:
 
 \begin{proof}
 Sin pérdida de generalidad, supongamos $\cardfont{a} =
-\max(\cardfont{a}, \cardfont{b})$. Entonces, invocando
-\olref{alphatimesalpha},
-$\cardfont{a}\cardtimes\cardfont{a} = \cardfont{a} \leq
-\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a} \cardplus
-\cardfont{a} \leq \cardfont{a} \cardtimes \cardfont{a}$. Además,
-$\cardfont{a} \leq \cardfont{a} \cardtimes \cardfont{b} \leq
-\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}$: para la primera
-desigualdad se fija un elemento de $\cardfont{b}$, y la segunda se sigue de
-$\cardfont{b} \subseteq \cardfont{a}$.
+\max(\cardfont{a}, \cardfont{b})$. Entonces $\cardfont{a}$ es infinito y
+$1 \leq \cardfont{b} \leq \cardfont{a}$. Así, invocando
+\olref[opps]{cardopsmonotone} y \olref{alphatimesalpha}:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
 \end{proof}\noindent De manera análoga, si $\cardfont{a}$ es
 infinito, la unión de $\cardfont{a}$ conjuntos de tamaño
 $\leq\cardfont{a}$ tiene tamaño $\leq\cardfont{a}$:
@@ -140,8 +142,7 @@ $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta} \leq
 
 \begin{proof}
 Para cada $\beta \in \cardfont{a}$, fijemos !!a{injection}
-$f_\beta \colon X_\beta \to \cardfont{a}$.
-\footnote{¿Cómo se «fijan» estas funciones? Véase
+$f_\beta \colon X_\beta \to \cardfont{a}$.\footnote{¿Cómo se «fijan» estas funciones? Véase
 \olref[sth][choice][countablechoice]{sec}.} Definamos !!a{injection}
 $g \colon \bigcup_{\beta \in \cardfont{a}} X_\beta \to
 \cardfont{a} \times \cardfont{a}$ mediante $g(v) =

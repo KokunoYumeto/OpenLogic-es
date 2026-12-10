@@ -1,6 +1,6 @@
 % Part: incompleteness
 % Chapter: incompleteness-provability
-% Section: lob-thm
+% Section: tarski-thm
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -22,7 +22,7 @@ $\Sat{N}{!A}$ significa «$!A$ es verdadera en la interpretación estándar».
 \begin{defn}
 Una relación $R(x_1,\dots,x_k)$ entre números naturales es \emph{definible}
 en $\Struct{N}$ si y solo si existe una fórmula $!A(x_1,\dots,x_k)$
-del lenguaje de la aritmética cuyas variables libres estén entre $x_1,\dots,x_k$, tal que, para cualesquiera $n_1,\dots,n_k$,
+del lenguaje de la aritmética tal que, para cualesquiera $n_1,\dots,n_k$,
 $R(n_1,\dots,n_k)$ si y solo si $\Sat{N}{!A(\num n_1,\dots,\num
   n_k)}$.
 \end{defn}
@@ -71,7 +71,7 @@ de modo que $\lexists[s][!D_T(z, x, s)]$ define~$H$ en $\Struct{N}$.
 
 \begin{prob}
 Demuestre que $Q(n) \defiff n \in \Setabs{\Gn{!A}}{\Th{Q} \Proves !A}$ es
-  definible en aritmética, donde $!A$ recorre las oraciones del lenguaje de $\Th{Q}$.
+  definible en aritmética.
 \end{prob}
 
 ¿Qué ocurre con la propia $\Th{TA}$? ¿Es definible en aritmética? Es decir,
@@ -86,8 +86,8 @@ El conjunto de las !!{sentence}s verdaderas de la aritmética no es definible en
 
 \begin{proof}
 Supongamos que $!D(x)$ lo definiera, es decir, que $\Sat{N}{!A}$ si y solo
-si $\Sat{N}{!D(\gn{!A})}$ para toda oración~$!A$. Por el lema del punto fijo, existe una oración
-$!A$ tal que $\Th{Q} \Proves !A \liff \lnot !D(\gn{!A})$ y, puesto que $\Struct{N}$ es un modelo de $\Th{Q}$,
+si $\Sat{N}{!D(\gn{!A})}$. Por el lema del punto fijo, existe una fórmula
+$!A$ tal que $\Th{Q} \Proves !A \liff \lnot !D(\gn{!A})$ y, por tanto,
 $\Sat{N}{!A \liff \lnot !D(\gn{!A})}$. Pero entonces $\Sat{N}{!A}$ si y
 solo si $\Sat{N}{\lnot !D(\gn{!A})}$, lo cual contradice que se supone que
 $!D(y)$ define el conjunto de las oraciones verdaderas de la aritmética.
@@ -110,8 +110,8 @@ $T(x)$, podemos construir una oración $X$ que satisfaga «$X$ si y solo si no
 $T(\text{«$X$»})$». Puesto que no queremos que un predicado de verdad declare
 que algunas oraciones son a la vez verdaderas y falsas, Tarski concluyó que
 no se puede especificar un predicado de verdad para todas las oraciones de un
-lenguaje con esta capacidad de diagonalización sin salir, de algún modo, de los límites de ese lenguaje. En otras
-palabras, en un lenguaje clásico con esta capacidad de diagonalización, un predicado que exprese la verdad de todas sus oraciones no puede definirse dentro del
+lenguaje sin salir, de algún modo, de los límites del lenguaje. En otras
+palabras, el predicado de verdad de un lenguaje no puede definirse dentro del
 propio lenguaje.
 
 \end{document}

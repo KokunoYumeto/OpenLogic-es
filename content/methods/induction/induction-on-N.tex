@@ -28,7 +28,7 @@ Entonces (1) dice que $P(0)$ es verdadera. Si también se tiene~(2), se sabe en
 particular que, si $P(0)$, entonces $P(0+1)$, es decir, $P(1)$. Esto se sigue
 del enunciado general ``para todo~$k$, si $P(k)$, entonces $P(k+1)$'' al
 poner~$0$ en lugar de~$k$. Por modus ponens se tiene, pues, que~$P(1)$. De nuevo por
-(2), tomando ahora $1$ por~$k$, se obtiene: si $P(1)$, entonces~$P(2)$. Como
+(2), tomando ahora $1$ por~$n$, se obtiene: si $P(1)$, entonces~$P(2)$. Como
 acaba de establecerse~$P(1)$, por modus ponens se tiene~$P(2)$. Y así
 sucesivamente. Para todo número~$n$, después de hacer esto $n$~veces se llega
 finalmente a~$P(n)$. Por tanto, (1) y~(2) establecen conjuntamente~$P(n)$ para
@@ -53,8 +53,7 @@ mayor que puede obtenerse (todos $6$).
 
 \begin{proof}
 Sea $P(n)$ la afirmación: ``Es posible obtener cualquier número entre $n$
-y~$6n$ utilizando $n$~dados''. El caso $n=0$ ya se verificó al considerar la suma vacía. Para los
-casos $n\geq1$, utilizamos la inducción y demostramos:
+y~$6n$ utilizando $n$~dados''. Para utilizar la inducción, demostramos:
 \begin{enumerate}
 \item La \emph{base de inducción} $P(1)$, es decir, con un solo dado puede
   obtenerse cualquier número entre $1$ y $6$.

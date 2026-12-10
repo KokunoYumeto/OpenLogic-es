@@ -16,28 +16,30 @@ $\Entails !A$, basta demostrar que $\mSat{M}{!A}$ para todos los modelos
 finitos (es decir, los modelos con un conjunto finito de mundos).
 
 \begin{thm}\ollabel{thm:decidability}
-  Si $\Entails/ !A$, entonces existe un modelo finito $\mModel{M'}$ tal que $\mSat/{M'}{!A}$.
+  Si $\Entails/ !A$, entonces existe un modelo finito $\mSat/{M'}{!A}$.
 \end{thm}
 
 \begin{proof}
   Supongamos que $\mModel{M}=\tuple{W, R, V}$ es tal que
-  $\mSat/{M}{!A}$ y que $\Sigma$ es el conjunto de !!{subformula}s
-  de~$!A$. Definamos $\mModel{M'}=\tuple{W', R', V'}$ tomando
+  $\mSat/{M}{!A}$ y que $P$ es el conjunto de !!{propositional variable}s
+  que aparecen en~$!A$. Definamos $\mModel{M'}=\tuple{W', R', V'}$ tomando
   $W' = \Setabs{[w]}{w \in W}$, donde
-  $[w] = \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}$; sea $R'$ la relación de inclusión,
+  $[w] = \Setabs{p \in P}{w \in V(p)}$; sea $R'$ la relación de inclusión,
   y sea $V'(p)=\Setabs{[w]}{p \in [w]}$. Debe quedar claro que $W'$ es un
   conjunto finito y que $\mModel{M'}$ es !!a{relational model}.
 
-  Se puede demostrar, por inducción sobre~$!B$, que 
+  Se puede demostrar, por inducción sobre~$!A$, que 
   \[
-    \mSat{M}{!B}[w] \text{ si y solo si } \mSat{M'}{!B}[{[w]}]
+    \mSat{M}{!A}[w] \text{ si y solo si } \mSat{M'}{!A}[{[w]}]
   \]
-  para toda $!B \in \Sigma$. Esto se deja como ejercicio para el lector.
+  para todas las !!{formula}s $!A$ que contienen únicamente !!{propositional variable}s
+  de~$P$. Esto se deja como ejercicio para el lector.
 \end{proof}
 
 \begin{prob}
 Complete la demostración de \olref[int][sc][dec]{thm:decidability} mostrando
-que $\mSat{M}{!B}[w]$ si y solo si $\mSat{M'}{!B}[{[w]}]$ para toda $!B \in \Sigma$. 
+que $\mSat{M,w}{!A}$ si y solo si $\mSat{M',[w]}{!A}$ para todas las !!{formula}s~$!A$
+que contienen únicamente variables proposicionales de~$P$. 
 \end{prob}
 
 De \olref{thm:decidability} se sigue que existe un algoritmo para decidir

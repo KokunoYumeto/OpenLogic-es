@@ -84,18 +84,10 @@
 
 \begin{thm}[Corrección]
   \ollabel{thm:tableau-soundness}
-  Si $\Gamma$ es un conjunto de supuestos con el prefijo $1$ y tiene un
-  !!{tableau} cerrado, $\Gamma$ es insatisfacible.
+  Si $\Gamma$ tiene un !!{tableau} cerrado, $\Gamma$ es insatisfacible.
 \end{thm}
 
 \begin{proof}
-En los tableaux aquí definidos, todos los supuestos llevan el prefijo $1$.
-Además, si aparece un prefijo, también aparecen todos sus segmentos iniciales
-no vacíos: las reglas conservan esta propiedad. Por tanto, al introducir un
-prefijo nuevo, ninguno de los prefijos ya presentes lo extiende. Esto
-garantiza que extender la interpretación al nuevo prefijo solo añade la
-condición de accesibilidad desde su prefijo predecesor.
-
 Se denomina satisfacible a una rama de !!a{tableau} si y solo si el conjunto
 de !!{signed formula}s que contiene es satisfacible, y se denomina
 satisfacible a !!a{tableau} si contiene al menos una rama satisfacible.
@@ -124,7 +116,8 @@ la regla. Si la regla no produce una rama dividida, debe mostrarse que la rama
 extendida, es decir, $\Gamma$ junto con las conclusiones de la regla, sigue
 siendo satisfacible. Si la regla produce una rama dividida, debe mostrarse que
 al menos una de las dos ramas resultantes es satisfacible.
-Primero se consideran las inferencias posibles sin ramificación.
+\tagfalse{prvDiamond}
+Primero se consideran las inferencias posibles con una sola premisa.
 \begin{enumerate}
 \item La rama se expande aplicando $\TRule{\True}{\lnot}$ a
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Entonces la rama extendida
@@ -145,7 +138,7 @@ Primero se consideran las inferencias posibles sin ramificación.
   $\sFmla{\True}{!B}[\sigma]$ como $\sFmla{\True}{!C}[\sigma]$ con respecto
   a~$f$.
 \item La rama se expande aplicando $\TRule{\False}{\lor}$ a
-  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: Ejercicio.
+  $\sFmla{\False}{!B \lor !C} \in \Gamma$: Ejercicio.
 \item La rama se expande aplicando $\TRule{\False}{\lif}$ a
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: esto produce dos nuevas
   !!{signed formula}s en la rama: $\sFmla{\True}{!B}[\sigma]$ y
@@ -172,7 +165,7 @@ Primero se consideran las inferencias posibles sin ramificación.
 \item La rama se expande aplicando $\TRule{\False}{\Box}$ a
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$:
   \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
-      formula}~$\sFmla{\False}{!B}[\sigma.n]$, donde $\sigma.n$ es un
+      formula}~$\sFmla{\False}{!A}[\sigma.n]$, donde $\sigma.n$ es un
     prefijo nuevo en la rama, es decir, $\sigma.n \notin P(\Gamma)$.
     Puesto que $\Gamma$ es satisfacible, hay un modelo $\mModel{M}$ y una
     interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$,
@@ -196,7 +189,7 @@ Primero se consideran las inferencias posibles sin ramificación.
 \item La rama se expande aplicando $\TRule{\True}{\Diamond}$ a
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$:
   \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
-      formula}~$\sFmla{\True}{!B}[\sigma.n]$, donde $\sigma.n$ es un
+      formula}~$\sFmla{\True}{!A}[\sigma.n]$, donde $\sigma.n$ es un
     prefijo nuevo en la rama, es decir, $\sigma.n \notin P(\Gamma)$.
     Puesto que $\Gamma$ es satisfacible, hay un modelo $\mModel{M}$ y una
     interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$,
@@ -227,7 +220,7 @@ Primero se consideran las inferencias posibles sin ramificación.
     $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-Ahora se consideran las inferencias posibles con ramificación.
+Ahora se consideran las inferencias posibles con dos premisas.
 \begin{enumerate}
 \item La rama se expande aplicando $\TRule{\False}{\land}$ a
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, lo que produce dos
@@ -245,17 +238,6 @@ Ahora se consideran las inferencias posibles con ramificación.
 \item La rama se expande aplicando $\TRule{\True}{\lif}$ a
     $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$: Ejercicio.
 \end{enumerate}
-
-\iftag{prvIff}{Las reglas del bicondicional también preservan alguna rama
-satisfacible: si es verdadero, sus dos miembros tienen el mismo valor de
-verdad, y se satisface la rama en que ambos son verdaderos o aquella en que
-ambos son falsos. Si es falso, tienen valores distintos y se satisface una
-de las dos ramas con signos opuestos. En todos los casos se conserva el
-prefijo y su interpretación.}{}
-\iftag{prvFalse}{Una rama que contiene una falsedad con signo verdadero es
-insatisfacible; una falsedad con signo falso ya está satisfecha.}{}
-\iftag{prvTrue}{Una rama que contiene una verdad con signo falso es
-insatisfacible; una verdad con signo verdadero ya está satisfecha.}{}
 \end{proof}
 
 \begin{prob}
@@ -277,7 +259,7 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
   de~$P(\Delta)$ en~$\mModel{M}$, y $\mModel{M}$ satisface~$\Delta$ con
   respecto a~$f$. Pero, por \olref{thm:tableau-soundness}, $\Delta$ es
   insatisfacible porque tiene un !!{tableau} cerrado, lo cual es una
-  contradicción. Por tanto, debe tenerse finalmente $\Gamma \Entails !A$.
+  contradicción. Por tanto, debe tenerse finalmente $\Gamma \Proves !A$.
 \end{proof}
 
 \begin{cor}

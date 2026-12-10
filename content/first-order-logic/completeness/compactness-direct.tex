@@ -18,7 +18,7 @@ de este último. En la demostración del teorema de completitud partimos de un
 conjunto consistente~$\Gamma$ de !!{sentence}s, lo ampliamos a un conjunto
 consistente\iftag{FOL}{, saturado,}{} y !!{complete}~$\Gamma^*$ de
 !!{sentence}s, y después mostramos que en
-\iftag{FOL}{el modelo de términos~$\Struct{M(\Gamma^*)}$ construido a partir de $\Gamma^*$ (o en su cociente, en el caso con identidad)}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$ construida a partir de $\Gamma^*$} son verdaderas
+\iftag{FOL}{el modelo de términos~$\Struct{M(\Gamma^*)}$ construido}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$ construida} a partir de $\Gamma^*$, son verdaderas
 todas las !!{sentence}s de~$\Gamma$, por lo que $\Gamma$ es satisfacible.
 
 Podemos usar el mismo método para mostrar que un conjunto finitamente
@@ -71,7 +71,7 @@ también lo es $\Gamma_n \cup \{!D_n\}$, sin recurrir en absoluto a
 
 \iftag{FOL}{
 \begin{prop}\ollabel{prop:fsat-instances}
-Supongamos que $\Gamma$ es completo, finitamente satisfacible y saturado, y que $!A(x)$ es una fórmula cuya única variable que puede aparecer libre es $x$.
+Supongamos que $\Gamma$ es completo, finitamente satisfacible y saturado.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ si y solo si
 $!A(t) \in \Gamma$ para al menos un término cerrado~$t$.}{}
@@ -134,9 +134,8 @@ fuera consistente (ni !!{complete} ni saturado, a este respecto), sino solo
 que $\Struct{M(\Gamma^*)}$ estaba cubierto.}{} La demostración del lema de
 verdad (\olref[mod]{lem:truth}) sigue siendo válida si sustituimos las
 referencias a \olref[ccs]{prop:ccs}\iftag{FOL}{ y
-\olref[hen]{prop:saturated-instances} por referencias a
-\olref{prop:fsat-ccs} y \olref{prop:fsat-instances}}{ por referencias a \olref{prop:fsat-ccs}}.
-\iftag{FOL}{Esto da el resultado para las oraciones sin identidad. Si hay identidad, se toma el cociente de \olref[ide]{defn:term-model-factor}, con la relación entre términos cerrados definida por $t \approx t'$ si y solo si $\eq[t][t'] \in \Gamma^*$. La reflexividad, la simetría, la transitividad y la compatibilidad con los símbolos de función y de predicado se obtienen directamente de la satisfacibilidad finita y la completitud de $\Gamma^*$: el fallo de cualquiera de ellas proporcionaría un subconjunto finito insatisfacible, incluyendo, cuando sea necesario, la negación de la oración que no pertenece a $\Gamma^*$. Por tanto, el cociente está bien definido. El caso atómico de identidad del lema de verdad se cumple por la definición de la relación y de las clases de equivalencia; los demás casos se demuestran como antes. Así se obtiene un modelo de $\Gamma^*$ y, por tanto, de $\Gamma$.}{Así se obtiene una valuación que satisface $\Gamma^*$ y, por tanto, $\Gamma$.}
+\olref[hen]{prop:saturated-instances}}{} por referencias a
+\olref{prop:fsat-ccs}\iftag{FOL}{ y \olref{prop:fsat-instances}, respectivamente}{}.
 \end{proof}
 
 \tagprob{FOL}

@@ -12,7 +12,7 @@
 
 \begin{thm}[Teorema de interpolación de Craig]
 \ollabel{thm:interpol} 
-Si $!A$ y $!B$ son oraciones y $\Entails !A \lif !B$, entonces existe !!a{sentence} $!C$ tal que
+Si $\Entails !A \lif !B$, entonces existe !!a{sentence} $!C$ tal que
 $\Entails !A \lif !C$ y $\Entails !C \lif !B$, y todo !!{constant},
 !!{function} y !!{predicate} (distinto de $\eq$) de $!C$ aparece tanto en
 $!A$ como en~$!B$. La !!{sentence} $!C$ se denomina \emph{interpolante} de
@@ -37,13 +37,12 @@ supongamos que $\{!A\}$ y $\{\lnot !B\}$ son inseparables en $\Lang{L}_0$.
 
 Nuestro objetivo es extender el par $(\{ !A \}, \{\lnot!B\})$ a un par
 maximalmente inseparable $(\Gamma^*, \Delta^*)$. Sean $!A_0$, $!A_1$,
-$!A_2$, \dots una enumeración de las !!{sentence}s de $\Lang{L}'_1$, y
-$!B_0$, $!B_1$, $!B_2$, \dots una enumeración de las !!{sentence}s
-de~$\Lang{L}'_2$. Definimos como sigue dos secuencias crecientes de conjuntos
+$!A_2$, \dots{} una enumeración de las !!{sentence}s de $\Lang{L}_1$, y
+$!B_0$, $!B_1$, $!B_2$, \dots{} una enumeración de las !!{sentence}s
+de~$\Lang{L}_2$. Definimos como sigue dos secuencias crecientes de conjuntos
 de !!{sentence}s $(\Gamma_n, \Delta_n)$ para $n \ge 0$. Establecemos
 $\Gamma_0 = \{ !A\}$ y $\Delta_0 = \{\lnot !B \}$. Suponiendo ya definidos
-$(\Gamma_n, \Delta_n)$, partimos de $\Gamma_{n+1}=\Gamma_n$ y
-$\Delta_{n+1}=\Delta_n$, y ampliamos estos conjuntos como sigue:
+$(\Gamma_n, \Delta_n)$, definimos $\Gamma_{n+1}$ y $\Delta_{n+1}$ como sigue:
 \begin{enumerate}
 \item Si $\Gamma_n \cup \{!A_n \}$ y $\Delta_n$ son inseparables en
   $\Lang{L}'_0$, incluimos $!A_n$ en $\Gamma_{n+1}$. Además, si $!A_n$ es
@@ -84,13 +83,13 @@ La base de \olref{part-a} viene dada por \olref[sep]{lem:sep1}. Para la parte
 \end{enumerate}
 Esto completa la base de la inducción para \olref{part-a} y
 \olref{part-b}. Pasemos al paso inductivo. Para \olref{part-a}, si
-se ha añadido $!B_n$ a $\Delta_n$, entonces $\Gamma_{n+1}$ y
+$\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$, entonces $\Gamma_{n+1}$ y
 $\Delta_{n+1}$ son inseparables por construcción (incluso cuando $!B_n$ es
 existencial, por \olref[sep]{lem:sep2}); si
 $\Delta_{n+1} = \Delta_n$ (porque $\Gamma_{n+1}$ y
 $\Delta_n \cup \{!B_n\}$ son separables), utilizamos la hipótesis de
 inducción sobre \olref{part-b}. Para el paso inductivo de \olref{part-b}, si
-se ha añadido $!A_{n+1}$ a $\Gamma_{n+1}$, entonces
+$\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1} \}$, entonces
 $\Gamma_{n+2}$ y $\Delta_{n+1}$ son inseparables por construcción (incluso
 cuando $!A_{n+1}$ es existencial, por \olref[sep]{lem:sep2}); y si
 $\Gamma_{n+2} = \Gamma_{n+1}$, utilizamos el caso inductivo de
@@ -142,39 +141,30 @@ $!S \in \Gamma^* \cap \Delta^*$, o bien
 $\lnot !S \in \Gamma^* \cap \Delta^*$, y
 $\Gamma^* \cap \Delta^*$ es maximal.
 
-Como $\Gamma^*$ es maximalmente consistente y tiene testigos para todas
-sus oraciones existenciales, podemos construir su modelo de términos,
-tal como en la demostración del teorema de completitud
-(\olref[fol][com][cth]{thm:completeness}). Además, para cada término
-cerrado $t$ de $\Lang{L}'_1$, la oración $\lexists[x][\eq[x][t]]$
-pertenece a $\Gamma^*$ y la construcción le proporciona un testigo entre
-los nuevos símbolos comunes $c_n$. Por ello, cada elemento del modelo
-de términos está nombrado por uno de esos $c_n$. Así obtenemos un modelo
-$\Struct{M}'_1$ cuyo !!{domain} $\Domain{M'_1}$ consta exactamente de los
-valores $\Assign{c_n}{M'_1}$. De modo análogo, $\Delta^*$ tiene un modelo
-$\Struct{M}'_2$ cuyo !!{domain} $\Domain{M'_2}$ consta de los valores
-$\Assign{c_n}{M'_2}$ de los mismos símbolos comunes.
+Como $\Gamma^*$ es maximalmente consistente, tiene un modelo
+$\Struct{M}'_1$ cuyo !!{domain} $\Domain{M'_1}$ comprende todos y solo
+los elementos $\Assign{c}{M'_1}$ que interpretan los !!{constant}s, tal
+como en la demostración del teorema de completitud
+(\olref[fol][com][cth]{thm:completeness}). De modo análogo, $\Delta^*$
+tiene un modelo $\Struct{M}'_2$ cuyo !!{domain} $\Domain{M'_2}$ viene
+dado por las interpretaciones $\Assign{c}{M'_2}$ de los !!{constant}s.
 
 Sea $\Struct{M_1}$ la estructura obtenida de $\Struct{M'_1}$ eliminando las
 interpretaciones de los !!{constant}s, !!{function}s y !!{predicate}s de
 $\Lang{L'_1} \setminus \Lang{L'_0}$, y análogamente para $\Struct{M_2}$.
-Entonces la aplicación $h \colon \Domain{M_1} \to \Domain{M_2}$ definida, para los
-símbolos comunes $c_n$, por $h(\Assign{c_n}{M'_1}) = \Assign{c_n}{M'_2}$ es un isomorfismo en
+Entonces la aplicación $h \colon M_1 \to M_2$ definida por
+$h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$ es un isomorfismo en
 $\Lang{L}'_0$, porque $\Gamma^* \cap \Delta^*$ es maximalmente consistente
 en $\Lang{L}'_0$, como se ha mostrado. Esto se sigue porque toda
 !!{sentence} de $\Lang{L}'_0$ pertenece a ambos, $\Gamma^*$ y $\Delta^*$, o
-no pertenece a ninguno. En particular, las igualdades entre símbolos
-comunes garantizan que $h$ está bien definida y es inyectiva; como esos
-símbolos nombran todos los elementos de ambos dominios, también es
-sobreyectiva. Por ejemplo, para un símbolo de predicado unario $P$ y un
-símbolo común $c$, $\Assign{c}{M'_1} \in \Assign{P}{M'_1}$ si y
+no pertenece a ninguno: así, $\Assign{c}{M'_1} \in \Assign{P}{M'_1}$ si y
 solo si $\Atom{P}{c} \in \Gamma^*$, si y solo si
 $\Atom{P}{c} \in \Delta^*$, si y solo si
 $\Assign{c}{M'_2} \in \Assign{P}{M'_2}$. Las demás condiciones que
 satisfacen los isomorfismos pueden establecerse de forma análoga.
 
 Definamos ahora un modelo $\Struct{M}$ para el !!{language}
-$\Lang{L'_1} \cup \Lang{L'_2}$ del modo siguiente:
+$\Lang{L_1} \cup \Lang{L_2}$ del modo siguiente:
 \begin{enumerate}
 \item El !!{domain} $\Domain{M}$ es simplemente $\Domain{M_2}$; es decir, el
   conjunto de todos los elementos $\Assign{c}{M'_2}$; 
@@ -182,19 +172,18 @@ $\Lang{L'_1} \cup \Lang{L'_2}$ del modo siguiente:
   $\Lang{L_2} \setminus \Lang{L_1}$, entonces
   $\Assign{P}{M} = \Assign{P}{M'_2}$;
 \item Si un símbolo de predicado $P$ está en $\Lang{L}_1\setminus \Lang{L}_2$, entonces
-  $\Assign{P}{M} = h(\Assign{P}{M'_1})$; es decir,
+  $\Assign{P}{M} = h(\Assign{P}{M'_2})$; es decir,
   $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
   \Assign{P}{M}$ si y solo si
   $\tuple{\Assign{c_1}{M'_1}, \dots, \Assign{c_n}{M'_1}} \in
   \Assign{P}{M'_1}$.
 \item Si !!a{predicate} $P$ está en $\Lang{L}_0$, entonces
   $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$. 
-\item Los !!{function}s de $\Lang{L}'_1 \cup \Lang{L}'_2$, incluidos los
+\item Los !!{function}s de $\Lang{L}_1 \cup \Lang{L}_2$, incluidos los
   !!{constant}s, se tratan de manera análoga.
 \end{enumerate}
 
-Finalmente, se muestra por inducción sobre !!{formula}s, transportando
-las asignaciones mediante $h$ al comparar con $\Struct{M'_1}$, que $\Struct{M}$
+Finalmente, se muestra por inducción sobre !!{formula}s que $\Struct{M}$
 coincide con $\Struct{M'_1}$ en todas las !!{formula}s de $\Lang{L'_1}$ y
 con $\Struct{M'_2}$ en todas las !!{formula}s de $\Lang{L'_2}$. En
 particular, $\Struct{M} \Entails \Gamma^* \cup \Delta^*$, de donde

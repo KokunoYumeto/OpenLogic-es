@@ -43,7 +43,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
 
 \begin{proof} Si $\Gamma \Proves[\Sigma] !A$ entonces hay $!B_1$, \dots, $!B_k
   \in \Gamma$ tales que $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
-  (!B_k \lif !A)\cdots)$. Dado que $\Sigma$ es normal, por regla \RK{}, $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_k \lif
+  (!B_n \lif !A)\cdots)$. Dado que $\Sigma$ es normal, por regla \RK{}, $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
   \Box!A)\cdots)$, donde obviamente $\Box!B_1$, \dots, $\Box!B_k \in
   \Box\Gamma$. Por tanto, por definición, $\Box\Gamma \Proves[\Sigma] \Box
   !A$. \end{proof}
@@ -51,7 +51,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
 \begin{lem}\ollabel{lem:box2} Si $\Box^{-1} \Gamma \Proves[\Sigma] !A$ entonces $\Gamma
   \Proves[\Sigma] \Box!A$. \end{lem}
 
-\begin{proof} Supongamos $\Box^{-1}\Gamma \Proves[\Sigma] !A$; luego por \olref{lem:box1}, $\Box\Box^{-1}\Gamma \Proves[\Sigma] \Box!A$. Pero, como $\Box\Box^{-1}\Gamma \subseteq \Gamma$, también $\Gamma \Proves[\Sigma]
+\begin{proof} Supongamos $\Box^{-1}\Gamma \Proves[\Sigma] !A$; luego por \olref{lem:box1}, $\Box\Box^{-1}\Gamma \Proves \Box!A$. Pero, como $\Box\Box^{-1}\Gamma \subseteq \Gamma$, también $\Gamma \Proves[\Sigma]
   \Box!A$ por monotonía. \end{proof}
 
 \iftag{prvBox}{%

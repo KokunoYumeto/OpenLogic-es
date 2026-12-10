@@ -84,11 +84,9 @@ conjunto de !!{sentence}s implicadas por algún conjunto de oraciones~$\Gamma_0$
 En ese caso, $\Gamma$ es la ``clausura'' de $\Gamma_0$ bajo consecuencia
 lógica. Especificar una teoría de este modo solo es interesante si $\Gamma_0$
 se especifica explícitamente, por ejemplo, si se enumeran los !!{element}s
-de~$\Gamma_0$. Para una axiomatización efectiva en el sentido que usaremos,
-exigiremos además que $\Gamma_0$ sea decidible, es decir, que haya un
-procedimiento computable que determine cuándo !!a{sentence} pertenece
-a~$\Gamma_0$ y cuándo no. Esta condición adicional se distinguirá de la
-noción general de axiomatización de la definición siguiente. Llamamos a las !!{sentence}s de~$\Gamma_0$
+de~$\Gamma_0$. Como mínimo, $\Gamma_0$ tiene que ser decidible, es decir, tiene
+que haber una prueba computable para determinar cuándo !!a{sentence} cuenta como
+elemento de~$\Gamma_0$ y cuándo no. Llamamos a las !!{sentence}s de~$\Gamma_0$
 \emph{axiomas} de~$\Gamma$, y decimos que $\Gamma$ está \emph{axiomatizada}
 por~$\Gamma_0$.
 
@@ -112,7 +110,7 @@ La teoría $\Th{Q}$ axiomatizada por las oraciones siguientes se conoce como
 & \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
 & \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
 \end{align*}
-El conjunto de !!{sentence}s $\{!Q_1, \dots, !Q_8\}$ constituye los axiomas
+Las !!{sentence}s $!Q_1, \dots, !Q_8$ son los axiomas
 de $\Th{Q}$, de modo que $\Th{Q}$ consta de todas las !!{sentence}s implicadas
 por ellos:
 \[
@@ -280,7 +278,7 @@ y) \lif y = \num{m})$.
 
 \begin{defn}
 Una !!{formula}~$!A(x_1, \dots, x_k)$ \emph{!!{represents}} la relación
-$R \subseteq \Nat^k$ en~$\Gamma$ si y solo si,
+$R \subseteq \Nat^k$ si y solo si,
 \begin{enumerate}
 \item siempre que $R(n_1, \dots, n_k)$, $\Gamma \Proves !A(\num{n_1},
 \dots, \num{n_k})$, y
@@ -305,11 +303,11 @@ también las representa. Esto significa que muchas teorías interesantes
 satisfacen esta condición de los teoremas de incompletitud. Por tanto, nuestro
 arduo trabajo dará frutos, pues muestra que los teoremas de incompletitud se
 aplican a una amplia gama de teorías. Sin duda, toda teoría que aspire a
-formalizar ``todas las matemáticas'' debe permitir una interpretación de la
-aritmética bajo la cual pueda demostrar todo lo que demuestra $\Th{Q}$,
-pues, como mínimo, debería dar cuenta de los resultados de computaciones
-elementales. Si, además, es consistente y axiomatizable, esa capacidad
-aritmética permite aplicar los teoremas de incompletitud pertinentes.
+formalizar ``todas las matemáticas'' debe demostrar todo lo que demuestra
+$\Th{Q}$, pues, como mínimo, debería ser capaz de dar cuenta de los resultados
+de computaciones elementales. Por tanto, toda teoría candidata a teoría de
+``todas las matemáticas'' será una a la que se aplican los teoremas de
+incompletitud.
 
 
 \end{document}

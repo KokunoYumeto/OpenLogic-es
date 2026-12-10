@@ -27,8 +27,8 @@ mediante !!{proof}~$\pi'$ (o !!{proof}s~$\pi'$, $\pi''$, según
 la regla tenga una o dos premisas). Además,
 (a)~$\pheight{\pi'}\le\pheight{\pi}$ (y
 $\pheight{\pi''}\le\pheight{\pi}$) y (b)~el número de inferencias
-\CutCS{} no aumenta en~$\pi'$ (ni en $\pi''$), y cada corte
-conservado mantiene el rango que tenía en~$\pi$.
+\CutCS{} así como sus rangos son los mismos en~$\pi'$ (y en $\pi''$)
+que en~$\pi$.
 \end{lem}
 
 \begin{proof}
@@ -38,8 +38,7 @@ demostración se hizo por inducción sobre~$\pheight{\pi}$. En el caso base,
 reemplazamos un axioma por otro axioma. Por tanto, las condiciones (a) y~(b) se
 satisfacen trivialmente. Si la última regla de~$\pi$ era~$R$, sus
 subdemostraciones inmediatas son las !!{proof}s~$\pi_i$ que buscamos, y (a) y~(b) se
-satisfacen ambas: al tomar una subdemostración pueden descartarse cortes,
-pero no se añaden cortes ni se aumenta su rango. En todos los demás casos, aplicamos la hipótesis
+satisfacen ambas. En todos los demás casos, aplicamos la hipótesis
 inductiva a las subdemostraciones inmediatas de~$\pi$, es decir, las que
 conducen a la premisa o las premisas de la última inferencia~$R$, y después aplicamos
 esa misma regla $R$ a los resultados. Las condiciones (a) y~(b) valen para
@@ -122,22 +121,16 @@ inferencias \CutCS{} de~$\pi_1$ y $\pi_2$ deben tener rango $<
 ni en~$\pi_2$. Mostramos que $\Gamma \Sequent \Delta$ tiene una demostración sin cortes
 por inducción sobre $\pheight{\pi_2}$. Si $\pheight{\pi_2} = 0$, entonces $!A,
 \Gamma \Sequent \Delta$ es un axioma. Si $!A$ no es principal, alguna
-fórmula atómica $!C$ es !!a{element} tanto de~$\Gamma$ como de $\Delta$,
-o bien $\lfalse$ pertenece a~$\Gamma$; en ambos casos, $\Gamma
-\Sequent \Delta$ es a su vez un axioma. Si $!A \ident \lfalse$ es principal, el axioma es una instancia de
-\LeftR{\lfalse}; al eliminar de los sucedentes de~$\pi_1$ las ocurrencias
-de~$\lfalse$ de las que desciende la del secuente final, obtenemos una
-demostración sin cortes de $\Gamma \Sequent \Delta$, pues $\lfalse$ nunca
-es principal a la derecha. Si $!A$ es principal en cualquier otro caso, entonces
-$\Delta = \Delta', !A$. En este caso, $\pi_1$ termina en $\Gamma \Sequent
+fórmula atómica $!C$ es !!a{element} tanto de~$\Gamma$ como de $\Delta$, y $\Gamma
+\Sequent \Delta$ es a su vez un axioma. Si $!A$ es principal, entonces
+$\Delta = \Delta, !A$. En este caso, $\pi_1$ termina en $\Gamma \Sequent
 \Delta', !A, !A$. Obtenemos una demostración sin cortes de $\Gamma \Sequent
 \Delta', !A$ aplicando \olref[seq][inv]{prop:G3c-cont-adm}
 (admisibilidad de la contracción). Si $\pheight{\pi_2} > 0$, termina en una
 regla~$R$. Tomemos una premisa de esa regla: tiene la forma $!A, \Gamma',
 \Pi \Sequent \Delta', \Lambda$, donde $\Pi$ y $\Lambda$ son las
 !!{formula}s activas de~$R$. \olref[seq][adm]{prop:weak-G3c-adm}
-aplicado a~$\pi_1$ y a la subdemostración de $\pi_2$ que termina
-en la premisa considerada produce !!{proof}s de $\Gamma, \Gamma',
+aplicado a~$\pi_1$ y $\pi_2$ produce !!{proof}s de $\Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda, !A$ y $!A, \Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda$, a las que se aplica la hipótesis
 de inducción. Esto nos da !!a{proof} de $\Gamma, \Gamma', \Pi
@@ -227,9 +220,7 @@ de \olref[top]{lem:cut-adm-G3c}.
   $\pi_2$ terminan en $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ y
   $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Por
   \olref{lem:inv-G3c-cut}, existe !!a{proof}~$\pi_1'$ de $\Gamma
-  \Sequent \Delta, !B(c)$, eligiendo $c$ nuevo en~$\pi$ y renombrando
-  las variables propias de~$\pi_1'$ para que no aparezcan en ninguno de
-  los términos de instanciación usados en~$\pi_2$.
+  \Sequent \Delta, !B(c)$.
 
   Consideremos ahora la !!{proof}~$\pi_2$. Termina en $\lforall[x][!B(x)],
   \Gamma \Sequent \Delta$. Al avanzar hacia arriba desde el secuente final
@@ -278,24 +269,17 @@ de \olref[top]{lem:cut-adm-G3c}.
   \DisplayProof
   \]
   y añadamos $\Gamma$ a la izquierda y $\Delta$ a la derecha de cada
-  secuente situado debajo. En cada regla con dos premisas, debilitemos
-  también la otra premisa para que coincidan los contextos compartidos. Repitamos hasta que todas las «inferencias» \LeftR{\lforall}
+  secuente situado debajo. Repitamos hasta que todas las «inferencias» \LeftR{\lforall}
   con un $!B(t)$ marcado en la premisa hayan sido reemplazadas por una
   inferencia \CutCS{} sobre algún~$!B(t)$. El secuente final de la
   !!{proof} resultante (que ahora sí es una !!{proof} correcta) tiene la forma
   $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$. Apliquemos la
-  admisibilidad de la contracción (cuya demostración se extiende a
-  $\Log{G3c} + \CutCS$ sin introducir cortes de rango mayor) para
+  admisibilidad de la contracción para
   convertirla en !!a{proof} de~$\Gamma
   \Sequent \Delta$ y reemplacemos $\pi$ por ella. Hemos reemplazado un corte
   sobre $\lforall[x][!B(x)]$ por (posiblemente muchos) cortes sobre $!B(t)$, pero
   todos ellos son de rango menor. Los cortes que ya aparecieran en $\pi_1$ o
   $\pi_2$ siguen presentes, pero también son todos de rango menor.
-  \item $!A \ident \lexists[x][!B(x)]$. Es el caso dual del anterior:
-  apliquemos \olref{lem:inv-G3c-cut} a~$\pi_2$, marquemos las ocurrencias
-  de~$\lexists[x][!B(x)]$ en~$\pi_1$ de las que desciende la fórmula de
-  corte y reemplacemos las inferencias \RightR{\lexists} con un
-  $!B(t)$ marcado en la premisa por cortes sobre~$!B(t)$, de rango menor.
 \end{enumerate}
 \end{proof}
 

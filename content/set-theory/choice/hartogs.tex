@@ -31,7 +31,7 @@ Usando el reemplazo y
 Por \olref[ordinals][basic]{corordtransitiveord}, $\alpha$ es un ordinal, pues
 es un conjunto transitivo de ordinales. En efecto, si
 $\gamma \in \beta \in \alpha$, entonces $\beta = \ordtype{B, R}$ para algún
-$B \subseteq A$, tras lo cual $\gamma = \ordtype{B_b, R_b}$ para algún $b
+$B \subseteq R$, tras lo cual $\gamma = \ordtype{B_b, R_b}$ para algún $b
 \in B$ por \olref[ordinals][iso]{wellordinitialsegment}, de modo que
 $\gamma \in \alpha$.
 
@@ -39,7 +39,7 @@ Por reducción al absurdo, supongamos que existe !!a{injection} $f \colon \alpha
 Definamos entonces:
 \begin{align*}
 	B &= \ran{f}\\
-	R &= \Setabs{\tuple{f(\gamma), f(\delta)} \in A \times A}{\gamma \in \delta}.
+	R &= \Setabs{\tuple{f(\alpha), f(\beta)} \in A \times A}{\alpha \in \beta}.
 \end{align*}
 Claramente, $\alpha = \ordtype{B, R}$ y $\tuple{B, R} \in C$. Por tanto, $\alpha
 \in \alpha$, lo cual es una contradicción.

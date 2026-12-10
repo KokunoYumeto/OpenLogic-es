@@ -36,11 +36,11 @@ se cumple lo siguiente:
 \begin{enumerate}
   \item $w_1 \in V_1(p)$ si y solo si $w_2 \in V_2(p)$ para todas las
   !!{propositional variable}s~$p$.
-  \item Para todos los agentes $a \in G$ y los mundos $v_1 \in W_1$, si
+  \item Para todos los agentes $a \in A$ y los mundos $v_1 \in W_1$, si
   $R_{1_a} w_1 v_1$, entonces existe algún $v_2 \in W_2$ tal que
   $R_{2_a} w_2 v_2$, y $\tuple{v_1, v_2} \in
   \mathcal{R}$.
-  \item Para todos los agentes $a \in G$ y los mundos $v_2 \in W_2$, si
+  \item Para todos los agentes $a \in A$ y los mundos $v_2 \in W_2$, si
    $R_{2_a} w_2 v_2$, entonces existe algún $v_1 \in W_1$ tal que
    $R_{1_a} w_1 v_1$, y $\tuple{v_1, v_2} \in
    \mathcal{R}$.
@@ -92,8 +92,7 @@ $\mSat{M_2}{!A}[w_2]$.
   \ollabel{fig:bisimilar}
 \end{figure}
 
-En la figura consideramos solo el agente $a$ y suponemos que las valuaciones
-coinciden en los mundos enlazados por líneas punteadas. Aunque los dos modelos
+Aunque los dos modelos
 representados en \olref{fig:bisimilar} no son
 exactamente iguales, existe una bisimulación que enlaza los mundos
 $w_1$ y~$v_1$. Esta bisimulación también enlaza tanto $w_2$ como $w_3$

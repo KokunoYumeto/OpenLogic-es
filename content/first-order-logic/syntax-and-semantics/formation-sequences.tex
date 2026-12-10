@@ -43,7 +43,7 @@ Una secuencia finita de cadenas de~$\Lang L$, $\tuple{t_0,\dotsc,t_n}$, es
 una \emph{secuencia de formación} de un término $t$ si $t \ident t_n$ y, para
 todo $i \leq n$, o bien $t_i$ es !!a{variable} o !!a{constant}, o bien
 $\Lang L$ contiene un !!{function} de $k$ lugares~$f$ y existen
-$m_1,\dotsc,m_k < i$ tales que $t_i \ident f(t_{m_1},\dotsc,t_{m_k})$.
+$m_0,\dotsc,m_k < i$ tales que $t_i \ident f(t_{m_0},\dotsc,t_{m_k})$.
 Cuando sea necesario distinguirlas de las secuencias de formación de fórmulas, usaremos la denominación completa \emph{secuencias de formación de términos}.
 \end{defn}
 
@@ -179,7 +179,7 @@ ahora el recíproco.
 Supóngase que $!A$ tiene una secuencia de formación
 $\tuple{!A_0,\dotsc,!A_n}$. Demostramos que $!A \in \Frm[L]$ por inducción
 fuerte sobre~$n$. Nuestra hipótesis de inducción es que toda cadena de
-símbolos que tenga una secuencia de formación $\tuple{!B_0,\dotsc,!B_m}$ con $m < n$ pertenece
+símbolos con una secuencia de formación de longitud $m < n$ pertenece
 a~$\Frm[L]$. Por la definición de secuencia de formación, o bien
 $!A \ident !A_n$ es atómica, o bien deben existir $j,k < n$ tales que se
 cumpla uno de los casos siguientes:
@@ -193,14 +193,14 @@ cumpla uno de los casos siguientes:
     \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
 \end{enumerate}
 Razonamos ahora por casos. Si $!A$ es atómica, entonces
-$!A_n \in \Frm[L]$. Supóngase, en cambio, que
-$!A \ident (!A_j \land !A_k)$. Por
+$!A_n \in \Frm[L_0]$. Supóngase, en cambio, que
+$!A \equiv (!A_j \land !A_k)$. Por
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ y $\tuple{!A_0,\dotsc,!A_k}$ son secuencias de
 formación de $!A_j$ y~$!A_k$, respectivamente. Como son subsecuencias
-iniciales propias de la secuencia de formación de~$!A$, ambas terminan en un índice
+iniciales propias de la secuencia de formación de~$!A$, ambas tienen longitud
 menor que~$n$. Por tanto, según la hipótesis de inducción, $!A_j$ y~$!A_k$
-pertenecen a~$\Frm[L]$ y, por la definición de !!a{formula}, también
+pertenecen a~$\Frm[L_0]$ y, por la definición de !!a{formula}, también
 pertenece $(!A_j \land !A_k)$. Los demás casos se siguen mediante un
 razonamiento paralelo.
 \end{proof}
@@ -226,7 +226,7 @@ Indicación: use una estrategia similar a la empleada en la demostración de
 
 Hay dos tipos de «material sobrante» que pueden aparecer en las secuencias de
 formación: elementos repetidos y elementos irrelevantes para la construcción
-de la fórmula o del término. Podemos eliminar ambos examinando las secuencias
+de la !!{formula} o del término. Podemos eliminar ambos examinando las secuencias
 de formación mínimas.
 
 \begin{defn}[Secuencias de formación mínimas]

@@ -21,10 +21,10 @@ Una regla~$R$,
 \DisplayProof
 \]
 es \emph{invertible} en un sistema si, siempre que $\Proves S$, se tiene
-$\Proves S_i$ para $i = 1$, \dots,~$n$. Es
+$\Proves[h_i] S_i$ para $i = 1$, \dots,~$n$. Es
 \emph{invertible con preservación de la !!{height}} (o
-\emph{!!{hp}-invertible}) en un sistema si, siempre que $\Proves[h] S$, se
-tiene $\Proves[h] S_i$ para $i = 1$, \dots,~$n$.
+\emph{!!{hp}-invertible}) en un sistema si, siempre que $\Proves_n S$, se
+tiene $\Proves[n] S_i$ para $i = 1$, \dots,~$n$.
 \end{defn}
 
 \begin{lem}\ollabel{lem:G3c-invert}
@@ -75,7 +75,7 @@ Si $n = 0$, $\pi$ consta únicamente de un axioma: $!A \land !B, \Gamma
 \Sequent \Delta, !C$, con $!C$ atómica. En otras palabras, $!C$ no puede
 ser $!A \land !B$. Si $!A \land !B, \Gamma \Sequent \Delta$ es un axioma,
 alguna $!C$ atómica debe ser !!a{element} tanto de $\Gamma$ como
-de~$\Delta$, o bien $\lfalse$ debe pertenecer a~$\Gamma$. Pero entonces $!A, !B, \Gamma \Sequent \Delta$ también es un
+de~$\Delta$. Pero entonces $!A, !B, \Gamma \Sequent \Delta$ también es un
 axioma, y hemos encontrado nuestra !!{proof}~$\pi'$ (que también tiene
 !!{height}~$0$).
 
@@ -115,7 +115,7 @@ Por ejemplo, supongamos que $\pi$ termina en~\LeftR{\lif}:
 Aquí $!C \lif !D$ a la izquierda es principal, y el contexto de la izquierda
 es $!A \land !B, \Gamma'$ (es decir, $\Gamma = \Gamma', !C \lif !D$).
 La hipótesis de inducción proporciona !!{proof}s $\pi_1'$ y $\pi_2'$ de 
-$!A, !B, \Gamma' \Sequent \Delta, !C$ y $!A, !B, \Gamma',
+$!A \land !B, \Gamma' \Sequent \Delta, !C$ y $!A \land !B, \Gamma',
 !D \Sequent \Delta$, respectivamente. Estos dos secuentes pueden servir de
 nuevo como premisas de la regla \LeftR{\lif} para obtener~$\pi'$:
 \[
@@ -168,8 +168,7 @@ $\lforall[x][!A(x)]$ o $\lexists[x][!A(x)]$, respectivamente.
   inmediata~$\pi_1$ que termina en ella satisface $\pheight{\pi_1} <
   \pheight{\pi}$. Además, la condición de variable propia garantiza que $a$
   no aparece en $\Gamma$, $\Delta$ ni $\lforall[x][!A(x)]$. Puesto que
-  podemos suponer que $\pi_1$ es regular y que sus variables propias
-  son distintas de~$c$, $\Subst{\pi_1}{c}{a}$ es
+  podemos suponer que $\pi_1$ es regular, $\Subst{\pi_1}{c}{a}$ es
   !!a{proof} de la misma !!{height} de $\Gamma \Sequent \Delta, !A(c)$ por
   \olref[qua]{lem:subst-regular}.
 
@@ -231,15 +230,14 @@ inducción sobre $n = \pheight{\pi}$.
 Si $n=0$, $\pi$ es solo un axioma. Pero si $\Gamma \Sequent \Delta, !A,
 !A$ es un axioma de~\Log{G3c}, también lo es $\Gamma \Sequent \Delta, !A$:
 o alguna~$!C$ atómica es !!a{element} tanto de $\Gamma$ como de~$\Delta$,
-o $!A$ es atómica y !!a{element} de~$\Gamma$, o bien
-$\lfalse$ pertenece al antecedente. El mismo razonamiento se
+o $!A$ es atómica y !!a{element} de~$\Gamma$. El mismo razonamiento se
 aplica si el secuente final es $!A, !A, \Gamma \Sequent \Delta$.
 
 Si $n>0$, $\pi$ termina con alguna regla~$R$. Si $!A$ no es principal en
 esta última inferencia, podemos obtener !!a{proof}~$\pi'$ como en la
 demostración de \olref{lem:G3c-invert}, aplicando la hipótesis de inducción a
 las subdemostraciones inmediatas de~$\pi$ y aplicando la misma regla~$R$ a las
-!!{proof}(s) resultantes. La hipótesis de inducción dice que, si existe
+!!{proof}s resultantes. La hipótesis de inducción dice que, si existe
 !!a{proof} de !!{height}~$k<n$ de $\Pi \Sequent \Lambda, !D, !D$ o de $!D,
 !D, \Pi \Sequent \Lambda$, entonces existe !!a{proof} de
 !!{height}~$\le k$ de $\Pi \Sequent \Lambda, !D$ o de $!D, \Pi \Sequent
@@ -336,8 +334,7 @@ Entonces $\pi$ termina en
 Por \olref{lem:invert-quant}, existe !!a{proof}~$\pi_1'$ con
 !!{height} $\le \pheight{\pi_1}$ de $\Gamma \fCenter \Delta, !B(c),
 !B(a)$ para todo~$c$ que no aparezca en $\Gamma \fCenter \Delta,
-\lforall[x][!B(x)], !B(a)$. Podemos suponer que $\pi_1'$ es regular y que sus variables propias
-son distintas de $a$ y~$c$; por
+\lforall[x][!B(x)], !B(a)$. Podemos suponer que $\pi_1'$ es regular; por
 tanto, por \olref[qua]{lem:subst-regular}, la !!{proof}
 $\Subst{\pi_1'}{a}{c}$ es !!a{proof} de $\Gamma \fCenter \Delta, !B(a),
 !B(a)$ también de !!{height} $\le \pheight{\pi_1}$. Ahora se aplica la

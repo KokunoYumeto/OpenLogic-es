@@ -21,13 +21,12 @@ En ambos esquemas, $t$ es cualquier término cerrado.
 \end{defn}
 
 \begin{defn}[Reglas para los cuantificadores]
-Sea $\Gamma_0$ el conjunto finito de hipótesis que se usan realmente en la derivación, según la convención de soporte finito establecida al definir las derivaciones. En las reglas siguientes, $a$ es un símbolo de constante. Si no hay uno disponible que cumpla las condiciones de frescura, se amplía el lenguaje con una constante auxiliar nueva; las hipótesis y la conclusión final permanecen en el lenguaje original.
 \begin{enumerate}
 \item Si $!B \lif !A(a)$ ya aparece en la !!{derivation} y $a$ no aparece
-  en~$\Gamma_0$, en~$!B$ ni en~$!A(x)$, entonces $!B \lif \lforall[x][!A(x)]$ es un paso
+  en~$\Gamma$ ni en~$!B$, entonces $!B \lif \lforall[x][!A(x)]$ es un paso
   de inferencia correcto.
 \item Si $!A(a) \lif !B$ ya aparece en la !!{derivation} y $a$ no aparece
-  en~$\Gamma_0$, en~$!B$ ni en~$!A(x)$, entonces $\lexists[x][!A(x)] \lif !B$ es un paso
+  en~$\Gamma$ ni en~$!B$, entonces $\lexists[x][!A(x)] \lif !B$ es un paso
   de inferencia correcto.
 \end{enumerate}
 \end{defn}

@@ -41,8 +41,7 @@ en particular, $A \in \Pow{A}$, se tiene $\setrank{\Pow{A}} = \alpha \ordplus  1
 \emph{\olref{exranktuple}.} Por \olref{exrankpair}, dos veces.
 
 \emph{\olref{exranktimes}.} Obsérvese que $A \times B \subseteq
-\Pow{\Pow{A \cup B}}$, e invóquese \olref{exrankpow} dos veces y
-\olref{exrankcup}.
+\Pow{\Pow{A \cup B}}$, e invóquese \olref{exranktuple}.
 
 \emph{\olref{exrankunion}.} Si $\alpha = \gamma\ordplus 1$, existe
 algún $c \in A$ tal que $\setrank{c} = \gamma$, y ningún !!{element} de $A$
@@ -57,15 +56,9 @@ Dejamos como ejercicio mostrar por qué \olref{exranktimes} contiene una
 \emph{des}igualdad.
 
 \begin{prob}
-Construya conjuntos $A$ y $B$ tales que
-\[
-  \setrank{A \times B} = \max(\setrank{A}, \setrank{B}).
-\]
-Construya conjuntos $A$ y $B$ tales que
-\[
-  \setrank{A \times B} =
-  \max(\setrank{A}, \setrank{B}) \ordplus 2.
-\]
+Construya conjuntos $A$ y $B$ tales que $\setrank{A \times B} =
+\max(\setrank{A}, \setrank{B})$. Construya conjuntos $A$ y $B$ tales que
+$\setrank{A \times B} = \max(\setrank{A}, \setrank{B}) \ordplus 2$.
 ¿Es posible algún otro rango?
 \end{prob}
 
@@ -80,7 +73,7 @@ Para cualquier ordinal $\alpha$, las siguientes condiciones son equivalentes:
 	$\alpha$ no es un número natural
 	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$
 	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$
-	%\alpha \approx \alpha \ordplus 1$
+	%$\alpha \approx \alpha \ordplus 1$
 	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$,
 	es decir, $\alpha$ y $\alpha\ordplus 1$ son equinumerosos
 	\item\ollabel{ord:infinite} $\alpha$ es infinito en el sentido de Dedekind

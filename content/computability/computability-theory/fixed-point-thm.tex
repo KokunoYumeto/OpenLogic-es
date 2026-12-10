@@ -79,16 +79,16 @@ $(1) \Rightarrow (2)$: Dada $f$, defínase $g$ mediante $g(x,y) \simeq
 \fn{Un}(f(x),y)$. Úsese (1) para obtener un índice~$e$ tal que, para
 todo~$y$,
 \begin{align*}
-\cfind{e}(y) & \simeq \fn{Un}(f(e),y) \\
-& \simeq \cfind{f(e)}(y).
+\cfind{e}(y) & = \fn{Un}(f(e),y) \\
+& = \cfind{f(e)}(y).
 \end{align*}
 
 $(2) \Rightarrow (1)$: Dada $g$, úsese el teorema $s$-$m$-$n$ para obtener
 $f$ tal que, para todos $x$ e~$y$, $\cfind{f(x)}(y) \simeq g(x,y)$.
 Úsese (2) para obtener un índice~$e$ tal que
 \begin{align*}
-\cfind{e}(y) & \simeq \cfind{f(e)}(y) \\
-& \simeq g(e,y).
+\cfind{e}(y) & = \cfind{f(e)}(y) \\
+& = g(e,y).
 \end{align*}
 Esto concluye la demostración.
 \end{proof}
@@ -116,9 +116,9 @@ que, para todo~$y$,
 Los ingredientes ya están implícitos en la discusión anterior del
 problema de la parada. Sea $\fn{diag}(x)$ una función computable que, para
 cada $x$, devuelve un índice de la función $f_x(y) \simeq
-\cfind{x}[2](x,y)$, es decir,
+\cfind{x}(x,y)$, es decir,
 \[
-\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}[2](x,y).
+\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}(x,y).
 \]
 Piénsese en $\fn{diag}$ como una función que transforma un programa para
 una función binaria en un programa para una función unaria, obtenido
@@ -144,7 +144,7 @@ y sea $\gn{l}$ un índice de $l$. Por último, sea $e =
 \fn{diag}(\gn{l})$. Entonces, para todo $y$, tenemos
 \begin{align*}
 \cfind{e}(y) & \simeq \cfind{\fn{diag}(\gn{l})}(y) \\
-& \simeq \cfind{\gn{l}}[2](\gn{l}, y) \\
+& \simeq \cfind{\gn{l}}(\gn{l}, y) \\
 & \simeq l(\gn{l}, y) \\
 & \simeq g(\fn{diag}(\gn{l}),y) \\
 & \simeq g(e, y),
@@ -223,8 +223,7 @@ y
 \[
 l(x) = g(\fn{diag}(x))
 \]
-usando nuestras convenciones notacionales y eligiendo $x$ de modo que
-no aparezca libre en $g$; en otras palabras, $l$ es el término
+usando nuestras convenciones notacionales; en otras palabras, $l$ es el término
 $\lambd[x][g(xx)]$. Sea $k$ el término $ll$. Entonces tenemos
 \begin{align*}
 k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\

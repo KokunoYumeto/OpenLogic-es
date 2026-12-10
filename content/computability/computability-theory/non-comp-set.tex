@@ -23,7 +23,7 @@ Entonces $K_0$ es computablemente enumerable, pero no computable.
 Para ver que $K_0$ es computablemente enumerable, obsérvese que es el
 dominio de la función~$f$ definida mediante
 \[
-f(z) = \umin{y}{(z = \tuple{(z)_0, (z)_1} \land T((z)_0, (z)_1, y))}.
+f(z) = \umin{y}{(\len{z} = 2 \land T((z)_0, (z)_1, y))}.
 \]
 En efecto, si $\cfind{e}(x)$ está definida, $f(\tuple{e, x})$ encuentra una
 secuencia de computación que se detiene; si $\cfind{e}(x)$ no está definida,

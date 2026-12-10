@@ -23,11 +23,11 @@ $\Sigma_1$ verdadera en $\Struct{N}$, entonces $\Th{Q} \Proves !A$
 \begin{defn}
 \ollabel{defn:bd-quant}
 Una \emph{!!{formula} existencial acotada} es de la forma
-$\lexists[x][(x < t \land !A(x))]$, donde $t$ es un término en el que no aparece $x$; por
+$\lexists[x][(x < t \land !A(x))]$, donde $t$ es cualquier término; por
 convención la escribimos $\bexists{x < t}{!A(x)}$.
 %
 Una \emph{!!{formula} universal acotada} es de la forma
-$\lforall[x][(x < t \lif !A(x))]$, donde $t$ es un término en el que no aparece $x$; por
+$\lforall[x][(x < t \lif !A(x))]$, donde $t$ es cualquier término; por
 convención la escribimos $\bforall{x < t}{!A(x)}$.
 \end{defn}
 
@@ -112,7 +112,7 @@ Dados los términos $t_1$ y $t_2$, fijamos $n = \Value{t_1}{N}$ y
 $m = \Value{t_2}{N}$.
 
 Supongamos $!A \ident t_1 = t_2$. Por \olref{lem:q-proves-clterm-id},
-$\Th{Q} \Proves \eq[t_1][\num n]$ y $\Th{Q} \Proves \eq[t_2][\num m]$.
+$\Th{Q} \Proves \eq[t_1][\num n]$ y $\Th{Q} \Proves \eq[t_2][\num n]$.
 Si $n = m$, entonces $\Th{Q} \Proves \eq[\num n][\num m]$ y, por tanto,
 $\Th{Q} \Proves \eq[t_1][t_2]$ por la transitividad de la identidad.
 Si $n \neq m$, entonces $\Th{Q} \Proves \eq/[\num n][\num m]$ y, de nuevo
@@ -125,7 +125,7 @@ todos los $x,y$.
 Supongamos $\Sat{N}{t_1 < t_2}$. Entonces existe algún $k \in \Nat$ tal que
 $n + k + 1 = m$. Por \olref{lem:q-proves-clterm-id},
 $\Th{Q} \Proves \eq[t_1][\num n]$ y $\Th{Q} \Proves \eq[t_2][\num m]$, y por
-la primera parte de este lema, $\Th{Q} \Proves \eq[{\num k}' + \num n][\num m]$.
+la primera parte de este lema, $\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$.
 Por la transitividad de la identidad se sigue que
 $\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$, de modo que
 $\Th{Q} \Proves \lexists[z][\eq[z' + t_1][t_2]]$. Por la dirección de derecha
@@ -138,13 +138,12 @@ izquierda a derecha de~$!Q_8$, existe algún~$z$ tal que
 $\eq[z' + t_1][t_2]$. Puesto que $\Th{Q} \Proves \eq[t_1][\num n]$ y
 $\Th{Q} \Proves \eq[t_2][\num m]$, $\eq[z' + \num n][\num m]$.
 %
-Mediante una inducción externa sobre~$m$, usando~$!Q_5$ y la
-inyectividad del sucesor dada por~$!Q_1$, obtenemos
+Mediante una inducción externa sobre~$m$ usando~$!Q_5$,
 $\eq[z' + \num{n - m}][\Obj 0]$.
-Si $m = n$, entonces $\eq[z'][\Obj 0]$ por~$!Q_4$, lo que produce una
-contradicción con~$!Q_2$. Si $m < n$, entonces
+Si $m = n$, entonces $\eq/[z'][\Obj 0]$, lo que produce una
+contradicción mediante~$!Q_3$. Si $m < n$, entonces
 $\eq[(z' + \num{n - m - 1})'][\Obj 0]$ por~$!Q_5$ de nuevo, lo que produce una
-contradicción con~$!Q_2$. Por tanto,
+contradicción mediante~$!Q_3$. Por tanto,
 $\Th{Q} \Proves \lnot(t_1 < t_2)$.
 \end{proof}
 
@@ -203,14 +202,7 @@ $\Th{Q} \Proves !A$.
 \end{lem}
 
 \begin{proof}
-En la construcción de las !!{formula}s $\Delta_0$, podemos eliminar las
-conectivas proposicionales $\lif$ y $\liff$ mediante sus equivalencias
-habituales con $\lnot$, $\land$ y $\lor$. Esta transformación conserva la
-clase $\Delta_0$ y su equivalencia es demostrable en~$\Th{Q}$. Si aparecen
-$\ltrue$ o $\lfalse$, los casos correspondientes se resuelven por la lógica.
-Para las !!{formula}s restantes usamos inducción sobre el número de
-conectivas y cuantificadores acotados; sustituir variables por numerales no
-aumenta esta medida.
+Lo demostramos por inducción sobre la complejidad de la !!{formula}.
 %
 El caso base viene dado por \olref{lem:atomic-completeness}, por lo que pasamos
 al paso de inducción. Para simplificar, dividimos el caso de la negación en
@@ -255,14 +247,12 @@ cuantificador universal acotado.
 donde $t$ es un término cerrado. Esta !!{sentence} es equivalente a la
 !!{sentence} $\bexists{x<t}{\lnot !A(x)}$, y la equivalencia es derivable
 en~$\Th{Q}$, por lo que podemos aplicar el razonamiento para cuantificadores
-existenciales acotados, usando la hipótesis de inducción para las instancias
-de $\lnot !A(x)$.
+existenciales acotados.
 %
 \item De manera análoga, supongamos que $\lnot \bexists{x<t}!A(x)$ es verdadera
 en $\Struct{N}$, donde $t$ es un término cerrado. Esta !!{sentence} es
 equivalente en $\Th{Q}$ a $\bforall{x<t}{\lnot!A(x)}$, por lo que podemos
-aplicar el razonamiento para cuantificadores universales acotados, usando
-la hipótesis de inducción para las instancias de $\lnot !A(x)$.
+aplicar el razonamiento para cuantificadores universales acotados.
 %
 \item Por último, supongamos que $\lnot !A$ es verdadera en $\Struct{N}$.
 Los únicos casos restantes son aquel en que $!A$ es atómica y aquel en que

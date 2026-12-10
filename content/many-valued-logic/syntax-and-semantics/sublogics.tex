@@ -33,10 +33,8 @@ $\{\True,\False\}$, son exactamente las funciones de verdad clásicas.
     si $x, y \in \{\True, \False\}$.
   \end{enumerate}
   Entonces, para toda valuación $\pAssign v$ en~$V$ tal que $\pAssign
-  v(p) \in \{\True,\False\}$ para toda !!{propositional variable}~$p$,
-  $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ para toda
-  !!{formula}~$!A$ construida a partir de !!{propositional variable}s
-  utilizando únicamente estas conectivas.
+  v(p) \in \{\True,\False\}$, $\pValue v[\Log L](!A) = \pValue
+  v[\LogCL](!A)$.
 \end{prop}
 
 \begin{proof}
@@ -45,7 +43,7 @@ $\{\True,\False\}$, son exactamente las funciones de verdad clásicas.
   \item Si $!A \ident p$ es atómica, tenemos $\pValue v[\Log L](!A) =
   \pAssign v(p) = \pValue
   v[\LogCL](!A)$.
-  \item Si $!A \ident \lnot B$, tenemos
+  \item Si $!A \ident \lnot !B$, tenemos
   \begin{align*}
     \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{por \olref[val]{defn:pValue}}\\
     & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{por hipótesis de inducción}\\
@@ -69,8 +67,7 @@ análogos.
 \end{proof}
 
 \begin{cor}
-  Para fórmulas construidas únicamente con las cuatro conectivas anteriores,
-  si una lógica plurivalente satisface las condiciones de
+  Si una lógica plurivalente satisface las condiciones de
   \olref{prop:mvl-cl}, $\True \in V^+$ y $\False \notin V^+$, entonces
   ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$; es decir, si $\Gamma
   \Entails[\Log L] !B$, entonces $\Gamma \Entails[\LogCL] !B$. En
@@ -85,8 +82,8 @@ análogos.
   \False \in V$, la !!{valuation}~$\pAssign v$ es también !!a{valuation}
   para~$\Log L$. Por \olref{prop:mvl-cl}, $\pValue v[\Log L](!A) = \True$
   para toda $!A \in \Gamma$ y $\pValue v[\Log L](!B) = \False$. Como
-  $\True \in V^+$ y $\False \notin V^+$, esto significa que $\pSat{v}{\Gamma}[\Log L]$ y
-  $\pSat/{v}{!B}[\Log L]$; es decir,
+  $\True \in V^+$ y $\False \notin V^+$, esto significa que $\pAssign v
+  \Entails[\Log L] \Gamma$ y $\pAssign v \Entails/[\Log L] !B$; es decir,
   $\Gamma \Entails/[\Log L] !B$.
 \end{proof}
 \end{document}

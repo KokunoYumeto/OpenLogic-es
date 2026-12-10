@@ -57,7 +57,7 @@ Primero, consideramos las posibles inferencias con una sola premisa. \begin{enum
     \RightLabel{\RightR{\Weakening}}
     \UnaryInf$\Gamma \fCenter \Delta, !A$
   \end{prooftree} Por hipótesis de inducción, $\Gamma \Sequent \Delta$ es válido, es decir, para cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, o hay algún $!C \in \Gamma$ tal que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ o hay algún $!C \in
-  \Delta$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.      Si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Gamma$, entonces $!C \in \Theta$ también, pues $\Theta$ contiene todas las oraciones de $\Gamma$, y así $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Theta$.   De manera similar, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in
+  \Delta$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.      Si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Gamma$, entonces $!C \in \Theta$ también, pues $\Theta = !A, \Gamma$, y así $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún $!C \in \Theta$.   De manera similar, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in
   \Delta$, como $!C \in \Xi$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Xi$. En consecuencia, $\Theta \Sequent \Xi$ es válido. \item La última inferencia es \LeftR{\lnot}: Entonces la premisa de la última inferencia es $\Gamma \Sequent \Delta, !A$ y la conclusión es $\lnot !A, \Gamma \Sequent \Delta$, es decir, la !!{derivation} termina en \begin{prooftree}
     \AxiomC{}
     \Deduce$\Gamma \fCenter \Delta, !A$
@@ -91,7 +91,7 @@ Primero, consideramos las posibles inferencias con una sola premisa. \begin{enum
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
   \end{prooftree} Nuevamente, la hipótesis de inducción dice que la premisa es válida; queremos demostrar que la conclusión también es válida. Sea \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} arbitraria. Dado que $!A,
-  \Gamma \Sequent \Delta, !B$ es válido, se obtiene al menos uno de los siguientes casos: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún~$!C \in \Gamma$, o (d)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Delta$.   En los casos (a) y~(b), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ y por lo tanto existe un $!C \in \Delta, !A \lif !B$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  En el caso~(c), para algún $!C \in
+  \Gamma \Sequent \Delta, !B$ es válido, se obtiene al menos uno de los siguientes casos: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ para algún~$~!C \in \Gamma$, o (d)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ para algún $!C \in \Delta$.   En los casos (a) y~(b), $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ y por lo tanto existe un $!C \in \Delta, !A \lif !B$ tal que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  En el caso~(c), para algún $!C \in
   \Gamma$, $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. En el caso (d), para algún $!C \in \Delta$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.  En cada caso, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisface $\Gamma
   \Sequent \Delta, !A \lif !B$, es decir, $\Theta \Sequent \Xi$.  Dado que \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} era arbitraria, $\Theta \Sequent \Xi$ es válido.  \iftag{FOL}{%
 \item La última inferencia es \LeftR{\lforall}: Entonces hay !!a{formula}~$!A(x)$ y un término cerrado~$t$ tal que $\pi$ termina en \begin{prooftree}

@@ -23,6 +23,6 @@ Supongamos que la última inferencia en !!a{derivation} es \Elim{\eq}, es decir,
   \RightLabel{\Elim{\eq}}
   \BinaryInfC{$!A(t_2)$}
 \end{prooftree} Las premisas $\eq[t_1][t_2]$ y $!A(t_1)$ se derivan de los supuestos no descargados~$\Gamma_1$ y $\Gamma_2$, respectivamente. Queremos mostrar que $!A(t_2)$ es consecuencia lógica de $\Gamma_1 \cup \Gamma_2$. Considérese !!a{structure}~$\Struct{M}$ con $\Sat{M}{\Gamma_1 \cup
-  \Gamma_2}$. Por la hipótesis de inducción, $\Sat{M}{!A(t_1)}$ y $\Sat{M}{\eq[t_1][t_2]}$. Por lo tanto, $\Value{t_1}{M} = \Value{t_2}{M}$. Sea $s$ cualquier asignación de variables y $m = \Value{t_1}{M} = \Value{t_2}{M}$. Por \olref[fol][syn][ext]{prop:ext-formulas}, $\Sat{M}{!A(t_1)}[s]$ si y solo si $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ si y solo si $\Sat{M}{!A(t_2)}[s]$. Como $\Sat{M}{!A(t_1)}$, tenemos $\Sat{M}{!A(t_2)}$. La otra forma de la regla de eliminación de la identidad se trata con el mismo argumento, intercambiando $t_1$ y $t_2$ y usando la simetría de la igualdad. \end{proof}
+  \Gamma_2}$. Por la hipótesis de inducción, $\Sat{M}{!A(t_1)}$ y $\Sat{M}{\eq[t_1][t_2]}$. Por lo tanto, $\Value{t_1}{M} = \Value{t_2}{M}$. Sea $s$ cualquier asignación de variables y $m = \Value{t_1}{M} = \Value{t_2}{M}$. Por \olref[fol][syn][ext]{prop:ext-formulas}, $\Sat{M}{!A(t_1)}[s]$ si y solo si $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ si y solo si $\Sat{M}{!A(t_2)}[s]$. Como $\Sat{M}{!A(t_1)}$, tenemos $\Sat{M}{!A(t_2)}$. \end{proof}
 
 \end{document}

@@ -16,7 +16,7 @@ a $\Th{Q}$ axiomas de la forma
 \[
 (!A(0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
 \]
-para cada !!{formula}~$!A$, tomando el cierre universal respecto de las demás variables libres de cada instancia. Obsérvese que esto es en realidad un
+para cada !!{formula}~$!A$. Obsérvese que esto es en realidad un
 \emph{esquema}, es decir, una cantidad infinita de axiomas (y resulta que
 $\Th{PA}$ {\em no} es finitamente axiomatizable). Pero, puesto que se puede
 determinar de manera efectiva si una cadena de símbolos es o no una instancia
@@ -31,8 +31,8 @@ Como $\Th{PA}$ está axiomatizada de manera computable, el predicado de
 !!{derivability} $\Prf[\Th{PA}](x,y)$ es computable y, por tanto, está
 representado en~$\Th{Q}$ (y, en consecuencia, en~$\Th{PA}$). Como antes,
 usaremos $\OPrf[\Th{PA}](x,y)$ para denotar la fórmula que representa la
-relación. Elegimos la representación aritmética usual de la comprobación de derivaciones, para la que se verifican las condiciones que se enumeran a continuación. Sea $\OProv[\Th{PA}](y)$ la fórmula
-$\lexists[x][\OPrf[\Th{PA}](x,y)]$, que intuitivamente dice: «$y$ es
+relación. Sea $\OProv[\Th{PA}](y)$ la fórmula
+$\lexists[x][\Prf[\Th{PA}](x,y)]$, que intuitivamente dice: «$y$ es
 !!{derivable} a partir de los axiomas de $\Th{PA}$». La razón por la que
 necesitamos algo más que los axiomas de $\Th{Q}$ es que debemos saber que la
 teoría empleada es lo bastante fuerte como para !!{derive} algunos hechos
@@ -55,7 +55,7 @@ siguientes hechos:
 La única manera de verificar que se cumplen estas tres propiedades es
 describir cuidadosamente la !!{formula} $\OProv[\Th{PA}](y)$ y utilizar los
 axiomas de $\Th{PA}$ para describir las !!{derivation}s formales pertinentes.
-Las condiciones P1 y~P2 son fáciles; es realmente la condición~P3 la que
+Las condiciones (1) y~(2) son fáciles; es realmente la condición~(3) la que
 requiere trabajo. (Piénsese en qué clase de trabajo supone \dots) Desarrollar
 los detalles sería tedioso y poco interesante, así que aquí pediremos que se
 acepte que $\Th{PA}$ tiene las tres propiedades enumeradas anteriormente. Una

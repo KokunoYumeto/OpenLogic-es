@@ -26,7 +26,7 @@ Si $f$ y todas las $g_i$ son computables, también lo es $h$: para computar
 $h(x_0, \dots, x_{n-1})$, computamos primero los valores
 $y_i = g_i(x_0, \dots, x_{n-1})$ para cada $i = 0$, \dots,~$k-1$.
 Introducimos luego estos valores en $f$ para computar
-$h(x_0, \dots, x_{n-1}) = f(y_0, \dots, y_{k-1})$.
+$h(x_0, \dots, x_{k-1}) = f(y_0, \dots, y_{k-1})$.
 
 Esta caracterización de lo que ocurre cuando computamos una función nueva
 utilizando algunas ya existentes puede parecer excesivamente restrictiva.
@@ -37,7 +37,7 @@ funciones siguientes:
 \[
 \Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i
 \]
-Las funciones~$\Proj{n}{i}$ se denominan funciones de
+Las funciones~$\Proj{k}{i}$ se denominan funciones de
 \emph{proyección}: $\Proj{n}{i}$ es una función de $n$ lugares. Entonces
 $g$ puede definirse mediante
 \[

@@ -37,8 +37,8 @@
   Sea $P$ un conjunto de prefijos, es decir, $P \subseteq (\PosInt)^* \setminus
   \{\emptyseq\}$, y sea $\mModel{M}$ un modelo. Una función~$f\colon P \to W$
   es una \emph{interpretación de}~$P$ en~$\mModel{M}$ si, siempre que
-  $\sigma,\tau \in P$ y $\sigma$ sea un segmento inicial de $\tau$, se tiene
-  $Rf(\sigma)f(\tau)$.
+  $\sigma$ y $\sigma.n$ estén ambos en~$P$, entonces
+  $Rf(\sigma)f(\sigma.n)$.
 
   Con respecto a una interpretación de prefijos~$P$, puede definirse:
   \begin{enumerate}
@@ -49,9 +49,9 @@
   \end{enumerate}
 \end{defn}
 
-Obsérvese que $\sigma.{*}$ denota $\sigma$, $\sigma.n_1$,
-$\sigma.n_1.n_2$, \dots. Por la definición, si $\sigma$ y $\sigma.{*}$
-pertenecen a $P$, se tiene $Rf(\sigma)f(\sigma.{*})$. 
+Obsérvese que, como $R$ es reflexiva y transitiva y $\sigma.{*}$ denota
+$\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots, también se tiene que
+$Rf(\sigma)f(\sigma.{*})$. 
 
 \begin{defn}
   Sea $\Gamma$ un conjunto de !!{formula}s con prefijo, y sea $P(\Gamma)$ el
@@ -72,18 +72,18 @@ pertenecen a $P$, se tiene $Rf(\sigma)f(\sigma.{*})$.
 
 \begin{proof}
   Como siempre se cumple $\mSat/{M}{\lfalse}[f(\sigma)]$, un $\Gamma$ que
-  contenga $\sFmla{\True}{\lfalse}[\sigma]$ es insatisfacible.
+  contenga $\sFmla{\True}{\lfalse}$ es insatisfacible.
 
-  Supongamos que $\mSat{M}{!A}[f(\sigma)]$. Como
-  $Rf(\sigma)f(\sigma.{*})$, por \olref[sem][rel]{prop:true-monotonic} se
-  cumple $\mSat{M}{!A}[f(\sigma.{*})]$. Por tanto, no pueden darse a la vez
-  $\mSat{M}{!A}[f(\sigma)]$ y $\mSat/{M}{!A}[f(\sigma.{*})]$.
+  Tampoco puede existir un modelo~$\mModel{M}$ ni una interpretación~$f$ de
+  $P(\Gamma)$ tales que se cumplan ambas. Si $\mSat{M}{!A}[f(\sigma)]$,
+  entonces, por \olref[sem][rel]{prop:true-monotonic}, como
+  $Rf(\sigma)(\sigma.{*})$, $\mSat{M}{!A}[f(\sigma)]$. Por tanto, no pueden
+  darse a la vez $\mSat{M}{!A}[f(\sigma)]$ y $\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
 
 \begin{thm}[Corrección]
   \ollabel{thm:tableau-soundness}
-  Si todos los supuestos de $\Gamma$ tienen el prefijo $1$ y $\Gamma$ tiene un
-  !!{tableau} cerrado, entonces $\Gamma$ es insatisfacible.
+  Si $\Gamma$ tiene un !!{tableau} cerrado, $\Gamma$ es insatisfacible.
 \end{thm}
 
 \begin{proof}
@@ -99,12 +99,6 @@ tanto, si $\Gamma$ fuera satisfacible, cualquier !!{tableau} para él sería
 satisfacible. Sin embargo, es evidente que un !!{tableau} cerrado no es
 satisfacible, pues todas sus ramas están cerradas y las ramas cerradas son
 insatisfacibles.
-
-En los tableaux considerados, todos los supuestos iniciales tienen el prefijo
-$1$. En cada rama, el conjunto de prefijos usados es cerrado bajo segmentos
-iniciales no vacíos: esto se cumple inicialmente y se conserva al añadir un
-hijo de un prefijo usado. Por tanto, un prefijo nuevo $\sigma.n$ no tiene
-ninguna extensión que ya esté usada en la rama.
 
 Supóngase que se tiene un !!{tableau} satisfacible, es decir, !!a{tableau} con
 al menos una rama satisfacible. La aplicación de una regla de inferencia añade
@@ -140,7 +134,7 @@ al menos una de las dos ramas resultantes es satisfacible.
   $\sFmla{\True}{!B}[\sigma]$ como $\sFmla{\True}{!C}[\sigma]$ con respecto
   a~$f$.
 \item La rama se amplía aplicando $\TRule{\False}{\lor}$ a
-  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: ejercicio.
+  $\sFmla{\False}{!B \lor !C} \in \Gamma$: ejercicio.
 \item La rama se amplía aplicando $\TRule{\False}{\lif}$ a
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: esto produce dos nuevas
   !!{signed formula}s en la rama, $\sFmla{\True}{!B}[\sigma.n]$ y
@@ -150,21 +144,18 @@ al menos una de las dos ramas resultantes es satisfacible.
   Como $\Gamma$ es satisfacible, existen un $\mModel{M}$ y una
   interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$; en
   particular, $\mSat/{M}{!B \lif !C}[f(\sigma)]$. Debe mostrarse que $\Gamma
-  \cup \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$ es satisfacible. Para ello se
+  \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ es satisfacible. Para ello se
   define una interpretación de $P(\Gamma) \cup \{\sigma.n\}$ como sigue:
   
   Como $\mSat/{M}{!B \lif !C}[f(\sigma)]$, existe un $w \in W$ tal que
   $Rf(\sigma)w$, $\mSat{M}{!B}[w]$ y $\mSat/{M}{!C}[w]$. Sea $f'$ como
   $f$, salvo que $f'(\sigma.n) = w$. Como $f'(\sigma) = f(\sigma)$ y
-  $Rf(\sigma)w$, se tiene $Rf'(\sigma)f'(\sigma.n)$. Todo prefijo antiguo
-  que sea segmento inicial de $\sigma.n$ es un segmento inicial de $\sigma$,
-  y la relación con el nuevo mundo se obtiene por transitividad. Como no hay
-  extensiones antiguas de $\sigma.n$, no surgen otras condiciones, salvo la
-  reflexividad. Así, $f'$ es una interpretación de $P(\Gamma) \cup \{\sigma.n\}$. Evidentemente,
+  $Rf(\sigma)w$, se tiene $Rf'(\sigma)f'(\sigma.n)$, por lo que $f'$ es una
+  interpretación de $P(\Gamma) \cup \{\sigma.n\}$. Evidentemente,
   $\mSat{M}{!B}[f'(\sigma.n)]$ y $\mSat/{M}{!C}[f'(\sigma.n)]$. Como
   $f(\sigma') = f'(\sigma')$ para todos los prefijos $\sigma' \in P(\Gamma)$,
   $\mSat{M}{\Gamma}[f']$. Por tanto, $\mModel{M}, f'$ satisface $\Gamma \cup
-  \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$
+  \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
 \end{enumerate}
 Considérense ahora las posibles inferencias que dividen una rama en dos.
 \begin{enumerate}
@@ -203,7 +194,7 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
   de~$P(\Delta)$ en~$\mModel{M}$, y $\mModel{M}$ satisface~$\Delta$ con respecto
   a~$f$. Pero, por \olref{thm:tableau-soundness}, $\Delta$ es insatisfacible,
   pues tiene un !!{tableau} cerrado, lo cual es una contradicción. Por tanto,
-  debe tenerse finalmente $\Gamma \Entails !A$.
+  debe tenerse finalmente $\Gamma \Proves !A$.
 \end{proof}
 
 \begin{cor}

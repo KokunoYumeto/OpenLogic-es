@@ -31,8 +31,8 @@ que se cumple entre $x$ e~$y$ si $x$~es el número de G\"odel de una
 \emph{refutación} de la oración con número de G\"odel~$y$ también es
 decidible. Sea $\fn{not}(x)$ la función recursiva primitiva que hace lo
 siguiente: si $x$ es el código de una fórmula $!A$, $\fn{not}(x)$ es un
-código de $\lnot !A$; si $x$ no codifica una fórmula, ponemos $\fn{not}(x)=0$. Para $y$ que codifique una oración, $\Refut[\Th{T}](x, y)$ se cumple si y solo si
-$\Prf[\Th{T}](x, \fn{not}(y))$; para los demás valores de $y$, es falsa. Sea $\ORefut[\Th{T}](x, y)$ una fórmula que
+código de $\lnot !A$. Entonces $\Refut[\Th{T}](x, y)$ se cumple si y solo si
+$\Prf[\Th{T}](x, \fn{not}(y))$. Sea $\ORefut[\Th{T}](x, y)$ una fórmula que
 la represente. Entonces, si $\Th{T} \Proves \lnot !A$ y $\delta$ es una
 !!{derivation} correspondiente, $\Th{Q} \Proves
 \ORefut[\Th{T}](\gn{\delta}, \gn{!A})$. Definimos $\ORProv[\Th{T}](y)$ como
@@ -41,20 +41,20 @@ la represente. Entonces, si $\Th{T} \Proves \lnot !A$ y $\delta$ es una
   \ORefut[\Th{T}](z,y))])].
 \]
 A grandes rasgos, $\ORProv[\Th{T}](y)$ dice «hay una demostración de $y$ en
-$\Th{T}$ y no hay ninguna refutación de~$y$ con un número de G\"odel menor que el de esa demostración». Suponiendo que
+$\Th{T}$ y no hay ninguna refutación más corta de~$y$». Suponiendo que
 $\Th{T}$ sea consistente, $\ORProv[\Th{T}](y)$ es verdadera de los mismos
 números que $\OProv[\Th{T}](y)$; pero, desde el punto de vista de la
 \emph{demostrabilidad} en~$\Th{T}$ (¡y ahora sabemos que hay una diferencia
 entre verdad y demostrabilidad!), ambas tienen propiedades distintas. Si
-$\Th{T}$ es \emph{in}consistente, las dos pueden dejar de cumplirse de los mismos
-números; su coincidencia depende de la codificación de las demostraciones. ($\ORProv[\Th{T}](y)$ suele leerse como «$y$ es demostrable en el
+$\Th{T}$ es \emph{in}consistente, ¡entonces las dos \emph{no} se cumplen de los mismos
+números!{} ($\ORProv[\Th{T}](y)$ suele leerse como «$y$ es demostrable en el
 sentido de Rosser». Puesto que, como acabamos de explicar, la demostrabilidad
-de Rosser no coincide necesariamente con la demostrabilidad ordinaria---en las teorías
-inconsistentes puede haber !!{sentence}s demostrables pero no demostrables en el
+de Rosser no es algún tipo especial de demostrabilidad---en las teorías
+inconsistentes hay !!{sentence}s que son demostrables pero no demostrables en el
 sentido de Rosser---, esto puede resultar confuso. Para evitar la confusión,
 podría leerse en cambio como «$y$ es shmovible».)
 
-Por el lema del punto fijo, existe una oración $!R_\Th{T}$ tal que
+Por el lema del punto fijo, existe una fórmula $!R_\Th{T}$ tal que
 \begin{equation}
   \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
   \ollabel{RT}
@@ -112,7 +112,7 @@ Argumentamos informalmente mediante la lógica, usando hechos sobre lo que
 $\Th{Q}$ deriva. Supongamos que $x$ es arbitrario y que
 $\OPrf[\Th{T}](x, \gn{!R_{\Th{T}}})$. Ya sabemos que $\Th{T} \Proves/
 !R_{\Th{T}}$, por lo que, para todo $k$, $\Th{Q} \Proves \lnot
-\OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Así, para cada uno de los finitos valores $k\leq n$ se obtiene
+\OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Así, para todo $k$ se obtiene
 $\eq/[x][\num{k}]$. En particular, tenemos (a) que
 $\eq/[x][\num{n}]$. También tenemos $\lnot(\eq[x][\num{0}]
 \lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ y, por

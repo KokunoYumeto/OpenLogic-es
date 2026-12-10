@@ -17,7 +17,7 @@ versión clásica, concebida para modelar una clase de razonamiento más
 de las motivaciones subyacentes.
 
 Supongamos que un día alguien se acerca y anuncia que ha determinado un
-número natural~$x>1$ con la propiedad de que, si $x$ es primo, la hipótesis de
+número natural~$x$ con la propiedad de que, si $x$ es primo, la hipótesis de
 Riemann es verdadera y, si $x$ es compuesto, la hipótesis de Riemann es
 falsa. ¡Magníficas noticias!{} Saber si la hipótesis de Riemann es verdadera
 es uno de los grandes problemas abiertos de las matemáticas, y parece que
@@ -59,7 +59,7 @@ considera que sí. Sin embargo, de nuevo hay algo un tanto insatisfactorio:
 hemos demostrado la existencia de un par de números reales con cierta
 propiedad sin que esa demostración determine \emph{cuál} de los dos pares sirve. El mismo resultado puede
 demostrarse de una manera en que el par $a$, $b$ \emph{sí} aparezca dado en
-la demostración: tómense $a = \sqrt{3}$ y $b = \log_3 4$. Ambos son irracionales: la irracionalidad de $\sqrt{3}$ se obtiene comparando la paridad del exponente de $3$ en una supuesta igualdad $p^2=3q^2$; y, si $\log_3 4=m/n$ con $m,n$ enteros positivos, tendríamos $3^m=4^n$, imposible por la unicidad de la factorización en primos. Entonces
+la demostración: tómense $a = \sqrt{3}$ y $b = \log_3 4$. Entonces
 \[
 a^b = \sqrt{3}^{\log_3 4} = 3^{1/2 \cdot \log_3 4} = (3^{\log_3
   4})^{1/2} = 4^{1/2}= 2,
@@ -129,9 +129,8 @@ clásicamente no lo son intuicionistamente, muchos sí lo son.
 La \emph{traducción por doble negación} describe una relación importante
 entre la lógica clásica y la intuicionista. Se define inductivamente como
 sigue (piénsese en $!A^N$ como la traducción «intuicionista» de la
-!!{formula} clásica~$!A$). Para esta definición usamos $\lnot !A$ como abreviatura de $!A \lif \lfalse$; las demás conectivas definidas también se expanden antes de traducir:
+!!{formula} clásica~$!A$):
 \begin{align*}
-(\lfalse)^N & \ident \lfalse \\
 !A^N & \ident \lnot\lnot !A \quad \text{para !!{formula}s atómicas $!A$} \\
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
@@ -195,7 +194,7 @@ lógica; no parecen tener interés matemático independiente.
 Una !!{structure} de Kripke~$\mModel M = \tuple{W, R, V}$ para un lenguaje
 proposicional consta de un conjunto~$W$, un orden parcial~$R$ sobre~$W$ con
 un !!{element} mínimo y una asignación «monótona» de variables
-proposicionales a los !!{element}s de~$W$: $V(w)$ es el conjunto de variables asignadas a $w$, y $V(w)\subseteq V(w')$ siempre que $w\leq w'$. La intuición es que los
+proposicionales a los !!{element}s de~$W$. La intuición es que los
 !!{element}s de $W$ representan «mundos» o «estados de conocimiento»; un
 elemento $v \geq u$ representa un «posible estado futuro» de~$u$; y las
 variables proposicionales asignadas a~$u$ son las proposiciones que se sabe

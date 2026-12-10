@@ -118,11 +118,10 @@ después de las reglas indican a qué !!{formula}s signadas se aplica la regla
 La búsqueda de demostraciones es sencilla en los tableaux. Se genera un
 tableau por etapas. En la etapa $0$, se escriben simplemente las !!{formula}s
 iniciales en la parte superior. En la etapa $n+1$, se hace lo siguiente para
-cada nodo hoja de una rama abierta: se busca la primera fórmula signada
+cada nodo hoja: se busca la primera fórmula signada
 no atómica (la más alta) que todavía no esté marcada y que no tenga la forma
-$\sFmla{\True}{\lforall}$ ni $\sFmla{\False}{\lexists}$. Si existe,
-se aplica a esa fórmula la regla de extensión de ramas; si no existe,
-se omite este paso. Una
+$\sFmla{\True}{\lforall}$ ni $\sFmla{\False}{\lexists}$. Se aplica a esa fórmula
+la regla de extensión de ramas. Una
 vez aplicada la regla en todas las ramas que incluyen la fórmula signada en
 cuestión, se la marca. (El ejemplo anterior se genera mediante este
 algoritmo.)
@@ -140,9 +139,6 @@ c_0$ si no aparece
 ningún !!{constant}) y de los !!{function}s que aparezcan en las !!{formula}s
 iniciales, y tal que la !!{formula} signada correspondiente
 $\sFmla{\True}{!B(t)}$ o~$\sFmla{\False}{!B(t)}$ no aparezca ya en la rama.
-Si no hay ningún término que produzca una instancia nueva, no se añade
-ningún nodo por esa fórmula en esta etapa; volverá a considerarse si
-aparecen nuevos términos en la rama.
 
 Si esta búsqueda de demostraciones no produce un tableau cerrado, este
 contiene una rama abierta finita en la que están marcadas todas las
@@ -156,12 +152,8 @@ $\sFmla{\False}{!A}$ aparece, entonces $\Sat/{M}{!A}$. (Tómense $\Theta =
 \Setabs{!A}{\sFmla{\True}{!A} \text{ en la rama}}$ y $\Xi =
 \Setabs{!A}{\sFmla{\False}{!A} \text{ en la rama}}$.)
 
-Los tableaux cerrados generados mediante este método de búsqueda de
-demostraciones pueden traducirse en demostraciones de \Log{G3c}. Si un
-cierre se basa en una fórmula compuesta, se prolonga la rama aplicando
-las reglas correspondientes hasta obtener cierres con fórmulas atómicas
-o con $\sFmla{\True}{\lfalse}$; así se obtienen exactamente los axiomas
-de \Log{G3c}. A continuación se asigna un
+Los tableaux generados mediante este método de búsqueda de
+demostraciones pueden traducirse fácilmente en demostraciones de \Log{G3c} asignando un
 secuente a cada nodo. Si las fórmulas iniciales corresponden a un secuente
 $\Gamma \Sequent
 \Delta$, se etiqueta cada una de ellas con $\Gamma \Sequent
@@ -175,12 +167,10 @@ aplica una regla \TRule{\False}{\star}, se aplica la regla
 nodos correspondientes añadidos al tableau. Cuando un tableau se cierra con
 $\sFmla{\True}{!A}$ y $\sFmla{\False}{!A}$, la etiqueta del nodo hoja final es
 un secuente de la forma $!A, \Pi \Sequent \Lambda,
-!A$, con $!A$ atómica, o bien un axioma de falsedad si el cierre se basa
-en $\sFmla{\True}{\lfalse}$. A algunos nodos
+!A$. A algunos nodos
 sucesivos del tableau se les asigna el mismo secuente; se eliminan los
-duplicados. Por ejemplo, si $!A$, $!B$ y $!C$ son atómicas, el tableau
-anterior se traduce en la !!{proof} siguiente; para fórmulas compuestas,
-se desarrollan además las identidades de las hojas:
+duplicados. Por ejemplo, el tableau
+anterior se traduce en la !!{proof}:
 \begin{maxwidth}
 $
 \Axiom$!A \fCenter !A, !B$

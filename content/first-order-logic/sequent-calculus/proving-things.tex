@@ -45,7 +45,7 @@ Si movemos $\lnot !A \lor !B$ al extremo izquierdo del antecedente, podemos apli
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -59,7 +59,7 @@ Si movemos $\lnot !A \lor !B$ al extremo izquierdo del antecedente, podemos apli
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -77,7 +77,7 @@ Ahora, mirando la rama izquierda, la única conectiva lógica en cualquier !!{se
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -96,7 +96,7 @@ Ahora, mirando la rama izquierda, la única conectiva lógica en cualquier !!{se
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -114,8 +114,8 @@ Usando las técnicas anteriores, comenzamos escribiendo el secuente final desead
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree} Ahora tenemos la opción de mirar la regla \LeftR{\land} o la regla \LeftR{\lor}. Veamos qué sucede cuando aplicamos la regla \LeftR{\land}: tenemos la opción de comenzar con el secuente $!A,
-\lnot !A \lor \lnot !B \Sequent \quad$ o el secuente $!B, \lnot !A
-\lor \lnot !B \Sequent \quad$. Dado que la !!{derivation} es simétrica respecto a $!A$ y $!B$, vamos con el primero: \begin{prooftree}
+\lnot !A \lor !B \Sequent \quad$ o el secuente $!B, \lnot !A
+\lor !B \Sequent \quad$. Dado que la !!{derivation} es simétrica respecto a $!A$ y $!B$, vamos con el primero: \begin{prooftree}
 \AxiomC{}
 \UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
 \RightLabel{\LeftR{\land}}
@@ -212,5 +212,5 @@ Usando las técnicas anteriores, comenzamos escribiendo el secuente final desead
 
 \begin{prob} Dé !!{derivation}s de los siguientes secuentes: \begin{enumerate} \item $(!A \lor !B) \lif !C \Sequent !A \lif !C$. \item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$. \item $\Sequent \lnot(!A \land \lnot !A)$. \item $!B \lif !A \Sequent \lnot !A \lif \lnot !B$. \item $\Sequent (!A \lif \lnot !A) \lif \lnot !A$. \item $\Sequent \lnot(!A \lif !B) \lif \lnot !B$. \item $!A \lif !C \Sequent \lnot (!A \land \lnot !C)$. \item $!A \land \lnot !C \Sequent \lnot (!A \lif !C)$. \item $!A \lor !B, \lnot !B \Sequent !A$. \item $\lnot !A \lor \lnot !B \Sequent \lnot(!A \land !B)$. \item $\Sequent (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$. \item $\Sequent \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$. \end{enumerate} \end{prob}
 
-\begin{prob} Dé !!{derivation}s de los siguientes secuentes: \begin{enumerate} \item $\lnot(!A \lif !B) \Sequent !A$. \item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$. \item $!A \lif !B \Sequent \lnot !A \lor !B$. \item $\Sequent \lnot \lnot !A \lif !A$. \item $!A \lif !B, \lnot !A \lif !B \Sequent !B$. \item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$. \item $(!A \lif !B) \lif !A \Sequent !A$. \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$. \end{enumerate} (La regla $\RightR{\Contraction}$ puede ser útil para estas derivaciones.) \end{prob}
+\begin{prob} Dé !!{derivation}s de los siguientes secuentes: \begin{enumerate} \item $\lnot(!A \lif !B) \Sequent !A$. \item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$. \item $!A \lif !B \Sequent \lnot !A \lor !B$. \item $\Sequent \lnot \lnot !A \lif !A$. \item $!A \lif !B, \lnot !A \lif !B \Sequent !B$. \item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$. \item $(!A \lif !B) \lif !A \Sequent !A$. \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$. \end{enumerate} (Todas ellas requieren la regla~$\RightR{\Contraction}$.) \end{prob}
 \end{document}

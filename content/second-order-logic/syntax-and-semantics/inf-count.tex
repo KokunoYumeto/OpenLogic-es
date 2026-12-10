@@ -57,7 +57,7 @@ $\Sat{M}{\fn{Inf}}$ si y solo si
   variables de ese tipo.
 \end{proof}
 
-Un conjunto no vacío $M$ es !!{enumerable} si existe una enumeración
+Un conjunto $M$ es !!{enumerable} si existe una enumeración
 \[
 m_0, m_1, m_2, \dots
 \]
@@ -85,8 +85,7 @@ $\Sat{M}{\fn{Count}}$ si y solo si $\Domain{M}$ es !!{enumerable}.
 \begin{proof}
 Supongamos que $\Domain{M}$ es !!{enumerable}, y sea $m_0$, $m_1$, \dots,
 una enumeración. Eliminando las repeticiones podemos garantizar que ningún
-$m_k$ aparezca dos veces. Definamos $f(m_k) = m_{k+1}$ (o $f(m_k) = m_k$
-si $m_k$ es el último !!{element} de la enumeración) y tomemos
+$m_k$ aparezca dos veces. Definamos $f(m_k) = m_{k+1}$ y tomemos
 $s(z) = m_0$ y $s(u) = f$. Demostramos que
 \[
 \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
@@ -110,10 +109,7 @@ Supongamos ahora que $\Sat{M}{\fn{Count}}$, es decir,
     \lif \lforall[x][X(x)])]}[s]
 \]
 para algún~$s$. Sea $m = s(z)$ y $f = s(u)$, y consideremos
-\[
-M = \{m, f(m), f(f(m)), \dots\}.
-\]
-El conjunto $M$ así definido es claramente !!{enumerable}. Entonces
+$M = \{m, f(m), f(f(m)), \dots\}$. El conjunto $M$ así definido es claramente !!{enumerable}. Entonces
 \[
 \Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
     \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}]

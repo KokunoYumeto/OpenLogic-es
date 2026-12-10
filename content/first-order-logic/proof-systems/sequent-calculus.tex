@@ -1,6 +1,6 @@
 % Part: first-order-logic
 % Chapter: proof-systems
-% Section: seqeunt-calculus
+% Section: sequent-calculus
  \documentclass[../../../include/open-logic-section]{subfiles}
 
 \begin{document}
@@ -10,7 +10,7 @@
 \olsection{El cálculo de secuentes}
 
 Mientras que muchos sistemas de !!{derivation} operan con disposiciones de !!{sentence}s, el cálculo de secuentes opera con \emph{secuentes}. Un secuente es una expresión de la forma \[
-!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_n,
+!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_m,
 \] que es un par de secuencias de !!{sentence}s, separadas por el símbolo de secuente~$\Sequent$. Cualquiera de las dos secuencias puede estar vacía. !!^a{derivation} en el cálculo de secuentes es un árbol de secuentes cuyas hojas tienen una forma especial (se denominan ``secuentes iniciales'' o ``axiomas'') y cuyos demás secuentes se obtienen de los inmediatamente superiores mediante una regla de inferencia. Las reglas de inferencia manipulan las !!{sentence}s de los secuentes (añadiéndolas, eliminándolas o reordenándolas a izquierda o derecha), o introducen una !!{formula} compleja en la conclusión de la regla. Por ejemplo, la regla $\LeftR{\land}$ permite pasar de $!A,
 \Gamma \Sequent \Delta$ a $!A \land !B, \Gamma \Sequent \Delta$, y la regla $\RightR{\lif}$ permite la inferencia de $!A, \Gamma \Sequent
 \Delta, !B$ a $\Gamma \Sequent \Delta, !A \lif !B$, para cualquier $\Gamma$, $\Delta$, $!A$ y~$!B$. (En particular, $\Gamma$ y~$\Delta$ pueden estar vacíos).

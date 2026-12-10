@@ -13,10 +13,9 @@
 A menudo resulta útil definir una función como el menor número que satisface
 cierta propiedad o relación~$P$. Si $P$ es decidible, podemos computar esta
 función probando simplemente todos los números posibles, $0$, $1$, $2$,
-\dots, hasta encontrar el menor que satisfaga~$P$, si existe alguno;
-si no existe, la búsqueda no termina. Esta clase de búsqueda no acotada
-puede producir funciones que no son recursivas primitivas. Sin embargo,
-si $P$ es recursiva primitiva y solo nos interesa el menor número
+\dots, hasta encontrar el menor que satisfaga~$P$. Esta clase de búsqueda
+no acotada nos saca del ámbito de las funciones recursivas primitivas. Sin
+embargo, si solo nos interesa el menor número
 \emph{inferior a una cota dada independientemente}, permanecemos dentro
 de la recursión primitiva. En otras
 palabras, y con algo más de generalidad, supongamos que tenemos una relación
@@ -47,9 +46,9 @@ $m_R(\vec{x}, y+1) = m_R(\vec{x}, y)$.
 \item No existe tal~$z<y$, pero se cumple $R(\vec{x}, y)$; entonces,
 $m_R(\vec{x}, y+1) = y$.
 \item No existe ningún $z < y+1$ tal que $R(\vec{x}, z)$; entonces,
-$m_R(\vec{x}, y+1) = y+1$.
+$m_R(\vec{z}, y+1) = y+1$.
 \end{enumerate}
-Así, podemos definir $m_R$ por recursión primitiva del modo
+Así, podemos definir $m_R(\vec x, 0)$ por recursión primitiva del modo
 siguiente:
 \begin{align*}
 m_R(\vec{x}, 0) & = 0\\

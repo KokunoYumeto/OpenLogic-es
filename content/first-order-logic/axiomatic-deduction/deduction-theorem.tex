@@ -52,7 +52,7 @@ $\Gamma \Proves !A \lif !B$.
 \end{thm}
 
 \begin{proof}
-\iftag{FOL}{En esta sección tratamos las derivaciones cuya única regla de inferencia es modus ponens. Los casos de las reglas de cuantificadores se tratan en \olref[ddq]{thm:deduction-thm-q}. }{}La dirección «si» es inmediata. Si $\Gamma \Proves !A \lif !B$, entonces
+La dirección «si» es inmediata. Si $\Gamma \Proves !A \lif !B$, entonces
 también $\Gamma \cup \{!A\} \Proves !A \lif !B$ por
 \olref[ptn]{prop:monotonicity}. Además, $\Gamma \cup \{!A\} \Proves !A$ por
 \olref[ptn]{prop:reflexivity}. Por tanto, por \olref{prop:mp}, $\Gamma \cup
@@ -63,13 +63,13 @@ Para la dirección «solo si», procedemos por inducción sobre la longitud de l
 
 Como base de la inducción, demostramos la afirmación para toda !!{derivation}
 de longitud~$1$. !!^a{derivation} de~$!B$ a partir de $\Gamma \cup \{!A\}$
-de longitud~$1$ consta únicamente de $!B$; y, si es correcta, $!B$ puede
-pertenecer a $\Gamma \cup \{!A\}$ o ser un axioma. Si
+de longitud~$1$ consta únicamente de $!B$; y, si es correcta, $!B$ o bien
+$\in \Gamma \cup \{!A\}$ o bien es un axioma. Si
 $!B \in \Gamma$ o es un axioma,
 entonces $\Gamma \Proves !B$. También tenemos que $\Gamma \Proves !B \lif
 (!A \lif !B)$ por \olref[prp]{ax:lif1}, y \olref{prop:mp} da $\Gamma
 \Proves !A \lif !B$. Si $!B \in \{ !A\}$, entonces $\Gamma \Proves !A
-\lif !B$ porque la última !!{formula}~$!A \lif !B$ es la misma que $!A \lif
+\lif !B$ porque la última !!{sentence}~$!A \lif !B$ es la misma que $!A \lif
 !A$, y ya la derivamos en \olref[pro]{ex:identity}.
 
 Para el paso inductivo, supongamos que !!a{derivation} de~$!B$ a partir de

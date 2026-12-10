@@ -16,7 +16,7 @@ el modelo que construimos a partir de un conjunto completo y consistente
 $\Gamma$ debe hacer verdaderas todas las !!{formula}s cuantificadas de
 $\Gamma$. Para garantizarlo, utilizamos un recurso debido a Leon Henkin. En
 esencia, el recurso consiste en ampliar el lenguaje con una cantidad infinita
-de !!{constant}s y añadir, para cada !!{formula} $!A(x)$ cuya única !!{variable} libre posible sea $x$, una fórmula de la forma
+de !!{constant}s y añadir, para cada !!{formula} con una !!{variable} libre $!A(x)$, una fórmula de la forma
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c)$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
@@ -36,14 +36,10 @@ $\Obj d_0$, $\Obj d_1$, \dots, entonces $\Gamma$ es consistente
 en~$\Lang L'$.
 \end{prop}
 
-\begin{proof}
-Si una contradicción pudiera derivarse a partir de $\Gamma$ en el lenguaje ampliado, la derivación usaría solo un número finito de las constantes nuevas. La convención que permite constantes auxiliares en una derivación del lenguaje original admite esas mismas constantes. Como las hipótesis usadas pertenecen a $\Gamma$ y la contradicción está en el lenguaje original, también tendríamos una derivación de una contradicción a partir de $\Gamma$ en ese lenguaje, contra su consistencia.
-\end{proof}
-
 \begin{defn}[Conjunto saturado]
 Un conjunto $\Gamma$ de !!{formula}s de un lenguaje $\Lang {L}$ es
 \emph{saturado} si y solo si, para cada !!{formula}~$!A(x) \in \Frm[L]$ con
-a lo sumo la !!{variable}~$x$ libre, existe !!a{constant}~$c \in \Lang{L}$ tal que
+una !!{variable} libre~$x$, existe !!a{constant}~$c \in \Lang{L}$ tal que
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}.
@@ -54,8 +50,8 @@ La siguiente definición se utilizará en la demostración del siguiente teorema
 \begin{defn}
 \ollabel{defn:henkin-exp}
 Sea $\Lang L'$ como en \olref{prop:lang-exp}. Fijemos una enumeración
-$!A_0(x_0)$, $!A_1(x_1)$, \dots de todas las !!{formula}s~$!A_i(x_i)$
-de~$\Lang L'$ cuya única variable libre posible sea $x_i$. Definimos las
+$!A_0(x_0)$, $!A_1(x_1)$, \dots{} de todas las !!{formula}s~$!A_i(x_i)$
+de~$\Lang L'$ en las que aparece libre una variable ($x_i$). Definimos las
 !!{sentence}s~$!D_n$ por inducción sobre~$n$.
 
 Sea $c_0$ el primer !!{constant} entre los $\Obj d_i$ que añadimos
@@ -72,7 +68,7 @@ Sea ahora $!D_{n}$ la !!{formula} \iftag{prvEx}
 
 \begin{lem}
 \ollabel{lem:henkin}
-Todo conjunto consistente de oraciones~$\Gamma$ puede extenderse a un conjunto consistente
+Todo conjunto consistente~$\Gamma$ puede extenderse a un conjunto consistente
 saturado~$\Gamma'$.
 \end{lem}
 
@@ -100,8 +96,8 @@ inductivo, supóngase que $\Gamma_{n}$ es consistente, pero $\Gamma_{n+1} =
 \iftag{prvEx}
 {$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
 {$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
-donde $!A_n(x_n)$ es !!a{formula} de $\Lang{L'}$ cuya única variable libre
-posible es~$x_n$. Por la manera en que elegimos~$c_n$ (véase
+donde $!A_n(x_n)$ es !!a{formula} de $\Lang{L'}$ en la que solo está libre
+la variable~$x_n$. Por la manera en que elegimos~$c_n$ (véase
 \olref{defn:henkin-exp}), $c_n$ no aparece ni en~$!A_n(x_n)$ ni
 en~$\Gamma_n$.
 
@@ -160,7 +156,7 @@ verdaderas todas sus oraciones cuantificadas.
 \end{explain}
 
 \begin{prop}\ollabel{prop:saturated-instances}
-Supóngase que $\Gamma$ es un conjunto de oraciones completo, consistente y saturado, y que la única variable libre posible de $!A(x)$ es $x$.
+Supóngase que $\Gamma$ es completo, consistente y saturado.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ si y solo si $!A(t) \in
   \Gamma$ para al menos un término cerrado~$t$.}{}

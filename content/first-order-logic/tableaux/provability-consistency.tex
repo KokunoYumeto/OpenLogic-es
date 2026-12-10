@@ -22,12 +22,8 @@ demostración del teorema de completitud.
 \end{prop}
 
 \begin{proof}
-Existen conjuntos finitos $\Gamma_0,\Gamma_1 \subseteq \Gamma$ dados por
-  \begin{align*}
-    \Gamma_0 &= \{!B_1, \dots, !B_n\}, \\
-    \Gamma_1 &= \{!C_1, \dots, !C_m\},
-  \end{align*}
-  tales que
+Existen conjuntos finitos $\Gamma_0 = \{!B_1, \dots, !B_n\}$ y $\Gamma_1
+  =\{!C_1, \dots, !C_n\} \subseteq \Gamma$ tales que
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
@@ -94,9 +90,9 @@ inconsistente.
   tiene un tableau cerrado. Sustitúyase el supuesto
   \sFmla{\False}{!A} por \sFmla{\True}{\lnot !A}, e insértese después de los
   supuestos la conclusión de aplicar \TRule{\True}{\lnot} a
-  \sFmla{\True}{\lnot !A}. Toda !!{sentence} del !!{tableau} que se justificaba por
+  \sFmla{\False}{!A}. Toda !!{sentence} del !!{tableau} que se justificaba por
   referencia a la línea~$1$ del !!{tableau} anterior queda ahora justificada
-  por referencia a la línea~$n+2$. Por tanto, si el !!{tableau} anterior era
+  por referencia a la línea~$n+1$. Por tanto, si el !!{tableau} anterior era
   cerrado, el nuevo también lo es. Este demuestra que $\Gamma$ es
   inconsistente, pues las oraciones de todos los supuestos pertenecen a~$\Gamma$.
 \end{proof}

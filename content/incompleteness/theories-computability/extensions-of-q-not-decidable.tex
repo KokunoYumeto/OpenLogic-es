@@ -51,20 +51,20 @@ computable universal.
 
 Sea $R(x,y)$ la relación que se cumple si y solo si
 \begin{quote}
-$x$ codifica una fórmula $!D(u)$ cuya única variable libre posible es $u$, y $\Th{T}$ demuestra $!D(\num y)$.
+$x$ codifica una fórmula $!D(u)$, y $\Th{T}$ demuestra $!D(\num y)$.
 \end{quote}
 Puesto que suponemos que $\Th{T}$ es decidible, $R$ es computable. Mostremos que
 $R$ es universal. Si $S(y)$ es una relación computable cualquiera, entonces es
 representable en $\Th{Q}$ (y, por tanto, en $\Th{T}$) por una fórmula
 $!D_S(u)$. Entonces, para todo $n$, tenemos
 \begin{eqnarray*}
-S(n) & \lif & T \vdash !D_S(n) \\
+S(\num n) & \lif & T \vdash !D_S(\num n) \\
 & \lif & R(\Gn{!D_S(u)}, n)
 \end{eqnarray*}
 y
 \begin{eqnarray*}
-\lnot S(n) & \lif & T \vdash \lnot !D_S(n) \\
-& \lif & T \not\vdash !D_S(n) \quad \text{(pues $\Th{T}$ es
+\lnot S(\num n) & \lif & T \vdash \lnot !D_S(\num n) \\
+& \lif & T \not\vdash !D_S(\num n) \quad \text{(pues $\Th{T}$ es
   consistente)} \\
 & \lif & \lnot R(\Gn{!D_S(u)}, n).
 \end{eqnarray*}

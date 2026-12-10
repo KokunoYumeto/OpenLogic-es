@@ -23,7 +23,7 @@ resultante de~$!B \lif !A$ con la !!{proof} de~$!B$ para obtener
 \AxiomC{$\Discharge{!B}{x}$}
 \DeduceC{$!A$}
 \DischargeRule{\Intro{\lif}}{x}
-\UnaryInfC{$!B \lif !A$}
+\UnaryInfC{$!B \lif !C$}
 \AxiomC{}
 \DeduceC{$!B$}
 \RightLabel{\Elim{\lif}}
@@ -50,28 +50,23 @@ cada aparición no descargada de~$!B^x$ en~$\delta_1$ por~$\delta_2$.
 
 Siempre que $\delta_1$ y $\delta_2$ no tengan !!{formula}s de supuesto
 distintas etiquetadas con la misma etiqueta, y que ningún supuesto
-abierto de~$\delta_2$ contenga una variable propia de~$\delta_1$, y que
-ninguna etiqueta de un supuesto abierto de~$\delta_2$ se descargue
-en~$\delta_1$, la
+abierto de~$\delta_2$ contenga una variable propia de~$\delta_1$, la
 $\Subst{\delta_1}{\delta_2}{!B^x}$ resultante es una !!{proof} correcta,
-y sus supuestos abiertos son los de $\delta_1$, salvo los supuestos~$!B^x$
-reemplazados, junto con los de~$\delta_2$. Al injertar !!{proof}s, estas condiciones suelen
+y sus supuestos abiertos son los de $\delta_1$ junto con los de~$\delta_2$. Al injertar !!{proof}s, estas condiciones suelen
 satisfacerse. La primera se satisface siempre que $\delta_1$ y
 $\delta_2$ sean subdemostraciones de una !!{proof} mayor. Si no se
 satisface la segunda, podemos renombrar las variables propias de
-~$\delta_1$ para que se satisfaga. La tercera se consigue renombrando
-las etiquetas de descarga internas de~$\delta_1$.
+~$\delta_1$ para que se satisfaga.
 
 Una definición correspondiente se aplica a \Log{N2c} y~\Log{N2i}.
 
 \begin{defn}
 Si $\delta_1$ es una !!{proof} de \Log{N2c} (o una !!{proof} de
 \Log{N2i}) de~$x:!B, \Gamma_1 \Sequent !A$, y $\delta_2$ es una
-!!{proof} de \Log{N2c} (una !!{proof} de \Log{N2i}) de~$\Gamma_2
+!!{proof} de \Log{N1c} (una !!{proof} de \Log{N1i}) de~$\Gamma_2
 \Sequent !B$, entonces $\Subst{\delta_1}{\delta_2}{x:!B}$ es el
 resultado de sustituir por~$\delta_2$ cada axioma $x:!B \Sequent !B$
-de~$\delta_1$ cuyo supuesto~$x:!B$ no se descargue en~$\delta_1$,
-y de reemplazar $x:!B$ por $\Gamma_2$ en el contexto de cada secuente
+de~$\delta_1$ y añadir $\Gamma_2$ al contexto de cada secuente
 situado debajo de tales axiomas.
 \end{defn}
 
@@ -80,13 +75,12 @@ Si $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
 !A$ y $\delta_2 \Proves \Gamma_2 \Sequent !B$, entonces
 $\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
 !A$, siempre que ninguna variable propia de~$\delta_1$ aparezca
-en~$\Gamma_2$, las etiquetas de las dos demostraciones sean compatibles
-y ninguna etiqueta de~$\Gamma_2$ se descargue en~$\delta_1$.
+en~$\Gamma_2$.
 \end{prop}
 
 
 \begin{proof}
-  Por inducción sobre $\pheight{\delta_1}$.
+  Por inducción sobre $\pheight{\delta}$.
 \end{proof}
 
 \end{document}

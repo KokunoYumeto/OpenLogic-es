@@ -19,9 +19,8 @@ conclusión de (\Elim{\lor} o \Elim{\lexists}) y dependiendo de la
 inferencia de !!{elimination} de la que es premisa mayor.
 
 Por ejemplo, si las inferencias implicadas son \Elim{\lor} y
-\Elim{\land}, $!A \ident !B \land !C$ y hay una
-subdemostración~$\delta_1$ que termina como sigue; supongamos que el
-corte elegido es máximo:
+\Elim{\land}, $!A \ident !B \lor !C$ y hay una
+subdemostración~$\delta_1$ que termina en:
 \[
 \AxiomC{}
 \RightLabel{$\delta_2$}
@@ -74,16 +73,15 @@ $\delta_4$, o enteramente fuera de~$\delta_1$ en~$\delta$, permanece inalterado:
 sigue involucrando las mismas !!{formula}s y pasa por las mismas
 inferencias, por lo que, en particular, tiene el mismo rango y longitud que el
 corte correspondiente en~$\delta$. Así, el rango de corte de la nueva !!{proof} no
-ha aumentado. Si el rango se mantiene, la longitud de corte de la nueva
-!!{proof} es menor que la de la anterior; si desaparecen todos los cortes
-del rango anterior, el rango disminuye.
+ha aumentado, y la longitud de corte de la nueva !!{proof} es menor que la de la
+antigua !!{proof}.
 
 \begin{prob}
-Al aplicar esta conversión a un corte máximo, la longitud de al menos un corte se
+Después de una conversión de permutación, la longitud de al menos un corte se
 reduce en~$1$. Si permutamos \Elim{\land} a través de~\Elim{\lor},
-hay al menos dos segmentos de corte cuyas longitudes disminuyen, por lo que
-si el rango de corte se mantiene, la longitud de corte de la !!{proof}
-disminuye en al menos~$2$. ¿Puede la longitud de corte de !!a{proof} disminuir en más de~$2$
+en realidad hay dos segmentos de corte cuyas longitudes disminuyen, por lo que
+en este caso la longitud de corte de la !!{proof} disminuye en al menos~$2$.
+¿Puede la longitud de corte de !!a{proof} disminuir en más de~$2$
 mediante una sola permutación de este tipo? ¿Puede disminuir el \emph{rango} del corte?
 \end{prob}
 
@@ -380,19 +378,16 @@ Recuérdese, sin embargo, que suponemos que nuestras !!{proof}s son
 regulares: cada variable propia es la variable propia de una única
 inferencia y solo aparece por encima de la premisa menor de \Elim{\lexists}
 en la !!{proof}. En particular, $c$~no puede aparecer en $\delta_3$
-ni en~$\delta_4$. Tras duplicar la subdemostración, renombramos las
-variables propias de las copias para que la demostración resultante vuelva
-a ser regular.
+ni en~$\delta_4$.
 
 Este ejemplo muestra algo más: obsérvese que la nueva !!{proof} contiene dos
 copias de~$\delta_5$. Esto significa que, si $\delta_5$ contiene un corte máximo,
-¡podríamos \emph{no} haber reducido la longitud de corte! Por ello debemos asegurarnos
+¡\emph{no} hemos reducido la longitud de corte! Por ello debemos asegurarnos
 de aplicar una conversión de permutación solo cuando sabemos que no hay
 ningún corte máximo en $\delta_5$. Lo garantizaremos seleccionando siempre
 un corte máximo \emph{situado lo más arriba posible}, es decir, un corte máximo tal que la
 subdemostración (en este caso,~$\delta_1$) no contenga ningún corte máximo que
-termine estrictamente por encima de las premisas de la última inferencia
-de la subdemostración. Esto descarta la
+termine por encima de la última inferencia de la subdemostración. Esto descarta la
 posibilidad de que haya otros cortes máximos en~$\delta_5$ (o, de hecho,
 en $\delta_2$, $\delta_3$ o~$\delta_4$).
 

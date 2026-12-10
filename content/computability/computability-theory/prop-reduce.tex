@@ -44,7 +44,7 @@ Sean $A$ y $B$ conjuntos cualesquiera, y supóngase que $A \leq_m B$.
 \begin{proof}
 Sea $f$ una reducción muchos a uno de $A$ a~$B$. Para la primera
 afirmación, basta comprobar que, si $B$ es el dominio de una función
-computable parcial~$g$, entonces $A$ es el dominio de~$\comp{f}{g}$:
+parcial~$g$, entonces $A$ es el dominio de~$\comp{f}{g}$:
 \begin{align*}
 x \in A & \text{ si y solo si } f(x) \in B \\
 & \text{ si y solo si }  g(f(x)) \fdefined.
@@ -68,7 +68,7 @@ $\Complement{B}$.
 \end{prob}
 
 \begin{prob}
-Demuestre que, si $f$ es una reducción muchos a uno de $A$ a~$B$, entonces
+Demuestre que, si $f\colon A \to B$ es una reducción muchos a uno, entonces
 $\Char{A} = \comp{f}{\Char{B}}$.
 \end{prob}
 

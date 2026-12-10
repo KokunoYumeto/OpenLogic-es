@@ -67,8 +67,8 @@ El diagrama de estados corresponde a la función de transición siguiente:
 La máquina anterior se detiene únicamente cuando la entrada consta de un
 número par de marcas. En caso contrario, la máquina continúa funcionando
 (en teoría) indefinidamente. Para cualquier máquina y entrada, es posible
-seguir paso a paso las \emph{configuraciones} de la máquina; si esta se
-detiene, así se determina su salida. Más adelante daremos una definición formal de las configuraciones.
+seguir paso a paso las \emph{configuraciones} de la máquina para determinar
+la salida. Más adelante daremos una definición formal de las configuraciones.
 Por ahora, podemos concebirlas intuitivamente como una serie de diagramas
 que muestran el estado de la máquina en cualquier momento de su
 funcionamiento. Las configuraciones muestran el contenido de la cinta, el
@@ -86,7 +86,7 @@ como sigue:
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
 \]
 La configuración anterior es directa. Como puede verse, la máquina
-comienza en el estado~$q_0$, examinando el~$\TMstroke$ del extremo izquierdo.
+comienza en el estado uno, examinando el~$\TMstroke$ del extremo izquierdo.
 Esto se representa mediante un subíndice con el nombre del estado sobre el
 primer~$\TMstroke$. La instrucción aplicable en este punto es
 $\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$, por lo que la
@@ -171,7 +171,7 @@ Las tablas de máquinas son otra manera de representar máquinas de Turing.
 En ellas, el alfabeto de la cinta se muestra en el eje~$x$, y el conjunto
 de estados de la máquina a lo largo del eje~$y$. Dentro de la tabla, en la
 intersección de cada estado y símbolo, se escribe el resto de la
-instrucción: el nuevo símbolo, el nuevo estado y la dirección del
+instrucción: el nuevo estado, el nuevo símbolo y la dirección del
 movimiento. Las tablas de máquinas facilitan determinar en qué estado y
 para qué símbolo se detiene la máquina. Cada hueco de la tabla es un
 posible punto de parada de la máquina. A diferencia de los diagramas de
@@ -213,9 +213,8 @@ bloque de~$n$ $\TMstroke$ en la cinta, produce como salida un bloque de
 \begin{ex}
   \ollabel{ex:doubler} Antes de construir una máquina duplicadora, es
   importante idear una \emph{estrategia} para resolver el problema. Como
-  la máquina (tal como la hemos formulado) no puede almacenar en su
-  estado un número arbitrariamente grande de $\TMstroke$ leídos, debemos
-  encontrar una manera de llevar la cuenta
+  la máquina (tal como la hemos formulado) no puede recordar cuántos
+  $\TMstroke$ ha leído, debemos encontrar una manera de llevar la cuenta
   de todos los $\TMstroke$ de la cinta. Una posibilidad consiste en
   separar la salida de la entrada mediante un~$\TMblank$. La máquina puede
   entonces borrar el primer $\TMstroke$ de la entrada, recorrer el resto

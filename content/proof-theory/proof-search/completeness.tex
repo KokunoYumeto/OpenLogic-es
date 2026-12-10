@@ -10,8 +10,6 @@
 
 \olsection{Completitud}
 
-Trabajamos, como en el algoritmo anterior, en el lenguaje de primer orden
-sin identidad, con los símbolos lógicos de las reglas de \Log{G3c}.
 Mostramos ahora que el algoritmo de búsqueda de demostraciones es infalible, es decir, que si
 aborta o nunca se detiene, no hay ninguna !!{proof} del secuente
 inicial~$\Gamma \Sequent \Delta$. Para ello, definimos
@@ -31,11 +29,9 @@ $\Pi_0 \Sequent \Lambda_0$ es el secuente final $\Gamma \Sequent
 \Delta$, y $\Pi_{n+1} \Sequent \Lambda_{n+1}$ es una premisa de $\Pi_n
 \Sequent \Lambda_n$ generada en la etapa~$n+1$ para la cual el algoritmo
 no encuentra !!a{proof}. Evidentemente, tal premisa debe existir para
-cada~$n$ antes de un posible extremo finito de la rama; en la búsqueda
-infinita, la existencia de una rama que continúa indefinidamente se
-justifica a continuación mediante el lema de K\H{o}nig.
+cada~$n$, pues de otro modo el algoritmo habría encontrado !!a{proof}.
 Sea $C_n$ el conjunto de !!{constant}s asociado a~$\Pi_n
-\Sequent \Lambda_n$.
+\Sequent \Delta_n$.
 
 Si el algoritmo aborta en un secuente superior que consta solo de
 !!{formula}s atómicas, la rama que termina en ese secuente es una rama de
@@ -62,10 +58,10 @@ de~$\Gamma \Sequent \Delta$, si los hay, pero sin !!{variable}s.
 \item Si $c \in \Domain{M}$, $\Assign{c}{M} = c$.
 \item Si $f$ es un !!{function} de $m$ lugares en $\Gamma \Sequent \Delta$, y $t_1$,
 \dots, $t_m \in \Domain{M}$, entonces $\Assign{f}{M}(t_1, \dots, t_m) =
-f(t_1, \dots, t_m)$.
+f(t_1, \dots, t_n)$.
 \item Si $R$ es un !!{predicate} de $m$ lugares en $\Gamma \Sequent
 \Delta$, entonces $\Assign{R}{M} = \Setabs{\tuple{t_1, \dots, t_m} \in
-\Domain{M}^m}{R(t_1, \dots, t_m) \in \Theta}$.
+\Domain{M}^n}{R(t_1, \dots, t_n) \in \Theta}$.
 \end{enumerate}
 $\Struct{M}$ es un \emph{modelo de términos} porque su dominio es un conjunto de
 términos, y los !!{constant}s y !!{function}s se interpretan de modo que
@@ -108,22 +104,21 @@ Para el paso inductivo, supongamos que (1) y (2) se cumplen para todas las !!{fo
 de !!{depth} menor que~$!A$. Demostramos (1) y (2) para $!A$
 distinguiendo casos.
 
-Obsérvese primero que, para $!A$ no atómica, cuando $!A^i$ aparece en $\Pi_n \Sequent \Lambda_n$, entonces
+Obsérvese primero que, cuando $!A^i$ aparece en $\Pi_n \Sequent \Lambda_n$, entonces
 $!A^i$ también aparece en $\Pi_{n+1} \Sequent \Lambda_{n+1}$, salvo que $i$ sea
-el índice más pequeño entre las fórmulas no atómicas de $\Pi_n \Sequent \Lambda_n$.
-Como ese mínimo entre las fórmulas no atómicas aumenta en los secuentes superiores añadidos en cada etapa, finalmente
+el índice más pequeño de $\Pi_n \Sequent \Lambda_n$.
+Como el índice más pequeño aumenta en los secuentes superiores añadidos en cada etapa, finalmente
 llegamos a un $\Pi_n \Sequent \Lambda_n$ en el que aparece $!A^i$ e $i$ es
-el índice más pequeño entre las fórmulas no atómicas. En la etapa $n+1$, el algoritmo reduce~$!A^i$. En
+el índice más pequeño. En la etapa $n+1$, el algoritmo reduce~$!A^i$. En
 otras palabras, si $!A \in \Theta$, entonces, para algún $n$, $\Pi_n = \Pi_n',
-!A^i$ e $i$ es el índice más pequeño entre las fórmulas no atómicas. Y si $!A \in \Xi$, entonces, para
-algún $n$, $\Lambda_n = \Lambda_n', !A^i$ e $i$~es el índice más pequeño entre las fórmulas no atómicas.
-En los casos siguientes, $k$ denota el índice máximo del secuente que se reduce.
+!A^i$ e $i$ es el índice más pequeño. Y si $!A \in \Xi$, entonces, para
+algún $n$, $\Lambda_n = \Lambda_n', !A^i$ e $i$~es el índice más pequeño.
 
 \begin{enumerate}
   \item $!A \in \Theta$ y $!A \ident !B \land !C$. Entonces, para algún
   $n$, $\Pi_n = \Pi_n', (!B \land !C)^i$. $\Pi_{n+1} \Sequent
   \Lambda_{n+1}$ es la premisa correspondiente de~\LeftR{\land}, es decir,
-  $\Pi_{n+1} = \Pi_n', !B^{k+1}, !C^{k+2}$. Por consiguiente, $!B, !C \in
+  $\Pi_{n+1} = \Pi_n', !B^k, !C^{k+1}$. Por consiguiente, $!B, !C \in
   \Theta$. Por hipótesis de inducción, $\Sat{M}{!B}$ y $\Sat{M}{!C}$.
   Por definición de $\Sat{M}{}$, tenemos $\Sat{M}{!B \land !C}$.
 
@@ -131,8 +126,8 @@ En los casos siguientes, $k$ denota el índice máximo del secuente que se reduc
   $\Lambda_n = \Lambda_n', !B \land !C$. $\Pi_{n+1} \Sequent
   \Lambda_{n+1}$ es una de las dos premisas de~\RightR{\land} con
   conclusión $\Pi_n \Sequent \Lambda'_n, !B \land !C$, es decir,
-  $\Lambda_{n+1} = \Lambda_n', !B^{k+1}$ o $\Lambda_{n+1} = \Lambda_n',
-  !C^{k+1}$. Por consiguiente, o bien $!B \in \Xi$, o bien $!C \in \Xi$. Por
+  $\Lambda_{n+1} = \Lambda_n', !B^k$ o $\Lambda_{n+1} = \Lambda_n',
+  !C^k$. Por consiguiente, o bien $!B \in \Xi$, o bien $!C \in \Xi$. Por
   hipótesis de inducción, o bien $\Sat/{M}{!B}$, o bien $\Sat/{M}{!C}$. Por
   definición de $\Sat{M}{}$, tenemos $\Sat/{M}{!B \land !C}$.
   
@@ -142,7 +137,7 @@ En los casos siguientes, $k$ denota el índice máximo del secuente que se reduc
   \item $!A \in \Theta$ y $!A \ident \lexists[x][!B(x)]$. Entonces, para
   algún $n$, $\Pi_n = \Pi_n', \lexists[x][!B(x)]^i$. $\Pi_{n+1}
   \Sequent \Lambda_{n+1}$ es la premisa correspondiente
-  de~\LeftR{\lexists}, es decir, $\Pi_{n+1} = \Pi_n', !B(c)^{k+1}$ para
+  de~\LeftR{\lexists}, es decir, $\Pi_{n+1} = \Pi_n', !B(c)^k$ para
   algún~$c$. Por consiguiente, $!B(c) \in \Theta$ y~$c \in C$. Por
   hipótesis de inducción, $\Sat{M}{!B(c)}$. Por definición de
   $\Sat{M}{}$, tenemos $\Sat{M}{\lexists[x][!B(x)]}$.

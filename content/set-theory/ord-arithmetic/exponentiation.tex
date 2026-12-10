@@ -16,7 +16,7 @@ Definamos un buen orden sobre $\text{finfun}(\alpha,\beta)$ mediante $f
 \sqsubset g$ si y solo si $f \neq g$ y $f(\gamma_0) < g(\gamma_0)$, donde
 $\gamma_0 = \text{max}\Setabs{\gamma \in \alpha}{f(\gamma) \neq
 g(\gamma)}$. Entonces podemos definir $\ordexpo{\alpha}{\beta}$ como
-$\ordtype{\text{finfun}(\beta, \alpha), \sqsubset}$. Potter utiliza
+$\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$. Potter utiliza
 esta definición explícita e inmediatamente explica:
 \begin{quote}
 	La elección de este orden viene determinada únicamente por nuestro
@@ -28,7 +28,7 @@ esta definición explícita e inmediatamente explica:
 Exactamente. Explicamos la suma como ``una copia de $\alpha$ seguida de
 una copia de $\beta$'', y la multiplicación como ``una secuencia de tipo
 $\beta$ de copias de $\alpha$''. Pero no tenemos nada conciso que decir
-sobre $\text{finfun}(\beta, \alpha)$. Por eso, en su lugar ofreceremos
+sobre $\text{finfun}(\alpha, \gamma)$. Por eso, en su lugar ofreceremos
 la definición de la exponenciación ordinal directamente \emph{por}
 recursión transfinita, es decir:
 
@@ -36,8 +36,7 @@ recursión transfinita, es decir:
 \begin{align*}
 	\ordexpo{\alpha}{0} &= 1\\
 	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
-	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{cuando $\beta$ es un ordinal límite y $\alpha \neq 0$}\\
-\ordexpo{0}{\beta} &= 0 & & \text{cuando $\beta$ es un ordinal límite}
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{cuando $\beta$ es un ordinal límite}
 \end{align*}
 \end{defn}
 
@@ -53,7 +52,7 @@ los números naturales: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$.
 
 \begin{prob}
 Mediante inducción transfinita, demuestre que, si definimos
-$\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\beta, \alpha),
+$\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\alpha, \beta),
 \sqsubset}$, obtenemos las ecuaciones de recursión de
 \olref[sth][ord-arithmetic][expo]{ordexporecursion}.
 \end{prob}

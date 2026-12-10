@@ -34,7 +34,7 @@
   entrada~$w$, podemos construir del mismo modo un modelo finito~$\Struct M'$.
   Supongamos que $M$, iniciada con la entrada~$w$, se detiene después de~$k$
   pasos. Tomemos como dominio~$\Domain{M'}$ el conjunto $\{0, \dots, n\}$,
-  donde $n$ es el mayor de~$k$ y la longitud de~$w$, más~$1$, y sea
+  donde $n$ es el mayor de~$k$ y la longitud de~$w$, y sea
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -67,9 +67,9 @@
 
   \begin{prob}
     Sea $M$ una máquina de Turing con el único estado $q_0$ y la única
-    instrucción $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$.
+    instrucción $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$.
     Sean $\Domain{M''} = \{0, 1, 2\}$, $\Assign{\prime}{M''}(0) =
-    \Assign{\prime}{M''}(1) = 1$ y $\Assign{\prime}{M''}(2) = 2$, y
+    \Assign{\prime}{M'}(1) = 1$ y $\Assign{\prime}{M''}(2) = 2$, y
     $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$.
     Defina $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
     S_{\TMblank}}{M''}$ y $\Assign{\Obj S_{\TMendtape}}{M''}$ de modo
@@ -115,7 +115,7 @@ Para lo que sigue, sea $!A(x, y)$ como antes, y sea
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x', y) \land !B(y'))) \land {}\\
+!A(x, y))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -179,14 +179,14 @@ máquina de Turing~$M$ y la entrada~$w$.
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{si y solo si $x < y$ o $x = y = n$,}
   \end{align*}
-  donde $n = \max(k,\len{w}) + 1$ y $k$~es el menor número tal que $M$, iniciada
+  donde $n = \max(k,\len{w})$ y $k$~es el menor número tal que $M$, iniciada
   con la entrada~$w$, se ha detenido después de~$k$ pasos. Dejamos como
   ejercicio la verificación de que $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{proof}
 
 \begin{prob}
   Complete la demostración de \olref[tur][und][tra]{lem:halts-sat} probando
-  que $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
+  que $\Sat{M'}{!T(M,w) \land E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -197,14 +197,14 @@ máquina de Turing~$M$ y la entrada~$w$.
 \begin{proof}
   Mostramos la contrapositiva. Supongamos que $M$, iniciada con~$w$, no se
   detiene. Si $!T'(M,w) \land !E(M,w)$ no tiene ningún modelo, hemos terminado.
-  Supongamos, pues, que $\Struct{M}$ es un modelo de~$!T'(M,w) \land !E(M, w)$.
+  Supongamos, pues, que $\Struct{M}$ es un modelo de~$!T(M,w) \land !E(M, w)$.
   Debemos mostrar que no puede ser finito.
   
   Podemos demostrar, igual que en \olref[ver]{lem:config}, que, si~$M$,
   iniciada con la entrada~$w$, no se ha detenido después de~$n$ pasos, entonces
-  $!T'(M,w) \Entails !C(M, w, n)$, y además $!T'(M,w) \Entails !B(\num{n})$
-  si $n>0$. Puesto que $M$, iniciada con la entrada~$w$, no se detiene,
-  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ para todo~$n>0$. Obsérvese que, por
+  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$. Puesto que $M$, iniciada
+  con la entrada~$w$, no se detiene, $!T'(M,w) \Entails !C(M, w, n) \land
+  !B(\num{n})$ para todo~$n \in \Nat$. Obsérvese que, por
   \olref[rep]{prop:mlessk}, $!T'(M,w) \Entails \num{k} < \num{n}$ para
   todo~$k < n$. Además, $!B(\num{n}) \Entails \num{k} < \num{n} \lif
   \eq/[\num{k}][\num{n}]$. Por tanto, $\Sat{M}{\eq/[\num{k}][\num{n}]}$ para
@@ -217,7 +217,7 @@ máquina de Turing~$M$ y la entrada~$w$.
 \begin{prob}
   Complete la demostración de \olref[tur][und][tra]{lem:sat-halts} probando
   que, si~$M$, iniciada con la entrada~$w$, no se ha detenido después de~$n$
-  pasos y $n>0$, entonces $!T'(M,w) \Entails !B(\num{n})$.
+  pasos, entonces $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Teorema de Trakhtenbrot]
@@ -238,9 +238,8 @@ máquina de Turing~$M$ y la entrada~$w$.
 \end{proof}
 
 \begin{cor}\ollabel{cor:fproof-incomp}%
-  No puede haber ningún sistema de !!{derivation} con derivaciones
-  efectivamente enumerables que sea correcto y completo para la validez
-  \emph{finita}, es decir, un sistema de !!{derivation} de este tipo que
+  No puede haber ningún sistema de !!{derivation} que sea correcto y completo
+  para la validez \emph{finita}, es decir, un sistema de !!{derivation} que
   tenga $\Proves !B$ si y solo si $\Sat{M}{!B}$ para toda !!{structure}
   finita~$\Struct{M}$.
 \end{cor}
@@ -254,9 +253,8 @@ máquina de Turing~$M$ y la entrada~$w$.
   satisface en toda !!{structure} finita si y solo si $\lnot !B$ no es
   finitamente satisfacible. Explique por qué la satisfacibilidad finita es
   semidecidible en el sentido de \olref[tur][und][uns]{thm:valid-ce}. Use esto
-  para argumentar que, si hubiera un sistema de !!{derivation} correcto y
-  completo para la validez finita cuyas derivaciones pudieran enumerarse
-  efectivamente, la satisfacibilidad finita sería decidible.
+  para argumentar que, si hubiera un sistema de !!{derivation} para la validez
+  finita, entonces la satisfacibilidad finita sería decidible.
 \end{prob}
 
 

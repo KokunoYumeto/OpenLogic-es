@@ -65,7 +65,7 @@ correcta, aunque la primera \Intro{\lif} no descarga ningún
 supuesto:
 \[
 \AxiomC{$\Discharge{!A}{y}$}
-\RightLabel{\Intro{\lif}}
+\DischargeRule{\Intro{\lif}}{x}
 \UnaryInfC{$!B \lif !A$}
 \DischargeRule{\Intro{\lif}}{y}
 \UnaryInfC{$!A \lif (!B \lif !A)$}
@@ -128,8 +128,8 @@ solo es correcta si $c$~no aparece en ningún supuesto abierto distinto
 del supuesto descargado~$!A(c)$, no aparece en~$!B$ y no aparece
 en~$!A$. Esto se denomina la \emph{condición de variable propia}.
 
-Las !!{proof}s de \Log{N1c} y~\Log{N1i} son árboles finitos de fórmulas
-generados inductivamente a partir de supuestos mediante las reglas de
+Las !!{proof}s de \Log{N1c} y~\Log{N1i} son árboles finitos de secuentes
+generados inductivamente a partir de axiomas mediante las reglas de
 inferencia. Cada hoja es un supuesto, posiblemente marcado con una
 etiqueta de descarga, y toda otra !!{formula} se sigue de las
 !!{formula}s situadas inmediatamente encima mediante una de las reglas de inferencia del
@@ -175,7 +175,7 @@ Las \emph{!!{proof}s} de \Log{N1c} y~\Log{N1i} son árboles finitos de
   \DeduceC{$!A_2$}
   \AxiomC{}
   \RightLabel{$\delta_3$}
-  \DeduceC{$!A_3$}
+  \DeduceC{$!A_2$}
   \RightLabel{$R$}
   \TrinaryInfC{$!A$}
   \DisplayProof
@@ -188,7 +188,7 @@ Las \emph{!!{proof}s} de \Log{N1c} y~\Log{N1i} son árboles finitos de
   \emph{supuestos abiertos} de la !!{proof} si son supuestos abiertos
   de $\delta_1$, $\delta_2$ o~$\delta_3$, salvo las ocurrencias
   descargadas por la regla. Si la regla está etiquetada con~$x$ (o
-  $x\, y$), entonces, para \Intro{\lif}, \Intro{\lnot} y~\FalseCl, se trata de todos los supuestos
+  $x\, y$), entonces, para \Intro{\lif} y~\Intro{\lnot}, se trata de todos los supuestos
   abiertos de~$\delta_1$ etiquetados con~$x$; para \Elim{\lexists}, de
   todos los supuestos abiertos etiquetados con~$x$ en~$\delta_2$; para \Elim{\lor}, de
   todos los supuestos abiertos etiquetados con~$x$ en~$\delta_2$ y todos los supuestos
@@ -199,7 +199,7 @@ Las \emph{!!{proof}s} de \Log{N1c} y~\Log{N1i} son árboles finitos de
 Las !!{proof}s usadas en la construcción inductiva de !!a{proof} se
 denominan sus \emph{subdemostraciones}. Las subdemostraciones que terminan en las
 premisas de una inferencia se denominan las \emph{subdemostraciones
-inmediatas} de la inferencia. Las reglas de \Log{N1c} y \Log{N1i}
+inmediatas} de la inferencia. Las reglas de \Log{N2c} y \Log{N2i}
 se dan en \olref{tab:N1}.
 
 \subfile{rules-N1}
@@ -244,7 +244,7 @@ aplicando una de las dos versiones de~\Elim{\land}
 Las subdemostraciones inmediatas de la última inferencia de~$\delta_2$ y
 de~$\delta_3$ coinciden: $!A \land !B$. Ambas !!{proof}s tienen la
 ocurrencia de $!A\land !B$ como supuesto abierto. Tenemos
-$\pheight{\delta_2} = \pheight{\delta_3} = 1$.
+$\pheight{\delta_1} = \pheight{\delta_2} = 1$.
 
 La regla \Intro{\land} exige dos premisas de la forma $!B$ y $!A$
 para justificar una conclusión de la forma~$!B \land !A$. Por tanto, la siguiente

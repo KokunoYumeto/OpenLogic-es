@@ -17,7 +17,7 @@ que tiene la propiedad de Church--Rosser.
   La reducción paralela ($\bredpar$) de términos se define inductivamente como sigue:
   \begin{enumerate}
     \item \ollabel{defn:bredpar1} $x \bredpar x$.
-    \item \ollabel{defn:bredpar2} Si $N \bredpar N'$, entonces
+    \item \ollabel{defn:bredpar2} Si $N \xrightarrow{\beta} N'$, entonces
       $\lambd[x][N] \bredpar \lambd[x][N']$.
     \item \ollabel{defn:bredpar3} Si $P \bredpar P'$ y $Q \bredpar Q'$,
       entonces $PQ \bredpar P'Q'$.
@@ -86,7 +86,7 @@ $(\lambd[f][fx])(\lambd[y][y])$ es $(\lambd[y][y])x$, no el término mismo.
       $\Subst{(\lambd[x][N])}{R}{y} \bredpar
       \Subst{(\lambd[x][N'])}{R'}{y}$, es decir,
       $\lambd[x][\Subst{N}{R}{y}] \bredpar
-      \lambd[x][\Subst{N'}{R'}{y}]$. Esto se sigue inmediatamente de
+      \lambd[x][\Subst{N'}{R}{y}]$. Esto se sigue inmediatamente de
       \olref{defn:bredpar2} y de la hipótesis de inducción.
     \item El último paso es \olref{defn:bredpar3}: ejercicio.
     \item El último paso es \olref{defn:bredpar4}: $M$ es

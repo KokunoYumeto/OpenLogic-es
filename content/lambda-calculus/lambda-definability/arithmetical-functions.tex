@@ -1,5 +1,5 @@
 % Parte: lambda-calculus
-% Capítulo: lambda-definablity
+% Capítulo: lambda-definability
 % Sección: arithmetical-functions
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -26,8 +26,8 @@ Un término que !!{lambda define}s la función sucesor es
     si el argumento $a$ es un numeral de Church, se reduce a uno. Considérese:}
    (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
    \lambd[fx][f ({\num{n}} f x)].
-   \intertext{El término incrustado $\num{n}fx$ contiene un redex, ya que
-     $\num{n}$ es $\lambd[fx][f^nx]$. Por tanto, $\num{n}fx \red f^nx$ y,
+   \intertext{El término incrustado $\num{n}fx$ es un redex, ya que
+     $\num{n}$ es $\lambd[fx][f^nx]$. Por tanto, $\num{n}fx \redone f^nx$ y,
      para el término completo, tenemos}
    \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
 \end{align*}
@@ -69,14 +69,14 @@ La suma está $\lambd$-definida por los términos
   $x$ y devuelve $af(bfx)$. Si $a$ y $b$ son los numerales de Church
   $\num{n}$ y $\num{m}$, esto se reduce a $f^{n+m}(x)$, que es idéntico a
   $f^{n}(f^{m}(x))$. O bien, paso a paso:}
-  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \red
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
   \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
-  & \red \lambd[fx][\num{n}\, f (f^m x)] \\
-  & \red \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
 \intertext{La segunda representación de la suma, $\fn{Add'}$, funciona de
   otro modo. Aplicada a dos numerales de Church $\num{n}$ y $\num{m}$,}
 \fn{Add}' \num n \,\num m
-& \red \num{n}\, \fn{Succ}\, \num{m}.
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
 \intertext{Pero $\num{n} f x$ siempre se reduce a $f^n(x)$. Por tanto,}
   \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
 \end{align*}

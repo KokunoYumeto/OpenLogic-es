@@ -13,8 +13,6 @@
 \olfileid[es]{fol}{com}{mcs}
 \olsection{Conjuntos maximalmente consistentes de \usetoken{p}{sentence}}
 
-En esta sección se fija un lenguaje: todos los conjuntos considerados contienen oraciones de ese mismo lenguaje, y $!A$ y $!B$ representan oraciones de él.
-
 \begin{defn}[Conjunto maximalmente consistente]
 \ollabel{mcs}
 Un conjunto~$\Gamma$ de !!{sentence}s es \emph{maximalmente consistente} si y solo si
@@ -44,7 +42,7 @@ consistente~$\Gamma^*$, y un conjunto maximalmente consistente contiene, para ca
 !!{sentence}~$!A$, o bien $!A$, o bien su negación $\lnot !A$. Esto vale, en
 particular, para las !!{sentence}s atómicas; por tanto, a partir de un
 conjunto maximalmente consistente en un lenguaje ampliado adecuadamente
-mediante !!{constant}s y provisto además de los testigos de Henkin necesarios, podemos construir !!a{structure} en la que la
+mediante !!{constant}s, podemos construir !!a{structure} en la que la
 interpretación de los !!{predicate}s se define de acuerdo con cuáles
 !!{sentence}s atómicas pertenecen a~$\Gamma^*$. Puede demostrarse entonces
 que esta !!{structure} hace verdaderas todas las !!{sentence}s de~$\Gamma^*$
@@ -125,7 +123,7 @@ $(!A \lor !B) \in \Gamma$ si y solo si $!A \in \Gamma$ o $!B \in \Gamma$.
 Para la contrapositiva de la implicación de izquierda a derecha, supongamos
 que $!A \notin \Gamma$ y $!B \notin \Gamma$. Queremos mostrar que
 $(!A \lor !B) \notin \Gamma$. Como $\Gamma$ es maximalmente consistente,
-$\Gamma \cup \{!A\} \Proves \lfalse$ y $\Gamma \cup \{!B\} \Proves \lfalse$. Además, por \olref{prop:mcs-either-or}, $\lnot !A$ y $\lnot !B$ pertenecen a $\Gamma$. Por el primer apartado de
+$\Gamma \cup \{!A\} \Proves \lfalse$ y $\Gamma \cup \{!B\} \Proves \lfalse$. Por
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor},prfAX/{fol:axd:ppr:prop:provability-lor},prfTab/{fol:tab:ppr:prop:provability-lor}},
 $\Gamma \cup \{(!A \lor !B)\}$ es inconsistente. Por tanto,
 $(!A \lor !B) \notin \Gamma$, como se requería.

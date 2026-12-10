@@ -25,7 +25,7 @@ que en~$\Struct{N}$, es decir, $\Assign{<}{N}$, es decidible.
 Los modelos no estándar de teorías aritméticas como $\Th{Q}$ y $\Th{PA}$
 deben contener elementos no estándar. Por tanto, sus dominios contienen
 habitualmente !!{element}s además de~$\Nat$. Sin embargo, toda
-!!{structure} infinita numerable puede construirse sobre cualquier conjunto
+!!{structure} numerable puede construirse sobre cualquier conjunto
 !!{denumerable}, incluido~$\Nat$. Por ello también existen modelos no
 estándar con dominio~$\Nat$. En tales modelos~$\Struct{M}$, naturalmente,
 al menos algunos números no pueden desempeñar sus papeles habituales, pues
@@ -63,11 +63,11 @@ dominio era $\Domain{K} = \Nat
   \end{cases}\\
   \Assign{<}{K} & =
   \Setabs{\tuple{x,y}}{x, y \in \Nat \text{ y } x<y} \cup
-  \Setabs{\tuple{x,a}}{x \in \Domain{K}}
+  \Setabs{\tuple{x,a}}{n \in \Domain{K}}
 \end{align*}
 Pero $\Domain{K}$ es !!{denumerable} y, por tanto, equinumeroso con~$\Nat$.
 Por ejemplo, $g\colon \Nat \to \Domain{K}$, donde $g(0) = a$ y
-$g(n) = n-1$ para $n>0$, es !!a{bijection}. Podemos convertirla en un
+$g(n) = n+1$ para $n>0$, es !!a{bijection}. Podemos convertirla en un
 isomorfismo entre un modelo nuevo~$\Struct{K'}$ de~$\Th{Q}$ y $\Struct{K}$.
 En $\Struct{K'}$ debemos asignar funciones y relaciones diferentes a los
 símbolos de~$\Lang{L_A}$, pues distintos !!{element}s de~$\Nat$ desempeñan
@@ -115,7 +115,7 @@ para los modelos de~$\Th{TA}$).
 \end{explain}
 
 \begin{thm}[Teorema de Tennenbaum]
-$\Struct{N}$ es, salvo isomorfismo, el único modelo computable de~$\Th{PA}$.
+$\Struct{N}$ es el único modelo computable de~$\Th{PA}$.
 \end{thm}
   
 \end{document}

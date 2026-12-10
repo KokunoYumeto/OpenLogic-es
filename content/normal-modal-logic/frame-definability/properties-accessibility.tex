@@ -1,5 +1,5 @@
 % Part: normal-modal-logic
-% Chapter: frame-correspondence
+% Chapter: frame-definability
 % Section: properties-accessibility
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -26,7 +26,7 @@ relaciones de accesibilidad y las fórmulas cuya verdad garantizan.
 \begin{table}[t]
     \begin{tabular}{| l || l |}
       \hline
-      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots es verdadera en~$\mModel{M}$:}} \\
+      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots{} es verdadera en~$\mModel{M}$:}} \\
       \hline \hline
       \emph{serial}: $\forall u \exists v Ruv$ & \hbox to.43\textwidth
            {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
@@ -94,7 +94,7 @@ no se cumplen: no es cierto que, si un modelo verifica un esquema, la
 relación de accesibilidad de ese modelo tenga la propiedad
 correspondiente. En el caso de \Ax{T} y los modelos reflexivos, es fácil
 dar un ejemplo de un modelo en el que falle el propio \Ax{T}: sean
-$W = \{w\}$, $R = \emptyset$ y $V(p) = \emptyset$. Entonces $R$ no es reflexiva, pero
+$W = \{w\}$ y $V(p) = \emptyset$. Entonces $R$ no es reflexiva, pero
 $\mSat{M}{\Box p}[w]$ y $\mSat/{M}{p}[w]$. Aquí, sin embargo, solo
 tenemos una instancia de \Ax{T} que falla en~$\mModel{M}$; otras
 instancias, por ejemplo $\Box \lnot p \lif \lnot p$, son verdaderas. Es
@@ -103,8 +103,9 @@ de~\Ax{T} sea verdadera en~$\mModel{M}$ y $\mModel{M}$ no sea reflexivo.
 Pero también existen tales modelos:
 
 \begin{prop}\ollabel{prop:reflexive}
-  Sea $\mModel{M} = \tuple{W, R, V}$ un modelo con dos mundos distintos, $W = \{u, v\}$,
-  relacionados exactamente por $R = \{\tuple{u, v}, \tuple{v, u}\}$. Supongamos que, para todo $p$,
+  Sea $\mModel{M} = \tuple{W, R, V}$ un modelo tal que $W = \{u, v\}$,
+  donde los mundos $u$ y $v$ están relacionados por $R$: es decir, tanto
+  $Ruv$ como $Rvu$. Supongamos que, para todo $p$,
   $u \in V(p) \Leftrightarrow v \in V(p)$. Entonces:
   \begin{enumerate}
   \item Para toda fórmula $!A$, $\mSat{M}{!A}[u]$ si y solo si
@@ -145,7 +146,7 @@ mundo~$t$ tanto desde $u$ como desde~$v$; esto se denomina a veces
 \begin{table}[t]
     \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
       \hline
-      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots es verdadera en~$\mModel{M}$:}} \\
+      {\emph{Si $R$ es \dots}} & {\emph{entonces \dots{} es verdadera en~$\mModel{M}$:}} \\
       \hline \hline
       \emph{parcialmente funcional}: & 
       \multirow{2}{*}{$\Diamond p \lif \Box p$} \\

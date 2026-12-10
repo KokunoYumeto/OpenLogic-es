@@ -65,7 +65,7 @@ $\Lang{L}$ a $\Lang{L} \cup \{P\}$ tal que $\Assign{P}{M'} = R$, y de modo
 análogo para $\Expan{M}{R'}$.
 
 \begin{thm}[Teorema de definibilidad de Beth] Un conjunto $\Sigma(P)$ de
-  !!{sentence}s de $\Lang{L} \cup\{P\}$ define implícitamente a $P$ si y solo
+  !!{formula}s de $\Lang{L} \cup\{P\}$ define implícitamente a $P$ si y solo
   si $\Sigma(P)$ define explícitamente a $P$.
 \end{thm}
 
@@ -79,7 +79,7 @@ relaciones
     [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
 \end{align*}
 y se sigue la conclusión. Para el recíproco, supongamos que $\Sigma(P)$
-define implícitamente a $P$. Primero añadimos !!{constant}s nuevos y distintos $c_1$,
+define implícitamente a $P$. Primero añadimos !!{constant}s $c_1$,
 \dots,~$c_n$ a $\Lang{L}$. Entonces
 \[
 \Sigma(P) \cup \Sigma(P') \Entails
@@ -96,7 +96,7 @@ $!A(P) \in \Delta_0$ o bien $!A(P') \in \Delta_1$, y sea $!D(P')$ la
 conjunción de todas las !!{sentence}s $!A(P')$ tales que
 $!A(P) \in \Delta_0$ o bien $!A(P') \in \Delta_1$. Entonces
 $!D(P) \land !D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$.
-Podemos reordenar esto de modo que $P$ aparezca solo a la izquierda y $P'$ solo a la derecha de
+Podemos reordenar esto de modo que cada !!{predicate} aparezca en un lado de
 $\Entails$:
 \[
 !D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails

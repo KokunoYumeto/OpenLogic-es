@@ -1,5 +1,5 @@
 % Part: normal-modal-logic
-% Chapter: frame-correspondence
+% Chapter: frame-definability
 % Section: first-order-definability
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -53,21 +53,18 @@ secuencia infinita $w_1$, $w_2$, \dots{} tal que $Rw_1w_2$, $Rw_2w_3$,
 Sin embargo, no existe ninguna !!{formula} de primer orden que defina las
 relaciones transitivas e inversamente bien fundadas. Supongamos, en
 efecto, que~$\Sat{M}{!F}$ si y solo si $R = \Assign{Q}{M}$ es transitiva
-e inversamente bien fundada. Ampliemos el lenguaje con nuevos símbolos de constante $a_1$, $a_2$, \dots.
-Para $n\geq 2$, sea $!A_n$ la !!{formula}
+e inversamente bien fundada. Sea $!A_n$ la !!{formula}
 \[
 (\Atom{Q}{a_1,a_2} \land \dots \land
     \Atom{Q}{a_{n-1},a_{n}})
 \]
-Para $n=1$, tomamos como $!A_1$ una tautología, que corresponde a la conjunción vacía.
 Considérese ahora el conjunto de !!{formula}s
 \[
 \Gamma = \{!F, !A_1, !A_2, \dots\}.
 \]
 Todo subconjunto finito de $\Gamma$ es satisfacible: sea $k$ el mayor
-índice de una fórmula $!A_k$ del subconjunto, o bien $k=1$ si no hay
-ninguna. Tomemos $\Domain{M_k} = \{1, \dots, k\}$,
-$\Assign{a_i}{M_k} = \min(i,k)$ para todo $i\geq 1$ y $\Assign{Q}{M_k} = <$. Como $<$
+tal que $!A_k$ esté en el subconjunto, $\Domain{M_k} = \{1, \dots, k\}$,
+$\Assign{a_i}{M_k} = i$ y $\Assign{Q}{M_k} = <$. Como $<$
 sobre $\{1, \dots, k\}$ es transitiva e inversamente bien fundada,
 $\Sat{M_k}{!F}$. Por construcción, $\Sat{M_k}{!A_i}$ para todo $i \le
 k$. Por el teorema de compacidad de la lógica de primer orden, $\Gamma$

@@ -49,8 +49,8 @@ Supongamos que $\Pow{\PosInt}$ fuera !!{enumerable} y, por tanto, que
 existiera una enumeración suya, $Z_{1}$, $Z_{2}$, $Z_{3}$, \dots
 
 Definimos la función $f \colon \Pow{\PosInt} \to \Bin^\omega$ haciendo que
-$f(Z)$ sea la secuencia $s$ tal que $s(n) = 1$ si y solo si $n \in
-Z$, y $s(n) = 0$ en caso contrario. Esto define claramente una función,
+$f(Z)$ sea la secuencia $s_{k}$ tal que $s_{k}(n) = 1$ si y solo si $n \in
+Z$, y $s_k(n) = 0$ en caso contrario. Esto define claramente una función,
 pues, siempre que $Z \subseteq \PosInt$, todo $n \in \PosInt$ o bien es
 !!a{element} de $Z$ o bien no lo es. Por ejemplo, el conjunto $2\PosInt =
 \{2, 4, 6, \dots\}$ de los números positivos pares se aplica a la secuencia
@@ -92,7 +92,7 @@ que la función~$f$ debe ser !!{surjective}; de lo contrario, el argumento
 no funciona: no estaría garantizado que $f(x_1)$, $f(x_2)$, \dots{}
 incluyera todos los !!{element}s de~$B$. Por ejemplo,
 \[
-h(n) = \underbrace{000\dots0}_{\text{$n$ ceros}}111\dots
+h(n) = \underbrace{000\dots0}_{\text{$n$ ceros}}
 \]
 define una función $h\colon \PosInt \to \Bin^\omega$, pero $\PosInt$ es
 !!{enumerable}.

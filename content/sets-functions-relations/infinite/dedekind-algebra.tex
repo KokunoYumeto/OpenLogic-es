@@ -32,7 +32,7 @@ primer orden (véase más arriba). Pero no podemos tratar
 El avance decisivo de Dedekind consistió en reformular la condición
 \olref{repeatedapplication}, en términos conjuntistas, del siguiente modo:
 \begin{enumerate}
-	\item[3$'$.] Los números naturales son el menor conjunto que contiene a $0$ y es
+	\item[3$'$.] Los números naturales son el menor conjunto que es
 	\emph{cerrado bajo la función sucesor}; es decir, si aplicamos $s$ a
 	cualquier !!{element} del conjunto, obtenemos otro !!{element} del
 	conjunto.
@@ -40,10 +40,9 @@ El avance decisivo de Dedekind consistió en reformular la condición
 Pero tendremos que explicarlo detenidamente.
 
 \begin{defn}\ollabel{Closure}
-	Para cualquier función $f\colon A \to A$, un subconjunto $X \subseteq A$
-  es $f$-\emph{cerrado} {si y solo si} $(\forall x \in X)f(x) \in X$. Definimos ahora, para cualquier
-  $o \in A$:
-	$$\closureofunder{f}{o} = \bigcap\Setabs{X \subseteq A}{o \in X\text{ y }X
+	Para cualquier función $f$, el conjunto $X$ es $f$-\emph{cerrado}
+	{si y solo si} $(\forall x \in X)f(x) \in X$. Definimos ahora, para cualquier $o$:
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ y }X
 \text{ es $f$-cerrado}}$$
 \end{defn}
 
@@ -53,7 +52,7 @@ $\closureofunder{f}{o}$ es el \emph{menor} conjunto $f$-cerrado que tiene a
 $o$ como !!a{element}. El resultado siguiente expresa con precisión esta
 idea intuitiva:
 \begin{lem}\ollabel{closureproperties}
-	Para cualquier función $f\colon A \to A$ y cualquier $o \in A$:
+	Para cualquier función $f$ y cualquier $o \in A$:
 	\begin{enumerate}
 		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$;
 		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ es $f$-cerrado; y

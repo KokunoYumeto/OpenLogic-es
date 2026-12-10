@@ -19,7 +19,7 @@ corresponde a la reducción-$\beta\eta$.
   define inductivamente como sigue:
   \begin{enumerate}
     \item \ollabel{defn:beredpar1} $x \beredpar x$.
-    \item \ollabel{defn:beredpar2} Si $N \beredpar N'$, entonces
+    \item \ollabel{defn:beredpar2} Si $N \xrightarrow{\beta} N'$, entonces
       $\lambd[x][N] \beredpar \lambd[x][N']$.
     \item \ollabel{defn:beredpar3} Si $P \beredpar P'$ y $Q \beredpar Q'$,
       entonces $PQ \beredpar P'Q'$.
@@ -47,7 +47,7 @@ corresponde a la reducción-$\beta\eta$.
   como sigue:
   \begin{align}
     \becd{x} &= x \ollabel{defn:becd1} \\
-    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] && \text{si $\lambd[x][N]$ no es un redex $\eta$} \ollabel{defn:becd2}\\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
     \becd{(PQ)} &= \becd{P}\becd{Q} && \text{si $P$ no es una abstracción-$\lambd$} 
     \ollabel{defn:becd3} \\
     \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
@@ -68,9 +68,7 @@ corresponde a la reducción-$\beta\eta$.
   Los primeros cuatro casos son exactamente como los de \olref[pb]{lem:comp}.
   Si la última regla es \olref{defn:beredpar5}, entonces $M$ es
   $\lambd[x][Nx]$, $M'$ es $N'$ para ciertos $x$ y~$N'$ donde $x \notin
-  FV(N)$, y $N \beredpar N'$. Elegimos representantes con $x \ne y$
-  y $x \notin FV(R) \cup FV(R')$, de modo que las sustituciones bajo
-  la abstracción no capturen variables. Queremos mostrar que
+  FV(N)$, y $N \beredpar N'$. Queremos mostrar que
   $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$, es decir,
   $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$. Esto se
   sigue de \olref{defn:beredpar}\olref{defn:beredpar5} y de la hipótesis
@@ -82,53 +80,14 @@ corresponde a la reducción-$\beta\eta$.
 \end{lem}
 
 \begin{proof}
-  Procedemos por inducción fuerte sobre el tamaño de $M$. Escribimos
-  $T^* = \becd{T}$. Por inducción sobre las reglas de la reducción
-  paralela, esta no introduce variables libres nuevas; por inducción sobre
-  la definición del desarrollo completo, este tampoco las introduce. Elegimos siempre
-  los representantes con las variables ligadas frescas que sean necesarias.
+  Por inducción sobre la !!{derivation} de $M \beredpar M'$.
 
-  Si $M$ es una variable, el resultado es inmediato. Si $M$ es una
-  abstracción $\lambd[x][N]$ que no es un redex $\eta$, solo puede
-  reducirse a $\lambd[x][N']$ con $N \beredpar N'$. La hipótesis
-  inductiva da $N' \beredpar N^*$ y, por compatibilidad,
-  $\lambd[x][N'] \beredpar \lambd[x][N^*] = M^*$.
-
-  Supongamos ahora que $M = \lambd[x][Px]$, con $x \notin FV(P)$.
-  Si la última regla es \olref{defn:beredpar5}, entonces $M' = P'$,
-  donde $P \beredpar P'$, y la hipótesis de inducción da
-  $P' \beredpar P^* = M^*$. Si la última regla es la de abstracción,
-  tenemos $M' = \lambd[x][Q]$ y $Px \beredpar Q$. Hay dos posibilidades.
-  Por la regla de aplicación, $Q = P'x$ con $P \beredpar P'$;
-  entonces $P' \beredpar P^*$ y $x \notin FV(P')$, de modo que
-  $\lambd[x][P'x] \beredpar P^*$ por la regla $\eta$. Por la regla
-  $\beta$, $P = \lambd[y][R]$ y $Q = \Subst{R'}{x}{y}$, donde
-  $R \beredpar R'$. En este caso $\lambd[x][Q]$ y
-  $\lambd[y][R']$ son el mismo término salvo equivalencia-$\alpha$.
-  Como $P \beredpar \lambd[y][R']$, la hipótesis de inducción aplicada
-  a $P$ da también $M' \beredpar P^*$.
-
-  Si $M = PQ$ y $P$ no es una abstracción, solo puede aplicarse la
-  regla de aplicación: $M' = P'Q'$ con $P \beredpar P'$ y
-  $Q \beredpar Q'$. Las hipótesis de inducción y la misma regla dan
-  $P'Q' \beredpar P^*Q^* = M^*$.
-
-  Por último, sea $M = (\lambd[x][N])Q$. Si la última regla es
-  $\beta$, tenemos $M' = \Subst{N'}{Q'}{x}$, con
-  $N \beredpar N'$ y $Q \beredpar Q'$. Las hipótesis de inducción y
-  \olref{lem:comp} dan
-  $\Subst{N'}{Q'}{x} \beredpar \Subst{N^*}{Q^*}{x} = M^*$.
-  Si la última regla es la de aplicación y la abstracción se conserva,
-  $M' = (\lambd[x][N'])Q'$; las mismas hipótesis y la regla $\beta$
-  dan el resultado. Queda el caso en que esa abstracción se contrae
-  por $\eta$: $N = Rx$, $x \notin FV(R)$ y
-  $M' = P'Q'$, con $R \beredpar P'$ y $Q \beredpar Q'$.
-  Entonces $RQ \beredpar P'Q'$. El término $RQ$ es más pequeño
-  que $M$, por lo que la hipótesis de inducción da
-  $P'Q' \beredpar (RQ)^*$. Las cláusulas
-  \olref{defn:becd3} y \olref{defn:becd4}, según que $R$ sea o no
-  una abstracción, dan
-  $(RQ)^* = \Subst{(Rx)^*}{Q^*}{x} = M^*$.
+  Los primeros cuatro casos son como los de \olref[pb]{lem:cont}. Si la
+  última regla es \olref{defn:beredpar5}, entonces $M$ es $\lambd[x][Nx]$ y
+  $M'$ es $N'$ para ciertos $x$, $N$, $N'$ donde $x \notin FV(N)$ y $N
+  \beredpar N'$. Queremos mostrar que $N' \beredpar
+  \becd{(\lambd[x][Nx])}$, es decir, $N' \beredpar \becd{N}$, lo cual es
+  inmediato por hipótesis de inducción.
 \end{proof}
 
 \begin{thm}\ollabel{thm:cr}

@@ -13,19 +13,11 @@
 \begin{lem}\ollabel{lem:one-par}
   Si $M \bredone M'$, entonces $M \bredpar M'$.
 \end{lem}
-\begin{proof}
-  Por inducción sobre la !!{derivation} de $M \bredone M'$. Si el paso
-  contrae el redex de la raíz, entonces $M$ es $(\lambd[x][N])Q$ y
+\begin{proof} Si $M \bredone M'$, entonces $M$ es $(\lambd[x][N])Q$ y
   $M'$ es $\Subst{N}{Q}{x}$, para ciertos $x$, $N$ y~$Q$. Como
   $N \bredpar N$ y $Q \bredpar Q$ por \olref[pb]{thm:refl}, tenemos
-  $(\lambd[x][N])Q \bredpar \Subst{N}{Q}{x}$ por
+  inmediatamente $(\lambd[x][N])Q \bredpar \Subst{N}{Q}{x}$ por
   \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar4}.
-
-  Si el último paso aplica la compatibilidad con la abstracción, la
-  hipótesis de inducción y \olref[pb]{defn:bredpar2} dan el resultado.
-  Si aplica la compatibilidad con la aplicación, usamos la hipótesis
-  inductiva en el miembro que cambia y la reflexividad en el otro;
-  \olref[pb]{defn:bredpar3} da el resultado.
 \end{proof}
 
 \begin{lem}\ollabel{lem:par-red}
@@ -49,7 +41,7 @@
     $Q \bred Q'$.
   \item La última regla es \olref[pb]{defn:bredpar4}: $M$ es
     $(\lambd[x][N])Q$ y $M'$ es $\Subst{N'}{Q'}{x}$ para ciertos $x$,
-    $N$, $N'$, $Q$, $Q'$, donde $N \bredpar N'$ y $Q \bredpar Q'$.
+    $N$, $M'$, $Q$, $Q'$, donde $N \bredpar N'$ y $Q \bredpar Q'$.
     Por hipótesis de inducción obtenemos $Q \bred Q'$ y $N \bred N'$. Así,
     $(\lambd[x][N])Q \bred \Subst{N'}{Q'}{x}$ mediante $N \bred N'$,
     seguido de $Q \bred Q'$ y, finalmente, la contracción de

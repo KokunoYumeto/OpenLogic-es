@@ -1,6 +1,6 @@
 % Part: model-theory
 % Chapter: models-of-arithmetic
-% Section: non-standard-models
+% Section: models-of-q
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -82,8 +82,7 @@ podemos presentar las operaciones de~$\Struct{K}$ de manera más clara como
   a & 0 & a & a \\
 \end{array}
 \]
-En la tabla de multiplicación, $n$ y $m$ designan números naturales
-positivos. Tenemos $n \nsless m$ si y solo si $n<m$ para $n$, $m \in \Nat$, y
+Tenemos $n \nsless m$ si y solo si $n<m$ para $n$, $m \in \Nat$, y
 $x \nsless a$ para todo~$x \in \Domain{K}$.
 
 $\Sat{K}{\lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]}$ porque
@@ -104,7 +103,7 @@ complicado. Si $n$ y $m$ son ambos estándar, tenemos:
 (x \nsplus a^\nssucc) & = (x \nsplus a) = a = a^\nssucc = (x \nsplus a)^\nssucc
 \intertext{El caso restante es aquel en que $y \in \Domain{K}$, pero $x =
   a$. Aquí también debemos distinguir casos según si $y = n$ es estándar o
-  si $y = a$:}
+  si $y = b$:}
 (a \nsplus n^\nssucc) & = (a \nsplus (n+1)) = a = a^\nssucc = (a \nsplus n)^\nssucc\\
 (a \nsplus a^\nssucc) & = (a \nsplus a) = a = a^\nssucc = (a \nsplus a)^\nssucc
 \end{align*}
@@ -134,7 +133,7 @@ en~$\Struct{N}$, pero falsa en~$\Struct{K}$.
 
 \begin{ex}
 \ollabel{ex:model-L-of-Q} Considérese la !!{structure}~$\Struct{L}$ con
-dominio $\Domain{L} = \Nat \cup \{a, b\}$, $\Assign{\Obj{0}}{L}=0$ y las interpretaciones
+dominio $\Domain{L} = \Nat \cup \{a, b\}$ y las interpretaciones
 $\Assign{\prime}{L} = \nssucc$, $\Assign{+}{L} = \nsplus$ dadas por
 \[
 \begin{array}{c|c}
@@ -165,7 +164,7 @@ $x$ como $y$ son no estándar, tenemos cuatro casos:
 \begin{align*}
 &  a \nsplus a^\nssucc  = b = b^\nssucc = (a \nsplus a)^\nssucc\\
 &  b \nsplus b^\nssucc  = a = a^\nssucc = (b \nsplus b)^\nssucc\\
-&  b \nsplus a^\nssucc  = b = b^\nssucc = (b \nsplus a)^\nssucc\\
+&  b \nsplus a^\nssucc  = b = b^\nssucc = (b \nsplus y)^\nssucc\\
 &  a \nsplus b^\nssucc  = a = a^\nssucc = (a \nsplus b)^\nssucc\\
 \intertext{Si $x$ es estándar, pero $y$ es no estándar, tenemos}
 &  n \nsplus a^\nssucc  = n \nsplus a = b = b^\nssucc = (n \nsplus a)^\nssucc\\

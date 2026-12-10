@@ -27,16 +27,16 @@ Una breve búsqueda en Internet también mostrará que este es un teorema
 Utilizando una notación semejante a la de
 \olref[sfr][infinite][dedekind]{Closure}, sea
 \[
-\Closureofunder{f}{B} = \bigcap \Setabs{X \subseteq D}{B \subseteq X
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X
 \text{ y $X$ es $f$-cerrado}}
 \]
-para cada función $f\colon D \to D$ y cada conjunto $B \subseteq D$. Así
+para cada conjunto $B$ y cada función~$f$. Así
 definido,
 $\Closureofunder{f}{B}$ es el menor conjunto $f$-cerrado que contiene~$B$,
 en el siguiente sentido:
 
 \begin{lem}\ollabel{Closureprops}
-	Para cualquier función $f\colon D \to D$ y cualquier $B \subseteq D$:
+	Para cualquier función $f$ y cualquier $B$:
 	\begin{enumerate}
 		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$;
 		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ es $f$-cerrado; y
@@ -53,7 +53,7 @@ Schr\"oder-Bernstein:
 
 \begin{prop}\ollabel{sbhelper}
 Si $A \subseteq B \subseteq C$ y $\cardeq{A}{C}$, entonces
-$\cardeq{A}{B}$ y~$\cardeq{B}{C}$.
+$\cardeq{A}{B}$ y~$\cardeq{}{C}$.
 \end{prop}
 
 \begin{proof}

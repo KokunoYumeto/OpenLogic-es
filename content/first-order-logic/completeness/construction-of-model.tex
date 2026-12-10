@@ -74,11 +74,11 @@ Supóngase que $\Gamma^*$ es un conjunto completo y consistente de
 }
 
 \iftag{FOL}{%
-Comprobaremos ahora que, para todo término cerrado, en efecto, $\Value{t}{M(\Gamma^*)} = t$.
+Comprobaremos ahora que, en efecto, $\Value{t}{M(\Gamma^*)} = t$.
 
 \begin{lem} 
 \ollabel{lem:val-in-termmodel} Sea $\Struct M(\Gamma^*)$ el modelo de
-términos de \olref{defn:termmodel}; para todo término cerrado~$t$, se tiene $\Value{t}{M(\Gamma^*)} = t$.
+términos de \olref{defn:termmodel}; entonces $\Value{t}{M(\Gamma^*)} = t$.
 \end{lem}
 \begin{proof} 
  La demostración es por inducción sobre $t$. El caso base, cuando $t$ es
@@ -116,7 +116,7 @@ y, por inducción, esto vale para todo término cerrado~$t$.
 \begin{prop}
 \ollabel{prop:quant-termmodel}
 Sea $\Struct M(\Gamma^*)$ el modelo de términos de
-\olref{defn:termmodel}, y sea $!A(x)$ una fórmula cuya única variable que puede aparecer libre es $x$.
+\olref{defn:termmodel}.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ si y solo si
   $\Sat{M(\Gamma^*)}{!A(t)}$ para al menos un término cerrado~$t$.}{}
@@ -132,7 +132,7 @@ Sea $\Struct M(\Gamma^*)$ el modelo de términos de
     $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ si y solo si, para al menos una
     asignación de variables~$s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Como
     $\Domain{M(\Gamma^*)}$ consta de los términos cerrados de~$\Lang{L}$,
-    esto ocurre si y solo si existen una asignación~$s$ y un término cerrado~$t$ tales que
+    esto ocurre si y solo si existe al menos un término cerrado~$t$ tal que
     $s(x) = t$ y $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Por
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si y solo si
@@ -145,8 +145,8 @@ Sea $\Struct M(\Gamma^*)$ el modelo de términos de
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ si y solo si, para toda
     asignación de variables $s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Recuérdese
     que $\Domain{M(\Gamma^*)}$ consta de los términos cerrados de~$\Lang{L}$;
-    por tanto, para todo término cerrado~$t$ existe una asignación de
-    variables~$s$ tal que $s(x) = t$ y, para toda asignación de variables, $s(x)$ es
+    por tanto, para todo término cerrado~$t$, $s(x) = t$ es tal asignación de
+    variables y, para toda asignación de variables, $s(x)$ es
     algún término cerrado~$t$. Por
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si y solo si
@@ -165,13 +165,13 @@ Complete la demostración de \olref[fol][com][mod]{prop:quant-termmodel}.
 \tagendprob
 
 \begin{lem}[Lema de verdad]
-\ollabel{lem:truth} Sea $!A$ una !!{sentence}. \iftag{FOL}{Supóngase además que $!A$ no contiene~$\eq$.}{} Entonces
+\ollabel{lem:truth} \iftag{FOL}{Supóngase que $!A$ no contiene~$\eq$. Entonces}{}
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si y solo si
 $!A \in \Gamma^*$.
 \end{lem}
 
 \begin{proof}
-Demostramos simultáneamente las dos implicaciones por inducción sobre el número de conectivas y cuantificadores de $!A$.
+Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
 \begin{enumerate}
 \tagitem{prvFalse}{\indcase{!A}{\lfalse}
   {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$
@@ -246,19 +246,19 @@ Demostramos simultáneamente las dos implicaciones por inducción sobre el núme
   \iftag{probAll}{%
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ si y solo
-      si $\Sat{M(\Gamma^*)}{!B(t)}$ para todos los términos cerrados~$t$
+      si $\Sat{M(\Gamma^*)}{!B(t)}$ para todos los términos~$t$
       (\olref{prop:quant-termmodel}). Por la hipótesis de inducción, esto
-      ocurre si y solo si $!B(t) \in \Gamma^*$ para todos los términos cerrados~$t$;
+      ocurre si y solo si $!B(t) \in \Gamma^*$ para todos los términos~$t$;
       por \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
-      solo si $\lforall[x][!B(x)] \in \Gamma^*$.}}}{}
+      solo si $\lforall[x][!A(x)] \in \Gamma^*$.}}}{}
 
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ si y solo
-      si $\Sat{M(\Gamma^*)}{!B(t)}$ para al menos un término cerrado~$t$
+      si $\Sat{M(\Gamma^*)}{!B(t)}$ para al menos un término~$t$
       (\olref{prop:quant-termmodel}). Por la hipótesis de inducción, esto
-      ocurre si y solo si $!B(t) \in \Gamma^*$ para al menos un término cerrado~$t$.
+      ocurre si y solo si $!B(t) \in \Gamma^*$ para al menos un término~$t$.
       Por \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
       solo si $\lexists[x][!B(x)] \in \Gamma^*$.}}}{}
 }{}
@@ -266,7 +266,7 @@ Demostramos simultáneamente las dos implicaciones por inducción sobre el núme
 \end{proof}
 
 
-\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
 Complete la demostración de \olref[fol][com][mod]{lem:truth}.
@@ -274,7 +274,7 @@ Complete la demostración de \olref[fol][com][mod]{lem:truth}.
 
 \tagendprob
 
-\tagprob[notFOL]{probOr,probAnd,probIf}
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
 Complete la demostración de \olref[pl][com][mod]{lem:truth}.

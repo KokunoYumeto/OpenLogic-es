@@ -22,8 +22,7 @@ G\"odel de una !!{formula} atómica, es recursiva primitiva.
 El número $x$ es el número de G\"odel de una !!{formula} atómica si y solo si
 se cumple una de las alternativas siguientes:
 \begin{enumerate}
-\item Existen $n$, $j < x$ y $z \le p_{k-1}^{k(x+1)}$, donde
-  $k = \len{x}$, tales que $\len{z} = n$, para cada $i < n$,
+\item Existen $n$, $j < x$ y $z < x$ tales que, para cada $i < n$,
   $\fn{Term}((z)_i)$ y $x = $
 \[
 \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
@@ -48,12 +47,8 @@ G\"odel de !!a{formula}, es recursiva primitiva.
 Una secuencia de símbolos~$s$ es !!a{formula} si y solo si existe una secuencia
 de formación~$s_0$, \dots, $s_{k-1} = s$ de !!{formula}s que registra cómo se
 formó~$s$ a partir de !!{formula}s atómicas de acuerdo con las reglas de
-formación. La secuencia puede elegirse formada únicamente por subfórmulas
-de~$s$. El código de cada $s_i$ es entonces menor o igual que el código~$x$
-de~$s$, y la secuencia tiene a lo sumo $k=\len{x}$ elementos. Por tanto,
-su código está acotado por $p_{k-1}^{k(x+1)}$. Esta cota es recursiva primitiva,
-y verificar una secuencia de formación candidata también lo es. La búsqueda
-acotada permite, pues, definir la relación requerida.
+formación. El código de cada $s_i$ (y de hecho el código de la secuencia
+$\tuple{s_0, \dots, s_{k-1}}$) es menor que el código~$x$ de~$s$.
 \end{proof}
 
 \begin{prob}
@@ -88,7 +83,7 @@ G\"odel de !!a{sentence}, es recursiva primitiva.
 Una !!{sentence} es !!a{formula} sin apariciones libres de !!{variable}s. Por
 tanto, $\fn{Sent}(x)$ se cumple si y solo si
 \begin{multline*}
-\fn{Frm}(x) \land \bforall{i<\len{x}}{\bforall{z<x}{}}\\
+\bforall{i<\len{x}}{\bforall{z<x}{}}\\
 (\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
 \end{multline*}
 \end{proof}

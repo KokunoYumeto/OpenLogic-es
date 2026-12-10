@@ -1,5 +1,5 @@
-% Part: first-order-logic
-% Chapter: model-theory
+% Part: model-theory
+% Chapter: basics
 % Section: nonstandard-arithmetic
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -43,12 +43,11 @@ consideremos la teoría
 \Theory{N} \cup \Setabs{\num{n} < c}{n \in \Nat}.
 \]
 La teoría es finitamente satisfacible, por lo que, por compacidad, tiene un
-modelo $\Struct{M'}$, que puede tomarse !!{enumerable} por el teorema de
-L\"owenheim--Skolem descendente. Sea $\Struct{M}$ su reducto a
-$\Lang{L_N}$. Denotemos las interpretaciones de los símbolos no lógicos
-de $\Lang{L_N}$ en $\Struct{M}$ por $
-\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$, ${\prec} =
-\Assign{<}{M} \subseteq \Domain{M}^2$, $* = \Assign{\prime}{M} \colon
+modelo $\Struct{M}$, que puede tomarse !!{enumerable} por el teorema de
+L\"owenheim--Skolem descendente. Donde $\Domain{M}$ es el dominio de
+$\Struct{M}$, interprete $\Struct{M}$ las constantes no lógicas de
+$\Lang{L}$ como $\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$, ${\prec} =
+\Assign{<}{M} \subseteq M^2$, $* = \Assign{\prime}{M} \colon
 \Domain{M} \to \Domain{M}$, y $
 \oplus = \Assign{+}{M}, \otimes =
 \Assign{\times}{M} \colon \Domain{M}^2 \to \Domain{M}$. Para cada
@@ -56,24 +55,22 @@ $x \in \Domain{M}$, escribimos $x^*$ para el elemento de $\Domain{M}$
 obtenido de $x$ mediante la aplicación de~$*$.
 
 Ahora bien, si $h$ fuera un isomorfismo entre $\Struct{N}$ y $\Struct{M}$,
-existiría $n \in \Nat$ tal que $h(n) = \Assign{c}{M'}$. Sea, pues,
+existiría $n \in \Nat$ tal que $h(n) = \Assign{c}{M}$. Sea, pues,
 $s$ cualquier asignación en $\Struct{N}$ tal que $s(x) = n$. Entonces
 $\Sat{N}{\eq[\num{n}][x]}[s]$; por la demostración de
 \olref[iso]{thm:isom}, también $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$, de modo
-que $\Assign{c}{M'} = \mathbf{z}^{*\cdots *}$ (con $*$ iterado $n$ veces).
-Pero esto es imposible, pues por hipótesis $\Sat{M'}{\num{n} < c}$ y
+que $\Assign{c}{M} = \mathbf{z}^{*\cdots *}$ (con $*$ iterado $n$ veces).
+Pero esto es imposible, pues por hipótesis $\Sat{M}{\num{n} < c}$ y
 $\prec$ es irreflexiva. Por tanto, $\Struct{M}$ es no estándar.
 \end{proof}
 
 \begin{prob}
 Una relación $R$ sobre un conjunto $X$ está \emph{bien fundada} si y solo si
 no hay cadenas descendentes infinitas en~$R$, es decir, si no existen
-$x_0$, $x_1$, $x_2$,~\dots en $X$ tales que $\dots x_2Rx_1Rx_0$. Suponiendo
+$x_0$, $x_1$, $x_2$,~\dots{} en $X$ tales que $\dots x_2Rx_1Rx_0$. Suponiendo
 que la teoría de conjuntos de Zermelo--Fraenkel~$ZF$ es consistente,
 demuestre que existen modelos no bien fundados de $ZF$, es decir, modelos
-$\mathfrak{M}$ cuyo dominio contiene elementos $x_0,x_1,\ldots$ tales que
-$\dots x_2 \in x_1 \in x_0$, donde $\in$ designa la relación de
-pertenencia interpretada en $\mathfrak{M}$.
+$\mathfrak{M}$ tales que $\dots x_2 \in x_1 \in x_0$.
 \end{prob}
 
 Como el modelo no estándar $\Struct{M}$ de \olref{thm:non-std} es
@@ -123,18 +120,17 @@ permitirá obtener una caracterización precisa de los modelos no estándar
 \item Supongamos que $x \prec y$, donde $x \not\approx y$. Como
   $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
       y))]]}$, se cumple $x^* \prec y$ o $x^* = y$. Lo segundo es
-  imposible porque implica $x \approx y$, de modo que $x^* \prec
+  imposible porque implica $x \approx y$, de modo que $x \prec
   y$. De manera análoga, si $x \prec y$ y $x \not\approx y$, entonces
   $x \prec {^*y}$. Por tanto, si $x \prec y$ y $x \not\approx y$, entonces
   todo $w \approx x$ es menor según $\prec$ que todo $v \approx y$. En
-  consecuencia, cada bloque no estándar $[x]$ forma una cadena doblemente infinita
+  consecuencia, cada bloque $[x]$ forma una cadena doblemente infinita
   \[
   \cdots \prec  {^{**}x} \prec {^*}x \prec x \prec x^* \prec x^{**}
   \prec \cdots
   \]
   que se denomina cadena~$Z$ porque tiene el tipo de orden de los enteros.
-\item El orden $\prec$ induce un orden en los bloques: si $x \prec y$ y
-  $x\not\approx y$,
+\item El orden $\prec$ induce un orden en los bloques: si $x \prec y$,
   entonces el bloque de $x$ es menor que el bloque de $y$. Un bloque es
   \emph{no estándar} si contiene un elemento no estándar. El bloque estándar
   es el menor bloque.
@@ -142,7 +138,7 @@ permitirá obtener una caracterización precisa de los modelos no estándar
   entonces existe un $x \prec y$ tal que $x$ también es no estándar y
   $x \not\approx y$. Demostración: en el modelo estándar $\Struct{N}$, todo
   número es divisible por dos, posiblemente con resto uno, es decir,
-  $\Sat{N}{\lforall[y][\lexists[x][(y = x + x \lor y = x + x +
+  $\Sat{N}{\lforall[y][\lforall[x][(y = x + x \lor y = x + x +
         \Obj{0}')]]}$. Por equivalencia elemental, para todo $y \in
   \Domain{M}$ existe $x \in \Domain{M}$ tal que $x \oplus x = y$ o bien
   $x \oplus x \oplus \mathbf{z}^*= y$. Si $x$ fuera estándar, también lo
@@ -161,7 +157,7 @@ permitirá obtener una caracterización precisa de los modelos no estándar
   divisible por dos (posiblemente con resto), de modo que existe un
   $u \in \Domain{M}$ tal que $x \oplus y = u \oplus u$ o bien
   $x \oplus y = u \oplus u \oplus \mathbf{z}^*$. El elemento $u$ es el
-  promedio de $x$ e $y$, redondeado hacia abajo si hay resto y, por tanto, se encuentra entre ellos. Supongamos
+  promedio de $x$ e $y$, y por tanto se encuentra entre ellos. Supongamos
   $x \oplus y = u \oplus u$ (el otro caso es similar): si $u \approx x$,
   entonces, para algún $n$ estándar:
   \[
@@ -172,7 +168,7 @@ permitirá obtener una caracterización precisa de los modelos no estándar
   similar da $u \not\approx y$.
 \end{enumerate}
 Por tanto, los bloques no estándar están ordenados como los racionales:
-forman un orden lineal denso !!{enumerable} sin extremos. Se sigue que, para
+forman un orden lineal !!{enumerable} sin extremos. Se sigue que, para
 cualesquiera dos modelos no estándar !!{enumerable}s $\Struct{M}_1$ y
 $\Struct{M_2}$ de la aritmética verdadera, sus reductos al lenguaje que solo
 contiene $<$ y $=$ son isomorfos. En efecto, puede definirse un isomorfismo
@@ -183,8 +179,7 @@ ordenados como los racionales y, por \olref[dlo]{thm:cantorQ}, son isomorfos;
 un isomorfismo de los bloques puede extenderse a un isomorfismo
 \emph{dentro} de los bloques haciendo corresponder elementos arbitrarios de
 cada uno y definiendo la imagen del sucesor de $x$ en $\Struct{M_1}$
-como el sucesor de la imagen de $x$ en $\Struct{M_2}$, y análogamente
-para los predecesores. Obsérvese que de esto
+como el sucesor de la imagen de $x$ en $\Struct{M_2}$. Obsérvese que de esto
 \emph{no} se sigue que $\mathfrak{M}_1$ y $\mathfrak{M}_2$ sean isomorfos en
 el lenguaje completo de la aritmética (en efecto, el isomorfismo siempre es
 relativo a una signatura), pues hay maneras no isomorfas de definir la suma
@@ -224,11 +219,11 @@ Sea ahora $\Struct{M}$ un modelo no estándar elementalmente
 equivalente a $\Struct{N}$. Si $a \in \Domain{M}$ es
 no estándar, sean $b, c \in \Domain{M}$ mayores que $a$, y
 sea $b$ el predecesor inmediato de~$c$. Entonces existe un
-automorfismo $h$ de $\Struct{M}$ tal que $h(b)=c$
+automorfismo $h$ de $\Domain{M}$ tal que $h(b)=c$
 (¿por qué?). Por tanto, si $b$ satisface $!A$, también lo hace $c$ (¿por
 qué?). Se sigue que $!D$ es verdadera en $\Struct{M}$ y, por tanto, también
 en $\Struct{N}$. Pero esto implica que el subconjunto de $\Struct{N}$
-definido por $!A$ es finito o cofinito.
+definido por $!A$ es finito o cofinito.)
 \end{prob}
 
 \end{document}

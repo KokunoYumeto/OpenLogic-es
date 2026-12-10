@@ -39,7 +39,7 @@ sigue:
     \item La función de transición es la función $\delta''$ dada por:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{si $q \in Q$ y $\delta(q,\sigma)$ está definida}\\
+      \delta(q,\sigma) & \text{si $q \in Q$}\\
       \delta'(q,\sigma) & \text{si $q \in Q'$}\\
       \tuple{q_0', \sigma, \TMstay} & \text{si $q \in Q$ y
       $\delta(q,\sigma)$ no está definida}
@@ -75,7 +75,7 @@ diagrama de estados de la máquina de suma.
   \node[state]         (C) [right of=B] {$q_2$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
@@ -98,7 +98,7 @@ leyendo la primera marca de la salida de la máquina de suma.
   \node[state]         (E) [below left of=D] {$q_4$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -109,7 +109,7 @@ leyendo la primera marca de la salida de la máquina de suma.
 Ahora resulta fácil duplicar la entrada: solo tenemos que conectar la
 máquina duplicadora al estado~$q_4$. Esto exige cambiar el nombre de los
 estados de la máquina duplicadora para que comiencen en~$q_4$ en lugar de
-~$q_0$; así evitamos que se confundan los estados de ambas máquinas. El diagrama final
+~$q_0$; así no terminamos con dos estados iniciales. El diagrama final
 debería tener el aspecto de \olref{fig:combined}.
 \begin{figure}
 \[
@@ -128,7 +128,7 @@ debería tener el aspecto de \olref{fig:combined}.
   \node[state]         (6) [left of=5]  {$q_9$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -152,17 +152,8 @@ debería tener el aspecto de \olref{fig:combined}.
 \end{figure}
 \end{ex}
 
-Antes de aplicar la proposición siguiente a máquinas con alfabetos
-distintos, se amplían ambos alfabetos a su unión. En cada máquina, desde
-cualquier estado distinto de su estado de parada, la lectura de un símbolo
-nuevo lleva a un estado auxiliar que, ante cualquier símbolo, permanece
-inmóvil en un bucle. El estado de parada sigue sin instrucciones. Esta
-extensión conserva la disciplina y las computaciones para las entradas del
-alfabeto original.
-
 \begin{prop}
-    Si $M$ y $M'$ son disciplinadas, tienen el mismo alfabeto y computan,
-    respectivamente, las
+    Si $M$ y $M'$ son disciplinadas y computan, respectivamente, las
     funciones $f\colon \Nat^k \to \Nat$ y $f'\colon \Nat \to \Nat$,
     entonces $M \frown M'$ es disciplinada y computa~$\comp{f}{f'}$.
 \end{prop}

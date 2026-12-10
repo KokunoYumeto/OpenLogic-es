@@ -128,7 +128,7 @@ n'$, debemos mostrar que $\Th{Q}$ demuestra $\eq[(x' + \num n')][(x + \num
 n')']$. La siguiente cadena de igualdades puede derivarse en $\Th{Q}$:
 \begin{eqnarray*}
 (x' + \num n') & \eq & (x' + \num n)' \quad \text{axioma 5} \\
-& \eq & (x + \num n')' \quad \text{por la hipótesis de inducción y el axioma 5}
+& \eq & (x + \num n')' \quad \text{por la hipótesis de inducción}
 \end{eqnarray*}
 \end{proof}
 
@@ -152,10 +152,10 @@ axiomas y reglas de la lógica de primer orden) a $\lforall[y][\eq/[(y' +
     x)][0]]$. Esta es la idea: supongamos $\eq[(y'+x)][0]$. Si $x$ es 0,
 tenemos $\eq[(y' + 0)][0]$. Pero, por el axioma 4 de $\Th{Q}$, tenemos
 $\eq[(y' + 0)][y']$, y por el axioma 2 tenemos $\eq/[y'][0]$, una
-contradicción. Si $x$ no es $0$,
+contradicción. Por tanto, $\lforall[y][\eq/[(y' +x)][0]]$. Si $x$ no es $0$,
 por el axioma 3 existe un $z$ tal que $\eq[x][z']$. Pero entonces tenemos
 $\eq[(y' + z')][0]$. Por el axioma~5, tenemos $\eq[(y' + z)'][0]$, lo cual
-vuelve a contradecir el axioma~2. Por tanto, $\lforall[y][\eq/[(y' +x)][0]]$.
+vuelve a contradecir el axioma~2.
 
 Para el apartado 2, usamos inducción sobre $n$. Consideremos el caso base, en el
 que $n =0$. En ese caso, debemos mostrar $x < \num 1 \lif \eq[x][\num
@@ -178,14 +178,14 @@ de representabilidad no es difícil ver que cualquier teoría que extienda
 $\Th{Q}$ (o en la que pueda interpretarse $\Th{Q}$) puede representar las
 funciones computables; pero, a la inversa, en cualquier sistema de
 !!{derivation} en el que la noción de demostración sea computable, toda
-función representable en una teoría consistente es computable. Así, por ejemplo, el conjunto de las
+función representable es computable. Así, por ejemplo, el conjunto de las
 funciones computables puede caracterizarse como el conjunto de las funciones
 representadas en la aritmética de Peano, o incluso en la teoría de conjuntos
-de Zermelo--Fraenkel, siempre que estas teorías sean consistentes. Como señaló G\"odel, esto es un tanto sorprendente.
+de Zermelo--Fraenkel. Como señaló G\"odel, esto es un tanto sorprendente.
 Veremos que, en lo que respecta a la demostrabilidad, las preguntas son muy
 sensibles a la teoría que se considere; en términos aproximados, cuanto más
 fuertes sean los axiomas, más se puede demostrar. Sin embargo, en una amplia
-variedad de teorías axiomáticas consistentes, las funciones representables son exactamente
+variedad de teorías axiomáticas, las funciones representables son exactamente
 las computables.
 \end{explain}
 

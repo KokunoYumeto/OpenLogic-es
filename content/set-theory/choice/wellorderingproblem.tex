@@ -48,10 +48,9 @@ buen orden existe algún $<$ que ordena bien $\bigcup A$. Definamos ahora
 $f(x) = \text{el elemento mínimo según $<$ de }x$. Esta es una función de
 elección para $A$.
 
-\emph{De derecha a izquierda.} Fijemos $A$. Si $A=\emptyset$, el orden vacío basta; supongamos, pues,
-que $A\neq\emptyset$. Por elección, existe una función
+\emph{De derecha a izquierda.} Fijemos $A$. Por elección, existe una función
 de elección, $f$, para $\Pow{A} \setminus \{\emptyset\}$. Usando recursión
-transfinita, definamos un término:
+transfinita, definamos una función:
 \begin{align*}
 	g(0) &= f(A)\\
 	g(\alpha) &= 
@@ -63,29 +62,29 @@ transfinita, definamos un término:
 La indicación de «¡detenerse!» es solo una abreviatura de lo que, de otro modo,
 sería una definición más extensa. Es decir, cuando $A =
 \funimage{g}{\alpha}$ por primera vez, sea $g(\delta) = A$ para todo
-$\delta \geq \alpha$. Ahora bien, en primera instancia, solo podemos estar
+$\delta \leq \alpha$. Ahora bien, en primera instancia, solo podemos estar
 seguros de que esto define un \emph{término} (véanse las observaciones que
 siguen a \olref[sth][spine][recursion]{transrecursionschema}); pero demostraremos
-que, al restringirlo al segmento anterior a la detención, tenemos una función.
+que, en efecto, tenemos una función.
 
-Como $f$ es una función de elección, para cada $\alpha$ anterior a la primera detención
+Como $f$ es una función de elección, para cada $\alpha$ (cuando está definido)
 tenemos $g(\alpha) =
 f(A \setminus \funimage{g}{\alpha}) \in A \setminus
 \funimage{g}{\alpha}$; es decir, $g(\alpha) \notin \funimage{g}{\alpha}$.
 Así, si $g(\alpha) = g(\beta)$, entonces $g(\beta) \notin
 \funimage{g}{\alpha}$, es decir, $\beta \notin \alpha$, y análogamente
 $\alpha \notin \beta$. Por tanto, $\alpha = \beta$, por tricotomía. Así, $g$ es
-!!{injective} antes de la detención.
+!!{injective}.
 
 A continuación, obsérvese que ¡sí nos detenemos!{}, es decir,\ que existe algún
 ordinal (mínimo) $\alpha$ tal que $A = g[\alpha]$. Supongamos lo contrario;
 entonces, como $g$ es !!{injective}, tendríamos
-$\cardle{\alpha}{A}$ para todo ordinal
-$\alpha$, lo que contradice \olref[hartogs]{HartogsLemma}. Por tanto, al restringir $g$ a ese ordinal mínimo, obtenemos una función
-cuya imagen es $A$.
+$\cardless{\alpha}{\Pow{A} \setminus \{\emptyset\}}$ para todo ordinal
+$\alpha$, lo que contradice \olref[hartogs]{HartogsLemma}. Por tanto, también
+$\ran{g} = A$.
 
-Reuniendo estos hechos, esa restricción es !!a{bijection} de un ordinal en
-$A$. Puede usarse para ordenar bien $A$.
+Reuniendo estos hechos, $g$ es !!a{bijection} de algún ordinal en
+$A$. Ahora $g$ puede usarse para ordenar bien $A$.
 \end{proof}
 
 Así, el buen orden y la elección se sostienen o caen juntos. Pero la

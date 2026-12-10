@@ -11,7 +11,7 @@
 \olsection{El lema del punto fijo}
 
 \begin{explain}
-El lema del punto fijo afirma que, para toda !!{formula}~$!B(x)$ cuya única variable libre posible sea $x$, existe
+El lema del punto fijo afirma que, para toda !!{formula}~$!B(x)$, existe
 !!a{sentence}~$!A$ tal que $\Th{T} \Proves !A \liff !B(\gn{!A})$,
 siempre que $\Th{T}$ extienda a~$\Th{Q}$. En el caso de la oración del
 mentiroso, querríamos que $!A$ fuera equivalente (de manera demostrable
@@ -32,7 +32,7 @@ la propiedad que se diagonaliza para producir la propia oración del mentiroso
 incluye a su vez la diagonalización!{}
 
 En el lenguaje de la aritmética, formamos citas de !!a{formula} con una
-variable libre posible, previamente fijada, calculando su número de G\"odel y sustituyendo después la
+variable libre calculando su número de G\"odel y sustituyendo después la
 variable libre por el numeral estándar de ese número de G\"odel. La
 diagonalización de~$!E(x)$ es $!E(\num{n})$, donde $n = \Gn{!E(x)}$. (En
 adelante, abreviaremos $\num{\Gn{!E(x)}}$ como $\gn{!E(x)}$.) Así, si
@@ -52,8 +52,8 @@ diagonalización».
 
 Para formalizar esto en~$\Th{T}$, tenemos que encontrar una manera de
 formalizar $\fn{diag}$. La función $\fn{diag}(n)$ es computable; de hecho, es
-recursiva primitiva: fijada la variable $x$, si $n$ es el número de G\"odel de una fórmula~$!E(x)$,
-$\fn{diag}(n)$ devuelve el número de G\"odel de~$!E(\gn{!E(x)})$, sustituyendo solo las apariciones libres de $x$. Si $n$ no codifica una fórmula, definimos $\fn{diag}(n)=0$.
+recursiva primitiva: si $n$ es el número de G\"odel de una fórmula~$!E(x)$,
+$\fn{diag}(n)$ devuelve el número de G\"odel de~$!E(\gn{!E(x)})$.
 (Recuérdese que $\gn{!E(x)}$ es el numeral estándar del número de G\"odel
 de~$!E(x)$, es decir, $\num{\Gn{!E(x)}}$.) Si $\Obj{diag}$ fuera un símbolo
 de función de $\Th{T}$ que representara la función $\fn{diag}$, podríamos
@@ -82,14 +82,14 @@ en~$\Th{Q}$.
 \end{explain}
 
 \begin{lem}
-\ollabel{lem:fixed-point} Sea $!B(x)$ cualquier fórmula cuya única variable
-libre posible sea~$x$. Entonces existe una oración~$!A$ tal que $\Th{Q} \Proves
+\ollabel{lem:fixed-point} Sea $!B(x)$ cualquier fórmula con una variable
+libre~$x$. Entonces existe una oración~$!A$ tal que $\Th{Q} \Proves
 !A \liff !B(\gn{!A})$.
 \end{lem}
 
 
 \begin{proof}
-Dada $!B(x)$, elegimos una variable $y$ distinta de $x$ que no aparezca en $!B(x)$ y renombramos las variables ligadas cuando sea necesario para evitar capturas. Sea $!E(x)$ la fórmula
+Dada $!B(x)$, sea $!E(x)$ la fórmula
 $\lexists[y][(!D_{\fn{diag}}(x,y) \land !B(y))]$ y sea $!A$~su
 diagonalización, es decir, la fórmula $!E(\gn{!E(x)})$.
 
@@ -132,7 +132,7 @@ trata realmente de la misma idea.
 \end{digress}
 
 \begin{prob} 
-  !!^a{formula}~$!A(x)$ cuya única variable libre posible sea $x$ es una \emph{definición de verdad} si $\Th{Q}
+  !!^a{formula}~$!A(x)$ es una \emph{definición de verdad} si $\Th{Q}
   \Proves !B \liff !A(\gn{!B})$ para todas las !!{sentence}s~$!B$.
   Demuestre, usando el lema del punto fijo, que ninguna !!{formula} es una
   definición de verdad.

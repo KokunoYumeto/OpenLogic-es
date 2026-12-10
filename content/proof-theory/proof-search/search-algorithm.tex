@@ -18,8 +18,8 @@ detiene sin haber encontrado !!a{proof}, o nunca se detiene, entonces $\Gamma
 \Sequent \Delta$ no era válido desde el principio.
 
 Una característica necesaria fundamental del algoritmo es que garantiza que toda
-!!{formula} no atómica de $\Gamma \Sequent \Delta$, o de un secuente
-producido en una rama que no se haya cerrado, sea «reducida», es decir, tratada como la fórmula principal
+!!{formula} de $\Gamma \Sequent \Delta$, o de un secuente
+producido en la búsqueda de demostraciones, sea «reducida», es decir, tratada como la fórmula principal
 de una regla de inferencia aplicada hacia atrás, y que esto ocurra
 tantas veces como sea necesario. Denominamos esta característica \emph{equidad}.
 
@@ -107,16 +107,16 @@ y según si $!A^i$ aparece a la izquierda o a la derecha.
   donde $c$ es el primer !!{constant} que no está en~$C$. El conjunto de
   !!{constant}s asignado al nuevo secuente es $C \cup \{c\}$.
   \item $!A \ident \lexists[x][!B(x)]$ y aparece a la derecha: añádase un nuevo
-  secuente superior sobre $\Pi \Sequent \Lambda, \lexists[x][!B(x)]^i$:
+  secuente superior sobre $\Pi \Sequent \Lambda, \lexists[x][!B(x)]$:
   \[
   \Axiom$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^{k+1}, !B(t)^{k+2}$
   \RightLabel{\RightR{\lexists}}
   \UnaryInf$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^i$
   \DisplayProof
   \]
-  donde $t$ es el primer término que aún no se haya utilizado en la reducción
-  de $\lexists[x][!B(x)]$ a la derecha bajo este secuente y que contenga
-  únicamente !!{constant}s de~$C$ (o el primer !!{constant} de~$C$ si
+  donde $t$ es el primer término que contenga únicamente !!{constant}s de~$C$
+  y que aún no se haya utilizado en la reducción de $\lexists[x][!B(x)]$ a la
+  derecha bajo este secuente (o el primer !!{constant} de~$C$ si
   se han utilizado todos esos términos).
   El conjunto de !!{constant}s asignado al nuevo secuente es $C$.
   \item Los casos en que $!A \ident \lforall[x][!B(x)]$ son similares y

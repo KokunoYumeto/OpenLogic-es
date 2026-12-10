@@ -64,12 +64,12 @@ proceder como si una de ellas perteneciera a~$\Gamma$.
 
 Esto sugiere la idea siguiente: añadimos !!{formula}s adicionales a~$\Gamma$
 de modo que (a)~el conjunto resultante siga siendo consistente; (b)~para
-cada !!{sentence} posible~$!A$, o bien $!A$ pertenezca al conjunto
+cada !!{sentence} atómica posible~$!A$, o bien $!A$ pertenezca al conjunto
 resultante, o bien pertenezca $\lnot !A$; y (c)~siempre que $!A \land !B$
 pertenezca al conjunto, también pertenezcan tanto $!A$ como $!B$; si $!A
 \lor !B$ pertenece al conjunto, también pertenezca al menos una de $!A$ y
 $!B$; etc. Continuamos este proceso (posiblemente para siempre). Denominemos
-$\Gamma^*$ al conjunto formado por $\Gamma$ y todas las !!{formula}s así añadidas. Nuestra
+$\Gamma^*$ al conjunto de todas las !!{formula}s así añadidas. Nuestra
 construcción anterior nos proporcionaría entonces
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} para
 la que podríamos demostrar por inducción que satisface todas las oraciones
@@ -102,17 +102,17 @@ todo funcione. He aquí, pues, otro recurso: en lugar de utilizar $i$ para
 interpretar $\Obj c_i$, tomemos como dominio el propio conjunto de
 !!{constant}s. Entonces $\Struct M$ puede asignar cada !!{constant} a sí
 mismo: $\Assign{\Obj c_i}{M} = \Obj c_i$. Pero ¿por qué no ir hasta el final
-y hacer que $\Domain{M}$ sea el conjunto de todos los \emph{términos cerrados} del
+y hacer que $\Domain{M}$ sea el conjunto de todos los \emph{términos} del
 lenguaje?{} Si lo hacemos, existe una asignación evidente de funciones (que
-toman términos cerrados como argumentos y tienen términos cerrados como valores) a los
+toman términos como argumentos y tienen términos como valores) a los
 !!{function}s: asignamos al !!{function}~$\Obj f^n_i$ la función que, dados
-como entrada $n$ términos cerrados $t_1$, \dots,~$t_n$, produce como valor el término
+como entrada $n$ términos $t_1$, \dots,~$t_n$, produce como valor el término
 $\Obj f^n_i(t_1, \dots, t_n)$.
 
 La última pieza del rompecabezas consiste en decidir qué hacer con~$\eq$. El
 !!{predicate}~$\eq$ tiene una interpretación fija:
 $\Sat{M}{\eq[t][t']}$ si y solo si $\Value{t}{M} = \Value{t'}{M}$. Ahora
-bien, si disponemos las cosas de modo que el !!{value} de un término cerrado~$t$ sea
+bien, si disponemos las cosas de modo que el !!{value} de un término~$t$ sea
 el propio $t$, esta !!{structure} no hará verdadera \emph{ninguna} oración
 de la forma $\eq[t][t']$, salvo que $t$ y $t'$ sean exactamente el mismo
 término. Esto supone, naturalmente, un problema, pues casi toda teoría

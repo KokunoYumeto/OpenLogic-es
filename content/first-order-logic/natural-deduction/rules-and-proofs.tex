@@ -13,11 +13,11 @@
 
 \begin{defn}[Supuesto] Un \emph{supuesto} es cualquier !!{sentence} en la posición más alta de cualquier rama. \end{defn}
 
-Las !!{derivation}s de la deducción natural son ciertos árboles de !!{sentence}s cuyas hojas superiores son supuestos. Si !!a{sentence} aparece debajo de una, dos o tres !!{sentence}s, debe seguirse correctamente de ellas mediante una regla de inferencia. Las !!{sentence}s situadas encima de la línea de inferencia se denominan \emph{premisas}, y la !!{sentence} situada debajo, \emph{conclusión}. Las reglas vienen por pares: una regla de introducción y otra de eliminación para cada !!{operator}. La primera introduce !!a{operator} en la conclusión; la segunda elimina !!a{operator} de una premisa. Algunas reglas permiten \emph{descargar} un supuesto de cierto tipo. Para indicar qué supuesto queda !!{discharged} por cada inferencia, asignamos etiquetas tanto al supuesto como a la inferencia. Esto se representa escribiendo el supuesto como ``$\Discharge{!A}{n}$''.
+Las !!{derivation}s de la deducción natural son ciertos árboles de !!{sentence}s cuyas hojas superiores son supuestos. Si !!a{sentence} aparece debajo de uno, dos o tres otros secuentes, debe seguirse correctamente mediante una regla de inferencia. Las !!{sentence}s situadas encima de la línea de inferencia se denominan \emph{premisas}, y la !!{sentence} situada debajo, \emph{conclusión}. Las reglas vienen por pares: una regla de introducción y otra de eliminación para cada !!{operator}. La primera introduce !!a{operator} en la conclusión; la segunda elimina !!a{operator} de una premisa. Algunas reglas permiten \emph{descargar} un supuesto de cierto tipo. Para indicar qué supuesto queda !!{discharged} por cada inferencia, asignamos etiquetas tanto al supuesto como a la inferencia. Esto se representa escribiendo el supuesto como ``$\Discharge{!A}{n}$''.
 
-% Only include this sentence is on of \land, lor, lif or lnot is defined.
- \iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}%
- {Es costumbre considerar reglas para todos los !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ y $\lfalse$, incluso si algunos de ellos están definidos.}
+% Only include this sentence if one of \land, lor, lif or lnot is defined.
+\iftag{defNot,defAnd,defOr,defIf}%
+  {Es costumbre considerar reglas para todos los !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ y $\lfalse$, incluso si algunos de ellos están definidos.}{}
 
 
 

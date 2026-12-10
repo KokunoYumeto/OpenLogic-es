@@ -34,14 +34,13 @@ La definición de $\cardsucc{\cardfont{a}}$ es correcta, pues
 cada cardinal $\cardfont{a}$ existe algún cardinal mayor que
 $\cardfont{a}$, y la inducción transfinita garantiza que existe un
 cardinal \emph{mínimo} entre los que son mayores que $\cardfont{a}$.
-El resto de la definición de las secuencias de álef y bet viene dado por
+El resto de la definición de $\cardfont{a}$ viene dado por
 recursión transfinita.
 
 Cantor introdujo esta notación «$\aleph$»: se trata de \emph{álef},
 la primera letra del alfabeto hebreo y la primera de la palabra hebrea
 para «infinito». Peirce introdujo la notación «$\beth$»:
-\emph{bet}, la segunda letra del alfabeto hebreo.
-\footnote{Peirce empleó esta notación en una carta a Cantor de
+\emph{bet}, la segunda letra del alfabeto hebreo.\footnote{Peirce empleó esta notación en una carta a Cantor de
 diciembre de 1900. Por desgracia, también dio allí un argumento
 incorrecto según el cual $\beth_\alpha$ no existe para $\alpha
 \geq \omega$.} Estas notaciones nos proporcionan cardinales
@@ -71,19 +70,17 @@ $\cardfont{a} = \aleph_\gamma$ para algún $\gamma$ único.
 \end{prop}
 
 \begin{proof}
-Por inducción transfinita sobre cardinales infinitos. Para el paso inductivo,
-supongamos que, si $\omega \leq \cardfont{b} < \cardfont{a}$, entonces
-$\cardfont{b} = \aleph_{\gamma_\cardfont{b}}$. Si $\cardfont{a}=\omega$,
-entonces $\cardfont{a}=\aleph_0$. Si
-$\cardfont{a}=\cardsucc{\cardfont{b}}$ para algún $\cardfont{b}$, entonces
-$\cardfont{b}$ es infinito y $\cardfont{a}=
-\cardsucc{(\aleph_{\gamma_\cardfont{b}})}=\aleph_{\gamma_\cardfont{b}+1}$.
-En el caso restante, $\omega<\cardfont{a}$ y $\cardfont{a}$ no es el sucesor
-de ningún cardinal. Como los cardinales son ordinales,
-$\cardfont{a}=\bigcup_{\omega\leq\cardfont{b}<\cardfont{a}}\cardfont{b}
-=\bigcup_{\omega\leq\cardfont{b}<\cardfont{a}}\aleph_{\gamma_\cardfont{b}}$,
-de modo que $\cardfont{a}=\aleph_\gamma$, donde
-$\gamma=\bigcup_{\omega\leq\cardfont{b}<\cardfont{a}}\gamma_\cardfont{b}$.
+Por inducción transfinita sobre cardinales. Para la inducción,
+supongamos que, si $\cardfont{b} < \cardfont{a}$, entonces
+$\cardfont{b} = \aleph_{\gamma_\cardfont{b}}$. Si
+$\cardfont{a} = \cardsucc{\cardfont{b}}$ para algún $\cardfont{b}$,
+entonces $\cardfont{a} = \cardsucc{(\aleph_{\gamma_\cardfont{b}})} =
+\aleph_{\gamma_\cardfont{b}+1}$. Si $\cardfont{a}$ no es el sucesor de
+ningún cardinal, entonces, como los cardinales son ordinales,
+$\cardfont{a} = \bigcup_{\cardfont{b} < \cardfont{a}} \cardfont{b} =
+\bigcup_{\cardfont{b} < \cardfont{a}}{\aleph_{\gamma_\cardfont{b}}}$,
+de modo que $\cardfont{a} = \aleph_\gamma$, donde
+$\gamma = \bigcup_{\cardfont{b} < \cardfont{a}}\gamma_\cardfont{b}$.
 \end{proof}
 
 Como todo cardinal infinito es un $\aleph$, surge la pregunta: ¿es
@@ -98,7 +95,7 @@ $\aleph_\alpha = \beth_\alpha$, para todo $\alpha$.
 
 Además, si la HGC fuera cierta, podríamos simplificar
 considerablemente la exponenciación cardinal. En particular, podríamos
-demostrar que, cuando $\cardfont{a}$ es infinito y $0 < \cardfont{b} < \cardfont{a}$, el valor de
+demostrar que, cuando $\cardfont{b} < \cardfont{a}$, el valor de
 $\cardexpo{\cardfont{a}}{\cardfont{b}}$ está acotado por
 $\cardfont{a}\leq \cardexpo{\cardfont{a}}{\cardfont{b}} \leq
 \cardsucc{\cardfont{a}}$. Después podríamos dar condiciones precisas

@@ -13,12 +13,11 @@
 El cálculo lambda es un modelo sencillo de computación. Opera con términos
 construidos a partir de variables. Si $N$ y $M$ son términos, entonces $(NM)$
 también es un término (``$N$ aplicado a~$M$''). Si $N$ es un término,
-$\lambd[x][N]$ también lo es. Si $N$ contiene la variable~$x$, las apariciones que eran libres en~$N$
-quedan ligadas en $\lambd[x][N]$ por el operador
+$\lambd[x][N]$ también lo es. Si $N$ contiene la variable~$x$, entonces las
+apariciones correspondientes de~$x$ en $\lambd[x][N]$ quedan ligadas por el operador
 $\lambd[x]$ y, por tanto, dejan de ser libres. Se dice que un término de la
 forma $(\lambd[x][N]M)$ se $\beta$-contrae a $\Subst{N}{M}{x}$ (el resultado de
-sustituir cada aparición libre de $x$ en~$N$ por $M$, renombrando antes
-las variables ligadas cuando sea necesario para evitar la captura). Un término $N$ se
+sustituir cada aparición libre de $x$ en~$N$ por $M$). Un término $N$ se
 $\beta$-convierte en~$N'$ si $N'$ se obtiene de $N$ mediante la
 $\beta$-contracción de un subtérmino, y se escribe $N \redone N'$. Una
 computación en el cálculo~$\lambd$ es una secuencia $N \redone N_1

@@ -18,7 +18,7 @@ puede expresar que el tamaño de !!a{structure} sea !!{nonenumerable}: toda
 !!{enumerable}.
 
 \begin{thm}
-\ollabel{thm:downward-ls} Si $\Gamma$ es un conjunto consistente de oraciones en un lenguaje numerable, entonces tiene
+\ollabel{thm:downward-ls} Si $\Gamma$ es consistente, entonces tiene
 un modelo !!{enumerable}; es decir, es satisfacible en !!a{structure} cuyo
 dominio es finito o !!{denumerable}.
 \end{thm}
@@ -26,7 +26,7 @@ dominio es finito o !!{denumerable}.
 \begin{proof}
 Si $\Gamma$ es consistente, la !!{structure}~$\Struct M$ que proporciona la
 demostración del teorema de completitud tiene un dominio $\Domain{M}$ que no
-es mayor que el conjunto de los términos cerrados del lenguaje de Henkin ampliado~$\Lang L'$, que sigue siendo numerable. Por tanto,
+es mayor que el conjunto de los términos del lenguaje~$\Lang L$. Por tanto,
 $\Struct M$ es a lo sumo !!{denumerable}.
 \end{proof}
 
@@ -41,11 +41,11 @@ entonces tiene un modelo !!{denumerable}; es decir, es satisfacible en
 Si $\Gamma$ es consistente y no contiene oraciones en las que aparezca la
 identidad, la !!{structure}~$\Struct M$ que proporciona la demostración del
 teorema de completitud tiene un dominio $\Domain{M}$ idéntico al conjunto de
-términos cerrados del lenguaje de Henkin ampliado~$\Lang L'$. Ese conjunto es !!{denumerable}: es numerable y contiene los infinitos símbolos de constante distintos añadidos en la construcción. Por tanto, $\Struct{M}$ es !!{denumerable}.
+términos del lenguaje~$\Lang L'$. Por tanto, $\Struct{M}$ es !!{denumerable}, puesto que $\Trm[L']$ lo es.
 \end{proof}
 
 \begin{ex}[Paradoja de Skolem]
-La teoría de conjuntos de Zermelo--Fraenkel con elección~$\Log{ZFC}$ es un marco muy
+La teoría de conjuntos de Zermelo--Fraenkel~$\Log{ZFC}$ es un marco muy
 poderoso en el que pueden expresarse prácticamente todos los enunciados
 matemáticos, incluidos hechos sobre el tamaño de los conjuntos. Por ejemplo,
 $\Log{ZFC}$ puede demostrar que el conjunto~$\Real$ de los números reales es
@@ -54,7 +54,7 @@ conjunto potencia de cualquier conjunto es mayor que el propio conjunto;
 etc. Si $\Log{ZFC}$ es consistente, todos sus modelos son infinitos y,
 además, contienen !!{element}s de los que la teoría afirma que son
 !!{nonenumerable}s, como el elemento que hace verdadero el teorema de~$\Log{ZFC}$ según el cual existe el conjunto potencia de los números
-naturales. Bajo esa misma hipótesis de consistencia, por el teorema de L\"owenheim--Skolem, $\Log{ZFC}$ también tiene
+naturales. Por el teorema de L\"owenheim--Skolem, $\Log{ZFC}$ también tiene
 modelos !!{enumerable}s: modelos que contienen conjuntos «!!{nonenumerable}s»,
 pero que son ellos mismos !!{enumerable}s.
 \end{ex}

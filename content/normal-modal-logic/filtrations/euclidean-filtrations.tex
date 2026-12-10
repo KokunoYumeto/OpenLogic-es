@@ -9,8 +9,8 @@
 
 \olsection{Filtraciones de modelos euclidianos}
 
-El enfoque de \olref[acc]{sec} no funciona para los modelos euclidianos ni para los modelos seriales y euclidianos. Considere el modelo de la parte superior de \olref{fig:ser-eucl}, que es a la vez euclidiano y serial. Sea $\Gamma = \{p, \Box p \}$. Al tomar una filtración respecto de $\Gamma$, se tiene $[w_1] = [w_3]$, ya que $w_1$ y $w_3$ son los únicos mundos que coinciden respecto de~$\Gamma$. Cualquier filtración tendrá también las flechas heredadas de $\mModel{M}$, como se muestra en \olref{fig:ser-eucl2}. Ese modelo no es euclidiano. Además, no podemos añadirle flechas para hacerlo euclidiano. Tendríamos que añadir flechas en ambos sentidos entre $[w_2]$ y $[w_4]$, y después también entre $[w_2]$ y~$[w_5]$. Pero se supone que $\Box
-p$ es verdadero en~$[w_2]$, mientras que $p$ es falso en~$[w_5]$.
+El enfoque de \olref[acc]{sec} no funciona para los modelos euclidianos ni para los modelos seriales y euclidianos. Considere el modelo de la parte superior de \olref{fig:ser-eucl}, que es a la vez euclidiano y serial. Sea $\Gamma = \{p, \Box p \}$. Al tomar una filtración respecto de $\Gamma$, se tiene $[w_1] = [w_3]$, ya que $w_1$ y $w_3$ son los únicos mundos que coinciden respecto de~$\Gamma$. Cualquier filtración tendrá también las flechas heredadas de $\mModel{M}$, como se muestra en \olref{fig:ser-eucl2}. Ese modelo no es euclidiano. Además, no podemos añadirle flechas para hacerlo euclidiano. Tendríamos que añadir flechas en ambos sentidos entre $[w_2]$ y $[w_4]$, y después también entre $w_2$ y~$w_5$. Pero se supone que $\Box
+p$ es verdadero en~$w_2$, mientras que $p$ es falso en~$w_5$.
 
 \begin{figure}[htpb] \centering \begin{tikzpicture}[modal]
     \node[world] (w1)
@@ -51,7 +51,6 @@ p$ es verdadero en~$[w_2]$, mientras que $p$ es falso en~$[w_5]$.
            label = {below: $\mSat{{}}{\Box p}$},
            right=of w1, yshift=1.5cm] {$[w_2]$}; 
     \draw[->] (w1) to (w2);
-    \draw[reflexive above] (w2) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
@@ -67,9 +66,9 @@ p$ es verdadero en~$[w_2]$, mientras que $p$ es falso en~$[w_5]$.
     \draw[reflexive above] (w5) to (w5);     
   \end{tikzpicture} \caption{La filtración del modelo en \olref{fig:ser-eucl}.} \ollabel{fig:ser-eucl2} \end{figure}
 
-En particular, para obtener una filtración euclidiana no basta con considerar filtraciones respecto de conjuntos arbitrarios $\Gamma$ cerrados bajo !!{subformula}s. Debemos considerar, en cambio, conjuntos $\Gamma$ que sean \emph{modalmente cerrados} (véase \olref[pre]{defn:modallyclosed}). Tales conjuntos de fórmulas, si no son vacíos, son infinitos y, por tanto, no proporcionan inmediatamente una propiedad del modelo finito ni la decidibilidad del sistema correspondiente.
+En particular, para obtener una filtración euclidiana no basta con considerar filtraciones respecto de conjuntos arbitrarios $\Gamma$ cerrados bajo !!{subformula}s. Debemos considerar, en cambio, conjuntos $\Gamma$ que sean \emph{modalmente cerrados} (véase \olref[pre]{defn:modallyclosed}). Tales conjuntos de fórmulas son infinitos y, por tanto, no proporcionan inmediatamente una propiedad del modelo finito ni la decidibilidad del sistema correspondiente.
 
-\begin{thm}\ollabel{thm:modal-closed-filt} Sea $\Gamma$ modalmente cerrado, sea $\mModel{M}=\tuple{W,R,V}$ y sea $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ una filtración más gruesa de $\mModel{M}$ respecto de $\Gamma$.   \begin{enumerate} \item Si $\mModel{M}$ es simétrico, también lo es $\mModel{M^*}$.   \item Si $\mModel{M}$ es transitivo, también lo es $\mModel{M^*}$.   \item Si $\mModel{M}$ es euclidiano, también lo es $\mModel{M^*}$.   \end{enumerate} \end{thm}
+\begin{thm}\ollabel{thm:modal-closed-filt} Sea $\Gamma$ modalmente cerrado, sea $\mModel{M}=\tuple{W,R,V}$ y sea $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ una filtración más gruesa de $\mModel{M}$.   \begin{enumerate} \item Si $\mModel{M}$ es simétrico, también lo es $\mModel{M^*}$.   \item Si $\mModel{M}$ es transitivo, también lo es $\mModel{M^*}$.   \item Si $\mModel{M}$ es euclidiano, también lo es $\mModel{M^*}$.   \end{enumerate} \end{thm}
 
 \begin{proof} \begin{enumerate} \item Ejercicio. Utilice el hecho de que \Ax{B} y $\Ax{B_\Diamond}$ son válidos en todos los modelos simétricos.
   \item Si $\mModel{M^*}$ es una filtración más gruesa, entonces, por definición, $R^*[u][v]$ se cumple si y solo si $C_1(u,v)$. Para la transitividad, supongamos $C_1(u,v)$ y $C_1(v,w)$; debemos mostrar $C_1(u,w)$. \iftag{prvBox}{Supongamos $\mSat{M}{\Box !A}[u]$; entonces $\mSat{M}{\Box\Box!A}[u]$, ya que \Ax{4} es válido en todos los modelos transitivos; como $\Box\Box!A \in \Gamma$ por cierre, por $C_1(u,v)$ también $\mSat{M}{\Box!A}[v]$ y, por $C_1(v,w)$, también $\mSat{M}{!A}[w]$. }{}\iftag{prvDiamond}{Supongamos $\mSat{M}{!A}[w]$; entonces $\mSat{M}{\Diamond !A}[v]$ por $C_1(v,w)$, pues $\Diamond !A \in \Gamma$ por cierre modal. Por $C_1(u,v)$ obtenemos $\mSat{M}{\Diamond\Diamond !A}[u]$, pues $\Diamond\Diamond!A \in \Gamma$ por cierre modal. Dado que $\Ax{4}_\Diamond$ es válido en todos los modelos transitivos, $\mSat{M}{\Diamond!A}[u]$.}{} \item Ejercicio. Utilice el hecho de que tanto \Ax{5} como $\Ax{5_\Diamond}$ son válidos en todos los modelos euclidianos.    \end{enumerate} \end{proof}

@@ -20,7 +20,7 @@ $V^+ = \{\True, \Undef\}$.
 \begin{defn}
 La \emph{lógica de la paradoja}~$\LogLP$ se define mediante la matriz:
 \begin{enumerate}
-  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
   $\lnot$, $\land$, $\lor$, $\lif$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ y $\Undef$ están designados, es decir,
@@ -34,7 +34,7 @@ La \emph{lógica de la paradoja}~$\LogLP$ se define mediante la matriz:
 La lógica de Halld\'en, denominada \emph{lógica del sinsentido}~$\LogHal$,
 se define mediante la matriz:
 \begin{enumerate}
-  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
   $\lnot$, $\land$, $\lor$, $\lif$ y una conectiva de aridad~$1$~$+$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ y $\Undef$ están designados, es decir,
@@ -92,9 +92,7 @@ verdad, estas \emph{sí} tienen tautologías.
   \begin{enumerate}
     \item Base de la inducción: $!A \ident p$. Por
     \olref[syn][val]{defn:pValue}, $\pValue v(!A)[\LogKs]
-    = \pAssign v(p)$ y $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$.
-    Además, $\pAssign {v'}(p) = \pAssign v(p)$ si
-    $\pAssign v(p) \in \{\True, \False\}$, lo que implica tanto (a)
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, lo que implica tanto (a)
     como~(b).
     
     Para el paso de inducción, consideremos los casos siguientes:
@@ -116,13 +114,13 @@ verdad, estas \emph{sí} tienen tautologías.
     \begin{enumerate}
       \item Supongamos que $\pValue v(!B \land !C)[\LogKs] = \False$. Por
       la definición de $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
-      \False$ o $\pValue v(!C)[\LogKs]  = \False$. Por la hipótesis de
+      \False$ o $\pValue v(!B)[\LogKs]  = \False$. Por la hipótesis de
       inducción, caso~(a), obtenemos $\pValue {v'}(!B)[\LogCL]  = \False$
       o $\pValue {v'}(!C)[\LogCL]  = \False$, por lo que
       $\pValue {v'}(!B \land !C)[\LogCL] = \False$.
       \item Supongamos que $\pValue v(!B \land !C)[\LogKs] = \True$. Por la
       definición de $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
-      \True$ y $\pValue v(!C)[\LogKs]  = \True$. Por la hipótesis de
+      \True$ y $\pValue v(!B)[\LogKs]  = \True$. Por la hipótesis de
       inducción, caso~(b), obtenemos $\pValue {v'}(!B)[\LogCL]  = \True$
       y $\pValue {v'}(!C)[\LogCL]  = \True$, por lo que
       $\pValue {v'}(!B \land !C)[\LogCL] = \True$.
@@ -139,7 +137,7 @@ verdad, estas \emph{sí} tienen tautologías.
 \end{proof}
 
 \begin{prob}
-  Complete la demostración \olref[mvl][thr][mul]{prop:LP-taut-CL}, es decir,
+  Complete la demostración de \olref[mvl][thr][mul]{prop:LP-taut-CL}, es decir,
   establezca (a) y~(b) para los casos en que $!A \ident (!B \lor !C)$ y
   $!A \ident (!B \lif !C)$.
 \end{prob}
@@ -148,7 +146,7 @@ verdad, estas \emph{sí} tienen tautologías.
 Demuestre que toda tautología clásica es una tautología de~$\LogHal$.
 \end{prob}
 
-Aunque en el lenguaje común sin la conectiva $+$ tienen las mismas
+Aunque tienen las mismas
 tautologías que la lógica clásica, sus relaciones de consecuencia lógica
 son diferentes. Por ejemplo, $\LogLP$ es
 \emph{paraconsistente}, pues $\lnot p, p \Entails/ q$, y por ello el
@@ -169,8 +167,7 @@ tautología.)
   \end{enumerate}
 \end{prob}
 
-A partir de $\LogLuk[3]$, podemos designar $\Undef$ y modificar también la
-función de verdad del condicional, como en la lógica siguiente.
+¿Qué ocurre si designamos $\Undef$ en $\LogLuk[3]$?
 
 \begin{defn}
   La lógica \emph{R-Mingle de 3 valores}~$\LogRM[3]$ se define mediante la
@@ -181,18 +178,8 @@ función de verdad del condicional, como en la lógica siguiente.
     \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
     \item $\True$ y $\Undef$ están designados, es decir,
     $V^+ = \{\True, \Undef\}$.
-    \item La función de verdad de~$\lif$ viene dada por
-    \[
-    \begin{array}{c|ccc}
-      \tf{\lif} & \True & \Undef & \False\\
-      \hline
-      \True & \True & \False & \False\\
-      \Undef & \True & \Undef & \False\\
-      \False & \True & \True & \True
-    \end{array}
-    \]
-    Las demás funciones de verdad son las mismas que en la lógica de
-    \L ukasiewicz~$\LogLuk[3]$ (con $\tf{\lfalse} = \False$).
+    \item Las funciones de verdad son las mismas que en la lógica de
+    \L ukasiewicz~$\LogLuk[3]$.
   \end{enumerate}
 \end{defn}
 

@@ -59,7 +59,7 @@ uno de $\sigma$ y otro de $\tau$. Podemos definir entonces inductivamente
 un conjunto de términos del modo siguiente:
 \begin{enumerate}
 \item Para cada tipo $\sigma$, hay una reserva de variables $x$, $y$,
-  $z$, \dots de tipo $\sigma$.
+  $z$, \dots{} de tipo $\sigma$.
 \item $\Obj 0$ es un término de tipo $\Nat$.
 \item $\Obj S$ (sucesor) es un término de tipo $\Nat \to \Nat$.
 \item Si $s$ es un término de tipo $\sigma$ y $t$ es un término de tipo
@@ -81,7 +81,6 @@ Intuitivamente, $\Obj{R}_{st}$ denota la función definida recursivamente por
 \Obj{R}_{st}(0) & = s \\
 \Obj{R}_{st}(x+1) & = t(x, R_{st}(x)),
 \end{align*}
-donde $t(x, R_{st}(x))$ abrevia $t(x)(R_{st}(x))$, de acuerdo con el tipo de $t$. Además,
 $\tuple{s, t}$ denota el par cuya primera componente es~$s$ y cuya segunda
 componente es~$t$, y $p_1(s)$ y~$p_2(s)$ denotan el primer y el segundo
 elemento (las «proyecciones») de~$s$. Por último, $\lambd[x][s]$ denota la
@@ -89,7 +88,7 @@ función~$f$ definida por
 \[
 f(x) = s
 \]
-para todo~$x$ de tipo~$\tau$; así, el punto (6) nos proporciona una forma
+para todo~$x$ de tipo~$\sigma$; así, el punto (6) nos proporciona una forma
 de comprensión que permite definir funciones mediante términos. Las
 !!{formula}s se construyen a partir de enunciados de !!{identity}
 $\eq[s][t]$ entre términos del mismo tipo, las conectivas proposicionales
@@ -104,14 +103,14 @@ suficiente ingenio pueden eliminarse por completo las !!{formula}s complejas
 y sustituirse por términos de tipo $\Omega$!{} El sistema de demostración
 puede modificarse en consecuencia. El resultado es, en esencia, la
 \emph{teoría simple de tipos} formulada por Alonzo Church en
-1940.
+la década de 1930.
 
 Como en el caso de la lógica de segundo orden, pueden interesarnos distintas
 versiones de la semántica de tipos superiores. En la versión plena, las
 variables de tipo $\sigma \to \tau$ recorren el conjunto de \emph{todas} las
 funciones de los objetos de tipo~$\sigma$ en objetos de tipo~$\tau$. Como
 es de esperar, esta semántica es demasiado fuerte para admitir un sistema
-de !!{derivation} efectivo que sea a la vez correcto y completo. Sin embargo, puede considerarse una
+de !!{derivation} completo y efectivo. Sin embargo, puede considerarse una
 semántica más débil, en la que !!a{structure} consta de conjuntos de
 elementos $T_\tau$ para cada tipo $\tau$, junto con operaciones apropiadas
 de aplicación, proyección, etcétera. Si los detalles se desarrollan

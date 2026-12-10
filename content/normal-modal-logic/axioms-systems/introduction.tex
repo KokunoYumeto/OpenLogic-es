@@ -35,7 +35,7 @@ axiomas, mediante unas pocas reglas de inferencia, hasta la !!{formula}
 en cuestión. Como queremos que el sistema de !!{derivation} corresponda
 a la semántica, debemos garantizar que todas las fórmulas
 !!{derivable}s sean verdaderas en todos los modelos (o en todos los modelos
-en los que todas las instancias de sustitución de los axiomas sean verdaderas). Aislaremos primero
+en los que todos los axiomas sean verdaderos). Aislaremos primero
 algunas propiedades de las lógicas modales necesarias para ello: las
 lógicas modales «normales». Para las lógicas modales normales solo es
 necesario suponer dos reglas de inferencia: modus ponens y
@@ -85,10 +85,9 @@ es \emph{!!{derivable} a partir de $\Sigma$}, en símbolos
 $\Sigma \Proves !A$.
 \end{defn}
 
-Con esta definición, cuando $\Sigma$ contiene~$\Ax{K}$\iftag{notprvDiamond}{}{ y~$\Ax{Dual}$},
-el conjunto de fórmulas !!{derivable}s forma una lógica modal normal.
-Además, toda !!{formula} !!{derivable} es verdadera en todo modelo
-en el que sean verdaderas todas las instancias de sustitución de cada axioma. Esta
+Con esta definición, resultará que el conjunto de fórmulas !!{derivable}s
+forma una lógica modal normal, y que toda !!{formula} !!{derivable} es
+verdadera en todo modelo en el que cada axioma sea verdadero. Esta
 propiedad de las !!{derivation}s se denomina \emph{corrección}. La
 propiedad recíproca, la \emph{completitud}, es más difícil de demostrar.
 

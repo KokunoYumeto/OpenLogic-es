@@ -45,7 +45,7 @@ El condicional se define como equivalente a $\lnot !A \lor !B$.
 \begin{defn}
 La \emph{lógica fuerte de Kleene}~$\LogKs$ se define mediante la matriz:
 \begin{enumerate}
-  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
   $\lnot$, $\land$, $\lor$, $\lif$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ es el único valor designado, es decir,
@@ -90,7 +90,7 @@ La \emph{lógica fuerte de Kleene}~$\LogKs$ se define mediante la matriz:
 \begin{defn}
 La \emph{lógica débil de Kleene}~$\LogKw$ se define mediante la matriz:
 \begin{enumerate}
-  \item El fragmento sin constantes del lenguaje proposicional $\Lang L_0$, con
+  \item El lenguaje proposicional estándar $\Lang L_0$ con
   $\lnot$, $\land$, $\lor$, $\lif$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ es el único valor designado, es decir,
@@ -189,14 +189,11 @@ está definido»:
 \end{center}
 
 \begin{prob}
-  ¿Es posible definir $\sim$ en la lógica de Bochvar utilizando $\lnot$
-  y~$+$, junto con las conectivas de la lógica débil de Kleene, pero sin
-  $\sim$? Demuestre que no existe una fórmula con la única variable~$p$
-  que tome siempre el mismo valor de verdad que~$\mathord{\sim}p$.
-  Para ello, pruebe por inducción que toda fórmula de ese lenguaje toma
-  el valor $\Undef$ cuando $p = \Undef$, o bien toma el mismo valor
-  cuando $p = \True$ y cuando $p = \False$. Compare este resultado
-  con la tabla de $\sim$.
+  ¿Es posible definir $\sim$ en la lógica de Bochvar en términos de $\lnot$
+  y~$+$, es decir, encontrar !!a{formula} con la única !!{propositional
+  variable}~$p$ y que no involucre $\sim$ que tome siempre el mismo valor de
+  verdad que~$\mathord{\sim}p$? Proporcione una tabla de verdad para mostrar
+  que tiene razón.
 \end{prob}
 
 

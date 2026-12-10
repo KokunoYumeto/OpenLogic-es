@@ -28,50 +28,47 @@ en el conocimiento de los agentes a lo largo del tiempo.
     \item $T$ es un conjunto no vacío, interpretado como estados en el tiempo.
     \item $C$ es un conjunto de trayectorias computacionales, o
       \emph{historias posibles} de un sistema. En otras palabras, $C$~es un
-      conjunto de secuencias no vacías, finitas o infinitas,~$\sigma$ de estados $s_1$, $s_2$,~$s_3$, \dots,
-      donde cada $s_i \in T$. Escribimos $\sigma_i=s_i$ y denotamos por
-      $I_\sigma$ su conjunto de posiciones: un segmento inicial no vacío
-      de los enteros positivos, o todos ellos.
+      conjunto de secuencias~$\sigma$ de estados $s_1$, $s_2$,~$s_3$, \dots,
+      donde cada $s_i \in T$.
     \item $V$ es una función que asigna a cada !!{propositional
       variable}~$p$ un conjunto~$V(p)$ de puntos en el tiempo.
   \end{enumerate}
   Para simplificar las cosas, también supondremos en general que, cuando una
-  historia pertenece a~$C$, también pertenecen todos sus sufijos no vacíos. Por
-  ejemplo, si $s_1$, $s_2$,~$s_3$ es una secuencia de~$C$, también pertenecen a ese conjunto la secuencia formada por $s_2$, $s_3$
-  y la secuencia de un solo estado~$s_3$. Para dos posiciones $i,j\in I_\sigma$,
-  escribimos $i \prec_\sigma j$ cuando $i < j$.
+  historia pertenece a~$C$, también pertenecen todos sus sufijos. Por
+  ejemplo, si $s_1$, $s_2$,~$s_3$ es una secuencia de~$C$, también pertenecen a ese conjunto $s_2$, $s_3$
+  y~$s_3$. Además, cuando dos estados $s_i$ y~$s_j$ aparecen en una
+  secuencia~$\sigma$, decimos que $s_i \prec_\sigma s_j$ cuando $i < j$.
   Cuando $t \in V(p)$, decimos que $p$~es \emph{verdadera en}~$t$.
 \end{defn}
 
-Cuando evaluamos una !!{formula}, precisamos tanto la historia
-$\sigma$ como la posición $i\in I_\sigma$ en ella. El estado actual es
-$\sigma_i$. Esta distinción permite que un mismo estado se repita en una
-historia sin confundir sus distintas ocurrencias. Una variable proposicional
-$p$ es verdadera en esa posición si y solo si $\sigma_i\in V(p)$.
-Las conectivas veritativo-funcionales conservan las cláusulas de
-\olref[sem]{defn:tmodels}, evaluando siempre sus subfórmulas en la misma
-posición y la misma historia. Redefinimos el operador de futuro~$\Ftemp$
-y añadimos el operador~$\Diamond$ con respecto a estas historias.
+El único cambio relevante es que, cuando evaluamos la verdad de
+!!a{formula} en un punto en el tiempo~$t$ de un modelo~$\mModel M$, lo
+hacemos con respecto a una historia~$\sigma$, en la que $t$ aparece como
+un estado. Sin embargo, no necesitamos cambiar la semántica de las
+!!{propositional variable}s ni la de las conectivas veritativo-funcionales.
+Todas ellas son exactamente como en \olref[sem]{defn:tmodels}, pues
+ninguna hace referencia a~$\sigma$. No obstante, redefinimos ahora nuestro
+operador de futuro~$\Ftemp$ y añadimos nuestro operador~$\Diamond$ con
+respecto a estas historias.
 
 \begin{defn}\ollabel{defn:phmodels}
-  \emph{Verdad de !!a{formula}~$!A$ en la posición~$i$ de~$\sigma$} en~$\mModel M$, en símbolos:
-  $\mSat{M}{!A}[i, \sigma]$:
+  \emph{Verdad de !!a{formula}~$!A$ en~$t, \sigma$} en~$\mModel M$, en símbolos:
+  $\mSat{M}{!A}[t, \sigma]$:
   \begin{enumerate}
   \item\ollabel{defn:sub:phmodels-f} \indcase{!A}{\Ftemp
-    !B}{$\mSat{M}{\indfrm}[i, \sigma]$ si y solo si $\mSat{M}{!B}[j, \sigma]$
-    para algún $j \in I_\sigma$ tal que $i \prec_\sigma j$.}
+    !B}{$\mSat{M}{\indfrm}[t, \sigma]$ si y solo si $\mSat{M}{!B}[t', \sigma]$
+    para algún $t' \in T$ tal que $t \prec_\sigma t'$.}
   \item\ollabel{defn:sub:phmodels-diamond} \indcase{!A}{\Diamond
-    !B}{$\mSat{M}{\indfrm}[i, \sigma]$ si y solo si $\mSat{M}{!B}[j, \sigma']$
-    para alguna $\sigma' \in C$ y algún $j\in I_{\sigma'}$ tales que
-    $\sigma'_j=\sigma_i$.}
+    !B}{$\mSat{M}{\indfrm}[t, \sigma]$ si y solo si $\mSat{M}{!B}[t, \sigma']$
+    para alguna $\sigma' \in C$ en la que ocurre $t$.}
   \end{enumerate} 
 \end{defn}
 
 Otros operadores temporales y modales pueden definirse de manera similar. Sin
 embargo, ahora podemos representar afirmaciones que combinan tiempo y
 modalidad. Por ejemplo, podríamos simbolizar «$p$~no ocurrirá, pero podría ocurrir» mediante la fórmula $\lnot \Ftemp p \land \Diamond \Ftemp p$. Esta se
-cumpliría en una posición y una historia en las que $p$ no es verdadera en
-ningún estado posterior, pero existe una continuación alternativa desde el mismo estado en la que $p$
+cumpliría en un punto y una historia en los que $p$ no llega a ser verdadera
+en ningún estado sucesor, pero existe una historia alternativa en la que $p$
 pasará a ser verdadera.
 
 \end{document}

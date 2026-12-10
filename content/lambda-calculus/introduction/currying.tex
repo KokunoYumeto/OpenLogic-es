@@ -51,14 +51,14 @@ definida por algún término~$N$, podemos escribir
 $\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$. Si le aplicamos $n$
 argumentos, obtenemos:
 \begin{multline*}
-  (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n \bredone\\
+  (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n\\
   \begin{aligned}
   \bredone {} & (\Subst{(\lambd[x_2][\ldots\lambd[x_n][N]])}{M_1}{x_1}) M_2
   \dots M_n\\
    \eqs {} & (\lambd[x_2][\ldots\lambd[x_n][\Subst{N}{M_1}{x_1}]]) M_2
             \dots M_n \\
   \vdots & \\
-  \bredone {} &\Subst{\Subst{N}{M_1}{x_1}\ldots}{M_n}{x_n}
+  \bredone {} &\Subst{\Subst{P}{M_1}{x_1}\ldots}{M_n}{x_n}
   \end{aligned}
 \end{multline*}
 La última línea significa literalmente introducir $M_i$ en lugar de $x_i$ en el

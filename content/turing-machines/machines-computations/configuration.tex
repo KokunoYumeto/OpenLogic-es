@@ -1,4 +1,4 @@
-% Part: computability
+% Part: turing-machines
 % Chapter: machines-computations
 % Section: configuration
 
@@ -53,15 +53,13 @@ mecanismo se encuentra en el estado inicial designado~$q_0$.
 \begin{defn}[Configuración inicial]
 La \emph{configuración inicial} de $M$ para la entrada $I \in \Sigma^*$ es
 \[
-\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
+\tuple{\TMendtape \frown I, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
 El símbolo~$\frown$ denota la \emph{concatenación}: la cadena de entrada
-comienza inmediatamente a la derecha del marcador del extremo izquierdo.
-El~$\TMblank$ final garantiza que exista la casilla~$1$ incluso cuando la
-entrada está vacía.
+comienza inmediatamente a la izquierda del marcador de fin.
 \end{explain}
 
 \begin{defn}
@@ -86,25 +84,23 @@ configuración $\tuple{C', m', q'}$ en un paso} (según~$M$) si y solo si
 \end{defn}
 
 \begin{defn}\ollabel{defn:run-output}
-Una \emph{ejecución de $M$ para la entrada~$I$} es una secuencia finita o infinita $C_i$ de
+Una \emph{ejecución de $M$ para la entrada~$I$} es una secuencia $C_i$ de
 configuraciones de $M$, donde $C_0$ es la configuración inicial de $M$ para
-la entrada~$I$, y cada $C_i$ que tenga un término siguiente produce
-$C_{i+1}$ en un paso.
+la entrada~$I$, y cada $C_i$ produce $C_{i+1}$ en un paso.
 
 Decimos que $M$ \emph{se detiene para la entrada $I$ después de $k$ pasos}
 si $C_k = \tuple{C, m, q}$, el símbolo en la posición $m$ de~$C$ es
 ~$\sigma$, y $\delta(q, \sigma)$ no está definida. En ese caso, la
 \emph{salida} de~$M$ para la entrada~$I$ es~$O$, donde $O$ es una cadena de
-símbolos que no termina en~$\TMblank$ tal que $C = \sigma_0 \concat O
-\concat \TMblank^j$ para algún~$j \in \Nat$, donde $\sigma_0$ es el
-símbolo de la casilla~$0$. ($\TMblank^j$ es una
+símbolos que no termina en~$\TMblank$ tal que $C = \TMendtape \concat O
+\concat \TMblank^j$ para algún~$j \in \Nat$. ($\TMblank^j$ es una
 secuencia de $j$ $\TMblank$.)
 \end{defn}
 
 \begin{explain}
 Según esta definición, la salida~$O$ de~$M$ siempre termina en un símbolo
 distinto de~$\TMblank$; o, si en el instante~$k$ toda la cinta está llena
-de~$\TMblank$ (salvo, quizá, la casilla~$0$), $O$~es la
+de~$\TMblank$ (salvo el~$\TMendtape$ del extremo izquierdo), $O$~es la
 cadena vacía.
 \end{explain}
 

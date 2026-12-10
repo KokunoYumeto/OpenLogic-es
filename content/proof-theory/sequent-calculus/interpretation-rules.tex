@@ -82,8 +82,8 @@ las reglas correspondientes de~\Log{G3c}. Por ejemplo, también usa un
 par de reglas \RightR{\lor}.)
 
 Es fácil ver que las reglas estructurales de~\Log{G1c} son correctas. Por
-ejemplo, si $\Gamma \Sequent \Delta$ contiene una !!{formula} verdadera a la
-derecha o una !!{formula} falsa a la izquierda, también lo hace $\Gamma \Sequent
+ejemplo, si $\Gamma \Sequent \Delta$ contiene una !!{formula} falsa a la
+derecha o una !!{formula} verdadera a la izquierda, también lo hace $\Gamma \Sequent
 \Delta, !A$: la misma; que $!A$ sea verdadera o falsa es
 irrelevante. Por tanto, si la premisa de~\RightR{\Weakening} es verdadera, también lo es
 su conclusión. Obsérvese que aquí el recíproco no es verdadero. La
@@ -113,8 +113,7 @@ obtener $\Sequent !A \lor \lnot !A$ en~\Log{G1c}, se necesita poder
 \]
 De hecho, hay secuentes válidos que no podrían demostrarse
 en~\Log{G1c} sin debilitamiento o contracción. Por ejemplo,
-si $!A$ y $!B$ son fórmulas atómicas distintas, un intento de !!{proof}
-del secuente $!A \Sequent !B \lif !A$ en~\Log{G1c} sin reglas estructurales
+!!a{proof} del secuente $!A \Sequent !B \lif !A$ en~\Log{G1c}
 tiene que terminar en \RightR{\lif} (pues solo $!B \lif !A$ puede ser
 principal), y eso exige $!B, !A \Sequent !A$ como premisa. Esto, a su vez,
 requiere \LeftR{\Weakening} para obtenerla a partir del axioma $!A \Sequent !A$:

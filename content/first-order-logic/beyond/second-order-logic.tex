@@ -53,7 +53,7 @@ De manera más general, podríamos querer permitir inferencias de la forma
 \]
 donde $\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R}$ denota el resultado de
 sustituir cada !!{formula} atómica de la forma
-$\Atom{R}{t_1,\dots,t_k}$ en la que $R$ aparezca libre en~$!A$ por $!B(t_1, \dots, t_k)$. La sustitución se realiza evitando la captura de variables de cualquiera de los dos órdenes; se renombran antes las variables ligadas cuando sea necesario. Esta última
+$\Atom{R}{t_1,\dots,t_k}$ en~$!A$ por $!B(t_1, \dots, t_k)$. Esta última
 regla equivale a tener un {\em esquema de comprensión}, es decir, un axioma
 de la forma
 \[
@@ -62,7 +62,7 @@ de la forma
 \]
 uno por cada !!{formula}~$!A$ del lenguaje de segundo orden en la que $R$ no
 sea una variable libre. (Ejercicio: ¡demuestre que, si se permite que $R$
-aparezca libre en~$!A$, este esquema es inconsistente!)
+aparezca en~$!A$, este esquema es inconsistente!)
 
 Cuando los especialistas en lógica se refieren a los «axiomas de la lógica
 de segundo orden», suelen aludir a la extensión mínima de la lógica de
@@ -122,7 +122,7 @@ categóricas de muchas estructuras matemáticas naturales; al mismo tiempo,
 el sistema de !!{derivation} es bastante fuerte y correcto para esta
 semántica. El inconveniente es que el sistema de !!{derivation} \emph{no} es
 completo para la semántica; de hecho, \emph{ningún} sistema de
-!!{derivation} dado efectivamente es a la vez correcto y completo para la semántica plena de
+!!{derivation} dado efectivamente es completo para la semántica plena de
 segundo orden. Por otra parte, veremos que el sistema de !!{derivation}
 \emph{sí} es completo para la semántica debilitada; esto implica que, si una
 oración no es demostrable, existe \emph{alguna} !!{structure}, no
@@ -141,7 +141,7 @@ Si se toma el lenguaje de la aritmética con los símbolos $\Obj 0, \Obj
 describir su comportamiento:
 \begin{enumerate}
 \item $\lforall[x][\lnot x' = \Obj 0]$
-\item $\lforall[x][\lforall[y][(x' = y' \lif x = y)]]$
+\item $\lforall[x][\lforall[y][(s(x) = s(y) \lif x = y)]]$
 \item $\lforall[x][(x + \Obj 0) = x]$
 \item $\lforall[x][\lforall[y][(x + y') = (x + y)']]$
 \item $\lforall[x][(x \times \Obj 0) = \Obj 0]$
@@ -172,7 +172,7 @@ En términos conjuntistas, una función no es más que una clase especial de
 relación; por ejemplo, una función unaria~$f$ puede identificarse con una
 relación binaria~$R$ que satisfaga
 $\lforall[x][\lexists![y][R(x,y)]]$. En consecuencia, también podemos
-cuantificar sobre funciones. Suponiendo el axioma de elección en la metateoría y usando la semántica plena, podemos definir
+cuantificar sobre funciones. Usando la semántica plena, podemos definir
 entonces la clase de !!{structure}s infinitas como la clase de
 !!{structure}s $\Struct M$ para las cuales existe una función inyectiva del
 !!{domain} de $\Struct M$ en un subconjunto propio de sí mismo:
@@ -180,7 +180,7 @@ entonces la clase de !!{structure}s infinitas como la clase de
 \lexists[f][(\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \lif \eq[x][y])]]
   \land \lexists[y][\lforall[x][\eq/[f(x)][y]]])].
 \]
-La fórmula expresa directamente la infinitud de Dedekind; bajo la hipótesis de elección, su negación define entonces la clase de !!{structure}s
+La negación de esta oración define entonces la clase de !!{structure}s
 finitas.
 
 Además, podemos definir la clase de los buenos órdenes añadiendo lo
@@ -191,7 +191,7 @@ siguiente a la definición de un orden lineal:
 \]
 Esto afirma que todo conjunto no vacío tiene un elemento mínimo, una vez
 identificados «conjunto» y «relación unaria». Como otro ejemplo, podemos
-expresar la noción de conexidad para grafos no dirigidos diciendo que no existe ninguna
+expresar la noción de conexidad para grafos diciendo que no existe ninguna
 separación no trivial de los vértices en partes inconexas:
 \[
 \lnot \lexists[A][(\lexists[x][A(x)] \land \lexists[y][\lnot A(y)]
@@ -206,7 +206,7 @@ cuerpo ordenado completo que contiene a los racionales.
 En suma, la lógica de segundo orden es mucho más expresiva que la lógica de
 primer orden. Esa es la buena noticia; ahora viene la mala. Ya hemos
 mencionado que no existe ningún sistema de !!{derivation} efectivo que sea
-a la vez correcto y completo para la semántica plena de segundo orden. Para bien o para mal,
+completo para la semántica plena de segundo orden. Para bien o para mal,
 faltan muchas de las propiedades de la lógica de primer orden, incluidas la
 compacidad y los teoremas de L\"owenheim--Skolem.
 

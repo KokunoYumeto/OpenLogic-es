@@ -15,7 +15,7 @@ definirse directamente para los sistemas \Log{tN2i} y \Log{tN3i}. El sistema
 \Log{tN3i} define el tipo de un término~$\lambd$~$N$ con respecto al
 contexto~$\Gamma$ como la !!{formula}~$!A$ tal que $\Gamma \Sequent N
 : !A$ tiene !!a{proof} en \Log{tN3i}. El hecho de que las reglas de
-reducción para los términos~$\lambd$, incluidas las de permutación, reflejen
+$\beta$-reducción para los términos~$\lambd$ reflejen
 exactamente las conversiones de reducción y permutación de las !!{proof}s tiene una
 consecuencia importante: el tipo de un término~$\lambd$ con respecto a un
 contexto~$\Gamma$ permanece invariable después de la $\beta$-conversión. Esta
@@ -88,15 +88,10 @@ a $\Gamma$ y $N \redone N'$, entonces $N'$ tiene tipo~$!A$ con respecto a~$\Gamm
   De nuevo, el término de demostración de la !!{proof} de la derecha es
   exactamente el resultado de $\beta$-reducir el término de demostración de
   la !!{proof} de la izquierda. Desde luego, habría que verificar
-  cuidadosamente (por inducción sobre la altura de~$\delta_2$) la sustitución
-  de demostraciones. Primero se renombran las variables ligadas para evitar
-  la captura, tomando $x$ fuera de $\Gamma$. En cada axioma
-  $\Gamma' \Sequent x:!B_1$ que corresponde a una aparición libre de $x$
-  en $N$, se inserta una copia de la !!{proof}~$\delta_3$ de
-  $\Gamma \Sequent M:!B_1$, debilitada al contexto local
-  $\Gamma' \setminus \{x:!B_1\}$. Se elimina también $x:!B_1$ de
-  los demás contextos y se reconstruyen las inferencias. Así se obtiene
-  !!a{proof} $\Subst{\delta_2}{\delta_3}{x:!B_1}$ de $\Gamma \Sequent
+  cuidadosamente (por inducción sobre la altura de~$\delta_2$) que reemplazar todos los axiomas de la forma
+  $\Gamma' \Sequent x:!B_1$ en~$\delta_2$ por la !!{proof}~$\delta_3$
+  de $\Gamma \Sequent M:!B_1$ produce efectivamente !!a{proof}
+  $\Subst{\delta_2}{\delta_3}{x:!B_1}$ de $\Gamma \Sequent
   \Subst{N}{M}{x} : !B_2$.
 \end{proof}
 
@@ -108,11 +103,11 @@ de $\Gamma \Sequent N : !A$ contiene una subdemostración (que termina
 en $\Gamma' \Sequent M: !B$) a la que puede aplicarse una conversión. Si
 $N \redone N'$ sustituyendo $M$ por su reducto, el resultado correspondiente
 de aplicar la reducción a~$\delta$ es !!a{proof} de $\Gamma \Sequent
-N' : !A$. Por tanto, todo término~$\lambd$ bien tipado que no esté en forma normal se
-reduce a otro mediante una reducción o una conversión de permutación. Esta propiedad se denomina \emph{progreso}.
+N' : !A$. Por tanto, todo término~$\lambd$ que no esté en forma normal se
+$\beta$-reduce a otro. Esta propiedad se denomina \emph{progreso}.
 
-El progreso, junto con la preservación de tipos, garantiza que la relación
-$\redone$ para términos~$\lambd$ nunca «se atasca»: si un término está
+El progreso, junto con la preservación de tipos, garantiza que la
+$\beta$-reducción de los términos~$\lambd$ nunca «se atasca»: si un término está
 bien tipado y no se encuentra en forma normal, se reduce a otro término bien
 tipado (y ese término tiene el mismo tipo).
 

@@ -1,4 +1,4 @@
-% part: intuitionistic-logic
+% part: proof-theory
 % chapter: propositions-as-types
 % section: proof-terms
 
@@ -37,7 +37,7 @@ $d^\land_1$ (unario). En \Log{tN2i}, estas reglas se convierten entonces en
 \Axiom$\Gamma_1 \fCenter N: !A$
 \Axiom$\Gamma_2 \fCenter M: !B$
 \RightLabel{\Intro{\land}}
-\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N: !A \land !B$
@@ -72,7 +72,7 @@ usan símbolos de función que incorporan esa información; por ejemplo,
 \[
 \Axiom$\Gamma \fCenter N:!A$
 \RightLabel{\Intro{\lor}[1]}
-\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N:\lfalse$
@@ -108,7 +108,7 @@ en vez de $c^\land(N,M)$; y $\proj{i}{N}$ en vez de~$d^\land_i(N)$.
   \item Si $N$ es un término de demostración, entonces $\proj{i}{N}$ también
     lo es, donde $i$ es $1$ o~$2$~(\Elim\land[i]).
   \item Si $N$ es un término de demostración y $!A$ es una fórmula, entonces
-    $\inj[!A]{i}{N}$ es un término de demostración, donde $i$ es $1$
+    $\inj[!A]{i}{!M}$ es un término de demostración, donde $i$ es $1$
     o~$2$~(\Intro\lor[i]).
   \item Si $M$, $N_1$, $N_2$ son términos de demostración y $x_1$, $x_2$ son
     variables, entonces $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ es un término de

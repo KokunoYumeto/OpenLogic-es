@@ -1,6 +1,6 @@
 % Part: turing-machines
 % Chapter: machines-computations
-% Section: well-behaved-machines
+% Section: disciplined-machines
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -43,21 +43,17 @@ $\delta(q, \sigma) = \tuple{h, \sigma, N}$ para todo par
 $\tuple{q,\sigma}$ en el que la $\delta$~original no esté definida. Es
 cierto, aunque tedioso de demostrar, que cualquier máquina de Turing~$M$
 puede transformarse en una máquina de Turing disciplinada~$M'$ que se
-detiene para las mismas entradas y produce la misma salida. Por ejemplo,
-una vez garantizado que el marcador del extremo izquierdo se conserva y
-se distingue de cualquier otro símbolo igual de la cinta, si la máquina
-se detiene fuera de la casilla~$1$, podemos añadir instrucciones para que
-el cabezal se desplace a la izquierda hasta ese marcador, avance después
-una casilla a la derecha y, por último, se detenga. Dejamos al lector la tarea
+detiene para las mismas entradas y produce la misma salida. Por ejemplo, si
+la máquina de Turing se detiene y no está en la casilla~$1$, podemos añadir
+algunas instrucciones para que el cabezal se desplace a la izquierda hasta
+encontrar el marcador de fin de cinta, avance después una casilla a la derecha
+y, por último, se detenga. Dejamos al lector la tarea
 de pensar cómo pueden satisfacerse las demás condiciones.
 \end{explain}
 
 \begin{ex}
-    En \olref{fig:adder-disc} mostramos las transiciones que convierten
-    la máquina de suma de \olref[una]{ex:adder} en una máquina disciplinada
-    para sus entradas numéricas. Para obtener una máquina disciplinada
-    sobre cualquier entrada, también deben completarse los casos no
-    mostrados mediante la construcción general de esta sección.
+    En \olref{fig:adder-disc} convertimos la máquina de suma de
+    \olref[una]{ex:adder} en una máquina disciplinada.
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -70,7 +66,7 @@ de pensar cómo pueden satisfacerse las demás condiciones.
   \node[state]         (H) [left of=D] {$h$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -97,8 +93,8 @@ Proporcione una máquina disciplinada que compute $f(x) = x+1$.
 
 \begin{prob}\label{tur:mac:dis:prob:copier}
 Encuentre una máquina disciplinada que, cuando se inicie con la entrada
-$\TMstroke^n$ para $n>0$, produzca la salida $\TMstroke^n \concat \TMblank \concat
-\TMstroke^n$, y que, para $n=0$, produzca la cadena vacía.
+$\TMstroke^n$, produzca la salida $\TMstroke^n \concat \TMblank \concat
+\TMstroke^n$.
 \end{prob}
 
 \end{document}

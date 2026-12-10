@@ -1,6 +1,6 @@
 % Part: proof-theory
 % Chapter: sequent-calculus
-% Section: rules-G3c
+% Section: rules-G3i
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -39,14 +39,14 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \DisplayProof
 &
 \begin{tabular}[t]{@{}r@{}}
-\Axiom$\Gamma \fCenter !A$
+\Axiom$\Gamma \fCenter \Delta, !A$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter !A \lor !B$
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
 \DisplayProof
 \\[3ex]
-\Axiom$ \Gamma \fCenter !B$
+\Axiom$ \Gamma \fCenter \Delta, !B$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter !A \lor !B$
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
 \DisplayProof\\[3ex]
 \end{tabular}
 \\[4ex]
@@ -85,7 +85,7 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 $\RightR{\forall}$ y $\LeftR{\exists}$, el !!{constant}~$a$ no debe aparecer
 en el secuente de conclusión. $\Gamma$ es un multiconjunto de !!{formula}s, y
 $\Delta$ puede estar vacío o contener una sola !!{formula}. En los axiomas,
-la !!{formula}~$!C$ debe ser atómica. \Log{G3m} es \Log{G3i} sin los axiomas
+la !!{formula}~$!C$ debe ser atómica. \Log{G1m} es \Log{G1i} sin los axiomas
 $\lfalse, \Gamma \Sequent \Delta$.}
 \ollabel{tab:G3i}
 \end{table}

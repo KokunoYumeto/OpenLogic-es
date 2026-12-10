@@ -26,7 +26,7 @@ abstracción exterior liga la variable~$x$; la abstracción interior liga la
 variable~$y$; el subtérmino $y x$ se encuentra en el alcance de la abstracción
 interior: no hay ninguna abstracción entre $y$ y su abstracción~$\lambd[y]$,
 pero hay una abstracción entre $x$ y su abstracción~$\lambd[x]$. Por tanto,
-escribimos $0\, 1$ para $y x$, y $\lambd[][\lambd[][01]]$ para el término
+escribimos $0\, 1$ para $y x$, y $\lambd[][\lambd[][0\,1]]$ para el término
 completo.
 
 \begin{defn}
@@ -47,8 +47,7 @@ Una traducción formalizada de términos lambda ordinarios a términos con
     F_\Gamma(\lambd[x][N]) &= \lambd[][F_{x,\Gamma}(N)]
   \end{align*}
   donde $\Gamma$ es una lista de variables indexada desde cero, y
-  $\Gamma(x)$ denota la posición de la primera aparición de la variable
-  $x$ en $\Gamma$, contada desde el comienzo de la lista.
+  $\Gamma(x)$ denota la posición de la variable $x$ en $\Gamma$.
   Por ejemplo, si $\Gamma$ es $x,y,z$, entonces $\Gamma(x)$ es $0$ y
   $\Gamma(z)$ es $2$.
   

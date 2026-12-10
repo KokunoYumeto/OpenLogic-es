@@ -39,12 +39,12 @@ codificaría mediante $\tuple{2, \tuple{0, l_2}, \tuple{0, l_3}, l_1}$.
   recursiva primitiva y devuelve los códigos de los subárboles inmediatos
   de un árbol~$t$. Ahora podemos definir una función auxiliar
   $\fn{hSubtreeSeq}(t,n)$ que computa la secuencia de todos los subárboles
-  situados hasta el nivel $n$ desde la raíz. La secuencia de subárboles de~$t$ que
+  que distan $n$ nodos de la raíz. La secuencia de subárboles de~$t$ que
   distan $0$ nodos de la raíz ---en otras palabras, que comienza en la
   raíz de~$t$--- es la secuencia que consta únicamente de~$t$. Para obtener
-  una secuencia de todos los subárboles hasta el nivel~$n+1$ de $t$,
-  concatenamos la secuencia de los subárboles hasta el nivel $n$ con una
-  secuencia formada por todos sus subárboles inmediatos. Para
+  una secuencia de todos los subárboles del nivel~$n+1$ de $t$,
+  concatenamos los subárboles del nivel $n$ con una secuencia formada por
+  todos los subárboles inmediatos de los subárboles del nivel $n$. Para
   obtener una lista de todos ellos, obsérvese que, si $f(x)$ es una función
   recursiva primitiva que devuelve códigos de secuencias, entonces
   $g_f(s, k) = f((s)_0) \concat \dots \concat f((s)_k)$ también es
@@ -54,11 +54,8 @@ codificaría mediante $\tuple{2, \tuple{0, l_2}, \tuple{0, l_3}, l_1}$.
       g(s, k+1) & = g(s, k) \concat f((s)_{k+1})
     \end{align*}
     Por ejemplo, si $s$ es una secuencia de árboles, entonces
-    \[
-    h(s) = g_{\fn{ISubtrees}}(s, \len{s})
-    \]
-    proporciona la secuencia de los subárboles inmediatos de los elementos
-    de~$s$. Podemos usarla para
+    $h(s) = g_{\fn{ISubtrees}}(s, \len{s})$ proporciona la secuencia de los
+    subárboles inmediatos de los elementos de~$s$. Podemos usarla para
     definir $\fn{hSubtreeSeq}$ mediante
     \begin{align*}
       \fn{hSubtreeSeq}(t, 0) & = \tuple{t} \\

@@ -19,7 +19,7 @@ Como otro ejemplo, se puede usar la demostración del teorema del punto fijo
 para diseñar un programa en Java o C++ que se imprima a sí mismo.
 
 Recuérdese que, si para cada $e$ hacemos que $W_e$ sea el dominio de
-$\cfind{e}$, entonces la secuencia $W_0$, $W_1$, $W_2$,~\dots enumera los
+$\cfind{e}$, entonces la secuencia $W_0$, $W_1$, $W_2$,~\dots{} enumera los
 conjuntos computablemente enumerables. Algunos de estos conjuntos son
 computables. Puede preguntarse si existe un algoritmo que reciba como
 entrada un valor $x$ y, si $W_x$ resulta ser computable, devuelva un índice
@@ -33,9 +33,8 @@ $\cfind{f(e)}$ es su función característica.
 \end{thm}
 
 \begin{proof}
-Sea $f$ una función computable parcial cualquiera; construiremos un
-$e$ tal que $W_e$ sea computable y, o bien $f(e)$ no esté definida, o
-bien $\cfind{f(e)}$ no sea su función característica.
+Sea $f$ una función computable cualquiera; construiremos un $e$ tal que
+$W_e$ sea computable, pero $\cfind{f(e)}$ no sea su función característica.
 Usando el teorema del punto fijo, podemos encontrar un índice $e$ tal que
 \[
 \cfind{e}(y) \simeq
@@ -64,10 +63,8 @@ Pero obsérvese ahora que, si $\cfind{f(e)}(0)$ está definida y es igual a
 $0$, entonces $\cfind{e}(y)$ está definida exactamente cuando $y$ es igual
 a $0$, de modo que $W_e = \{ 0 \}$. Si $\cfind{f(e)}(0)$ no está definida,
 o está definida pero no es igual a $0$, entonces $W_e = \emptyset$. En
-cualquiera de los dos casos, $W_e$ es computable, pero $f(e)$ no está
-definida o $\cfind{f(e)}$ no es su función característica: en el
-segundo supuesto, no está definida en $0$ o devuelve un valor incorrecto
-para esa entrada.
+cualquiera de los dos casos, $\cfind{f(e)}$ no es la función característica
+de~$W_e$, pues da la respuesta incorrecta para la entrada $0$.
 \end{proof}
 
 \end{document}

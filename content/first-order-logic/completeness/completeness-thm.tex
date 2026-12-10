@@ -30,12 +30,12 @@ $\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$ que es consistente y
 !!{complete}.
 \iftag{FOL}{
   Como $\Gamma' \subseteq \Gamma^*$, para cada
-  !!{formula}~$!A(x)$ cuya única variable libre sea $x$, $\Gamma^*$ contiene !!a{sentence} de la forma
+  !!{formula}~$!A(x)$, $\Gamma^*$ contiene !!a{sentence} de la forma
   \iftag{prvEx}
         {$\lexists[x][!A(x)] \lif !A(c)$}
         {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}
   y, por tanto, $\Gamma^*$ es saturado. Si $\Gamma$
-  no contiene~$\eq$, entonces, para toda oración sin identidad, por}{Por}
+  no contiene~$\eq$, entonces, por}{Por}
 \olref[mod]{lem:truth},
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si y solo si
 $!A \in \Gamma^*$. De esto se sigue, en particular, que para todo

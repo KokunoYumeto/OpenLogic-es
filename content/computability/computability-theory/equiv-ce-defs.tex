@@ -71,10 +71,10 @@ f(z) = \begin{cases}
 \end{cases}
 \]
 Entonces $f$ es recursiva primitiva, pues $T$ y $U$ lo son.
-\iftag{TMs}{Expresado en términos de máquinas de Turing, si $(z)_1$
-  codifica una computación de la máquina $M_e$ que se detiene para la
-  entrada $(z)_0$, entonces $f$ devuelve la salida de esa computación;
-  en caso contrario, devuelve~$a$.}{}
+\iftag{TMs}{Expresado en términos de máquinas de Turing, si $z$ codifica un
+  par $\tuple{(z)_0, (z)_1}$ tal que $(z)_1$ es una computación de la
+  máquina~$M_e$ que se detiene para la entrada $(z)_0$, entonces $f$ devuelve la
+  salida de la computación; en caso contrario, devuelve~$a$.}{}
 
 Debemos demostrar que $S$ es la imagen de~$f$, es decir, que, para todo
 número natural~$y$, $y \in S$ si y solo si pertenece a la imagen de~$f$.
@@ -83,7 +83,7 @@ imagen de $\cfind{e}$, de modo que, para ciertos $x$ y~$s$, se cumple
 $T(e,x,s)$ y $U(s) = y$. Pero entonces $y = f(\tuple{x,s})$. Recíprocamente,
 supóngase que $y$ pertenece a la imagen de~$f$. Entonces o bien $y = a$,
 o bien, para algún~$z$, $T(e,(z)_0,(z)_1)$ y $U((z)_1) = y$. Como, en este
-último caso, $\cfind{e}((z)_0) \fdefined = y$, en cualquiera de los dos casos
+último caso, $\cfind{e}(x) \fdefined = y$, en cualquiera de los dos casos
 $y$ pertenece a~$S$.
 
 (La notación $\cfind{e}(x) \fdefined = y$ significa «$\cfind{e}(x)$ está
@@ -93,9 +93,7 @@ tratando con una función parcial.)
 
 Para terminar la demostración de \olref{thm:ce-equiv}, basta con demostrar
 que \olref{case:ce} y~\olref{case:ce-domain} son equivalentes. Demostremos
-primero que \olref{case:ce} implica~\olref{case:ce-domain}. Si $S$
-es vacío, es el dominio de la función indefinida en todos los
-argumentos. Si $S$ no es vacío, supóngase que
+primero que \olref{case:ce} implica~\olref{case:ce-domain}. Supóngase que
 $S$ es la imagen de una función computable~$f$, es decir,
 \[
 S = \Setabs{y}{\text{para algún $x$, } f(x) = y}.

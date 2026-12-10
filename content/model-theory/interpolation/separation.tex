@@ -11,11 +11,8 @@
 \olsection{Separación de \printtoken{P}{sentence}}
 
 Necesitamos algunos preliminares antes de abordar la demostración del
-teorema de interpolación. La separación se considera respecto de un
-lenguaje fijado, al que debe pertenecer la oración separadora. Para la
-interpolación, este es el lenguaje común de $!A$ y $!B$. Un interpolante
-para $!A$ y $!B$ es !!a{sentence} de ese lenguaje
-~$!C$ tal que $!A \Entails !C$ y $!C \Entails !B$. Por contraposición, esto
+teorema de interpolación. Un interpolante para $!A$ y $!B$ es
+!!a{sentence}~$!C$ tal que $!A \Entails !C$ y $!C \Entails !B$. Por contraposición, esto
 último es verdadero si y solo si $\lnot !B \Entails \lnot !C$. Se dice que
 !!a{sentence}~$!C$ con esta propiedad \emph{separa} $!A$ y $\lnot !B$. Por
 tanto, encontrar un interpolante para $!A$ y $!B$ equivale a encontrar
@@ -24,7 +21,7 @@ considerar una generalización: una oración que separe dos \emph{conjuntos}
 de !!{sentence}s.
 
 \begin{defn}
-Una oración $!C$ del lenguaje fijado \emph{separa} los conjuntos de oraciones $\Gamma$ y
+Una oración $!C$ \emph{separa} los conjuntos de oraciones $\Gamma$ y
 $\Delta$ si y solo si $\Gamma \Entails !C$ y $\Delta \Entails \lnot !C$.
 Si no existe tal !!{sentence}, entonces $\Gamma$ y $\Delta$ son
 \emph{inseparables}.
@@ -53,8 +50,7 @@ $\Delta$ y $!C$ se representan a continuación:
 Supongamos que $\Lang{L}_0$ es el lenguaje que contiene todo
 !!{constant}, !!{function} y !!{predicate} (distinto de $\doteq$) que
 aparece \emph{tanto} en $\Gamma$ como en $\Delta$, y sea $\Lang{L}'_0$ el lenguaje
-obtenido añadiendo infinitos !!{constant}s nuevos $\Obj c_n$ para $n \ge 0$,
-que no aparecen en $\Gamma$ ni en $\Delta$.
+obtenido añadiendo infinitos !!{constant}s nuevos $\Obj c_n$ para $n \ge 0$.
 Entonces, si $\Gamma$ y $\Delta$ son inseparables en $\Lang{L}_0$, también
 son inseparables en $\Lang{L}'_0$.
 \end{lem}
@@ -63,9 +59,9 @@ son inseparables en $\Lang{L}'_0$.
 Procedemos indirectamente: supongamos, para obtener una contradicción, que
 $\Gamma$ y $\Delta$ están separados en $\Lang{L}'_0$. Entonces
 $\Gamma \Entails \Subst{!C}{c}{x}$ y
-$\Delta \Entails \lnot \Subst{!C}{c}{x}$ para alguna fórmula $!C$ de $\Lang{L}_0$ cuya única posible variable libre
-es $x$ (donde $c$ es un !!{constant} nuevo; el caso en que la oración
-separadora contiene más de un !!{constant} nuevo semejante es análogo). Por compacidad, existen
+$\Delta \Entails \lnot \Subst{!C}{c}{x}$ para algún $!C \in \Lang{L}_0$
+(donde $c$ es un !!{constant} nuevo; el caso en que $!C$ contiene más de un
+!!{constant} nuevo semejante es análogo). Por compacidad, existen
 subconjuntos \emph{finitos} $\Gamma_0$ de $\Gamma$ y $\Delta_0$ de $\Delta$
 tales que $\Gamma_0 \Entails \Subst{!C}{c}{x}$ y
 $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$. Sea $!G$ la conjunción de todas
@@ -77,7 +73,7 @@ las !!{formula}s de $\Gamma_0$ y $!H$ la conjunción de todas las
 De la primera relación, por generalización, obtenemos
 $!G \Entails \lforall[x][!C]$; y de la segunda, por contraposición,
 $\Subst{!C}{c}{x} \Entails \lnot !H$, de donde también
-$\lforall[x][!C] \Entails \lnot !H$. Una nueva contraposición da
+$\lforall[x][!C] \Entails \lnot \delta$. Una nueva contraposición da
 $!H \Entails \lnot \lforall[x][!C]$. Por monotonía,
 \begin{align*}
   \Gamma &\Entails \lforall[x][!C], & 
@@ -107,18 +103,17 @@ Distinguimos dos casos:
   $\Delta$). Sigue siéndolo al añadir $\Subst{!S}{c}{x}$, por lo que, después
   de todo, $!C$ no separa
   $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ y $\Delta$.
-\item $c$ aparece en $!C$. Tras renombrar las variables ligadas para
-  evitar la captura, escribimos $!C=\Subst{!D}{c}{x}$, donde $!D$ no
-  contiene $c$ y su única posible variable libre es $x$. Entonces tenemos
+\item $c$ aparece en $!C$, de modo que $!C$ tiene la forma
+  $\Subst{!C}{c}{x}$. Entonces tenemos que
   \[
-  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!D}{c}{x},
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
   \]
   de donde, por el teorema de deducción y la generalización,
-  $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !D)]$, y
+  $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$, y
   finalmente
-  $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!D]$. Por otra
-  parte, $\Delta \Entails \lnot \Subst{!D}{c}{x}$ y, por tanto, por
-  generalización, $\Delta \Entails \lnot \lexists[x][!D]$. Así,
+  $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$. Por otra
+  parte, $\Delta \Entails \lnot \Subst{!C}{c}{x}$ y, por tanto, por
+  generalización, $\Delta \Entails \lnot \lexists[x][!C]$. Así,
   $\Gamma \cup \{\lexists[x][!S] \}$ y $\Delta$ son separables, lo cual es
   una contradicción.
 \end{enumerate}

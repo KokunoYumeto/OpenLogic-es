@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: propositional-logic
 % Chapter: syntax-and-semantics
 % Section: formation-sequences
  \documentclass[../../../include/open-logic-section]{subfiles}
@@ -53,12 +53,12 @@ También podemos demostrar el recíproco. Esto es importante porque muestra que 
 
 \begin{proof} Sea $F$ el conjunto de todas las cadenas de símbolos en el lenguaje~$\Lang L_0$ que tienen una secuencia de formación. Hemos visto en \olref[pl][syn][fseq]{prop:formed} que $\Frm[L_0] \subseteq F$, así que ahora demostramos el recíproco.
 
-Supongamos que $!A$ tiene una secuencia de formación $\tuple{!A_0,\dotsc,!A_n}$. Demostramos que $!A \in \Frm[L_0]$ mediante inducción fuerte sobre~$n$. Nuestra hipótesis de inducción es que cada cadena de símbolos con una secuencia de formación $\tuple{!B_0,\dotsc,!B_m}$ donde $m < n$ está en~$\Frm[L_0]$. Según la definición de una secuencia de formación, $!A_n$ es atómica o deben existir $j,k < n$ de modo que se dé uno de los siguientes casos: \begin{enumerate} \tagitem{prvNot}{$!A_n \ident \lnot !A_j$.}{}%
+Supongamos que $!A$ tiene una secuencia de formación $\tuple{!A_0,\dotsc,!A_n}$. Demostramos que $!A \in \Frm[L_0]$ mediante inducción fuerte sobre~$n$. Nuestra hipótesis de inducción es que cada cadena de símbolos con una secuencia de formación de longitud $m < n$ está en~$\Frm[L_0]$. Según la definición de una secuencia de formación, $!A_n$ es atómica o deben existir $j,k < n$ de modo que se dé uno de los siguientes casos: \begin{enumerate} \tagitem{prvNot}{$!A_n \ident \lnot !A_j$.}{}%
  \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$.}{}%
  \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$.}{}%
  \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$.}{}%
  \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$.}{}%
-\end{enumerate} Ahora razonamos por casos. Si $!A_n$ es atómica, entonces $!A_n \in \Frm[L_0]$. Supongamos en cambio que $!A \ident
-(!A_j \land !A_k)$. Por \olref[pl][syn][fseq]{lem:fseq-init}, $\tuple{!A_0,\dotsc,!A_j}$ y $\tuple{!A_0,\dotsc,!A_k}$ son secuencias de formación para $!A_j$ y~$!A_k$ respectivamente. Dado que estas son subsecuencias iniciales propias de la secuencia de formación para~$!A$, ambas tienen un último índice menor que~$n$. Por lo tanto, según la hipótesis de inducción, $!A_j$ y~$!A_k$ están en~$\Frm[L_0]$, y así, según la definición de !!a{formula}, también lo está $(!A_j \land !A_k)$. Los demás casos siguen un razonamiento paralelo. \end{proof}
+\end{enumerate} Ahora razonamos por casos. Si $!A_n$ es atómica, entonces $!A_n \in \Frm[L_0]$. Supongamos en cambio que $!A \equiv
+(!A_j \land !A_k)$. Por \olref[pl][syn][fseq]{lem:fseq-init}, $\tuple{!A_0,\dotsc,!A_j}$ y $\tuple{!A_0,\dotsc,!A_k}$ son secuencias de formación para $!A_j$ y~$!A_k$ respectivamente. Dado que estas son subsecuencias iniciales propias de la secuencia de formación para~$!A$, ambas tienen longitud menor que~$n$. Por lo tanto, según la hipótesis de inducción, $!A_j$ y~$!A_k$ están en~$\Frm[L_0]$, y así, según la definición de !!a{formula}, también lo está $(!A_j \land !A_k)$. Los demás casos siguen un razonamiento paralelo. \end{proof}
 
 \end{document}

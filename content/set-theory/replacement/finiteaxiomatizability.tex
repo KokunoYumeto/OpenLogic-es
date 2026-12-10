@@ -8,7 +8,7 @@ Se cierra este capítulo extrayendo algunos resultados del reemplazo. El primer
 resultado se debe a \citet{Montague1961}; obsérvese que no es una demostración
 \emph{dentro de} $\ZF$, sino una demostración \emph{acerca de} $\ZF$:
 \begin{thm}\ollabel{zfnotfinitely}
-	Si $\ZF$ es consistente, no es finitamente axiomatizable. Más en general: si $\Th{T}$ es finita
+	$\ZF$ no es finitamente axiomatizable. Más en general: si $\Th{T}$ es finita
 	y $\Th{T} \Proves \ZF$, entonces $\Th{T}$ es inconsistente.
 	
 	(Aquí se restringe tácitamente la atención a oraciones de primer orden cuya
@@ -42,7 +42,7 @@ resultado se debe a \citet{Montague1961}; obsérvese que no es una demostración
 	\intertext{Utilizando esto y de nuevo \eqref{Mpsi}:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{En particular:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ es transitivo})^M \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ es transitivo})^N \land (\theta^N)^M))
 	\intertext{Por tanto, mediante un razonamiento elemental sobre la transitividad:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ es transitivo} \land \theta^N))
 	\end{align*} 
@@ -61,8 +61,7 @@ He aquí un resultado semejante, señalado por \citet[223]{Potter2004}:
 \begin{proof}
 	Utilícese $\theta$ para la conjunción de todos los axiomas de $\Th{T}$
 	\emph{excepto} las instancias (infinitamente numerosas) de separación.
-	Definiendo $\psi$ a partir de $\theta$ como en \olref{zfnotfinitely}, pero
-	sustituyendo «transitivo» por «transitivo y potente» en sus dos apariciones, puede
+	Definiendo $\psi$ a partir de $\theta$ como en \olref{zfnotfinitely}, puede
 	mostrarse que $\Th{T} \Proves \exists M \psi(M)$. 
 	
 	Como en \olref{zfnotfinitely}, puede establecerse el esquema según el cual,
@@ -73,12 +72,12 @@ He aquí un resultado semejante, señalado por \citet[223]{Potter2004}:
 	Sin embargo, establecer el esquema requiere algo más de trabajo que en
 	\olref{zfnotfinitely}. Al fin y al cabo, las instancias de separación están en
 	$\Th{T}$, pero no son miembros de la conjunción $\theta$. Este obstáculo puede
-	superarse demostrando que $\Th{T} \Proves \forall X(X\text{ es transitivo y potente}
+	superarse demostrando que $\Th{T} \Proves \forall X(X\text{ es transitivo}
 	\lif \sigma^X)$ para toda instancia de separación $\sigma$. Se deja al lector.
 \end{proof}
 \begin{prob}
 	Muestre que, para toda instancia de separación $\sigma$, se tiene: $\Z
-	\Proves \forall X(X\text{ es transitivo y potente} \lif \sigma^X)$. (Este esquema se
+	\Proves \forall X(X\text{ es transitivo} \lif \sigma^X)$. (Este esquema se
 	utilizó en \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
 \end{prob}
 \begin{prob}
@@ -105,6 +104,6 @@ consistente, entonces hay alguna instancia de reemplazo que no demuestra.
 	%	\[
 	%		S = \Setabs{x \in A}{\phi^{V_\alpha}(x)}
 	%	\]
-	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A)$.
+	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A))$.
 
 \end{document}

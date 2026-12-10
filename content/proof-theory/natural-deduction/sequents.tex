@@ -10,7 +10,7 @@
 
 \olsection{Deducción natural con secuentes: \Log{N2c} y~\Log{N2i}}
 
-!!^a{proof}~$\delta$ en \Log{N1c} o \Log{N1i} muestra que su
+!!^a{proof}~$\delta$ en \Log{G1c} o \Log{G1i} muestra que su
 !!{formula} final~$!A$ se sigue de sus supuestos abiertos. Si $\Gamma$ es
 el conjunto de !!{formula}s~$!B$, donde $!B^x$ aparece como supuesto
 abierto en~$\delta$, podemos escribir esto como $\delta \Proves \Gamma
@@ -25,9 +25,8 @@ Para hacer más estrecha la correspondencia entre \Log{N1} y \Log{N2},
 tomemos los conjuntos~$\Gamma$ de la izquierda formados por
 !!{formula}s etiquetadas~$x:!B$. Puesto que las reglas de \Log{N1} solo operan sobre
 las !!{formula}s de las premisas, es decir, las !!{formula}s finales de las
-subdemostraciones inmediatas, las operaciones lógicas de las reglas de \Log{N2} actúan sobre el
-sucedente del secuente, mientras que el contexto registra los supuestos
-y sus descargas. Por tanto, podemos referirnos simplemente como contexto
+subdemostraciones inmediatas, las reglas de \Log{N2} solo operan sobre el
+sucedente del secuente. Por tanto, podemos referirnos simplemente como contexto
 a las fórmulas etiquetadas situadas a la izquierda de los secuentes.
 
 En lugar de supuestos, las demostraciones de \Log{N2} tienen como secuentes superiores
@@ -39,11 +38,11 @@ en \olref{tab:N2}.
 \subfile{rules-N2}
 
 Como debemos permitir (al igual que en \Log{N1c} y \Log{N1i}) que las
-reglas \Intro{\lif}, \Intro{\lnot}, \Elim{\lor}, \Elim{\lexists} y \FalseCl
+reglas \Intro{\lif}, \Intro{\lnot}, \Elim{\lor} y \Elim{\lexists}
 puedan descargar efectivamente supuestos, pero no tengan que hacerlo, permitimos aplicaciones
 correctas de las reglas correspondientes en \Log{N2c} y~\Log{N2i}
 también cuando las !!{formula}s de contexto correspondientes $!A$, $!B$ y
-$!A(a)$, así como $\lnot !A$ para \FalseCl, no estén presentes en el contexto de la premisa pertinente.
+$!A(a)$ no estén presentes en el contexto de la premisa pertinente.
 
 \begin{prop}
 Si $\delta$ es !!a{proof} en~\Log{N1c} o \Log{N1i} de~$!A$, entonces
@@ -135,14 +134,14 @@ cada $x:!B \in \Gamma$.
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
   \]
-  Por hipótesis de inducción, existe !!a{proof}~$\delta_1'$ en~\Log{N1c}
+  Por hipótesis de inducción, existe !!a{proof} en~\Log{N1c}
   (\Log{N1i}) de~$!C$. En el primer caso, $!B^x$ es un supuesto abierto
-  de~$\delta_1'$; en el segundo caso no lo es. Podemos tomar
+  de~$\delta'$; en el segundo caso no lo es. Podemos tomar
   la !!{proof}~$\delta'$ como
   \[
   \bottomAlignProof
   \AxiomC{$\Discharge{!B}{x}$}
-  \RightLabel{$\delta_1'$}
+  \RightLabel{$\delta_1$}
   \DeduceC{$!C$}
   \DischargeRule{\Intro{\lif}}{x}
   \UnaryInfC{$!B \lif !C$}
@@ -150,7 +149,7 @@ cada $x:!B \in \Gamma$.
   \quad\text{ o }\quad
   \bottomAlignProof
   \AxiomC{}
-  \RightLabel{$\delta_1'$}
+  \RightLabel{$\delta_1$}
   \DeduceC{$!C$}
   \RightLabel{\Intro{\lif}}
   \UnaryInfC{$!B \lif !C$}

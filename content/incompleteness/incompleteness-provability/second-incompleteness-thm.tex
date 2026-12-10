@@ -27,8 +27,8 @@ Es importante observar que el teorema depende de la representación concreta
 de $\OCon[\Th{PA}]$ (es decir, de la representación concreta de
 $\OProv[\Th{PA}](y)$). Solo usaremos que la representación de
 $\OProv[\Th{PA}](y)$ satisface las tres condiciones de !!{derivability},
-por lo que el teorema se generaliza a cualquier teoría consistente que extienda a $\Th{Q}$ y posea
-un predicado de !!{derivability} con estas propiedades.
+por lo que el teorema se generaliza a cualquier teoría con un predicado de
+!!{derivability} que tenga estas propiedades.
 
 Resulta instructivo leer el esbozo de G\"odel de un argumento, pues el teorema
 aparece como un buen remate. El argumento es el siguiente. Sea $!G_\Th{PA}$
@@ -40,7 +40,7 @@ esto \emph{en} $\Th{PA}$, tenemos una demostración de
 \OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
 \]
 Supongamos ahora que $\Th{PA}$ deriva $\OCon[\Th{PA}]$. Entonces
-deriva $\lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}})$. Pero, como
+deriva $\lnot \Prov[\Th{PA}](\gn{!G_\Th{PA}})$. Pero, como
 $!G_\Th{PA}$ es una oración de G\"odel, esto equivale a $!G_\Th{PA}$. Así,
 $\Th{PA}$ deriva $!G_\Th{PA}$.
 
@@ -51,9 +51,9 @@ $\OCon[\Th{PA}]$.
 Para hacer más preciso el argumento, tomaremos $!G_\Th{PA}$ como la oración
 de G\"odel de~$\Th{PA}$ y usaremos las condiciones de !!{derivability}
 (P1)--(P3) para demostrar que $\Th{PA}$ deriva $\OCon[\Th{PA}] \lif
-!G_\Th{PA}$. Esto mostrará que, si $\Th{PA}$ es consistente, no deriva
+!G_\Th{PA}$. Esto mostrará que $\Th{PA}$ no deriva
 $\OCon[\Th{PA}]$. He aquí un esbozo de la demostración, en~$\Th{PA}$. (Para
-simplificar, omitimos los subíndices $\Th{PA}$.) Como $\Th{PA}$ demuestra que $\eq[0][1]$ equivale a $\lfalse$, las condiciones P1 y P2 dan la equivalencia demostrable entre sus afirmaciones de demostrabilidad. Así, $\Th{PA}$ demuestra también $\OCon \liff \lnot \OProv(\gn{\lfalse})$, que utilizaremos a continuación.
+simplificar, omitimos los subíndices $\Th{PA}$.)
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ es una oración de G\"odel}\notag \\
@@ -80,7 +80,7 @@ simplificar, omitimos los subíndices $\Th{PA}$.) Como $\Th{PA}$ demuestra que $
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
   & \qquad \text{a partir de \olref{G2-6} y \olref{G2-7} por lógica}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{contraposición de \olref{G2-8} y $\OCon \liff \lnot \OProv(\gn{\lfalse})$}\notag \\
+  & \qquad\text{contraposición de \olref{G2-8} y $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
   & \qquad\text{a partir de \olref{G2-1} y \olref{G2-9} por lógica}\notag
 \end{align}
@@ -110,7 +110,7 @@ Demuestre que $\Th{PA}$ deriva $!G_{\Th{PA}} \lif \OCon[\Th{PA}]$.
 \begin{digress}
 La moraleja es que ninguna teoría consistente «razonable» para las matemáticas
 puede !!{derive} su propio enunciado de consistencia. Supongamos que $\Th{T}$
-es una teoría matemática consistente, con un predicado que satisface P1--P3, que incluye a $\Th{Q}$ y el razonamiento «finitario»
+es una teoría matemática que incluye a $\Th{Q}$ y el razonamiento «finitario»
 de Hilbert (sea lo que sea). Entonces la totalidad de $\Th{T}$ no puede
 !!{derive} el enunciado de consistencia de $\Th{T}$ y, por tanto, con mayor
 razón, el fragmento finitario tampoco puede !!{derive} el enunciado de

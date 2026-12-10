@@ -37,7 +37,7 @@ $\TRule{\False}{\lif}$:
 ]
 \end{oltableau}
 La siguiente línea que debemos tratar es la~$2$. Usamos
-$\TRule{\True}{\lexists}$. Esto exige un !!{constant} nuevo que no aparezca en las fórmulas anteriores; elegimos uno así, por ejemplo~$a$, ampliando el lenguaje si fuera necesario.
+$\TRule{\True}{\lexists}$. Esto exige un !!{constant} nuevo; como aún no aparece ningún !!{constant}, podemos elegir cualquiera, por ejemplo~$a$.
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -111,7 +111,7 @@ Como de costumbre, comenzamos con los supuestos:
 \end{oltableau}
 Siempre conviene aplicar primero una regla con condición de variable propia;
 en este caso sería $\TRule{\True}{\lexists}$ a la línea~$2$. Como los
-supuestos contienen el !!{constant}~$b$, debemos usar otro símbolo que no aparezca en ninguno de ellos; elijamos uno nuevo,~$a$.
+supuestos contienen el !!{constant}~$b$, debemos usar otro distinto; elijamos~$a$ de nuevo.
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -125,9 +125,9 @@ supuestos contienen el !!{constant}~$b$, debemos usar otro símbolo que no apare
   ]
 \end{oltableau}
 Si ahora aplicamos $\TRule{\False}{\lexists}$ a la línea~$1$ o
-$\TRule{\True}{\lforall}$ a la línea~$3$, debemos decidir por qué término cerrado~$t$
+$\TRule{\True}{\lforall}$ a la línea~$3$, debemos decidir por qué término~$t$
 sustituir~$x$. Como estas reglas no tienen condición de variable propia,
-podemos elegir cualquier término cerrado. En algunos casos incluso puede ser
+podemos elegir cualquier término que queramos. En algunos casos incluso puede ser
 necesario aplicar la regla varias veces con distintos~$t$. Pero, como regla
 general, conviene elegir uno de los términos que ya aparecen en el
 !!{tableau}---en este caso, $a$ y~$b$---, y aquí podemos suponer que es más
@@ -257,7 +257,7 @@ preferimos usar $\TRule{\True}{\lif}$ en la línea~$2$.
     ]
   ]
 \end{oltableau}
-Las dos ramas ya están cerradas: en la izquierda, las líneas $1$ y $5$ tienen la misma oración con signos opuestos; en la derecha ocurre lo mismo con las líneas $4$ y $5$. Para ilustrar las reglas de cuantificadores, continuamos aplicando las reglas con condición de variable propia a las nuevas !!{signed formula}s. Elegimos $b$ y $c$ nuevos, sin apariciones en las fórmulas anteriores:
+Ambas !!{signed formula}s nuevas requieren reglas con condiciones de variable propia, así que estas deberían ser las siguientes:
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -276,10 +276,10 @@ Las dos ramas ya están cerradas: en la izquierda, las líneas $1$ y $5$ tienen 
     ]
   ]
 \end{oltableau}
-Para obtener también pares de instancias con signos opuestos, usamos las !!{signed formula}s de las líneas
-$1$ y~$4$. Las reglas correspondientes (\TRule{\True}{\lforall} y
+Para cerrar las ramas, tenemos que usar las !!{signed formula}s de las líneas
+$1$ y~$3$. Las reglas correspondientes (\TRule{\True}{\lforall} y
 \TRule{\False}{\lexists}) no tienen condiciones de variable propia, de modo
-que podemos elegir los términos cerrados adecuados. En este caso son $b$ y~$c$,
+que podemos elegir los términos adecuados. En este caso son $b$ y~$c$,
 respectivamente.
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
@@ -314,7 +314,7 @@ respectivamente.
 \end{ex}
 
 \begin{prob}
-Dé !!{tableau}s cerrados para los siguientes casos. Las únicas variables libres posibles son las mostradas entre paréntesis, y $!B$ sin argumentos es una oración. Las sustituciones por variables deben evitar la captura; renómbrese antes cualquier variable ligada que sea necesario:
+Dé !!{tableau}s cerrados para los siguientes casos:
 \begin{enumerate}
 \item $\sFmla{\False}{(\lforall[x][!A(x)] \land \lforall[y][!B(y)])
 \lif \lforall[z][(!A(z) \land !B(z))]}$.
@@ -332,7 +332,7 @@ Dé !!{tableau}s cerrados para los siguientes casos. Las únicas variables libre
 \end{prob}
 
 \begin{prob}
-Dé !!{tableau}s cerrados para los siguientes casos. Las únicas variables libres posibles son las mostradas entre paréntesis, y $!B$ sin argumentos es una oración. Las sustituciones por variables deben evitar la captura; renómbrese antes cualquier variable ligada que sea necesario:
+Dé !!{tableau}s cerrados para los siguientes casos:
 \begin{enumerate}
 \item $\sFmla{\False}{\lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]}$.
 \item $\sFmla{\True}{(\lforall[x][!A(x)] \lif !B)}, \sFmla{\False}{\lexists[y][(!A(y) \lif !B)]}$.

@@ -32,8 +32,8 @@ Como todas estas propiedades de teoría de la demostración se definen mediante
 !!{tableau}s cerrados de uno u otro tipo, demostrar los puntos (1)--(3)
 anteriores exige demostrar algo acerca de las propiedades semánticas de los
 !!{tableau}s cerrados. Primero definiremos qué significa que !!a{signed
-  formula} sea satisfecha en \iftag{FOL}{!!a{structure}}{!!a{valuation}} y después demostraremos que, si un
-!!{tableau} está cerrado, ninguna \iftag{FOL}{!!{structure}}{!!{valuation}} satisface todos sus supuestos.
+  formula} sea satisfecha en una estructura y después demostraremos que, si un
+!!{tableau} está cerrado, ninguna estructura satisface todos sus supuestos.
 Los puntos (1)--(3) se siguen entonces como corolarios de este resultado.
 \end{explain}
 
@@ -66,7 +66,7 @@ inferencia al !!{tableau} que consta únicamente de supuestos de~$\Gamma$.
 Por tanto, si $\Gamma$ fuera satisfacible, cualquier !!{tableau} para él sería
 satisfacible. Sin embargo, un !!{tableau} cerrado no es satisfacible: cada rama
 contiene tanto $\sFmla{\True}{!A}$ como $\sFmla{\False}{!A}$, y ninguna
-\iftag{FOL}{!!{structure}}{!!{valuation}} puede satisfacer y no satisfacer~$!A$ al mismo tiempo.
+estructura puede satisfacer y no satisfacer~$!A$ al mismo tiempo.
 
 Supongamos que tenemos un !!{tableau} satisfacible, es decir, !!a{tableau} con
 al menos una rama satisfacible. Aplicar una regla de inferencia añade
@@ -76,7 +76,7 @@ regla en cuestión, esta sigue siendo una rama satisfacible en el !!{tableau}
 extendido, por lo que este último es satisfacible. Solo debemos considerar,
 pues, el caso en que se aplica una regla a una rama satisfacible.
 
-Sea $\Gamma$ el conjunto de !!{signed formula}s de esa rama y, cuando la regla no sea la de corte, sea
+Sea $\Gamma$ el conjunto de !!{signed formula}s de esa rama y sea
 $\sFmla{S}{!A} \in \Gamma$ la !!{signed formula} a la que se aplica la
 regla. Si la regla no divide la rama, debemos demostrar que la rama extendida,
 es decir, $\Gamma$ junto con las conclusiones de la regla, sigue siendo
@@ -121,7 +121,7 @@ Primero consideramos las posibles inferencias que no dividen una rama.
 
 \iftag{FOL}{%
 \item La rama se extiende aplicando $\TRule{\True}{\lforall}$ a
-  $\sFmla{\True}{\lforall[x][!A(x)]} \in \Gamma$. Esto produce una nueva
+  $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$. Esto produce una nueva
   !!{signed formula}~$\sFmla{\True}{!A(t)}$ en la rama.
   Supongamos que $\Sat{M}{\Gamma}$, en particular,
   $\Sat{M}{\lforall[x][!A(x)]}$. Por
@@ -129,16 +129,16 @@ Primero consideramos las posibles inferencias que no dividen una rama.
   $\Struct{M}$ satisface $\sFmla{\True}{!A(t)}$.
 
 \item La rama se extiende aplicando $\TRule{\False}{\lforall}$ a
-  $\sFmla{\False}{\lforall[x][!A(x)]} \in \Gamma$. Esto produce una nueva
+  $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$. Esto produce una nueva
   !!{signed formula}~$\sFmla{\False}{!A(a)}$, donde $a$ es
   !!a{constant} que no aparece en~$\Gamma$. Como $\Gamma$ es satisfacible,
   existe una $\Struct{M}$ tal que $\Sat{M}{\Gamma}$, en particular
-  $\Sat/{M}{\lforall[x][!A(x)]}$. Debemos demostrar que
+  $\Sat/{M}{\lforall[x][!B(x)]}$. Debemos demostrar que
   $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ es satisfacible. Para ello,
   definimos una~$\Struct{M'}$ adecuada como sigue.
 
-  Por \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!A(x)]}$
-  si y solo si, para algún $s$, $\Sat/{M}{!A(x)}[s]$. Sea ahora
+  Por \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
+  si y solo si, para algún $s$, $\Sat/{M}{!B(x)}[s]$. Sea ahora
   $\Struct{M'}$ igual que $\Struct{M}$, salvo que $\Assign{a}{M'} = s(x)$.
   Por \olref[syn][ext]{cor:extensionality-sent}, para todo
   $\sFmla{\True}{!C} \in \Gamma$, $\Sat{M'}{!C}$, y para todo
@@ -209,12 +209,8 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
 
 \begin{proof}
   Si $\Gamma \Proves !A$, entonces, para ciertos $!B_1$, \dots, $!B_n \in
-  \Gamma$, el conjunto
-  \[
-  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
-  \sFmla{\True}{!B_n}\}
-  \]
-  tiene un !!{tableau} cerrado. Por
+  \Gamma$, $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}\}$ tiene un !!{tableau} cerrado. Por
   \olref{thm:tableau-soundness}, toda
   \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
   hace falsa alguna $!B_i$ o hace verdadera $!A$. Por tanto, si

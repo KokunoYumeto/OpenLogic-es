@@ -21,7 +21,7 @@ $\fn{Fac}$ de este modo, porque $\fn{Fac}$ mismo aparece en el miembro derecho.
 Tales definiciones recursivas con autorreferencia no forman parte del cálculo
 lambda. Definir un término, por ejemplo, mediante
 \[
-\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) \num{0}]
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) 0]
 \]
 solo implica términos ya definidos en el miembro derecho, como $\fn{Add}$.
 Siempre podemos eliminar $\fn{Add}$ reemplazándolo por el término que lo
@@ -50,11 +50,12 @@ que representara la función factorial, entonces el término
 \fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
 \]
 aplicado al término $f$, es decir, $\fn{Fac}'\,f$, también representa la
-función factorial. En este sentido, $\fn{Fac}'\,f$ y $f$ representan la
-misma función sobre los números naturales. Sin embargo, esto por sí solo no
-implica que los términos sean $\beta$-equivalentes. Un término~$f$ con la
-propiedad $\fn{Fac}' \, f \equal[\beta] f$ se denomina \emph{punto fijo} de
-$\fn{Fac}'$. Buscaremos un punto fijo de $\fn{Fac}'$ que represente el factorial.
+función factorial. Es decir, si consideramos $\fn{Fac}'$ como una función
+que acepta una función y devuelve una función, el valor de $\fn{Fac'}\, f$ es
+simplemente~$f$, siempre que $f$ sea el factorial. Una función~$f$ con la
+propiedad de que $\fn{Fac}' \, f \equal[\beta] f$ se denomina
+\emph{punto fijo} de $\fn{Fac}'$. Por tanto, el factorial es un punto fijo de
+$\fn{Fac}'$.
 
 Hay términos del cálculo lambda que calculan los puntos fijos de un término
 dado, y esos términos pueden usarse para convertir un término como
@@ -85,7 +86,7 @@ $\fn{Fac}'$ en la definición del factorial.
   Yg$, de modo que $Yg$ es un punto fijo de~$g$.
 \end{proof}
 
-Desde luego, como $Yg$ contiene un redex, la reducción puede continuar
+Desde luego, como $Yg$ es un redex, la reducción puede continuar
 indefinidamente:
 \begin{align*}
   Y g &\red g (Y g) \\

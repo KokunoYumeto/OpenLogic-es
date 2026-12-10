@@ -1,5 +1,5 @@
 % Part: first-order-logic
-% Chapter: axiomatic-proofs
+% Chapter: axiomatic-deduction
 % Section: identity
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -24,7 +24,7 @@ para cualesquiera términos cerrados $t$, $t_1$ y $t_2$.
 \end{defn}
 
 \begin{prop}\ollabel{prop:sound}
-  Los axiomas \olref{ax:id1} y \olref{ax:id2} son satisfechos por toda estructura bajo toda asignación de variables.
+  Los axiomas \olref{ax:id1} y \olref{ax:id2} son válidos.
 \end{prop}
 
 \begin{proof}
@@ -36,12 +36,12 @@ Demuestre \olref[fol][axd][ide]{prop:sound}.
 \end{prob}
 
 \begin{prop}\ollabel{prop:iden1}
- $\Gamma \Proves \eq[t][t]$ para cualquier término cerrado $t$ y cualquier
+ $\Gamma \Proves \eq[t][t]$ para cualquier término $t$ y cualquier
  conjunto~$\Gamma$.
 \end{prop}
 
 \begin{prop}\ollabel{prop:iden2}
-  Si $t_1$ y $t_2$ son términos cerrados, $\Gamma \Proves !A(t_1)$ y $\Gamma \Proves \eq[t_1][t_2]$, entonces
+  Si $\Gamma \Proves !A(t_1)$ y $\Gamma \Proves \eq[t_1][t_2]$, entonces
   $\Gamma \Proves !A(t_2)$.
 \end{prop}
 

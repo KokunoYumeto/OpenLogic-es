@@ -26,11 +26,10 @@ cualesquiera conjuntos $X$ e $Y$; lo dejamos como ejercicio).
 
 \begin{prob}
 Demuestre en $\Zminus$ que $\funfromto{X}{Y}$ existe para cualesquiera
-conjuntos $X$ e~$Y$. Trabajando en $\ZF$, obtenga una cota superior para
-$\setrank{\funfromto{X}{Y}}$ en función de $\setrank{X}$ y
-$\setrank{Y}$, como en
-\olref[sth][ord-arithmetic][using-addition]{rankcomputation}. Investigue
-si esos dos rangos bastan para determinar el rango exacto.
+conjuntos $X$ e~$Y$. Trabajando en $\ZF$, calcule
+$\setrank{\funfromto{X}{Y}}$ a partir de $\setrank{X}$ y
+$\setrank{Y}$, al modo de
+\olref[sth][ord-arithmetic][using-addition]{rankcomputation}.
 \end{prob}
 
 Puede ser útil explicar esta definición. En cuanto a la suma: usa la
@@ -62,6 +61,42 @@ $\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times
 \begin{prob}
 Demuestre que $\cardplus$ y $\cardtimes$ son asociativas.
 \end{prob}
+
+\begin{prop}\ollabel{cardopsmonotone}
+Sean $\cardfont{a}, \cardfont{b}, \cardfont{c}$ cardinales.
+\begin{enumerate}
+  \item\ollabel{cardopsmonotone1} Si $\cardfont{b} \leq \cardfont{c}$,
+  entonces $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ y $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$.
+  \item\ollabel{cardopsmonotone2} Si $2 \leq \cardfont{b} \leq
+	\cardfont{a}$,
+  entonces $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Para \olref{cardopsmonotone1}, supongamos que $\cardfont{b} \leq
+\cardfont{c}$.
+Como los cardinales son ordinales, $\cardfont{b} \subseteq
+\cardfont{c}$,
+de modo que $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ y $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$. La afirmación se sigue de
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+
+Para \olref{cardopsmonotone2}, supongamos que $2 \leq \cardfont{b} \leq
+\cardfont{a}$.
+Por \olref{cardopsmonotone1}, $\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$.
+Como $2 = \{0, 1\}$, tenemos $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$,
+de modo que $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$. Finalmente, $\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes
+\cardfont{b}$,
+por \olref{cardopsmonotone1} de nuevo.
+\end{proof}
 
 \begin{prop}
 $A$ es infinito si y solo si $\card{A} \cardplus 1 = 1 \cardplus

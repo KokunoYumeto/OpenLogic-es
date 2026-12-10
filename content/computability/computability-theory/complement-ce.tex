@@ -38,15 +38,15 @@ $\cfind{d}$ que se detenga o una computación de~$\cfind{e}$ que se detenga.
 Ahora bien, si $x \in A$, tendrá éxito en el primer caso, y si $x \in
 \Complement{A}$, tendrá éxito en el segundo. Por tanto, $h$~es una función
 computable total. Pero ahora tenemos que, para todo~$x$, $x \in A$ si y
-solo si $T(d, x, h(x))$, es decir, si $\cfind{d}$ es la que está definida.
-Como $T(d, x, h(x))$ es una relación computable, $A$~es computable.
+solo si $T(e, x, h(x))$, es decir, si $\cfind{e}$ es la que está definida.
+Como $T(e, x, h(x))$ es una relación computable, $A$~es computable.
 \end{proof}
 
 \begin{explain}
 Es más fácil comprender lo que ocurre en términos computacionales
 informales: para decidir $A$, dada la entrada $x$, se buscan computaciones
-de $\cfind{d}$ y $\cfind{e}$ que se detengan. Una de ellas necesariamente
-se detendrá; si es la de $\cfind{d}$, entonces $x$ pertenece a~$A$, y, en caso
+de $\cfind{e}$ y $\cfind{f}$ que se detengan. Una de ellas necesariamente
+se detendrá; si es la de $\cfind{e}$, entonces $x$ pertenece a~$A$, y, en caso
 contrario, $x$ pertenece a~$\Complement{A}$.
 \end{explain}
 

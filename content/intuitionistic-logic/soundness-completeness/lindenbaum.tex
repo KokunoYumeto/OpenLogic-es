@@ -11,7 +11,7 @@
 \olsection{Lema de Lindenbaum}
 
 El teorema de completitud de la lógica intuicionista se demuestra suponiendo
-$\Gamma \Proves/ !A$ y construyendo un modelo $\mModel{M}$ tal que $\mSat{M}{\Gamma}$ y~$\mSat/{M}{!A}$.
+$\Gamma \Proves/ !A$ y construyendo un modelo $\mSat{M}{\Gamma}$ y~$\mSat/{M}{!A}$.
 
 En la lógica clásica, la relación de !!{derivability} puede reducirse a la
 noción de consistencia, pues !!a{formula}~$!A$ es !!{derivable} a partir de un
@@ -78,7 +78,7 @@ conjunto primo de fórmulas:
 
   Primero se muestra que, para todo $n$, $\Gamma_n \Proves/ !A$. Se procede por
   inducción sobre~$n$. Para $n = 0$, la afirmación se cumple por la hipótesis
-  del teorema; es decir, $\Gamma \Proves/ !A$. Para el paso de inducción, con $n \ge 0$, debe mostrarse que, si
+  del teorema; es decir, $\Gamma \Proves/ !A$. Si $n>0$, debe mostrarse que, si
   $\Gamma_n \Proves/ !A$, entonces $\Gamma_{n+1} \Proves/ !A$. Si $i(n)$ no
   está definido, $\Gamma_{n+1} = \Gamma_n$ y no hay nada que demostrar.
   Supóngase, pues, que $i(n)$ está definido. Para simplificar, sea $i = i(n)$.
@@ -96,7 +96,7 @@ conjunto primo de fórmulas:
 
   Si $\Gamma^* \Proves !A$, existiría algún subconjunto finito $\Gamma'
   \subseteq \Gamma^*$ tal que $\Gamma' \Proves !A$. Cada $!D \in \Gamma'$ debe
-  pertenecer a $\Gamma_i$ para algún~$i$. Sea $n$ el mayor de estos índices si $\Gamma'$ no es vacío, y $n=0$ en caso contrario.
+  pertenecer a $\Gamma_i$ para algún~$i$. Sea $n$ el mayor de estos.
   Como $\Gamma_i \subseteq \Gamma_n$ si $i \le n$, $\Gamma' \subseteq
   \Gamma_n$. Pero entonces $\Gamma_n \Proves !A$, en contradicción con lo
   demostrado anteriormente: $\Gamma_n \Proves/ !A$.
@@ -117,11 +117,10 @@ conjunto primo de fórmulas:
   enumeración de todas las disyunciones, por ejemplo como $!B_j \lor !C_j$.
   $!B_j \lor !C_j$ satisface las propiedades de la definición de $i(n)$; en
   efecto, $\Gamma_n \Proves !B_j \lor !C_j$, mientras que $!B_j \notin
-  \Gamma_n$ y $!C_j \notin \Gamma_n$. Mientras el índice $j$ siga pendiente,
-  en cada etapa se elige un índice $i \le j$. Cada índice elegido deja de
-  satisfacer las condiciones para siempre, pues se añade uno de sus disyuntos
-  y los conjuntos solo aumentan. Como hay solo un número finito de índices
-  menores que $j$, en alguna etapa~$m$ se tendrá $j = i(m)$. Pero
+  \Gamma_n$ y $!C_j \notin \Gamma_n$. En cada etapa, al menos una disyunción
+  $!B_i \lor !C_i$ menos satisface las condiciones (pues en cada etapa se añade
+  bien $!B_i$ o bien $!C_i$), de modo que en alguna etapa~$m$ se tendrá
+  $j = i(m)$. Pero
   entonces $!B \in \Gamma_{m+1}$ o $!C \in \Gamma_{m+1}$, en contradicción con
   el supuesto de que $!B \notin \Gamma^*$ y $!C \notin \Gamma^*$.
 

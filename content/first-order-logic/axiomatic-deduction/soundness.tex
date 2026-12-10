@@ -19,10 +19,10 @@ La corrección es, pues, una especie de propiedad de seguridad garantizada
 para los sistemas de !!{derivation}. Según la propiedad de teoría de la
 demostración de que se trate, querríamos saber, por ejemplo, que
 \begin{enumerate}
-\item toda !!{sentence}~$!A$ !!{derivable} es válida;
-\item si $!A$ es !!{derivable} a partir de ciertas oraciones~$\Gamma$, también
+\item toda~$!A$ !!{derivable} es válida;
+\item si $!A$ es !!{derivable} a partir de otras~$\Gamma$, también
   es consecuencia lógica de ellas;
-\item si un conjunto de !!{sentence}s~$\Gamma$ es inconsistente, entonces es
+\item si un conjunto de !!{formula}s~$\Gamma$ es inconsistente, entonces es
   insatisfacible.
 \end{enumerate}
 Estas son propiedades importantes de un sistema de !!{derivation}. Si alguna
@@ -52,74 +52,62 @@ demasiadas cosas. En consecuencia, establecer la corrección de un sistema de !!
 
 \begin{thm}[Corrección]
 \ollabel{thm:soundness}
-\iftag{FOL}{Sea $\Gamma$ un conjunto de oraciones y sea $!A$ una oración. }{}Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
+Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
-\iftag{FOL}{Demostramos una afirmación más fuerte, que también se aplica a
-fórmulas abiertas. Sea $\Gamma_0$ el conjunto finito de hipótesis usadas en
-una derivación de~$!A$. Para toda estructura~$\Struct M$ del lenguaje de la
-derivación y toda asignación~$s$, si $\Sat{M}{!D}[s]$ para cada
-$!D \in \Gamma_0$, entonces $\Sat{M}{!A}[s]$. Procedemos por inducción
-sobre la longitud de la derivación.
-
-Si el último paso es un axioma, la afirmación se sigue de la proposición
-anterior. Si es una hipótesis de~$\Gamma_0$, se sigue directamente de lo
-supuesto. Estos argumentos valen cualquiera que sea la longitud de la
-derivación.
-
-Si el último paso se obtiene por modus ponens a partir de~$!B$ y
-$!B \lif !A$, las derivaciones que terminan en esas fórmulas son más
-cortas. Por la hipótesis de inducción, $\Sat{M}{!B}[s]$ y
-$\Sat{M}{!B \lif !A}[s]$. La cláusula de satisfacción del condicional da
-entonces $\Sat{M}{!A}[s]$.
-
-Supongamos ahora que el último paso está justificado por~\QR{} y tiene la
-forma $!C \lif \lforall[x][!B(x)]$. Hay un paso anterior
-$!C \lif !B(c)$, donde $c$ no aparece en~$\Gamma_0$, en~$!C$ ni
-en~$!B(x)$. Fijemos una estructura~$\Struct M$ y una asignación~$s$ que
-satisfagan todas las hipótesis de~$\Gamma_0$. Para comprobar el condicional,
-supongamos además que $\Sat{M}{!C}[s]$.
-
-Sea $m \in \Domain M$ arbitrario y sea $\Struct{M'}$ igual que
-$\Struct M$, salvo que $\Assign{c}{M'}=m$. Como $c$ no aparece en las
-hipótesis ni en~$!C$, por \olref[syn][ext]{prop:extensionality},
-$\Sat{M'}{!D}[s]$ para cada $!D \in \Gamma_0$ y
-$\Sat{M'}{!C}[s]$. Aplicando la hipótesis de inducción al paso anterior,
-obtenemos $\Sat{M'}{!C \lif !B(c)}[s]$ y, por tanto,
-$\Sat{M'}{!B(c)}[s]$.
-
-Sea $\varAssign{s'}{s}{x}$ con $s'(x)=m$. Puesto que
-$!B(c)$ es $\Subst{!B(x)}{c}{x}$ y $\Value{c}{M'}[s]=m$,
-\olref[syn][ext]{prop:ext-formulas} da $\Sat{M'}{!B(x)}[s']$.
-Además, $c$ no aparece en~$!B(x)$, así que, por
-\olref[syn][ext]{prop:extensionality}, $\Sat{M}{!B(x)}[s']$.
-Como $m$ era arbitrario, la cláusula del cuantificador universal da
-$\Sat{M}{\lforall[x][!B(x)]}[s]$. Por tanto,
-$\Sat{M}{!C \lif \lforall[x][!B(x)]}[s]$, como queríamos.
-
-Se deja como ejercicio el caso en que el último paso está justificado
-por~\QR{} y tiene la forma $\lexists[x][!B(x)] \lif !C$.
-
-Para obtener el teorema, recordemos que $\Gamma$ es un conjunto de oraciones y que~$!A$ es una
-oración y que $\Gamma_0 \subseteq \Gamma$. Toda estructura del lenguaje
-original que satisfaga~$\Gamma$ puede ampliarse al lenguaje con las
-constantes auxiliares. La afirmación demostrada implica que satisface~$!A$;
-la interpretación de las constantes auxiliares no afecta a esas oraciones.
-En consecuencia, $\Gamma \Entails !A$.
-}{Procedemos por inducción sobre la longitud de la !!{derivation} de $!A$
-a partir de~$\Gamma$. Si el último paso es un axioma, la proposición
-anterior dice que es una tautología y, por tanto, $\Gamma \Entails !A$.
-Si $!A \in \Gamma$, también se cumple trivialmente
+Por inducción sobre la longitud de la !!{derivation} de $!A$ a partir de
+$\Gamma$. Si no hay pasos justificados por inferencias, entonces todas las
+!!{formula}s de la !!{derivation} son instancias de axiomas o están
+en~$\Gamma$. Por la proposición anterior, todos los axiomas son
+\iftag{FOL}{válidos}{tautologías}, y por tanto, si $!A$ es un axioma,
+entonces $\Gamma \Entails !A$. Si $!A \in \Gamma$, entonces trivialmente
 $\Gamma \Entails !A$.
 
-Si el último paso se obtiene por modus ponens, hay pasos anteriores
-$!B$ y $!B \lif !A$. Sus derivaciones son más cortas, por lo que la
-hipótesis de inducción da $\Gamma \Entails !B$ y
-$\Gamma \Entails !B \lif !A$. Por
-\olref[pl][syn][sem]{thm:sem-deduction}, se sigue
-$\Gamma \Entails !A$.
-}
+Si el último paso de la !!{derivation} de~$!A$ está justificado por modus
+ponens, entonces hay !!{formula}s $!B$ y $!B \lif !A$ en la
+!!{derivation}, y la hipótesis de inducción se aplica a la parte de la
+!!{derivation} que termina en esas !!{formula}s (pues contienen al menos
+un paso menos justificado por una inferencia). Así, por hipótesis de
+inducción, $\Gamma \Entails !B$ y $\Gamma \Entails !B \lif !A$. Entonces
+$\Gamma \Entails !A$ por
+\iftag{FOL}
+      {\olref[syn][sem]{thm:sem-deduction}}
+      {\olref[pl][syn][sem]{thm:sem-deduction}}.
+
+\iftag{FOL}{Supongamos ahora que el último paso está justificado por
+\QR. Entonces ese paso tiene la forma $!C \lif \lforall[x][!B(x)]$ y
+hay un paso anterior $!C \lif !B(c)$ con $c$ que no aparece en $\Gamma$,
+$!C$ ni $\lforall[x][!B(x)]$. Por hipótesis de inducción, $\Gamma
+\Entails !C \lif !B(c)$. Por
+\olref[syn][sem]{thm:sem-deduction}, $\Gamma \cup \{!C\} \Entails
+!B(c)$.
+
+Consideremos una estructura~$\Struct{M}$ tal que $\Sat{M}{\Gamma \cup
+  \{!C\}}$. Debemos mostrar que $\Sat{M}{\lforall[x][!B(x)]}$. Como
+$\lforall[x][!B(x)]$ es !!a{sentence}, esto significa que debemos mostrar
+que, para toda asignación de variables~$s$, $\Sat{M}{!B(x)}[s]$
+(\olref[syn][ass]{prop:sat-quant}). Como $\Gamma \cup \{!C\}$
+consta enteramente de oraciones, $\Sat{M}{!D}[s]$ para toda $!D \in
+\Gamma$ por \olref[syn][ass]{defn:sat} y
+\olref[syn][ass]{defn:satisfaction}. Sea $\Struct{M'}$ como $\Struct{M}$,
+salvo que $\Assign{c}{M'} = s(x)$. Como $c$ no aparece en~$\Gamma$ ni
+en~$!C$, $\Sat{M'}{\Gamma \cup \{!C\}}$ por
+\olref[syn][ext]{cor:extensionality-sent}. Como $\Gamma \cup \{!C\}
+\Entails !B(c)$, $\Sat{M'}{!B(c)}$. Como $!B(c)$ es !!a{sentence},
+$\Sat{M'}{!B(c)}[s]$ por
+\olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!B(x)}[s]$ si y solo
+si $\Sat{M'}{!B(c)}[s]$ por \olref[syn][ext]{prop:ext-formulas} (recuérdese
+que $!B(c)$ es simplemente $\Subst{!B(x)}{c}{x}$). Por tanto,
+$\Sat{M'}{!B(x)}[s]$. Como $c$ no aparece en~$!B(x)$, por
+\olref[syn][ext]{prop:extensionality}, $\Sat{M}{!B(x)}[s]$. Pero $s$
+era una asignación de variables arbitraria, de modo que
+$\Sat{M}{\lforall[x][!B(x)]}$. Así, $\Gamma \cup \{!C\} \Entails
+\lforall[x][!B(x)]$. Por \olref[syn][sem]{thm:sem-deduction}, $\Gamma
+\Entails !C \lif \lforall[x][!B(x)]$.
+
+El caso en que $!A$ está justificada por \QR{} pero tiene la forma
+$\lexists[x][!B(x)] \lif !C$ se deja como ejercicio.}{}
 \end{proof}
 
 \tagprob{FOL}

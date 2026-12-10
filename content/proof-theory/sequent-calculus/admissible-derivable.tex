@@ -112,7 +112,7 @@ $(!A \lif !B) \land (!B \lif !A)$. Muestre que las reglas
 \item \Axiom$\Gamma, !A, !B \fCenter \Delta$
 \Axiom$\Gamma \fCenter \Delta, !A, !B$
 \RightLabel{\LeftR{\liff}}
-\BinaryInf$!A \liff !B, \Gamma \fCenter \Delta$
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \item
 \Axiom$!A, \Gamma \fCenter \Delta, !B$
@@ -136,8 +136,7 @@ La regla $\RightR{\Weakening}$ de \Log{G1c},
 es admisible
 en~\Log{G3c}. La idea de la demostración es sencilla: supongamos que hay
 !!a{proof}~$\pi$ de la premisa $\Gamma \Sequent \Delta$ en~\Log{G3c}.
-Renómbrense primero las variables propias de~$\pi$ para que no aparezcan
-en~$!A$. Añádase la !!{formula}~$!A$ al sucedente de cada secuente
+Añádase la !!{formula}~$!A$ al sucedente de cada secuente
 de~$\pi$. Los axiomas siguen siendo axiomas; las inferencias correctas siguen siendo
 inferencias correctas. El secuente final de la nueva !!{proof} es $\Gamma \Sequent
 \Delta, !A$.
@@ -185,7 +184,7 @@ Una regla~$R$,
 \]
 es \emph{admisible con preservación de la !!{height}} (o
 \emph{!!{hp}-admisible}) en un sistema si, siempre que $\Proves[h_i] S_i$
-para $i = 1$, \dots,~$n$, se tiene $\Proves[m] S$ con $m = \max(h_1, \dots,
+para $i = 1$, \dots,~$n$, se tiene $\Proves_m S$ con $m = \max(h_1, \dots,
 h_n)$.
 \end{defn}
 
@@ -208,11 +207,9 @@ admisibles con preservación de la !!{height} en~\Log{G3c}.
   Debemos mostrar que si $\Log{G3c} \Proves \Gamma \Sequent \Delta$
   con una !!{proof}~$\pi$ de !!{height}~$\pheight{\pi} = n$, entonces hay
   una \Log{G3c}-!!{proof} $\pi'$ de $\Gamma \Sequent \Delta, !A$ con
-  $\pheight{\pi'} = n$. Renombramos primero las variables propias para que no aparezcan en~$!A$.
-  Lo demostramos por inducción sobre~$n$. Si $n=0$,
+  $\pheight{\pi'} = n$. Lo demostramos por inducción sobre~$n$. Si $n=0$,
   entonces $\pi$ es simplemente el axioma $\Gamma \Sequent \Delta$ (es decir, algún
-  $!C$ atómico aparece tanto en $\Gamma$ como en~$\Delta$, o bien
-  $\lfalse$ aparece en~$\Gamma$), y también lo es $\Gamma
+  $!C$ atómico aparece tanto en $\Gamma$ como en~$\Delta$), y también lo es $\Gamma
   \Sequent \Delta, !A$. Si $n = \pheight{\pi} >0$, la !!{proof}~$\pi$
   tiene una última inferencia. Distinguimos casos según la regla
   usada. Damos solo un ejemplo: supongamos que la última inferencia fue

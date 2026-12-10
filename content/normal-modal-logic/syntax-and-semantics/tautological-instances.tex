@@ -71,7 +71,7 @@ instancia tautológica sea válida, pero aun así es necesario demostrarlo.
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{por definición de $\mSat{M}{}[w]$}.
+        &\qquad \text{por definición de $\pSat{v}{}$}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -122,7 +122,7 @@ instancia tautológica sea válida, pero aun así es necesario demostrarlo.
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
         \text{o bien } \pSat{v}{!B} \text{ y } \pSat{v}{!C}\\
         & \text{o bien } \pSat/{v}{!B} \text{ y } \pSat/{v}{!C}\\
         &\qquad \text{por definición de $\pSat{v}{}$}\\

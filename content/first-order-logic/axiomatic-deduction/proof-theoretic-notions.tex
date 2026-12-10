@@ -68,13 +68,7 @@ $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-  \iftag{FOL}{Usamos los conjuntos finitos de hipótesis que intervienen
-  realmente en ambas derivaciones. Antes de combinarlas, renombramos, si
-  hace falta, las constantes propias en las subderivaciones pertinentes por
-  constantes auxiliares nuevas, de modo que no aparezcan en ninguno de esos
-  conjuntos ni en las conclusiones. Esto conserva las conclusiones y hace
-  que las condiciones de las reglas de cuantificadores sigan cumpliéndose
-  al reunir las hipótesis. }{}Supongamos que $\{!A\} \cup \Delta \Proves !B$. Entonces existe
+  Supongamos que $\{!A\} \cup \Delta \Proves !B$. Entonces existe
   !!a{derivation} $!B_1$, \dots, $!B_l = !B$ a partir de~$\{!A\} \cup
   \Delta$. Algunos pasos de esa !!{derivation} serán correctos en virtud de
   una regla que remite a una línea anterior~$!B_i = !A$. Por hipótesis,
@@ -86,7 +80,7 @@ $\Gamma \cup \Delta \Proves !B$.
   !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
   \]
   Esta es una !!{derivation} correcta de~$!B$ a partir de $\Gamma \cup
-  \Delta$, pues cada $!B_i = !A$ está ahora justificada por la misma regla que
+  \Delta$, pues cada $B_i = !A$ está ahora justificada por la misma regla que
   justifica~$!A_k = !A$.
 \end{proof}
 
@@ -131,9 +125,8 @@ Demuestre \olref[pl][axd][ptn]{prop:incons}.
     \item Si $\Gamma \Proves !A$, entonces existe una secuencia finita de
       !!{formula}s $!A_1$, \dots,~$!A_n$ tal que $!A \ident !A_n$ y cada
       $!A_i$ es un axioma lógico, !!a{element} de~$\Gamma$ o se sigue de
-      !!{formula}s anteriores por una regla de inferencia. Tomemos como $\Gamma_0$
-      el conjunto de las $!A_i$ cuya justificación es ser hipótesis
-      de~$\Gamma$. Entonces la !!{derivation}
+      !!{formula}s anteriores por modus ponens. Tomemos como $\Gamma_0$
+      el conjunto de las $!A_i$ que están en~$\Gamma$. Entonces la !!{derivation}
       es también !!a{derivation} a partir de~$\Gamma_0$, por lo que
       $\Gamma_0 \Proves !A$.
     \item Esta es la contraposición de~(1) para el caso especial $!A \ident

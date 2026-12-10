@@ -72,14 +72,14 @@ de todos los puntos en los que $!A$ es verdadero es la proposición expresada
 por~$!A$. No todo conjunto de puntos es una proposición posible; solo lo son
 los !!{element}s de $\Top{O}$. $!A \Entails !B$ si y solo si $!B$ es
 verdadero en todo punto en el que~$!A$ es verdadero, es decir, $\Prop{X}{!A}
-\subseteq \Prop{X}{!B}$, para todo modelo topológico~$\mModel{X}$. El enunciado absurdo~$\lfalse$
+\subseteq \Prop{X}{!B}$, para todo~$X$. El enunciado absurdo~$\lfalse$
 nunca es verdadero, por lo que $\Prop{X}{\lfalse} = \emptyset$.
 
 ¿Qué relación deben guardar las proposiciones expresadas por
 $!B \land !C$, $!B \lor !C$ y $!B \lif !C$ con las expresadas por $!B$
 y~$!C$ para que se cumplan las leyes válidas intuicionistamente, es decir,
 para que $!A \Proves
-!B$ si y solo si $\Prop{X}{!A} \subseteq \Prop{X}{!B}$ en todo modelo topológico? Exigimos $\lfalse
+!B$ si y solo si $\Prop{X}{!A} \subset \Prop{X}{!B}$? Exigimos $\lfalse
 \Proves !A$ para todo $!A$, lo cual se satisface porque $\emptyset
 \subseteq U$ para todo $U$. Como $!B \land !C \Proves !B$, exigimos
 que $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!B}$ y, de modo análogo,
@@ -96,6 +96,6 @@ débil que, combinada con $!A$, implica $!B$. Que $!A
 $(!A \lif !B)
 \land !A \Proves !B $. Por tanto, $\Prop{X}{!A \lif !B}$ debe ser el
 mayor conjunto abierto tal que $\Prop{X}{!A \lif !B} \cap \Prop{X}{!A}
-\subseteq \Prop{X}{!B}$, lo que conduce a nuestra definición.
+\subset \Prop{X}{!B}$, lo que conduce a nuestra definición.
 
 \end{document}

@@ -18,8 +18,8 @@ existe !!a{proof}~$\pi'$ que contiene un secuente $S \ident \Pi \Sequent
 de $S$ en~$\pi'$ son proposicionales y todas las inferencias situadas por debajo de~$S$ son
 inferencias de cuantificadores. (!!^a{formula}~$!A$ es \emph{prenexa} (o está en
 \emph{forma prenexa}) si tiene la forma
-\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\], donde cada
-$\mathsf{Q}_i$ es $\lforall$ o~$\lexists$, y $!B$ no contiene cuantificadores.) Una consecuencia importante
+\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\] donde cada
+$\mathsf{Q}_i$ es $\lforall$ o~$\lexists$.) Una consecuencia importante
 del teorema del secuente medio es el teorema de Herbrand. Su
 caso general es un poco difícil de describir, pero, en términos muy generales, adopta
 la forma siguiente: para toda !!{sentence}~$!A$ demostrable de la lógica de primer
@@ -44,9 +44,7 @@ La parte difícil del teorema de Herbrand consiste en mostrar que existe una dis
 para toda !!{formula} demostrable~$\lexists[x][!B(x)]$. El recíproco, es decir, que si
 $\lexists[x][!B(x)]$ tiene una disyunción de Herbrand, entonces es demostrable,
 es sencillo. De hecho, la disyunción de Herbrand implica $\lexists[x][!B(x)]$.
-Por ejemplo, para el caso en que $n=2$, los secuentes superiores tienen
-demostraciones en~$\Log{G3c}$ por \olref[seq][ex]{prop:G3c-axioms}; el
-árbol siguiente muestra cómo completarlas:
+Por ejemplo, aquí hay !!a{proof} en~$\Log{G3c}$ para el caso en que $n=2$:
 \[
 \Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
@@ -74,7 +72,7 @@ de una !!{proof} sin cortes~$\pi$ están al final:
 \]
 Si estas son todas las inferencias $\RightR{\lexists}$ de~$\pi$ con
 $\lexists[x][!B(x)]$ activa, entonces no hay ninguna otra inferencia de cuantificador
-en~$\pi_1$. Esto se debe a que $!B(x)$ no contiene otros
+en~$\pi_1'$. Esto se debe a que $!B(x)$ no contiene otros
 cuantificadores y el secuente final no contiene !!{formula}s a la
 izquierda. En otras palabras, $ \fCenter \lexists[x][!B(x)], !B(t_1),
 \dots, !B(t_n)$ es el secuente medio de~$\pi$. Además, como no hay
@@ -104,10 +102,9 @@ De ahí la necesidad del teorema del secuente medio.
   número de inferencias proposicionales situadas por debajo de ella, y el orden~$o(\pi)$
   de $\pi$ como la suma de los órdenes de todas sus inferencias de cuantificadores.
   Si $o(\pi) = 0$, entonces ninguna inferencia de cuantificador tiene una inferencia
-  proposicional por debajo, y hemos terminado: si hay inferencias de cuantificadores, como todas
+  proposicional por debajo, y hemos terminado: como todas las inferencias de cuantificadores
   tienen una premisa, existe una única inferencia de cuantificador superior.
-  Su premisa es el secuente medio. Si no hay inferencias de cuantificadores,
-  el propio secuente final sirve como secuente medio.
+  Su premisa es el secuente medio.
 
   Si $o(\pi) > 0$, elijamos una inferencia de cuantificador de orden
   $>0$ situada lo más abajo posible. Como tiene orden $>0$, debe haber una inferencia proposicional
@@ -150,7 +147,7 @@ aparece fuera de~$\pi_3$; en particular, no aparece en $!B
 \RightLabel{$\pi_2'$}
 \Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
 \AxiomC{}
-\RightLabel{$\pi_3'$}
+\RightLabel{$\pi_3$}
 \Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
 \RightLabel{\LeftR{\lif}}
 \BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
@@ -159,8 +156,7 @@ aparece fuera de~$\pi_3$; en particular, no aparece en $!B
 \DisplayProof
 \]
 donde $\pi_2'$ se obtiene de~$\pi_2$ debilitando con~$!A(c)$ a la
-derecha, y $\pi_3'$ se obtiene de~$\pi_3$ debilitando con
-$\lforall[x][!A(x)]$ a la derecha. (Esto no añade ninguna inferencia, en particular, ninguna
+derecha. (Esto no añade ninguna inferencia, en particular, ninguna
 inferencia de cuantificador que pudiera afectar al orden. Tampoco infringe
 ninguna condición de variable propia de~$\pi_2$, pues ninguna constante
 de~$!A(c)$ se usa como variable propia en~$\pi_2$.) La condición de variable propia

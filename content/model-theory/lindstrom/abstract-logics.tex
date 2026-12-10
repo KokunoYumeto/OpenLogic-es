@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: abstract-logics
 
@@ -33,8 +33,8 @@ $\lexists$ y $\lforall$ (por ejemplo, «hay infinitos~$x$ tales que \dots»), o
 quizá prefijos de cuantificadores de longitud infinita. Para subrayar que las
 «!!{sentence}s» de $L(\Lang{L})$ no tienen por qué ser !!{sentence}s
 ordinarias de la lógica de primer orden, en este capítulo utilizamos las
-!!{variable}s $!E$, $!F$,~\dots para recorrerlas y reservamos $!A$,
-$!B$,~\dots para las !!{formula}s ordinarias de primer orden.
+!!{variable}s $!E$, $!F$,~\dots{} para recorrerlas y reservamos $!A$,
+$!B$,~\dots{} para las !!{formula}s ordinarias de primer orden.
 
 \begin{defn}
 Sea $\Mod(L){!E}$ la clase $\Setabs{\Struct{M}}{\Struct{M}
@@ -54,8 +54,7 @@ es \emph{normal} si satisface las propiedades siguientes:
   $\Lang{L'}$, si $\Lang{L} \subseteq \Lang{L'}$, entonces
   $L(\Lang{L}) \subseteq L(\Lang{L'})$.
 \item (\emph{Propiedad de expansión}) Para cada $!E \in L(\Lang{L})$ existe
-  un subconjunto \emph{finito} $\Lang{L'}$ de $\Lang{L}$ tal que
-$!E\in L(\Lang{L'})$ y la relación
+  un subconjunto \emph{finito} $\Lang{L'}$ de $\Lang{L}$ tal que la relación
   $\Struct{M} \models_L !E$ depende únicamente del reducto de $\Struct{M}$
   a $\Lang{L'}$; es decir, si $\Struct{M}$ y $\Struct{N}$ tienen el mismo
   reducto a $\Lang{L'}$, entonces $\Struct{M} \models_L !E$ si y solo si
@@ -71,7 +70,7 @@ $!E\in L(\Lang{L'})$ y la relación
   para cada !!{structure}~$\Struct{M}$ y cada !!{sentence}~$!E$,
   $\Struct{M} \models_L !E$ si y solo si
   $\Struct{M}' \models_L !E'$, donde $\Struct{M}'$ es la
-  !!{structure} de $\Lang{L}'$ correspondiente a $\Struct{M}$ y
+  !!{structure} de $\Lang{L}'$ correspondiente a $\Lang{L}$ y
   $!E' \in L(\Lang{L}')$.
 \item (\emph{Propiedad booleana}) La lógica abstracta
   $\tuple{L, \models_L}$ está cerrada bajo las conectivas booleanas en el
@@ -82,7 +81,7 @@ $!E\in L(\Lang{L'})$ y la relación
   las oraciones atómicas y las demás conectivas.
 \item (\emph{Propiedad de cuantificación}) Para cada símbolo de constante $c$ de
   $\Lang{L}$ y cada $!E \in L(\Lang{L})$, existe un
-  $!F \in L(\Lang{L'})$, donde $\Lang{L'}=\Lang{L}\setminus\{c\}$, tal que
+  $!F \in L(\Lang{L})$ tal que
   \[
   \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
   \Mod[L](L){!E} \text{ para algún } a \in \Domain{M}},
@@ -94,20 +93,17 @@ $!E\in L(\Lang{L'})$ y la relación
   $\Lang{L}$, existe !!a{sentence}
   $!F \in L(\Lang{L} \cup \{R,c_1,\ldots,c_n\})$ denominada la
   \emph{relativización} de $!E$ a $\Atom{R}{x, c_1, \dots c_n}$, tal que
-  para cada !!{structure}~$\Struct{M}$ y cada interpretación de los símbolos
-  nuevos para la que el dominio definido a continuación sea no vacío y
-  contenga las interpretaciones de todos los símbolos de constante de
-  $\Lang{L}$:
+  para cada !!{structure}~$\Struct{M}$:
   \[
   \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ si y
     solo si } \Struct{N} \models_L !E,
   \]
   donde $\Struct{N}$ es la subestructura de $\Struct{M}$ con !!{domain}
-  $\Domain{N} = \Setabs{a\in \Domain{M}}{\tuple{a, b_1, \dots, b_n} \in X}$
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$
   (véase \olref[bas][sub]{rem:substructure}), y
   $\Expan{M}{X, b_1, \ldots, b_n}$ es la expansión de $\Struct{M}$ que
   interpreta $R$, $c_1$, \dots, $c_n$ mediante $X$, $b_1,$ \dots, $b_n$,
-  respectivamente (con $X \subseteq \Domain{M}^{n+1}$).
+  respectivamente (con $X \subseteq M^{n+1}$).
 \end{enumerate}
 \end{defn}
  
@@ -131,12 +127,9 @@ $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$.
   en su mayoría inmediatas para la lógica de primer orden. Solo señalamos que
   la propiedad de expansión se reduce a la extensionalidad, y que la
   relativización de !!a{sentence} $!E$ a
-  $\Atom{R}{x, c_1, \dots, c_n}$ se obtiene sustituyendo recursivamente cada !!{subformula}
+  $\Atom{R}{x, c_1, \dots, c_n}$ se obtiene sustituyendo cada !!{subformula}
   $\lforall[x][!F]$ por
-  $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$. Asimismo,
-  cada subfórmula $\lexists[x][!F]$ se sustituye por
-  $\lexists[x][(\Atom{R}{x,c_1,\dots,c_n} \land !F)]$, con su matriz
-  ya relativizada. Además, si
+  $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$. Además, si
   $\tuple{L, \models_L}$ es normal, entonces
   $\tuple{F, \models} \leq \tuple{L, \models_{L}}$, como puede
   demostrarse por inducción sobre las !!{formula}s de primer orden. En

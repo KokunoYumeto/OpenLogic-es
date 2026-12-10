@@ -21,7 +21,7 @@
   !!^a{derivation} deriva su última !!{formula}.
 \end{explain}
 
-\begin{defn}[!!^{derivation}]
+\begin{defn}[!!^{derivability}]
 Si $\Gamma$ es un conjunto de !!{formula}s de $\Lang L$, entonces una
 \emph{!!{derivation}} a partir de~$\Gamma$ es una secuencia finita $!A_1$,
 \dots,~$!A_n$ de !!{formula}s tal que, para cada $i \le n$, se cumple una de
@@ -39,17 +39,6 @@ inferencia que admitamos (y, por supuesto, de lo que tomemos como axiomas).
 Una regla de inferencia es un enunciado condicional que nos dice que, bajo
 ciertas condiciones, un paso~$!A_i$ de !!a{derivation} es un paso de
 inferencia correcto.
-
-\iftag{FOL}{En primer orden, permitimos que una derivación use constantes
-auxiliares nuevas, añadidas al lenguaje~$\Lang L$; su conclusión y sus
-hipótesis siguen siendo fórmulas de~$\Lang L$. Las hipótesis que se usan
-realmente forman un conjunto finito $\Gamma_0 \subseteq \Gamma$. Las
-condiciones sobre las constantes propias de las reglas de cuantificadores
-se comprueban respecto de ese conjunto finito de hipótesis, no respecto de
-las fórmulas de~$\Gamma$ que no se usan. Así, derivar una fórmula a partir
-de~$\Gamma$ significa derivarla a partir de algún soporte finito
-$\Gamma_0 \subseteq \Gamma$, con estas condiciones. Siempre podemos añadir
-más constantes auxiliares cuando hagan falta.}{}
 
 \begin{defn}[Regla de inferencia]
 Una \emph{regla de inferencia} proporciona una condición suficiente para que

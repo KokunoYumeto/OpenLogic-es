@@ -30,7 +30,7 @@ Si $\Log{G1c} \Proves S$, entonces $\Log{G3c} \Proves S$.
 
   Si $n = 0$, entonces $\pi$ es un axioma. El axioma $\lfalse \Sequent
   \quad$ también es un axioma de~\Log{G3c} (tómese vacío el contexto $\Gamma,
-  \Delta$). En \Log{G1c} se permiten axiomas $!A \Sequent !A$
+  \Delta$). En \Log{G3c} se permiten axiomas $!A \Sequent !A$
   con fórmulas~$!A$ arbitrarias, no solo atómicas. Pero demostramos en
   \olref[ex]{prop:G3c-axioms} que todos esos secuentes son !!{provable}
   en~\Log{G3c}.
@@ -42,11 +42,8 @@ Si $\Log{G1c} \Proves S$, entonces $\Log{G3c} \Proves S$.
   \Log{G3c}, la aplicamos a las !!{proof}s traducidas de las premisas.
   Para las reglas que no son también reglas de~\Log{G3c}, ya hemos
   mostrado que al menos son admisibles. Por tanto, si la regla~$R$ era
-  $\LeftR{\land}$ o $\RightR{\lor}$, se añade mediante debilitamiento
-  la otra fórmula activa a la premisa y se aplica la regla correspondiente
-  de~\Log{G3c}. Del mismo modo, para $\LeftR{\lforall}$ y
-  $\RightR{\lexists}$ se añade a la premisa la fórmula cuantificada
-  principal y se aplica la regla de~\Log{G3c}. Si era una regla de debilitamiento, aplíquese
+  $\LeftR{\land}$ o $\RightR{\lor}$, aplíquese
+  \olref[adm]{prop:lor-G3-adm}. Si era una regla de debilitamiento, aplíquese
   \olref[adm]{prop:weak-G3c-adm}. Si era una regla de contracción, aplíquese
   \olref[inv]{prop:G3c-cont-adm}.
 \end{proof}
@@ -77,15 +74,9 @@ Si $\Log{G3c} \Proves S$, entonces $\Log{G1c} \Proves S$.
   \]
   Si $\pi$ termina con una regla~$R$, la hipótesis de inducción proporciona
   !!{proof}s en \Log{G1c} de las premisas, y podemos aplicar la misma
-  regla~$R$ a esas !!{proof}s. Entre las excepciones están las reglas
+  regla~$R$ a esas !!{proof}s. Las excepciones son las reglas
   \LeftR{\land} y \RightR{\lor}, que difieren entre \Log{G1c}
-  y~\Log{G3c}. Las versiones de \Log{G3c} son derivables en \Log{G1c},
-  como afirma \olref[adm]{prop:lor-G3-adm}, mediante las siguientes
-  demostraciones. También difieren $\LeftR{\lforall}$ y
-  $\RightR{\lexists}$: al aplicar la regla de~\Log{G1c} a la premisa
-  de la regla de~\Log{G3c}, quedan dos copias de la fórmula cuantificada
-  principal; una contracción elimina la copia adicional. Para las reglas
-  proposicionales mencionadas, las demostraciones son:
+  y~\Log{G3c}. Las versiones de \Log{G3c} son derivables en \Log{G1c} como sigue:
   \[
   \Axiom$!A, !B, \Gamma \fCenter \Delta$
   \RightLabel{\LeftR{\land}}

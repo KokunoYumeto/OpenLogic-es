@@ -45,7 +45,7 @@ general tenemos un conjunto de «mundos posibles», $P$, y una relación
 binaria de «accesibilidad» $\Atom{R}{x,y}$ entre mundos. Intuitivamente,
 $\Atom{R}{p,q}$ afirma que el mundo~$q$ es compatible con~$p$; es decir, si
 estamos «en» el mundo~$p$, debemos contemplar la posibilidad de que el mundo
-hubiera sido como~$q$. La valuación de las variables proposicionales se elige independientemente en cada mundo; aquí no se exige la monotonía de la sección anterior. La fórmula $\Box !A$ es verdadera en $p$ si y solo si $!A$ es verdadera en todos los mundos $q$ accesibles desde $p$.
+hubiera sido como~$q$.
 
 La lógica modal se denomina a veces lógica «intensional», por oposición a
 una lógica «extensional». La semántica pretendida de una lógica extensional,
@@ -56,7 +56,7 @@ la modalidad para modelar otras construcciones lingüísticas, reinterpretando
 $\Box$ y $\Diamond$ según la aplicación. Por ejemplo:
 \begin{enumerate}
 \item En lógica de la demostrabilidad, $\Box !A$ se lee «$!A$ es
-  demostrable» y $\Diamond !A$ se lee «$!A$ es consistente con la teoría de base».
+  demostrable» y $\Diamond !A$ se lee «$!A$ es consistente».
 \item En lógica epistémica, podríamos leer $\Box !A$ como «sé que
   $!A$» o «creo que $!A$».
 \item En lógica temporal, podemos leer $\Box !A$ como «$!A$ es siempre
@@ -70,7 +70,7 @@ de la lógica proposicional junto con los siguientes axiomas:
 & \Box (!A \lif !B) \lif (\Box !A \lif \Box !B)\\
 & \Box !A \lif !A \\
 & \Box !A \lif \Box \Box !A
-\intertext{así como de una regla: «si $!A$ es un teorema derivado sin supuestos, se puede concluir $\Box !A$».
+\intertext{así como de una regla: «de $!A$ conclúyase $\Box !A$».
   $\Log{S5}$ añade el siguiente axioma:}
 & \Diamond !A \lif \Box \Diamond !A
 \end{align*}
