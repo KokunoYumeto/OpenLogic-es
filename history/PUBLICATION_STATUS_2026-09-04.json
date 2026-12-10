@@ -18,7 +18,6 @@
     "bytes": 5757978,
     "sha256": "4a6e046b9393029f483acf311800f1af6661d4167ed7d10f933333a8889b1e64",
     "md5": "5716eb7fabbd50872cd4ff5eff922feb",
-    "url": "https://zenodo.org/api/records/22015696/files/00_OLP_es_CURRENT_LINKED_READER.pdf/content",
     "anonymous": true,
     "inventory_checksum_matches": true
   },
@@ -28,7 +27,6 @@
       "bytes": 5757978,
       "sha256": "4a6e046b9393029f483acf311800f1af6661d4167ed7d10f933333a8889b1e64",
       "md5": "5716eb7fabbd50872cd4ff5eff922feb",
-      "url": "https://zenodo.org/api/records/22015696/files/00_OLP_es_CURRENT_LINKED_READER.pdf/content",
       "anonymous": true,
       "inventory_checksum_matches": true
     },
@@ -37,7 +35,6 @@
       "bytes": 130754,
       "sha256": "b5638829929d9b1cee8337394b0f4c96089f0f73a77f938ec7529b01e6f248ec",
       "md5": "de92cc3003b1a57287ba8933433cd088",
-      "url": "https://zenodo.org/api/records/22015696/files/02_OLP_es_EVIDENCE_AND_PROVENANCE.zip/content",
       "anonymous": true,
       "inventory_checksum_matches": true
     },
@@ -46,7 +43,6 @@
       "bytes": 1986150,
       "sha256": "5f52ae678fe06ad54e9f9d494a62e7ad61acc8c417e92366076c07bbe1e21362",
       "md5": "4d40766a307804c2572400b7136bcdef",
-      "url": "https://zenodo.org/api/records/22015696/files/01_OLP_es_EDITABLE_SOURCES.zip/content",
       "anonymous": true,
       "inventory_checksum_matches": true
     },
@@ -55,7 +51,6 @@
       "bytes": 329,
       "sha256": "1d5b717a603687418bfef651e728f86fe9c01a4afa6ad64078bfad6c3c410576",
       "md5": "9004fa91776151782911b1e94555869e",
-      "url": "https://zenodo.org/api/records/22015696/files/03_OLP_es_SHA256_MANIFEST.txt/content",
       "anonymous": true,
       "inventory_checksum_matches": true
     }
