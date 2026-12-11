@@ -1,8 +1,8 @@
 # Texto de lógica abierta — lector completo en español, revisión V2
 
-Fuentes del lector de 893 páginas de la revisión V2 (29 de noviembre de 2026). GPT-6 Astra en el modo Pro de ChatGPT (el modo no muestra un nivel de esfuerzo) revisó y comprobó las 722 unidades frente al texto inglés del Open Logic Project en el commit `2e19d095` (24 de noviembre de 2026). Registró 4744 cambios, entre ellos 232 errores de sentido corregidos; examinó las 227 erratas conocidas del inglés y una más que halló, y las aplicó al español salvo en tres casos en que el español ya era correcto; anotó 905 erratas nuevas del inglés. Claude Opus 5.5 (Anthropic), con esfuerzo max, contó el registro de compilación (sin errores, referencias indefinidas, caracteres ausentes ni cajas desbordadas), miró páginas, añadió a la portada que la traducción es obra de IA y publicó el lector.
+Fuentes del lector de 893 páginas de la revisión V2 (29 de noviembre de 2026). GPT-6 Astra (ChatGPT Pro mode) revisó y comprobó las 722 unidades frente al texto inglés del Open Logic Project en el commit `2e19d095` (24 de noviembre de 2026). Registró 4744 cambios, entre ellos 232 errores de sentido corregidos; examinó las 227 erratas conocidas del inglés y una más que halló, y las aplicó al español salvo en tres casos en que el español ya era correcto; anotó 905 erratas nuevas del inglés. Claude Opus 5.5 (Anthropic), con esfuerzo max, contó el registro de compilación (sin errores, referencias indefinidas, caracteres ausentes ni cajas desbordadas), miró páginas, añadió a la portada que la traducción es obra de IA y publicó el lector.
 
-Traducción hecha por IA: los registros consultados no permiten atribuir de forma fiable un modelo y nivel de esfuerzo a todos los fragmentos de la traducción histórica; no se inventa esa atribución. No se afirma revisión humana.
+Traducción desde Open Logic `9620cc73` (agosto–septiembre de 2026): OpenAI Codex, principalmente GPT-5.6 Sol, con nivel de esfuerzo ultra; empaquetado de septiembre: GPT-6 Astra en OpenAI Codex con nivel de esfuerzo ultra. No se afirma revisión humana.
 
 ## Reconstrucción
 

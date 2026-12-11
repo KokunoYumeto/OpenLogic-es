@@ -12,8 +12,12 @@ abstract: >-
   Adaptación independiente en español de The Open Logic Text. Las fuentes
   traducidas y la cobertura del lector se verifican por separado; véase
   PUBLICATION_STATUS.json.
-  Traducción y composición hechas por IA; revisión V2 frente al inglés de 2e19d095
-  hecha por IA (GPT-6 Astra, modo Pro de ChatGPT).
+  Traducción desde Open Logic 9620cc73 (agosto–septiembre de 2026): OpenAI Codex,
+  principalmente GPT-5.6 Sol, con nivel de esfuerzo ultra. Empaquetado de septiembre:
+  GPT-6 Astra en OpenAI Codex con nivel de esfuerzo ultra. Revisión V2 y migración 26.12:
+  GPT-6 Astra (ChatGPT Pro mode) y Claude Opus 5.5 (Anthropic) at effort max.
+  Actualización a a699128f: Gemini 4 Neon (Google) at extra high effort y Claude Opus 5.5
+  (Anthropic) at effort max. No se afirma revisión humana independiente.
 preferred-citation:
   type: book
   title: "The Open Logic Text — edición en español"
