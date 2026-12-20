@@ -10,10 +10,12 @@ de la parada y de la lógica de primer orden. Está pensado para estudiantes
 de grado con alguna formación en lógica formal, por ejemplo la que ofrece
 _[forall x](https://forallx.openlogicproject.org)_.
 
-La traducción la hizo inteligencia artificial (Claude Opus 5.5 de
-Anthropic, con esfuerzo máximo) y ningún ser humano la ha revisado. Forma
-parte de la [traducción al español del Open Logic Project](../../README.md)
-(colección KokunoYumeto) y usa sus textos traducidos.
+La traducción la hizo inteligencia artificial y ningún ser humano la ha
+revisado. El prefacio, los resúmenes de los capítulos y el glosario de este
+libro los tradujo Claude Opus 5.5 de Anthropic, con esfuerzo máximo; los
+capítulos son los de la [traducción al español del Open Logic
+Project](../../README.md) (colección KokunoYumeto), en cuyo README se indican
+los modelos que los tradujeron.
 
 Este directorio contiene solo los archivos LaTeX y las ilustraciones
 propios del libro. El resto del material está en el
