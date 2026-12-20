@@ -1,58 +1,40 @@
-# Open Logic — Español
+# Open Logic Text en español
 
-## Compilar y corregir
+Traducción al español del [Open Logic Text](https://openlogicproject.org/), un libro de lógica libre y modular para estudiantes que ya han seguido un curso de introducción a la lógica formal. Trata de conjuntos, relaciones y funciones, lógica proposicional y de primer orden, teoría de modelos, computabilidad, máquinas de Turing, incompletitud, lógica de segundo orden, cálculo lambda, lógicas multivaluadas, modales, intuicionista y de contrafácticos, teoría de la demostración, teoría de conjuntos, métodos de demostración e historia de la lógica.
 
-Clone este repositorio como locale/es dentro de OpenLogic. Los comandos siguientes compilan el texto completo, la versión de depuración y un capítulo. Envíe una solicitud de cambios para los archivos de content/. Para proponer un término, consulte TERMS.tsv y abra una incidencia «el término X debería traducirse como Y».
+**[Descargar el texto completo en PDF](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/open-logic-complete-es.pdf)**
 
-```sh
-latexmk open-logic-complete
-latexmk open-logic-debug
-cd content/sets-functions-relations/sets
-latexmk -pdf sets
-latexmk -pdf basics
-```
+## Compilar
 
-
-# Open Logic — Spanish
-
-Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/es`. Start the following commands in `locale/es`. The root `latexmkrc` selects pdf; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
+Este repositorio tiene la disposición de las localizaciones de OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): se clona como `locale/es` dentro de un repositorio de OpenLogic. Hace falta una distribución reciente de TeX con latexmk. El archivo `latexmkrc` elige pdfLaTeX y añade `-es` al nombre de los PDF.
 
 ```sh
+git clone https://github.com/OpenLogicProject/OpenLogic
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/photos
+git clone https://github.com/OpenLogicProject/portraits
+cd ../locale
+git clone https://github.com/KokunoYumeto/OpenLogic-es es
+cd es
 latexmk open-logic-complete
-latexmk open-logic-debug
-cd content/sets-functions-relations/sets
-latexmk -pdf sets
-latexmk -pdf basics
+cd content/first-order-logic/completeness
+latexmk -r ../../../latexmkrc completeness
 ```
 
-Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
+Las últimas dos líneas compilan un capítulo. Una sección o una parte se compila igual.
 
-Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. The 2e19d095 English baseline hash records that commit; separately documented proposed corrections are part of the translation's provenance.
+*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/es` of an OpenLogic checkout and run `latexmk` (pdfLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
 
-The original credits and licenses remain in this repository. This migration and its added documentation are AI-produced by GPT-6 Astra Pro in ChatGPT; the effort setting was not exposed. No human review is claimed.
+## Corregir
 
-## Provenance and earlier instructions
+Envíe las correcciones del texto como *pull request* sobre los archivos de `content/`. Si un término debería traducirse de otra manera, abra una incidencia: «X debería traducirse como Y». Los términos están en `open-logic-config.sty` y en [TERMS.tsv](TERMS.tsv).
 
-The supplied release instructions and credits are preserved byte for byte:
+## Créditos y licencia
 
-- [README.md](edition/README.original.md)
+El texto original es obra del [Open Logic Project](https://openlogicproject.org/) y de sus colaboradores. Las notas de origen de cada parte figuran en los archivos de `content/`.
 
-The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
+La traducción, la revisión y la composición son obra de inteligencia artificial (colección KokunoYumeto); no ha habido revisión humana. El texto completo se comparó con el inglés con GPT-6 Astra (modo Pro de ChatGPT). La disposición actual es de Claude Opus 5.5 (Anthropic, esfuerzo max). Las versiones anteriores, con sus notas y registros, están en la rama [archive/edition-2026-12](https://github.com/KokunoYumeto/OpenLogic-es/tree/archive/edition-2026-12) y en las [publicaciones](https://github.com/KokunoYumeto/OpenLogic-es/releases).
 
-[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Exact migration record](README_MIGRATION.json)
+El texto se distribuye bajo la [licencia Creative Commons Atribución 4.0 Internacional](https://creativecommons.org/licenses/by/4.0/deed.es). Las [fotografías](https://github.com/OpenLogicProject/photos) tienen condiciones propias, indicadas en los créditos de las imágenes al final del volumen.
 
-[Published editions](EDITIONS.tsv)
-
-[CITATION.cff](CITATION.cff) · [LICENSE.md](LICENSE.md)
-
-[Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
-
-This documentation was finalized by GPT-6 Astra, ChatGPT Pro mode, OLP_WHOLE_FINISH. AI-produced; no human review is claimed. New documentation: CC BY 4.0.
-
-
-## Archivos de salida / Output filenames (26.12)
-
-- `open-logic-complete-es.pdf`
-- `open-logic-debug-es.pdf`
-
-The source filenames stay unchanged. `latexmk` writes `<source>-es.pdf`, including commands run in `content/`. The matching auxiliary files use the same suffix. Each driver supplies its original basename as `\oljobname`, so the complete-text tags are loaded.
+[Otras traducciones](https://kokunoyumeto.github.io/OpenLogic-translations/)

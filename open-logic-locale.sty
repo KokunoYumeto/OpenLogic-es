@@ -1,4 +1,4 @@
-% Localización española del Open Logic Project (es).
+% Textos fijos de la traducción al español.
 
 % Nombres y encabezados de entornos.
 \setlocalecaption{spanish}{photocredits}{Créditos de las imágenes}
@@ -21,7 +21,7 @@
 \setlocalecaption{spanish}{case}{Caso}
 \setlocalecaption{spanish}{convention}{Convención}
 
-\AtBeginDocument{\renewcommand*{\proofname}{Demostración}}
+\setlocalecaption{spanish}{proof}{Demostración}
 
 \setlocalecaption{spanish}{OLP}{Open Logic Project}
 \setlocalecaption{spanish}{OLT}{Open Logic Text}
@@ -31,45 +31,128 @@
 \setlocalecaption{spanish}{editorialboard}{Consejo editorial}
 \setlocalecaption{spanish}{contributors}{Colaboradores}
 
-% Nombres que cleveref inserta automáticamente en las referencias.
-\addto\extrasspanish{%
-\crefname{page}{p.}{pp.}%
-\crefname{part}{parte}{partes}%
-\crefname{chapter}{capítulo}{capítulos}%
-\crefname{section}{sección}{secciones}%
-\crefname{thm}{teorema}{teoremas}%
-\crefname{ex}{ejemplo}{ejemplos}%
-\crefname{defn}{definición}{definiciones}%
-\crefname{lem}{lema}{lemas}%
-\crefname{prop}{proposición}{proposiciones}%
-\crefname{prob}{problema}{problemas}%
-\crefname{rem}{observación}{observaciones}%
-\crefname{cor}{corolario}{corolarios}%
-\crefname{axiom}{axioma}{axiomas}%
-\crefname{note}{nota}{notas}%
-\crefname{case}{caso}{casos}%
-\crefname{conv}{convención}{convenciones}%
-\crefname{figure}{figura}{figuras}%
-\crefname{table}{tabla}{tablas}%
-\Crefname{page}{P.}{Pp.}%
-\Crefname{part}{Parte}{Partes}%
-\Crefname{chapter}{Capítulo}{Capítulos}%
-\Crefname{section}{Sección}{Secciones}%
-\Crefname{thm}{Teorema}{Teoremas}%
-\Crefname{ex}{Ejemplo}{Ejemplos}%
-\Crefname{defn}{Definición}{Definiciones}%
-\Crefname{lem}{Lema}{Lemas}%
-\Crefname{prop}{Proposición}{Proposiciones}%
-\Crefname{prob}{Problema}{Problemas}%
-\Crefname{rem}{Observación}{Observaciones}%
-\Crefname{cor}{Corolario}{Corolarios}%
-\Crefname{axiom}{Axioma}{Axiomas}%
-\Crefname{note}{Nota}{Notas}%
-\Crefname{case}{Caso}{Casos}%
-\Crefname{conv}{Convención}{Convenciones}%
-\Crefname{figure}{Figura}{Figuras}%
-\Crefname{table}{Tabla}{Tablas}%
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section}}}
+\zcsetup{cap=false,lang=spanish}
+\zcLanguageSetup{spanish}{
+  namesep={\nobreakspace},
+  type=axiom,
+    gender=m,
+    name-sg={axioma},
+    name-pl={axiomas},
+    Name-sg={Axioma},
+    Name-pl={Axiomas},
+  type=case,
+    gender=m,
+    name-sg={caso},
+    name-pl={casos},
+    Name-sg={Caso},
+    Name-pl={Casos},
+  type=conv,
+    gender=f,
+    name-sg={convención},
+    name-pl={convenciones},
+    Name-sg={Convención},
+    Name-pl={Convenciones},
+  type=page,
+    gender=f,
+    name-sg={p.},
+    name-pl={pp.},
+    Name-sg={P.},
+    Name-pl={Pp.},
+  type=problem,
+    gender=m,
+    name-sg={problema},
+    name-pl={problemas},
+    Name-sg={Problema},
+    Name-pl={Problemas},
+  type=table,
+    gender=f,
+    name-sg={tabla},
+    name-pl={tablas},
+    Name-sg={Tabla},
+    Name-pl={Tablas},
 }
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it.
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{Axioma}{Axiomas}%
+  \Crefname{case}{Caso}{Casos}%
+  \Crefname{chapter}{Capítulo}{Capítulos}%
+  \Crefname{conv}{Convención}{Convenciones}%
+  \Crefname{cor}{Corolario}{Corolarios}%
+  \Crefname{defn}{Definición}{Definiciones}%
+  \Crefname{ex}{Ejemplo}{Ejemplos}%
+  \Crefname{figure}{Figura}{Figuras}%
+  \Crefname{lem}{Lema}{Lemas}%
+  \Crefname{note}{Nota}{Notas}%
+  \Crefname{page}{P.}{Pp.}%
+  \Crefname{part}{Parte}{Partes}%
+  \Crefname{prob}{Problema}{Problemas}%
+  \Crefname{probd}{Problema}{Problema}%
+  \Crefname{prop}{Proposición}{Proposiciones}%
+  \Crefname{rem}{Observación}{Observaciones}%
+  \Crefname{section}{Sección}{Secciones}%
+  \Crefname{table}{Tabla}{Tablas}%
+  \Crefname{thm}{Teorema}{Teoremas}%
+  \crefname{axiom}{axioma}{axiomas}%
+  \crefname{case}{caso}{casos}%
+  \crefname{chapter}{capítulo}{capítulos}%
+  \crefname{conv}{convención}{convenciones}%
+  \crefname{cor}{corolario}{corolarios}%
+  \crefname{defn}{definición}{definiciones}%
+  \crefname{ex}{ejemplo}{ejemplos}%
+  \crefname{figure}{figura}{figuras}%
+  \crefname{lem}{lema}{lemas}%
+  \crefname{note}{nota}{notas}%
+  \crefname{page}{p.}{pp.}%
+  \crefname{part}{parte}{partes}%
+  \crefname{prob}{problema}{problemas}%
+  \crefname{probd}{Problema}{Problema}%
+  \crefname{prop}{proposición}{proposiciones}%
+  \crefname{rem}{observación}{observaciones}%
+  \crefname{section}{sección}{secciones}%
+  \crefname{table}{tabla}{tablas}%
+  \crefname{thm}{teorema}{teoremas}%
+  \def\crefpairconjunction{ y }%
+  \def\crefmiddleconjunction{, }%
+  \def\creflastconjunction{ y }%
+  \def\crefpairgroupconjunction{ y }%
+  \def\crefmiddlegroupconjunction{, }%
+  \def\creflastgroupconjunction{ y }%
+  \def\crefrangeconjunction{--}%
+  \crefname{appendix}{apéndice}{apéndices}\Crefname{appendix}{Apéndice}{Apéndices}%
+  \crefname{subappendix}{apéndice}{apéndices}\Crefname{subappendix}{Apéndice}{Apéndices}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
 
 % Textos de licencia y portada.
 \renewcommand*{\ollicensetext}[3]
@@ -101,15 +184,11 @@
   Internacional Creative Commons Atribución--NoComercial 4.0}.}
 \renewcommand*{\olcolophon}{Compuesto con \LaTeX{} en Baskervald X y Nimbus Sans.}
 \renewcommand*{\olbookrevision}
-  {Esta versión de \emph{\OLPbooktitle} corresponde a la revisión
-  \gitAbbrevHash{} (\gitAuthorDate), con contenido generado a partir de la
-  revisión \OLPrevision{} de \emph{Open Logic Text}. Descarga gratuita en:\\[.5ex]
+  {Esta versión de \emph{\OLPbooktitle} se ha generado a partir de la revisión
+  \gitAbbrevHash{} (\gitAuthorDate) de la traducción al español. Descarga
+  gratuita en:\\[.5ex]
   \url{\OLPsourcelink}}
 
-% Keep relation signs literal in formulas and aligned displays.
+% Los signos < y > no son abreviaturas en las fórmulas ni en los diagramas.
 \AtBeginDocument{\shorthandoff{<>}}
-
-% Keep the repository URL directly expandable in footer hyperlinks.
 \usetikzlibrary{babel}
-\AddToHook{begindocument/end}{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
-\expandafter\addto\csname extrasspanish\endcsname{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}

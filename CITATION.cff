@@ -1,24 +1,25 @@
 cff-version: 1.2.0
-message: "Para los archivos exactos publicados, cite la URL y la versión de GitHub."
-title: "The Open Logic Text — edición en español"
-version: "2026-11-29-v2"
-date-released: "2026-11-29"
+message: "Para citar la traducción, indique el Open Logic Project como autor y la versión utilizada."
+title: "Open Logic Text en español"
+type: software
 authors:
-  - name: "The Open Logic Project"
+  - name: "Open Logic Project"
 repository-code: "https://github.com/KokunoYumeto/OpenLogic-es"
-url: "https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-11-29-reader722-v2"
 license: CC-BY-4.0
 abstract: >-
-  Adaptación independiente en español de The Open Logic Text. Las fuentes
-  traducidas y la cobertura del lector se verifican por separado; véase
-  PUBLICATION_STATUS.json.
-  Traducción y composición hechas por IA; revisión V2 frente al inglés de 2e19d095
-  hecha por IA (GPT-6 Astra, modo Pro de ChatGPT).
+  Traducción al español del Open Logic Text, en la disposición de las localizaciones de OpenLogic. Traducción, revisión y composición hechas por inteligencia artificial; sin revisión humana.
 preferred-citation:
   type: book
-  title: "The Open Logic Text — edición en español"
+  title: "Open Logic Text en español"
   authors:
-    - name: "The Open Logic Project"
-  version: "2026-11-29-v2"
+    - name: "Open Logic Project"
+  translators:
+    - name: "Inteligencia artificial, colección KokunoYumeto"
   year: 2026
-  url: "https://github.com/KokunoYumeto/OpenLogic-es/releases/tag/v2026-11-29-reader722-v2"
+  url: "https://github.com/KokunoYumeto/OpenLogic-es"
+references:
+  - type: book
+    title: "Open Logic Text"
+    authors:
+      - name: "Open Logic Project"
+    url: "https://openlogicproject.org/"
