@@ -1,0 +1,38 @@
+El tamaño de un conjunto~$A$ puede medirse con un número natural si el
+conjunto es finito, y los tamaños pueden compararse comparando esos
+números. Si los conjuntos son infinitos, las cosas son más complicadas.
+El primer nivel de infinito es el de los conjuntos \emph{infinitos
+numerables}. Un conjunto~$A$ es numerable si sus elementos pueden
+disponerse en una \emph{enumeración}, una lista infinita en un solo
+sentido, es decir, cuando hay una función sobreyectiva
+$f\colon \PosInt \to A$. Es infinito numerable si es numerable pero no
+finito. El \emph{método de zigzag} de Cantor muestra que el conjunto de
+los pares de elementos de conjuntos infinitos numerables es también
+numerable; y esto puede usarse para mostrar que incluso el conjunto de
+los números racionales~$\Rat$ es numerable.
+
+Hay, sin embargo, conjuntos infinitos que no son numerables: estos
+conjuntos se llaman \emph{no numerables}. Hay dos maneras de mostrar que
+un conjunto es no numerable: directamente, mediante un \emph{argumento
+diagonal}, o por \emph{reducción}. Para dar un argumento diagonal,
+suponemos que el conjunto~$A$ en cuestión es numerable y usamos una
+enumeración hipotética para definir un elemento de~$A$ que, por la
+manera misma en que lo definimos, es con seguridad distinto de todos los
+elementos de la enumeración. Así que, después de todo, la enumeración no
+puede ser una enumeración de todo~$A$, y hemos mostrado que no puede
+existir ninguna enumeración de~$A$. Una reducción muestra que $A$ es no
+numerable asociando cada elemento de~$A$, de manera sobreyectiva, con un
+elemento de algún conjunto~$B$ que ya se sabe no numerable. Si esto es
+posible, una enumeración hipotética de $A$ daría una enumeración de~$B$.
+Como $B$ es no numerable, no puede existir ninguna enumeración de~$A$.
+
+En general, los conjuntos infinitos pueden compararse por su tamaño: $A$
+y $B$ tienen el mismo tamaño, o son \emph{equinumerosos}, si hay una
+biyección entre ellos. También podemos definir que $A$ no es mayor
+que~$B$ ($\cardle{A}{B}$) si hay una función inyectiva de $A$ en~$B$.
+Por el teorema de Schr\"oder-Bernstein, esto proporciona de hecho un
+orden de tamaños de los conjuntos infinitos. Por último, el
+\emph{teorema de Cantor} dice que, para cualquier $A$,
+$\cardless{A}{\Pow{A}}$. Esto generaliza nuestro resultado de que
+$\Pow{\PosInt}$ es no numerable, y muestra que no hay solo dos, sino
+infinitos niveles de infinito.

@@ -1,0 +1,36 @@
+Los \emph{sistemas de demostración} ofrecen métodos puramente
+sintácticos para caracterizar la consecuencia y la compatibilidad entre
+oraciones. La \emph{deducción natural} es uno de esos sistemas de
+demostración. Una \emph{derivación} en ella consiste en un árbol de
+fórmulas. Las fórmulas situadas más arriba en !!a{derivation} son
+\emph{supuestos}. Todas las demás fórmulas, para que la !!{derivation}
+sea correcta, deben estar correctamente justificadas por alguna de
+varias \emph{reglas de inferencia}. Estas vienen por pares: una regla de
+introducción y una de eliminación para cada conectiva y cada
+cuantificador. Por ejemplo, si una fórmula~$!A$ está justificada por una
+regla $\Elim{\lif}$, las fórmulas precedentes (las \emph{premisas})
+deben ser $!B \lif !A$ y $!B$ (para alguna~$!B$). Algunas reglas de
+inferencia permiten además \emph{descargar} supuestos. Por ejemplo, si
+$!A \lif !B$ se infiere de $!B$ mediante $\Intro{\lif}$, cualquier
+aparición de~$!A$ como supuesto en la !!{derivation} que lleva a la
+premisa~$!B$ puede descargarse, y recibe una etiqueta que se anota
+también en la inferencia.
+
+Si hay !!a{derivation} con fórmula final~$!A$ y todos los supuestos
+están descargados, decimos que $!A$ es un \emph{teorema} y
+escribimos~$\Proves !A$. Si todos los supuestos no descargados están en
+algún conjunto~$\Gamma$, decimos que $!A$ es \emph{derivable a partir
+de}~$\Gamma$ y escribimos $\Gamma \Proves !A$. Si
+$\Gamma \Proves \lfalse$, decimos que $\Gamma$ es
+\emph{inconsistente}; en caso contrario, \emph{consistente}. Estas
+nociones están relacionadas entre sí; por ejemplo, $\Gamma \Proves !A$
+si y solo si $\Gamma \cup \{\lnot !A\}$ es inconsistente. También están
+relacionadas con las nociones semánticas correspondientes; por ejemplo,
+si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$. Esta propiedad de
+los sistemas de demostración ---lo que puede derivarse de $\Gamma$ es
+con seguridad consecuencia lógica de~$\Gamma$--- se llama
+\emph{corrección}. El \emph{teorema de corrección} se demuestra por
+inducción sobre la longitud de las !!{derivation}s, mostrando que cada
+inferencia individual preserva que su conclusión sea consecuencia
+lógica de los supuestos abiertos, siempre que sus premisas sean
+consecuencia lógica de sus supuestos no descargados.

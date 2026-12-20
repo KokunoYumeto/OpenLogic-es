@@ -1,0 +1,32 @@
+Las máquinas de Turing están determinadas por sus conjuntos de
+instrucciones, que son conjuntos finitos de quíntuplas (para cada estado
+y símbolo leído, especifican el nuevo estado, el símbolo escrito y el
+movimiento del cabezal). Los conjuntos finitos de quíntuplas son
+numerables, de modo que hay una manera de asociar un número a cada
+conjunto de instrucciones de una máquina de Turing. El \emph{índice} de
+una máquina de Turing es el número asociado a su conjunto de
+instrucciones según un esquema fijo de ese tipo. De esta manera podemos
+«hablar de» las máquinas de Turing indirectamente, hablando de sus
+índices.
+
+Un problema importante sobre el comportamiento de las máquinas de
+Turing es si acaban deteniéndose. Sea $h(e, n)$ la función que vale
+$1$ si la máquina de Turing de índice~$e$ se detiene cuando se pone en
+marcha con la entrada~$n$, y $0$ en caso contrario. Se llama la
+\emph{función de parada}. La cuestión de si la función de parada es ella
+misma computable por Turing se llama el \emph{problema de la parada}.
+La respuesta es no: el problema de la parada es irresoluble. Esto se
+establece mediante un argumento diagonal.
+
+El problema de la parada es solo un ejemplo de una clase más amplia de
+problemas de la forma «¿puede lograrse $X$ con máquinas de Turing?».
+Otro problema central de la lógica es el \emph{problema de decisión de
+la lógica de primer orden}: ¿hay una máquina de Turing que pueda decidir
+si una oración dada es válida o no? Este famoso problema también se
+resolvió negativamente: el problema de decisión es irresoluble. Esto se
+establece mediante un argumento de reducción: podemos asociar a cada
+máquina de Turing~$M$ y a cada entrada~$w$ una oración de primer
+orden~$T(M, w) \lif E(M, w)$ que es válida si y solo si $M$ se detiene
+cuando se pone en marcha con la entrada~$w$. Si el problema de decisión
+fuera resoluble, podríamos usarlo, por tanto, para resolver el problema
+de la parada.

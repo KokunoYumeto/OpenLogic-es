@@ -1,0 +1,37 @@
+Los \emph{sistemas de demostración} ofrecen métodos puramente
+sintácticos para caracterizar la consecuencia y la compatibilidad entre
+oraciones. El \emph{cálculo de secuentes} es uno de esos sistemas de
+demostración. Una \emph{derivación} en él consiste en un árbol de
+secuentes (un secuente $\Gamma \Sequent \Delta$ consta de dos secuencias
+de fórmulas separadas por~$\Sequent$). Los secuentes situados más arriba
+en !!a{derivation} son \emph{secuentes iniciales} de la forma
+$!A \Sequent !A$. Todos los demás secuentes, para que la !!{derivation}
+sea correcta, deben estar correctamente justificados por alguna de
+varias \emph{reglas de inferencia}. Estas vienen por pares: para cada
+conectiva y cada cuantificador, una regla para operar en el lado
+izquierdo y otra para el lado derecho de un secuente. Por ejemplo, si un
+secuente $\Gamma \Sequent \Delta, !A \lif !B$ está justificado por la
+regla $\RightR{\lif}$, el secuente precedente (la \emph{premisa})
+debe ser $!A, \Gamma \Sequent \Delta, !B$. Algunas reglas permiten también
+modificar el orden o el número de las oraciones de un secuente; por
+ejemplo, la regla \RightR{\Exchange} permite intercambiar dos fórmulas
+del lado derecho de un secuente.
+
+Si hay !!a{derivation} del secuente $\quad \Sequent !A$, decimos que $!A$
+es un \emph{teorema} y escribimos~$\Proves !A$. Si hay !!a{derivation}
+de $\Gamma_0 \Sequent !A$ en la que toda $!B$ de $\Gamma_0$ está
+en~$\Gamma$, decimos que $!A$ es \emph{derivable a partir de}~$\Gamma$
+y escribimos $\Gamma \Proves !A$. Si hay !!a{derivation} de
+$\Gamma_0 \Sequent \quad$ en la que toda $!B$ de $\Gamma_0$ está
+en~$\Gamma$, decimos que $\Gamma$ es \emph{inconsistente}; en caso
+contrario, \emph{consistente}. Estas nociones están relacionadas entre
+sí; por ejemplo, $\Gamma \Proves !A$ si y solo si
+$\Gamma \cup \{\lnot !A\}$ es inconsistente. También están relacionadas
+con las nociones semánticas correspondientes; por ejemplo, si
+$\Gamma \Proves !A$, entonces $\Gamma \Entails !A$. Esta propiedad de
+los sistemas de demostración ---lo que puede derivarse de $\Gamma$ es
+con seguridad consecuencia lógica de~$\Gamma$--- se llama
+\emph{corrección}. El \emph{teorema de corrección} se demuestra por
+inducción sobre la longitud de las !!{derivation}s, mostrando que cada
+inferencia individual preserva la validez del secuente conclusión
+siempre que los secuentes premisa sean válidos.

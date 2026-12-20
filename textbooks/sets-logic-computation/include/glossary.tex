@@ -1,0 +1,506 @@
+\newglossaryentry{dtheorem}{
+  name = {teorema de deducción},
+  description = {Relaciona la consecuencia lógica y la derivabilidad de
+    una oración a partir de un supuesto con las del condicional
+    correspondiente. En su forma semántica
+    (\olref[fol][syn][sem]{thm:sem-deduction}), afirma que
+    $\Gamma \cup \{!A\} \Entails !B$ si y solo si $\Gamma \Entails !A
+    \lif !B$. En su forma de teoría de la demostración, afirma que
+    $\Gamma \cup \{!A\} \Proves !B$ si y solo si
+    $\Gamma \Proves !A \lif !B$}}
+
+\newglossaryentry{set-extensionality} {
+  name={extensionalidad (de los conjuntos)},
+  description={Los conjuntos $A$ y~$B$ son idénticos, $A = B$, si y solo
+    si todo elemento de~$A$ es también elemento de~$B$, y viceversa
+    (véase \olref[sfr][set][bas]{sec})}}
+
+\newglossaryentry{sat-extensionality}{
+        name = {extensionalidad (de la satisfacción)},
+        description = {Que una fórmula~$!A$ se satisfaga o no depende
+        solo de las asignaciones a los símbolos no lógicos y a las
+        variables libres que efectivamente aparecen en~$!A$}}
+
+\newglossaryentry{set} {
+  name=conjunto,
+  description={Una colección de objetos, considerada con independencia
+    del modo en que se especifica, del orden de los objetos en el
+    conjunto y de su multiplicidad (véase \olref[sfr][set][bas]{sec})} }
+
+\newglossaryentry{symmetric} {
+  name=simétrica,
+  description={$R$ es simétrica si y solo si, siempre que $Rxy$, también
+    $Ryx$ (véase \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{cp} {
+  name=producto cartesiano,
+  symbol = {\ensuremath{A \times B}},
+  description={Conjunto de todos los pares de elementos de $A$ y $B$;
+    $A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ e } y \in B}$
+    (véase \olref[sfr][set][pai]{sec})} }
+
+\newglossaryentry{subset} {
+  name=subconjunto,
+  symbol = {\ensuremath{A \subseteq B}},
+  description = {Un conjunto cada uno de cuyos elementos es elemento de
+    un conjunto dado~$B$ (véase \olref[sfr][set][sub]{sec})}  }
+
+\newglossaryentry{finsequence} {
+  name = {secuencia (finita)},
+  symbol = {\ensuremath{A^*}},
+  description = {Una cadena finita de elementos de~$A$; un elemento de
+    $A^n$ para algún $n$ (véase \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{infsequence} {
+  name = {secuencia (infinita)},
+  symbol = {\ensuremath{A^\omega}},
+  description = {Una secuencia sin huecos y sin fin de elementos de~$A$;
+    formalmente, una función $s\colon \PosInt \to A$ (véase
+    \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{ps} {
+  name=conjunto potencia,
+  symbol = {\ensuremath{\Pow{A}}},
+  description={El conjunto formado por todos los \glspl{subset} de un
+    conjunto~$A$, $\Pow{A} = \Setabs{x}{x \subseteq A}$ (véase
+    \olref[sfr][set][sub]{sec})} }
+
+\newglossaryentry{union} {
+  name=unión,
+  symbol = {\ensuremath{A \cup B}},
+  description={El conjunto de todos los elementos de $A$ y de $B$
+    juntos: $A \cup B = \Setabs{x}{x \in A \lor x\in B}$ (véase
+    \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{intersection} {
+  name=intersección,
+  symbol = {\ensuremath{A \cap B}},
+  description={El conjunto de todas las cosas que son elementos tanto de
+    $A$ como de~$B$: $A \cap B = \Setabs{x}{x \in A \land x\in B}$
+    (véase \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{difference} {
+  name=diferencia,
+  symbol = {\ensuremath{A \setminus B}},
+  description={el conjunto de todos los elementos de $A$ que no son
+  también elementos de~$B$: $A \setminus B = \Setabs{x}{x \in A
+    \text{ y } x \notin B}$ (véase \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{disjoint}{
+  name=disjuntos,
+  description={dos conjuntos sin elementos en común (véase
+    \olref[sfr][set][uni]{sec})}}
+
+\newglossaryentry{composition} {
+  name=composición,
+  symbol = {\ensuremath{g \circ f}},
+  description={La función que resulta de «encadenar» $f$ y $g$;
+    $(g \circ f)(x) = g(f(x))$ (véase \olref[sfr][fun][cmp]{sec})} }
+
+\newglossaryentry{function} {
+  name=función,
+  plural=funciones,
+  symbol = {\ensuremath{f \colon A \to B}},
+  description={Una asignación a cada elemento de un \gls{fdomain}~$A$ de
+    un elemento del codominio~$B$ (véase \olref[sfr][fun][bas]{sec})} }
+
+\newglossaryentry{fdomain} {
+  name = {dominio (de una función)},
+  symbol = {\ensuremath{\dom{f}}},
+  description = {El conjunto de objetos para los que está definida una
+    función (parcial) (véase \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{range}{
+  name = imagen,
+  symbol = {\ensuremath{\ran{f}}},
+  description = {el subconjunto del codominio formado por los valores
+    que $f$ efectivamente da; $\ran{f} = \Setabs{y \in B}{f(x) = y
+      \text{ para algún $x \in A$}}$ (véase \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{graph} {
+  name=grafo (de una función),
+  description={la relación $R_f \subseteq A \times B$ definida por
+    $R_f = \Setabs{\tuple{x,y}}{f(x) = y}$, si $f\colon A \pto B$
+    (véase \olref[sfr][fun][rel]{sec})} }
+
+\newglossaryentry{inverse} {
+  name=función inversa,
+  description={Si $f\colon A \to B$ es una \gls{bijection},
+    $f^{-1} \colon B \to A$ es la función tal que $f^-1(y)$ es el único
+    $x \in A$ tal que $f(x) = y$ (véase \olref[sfr][fun][inv]{sec})} }
+
+\newglossaryentry{pf} {
+  name=función parcial,
+    symbol = {\ensuremath{f \colon A \pto B}},
+  description={Una función parcial es una asignación que asigna a cada
+    elemento de~$A$ a lo sumo un elemento de~$B$. Si $f$ asigna un
+    elemento de~$B$ a $x \in A$, $f(x)$ está definida, y en caso
+    contrario no está definida (véase \olref[sfr][fun][par]{sec})} }
+
+\newglossaryentry{tc} {
+  name=clausura transitiva,
+  symbol = {\ensuremath{R^+}},
+  description={la menor relación \gls{transitive} que contiene a~$R$
+    (véase \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{ir} {
+  name=relación inversa,
+  symbol = {\ensuremath{R^{-1}}},
+  description={La relación $R$ «dada la vuelta»;
+    $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ (véase
+    \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{preorder} {
+  name=preorden,
+  description={Una relación \gls{reflexive} y \gls{transitive} (véase
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{po} {
+  name=orden parcial,
+  description={Una relación \gls{reflexive}, \gls{anti-symmetric} y
+    \gls{transitive} (véase \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{to} {
+  name=orden total,
+  description={véase \gls{lo}}}
+
+\newglossaryentry{irreflexive} {
+  name=irreflexiva,
+  description={$R$ es irreflexiva si para ningún $x \in A$ se da $Rxx$
+    (véase \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{asymmetric} {
+  name=asimétrica,
+  description={$R$ es asimétrica si no hay ningún par $x,y\in A$ tal que
+    $Rxy$ y $Ryx$ (véase \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{so} {
+  name=orden estricto,
+  description={Una relación \gls{irreflexive}, \gls{asymmetric} y
+    \gls{transitive} (véase \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{slo} {
+  name=orden lineal estricto,
+  description={Un \gls{so} conexo (véase
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{lo} {
+  name=orden lineal,
+  description={Un \gls{po} conexo (véase
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{br} {
+  name=relación binaria,
+  description={Un subconjunto de~$A^{2}$; escribimos $Rxy$ (o $xRy$) por
+    $\tuple{x, y} \in R$ (véase \olref[sfr][rel][set]{sec})} }
+
+\newglossaryentry{reflexive} {
+  name=reflexiva,
+  description={$R$ es reflexiva si y solo si, para todo $x \in A$, $Rxx$
+    (véase \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{transitive} {
+  name=transitiva,
+  description={$R$ es transitiva si y solo si, siempre que $Rxy$ y $Ryz$,
+    también $Rxz$ (véase \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{anti-symmetric} {
+  name=antisimétrica,
+  description={$R$ es antisimétrica si y solo si, siempre que $Rxy$ y
+    $Ryx$, $x=y$; dicho de otro modo: si $x\neq y$, entonces no $Rxy$ o
+    no $Ryx$ (véase \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{connected} {
+  name=conexa,
+  description={$R$ es conexa si para todos los $x, y\in A$ con
+    $x \neq y$, o bien $Rxy$ o bien~$Ryx$ (véase
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{er} {
+  name={relación de equivalencia},
+  description={una relación reflexiva, simétrica y transitiva (véase
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{sf} {
+  name={sobreyectiva},
+  description={$f \colon A \to B$ es sobreyectiva si y solo si la imagen
+    de~$f$ es todo~$B$, es decir, para todo $y \in B$ hay al menos un
+    $x \in A$ tal que~$f(x) = y$ (véase \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{if} {
+  name={inyectiva},
+  description={$f \colon A \to B$ es inyectiva si y solo si para cada
+    $y \in B$ hay a lo sumo un $x \in A$ tal que~$f(x) = y$; de manera
+    equivalente, si siempre que $x \neq x'$, entonces $f(x) \neq f(x')$
+    (véase \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{bijection} {
+  name={biyección},
+  description={Una función que es a la vez sobreyectiva e inyectiva
+    (véase \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{enumeration} {
+  name=enumeración,
+  description={Una lista, posiblemente infinita, de todos los elementos
+    de un conjunto~$A$; formalmente, una función sobreyectiva
+    $f\colon \Nat \to A$ (véase \olref[sfr][siz][enm]{sec})} }
+
+\newglossaryentry{equinumerous} {
+  name=equinumerosos,
+  description={$A$ y $B$ son equinumerosos si y solo si hay una biyección
+    total de $A$ en $B$ (véase \olref[sfr][siz][equ]{sec})} }
+
+\newglossaryentry{finitely satisfiable} {
+  name={finitamente satisfacible},
+  description={$\Gamma$ es finitamente satisfacible si y solo si todo
+    $\Gamma_0 \subseteq \Gamma$ finito es satisfacible (véase
+    \olref[fol][com][com]{sec})} }
+
+\newglossaryentry{mcs} {
+  name=conjunto completo y consistente,
+  description={Un conjunto de oraciones es completo y consistente si y
+    solo si es consistente y, para toda oración~$!A$, o bien $!A$ o bien
+    $\lnot !A$ está en el conjunto (véase \olref[fol][com][ccs]{sec})} }
+
+\newglossaryentry{mos} {
+  name=modelo,
+  description={Una estructura en la que es verdadera toda oración
+    de~$\Gamma$ es un modelo de~$\Gamma$ (véase
+    \olref[fol][mat][exs]{sec})} }
+
+\newglossaryentry{closed} {
+  name=cerrado,
+  description={Un conjunto de oraciones~$\Gamma$ es cerrado si y solo si,
+    siempre que $\Gamma \Entails !A$, $!A \in \Gamma$. El conjunto
+    $\Setabs{!A}{\Gamma \Entails !A}$ es la clausura de~$\Gamma$ (véase
+    \olref[fol][mat][int]{sec})} }
+
+\newglossaryentry{derivability} {
+  name=derivabilidad,
+  symbol = {\ensuremath{\Gamma \Proves !A}},
+  description={En el cálculo de secuentes, $!A$ es derivable a partir
+    de~$\Gamma$ si hay una \gls{derivation} de un \gls{sequent}
+    $\Gamma_0 \Sequent !A$ en el que $\Gamma_0 \subseteq \Gamma$ es una
+    secuencia finita de oraciones de~$\Gamma$ (véase
+    \olref[fol][seq][ptn]{sec}). En la deducción natural, $!A$ es
+    derivable a partir de~$\Gamma$ si hay una derivación con fórmula
+    final~$!A$ en la que todo supuesto está descargado o está
+    en~$\Gamma$ (véase \olref[fol][ntd][ptn]{sec})} }
+
+\newglossaryentry{theorem} {
+  name={teorema},
+  symbol = {\ensuremath{\Proves !A}},
+  description={En el cálculo de secuentes, una fórmula~$!A$ es un
+    teorema (de la lógica) si hay una derivación del secuente
+    $\Sequent !A$ (véase \olref[fol][seq][ptn]{sec}). En la deducción
+    natural, una fórmula~$!A$ es un teorema si hay una derivación de
+    $!A$ con todos los supuestos \gls{discharged} (véase
+    \olref[fol][ntd][ptn]{sec}). Decimos también que $!A$ es un teorema
+    de una teoría~$\Gamma$ si $\Gamma \Proves !A$} }
+
+\newglossaryentry{consistent} {
+  name=consistente,
+  description={En el cálculo de secuentes, un conjunto de
+    oraciones~$\Gamma$ es consistente si y solo si no hay ninguna
+    \gls{derivation} de un \gls{sequent} $\Gamma_0 \Sequent \quad$ con
+    $\Gamma_0 \subseteq \Gamma$ (véase \olref[fol][seq][ptn]{sec}). En
+    la deducción natural, $\Gamma$ es consistente si y solo si
+    $\Gamma \Proves/ \lfalse$ (véase \olref[fol][ntd][ptn]{sec}). Si
+    $\Gamma$ no es consistente, es inconsistente.} }
+
+\newglossaryentry{inconsistent} {
+  name=inconsistente,
+  description = {véase \gls{consistent}}}
+
+\newglossaryentry{derivation} {
+  name=derivación,
+  plural=derivaciones,
+  description={En el cálculo de secuentes, un árbol de secuentes en el
+    que cada secuente es un secuente inicial o se sigue de los
+    secuentes situados inmediatamente encima de él por una regla de
+    inferencia (véase \olref[fol][seq][rul]{sec}). En la deducción
+    natural, un árbol de fórmulas en el que cada fórmula es un supuesto
+    o se sigue de las fórmulas situadas inmediatamente encima de ella
+    por una regla de inferencia (véase \olref[fol][ntd][rul]{sec})} }
+
+\newglossaryentry{eigenvariable}{
+  name = variable propia,
+  description = {En el cálculo de secuentes, un símbolo de constante
+    especial en una premisa de una inferencia $\LeftR{\lexists}$ o
+    $\RightR{\lforall}$ que no puede aparecer en la conclusión (véase
+    \olref[fol][seq][rul]{sec}). En la deducción natural, un símbolo de
+    constante especial en una premisa de una inferencia
+    $\Elim{\lexists}$ o $\Intro{\lforall}$ que no puede aparecer en la
+    conclusión ni en ningún supuesto \gls{undischarged} (véase
+    \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{discharged}{
+  name = {descargado},
+  description = {Un \gls{assumption} de una derivación puede ser
+    descargado por una regla de inferencia situada debajo de él (a la
+    regla y al supuesto se les asigna entonces una etiqueta
+    coincidente, por ejemplo, $[!A]^2$). Si no está descargado, se dice
+    que es no descargado (véase \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{undischarged}{
+  name = {no descargado},
+  description = {véase \gls{discharged}}}
+
+\newglossaryentry{assumption}{
+  name = {supuesto},
+  description = {Una fórmula situada en lo más alto de una derivación,
+    llamada también fórmula inicial. Puede estar \gls{discharged} o no
+    descargado (véase \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{soundness} {
+  name=corrección,
+  description={Propiedad de un sistema de derivación: es correcto si,
+    siempre que $\Gamma \Proves !A$, $\Gamma \Entails !A$ (véase
+    \olref[fol][seq][sou]{sec} y \olref[fol][ntd][sou]{sec})} }
+
+\newglossaryentry{sequent}{
+  name=secuente,
+  description = {Una expresión de la forma $\Gamma \Sequent \Delta$,
+    donde $\Gamma$ y $\Delta$ son secuencias finitas de oraciones (véase
+    \olref[fol][seq][rul]{sec})} }
+
+
+\newglossaryentry{sentence} {
+  name=oración,
+  plural=oraciones,
+  description={Una fórmula sin ninguna variable \gls{free}. (véase
+    \olref[fol][syn][fvs]{sec})} }
+
+\newglossaryentry{variable assignment} {
+  name=asignación de variables,
+  plural=asignaciones de variables,
+  description={Una \gls{function} que asigna a cada variable un elemento
+    de~$\Domain M$ (véase \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{$x$-variant} {
+  name=$x$-variante,
+  sort={x-variante},
+  description={Dos \glspl{variable assignment} son $x$-variantes,
+    $s \sim_x s'$, si difieren a lo sumo en lo que asignan a~$x$ (véase
+    \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{valid} {
+  name=válida,
+  symbol = {\ensuremath{\Entails !A}},
+  description={Una oración $!A$ es \emph{válida} si y solo si
+    $\Sat{M}{!A}$ para toda \gls{structure}~$\Struct M$ (véase
+    \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{entailment} {
+  name=consecuencia lógica,
+  symbol = {\ensuremath{\Gamma \Entails !A}},
+  description={Una oración~$!A$ es consecuencia lógica de un conjunto de
+    oraciones~$\Gamma$ si y solo si para toda \gls{structure}~$\Struct M$
+    con $\Sat{M}{\Gamma}$, $\Sat{M}{!A}$ (véase
+    \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{satisfiable} {
+  name=satisfacible,
+  description={Un conjunto de oraciones~$\Gamma$ es satisfacible si
+    $\Sat{M}{\Gamma}$ para alguna \gls{structure}~$\Struct M$; en caso
+    contrario, es insatisfacible (véase \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{cs} {
+    name=cubierta,
+    description={Una \gls{structure} en la que todo elemento del dominio
+      es el valor de algún término cerrado (véase
+      \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{subformula} {
+  name={subfórmula},
+  description={Parte de una fórmula que es ella misma una fórmula (véase
+    \olref[fol][syn][sbf]{sec})} }
+
+\newglossaryentry{free for} {
+  name=libre para,
+  description={Un término~$t$ es libre para $x$ en $!A$ si ninguna de
+    las apariciones \gls{free} de~$x$ en $!A$ está en el alcance de un
+    cuantificador que liga una variable de~$t$ (véase
+    \olref[fol][syn][sub]{sec})} }
+
+\newglossaryentry{church-turing thesis} {
+  name=tesis de Church-Turing,
+  description={afirma que todo lo que es computable mediante un
+    procedimiento efectivo es computable por Turing (véase
+    \olref[tur][mac][ctt]{sec})} }
+
+\newglossaryentry{completeness} {
+  name=completitud,
+  description={Propiedad de un sistema de derivación: es completo si,
+    siempre que $!A$ es consecuencia lógica de $\Gamma$, hay también una
+    derivación que establece $\Gamma \Proves !A$; de manera equivalente,
+    si y solo si todo conjunto \gls{consistent} de oraciones es
+    \gls{satisfiable} (véase \olref[fol][com][int]{sec})} }
+
+\newglossaryentry{formula} {
+  name={fórmula},
+  description={Expresiones de un lenguaje de primer orden~$\Lang L$ que
+    expresan relaciones o propiedades, o que son verdaderas o falsas
+    (véase \olref[fol][syn][frm]{sec})} }
+
+\newglossaryentry{structure} {
+  name={estructura},
+  symbol = {\ensuremath{\Struct{M}}},
+  description={Una interpretación de un lenguaje de primer orden,
+    formada por un \gls{sdomain} y por asignaciones a los símbolos de
+    constante, de predicado y de función del lenguaje (véase
+    \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{sdomain} {
+  name = {dominio (de una estructura)},
+  symbol = {\ensuremath{\Domain{M}}},
+  description = {Conjunto no vacío del que una \gls{structure} toma las
+    asignaciones y los valores de las variables (véase
+    \olref[fol][syn][str]{sec})}}
+
+\newglossaryentry{halting problem} {
+  name=problema de la parada,
+  description={El problema de determinar (para cualesquiera $e$, $n$) si
+    la máquina de Turing~$M_e$ se detiene con una entrada de~$n$ trazos
+    (véase \olref[tur][und][hal]{sec})} }
+
+\newglossaryentry{bound} {
+  name=ligada,
+  description={Aparición de una variable dentro del alcance de un
+    cuantificador que usa la misma variable (véase
+    \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{free} {
+  name=libre,
+    description={Una aparición de una variable que no es \gls{bound}
+    (véase \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{compactness theorem} {
+  name = {teorema de compacidad},
+  description = {Afirma que todo conjunto de oraciones
+    \gls{finitely satisfiable} es satisfacible (véase
+    \olref[fol][com][com]{sec})}}
+
+\newglossaryentry{ls}{
+  name = {teorema de L\"owenheim-Skolem},
+  description = {Afirma que todo conjunto satisfacible de oraciones
+    tiene un modelo numerable (véase \olref[fol][com][dls]{sec})}}
+
+\newglossaryentry{Church-Turing Theorem}{
+  name = {teorema de Church-Turing},
+  description = {Afirma que no hay ninguna máquina de Turing que decida si
+    una oración dada de la lógica de primer orden es \gls{valid} o no
+    (véase \olref[tur][und][uns]{sec})}}
+
+\newglossaryentry{decision problem}{
+  name = {problema de decisión},
+  description = {Problema de decidir si una oración dada de la lógica de
+    primer orden es \gls{valid} o no (véase \gls{Church-Turing
+    Theorem})}}
+
+\newglossaryentry{completeness-theorem}{
+  name = {teorema de completitud},
+  description = {Afirma que la lógica de primer orden es completa: todo
+    conjunto \gls{consistent} de oraciones es \gls{satisfiable}}}

@@ -4,6 +4,8 @@ Traducción al español del [Open Logic Text](https://openlogicproject.org/), un
 
 **[Descargar el texto completo en PDF](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/open-logic-complete-es.pdf)**
 
+**Libro de texto:** _[Conjuntos, lógica, computación](textbooks/sets-logic-computation)_, la traducción de _Sets, Logic, Computation_ de Richard Zach: [versión para pantalla (PDF)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-screen-es.pdf), [versión para imprimir (PDF)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-print-es.pdf), [cubierta (PDF)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-print-cover-es.pdf).
+
 ## Compilar
 
 Este repositorio tiene la disposición de las localizaciones de OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): se clona como `locale/es` dentro de un repositorio de OpenLogic. Hace falta una distribución reciente de TeX con latexmk. El archivo `latexmkrc` elige pdfLaTeX y añade `-es` al nombre de los PDF.

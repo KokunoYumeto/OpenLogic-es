@@ -1,0 +1,226 @@
+\chapter{Prefacio}
+
+Este libro es una introducción a la metalógica, dirigida especialmente a
+estudiantes de informática y de filosofía. La «metalógica» se llama así
+porque es la disciplina que estudia la lógica misma. La lógica
+propiamente dicha se ocupa de los cánones de la inferencia válida, y su
+versión simbólica o formal presenta esos cánones mediante lenguajes
+formales, como los de la lógica proposicional y la lógica de primer
+orden. La metalógica investiga las propiedades de estos lenguajes y de
+los cánones de inferencia correcta que los usan. Estudia cuestiones como
+la manera de dar un significado preciso a las expresiones de estos
+lenguajes formales, la manera de justificar los cánones de la inferencia
+válida y cuáles son las propiedades de diversos sistemas de
+!!{derivation}, incluidas sus propiedades computacionales. Estas
+cuestiones son importantes e interesantes por sí mismas, porque los
+lenguajes y los sistemas de !!{derivation} que se investigan se aplican
+en muchos ámbitos distintos ---sobre todo en matemáticas, filosofía,
+informática y lingüística---, pero también sirven como ejemplos de cómo
+estudiar los sistemas formales en general. Los lenguajes lógicos que
+estudiamos aquí no son los únicos que interesan. Por ejemplo, a
+lingüistas y filósofos les interesan lenguajes mucho más complicados que
+los de la lógica proposicional y de primer orden, y a los informáticos
+les interesan \emph{tipos} de lenguajes completamente distintos, como los
+lenguajes de programación. Y los métodos que discutimos ---cómo dar una
+semántica para lenguajes formales, cómo demostrar resultados sobre
+lenguajes formales, cómo investigar las propiedades de los lenguajes
+formales--- también se aplican en esos casos.
+
+Como toda disciplina, la metalógica tiene a la vez un conjunto de
+resultados o hechos y un acervo de métodos y técnicas, y este texto
+cubre ambos. Muchos estudiantes no necesitarán conocer fuera de este
+curso todos los resultados que discutimos, pero sí necesitarán y usarán
+los métodos con los que los establecemos. El teorema de
+L\"owenheim-Skolem, por ejemplo, no aparece a menudo en informática,
+pero los métodos que usamos para demostrarlo sí. Por otra parte, muchos
+de los resultados que discutimos son relevantes para ciertos debates,
+por ejemplo en la filosofía de la ciencia y en la metafísica. Puede que
+los estudiantes de filosofía no necesiten saber demostrar estos
+resultados fuera de este curso, pero sí necesitan entender qué dicen
+---y en realidad solo se \emph{entienden} estos resultados si se han
+pensado a fondo las definiciones y las demostraciones necesarias para
+establecerlos---. Estas son, en parte, las razones por las que los
+resultados y los métodos que cubre este texto son materia de estudio
+recomendada ---en algunos casos incluso obligatoria--- para estudiantes
+de informática y de filosofía.
+
+El material se divide en tres partes. La \olref[sfr][][]{part} se ocupa
+de la teoría de conjuntos. Históricamente, la lógica y la metalógica
+están muy estrechamente ligadas a lo que se llama los «fundamentos de
+la matemática». Los fundamentos de la matemática tratan de cómo deben
+entenderse, en último término, objetos matemáticos como los enteros, los
+números racionales y reales, las funciones, los espacios, etc. La teoría
+de conjuntos ofrece una respuesta (hay otras), y por eso la teoría de
+conjuntos y la lógica se han estudiado desde hace mucho una junto a la
+otra. Los conjuntos, las relaciones y las funciones están además
+presentes en cualquier tipo de investigación formal, no solo en
+matemáticas, sino también en informática y en algunos de los rincones
+más técnicos de la filosofía. Desde luego, para formular y demostrar
+resultados sobre la semántica y la teoría de la demostración de la
+lógica y sobre los fundamentos de la computabilidad es imprescindible
+disponer de una terminología con la que hacerlo. Por ejemplo, hablaremos
+de conjuntos de expresiones, de las relaciones de consecuencia y de
+derivabilidad, de interpretaciones de los símbolos de predicado (que
+resultan ser relaciones), de funciones computables y de diversas
+relaciones entre ellas y construcciones que las usan. Será bueno
+disponer de símbolos abreviados para todo esto y pensar a fondo las
+propiedades generales de los conjuntos, las relaciones y las funciones.
+Si no está acostumbrado a pensar matemáticamente y a formular
+demostraciones matemáticas, considere la primera parte, sobre teoría de
+conjuntos, como un campo de entrenamiento: se darán todas las
+definiciones básicas, y con ellas daremos demostraciones cada vez más
+complicadas. Tenga en cuenta que entender estas demostraciones ---y ser
+capaz de encontrarlas y formularlas por sí mismo--- es quizá más
+importante que entender los resultados, sobre todo en la primera parte.
+Si el pensamiento matemático es nuevo para usted, es importante que
+piense a fondo los ejemplos y los problemas.
+
+Aun así, en la primera parte estableceremos un resultado importante.
+Este resultado ---el teorema de Cantor--- se apoya en uno de los ejemplos
+más llamativos de análisis conceptual que puedan encontrarse en
+cualquier ciencia: el análisis del infinito debido a Cantor. El infinito
+ha desconcertado durante siglos tanto a matemáticos como a filósofos.
+Hasta Cantor, nadie sabía cómo pensarlo adecuadamente. Muchos incluso
+consideraban un error pensar en él, y creían que la noción misma de una
+colección infinita era incoherente. Cantor hizo del infinito un tema con
+el que se puede trabajar de manera coherente, y desarrolló toda una
+teoría de las colecciones infinitas ---y de los números infinitos con
+los que podemos medir los tamaños de las colecciones infinitas---.
+Mostró que hay distintos niveles de infinito. Esta teoría de los números
+«transfinitos» es bella e intrincada, y no nos adentraremos mucho en
+ella; pero podremos mostrar que hay distintos niveles de infinito, en
+concreto, que hay niveles de infinito «numerables» y «no numerables».
+Este resultado tiene aplicaciones importantes, pero es además
+justamente el tipo de resultado que cualquier matemático, informático o
+filósofo que se precie debería conocer.
+
+En la \olref[fol][][]{part} pasamos a la lógica de primer orden.
+Definiremos el lenguaje de la lógica de primer orden y su semántica, es
+decir, qué son las estructuras de primer orden y cuándo una oración de
+la lógica de primer orden es verdadera en una estructura. Esto nos
+permitirá hacer dos cosas importantes: (1)~Podremos definir, con
+precisión matemática, cuándo una oración es consecuencia lógica de otra.
+(2)~Podremos también considerar cómo las relaciones que forman una
+estructura de primer orden quedan descritas ---caracterizadas--- por las
+oraciones que son verdaderas en ellas. Esto nos lleva, en particular, a
+una discusión del método axiomático, en el que se usan oraciones de
+lenguajes de primer orden para caracterizar ciertas clases de
+estructuras. A continuación nos ocupará la teoría de la demostración, y
+consideraremos la versión original del cálculo de secuentes y de la
+deducción natural tal como las definió Gerhard Gentzen en la década de
+1930. (Puede que su profesor decida tratar solo una de ellas; entonces
+toda referencia a «!!{derivation}s» y a la «derivabilidad» se referirá
+al sistema que haya elegido.) La noción semántica de consecuencia y la
+noción sintáctica de derivabilidad nos dan dos maneras completamente
+distintas de precisar la idea de que una oración puede seguirse de
+otras. Los teoremas de corrección y de completitud unen estas dos
+caracterizaciones. En particular, demostraremos el teorema de
+completitud de G\"odel, según el cual, siempre que una oración es
+consecuencia semántica de otras, es también !!{derivable} a partir de
+ellas. Una formulación equivalente es: si una colección de oraciones es
+consistente ---en el sentido de que de ellas no puede demostrarse nada
+contradictorio---, entonces hay una estructura que las hace todas
+verdaderas.
+
+La segunda formulación del teorema de completitud es quizá la más
+sorprendente. Por la época en que G\"odel demostró este resultado (en
+1929), el matemático alemán David Hilbert sostenía, como es bien sabido,
+que la consistencia (es decir, la ausencia de contradicción) es todo lo
+que requiere la existencia matemática. En otras palabras, siempre que un
+matemático pueda describir de manera coherente una estructura o una
+clase de estructuras, debería tener derecho a creer en la existencia de
+tales estructuras. En aquel momento, a muchos esta idea les pareció
+absurda: del mero hecho de que se pueda describir una estructura sin
+contradecirse no se sigue, sin duda, que tal estructura exista
+realmente. Pero eso es exactamente lo que dice el teorema de completitud
+de G\"odel. Además de este aspecto paradójico ---y sin duda
+filosóficamente intrigante---, el teorema de completitud tiene también
+dos aplicaciones importantes que nos permiten demostrar otros resultados
+sobre la existencia de estructuras que hacen verdaderas unas oraciones
+dadas. Son los teoremas de compacidad y de L\"owenheim-Skolem.
+
+En la \olref[tur][][]{part} relacionamos la lógica con la
+computabilidad. También aquí hay una relación histórica: David Hilbert
+había planteado como problema fundamental de la lógica encontrar un
+método mecánico que decidiera, de una oración dada de la lógica, si
+tiene una demostración. Tal método existe, por supuesto, para la lógica
+proposicional: basta con comprobar todas las tablas de verdad, y como
+solo hay un número finito de ellas, el método acaba dando una respuesta
+correcta. Un método tan directo no es posible para la lógica de primer
+orden, porque el número de estructuras posibles es infinito (y las
+propias estructuras pueden ser infinitas). Durante años, los lógicos
+trabajaron para encontrar métodos más ingeniosos. Alonzo Church y Alan
+Turing establecieron finalmente que no existe tal método. Para ello fue
+necesario dar primero una definición precisa de lo que es, en general,
+un método mecánico. Si se hubiera propuesto un procedimiento de
+decisión, presumiblemente se habría reconocido como un método efectivo.
+Para demostrar que no existe ningún método efectivo, hay que definir
+primero qué es un «método efectivo» y dar una demostración de
+imposibilidad a partir de esa definición. Eso es lo que hizo Turing:
+propuso la idea de una máquina de Turing\footnote{Turing, por supuesto,
+no la llamó así.} como modelo matemático de lo que un procedimiento
+mecánico puede, en principio, hacer. Este es otro ejemplo de un
+\emph{análisis conceptual} de un concepto informal mediante herramientas
+matemáticas; y tiene quizá para la informática la misma importancia que
+el análisis del infinito de Cantor tiene para las matemáticas. Nuestra
+última gran tarea será la demostración de dos teoremas de imposibilidad:
+mostraremos que el llamado «problema de la parada» no puede resolverse
+con máquinas de Turing y, por último, que el «problema de decisión» de
+Hilbert (para la lógica) tampoco.
+
+Este texto es matemático en el sentido de que discutimos definiciones
+matemáticas y demostramos nuestros resultados matemáticamente. Pero no
+es matemático en el sentido de que requiera amplios conocimientos
+matemáticos previos. Nada en este texto requiere conocimientos de
+álgebra, trigonometría o cálculo. Hemos hecho un esfuerzo especial por
+no requerir tampoco ninguna familiaridad con la manera de trabajar de
+las matemáticas: de hecho, parte del objetivo es \emph{desarrollar} los
+tipos de razonamiento y las habilidades de demostración necesarios para
+entender y demostrar nuestros resultados. La organización del texto
+sigue las convenciones matemáticas, por una razón: esas convenciones se
+han desarrollado porque la claridad y la precisión son especialmente
+importantes, y así, por ejemplo, es fundamental saber cuándo algo se
+afirma como conclusión de un argumento, se ofrece como razón de otra
+cosa o pretende introducir vocabulario nuevo. Por eso seguimos las
+convenciones matemáticas y llamamos «definiciones» a los pasajes que se
+usan para introducir terminología o símbolos nuevos, y «teoremas»,
+«proposiciones», «lemas» o «corolarios» a los que recogen un resultado o
+hallazgo. Aparte de estas convenciones, usaremos los métodos de
+demostración lógica que quizá ya le resulten familiares de un primer
+curso de lógica, y también haremos un uso extenso del método de
+\emph{inducción} para demostrar resultados. Dos capítulos del apéndice
+están dedicados a estos métodos de demostración.
+
+\paragraph{Notas para profesores} El material de este libro es adecuado
+para un segundo curso de lógica formal de un semestre. Yo lo cubro en
+12 semanas en Logic~II, en la Universidad de Calgary, aunque no lo trato
+todo con tanto detalle como en este libro. Por ejemplo, normalmente solo
+hablo de la deducción natural y dejo fuera las demostraciones detalladas
+de la completitud para la identidad. Los estudiantes han cursado
+Logic~I, que normalmente se enseña con
+\emph{\href{https://forallx.openlogicproject.org}{forall x: Calgary}},
+que usa las mismas reglas de deducción natural, aunque en formato de
+Fitch.
+
+La versión más reciente de este libro está disponible en PDF en
+\href{https://slc.openlogicproject.org}{slc.openlogicproject.org}, pero
+cambia con frecuencia. La licencia CC BY le da derecho a descargar y
+distribuir el libro usted mismo. Para asegurarse de que todos sus
+estudiantes tengan la misma versión del libro durante todo el periodo en
+que lo use, debería hacerlo: suba a su plataforma de aprendizaje el PDF
+que decida usar, en lugar de dar a sus estudiantes solo el enlace.
+También puede encargar a su librería que imprima los PDF, aunque algunas
+librerías podrán comprar y tener en existencia los libros de tapa
+blanda disponibles en Amazon.
+
+La sintaxis, la semántica y los sistemas de demostración de la lógica de
+primer orden cuentan con el apoyo de \emph{Carnap}
+(\href{https://carnap.io}{carnap.io}), la aplicación gratuita en línea
+para la enseñanza de la lógica de Graham Leach-Krouse. Permite entregar
+y corregir automáticamente ejercicios como !!{derivation}s de deducción
+natural y del cálculo de secuentes, dar estructuras para teorías
+sencillas y ejercicios de formalización. Hay también un simulador de
+máquinas de Turing en
+\href{https://turing.openlogicproject.org}{turing.openlogicproject.org}
+que puede usarse para ilustrar el material de la \olref[tur][][]{part}.
+Los ejemplos que se encuentran allí están ya cargados en el simulador.

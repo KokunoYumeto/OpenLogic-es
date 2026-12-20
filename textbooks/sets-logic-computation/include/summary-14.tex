@@ -1,0 +1,37 @@
+Una \emph{máquina de Turing} es una especie de mecanismo de computación
+idealizado. Consta de una \emph{cinta} infinita en un solo sentido,
+dividida en casillas, cada una de las cuales puede contener un
+\emph{símbolo} de un alfabeto fijado de antemano. La máquina funciona
+moviendo un \emph{cabezal de lectura y escritura} a lo largo de la
+cinta. Puede además estar en uno de un número fijado de antemano de
+\emph{estados}. Las acciones del cabezal de lectura y escritura están
+determinadas por un conjunto de instrucciones; cada instrucción depende
+de que la máquina esté en un estado determinado y lea un símbolo
+determinado, y especifica qué símbolo escribirá la máquina en la casilla
+actual, si moverá el cabezal de lectura y escritura una casilla a la
+izquierda, a la derecha o lo dejará donde está, y a qué estado pasará.
+Si la cinta contiene una determinada \emph{entrada}, representada como
+una secuencia de símbolos en la cinta, y se pone la máquina en el
+estado inicial designado con el cabezal de lectura y escritura leyendo
+la casilla situada más a la izquierda de la entrada, el conjunto de
+instrucciones determinará paso a paso una secuencia de
+\emph{configuraciones} de la máquina: contenido de la cinta, posición
+del cabezal de lectura y escritura y estado de la máquina. Si la máquina
+llega a una configuración en la que el conjunto de instrucciones no
+contiene ninguna instrucción para la combinación actual de símbolo leído
+y estado, la máquina \emph{se detiene}, y el contenido de la cinta es la
+\emph{salida}.
+
+Los números pueden representarse muy fácilmente como secuencias de
+trazos en la cinta de una máquina de Turing. Decimos que una función
+$\Nat \to \Nat$ es \emph{computable por Turing} si hay una máquina de
+Turing que, siempre que se pone en marcha con la representación unaria
+de~$n$ como entrada, acaba deteniéndose con la representación unaria
+de~$f(n)$ en la cinta como salida. Se muestra con facilidad (o no con
+tanta facilidad) que muchas funciones aritméticas conocidas son
+computables por Turing. Se han propuesto muchos otros modelos de
+computación además de las máquinas de Turing; y siempre ha resultado
+que las funciones aritméticas computables en ellos son también
+computables por Turing. Esto se considera un apoyo a la \emph{tesis de
+Church-Turing}, según la cual toda función aritmética que puede
+computarse efectivamente es computable por Turing.
