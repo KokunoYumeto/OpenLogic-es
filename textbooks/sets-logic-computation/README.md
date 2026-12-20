@@ -1,5 +1,7 @@
 # Conjuntos, lógica, computación
 
+[![Conjuntos, lógica, computación](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-es.png)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-screen-es.pdf)
+
 _Conjuntos, lógica, computación_ es la traducción al español de
 _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_, el libro
 de texto de introducción a la metalógica de Richard Zach. Trata la teoría
@@ -10,11 +12,15 @@ de la parada y de la lógica de primer orden. Está pensado para estudiantes
 de grado con alguna formación en lógica formal, por ejemplo la que ofrece
 _[forall x](https://forallx.openlogicproject.org)_.
 
+- [versión para pantalla (PDF)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-screen-es.pdf)
+- [versión para imprimir (PDF)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-print-es.pdf)
+- [cubierta (PDF)](https://github.com/KokunoYumeto/OpenLogic-es/releases/latest/download/slc-print-cover-es.pdf)
+
 La traducción la hizo inteligencia artificial y ningún ser humano la ha
 revisado. El prefacio, los resúmenes de los capítulos y el glosario de este
 libro los tradujo Claude Opus 5.5 de Anthropic, con esfuerzo máximo; los
 capítulos son los de la [traducción al español del Open Logic
-Project](../../README.md) (colección KokunoYumeto), en cuyo README se indican
+Project](https://github.com/KokunoYumeto/OpenLogic-es/blob/main/README.md) (colección KokunoYumeto), en cuyo README se indican
 los modelos que los tradujeron.
 
 Este directorio contiene solo los archivos LaTeX y las ilustraciones
