@@ -51,7 +51,7 @@ valor~$h(x)$, es decir, el valor inmediatamente anterior. Esta es la manera
 más sencilla de definir recursivamente una función sobre~$\Nat$.
 
 Podemos definir por recursión primitiva funciones aún más fundamentales,
-como la suma y la multiplicación. En estos casos, sin embargo, las funciones en cuestión son binarias. Fijamos una de las posiciones de
+como la suma y la multiplicación. En estos casos, sin embargo, las funciones en cuestión son de $2$ lugares. Fijamos una de las posiciones de
 argumento y utilizamos la otra para la recursión. Por ejemplo, para definir
 $\Add(x, y)$ podemos fijar~$x$ y definir primero el valor para $y=0$ y luego
 el de $y+1$ en términos de~$y$. Como $x$ está fijo, aparecerá tanto en el
@@ -111,7 +111,7 @@ primitiva es:
   g(x_0, \dots, x_{k-1}, y, h(x_0, \dots, x_{k-1}, y))
 \end{align*}
 En el caso de $\Add$, tenemos $k=1$ y $f(x_0) = x_0$ (la función identidad),
-y $g(x_0, y, z) = z + 1$ (la función ternaria que devuelve el
+y $g(x_0, y, z) = z + 1$ (la función de $3$ lugares que devuelve el
 sucesor de su tercer argumento):
 \begin{align*}
   \Add(x_0, 0) & = f(x_0) = x_0\\
@@ -119,7 +119,7 @@ sucesor de su tercer argumento):
   \Succ(\Add(x_0, y))
 \end{align*}
 En el caso de $\Mult$, tenemos $f(x_0) = 0$ (la función constante que siempre
-devuelve~$0$) y $g(x_0, y, z) = \Add(z,x_0)$ (la función ternaria
+devuelve~$0$) y $g(x_0, y, z) = \Add(z,x_0)$ (la función de $3$ lugares
 que devuelve la suma de sus argumentos último y primero):
 \begin{align*}
   \Mult(x_0,0) & =  f(x_0) = 0 \\

@@ -11,8 +11,8 @@
 
 Al llegar a la recursión primitiva, finalmente debemos trabajar un poco.
 Tendremos que proceder por etapas. Como antes, suponiendo que ya tenemos
-términos $G$ y $H$ que $\lambd$-definen las funciones $g$ y~$h$,
-respectivamente, queremos un término $H$ que $\lambd$-defina la
+términos $G$ y $H$ para !!{lambda define} las funciones $g$ y~$h$,
+respectivamente, queremos un término $H$ para !!{lambda define} la
 función~$f$ definida por
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
@@ -24,7 +24,7 @@ un término~$F$ tal que
 F(\num{0}, \vec z) & \equiv G(\vec z) \\
 F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
 \end{align*}
-para todo número natural~$n$; el hecho de que $G'$ y~$H'$ $\lambd$-definen
+para todo número natural~$n$; el hecho de que $G'$ y~$H'$ permitan !!{lambda define}
 $g$ y~$h$ significa que, siempre que introduzcamos los numerales
 $\num{\vec m}$ en lugar de $\vec z$, $F(\num{n+1}, \num{\vec m})$ se normalizará a la respuesta
 correcta.

@@ -20,7 +20,7 @@ desplazar el cabezal de la cinta; otras definiciones omiten la
 «instrucción» $\TMstay$. En otros aspectos, nuestra definición es más
 restrictiva. Hemos supuesto que la cinta es infinita en una sola dirección;
 otras definiciones permiten que sea infinita tanto hacia la izquierda como
-hacia la derecha. De hecho, incluso se puede permitir cualquier número finito de
+hacia la derecha. De hecho, incluso se puede permitir cualquier número de
 cintas separadas, o hasta una cuadrícula infinita de casillas. Representamos
 el conjunto de instrucciones de la máquina de Turing mediante una función
 de transición; otras definiciones usan una relación de transición en la que
@@ -51,20 +51,16 @@ no puede ejecutar correctamente una instrucción: cuando lee la casilla del
 extremo izquierdo y debe desplazarse a la izquierda. Según nuestra
 definición, se limita a permanecer inmóvil en lugar de «caerse», pero
 podríamos haber definido que se detuviera cuando esto ocurriera. Esta
-definición también es equivalente. Si el marcador del extremo izquierdo
-se conserva y solo aparece en la casilla~$0$, podemos simular una máquina
-que se detiene al intentar desplazarse a la izquierda desde esa casilla
+definición también es equivalente: podríamos simular el comportamiento de
+una máquina de Turing que se detiene al intentar desplazarse a la izquierda
+desde la casilla~$0$
 eliminando toda transición
 $\delta(q,\TMendtape) = \tuple{q',\sigma,\TMleft}$; entonces, en lugar de
 intentar desplazarse a la izquierda sobre~$\TMendtape$, la máquina se
 detiene.\footnote{Esto no funciona \emph{del todo}, pues nada nos impide
 escribir y leer $\TMendtape$ en casillas distintas de la casilla~$0$ (véase
 \olref[una]{ex:mover}). Podemos resolverlo añadiendo un segundo símbolo
-~$\TMendtape'$ que se use para tal fin. Si la máquina simulada puede
-sobrescribir la casilla~$0$, se usan versiones marcadas de los símbolos
-para registrar el contenido de esa casilla y reconocerla. Se omiten las
-transiciones hacia la izquierda al leer esas versiones marcadas, y se
-simulan las demás conservando la marca.}
+~$\TMendtape'$ que se use para tal fin.}
 
 También hay distintas maneras de representar números (y, por tanto, la
 función entrada-salida computada por una máquina de Turing): usamos la

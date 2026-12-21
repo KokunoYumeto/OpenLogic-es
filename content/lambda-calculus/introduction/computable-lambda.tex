@@ -15,19 +15,16 @@ Toda función computable parcial es !!{lambda definable}.
 \end{thm}
 
 \begin{proof}
-Debemos demostrar que toda función computable parcial~$f$ es
-$\lambd$-definida por un término lambda~$F$. Por el teorema de la forma
-normal de Kleene, basta demostrar que toda función recursiva primitiva es
-$\lambd$-definida por un término lambda y, después, que las funciones
-!!{lambda definable}s están cerradas bajo composición con funciones
-interiores totales y minimización de funciones totales. Para demostrar que toda función recursiva primitiva es
-$\lambd$-definida por un término lambda, basta demostrar que las funciones
-iniciales son !!{lambda definable}s y que las funciones totales
-!!{lambda definable}s están cerradas bajo composición y recursión primitiva.
-El teorema de la forma normal reduce después toda función computable
-parcial a una búsqueda sobre una función recursiva primitiva total. La
-función total que extrae el resultado se aplica en la rama donde la búsqueda
-termina, como se explica al final de la construcción de la minimización.
+Debemos demostrar que toda función computable parcial~$f$ tiene
+un término lambda~$F$ que la !!{lambda define}s. Por el teorema de la forma
+normal de Kleene, basta demostrar que para toda función recursiva primitiva
+existe un término lambda que la !!{lambda define}s y, después, que las funciones
+!!{lambda definable}s están cerradas bajo composiciones adecuadas y
+búsqueda no acotada. Para demostrar que para toda función recursiva primitiva
+existe un término lambda que la !!{lambda define}s, basta demostrar que las funciones
+iniciales son !!{lambda definable}s y que las funciones parciales
+que son !!{lambda definable}s están cerradas bajo composición, recursión
+primitiva y búsqueda no acotada.
 \end{proof}
 
 Utilizaremos una notación más convencional para facilitar la lectura del

@@ -19,7 +19,7 @@
 
 Demostramos que $\Pow{\PosInt}$ es !!{nonenumerable} mediante un argumento de
 diagonalización. Ya teníamos una demostración de que $\Bin^\omega$, el
-conjunto de todas las secuencias infinitas de ceros y unos, es
+conjunto de todas las secuencias infinitas de $0$ y $1$, es
 !!{nonenumerable}. He aquí otra manera de demostrar que $\Pow{\PosInt}$ es
 !!{nonenumerable}: mostrar que \emph{si $\Pow{\PosInt}$ es !!{enumerable},
 entonces $\Bin^\omega$ también es !!{enumerable}}. Como sabemos que
@@ -57,9 +57,9 @@ pues, siempre que $Z \subseteq \PosInt$, todo $n \in \PosInt$ o bien es
 $010101\dots$; el conjunto vacío se aplica a $0000\dots$ y el propio
 conjunto $\PosInt$, a $1111\dots$.
 
-También es !!{surjective}: cada secuencia de ceros y unos corresponde a
+También es !!{surjective}: cada secuencia de $0$ y $1$ corresponde a
 algún conjunto de enteros positivos, a saber, el que tiene por miembros los
-enteros correspondientes a las posiciones donde la secuencia contiene unos.
+enteros correspondientes a las posiciones donde la secuencia contiene~$1$.
 Con mayor precisión, supongamos que $s \in \Bin^\omega$. Definimos $Z
 \subseteq \PosInt$ por:
 \[
@@ -85,14 +85,14 @@ sería !!{enumerable}. Pero $\Bin^\omega$ es !!{nonenumerable}
 Es fácil confundirse acerca de la dirección de la reducción. Por ejemplo,
 una función !!{surjective} $g \colon \Bin^\omega \to B$ \emph{no} establece
 que $B$ sea !!{nonenumerable}. (Considérese $g \colon \Bin^\omega \to \Bin$
-definida por $g(s) = s(1)$, la función que aplica una secuencia de ceros y
-unos a su primer !!{element}. Es !!{surjective}, pues algunas secuencias
+definida por $g(s) = s(1)$, la función que aplica una secuencia de $0$ y
+$1$ a su primer !!{element}. Es !!{surjective}, pues algunas secuencias
 comienzan con $0$ y otras con $1$. Pero $\Bin$ es finito.) Obsérvese también
 que la función~$f$ debe ser !!{surjective}; de lo contrario, el argumento
 no funciona: no estaría garantizado que $f(x_1)$, $f(x_2)$, \dots{}
 incluyera todos los !!{element}s de~$B$. Por ejemplo,
 \[
-h(n) = \underbrace{000\dots0}_{\text{$n$ ceros}}
+h(n) = \underbrace{000\dots0}_{\text{$n$ veces $0$}}
 \]
 define una función $h\colon \PosInt \to \Bin^\omega$, pero $\PosInt$ es
 !!{enumerable}.

@@ -40,12 +40,12 @@ de !!{element}s de $A$, digamos $x_1$, $x_2$, \dots, construimos otro
 la lista.
 
 Pero todo esto se entiende mejor con un ejemplo. Nuestro primer ejemplo es,
-pues, el conjunto~$\Bin^\omega$ de todas las cadenas infinitas de ceros y
-unos. (El símbolo «$\Bin$» alude a «binario», y podemos pensar simplemente
+pues, el conjunto~$\Bin^\omega$ de todas las cadenas infinitas de $0$ y
+$1$. (El símbolo «$\Bin$» alude a «binario», y podemos pensar simplemente
 en él como el conjunto de dos elementos
 $\{0,1\}$.)\oliflabeldef{sth:card-arithmetic:opps:sec}{\footnote{Con
 mayor precisión, deberíamos estipular que $\Bin^\omega$ es el conjunto de
-todas las secuencias de ceros y unos de longitud $\omega$; es decir, el
+todas las secuencias de $0$ y $1$ de longitud $\omega$; es decir, el
 conjunto $\funfromto{\omega}{\{0,1\}}$. Pero el significado de esto solo
 quedará claro en \olref[sth][card-arithmetic][opps]{sec}. Esta
 formulación ligeramente imprecisa no debería causar ninguna confusión por
@@ -60,7 +60,7 @@ $\Bin^\omega$ es !!{nonenumerable}.
 \begin{proof}
 Considérese una enumeración cualquiera de un subconjunto de $\Bin^\omega$.
 Tenemos, pues, una lista $s_{0}$, $s_{1}$, $s_{2}$, \dots{} donde cada $s_n$
-es una cadena infinita de ceros y unos. Sea $s_n(m)$ el $n$-ésimo dígito de
+es una cadena infinita de $0$ y $1$. Sea $s_n(m)$ el $n$-ésimo dígito de
 la $m$-ésima cadena de esta lista. Podemos pensar ahora en nuestra lista como
 una tabla en la que $s_n(m)$ se sitúa en la fila $n$ y la columna $m$:
 \[
@@ -73,7 +73,7 @@ una tabla en la que $s_n(m)$ se sitúa en la fila $n$ y la columna $m$:
 \vdots & \vdots & \vdots & \vdots & \vdots & \mathbf{\ddots}
 \end{array}
 \]
-Construiremos ahora una cadena infinita $d$ de ceros y unos que no se
+Construiremos ahora una cadena infinita $d$ de $0$ y $1$ que no se
 encuentra en esta lista. Lo haremos especificando cada una de sus entradas;
 es decir, especificamos $d(n)$ para todo $n \in \Nat$. Intuitivamente, lo
 hacemos leyendo hacia abajo la diagonal de la tabla anterior (de ahí el
@@ -88,8 +88,8 @@ d(n) =
 0 & \text{si $s_{n}(n) = 1$}
 \end{cases}
 \]
-Es evidente que $d \in \Bin^\omega$, pues es una cadena infinita de ceros y
-unos. Pero hemos construido $d$ de modo que $d(n) \neq s_n(n)$ para todo $n
+Es evidente que $d \in \Bin^\omega$, pues es una cadena infinita de $0$ y
+$1$. Pero hemos construido $d$ de modo que $d(n) \neq s_n(n)$ para todo $n
 \in \Nat$. Es decir, $d$ difiere de $s_n$ en su entrada $n$-ésima. Por
 tanto, $d \neq s_n$ para todo $n\in \Nat$. Así pues, $d$ no puede
 encontrarse en la lista $s_0$, $s_1$, $s_2$, \dots

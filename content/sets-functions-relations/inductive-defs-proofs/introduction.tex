@@ -50,8 +50,8 @@ se preserva bajo la función sucesor, ya que, si $x$ es par, $x+1$ es impar.
 
 La inducción funciona sobre los números naturales porque todo número natural
 puede alcanzarse desde 0 aplicando la función sucesor un número finito de veces.
-Esta generación en un número finito de pasos es característica del tipo
-de inducción que aquí se presenta.
+Esto es característico de todo conjunto sobre el cual podemos
+hacer inducción.
 \end{explain}
 
 \begin{defn}[Inducción sobre $\Nat$]
@@ -73,9 +73,9 @@ Se mostrará que se cumple $P(k+1)$, es decir, que
 utilizando el supuesto de que $P(k)$.
 
 \begin{align*}
-0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Supuesto} \\
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Assumption} \\
 0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
-\tag{Súmese $k+1$ a ambos lados} \\
+\tag{Add $k+1$ to both sides} \\
 &= \frac{k(k+1) + 2(k+1)}{2} \\
 &= \frac{2k + k + 2k +2}{2} \\
 &=\frac{(k+1)(k+2)}{2}
@@ -88,11 +88,11 @@ Para las !!{formula}s, los elementos básicos son las !!{formula}s atómicas. La
 !!{formula}s más complejas se obtienen uniendo !!{formula}s menos complejas
 mediante operadores. Puede considerarse que cada operador corresponde a una
 función de !!{formula}s que devuelve una nueva !!{formula} uniendo estas dos
-con el operador en cuestión. Por ejemplo, la función que une dos !!{formula}s $!A$
-y $!B$ en una conjunción puede escribirse $\mathcal E _\land (!A,
-!B) = !A \land !B$. Estas pueden denominarse \emph{funciones constructoras
+con el operador en cuestión. Por ejemplo, la función que une dos !!{formula}s $!!^a$
+y $!B$ en una conjunción puede escribirse $\mathcal E _\land (!!^a,
+!B) = !!^a \land !B$. Estas pueden denominarse \emph{funciones constructoras
   de fórmulas}. El conjunto de !!{formula}s es cerrado bajo estas funciones:
-siempre que $!A$ y $!B$ son !!{formula}s, también lo son $\lnot !A$, $!A
+siempre que $!!^a$ y $!B$ son !!{formula}s, también lo son $\lnot !!^a$, $!!^a
 \land !B$, etc.
 \end{explain}
 

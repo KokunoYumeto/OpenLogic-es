@@ -20,7 +20,7 @@ mediante composición y recursión primitiva.
 \end{lem}
 
 \begin{proof}
-Están $\lambd$-definidas por los siguientes términos:
+Se pueden !!{lambda define} mediante los siguientes términos:
 \begin{align*}
   \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
   \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
@@ -36,7 +36,7 @@ Están $\lambd$-definidas por los siguientes términos:
 \end{lem}
 
 \begin{proof}
-  $h$ puede ser $\lambd$-definida por el término
+  Se puede !!{lambda define} $h$ mediante el término
   \[
   H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
     x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
@@ -73,7 +73,7 @@ totales y !!{lambda definable}s.
   Church, que también se definen como iteradores.
 
   Para simplificar, damos la definición y la demostración para un único
-  argumento adicional~$x$. La función $h$ está $\lambd$-definida por:
+  argumento adicional~$x$. El término siguiente !!{lambda define}s la función $h$:
   \begin{align*}
     H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
         D \tuple{\num{0}, F x})]]

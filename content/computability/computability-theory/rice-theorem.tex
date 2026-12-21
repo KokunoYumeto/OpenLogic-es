@@ -17,7 +17,7 @@ pero, en esas circunstancias, podríamos haber hecho igualmente que se
 comportara como cualquier otra función computable parcial. Esta
 observación nos permite enunciar un teorema más general que dice, en
 términos aproximados, que ninguna propiedad no trivial de las funciones
-computables parciales es decidible a partir de sus índices.
+computables es decidible.
 
 Téngase presente que $\cfind{0}$, $\cfind{1}$, $\cfind{2}$,~\dots{} es
 nuestra enumeración estándar de las funciones computables parciales.
@@ -46,8 +46,7 @@ que computan. Ciertamente hay preguntas computables sobre programas
 símbolos? ¿Tiene más de 22 líneas? ¿Contiene una instrucción «while»?
 ¿Aparece alguna vez la cadena «hello world» como argumento de una
 instrucción «print»? El teorema de Rice dice que ninguna pregunta no
-trivial sobre el \emph{comportamiento} del programa que dependa
-únicamente de la función parcial que computa es decidible. Esto
+trivial sobre el \emph{comportamiento} del programa es computable. Esto
 incluye preguntas como estas: ¿se detiene el programa para la entrada $0$?
 ¿Se detiene alguna vez? ¿Produce alguna vez un número par?
 \end{explain}
@@ -81,7 +80,7 @@ computación se detiene, devolvemos la salida. Más formalmente, podemos escribi
 \[
 h(x,y) \simeq \Proj{2}{0}(g(y),\fn{Un}(x,x)).
 \]
-donde $\Proj{2}{0}(z_0, z_1) = z_0$ es la función de proyección binaria que devuelve el argumento que ocupa la posición $0$, la cual es
+donde $\Proj{2}{0}(z_0, z_1) = z_0$ es la función de proyección de $2$ lugares que devuelve el argumento que ocupa la posición $0$, la cual es
 computable.
 
 Entonces $h$ es una composición de funciones computables parciales, y el
