@@ -42,7 +42,7 @@
 % In an appendix, a section keeps the name of a section, and a paragraph that of a paragraph.
 \AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
 \zcsetup{cap=false,lang=spanish}
-% Two consecutive references are written as a range, as three or more are (Pedro Lima's settings, 20 Dec 2026).
+% A range in the text (\zcref[range]) stays a range when it has only two members (Pedro Lima's settings, 20 Dec 2026).
 \zcsetup{rangetopair=false}
 \zcLanguageSetup{spanish}{
   namesep={\nobreakspace},
