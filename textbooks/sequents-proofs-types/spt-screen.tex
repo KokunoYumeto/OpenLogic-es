@@ -44,6 +44,10 @@
 
 \InputIfFileExists{includeonly}{}
 
+% the translated title needs a smaller title font on the cover than the English one (Richard sets
+% 40pt/45pt on his IC screen cover); size from tb7/es/COVER_FONTS.tsv
+\renewcommand*{\OLPtitlecoverfont}{\fontsize{37pt}{42pt}\sffamily\bfseries}
+
 \begin{document}
 \raggedbottom
 
