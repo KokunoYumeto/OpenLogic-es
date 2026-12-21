@@ -154,3 +154,7 @@
 % Composición: punto decimal, como en el original, y líneas más flexibles
 \decimalpoint
 \setlength{\emergencystretch}{3em}
+
+% Títulos de capítulo: la primera palabra del título puede dividirse con los patrones del español;
+% sin esto, «Representabilidad» (a 44pt) sale del margen derecho.
+\ifdefined\chaptitlefont\expandafter\def\expandafter\chaptitlefont\expandafter{\chaptitlefont\hskip 0pt\relax}\fi

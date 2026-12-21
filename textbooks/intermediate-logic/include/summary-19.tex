@@ -1,0 +1,53 @@
+Un \textbf{modelo de la aritmética} es !!a{structure} para el
+lenguaje~$\Lang{L_A}$ de la aritmética.  Hay un modelo
+destacado de este tipo, el \textbf{modelo estándar}~$\Struct{N}$, con $\Domain{N}
+= \Nat$ e interpretaciones de $\Obj 0$, $\prime$, $+$, $\times$ y
+$<$ dadas por $0$, las funciones sucesor, suma y multiplicación
+en~$\Nat$, y la relación «menor que». $\Struct{N}$ es un
+modelo de las teorías $\Th{Q}$ y~$\Th{PA}$.
+
+Más en general, !!a{structure} para $\Lang{L_A}$ se
+llama \textbf{estándar} si y solo si es isomorfa a~$\Struct{N}$. Dos
+!!{structure}s son isomorfas si hay un \textbf{isomorfismo}
+entre ellas, es decir, una función !!{bijective} que preserva las
+interpretaciones de los !!{constant}s, los !!{function}s y los !!{predicate}s.
+Por el \textbf{teorema de isomorfismo}, las estructuras isomorfas
+son \textbf{elementalmente equivalentes}, es decir, hacen verdaderas las mismas
+oraciones.  En los modelos estándar, el dominio es simplemente el conjunto de los
+valores de todos los numerales~$\num{n}$.
+
+Los modelos de $\Th{Q}$ y de $\Th{PA}$ que no son isomorfos
+a~$\Struct{N}$ se llaman \textbf{no estándar}. En los modelos no estándar,
+el dominio no se agota con los valores de los numerales.  Un
+elemento $x \in \Domain{M}$ tal que $x \neq \Value{\num{n}}{M}$ para
+todo~$n \in \Nat$ se llama \textbf{elemento no estándar}
+de~$\Struct{M}$.  Si $\Sat{M}{\Th{Q}}$, los elementos no estándar deben
+obedecer los axiomas de~$\Th{Q}$; por ejemplo, tienen sucesores únicos,
+pueden sumarse y multiplicarse, y compararse usando~$<$. Los elementos
+estándar de~$\Struct{M}$ son todos $\Assign{<}{M}$ todos los elementos
+no estándar.  Los modelos no estándar existen debido al teorema de
+compacidad, y para $\Th{Q}$ pueden darse explícitamente con relativa
+facilidad. Tales modelos pueden usarse para mostrar que, por ejemplo, $\Th{Q}$
+no es lo bastante fuerte para demostrar ciertas !!{sentence}s; por ejemplo,
+$\Th{Q} \Proves/ \lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$. Esto se
+hace definiendo un $\Struct{M}$ no estándar en el que los elementos no estándar
+no obedecen la ley de conmutatividad.
+
+Los modelos no estándar de~$\Struct{PA}$ no pueden especificarse tan fácilmente
+de manera explícita. Mostrando que $\Th{PA}$ demuestra ciertas oraciones, podemos
+investigar la estructura de la parte no estándar de un modelo no estándar
+de~$\Th{PA}$. Si un modelo no estándar~$\Struct{M}$ de~$\Th{PA}$
+es !!{enumerable}, todo elemento no estándar forma parte de un «bloque»
+de elementos no estándar que están ordenados como~$\Int$
+por~$\Assign{<}{M}$.  Estos bloques están a su vez dispuestos como~$\Rat$,
+es decir, no hay un bloque mínimo ni uno máximo, y siempre hay un
+bloque entre dos bloques cualesquiera.
+
+Todo modelo !!{enumerable} es isomorfo a uno con dominio~$\Nat$. Si
+las interpretaciones de $\prime$, $+$, $\times$ y $<$ en tal
+modelo son funciones computables, decimos que es un \textbf{modelo
+computable}. El modelo estándar~$\Struct{N}$ es computable, ya que las
+funciones sucesor, suma y multiplicación y la relación «menor que»
+en~$\Nat$ son computables. Es posible definir modelos
+no estándar computables de~$\Th{Q}$, pero $\Struct{N}$ es el único
+modelo computable de~$\Th{PA}$. Este es el \textbf{teorema de Tannenbaum}.

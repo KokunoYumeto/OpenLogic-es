@@ -1,0 +1,47 @@
+Un \emph{lenguaje de primer orden} consta de símbolos \emph{de constante},
+\emph{de función} y \emph{de predicado}. Los símbolos de función y de constante
+toman un número determinado de argumentos. En el \emph{lenguaje
+  de la aritmética}, por ejemplo, tenemos un único símbolo de constante~$\Obj 0$, un
+símbolo de función unario $\prime$, dos símbolos de función binarios~$+$ y
+$\times$, y un símbolo de predicado binario~$<$. A partir de las \emph{variables}
+y de los símbolos de constante y de función formamos los \emph{términos} de un
+lenguaje. A partir de los términos de un lenguaje junto con sus símbolos
+de predicado, así como del \emph{símbolo de identidad}~$\eq$, formamos las
+  \emph{fórmulas atómicas}. Y, a su vez, a partir de ellas, usando las conectivas
+  lógicas $\lnot$, $\lor$, $\land$, $\lif$, $\liff$ y los
+  cuantificadores $\lforall$ y $\lexists$, formamos sus fórmulas. Como
+  tenemos cuidado de incluir siempre los paréntesis necesarios en el
+  proceso de formar términos y fórmulas, siempre hay exactamente una
+  manera de leer una fórmula. Esto permite definir cosas por
+  inducción sobre la estructura de las fórmulas.
+
+Las apariciones de variables en las fórmulas están a veces gobernadas por un
+cuantificador correspondiente: si una variable aparece en el \emph{alcance} de
+un cuantificador, se considera \emph{ligada}; en caso contrario,
+\emph{libre}. Todos estos conceptos tienen definiciones inductivas, y
+también definimos inductivamente la operación de \emph{sustitución} de una variable
+por un término en una fórmula. Las fórmulas sin apariciones de variables libres
+se llaman \emph{oraciones}.
+
+La \emph{semántica} de un lenguaje de primer orden viene dada por una
+\emph{estructura} para ese lenguaje. Consta de un \emph{dominio}, y a
+cada símbolo de constante se le asignan elementos de ese dominio. Los símbolos de función
+se interpretan mediante funciones, y los símbolos de relación, mediante relaciones
+sobre el dominio. Una función del conjunto de las variables en el dominio es
+una \emph{asignación de variables}. La relación de \emph{satisfacción}
+relaciona estructuras, asignaciones de variables y fórmulas;
+$\Sat{M}{!A}[s]$ se define por inducción sobre la estructura de~$!A$.
+$\Sat{M}{!A}[s]$ solo depende de la interpretación de los símbolos
+que aparecen realmente en~$!A$, y en particular no depende de $s$
+si $!A$ no contiene variables libres. Así, si $!A$ es una oración,
+$\Sat{M}{!A}$ si $\Sat{M}{!A}[s]$ para cualquier (o toda)~$s$.
+
+La relación de satisfacción es la base de todas las nociones semánticas. Una
+oración es \emph{válida}, $\Sat{{}}{!A}$, si se satisface en toda
+estructura. Una oración $!A$ es \emph{consecuencia lógica} de un conjunto de
+oraciones~$\Gamma$, $\Gamma \Entails !A$, si y solo si $\Sat{M}{!A}$ para todas las
+$\Struct{M}$ que satisfacen toda oración de~$\Gamma$. Un conjunto~$\Gamma$
+es \emph{satisfacible} si y solo si hay alguna estructura que satisface toda
+oración de~$\Gamma$; en caso contrario, es insatisfacible. Estas nociones están
+interrelacionadas; por ejemplo, $\Gamma \Entails !A$ si y solo si $\Gamma \cup \{\lnot
+!A\}$ es insatisfacible.

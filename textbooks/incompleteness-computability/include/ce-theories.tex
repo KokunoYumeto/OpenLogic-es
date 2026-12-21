@@ -1,0 +1,134 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[es]{inc}{cpi}{int}
+\olsection{Enumerabilidad computable y teorías axiomatizables}
+
+Hay una estrecha conexión entre los teoremas de incompletitud y la
+computabilidad. Esto debería resultar evidente por el hecho de que, para
+obtener las versiones teórico-demostrativas del primer y del segundo
+teoremas de incompletitud, primero tuvimos que desarrollar una buena parte de la
+teoría de las funciones computables. Tuvimos que definir las funciones recursivas
+primitivas, mostrar que podemos aritmetizar la demostrabilidad usando funciones
+recursivas primitivas, y mostrar que $\Th{Q}$ representa todas las funciones y relaciones
+recursivas primitivas, en particular la relación de
+demostración~$\Prf[\Th{T}]$ de cualquier teoría axiomatizable~$\Th{T}$. Dos de los
+supuestos del teorema de incompletitud son esencialmente supuestos
+sobre computabilidad. El supuesto de que $\Th{T}$ es axiomatizable
+significa que $\Th{T}$ está axiomatizada por un conjunto \emph{decidible} de
+axiomas. El supuesto de que $\Th{T}$ extiende a $\Th{Q}$ era necesario para
+garantizar que $\Th{T}$ representa todas las funciones y relaciones recursivas
+primitivas.
+
+De hecho, podemos generalizar los teoremas de incompletitud haciendo uso
+de ideas de la teoría de la computabilidad. Esto solo requiere que nuestro modelo
+de computación pueda manejar !!{formula}s y demostraciones. La aritmetización de la
+demostrabilidad muestra que los modelos de computación que directamente solo se aplican
+a números pueden hacerlo ---mediante la numeración de G\"odel---. Otros modelos de
+computabilidad pueden no requerir tanto trabajo, y pueden evitar todas las
+dificultades de codificar secuencias, !!{formula}s y !!{derivation}s por las que pasamos
+para mostrar que $\Prf[\Th{T}]$ es recursiva primitiva. Por ejemplo, una
+noción suficientemente general de máquina de Turing nos permitiría representar
+!!{formula}s y demostraciones directamente como secuencias de símbolos, incluyendo
+símbolos para las conectivas lógicas y los cuantificadores, !!{variable}s,
+!!{predicate}s, etc., como símbolos permitidos en la cinta.
+Seguirá siendo necesaria \emph{alguna} codificación, ya que las máquinas de Turing solo
+admiten un número finito de símbolos en su alfabeto, pero hay un número
+infinito de !!{variable}s, !!{constant}s, etc. De hecho, verificar
+todos los detalles necesarios para mostrar que hay una máquina de Turing
+que decide la relación de demostración sería mucho más complicado que
+mostrar que esta (entendida como una relación entre números de G\"odel) es
+recursiva primitiva.
+
+El supuesto de que $\Th{T}$ es axiomatizable puede generalizarse al
+supuesto de que el conjunto de teoremas de~$\Th{T}$ es !!{computably
+enumerable}. Si nuestro modelo de computabilidad requiere la numeración de G\"odel
+(por ejemplo, las funciones recursivas parciales), esto equivale a decir
+que
+\[
+  \Gn{\Th{T}} = \Setabs{\Gn{!A}}{\Th{T} \Proves !A}
+\]
+es !!{c.e.} Esto se sigue del supuesto de que $\Th{T}$ es
+axiomatizable.
+
+\begin{prop}\ollabel{prop:ax-theory-ce} Supongamos que $\Th{T}$ está
+axiomatizada por un conjunto decidible de axiomas~$\Gamma$. Entonces $\Th{T}$ es
+!!{c.e.}
+\end{prop}
+
+\begin{proof}
+  Informalmente, podemos enumerar computablemente todos los teoremas de~$\Th{T}$
+  recorriendo todas las demostraciones posibles en el lenguaje
+  de~$\Th{T}$ en el sistema de demostración que prefiramos. Los sistemas de
+  demostración aceptables tienen la propiedad de que puede decidirse si una disposición
+  de símbolos y !!{formula}s es una demostración correcta; por ejemplo, comprobar si
+  una supuesta aplicación dada de una regla de inferencia en deducción natural es
+  correcta es decidible. El supuesto de que $\Gamma$ es decidible
+  nos permite comprobar si una !!{derivation} correcta es !!a{derivation}
+  \emph{a partir de}~$\Gamma$. Por ejemplo, podemos comprobar, para cada supuesto abierto
+  de una !!{derivation} de deducción natural, que es un axioma en~$\Gamma$.
+  Si !!a{derivation} supera estas comprobaciones, damos como salida la !!{formula} final; esta
+  es un teorema de~$\Th{T}$.
+
+  Más formalmente, podemos proceder como sigue. Si $\Gn{\Gamma}$ es
+  recursivo primitivo, \tagrefs{prfAX/{inc:art:pax:prop:prf-prim-rec},
+  prfSC/{inc:art:plk:prop:prf-prim-rec},
+  prfND/{inc:art:pnd:prop:prf-prim-rec}} muestra
+  que el predicado de demostración $\Prf[\Gamma]$ es recursivo primitivo. Cuesta
+  poco esfuerzo verificar que la misma demostración muestra que, si
+  $\Gn{\Gamma}$ es computable, entonces $\Prf[\Gamma]$ es computable. Sea
+  $f(y) = \umin{x}{\Prf[\Gamma](x,y)}$. Obviamente, $f(y)\fdefined$ si y solo si
+  $y$ es el número de G\"odel de un teorema de~$\Th{T}$. Así,
+  $\Gn{\Th{T}}$ es el dominio de una función computable parcial y, por tanto,
+  es !!{c.e.} por \olref[cmp][thy][eqc]{thm:ce-equiv}.
+\end{proof}
+
+Quizá sorprenda que el recíproco de
+\olref{prop:ax-theory-ce} también sea verdadero: toda teoría !!{c.e.} es
+axiomatizable. Esto se demuestra usando lo que se conoce como «truco de Craig».
+
+\begin{prop}\ollabel{prop:ce-ax}
+Si\/ $\Th{T}$ es una teoría !!{c.e.}, entonces $\Th{T}$ es axiomatizable mediante un
+conjunto decidible (de hecho, recursivo primitivo) de axiomas.
+\end{prop}
+
+\begin{proof}
+  Como $\Th{T}$ es !!{c.e.}, hay una enumeración computable~$f$ de
+  ella. Podemos suponer que la enumeración es recursiva primitiva por
+  \olref[cmp][thy][eqc]{thm:ce-equiv},
+  caso~\olref[cmp][thy][eqc]{case:ran-prim}. Sea $!A_n$ el $n$-ésimo
+  elemento de esta enumeración. Consideremos el
+  conjunto
+  \[
+  \Gamma = \{!A_0, !A_1 \land !A_1, !A_2 \land (!A_2 \land !A_2), \dots\}
+  \]
+  Claramente, $\Gamma$ axiomatiza~$\Th{T}$, ya que todo teorema
+  de~$\Th{T}$ aparece como algún $!A_n$ en la enumeración y se sigue
+  de $!A_n \land \dots \land !A_n$ ($n+1$ copias de $!A_n$), que
+  es el $(n+1)$-ésimo elemento de $\Gamma$. $\Gamma$ también es decidible: para
+  comprobar si $!A \in \Gamma$, se determina si es de la forma $!B \land
+  (!B \land \dots \land !B)\dots)$ y, en tal caso, cuántos miembros de la conjunción
+  de~$!B$ contiene. Sea $n$ ese número. Si $!A$ no es una
+  conjunción de miembros idénticos, sea $n=0$ y $!B \ident !A$.
+  Entonces, $!A \in \Gamma$ si y solo si $!B \ident !A_{n}$
+
+  Más formalmente, podemos proceder como sigue. Sea  $f(n) = \Gn{!A_n}$
+  una enumeración recursiva primitiva de~$\Th{T}$. Verifíquese que las
+  funciones~$i$ y $b$ tales que $i(\Gn{A}) = n$ y $b(\Gn{A}) =
+  \Gn{B}$ son recursivas primitivas. $!A \in \Gamma$ si y solo si $b(\Gn{A}) =
+  f(i(\Gn{A}))$. Esta última expresión define un predicado recursivo
+  primitivo.
+\end{proof}
+
+\begin{prob}
+  Suponga que $f$ es una enumeración recursiva primitiva de algún conjunto de
+  números de G\"odel de !!{formula}s~$\Gamma$. Verifique que las funciones $b$
+  y~$i$ de la demostración de \olref{prop:ce-ax} son recursivas primitivas.
+\end{prob}
+
+\end{document}

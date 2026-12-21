@@ -1,0 +1,146 @@
+% !TeX root = ../wi-screen.tex
+
+\chapter{Introducción}
+
+La lógica clásica es muy útil, se usa ampliamente, tiene una larga
+historia y es relativamente sencilla.  Pero tiene limitaciones: por
+ejemplo, no trata (ni puede tratar) bien ciertas locuciones del
+lenguaje natural, como el tiempo verbal y el modo subjuntivo, ni ciertas
+construcciones como «Audrey sabe que $p$». Hace ciertos
+supuestos, por ejemplo, que toda oración es o verdadera o falsa
+y nunca ambas cosas.  Declara que algunas fórmulas son tautologías y que algunos
+argumentos son válidos, aunque estas tautologías y argumentos
+formalicen argumentos en inglés que algunos no consideran verdaderos o
+válidos, al menos no obviamente.  Así, parece que hay ejemplos en los que
+la lógica clásica no es lo bastante expresiva, o incluso en los que la lógica
+clásica se equivoca.
+
+Este libro trata algunas lógicas alternativas, \emph{no clásicas}.
+Estas lógicas no clásicas o bien son más expresivas que la
+lógica clásica o bien tienen tautologías o argumentos válidos distintos. Por
+ejemplo, la lógica temporal extiende la lógica clásica con operadores que
+expresan el tiempo verbal; las lógicas condicionales tienen un condicional
+adicional, distinto («si---entonces»), que no sufre las llamadas
+paradojas del condicional material.  Todas estas lógicas
+\emph{extienden} la lógica clásica con nuevos operadores o conectivas, y
+entran en la amplia categoría de las lógicas intensionales. Otras lógicas, como
+las lógicas plurivalentes, intuicionistas y paraconsistentes, tienen las
+mismas conectivas básicas que la lógica clásica, pero cuentan como válidas inferencias
+distintas.  En la lógica plurivalente y en la intuicionista, por ejemplo,
+la ley del tercero excluido $!A \lor \lnot !A$ deja de valer; en
+la lógica paraconsistente, la inferencia \emph{ex contradictione quodlibet},
+$\lfalse \Entails !A$ para~$!A$ arbitraria.
+
+Tras repasar los fundamentos de la lógica proposicional clásica en
+\zcref{part:classical}, comenzamos nuestra discusión de las lógicas no clásicas
+en \zcref{part:many-valued}. Allí relajaremos un supuesto que
+hace la lógica clásica: que todo es o verdadero o falso. Hay
+buenas razones para pensar que algunas oraciones del inglés no son
+ni lo uno ni lo otro ---tienen algún valor de verdad intermedio---. Ejemplos de esto
+son las oraciones que involucran vaguedad («Mary es rica»), las oraciones cuya
+verdad aún no está determinada («Mañana habrá una batalla
+naval») y ---un caso importante para los filósofos--- las oraciones que
+son paradójicas, como «Esta oración es falsa». Una de las
+primeras lógicas no clásicas permite valores de verdad además de los
+clásicos «verdadero» y «falso»; se llaman \emph{plurivalentes}.
+Las tratamos en \zcref{part:many-valued}.
+
+Las lógicas modales son extensiones de la lógica clásica mediante los operadores $\Box$
+(«caja») y $\Diamond$ («diamante»), que se aplican a !!{formula}s.
+Intuitivamente, $\Box$ puede leerse como «necesariamente» y $\Diamond$ como
+«posiblemente», así que $\Box p$ es «$p$ es necesariamente verdadera» y $\Diamond
+p$ es «$p$ es posiblemente verdadera». Como la necesidad y la posibilidad son
+nociones metafísicas fundamentales, la lógica modal tiene obviamente un gran
+interés filosófico. Permite la formalización de principios
+metafísicos como «$\Box p \lif p$» (si $p$ es necesaria, es
+verdadera) o «$\Diamond p \lif \Box\Diamond p$» (si $p$ es posible,
+es necesariamente posible).
+
+Para la lógica que corresponde a la interpretación de $\Box$ como
+«necesariamente», esta semántica es relativamente sencilla: en lugar de
+asignar valores de verdad a las !!{propositional variable}s, una
+interpretación~$\mModel{M}$ les asigna un conjunto de «mundos»
+---intuitivamente, aquellos mundos~$w$ en los que $p$ se interpreta como
+verdadera---. Sobre la base de tal interpretación, podemos definir una
+relación de satisfacción. La definición de esta relación de satisfacción
+hace que $\Box !A$ se satisfaga en un mundo~$w$ si y solo si $!A$ se satisface en
+\emph{todos} los mundos: $\mSat{M}{\Box !A}[w]$ si y solo si $\mSat{M}{!A}[v]$ para
+todos los mundos~$v$. Esto corresponde a la idea de Leibniz de que lo que es
+necesariamente verdadero es lo que es verdadero en todo mundo posible.
+
+«Necesariamente» no es la única manera de interpretar el operador $\Box$,
+pero es la estándar ---«necesariamente» y «posiblemente» son las
+llamadas modalidades \emph{aléticas}---. Otras interpretaciones leen $\Box$
+como «se sabe (por alguna persona~$A$) que», como «alguna persona $A$
+cree que», «debería ser el caso que» o «siempre
+será verdad que». Estas son modalidades epistémicas, doxásticas, deónticas y
+temporales, respectivamente. Distintas interpretaciones de $\Box$
+harán lógicamente verdaderas distintas !!{formula}s, y declararán válidas distintas
+inferencias. Por ejemplo, todo lo necesario y todo lo
+sabido es verdadero, así que $\Box !A \lif !A$ es una verdad lógica en las interpretaciones
+alética y epistémica. En cambio, no todo lo que se cree
+ni todo lo que debería ser el caso es efectivamente el caso, así que
+$\Box !A \lif !A$ no es una verdad lógica en las interpretaciones doxástica o
+deóntica. Tratamos las lógicas modales en general en
+\zcref{part:modal1,part:modal2} y las lógicas epistémicas en particular en
+\zcref{part:epistemic}.
+
+Para tratar las distintas interpretaciones de los operadores
+modales, la semántica se extiende con una relación entre mundos, la
+llamada relación de accesibilidad.  Entonces $\mSat{M}{\Box !A}[w]$ si
+$\mSat{M}{!A}[v]$ para todos los mundos~$v$ que son accesibles desde~$w$.
+La semántica resultante es muy versátil y potente, y la idea
+básica puede usarse para dar interpretaciones semánticas a lógicas basadas
+en otros operadores intensionales. Una de esas lógicas es una pariente cercana de la
+lógica modal llamada lógica temporal. En lugar de tener una sola modalidad
+$\Box$ (más su dual $\Diamond$), tiene \emph{operadores temporales}
+como «siempre $P$», «$p$ será verdadera», etc. Los estudiamos en
+\zcref{part:temporal}.
+
+Mientras que el condicional material se lee mejor como un condicional indicativo
+del inglés («Si $p$ es verdadera, entonces $q$ es verdadera»), los condicionales
+subjuntivos están en modo subjuntivo: «si $p$ fuera verdadera, entonces $q$
+sería verdadera». Mientras que un condicional material con antecedente falso
+es verdadero, un condicional subjuntivo no tiene por qué serlo; por ejemplo, «si los humanos tuvieran
+cola, podrían volar». En \zcref{part:counterfactuals},
+tratamos las lógicas de los condicionales contrafácticos.
+
+La lógica intuicionista es una lógica constructiva basada en la rama de
+la matemática constructiva de L. E. J. Brouwer. La lógica intuicionista es
+filosóficamente interesante por esta razón ---desempeña un papel importante
+en las concepciones constructivas de la matemática---, pero también fue propuesta
+como una lógica superior a la lógica clásica por el influyente filósofo
+inglés Michael Dummett en el siglo XX. Como se ha mencionado antes,
+la lógica intuicionista es no clásica porque tiene menos inferencias
+y teoremas válidos; por ejemplo, $!A \lor \lnot !A$ y $\lnot\lnot !A
+\lif !A$ no valen en general. Intuitivamente, esto es una consecuencia del
+principio intuicionista de que algo no debería contar como verdadero ---uno
+no debería afirmarlo--- a menos que tenga una demostración de ello. Y
+obviamente hay casos en los que no tenemos ni una demostración de~$!A$ ni una
+demostración de~$\lnot !A$. A la lógica intuicionista se le puede dar una semántica
+relacional muy parecida a la de la lógica modal. La tratamos en
+\zcref{part:intuitionistic}.
+
+Uno de los rasgos más extraños de la lógica clásica es el principio de
+explosión: de una contradicción se sigue cualquier cosa. Este principio
+se desprende de la manera en que establecemos la semántica de la lógica clásica, pero
+es \emph{muy} contraintuitivo y va en contra de lo que realmente hacemos
+cuando razonamos. Al fin y al cabo, cuando uno descubre que algunas cosas que
+cree son contradictorias, ¡no pasa (normalmente) a concluir
+afirmaciones arbitrarias por el hecho de que se siguen de sus creencias!{} Esto ha llevado
+a los lógicos a desarrollar sistemas de lógica en los que la inferencia \emph{ex
+contradictione, quodlibet} queda bloqueada. Algunos de ellos son simplemente
+debilitamientos adicionales de la lógica clásica, diseñados solo para deshacerse de la
+explosión. Otros tienen una motivación más filosófica. Parte de lo que hace
+extraño el principio de explosión es que, cuando declara que $!A$
+y $\lnot !A$ juntas implican $!B$, no hay conexión alguna
+entre las premisas y la conclusión.  ¿Y no debería haber tal
+conexión en todo argumento válido? ¿No deberían las premisas ser
+\emph{relevantes} para la conclusión?  Esto lleva a la llamada lógica
+\emph{relevante} (o \emph{de la relevancia}). Otra motivación es la
+posición filosófica llamada \emph{dialeteísmo:} la creencia de que
+puede haber contradicciones verdaderas.  (Si usted cree que las contradicciones
+pueden ser verdaderas, entonces no querrá que impliquen cualquier cosa
+en absoluto, por ejemplo, algo falso.) Todas estas lógicas caen bajo el
+término general \emph{paraconsistente}. Tratamos las lógicas paraconsistentes
+en \zcref{part:paraconsistent}.

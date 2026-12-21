@@ -1,0 +1,38 @@
+Las \textbf{funciones recursivas parciales} son aquellas que pueden definirse
+a partir de las funciones básicas $\Zero$, $\Succ$, $\Proj{i}{j}$ usando
+composición, recursión primitiva y búsqueda no acotada. Tales
+definiciones pueden codificarse a su vez como números. Cuando se fija una
+codificación adecuada y una función recursiva parcial~$f$ tiene el código~$e$,
+llamamos a $e$ un \textbf{índice} de~$f$ y denotamos $f$ también por~$\cfind{e}$.
+No solo las definiciones de funciones, sino también las computaciones de funciones
+aplicadas a argumentos pueden codificarse como números. La propiedad de decidir
+si $s$ codifica la computación de $\cfind{e}$ aplicada al argumento
+$x$, $T(e, x, s)$, y la función que, dado como entrada un código~$s$ de una
+computación, devuelve la salida de esa computación, $U(s)$,
+son ambas recursivas primitivas. Así, tenemos $\cfind{e}(x) \simeq
+U(\umin{s}{T(e,x,s)})$. Este es el \textbf{teorema de la forma normal
+de Kleene}.
+
+El teorema de la forma normal de Kleene se aplica en realidad no solo a las funciones
+recursivas parciales, sino a cualquier modelo de computabilidad conocido. Por ejemplo,
+también es cierto para las máquinas de Turing que sus definiciones y
+computaciones pueden codificarse como números de tal modo que se cumple el teorema
+de la forma normal de Kleene. La indexación de las funciones computables
+parciales mediante el teorema de la forma normal de Kleene permite así una investigación muy
+general de las funciones computables. Esta área de investigación se
+llama \textbf{teoría de la computabilidad}. Entre sus resultados están que
+hay una función recursiva parcial universal binaria~$\fn{Un}$ tal
+que $\fn{Un}(e,x) \simeq \cfind{e}(x)$, que no hay ninguna función computable universal
+total, y que la cuestión de si
+$\cfind{e}(x)$ está definida es indecidible (el \textbf{problema
+de la parada}). El \textbf{conjunto de autoparada}~$K = \Setabs{e}{\cfind{e}(e)
+\text{ está definida}}$ es otro ejemplo de conjunto de números naturales
+que es indecidible. Sin embargo, es \textbf{computablemente enumerable},
+es decir, es la imagen de una función computable.
+
+Mediante la numeración de G\"odel, la teoría de la computabilidad puede usarse para dar formulaciones muy
+generales de los teoremas de G\"odel sobre la indecidibilidad y la
+incompletitud de las teorías. Podemos demostrar, usando resultados de la
+teoría de la computabilidad, que toda teoría $\omega$-consistente que
+representa todas las relaciones recursivas primitivas es indecidible, y que
+cuando tal teoría es computablemente enumerable, tiene que ser incompleta.

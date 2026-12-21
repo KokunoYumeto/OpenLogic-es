@@ -1,0 +1,163 @@
+% !TeX root = ../ic-screen.tex
+
+\chapter{Prefacio}
+
+Los teoremas de incompletitud de G\"odel están entre los resultados más
+célebres de la lógica matemática, si no de las matemáticas. El primero de
+ellos afirma, a grandes rasgos, que las teorías matemáticas axiomatizadas que pueden
+llevar a cabo una cantidad mínima de aritmética son o bien inconsistentes
+(triviales, demuestran todo) o bien incompletas. En otras palabras, si una
+teoría matemática puede escribirse de manera compacta (está
+axiomatizada), es lo bastante fuerte para enunciar y demostrar algunos hechos básicos
+sobre los números naturales, y no contiene contradicciones que la
+harían inútil, siempre hay enunciados en el lenguaje de la
+teoría que esta no decide, es decir, oraciones~$A$ tales que la teoría
+no demuestra ni $A$ ni~$\lnot A$. (Este es el primer teorema de
+incompletitud.)
+
+Este resultado fue históricamente sorprendente, ya que podría
+entenderse como que nunca podremos escribir una teoría axiomática que
+«capture» todas las verdades matemáticas ---al menos si exigimos que
+lo que se sigue de la teoría deba verificarse mediante una !!{derivation} finita
+o demostración cuya corrección podamos comprobar mecánicamente---. Una
+consecuencia del resultado es que la verdad matemática es indecidible:
+no puede haber una manera mecánica de decidir, dado un enunciado de una
+teoría matemática, si se sigue de los axiomas. Otra
+consecuencia es que las teorías matemáticas que son suficientemente fuertes y
+consistentes no pueden \emph{demostrar} su propia consistencia ---al menos con
+la manera más directa de formalizar el enunciado de la
+consistencia de la teoría en la propia teoría---. (Este es el segundo
+teorema de incompletitud.)
+
+Suponiendo un conocimiento mínimo de lógica formal por parte del
+lector, en realidad no es difícil enunciar y demostrar los dos primeros de
+estos resultados. De hecho, lo hacemos más adelante, en \zcref{inc:int::chap}. Pero
+la versión del resultado que demostramos hace supuestos más fuertes, para la
+primera incompletitud, de los que realmente se necesitan. Tampoco mostramos que
+estos supuestos se cumplan para las teorías discutidas, y las demostraciones no son
+constructivas: muestran que las teorías son incompletas, pero no
+dan ejemplos de oraciones que la teoría deje sin decidir. Hacer
+esto en detalle requiere más conocimientos previos.
+
+En \zcref{cmp:rec::chap,inc:art::chap,inc:req::chap} proporcionamos estos
+conocimientos: discutimos un modelo de computabilidad (las funciones
+recursivas primitivas), mostramos que, asignando números a los símbolos,
+podemos «aritmetizar» la sintaxis y la teoría de la demostración de las teorías
+aritméticas usando funciones y relaciones recursivas primitivas, y
+finalmente que la muy simple teoría aritmética~$\Th{Q}$
+«representa» todas las funciones y relaciones recursivas primitivas.
+
+Con estos conocimientos es posible entonces enunciar y demostrar los
+teoremas de incompletitud con el mismo nivel de detalle con el que lo haría cualquier exposición
+matemática minuciosa de estos resultados. En
+\zcref{inc:inp::chap} demostramos la versión original de G\"odel del primer
+teorema de incompletitud, la versión mejorada de Rosser, el segundo
+teorema de incompletitud, así como el teorema de L\"ob y el teorema de
+Tarski sobre la indefinibilidad de la verdad.
+
+Los fenómenos de incompletitud están estrechamente ligados a la noción de
+computabilidad. El teorema de incompletitud se aplica a teorías que pueden
+generarse computablemente a partir de conjuntos computables de axiomas. La mecánica
+de la aritmetización de la sintaxis requiere un modelo de computación
+(las funciones recursivas) para precisar los detalles. Y el propio resultado
+está estructuralmente relacionado con un resultado famoso de la teoría de la
+computabilidad, a saber, el teorema de Church y Turing de que el problema de la parada es
+indecidible. Así que es natural dar una
+descripción y una demostración alternativas del teorema de incompletitud que
+hagan uso de la teoría de la computabilidad. Lo hacemos en \zcref{comp-inc:chap}
+tras introducir la teoría básica de las funciones computables parciales
+y de los conjuntos decidibles y computablemente enumerables.
+
+Que las teorías de la aritmética sean incompletas significa que tienen modelos
+que no solo no se parecen al «modelo estándar» de los números
+naturales, sino que hacen falsas oraciones que son verdaderas en el modelo
+estándar. La estructura de tales modelos es en sí misma un área interesante de
+investigación. Ofrecemos un breve vistazo de ella en \zcref{mod:chap}.
+
+Los teoremas de incompletitud se refieren, en primer lugar, a teorías
+formuladas y axiomatizadas en lenguajes de primer orden, y para las que
+suponemos las relaciones habituales de consecuencia y de demostrabilidad de primer orden. Por el
+teorema de completitud de G\"odel, sabemos que los sistemas de demostración que tenemos
+para la lógica de primer orden y para las teorías axiomatizadas en ella son tan fuertes como
+queremos que sean: demuestran todo lo que se sigue de los
+axiomas. En cierto sentido, los teoremas de incompletitud dicen que es precisamente
+esta característica de la lógica de primer orden la que nos impide escribir
+teorías matemáticas que «resuelvan toda cuestión». Una salida
+natural sería adoptar una lógica más fuerte, con una relación de consecuencia
+más fuerte que sí lo haga: la lógica de segundo orden. Discutimos sus propiedades
+más importantes en \zcref{sol:chap}: es lo bastante fuerte para caracterizar
+la verdad aritmética y es mucho más expresiva que la lógica de primer
+orden. La aritmética de segundo orden es completa. Pero muchos resultados que valen
+para la lógica de primer orden (como los teoremas de compacidad y de L\"owenheim--Skolem)
+fallan en la lógica de segundo orden.
+
+Este libro introduce explícitamente las funciones recursivas como modelo de
+computabilidad. La representabilidad en $\Th{Q}$ también puede tomarse como un
+modelo de computabilidad y, por el camino, (casi) mostramos que es
+equivalente a las funciones recursivas. El libro complementario
+\href{https://slc.openlogicproject.org/}{\emph{Sets, Logic, Computation}}
+discute el modelo de computación de las máquinas de Turing. En
+\zcref{lambda:chap} introducimos otro modelo más de computabilidad:
+el cálculo lambda (no tipado).
+
+\section*{Notas para profesores}
+
+Este es un libro de texto sobre los teoremas de incompletitud de G\"odel y la teoría de las
+funciones recursivas. Lo uso como texto principal cuando enseño Philosophy 479
+(Logic III) en la Universidad de Calgary. Se basa en material del
+\href{https://openlogicproject.org}{Open Logic Project}.
+
+Como su nombre indica, el curso es el tercero de una secuencia, así que
+se espera que los estudiantes (y, por tanto, los lectores de este libro) estén familiarizados
+ya con la lógica de primer orden. (Logic~I usa el texto
+\href{https://forallx.openlogicproject.org}{\emph{forall x: Calgary}},
+y Logic~II, otro libro de texto basado en el OLP,
+\href{https://slc.openlogicproject.org}{\emph{Sets, Logic,
+Computation}}.) El material que se presupone de Logic~II, sin embargo, está
+incluido como \zcref{fol:chap,nd:chap}, y no es absolutamente
+necesario presuponer más que eso como base para un curso basado en
+este libro.
+
+Logic III es un curso de trece semanas, con tres horas por semana.
+Esto suele bastar para cubrir el material de
+\zcref{inc:int::chap,cmp:rec::chap,inc:art::chap,inc:req::chap,inc:inp::chap}
+y uno o dos de \zcref{comp-inc:chap,mod:chap,sol:chap,lambda:chap},
+según el interés de los estudiantes. Puede que quiera dedicar más tiempo a los
+fundamentos de la lógica de primer orden y, sobre todo, a la deducción natural, si
+los estudiantes no están ya familiarizados con ella. Tenga en cuenta que, cuando se discute la demostrabilidad
+en teorías aritméticas (como $\Th{Q}$ y $\Th{PA}$) en el texto principal,
+las demostraciones de las afirmaciones de demostrabilidad no se dan usando
+un sistema de !!{derivation} específico. Más bien, que ciertas afirmaciones se sigan
+de los axiomas mediante la lógica de primer orden se justifica intuitivamente.
+Sin embargo, \zcref{deriv:chap} contiene varios ejemplos de !!{derivation}s reales
+de deducción natural a partir de los axiomas de~$\Th{Q}$.
+\zcref[S]{inc:art::chap} lleva a cabo la aritmetización de la sintaxis para la
+deducción natural. Esta es quizá una característica única de este libro; la mayoría de los
+demás textos solo lo hacen para !!{derivation}s axiomáticas. Estas son mucho
+más fáciles de codificar, pero con ellas es mucho más difícil dar demostraciones.
+
+\section*{Agradecimientos}
+
+El material del OLP usado en
+\zcref{inc:int::chap,cmp:rec::chap,inc:art::chap,inc:req::chap,inc:inp::chap,comp-inc:chap,lambda:chap}
+se basó originalmente en las notas de clase de Jeremy Avigad sobre
+«Computability and Incompleteness», que él aportó al OLP.
+He revisado y ampliado considerablemente este material. Las notas de clase,
+por ejemplo, basaban las teorías de la aritmética en un sistema de !!{derivation} axiomático. Aquí
+usamos el sistema estándar de deducción natural de Gentzen (descrito en
+\zcref{nd:chap}), que requiere tratar los árboles de manera recursiva
+primitiva (en \zcref{cmp:rec:tre:sec}) y un enfoque más complicado
+de la aritmetización de las !!{derivation}s (en
+\zcref{inc:art:pnd:sec}). El material de \zcref{lambda:chap} fue también
+ampliado por Zesen Qian durante su estancia en Calgary como becario de verano
+de Mitacs.
+
+El material del OLP sobre teoría de modelos y modelos de la aritmética en
+\zcref{mod:chap} se tomó originalmente de las notas de clase de Aldo Antonelli
+sobre «The Completeness of Classical Propositional and Predicate
+Logic», que él aportó al OLP antes de su prematura muerte en
+2015.
+
+Las biografías de lógicos de \zcref{bios:chap} y buena parte del
+material de \zcref{nd:chap} se deben originalmente a Sam Burns.
+Dana H\"agg trabajó originalmente en el material de \zcref{fol:chap}.

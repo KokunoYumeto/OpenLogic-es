@@ -1,0 +1,347 @@
+% !TeX root = ./settheory-screen.tex
+% settheory.tex
+%
+% driver file settheory.tex to produce text
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{Resumen}\addcontentsline{toc}{section}{Resumen}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{Preludio}
+
+\olchapter{his}{set}{Historia y mitología}
+
+Para entender la importancia filosófica de la teoría de conjuntos,
+ayudará tener alguna idea de por qué surgió siquiera la teoría de conjuntos. Para entender
+eso, ayudará pensar un poco en la historia y la
+mitología de las matemáticas. Así que, antes de empezar siquiera a discutir la teoría
+de conjuntos, empezaremos con una «historia» muy breve. Pero ponemos
+esto entre comillas irónicas, porque es muy breve, extremadamente selectiva
+y algo discutible.
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{Hoja de ruta}
+
+Parte de la moraleja de la sección anterior es que la historia de las
+matemáticas la escribieron en gran medida los vencedores. Tenían sus propios
+intereses que defender; intereses filosóficos y matemáticos. El estudio serio de la
+historia de las matemáticas es seriamente difícil (y gratificante), y la
+lechuza de Minerva solo emprende el vuelo al anochecer.
+
+Con todo, es indiscutible que los resultados «patológicos»
+supusieron el desarrollo de nuevas y fascinantes herramientas matemáticas, y una
+revisión de los estándares del rigor matemático. Por ejemplo,
+exigieron pensar el continuo (la «recta real») de una manera
+particular, y pensar las funciones como aplicaciones punto a punto. Y, en
+último término, el pleno desarrollo de todas estas herramientas exigió el desarrollo
+riguroso de la teoría de conjuntos. El resto de este libro explicará parte de
+ese desarrollo.
+
+\Olref[sfr][][]{part} presentará una versión de la teoría \emph{ingenua} de
+conjuntos, que basta holgadamente para desarrollar toda la matemática
+que acabamos de describir. Esto llevará un tiempo. Pero, al final de
+\olref[sfr][][]{part}, estaremos en condiciones de entender cómo
+tratar los números reales como ciertos conjuntos, y cómo tratar las funciones sobre
+ellos ---incluidas las curvas que llenan el espacio--- como conjuntos \emph{adicionales}.
+
+Pero la \emph{ingenuidad} de esta teoría de conjuntos se hará patente en
+\olref[sth][][]{part}, cuando nos encontremos con las paradojas de la teoría de conjuntos y
+con la necesidad sentida de describir las cosas con mucha más precisión. En ese momento
+necesitaremos desarrollar un tratamiento axiomático de los conjuntos, que podamos
+usar para recuperar todos nuestros resultados ingenuos, a la vez que (con suerte)
+evitamos las paradojas. (La lechuza del rigor matemático también emprende el vuelo solo
+al anochecer.)
+
+\OLEndChapterHook
+
+\olpart{sfr}{Teoría ingenua de conjuntos}
+
+\section*{Introducción a \Olref[sfr][][]{part}}
+
+En \olref[sfr][][]{part} consideraremos los conjuntos de una manera ingenua,
+informal. \Olref[sfr][set][]{chap} introducirá la idea básica de que los conjuntos
+son colecciones consideradas extensionalmente, e introducirá algunas operaciones muy
+básicas. Luego \zcref[range]{sfr:rel::chap,sfr:fun::chap}
+explicarán cómo la teoría de conjuntos nos permite hablar de relaciones y
+(por tanto) de funciones.
+
+\zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} considerarán después algunos de los
+primeros logros de la teoría ingenua de conjuntos. En
+\olref[sfr][siz][]{chap} exploramos cómo comparar conjuntos en cuanto
+a su tamaño. En \olref[sfr][arith][]{chap} exploramos cómo se podrían
+reducir los enteros, los racionales y los reales a la teoría de conjuntos más
+la aritmética básica. En \olref[sfr][infinite][]{chap} consideramos cómo se podría
+implementar la aritmética básica dentro de la teoría de conjuntos.
+
+Repitámoslo: todo esto se hará de manera \emph{ingenua}. Pero todo
+lo que hacemos en \olref[sfr][][]{part} puede hacerse con perfecto rigor, en
+la teoría formal de conjuntos que introducimos en \olref[sth][][]{part}.
+
+\olchapter{sfr}{set}{Primeros pasos}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{Relaciones}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{Funciones}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{El tamaño de los conjuntos}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{Aritmetización}
+
+En \olref[his][set][]{chap} consideramos algunos de los antecedentes
+históricos de \emph{por qué} tenemos siquiera una teoría de conjuntos.
+\zcref[range]{sfr:set::chap,sfr:siz::chap} recorrieron después
+algunos principios de la teoría ingenua de conjuntos. Así que ahora entendemos,
+de manera ingenua, cómo construir relaciones y funciones y comparar los
+tamaños de los conjuntos, y \emph{cosas así}.
+
+Con esto en nuestro haber, podemos abordar algunos de los primeros
+logros de la teoría de conjuntos, al reducir (en cierto sentido) grandes porciones
+de la matemática a la teoría de conjuntos y la aritmética. Ese es el objetivo de este
+capítulo.
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{Conjuntos infinitos}
+
+En el capítulo anterior mostramos cómo construir un montón de
+cosas ---enteros, racionales y reales--- suponiendo algo de teoría ingenua
+de conjuntos y los números naturales. La pregunta de este capítulo es: ¿podemos
+construir el conjunto de los números naturales \emph{mismo} usando la teoría
+de conjuntos?
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{La concepción iterativa}
+
+\section*{Introducción a \Olref[sth][][]{part}}
+
+\Olref[sfr][][]{part} discutió los conjuntos de una manera ingenua, informal. Ha
+llegado el momento de precisar esto y de proporcionar una teoría formal de los conjuntos.
+Ese es el objetivo de \olref[sth][][]{part}.
+
+Nuestra teoría formal es una teoría de primer orden con un único predicado
+binario, $\in$. Estableceremos varios axiomas que rigen el
+comportamiento de la relación de pertenencia. Sin embargo, introduciremos estos
+axiomas solo a medida que los necesitemos, y consideraremos cómo podríamos justificarlos a medida que
+nos los encontremos. Como resultado, introduciremos nuestros axiomas
+\emph{a lo largo de} los capítulos siguientes.
+
+Puede, no obstante, resultar útil al lector tener una lista de todos los
+axiomas en un solo lugar. Así que he aquí \emph{todos} los axiomas que
+consideraremos en \olref[sth][][]{part}. Como en \olref[sfr][][]{part}, la
+elección de letras minúsculas y mayúsculas se guía únicamente por la
+legibilidad:
+
+\begin{defish}
+\emph{Extensionalidad.}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{Unión.}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+es decir, $\bigcup A$ existe para cualquier conjunto~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Pares.}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+es decir, $\{a, b\}$ existe para cualesquiera $a$ y~$b$.
+\end{defish}
+
+\begin{defish}
+\emph{Conjuntos potencia.}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+es decir, $\Pow{A}$ existe para cualquier conjunto~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Infinito.}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+es decir, hay un conjunto que tiene a $\emptyset$ como !!{element} y que
+es cerrado bajo $x \mapsto x \cup \{x\}$.
+\end{defish}
+
+\begin{defish}
+\emph{Fundación.}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+es decir, $A = \emptyset$ o $(\exists b \in A)A\cap b = \emptyset$.
+\end{defish}
+
+\begin{defish}
+\emph{Buen orden.}
+Para todo conjunto $A$, hay una relación que ordena bien $A$.
+(Escribirlo en lógica de primer orden es demasiado engorroso como para molestarse.)
+\end{defish}
+
+\begin{defish}
+\emph{Esquema de separación.}
+Para cualquier fórmula $\phi(x)$ que no contenga~«$S$»:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+es decir, $\Setabs{x \in A}{\phi(x)}$ existe para cualquier conjunto~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Esquema de reemplazo.} Para cualquier fórmula $\phi(x, y)$ que no contenga~«$B$»:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+es decir, $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ existe para cualquier $A$, si $\phi$ es «funcional».
+\end{defish}
+
+En ambos esquemas, las fórmulas pueden contener parámetros. De hecho,
+a lo largo de \olref[sth][][]{part} seguimos la convención de que cualquier
+fórmula puede contener parámetros. (Véase
+\olref[sfr][infinite][induction]{sec} para recordar qué significa
+decir que una fórmula puede contener parámetros.)
+
+\begin{description}
+\item[$\Zminus$] es Extensionalidad, Unión, Pares, Conjuntos potencia, Infinito, Separación.
+\item[$\Z$] es $\Zminus$ más Fundación.
+\item[$\ZFminus$] es $\Z$ más Reemplazo.
+\item[$\ZF$] es $\ZFminus$ más Fundación.
+\item[$\ZFC$] es $\ZF$ más Buen orden.
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{Pasos hacia $\Z$}
+
+En el capítulo anterior consideramos la concepción iterativa de
+conjunto. En este capítulo intentaremos extraer la mayoría de los axiomas de
+la teoría de conjuntos de Zermelo, es decir,~$\Z$. El enfoque está \emph{enteramente}
+inspirado en \citet{Boolos1971},  \citet{Scott1974} y
+\citet{Shoenfield:AST}.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{Aritmética cardinal}
+
+En \olref[sth][cardinals][]{chap} desarrollamos una teoría de los cardinales.
+Nuestro siguiente paso es esbozar una teoría de la aritmética cardinal. Este
+capítulo resume brevemente algunos de los hechos elementales, y luego
+señala algunas de las dificultades, que resultan ser fascinantes
+y filosóficamente ricas.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{Apéndice}\addcontentsline{toc}{part}{Apéndice}
+\def\figurename{Fig.}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{Biografías}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

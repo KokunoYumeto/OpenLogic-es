@@ -1,0 +1,36 @@
+El \emph{teorema de completitud} es el recíproco del \emph{teorema de
+  corrección}. En una de sus formas afirma que si $\Gamma \Entails !A$,
+entonces $\Gamma \Proves !A$; en otra, que si $\Gamma$ es consistente,
+entonces es satisfacible. Demostramos la segunda forma (y derivamos la
+primera a partir de la segunda). La demostración es complicada y
+requiere varios pasos. Partimos de un conjunto consistente~$\Gamma$.
+Primero añadimos infinitos símbolos de constante nuevos~$c_i$, así como
+fórmulas de la forma $\lexists[x][!A(x)] \lif !A(c)$, donde cada
+fórmula~$!A(x)$ con una variable libre del lenguaje ampliado se empareja
+con una de las constantes nuevas. El resultado es un conjunto
+consistente \emph{saturado} de oraciones que contiene a~$\Gamma$. Sigue
+siendo consistente. Ahora tomamos ese conjunto y lo ampliamos hasta un
+\emph{conjunto completo y consistente}. Un conjunto completo y
+consistente tiene la agradable propiedad de que, para cualquier
+oración~$!A$, o bien $!A$ o bien $\lnot !A$ está en el conjunto (pero
+nunca ambas). Como partimos de un conjunto saturado, tenemos ahora un
+conjunto de oraciones~$\Gamma^*$ saturado, completo y consistente que
+incluye a~$\Gamma$. A partir de este conjunto es posible definir una
+estructura~$\Struct{M}$ tal que $\Sat{M(\Gamma^*)}{!A}$ si y solo si
+$!A \in \Gamma^*$. En particular, $\Sat{M(\Gamma^*)}{\Gamma}$, es decir,
+$\Gamma$ es satisfacible. Si está presente $=$, la construcción es algo
+más compleja.
+
+Del teorema de completitud se siguen dos corolarios importantes. El
+\emph{teorema de compacidad} afirma que $\Gamma \Entails !A$ si y solo
+si $\Gamma_0 \Entails !A$ para algún $\Gamma_0 \subseteq \Gamma$ finito.
+Una formulación equivalente es que $\Gamma$ es satisfacible si y solo si
+todo $\Gamma_0 \subseteq \Gamma$ finito es satisfacible. El teorema de
+compacidad es útil para demostrar la existencia de estructuras con
+ciertas propiedades. Por ejemplo, podemos usarlo para mostrar que hay
+modelos infinitos de toda teoría que tenga modelos finitos
+arbitrariamente grandes. Esto significa, en particular, que la finitud
+no puede expresarse en la lógica de primer orden. El segundo corolario,
+el \emph{teorema de L\"owenheim-Skolem}, afirma que todo $\Gamma$
+satisfacible tiene un modelo numerable. Muestra a su vez que la no
+numerabilidad no puede expresarse en la lógica de primer orden.

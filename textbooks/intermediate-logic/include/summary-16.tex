@@ -1,0 +1,31 @@
+La demostración de los teoremas de incompletitud requiere que tengamos una manera
+de hablar de la demostrabilidad en una teoría (como $\Th{PA}$) en el
+lenguaje de la propia teoría, es decir, en el lenguaje de la
+aritmética. Pero el lenguaje de la aritmética solo trata de números,
+no de fórmulas ni de !!{derivation}s.  La solución a este problema es
+definir una correspondencia sistemática de las !!{formula}s y las !!{derivation}s con
+números. El número asociado a !!a{formula} o a !!a{derivation}
+se llama su \textbf{número de G\"odel}.  Si $!A$ es !!a{formula},
+$\Gn{!A}$ es su número de G\"odel. Mostramos que operaciones importantes sobre
+!!{formula}s se convierten en funciones recursivas
+primitivas sobre los respectivos números de
+G\"odel. Por ejemplo, $\Subst{!A}{t}{x}$, la operación de
+sustituir por un término~$t$ cada aparición libre de~$x$ en~$!A$,
+corresponde a una función aritmética $\fn{subst}(n,m,k)$ que, si se
+aplica a los números de G\"odel de $!A$, $t$ y $x$, da el
+número de G\"odel de~$\Subst{!A}{t}{x}$. En otras palabras,
+$\fn{subst}(\Gn{!A}, \Gn{t}, \Gn{x}) = \Gn{\Subst{!A}{t}{x}}$.
+Del mismo modo, las propiedades de las !!{derivation}s
+se convierten en relaciones recursivas primitivas sobre los respectivos números
+de G\"odel.  En particular, la propiedad $\fn{Deriv}(n)$, que se cumple
+de~$n$ si este es el número de G\"odel de una !!{derivation} correcta en
+deducción natural, es recursiva primitiva.  Mostrar que estas son
+recursivas primitivas requirió bastante trabajo, y a veces algo de
+ingenio, y dependió esencialmente del hecho de que operar con
+secuencias es recursivo primitivo.  Si una teoría~$\Th{T}$ es
+!!{decidable}, podemos usar $\fn{Deriv}$ para definir una relación
+!!{decidable} $\Prf[\Th{T}](n, m)$ que se cumple si $n$ es el número de G\"odel
+de !!a{derivation} de la !!{sentence} con número de G\"odel~$m$
+a partir de~$\Th{T}$.  Esta relación es recursiva primitiva si el conjunto de
+axiomas de~$\Th{T}$ lo es, y meramente recursiva general si los axiomas
+de~$\Th{T}$ son !!{decidable}s pero no recursivos primitivos.

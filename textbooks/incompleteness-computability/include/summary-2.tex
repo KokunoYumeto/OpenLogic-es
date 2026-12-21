@@ -1,0 +1,46 @@
+Para mostrar que $\Th{Q}$ representa todas las funciones computables,
+necesitamos un modelo preciso de computabilidad que podamos tomar como base
+de una demostración.  Hay, por supuesto, muchos modelos de computabilidad, como
+las máquinas de Turing. Un modelo que desempeña un papel importante
+históricamente ---es uno de los primeros modelos propuestos, y es también el
+que usó el propio G\"odel--- es el de las \textbf{funciones
+recursivas}.  Las funciones recursivas son una clase de funciones
+aritméticas ---es decir, su dominio y su imagen son los números
+naturales--- que pueden definirse a partir de unas pocas funciones básicas usando unas pocas
+operaciones. Las funciones básicas son $\Zero$, $\Succ$ y las
+funciones de proyección. Las operaciones son la \textbf{composición},
+la \textbf{recursión primitiva} y la \textbf{búsqueda no acotada}.
+La composición es simplemente una versión general de «encadenar»
+funciones: primero se aplica una y luego se aplica la otra al resultado.
+La recursión primitiva define una nueva función~$f$ a partir de dos funciones $g$,
+$h$ ya definidas, estipulando que el valor de $f$ para $0$ está
+dado por~$g$, y que el valor para cualquier número $n+1$ está dado por $h$
+aplicada a $f(n)$.  Las funciones que pueden definirse usando solo estos dos
+principios se llaman \textbf{recursivas primitivas}. Una relación es
+recursiva primitiva si y solo si lo es su función característica.
+
+Resulta que toda una lista de funciones y relaciones interesantes
+son recursivas primitivas (como la suma, la multiplicación,
+la exponenciación, la divisibilidad), y que podemos definir nuevas funciones
+y relaciones recursivas primitivas a partir de otras ya conocidas usando principios como
+la cuantificación acotada y la minimización acotada. En particular,
+esto nos permitió mostrar que podemos tratar \emph{secuencias} de
+números de manera recursiva primitiva. Es decir, hay una manera de
+«codificar» secuencias de números como números individuales de tal modo que
+podemos computar el $i$-ésimo elemento, la longitud, la concatenación de dos
+secuencias, etc., todo ello usando funciones recursivas primitivas que operan sobre
+estos códigos.
+
+Para obtener las funciones recursivas parciales, añadimos finalmente
+la definición por \textbf{búsqueda no acotada} a la composición y la recursión
+primitiva. Para obtener las funciones computables totales, restringimos la
+búsqueda no acotada a las funciones \textbf{regulares}. Una función~$g(x, y)$
+es regular si y solo si, para todo~$y$, toma el valor~$0$ para al menos
+un~$x$. Si $f$ es regular, el menor $x$ tal que $g(x, y) = 0$
+existe siempre, y puede encontrarse simplemente computando todos los valores de
+$g(0, y)$, $g(1, y)$, etc., hasta que uno de ellos sea $= 0$. La
+función resultante~$f(y) = \umin{x}{g(x, y) = 0}$ es la función definida por
+búsqueda no acotada a partir de~$g$. Es siempre total y computable. Las
+funciones del conjunto resultante se llaman \textbf{recursivas generales}. Una
+versión de la tesis de Church--Turing dice que las funciones aritméticas
+computables son exactamente las recursivas generales.

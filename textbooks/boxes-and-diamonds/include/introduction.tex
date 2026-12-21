@@ -1,0 +1,90 @@
+% !TeX root = ../bd-screen.tex
+
+\chapter{Introducción}
+
+Las lógicas modales son extensiones de la lógica clásica mediante los operadores $\Box$
+(«caja») y $\Diamond$ («diamante»), que se aplican a !!{formula}s.
+Intuitivamente, $\Box$ puede leerse como «necesariamente» y $\Diamond$ como
+«posiblemente», así que $\Box p$ es «$p$ es necesariamente verdadera» y $\Diamond
+p$ es «$p$ es posiblemente verdadera». Como la necesidad y la posibilidad son
+nociones metafísicas fundamentales, la lógica modal tiene obviamente un gran
+interés filosófico. Permite la formalización de principios
+metafísicos como «$\Box p \lif p$» (si $p$ es necesaria, es
+verdadera) o «$\Diamond p \lif \Box\Diamond p$» (si $p$ es posible,
+es necesariamente posible).
+
+Los operadores $\Box$ y $\Diamond$ son \emph{intensionales}. Esto significa
+que el que valga $\Box !A$ o $\Diamond !A$ no depende solo de
+si $!A$ vale o no.  Un operador que no es intensional
+es \emph{extensional}. La negación es extensional: $\lnot !A$ vale si y solo si
+$!A$ no vale; así que el que valga $\lnot !A$ depende solo de si
+$!A$ vale o no. $\Box$ y $\Diamond$ no son así:
+el que valga $\Box !A$ o $\Diamond !A$ depende también del significado
+de~$!A$.  Mientras que la semántica veritativo-funcional ordinaria basta para tratar
+los operadores extensionales, los operadores intensionales como $\Box$ y
+$\Diamond$ requieren otro tipo de semántica. Una de esas semánticas,
+que ocupa un lugar central en este libro, es la semántica relacional (también
+llamada semántica de mundos posibles o semántica de Kripke). 
+
+Para la lógica que corresponde a la interpretación de $\Box$ como
+«necesariamente», esta semántica es relativamente sencilla: en lugar de
+asignar valores de verdad a las !!{propositional variable}s, una
+interpretación~$\mModel{M}$ les asigna un conjunto de «mundos»
+---intuitivamente, aquellos mundos~$w$ en los que $p$ se interpreta como verdadera---.
+Sobre la base de tal interpretación, podemos definir una relación
+de satisfacción. La definición de esta relación de satisfacción hace que $\Box !A$ se satisfaga en un mundo~$w$ si y solo si $!A$
+se satisface en \emph{todos} los mundos: $\mSat{M}{\Box !A}[w]$ si y solo si
+$\mSat{M}{!A}[v]$ para todos los mundos~$v$. Esto corresponde a la idea
+de Leibniz de que lo que es necesariamente verdadero es lo que es verdadero en todo mundo posible.
+
+«Necesariamente» no es la única manera de interpretar el operador $\Box$,
+pero es la estándar ---«necesariamente» y «posiblemente» son las
+llamadas modalidades \emph{aléticas}---. Otras interpretaciones leen $\Box$
+como «se sabe (por alguna persona~$A$) que», como «alguna persona $A$
+cree que», «debería ser el caso que» o «siempre
+será verdad que». Estas son modalidades epistémicas, doxásticas, deónticas y
+temporales, respectivamente. Distintas interpretaciones de $\Box$
+harán lógicamente verdaderas distintas !!{formula}s, y declararán válidas distintas
+inferencias. Por ejemplo, todo lo necesario y todo lo
+sabido es verdadero, así que $\Box !A \lif !A$ es una verdad lógica en las interpretaciones
+alética y epistémica. En cambio, no todo lo que se cree
+ni todo lo que debería ser el caso es efectivamente el caso, así que
+$\Box !A \lif !A$ no es una verdad lógica en las interpretaciones doxástica o
+deóntica. 
+
+Para tratar las distintas interpretaciones de los operadores
+modales, la semántica se extiende con una relación entre mundos, la
+llamada relación de accesibilidad.  Entonces $\mSat{M}{\Box !A}[w]$ si y solo si
+$\mSat{M}{!A}[v]$ para todos los mundos~$v$ que son accesibles desde~$w$.
+La semántica resultante es muy versátil y potente, y la idea
+básica puede usarse para dar interpretaciones semánticas a lógicas basadas
+en otros operadores intensionales. Una de esas lógicas es la lógica
+intuicionista, una lógica constructiva basada en la rama de la
+matemática constructiva de L. E. J. Brouwer. La lógica intuicionista es filosóficamente
+interesante por esta razón ---desempeña un papel importante en las
+concepciones constructivas de la matemática---, pero también fue propuesta como una lógica
+superior a la lógica clásica por el influyente filósofo inglés
+Michael Dummett en el siglo XX. Otra aplicación de los modelos
+relacionales es como semántica para los condicionales subjuntivos, o contrafácticos,
+un enfoque iniciado por Robert Stalnaker y David K.
+Lewis.
+
+Este libro es una introducción a la sintaxis, la semántica y la teoría de la
+demostración de las lógicas intensionales. Solo trata lógicas proposicionales,
+aunque futuras ediciones tratarán también lógicas de predicados.  El
+material se divide en tres partes: la primera parte trata las lógicas modales
+normales. Son lógicas con los operadores $\Box$
+y~$\Diamond$. Discutimos su sintaxis, sus modelos relacionales y
+las nociones semánticas basadas en ellos (como la validez y la consecuencia) y
+los sistemas de !!{derivation} (tanto sistemas axiomáticos como tableaux). Establecemos algunos
+resultados básicos sobre estas lógicas, como la corrección y la
+completitud de los sistemas de !!{derivation} considerados, y discutimos algunas
+construcciones de la teoría de modelos, como las filtraciones. La segunda parte
+trata la lógica intuicionista. Aquí discutimos la deducción natural y
+las !!{derivation}s axiomáticas, la semántica relacional y la topológica, y
+la corrección y completitud de los sistemas de !!{derivation}. La tercera parte trata
+la semántica de Lewis-Stalnaker de los condicionales contrafácticos. Los
+apéndices discuten algunas ideas y resultados de la teoría de conjuntos y de la
+teoría de relaciones que son cruciales para la semántica relacional, y
+repasan la sintaxis, la semántica y la teoría de la !!{derivation} de la lógica proposicional
+clásica.

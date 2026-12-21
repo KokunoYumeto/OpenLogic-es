@@ -1,0 +1,31 @@
+Los \emph{sistemas de demostración} proporcionan métodos puramente sintácticos para
+caracterizar la consecuencia y la compatibilidad entre oraciones.
+La \emph{deducción natural} es uno de esos sistemas de !!{derivation}. Una \emph{derivación}
+en ella consiste en un árbol de fórmulas. Las fórmulas superiores de !!a{derivation}
+son \emph{supuestos}. Todas las demás fórmulas, para que la !!{derivation} sea
+correcta, deben estar correctamente justificadas por una de varias
+\emph{reglas de inferencia}. Estas vienen por pares: una regla de introducción y una
+de eliminación para cada conectiva y cada cuantificador. Por ejemplo, si
+una fórmula~$!A$ está justificada por una regla $\Elim{\lif}$, las fórmulas
+precedentes (las \emph{premisas}) deben ser $!B \lif !A$ y $!B$ (para
+algún~$!B$). Algunas reglas de inferencia permiten también que los supuestos sean
+\emph{descargados}. Por ejemplo, si $!A \lif !B$ se infiere de $!B$
+usando $\Intro{\lif}$, todas las apariciones de~$!A$ como supuestos en la
+!!{derivation} que lleva a la premisa~$!B$ pueden descargarse, asignándoles una
+etiqueta que también se registra en la inferencia.
+
+Si hay !!a{derivation} con fórmula final~$!A$ y todos los supuestos están
+descargados, decimos que $!A$ es un teorema y escribimos~$\Proves !A$. Si todos los
+supuestos no descargados están en algún conjunto~$\Gamma$, decimos que $!A$ es
+\emph{derivable de}~$\Gamma$ y escribimos $\Gamma \Proves !A$. Si
+$\Gamma \Proves \lfalse$, decimos que $\Gamma$ es \emph{inconsistente};
+en caso contrario, \emph{consistente}. Estas nociones están interrelacionadas; por ejemplo,
+$\Gamma \Proves !A$ si y solo si $\Gamma \cup \{\lnot !A\} \Proves
+\lfalse$. También están relacionadas con las nociones semánticas correspondientes;
+por ejemplo, si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$. Esta propiedad
+de la deducción natural ---que lo que puede derivarse de $\Gamma$ tiene garantizado
+ser consecuencia lógica de~$\Gamma$--- se llama \emph{corrección}. El
+\emph{teorema de corrección} se demuestra por inducción sobre la longitud de las
+derivaciones, mostrando que cada inferencia individual preserva
+la consecuencia lógica de su conclusión a partir de los supuestos abiertos, siempre que sus premisas sean
+consecuencia lógica de sus supuestos abiertos.

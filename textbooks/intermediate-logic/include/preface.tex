@@ -1,0 +1,296 @@
+% !TeX root = ../il-screen.tex
+
+\chapter{Sobre este libro}
+
+Este libro es una introducción a la metalógica, dirigida especialmente a
+estudiantes de informática y de filosofía. La «metalógica» se llama
+así porque es la disciplina que estudia la lógica misma.
+La lógica propiamente dicha se ocupa de los cánones de la inferencia válida, y su
+versión simbólica o formal presenta esos cánones mediante lenguajes
+formales, como los de la lógica proposicional y de predicados, también llamada
+lógica de primer orden. La metalógica investiga las propiedades de estos
+lenguajes, y de los cánones de inferencia correcta que los usan. Estudia
+cuestiones como la manera de dar un significado preciso a las expresiones
+de estos lenguajes formales, la manera de justificar los cánones de la inferencia
+válida y cuáles son las propiedades de diversos sistemas de !!{derivation}, incluidas
+sus propiedades computacionales. Estas cuestiones son importantes e
+interesantes por sí mismas, porque los lenguajes y los sistemas de demostración
+que se investigan se aplican en muchos ámbitos distintos ---en
+matemáticas, filosofía, informática y lingüística,
+sobre todo---, pero también sirven como ejemplos de cómo estudiar los sistemas
+formales en general. Los lenguajes lógicos que estudiamos aquí no son los
+únicos que interesan. Por ejemplo, a lingüistas y
+filósofos les interesan lenguajes mucho más
+complicados que los de la lógica proposicional y de primer orden, y
+a los informáticos les interesan \emph{tipos} de lenguajes
+completamente distintos, como los lenguajes de programación. Y los métodos que discutimos
+aquí ---cómo dar una semántica para lenguajes formales, cómo demostrar
+resultados sobre lenguajes formales, cómo investigar las propiedades de los
+lenguajes formales--- también se aplican en esos casos.
+
+Como toda disciplina, la metalógica tiene a la vez un conjunto de resultados o hechos
+y un acervo de métodos y técnicas, y este texto cubre ambos.
+Algunos estudiantes no necesitarán conocer algunos de los resultados que discutimos
+fuera de este curso, pero sí necesitarán y usarán los métodos con los que
+los establecemos. El teorema de L\"owenheim-Skolem, por ejemplo, no aparece
+a menudo en informática, pero los métodos que usamos
+para demostrarlo sí. Por otra parte, muchos de los resultados que discutimos sí
+son relevantes para ciertos debates, por ejemplo, en la filosofía de la ciencia
+y en la metafísica. Puede que los estudiantes de filosofía no necesiten saber
+demostrar estos resultados fuera de este curso, pero sí necesitan
+entender qué dicen ---y en realidad solo se
+\emph{entienden} estos resultados si se han pensado a fondo las
+definiciones y las demostraciones necesarias para establecerlos---. Estas son, en parte,
+las razones por las que los resultados y los métodos que cubre este texto
+son materia de estudio recomendada ---en algunos casos incluso obligatoria--- para estudiantes de
+informática y de filosofía.
+
+El material se divide en tres partes. \Olref[sfr][][]{part} se ocupa
+de la teoría de conjuntos. Históricamente, la lógica y la metalógica están
+muy estrechamente ligadas a lo que se llama los «fundamentos de la
+matemática».  Los fundamentos de la matemática tratan de cómo deben entenderse, en último término,
+objetos matemáticos como los enteros, los números racionales y reales,
+las funciones, los espacios, etc. La teoría de conjuntos ofrece
+una respuesta (hay otras), y por eso la teoría de conjuntos y la lógica se han
+estudiado desde hace mucho una junto a la otra. Los conjuntos, las relaciones y las funciones están además
+presentes en cualquier tipo de investigación formal, no solo en
+matemáticas, sino también en informática y en algunos de los rincones más
+técnicos de la filosofía. Desde luego, para
+formular y demostrar resultados sobre la semántica y la teoría de la demostración
+de la lógica y sobre el fundamento de la computabilidad es imprescindible disponer de un
+lenguaje con el que hacerlo. Por ejemplo, hablaremos de conjuntos
+de expresiones, de las relaciones de consecuencia y de demostrabilidad,
+de interpretaciones de los símbolos de predicado (que resultan ser relaciones),
+de funciones computables y de diversas relaciones entre ellas y construcciones
+que las usan. Será bueno disponer de símbolos abreviados para
+todo esto y pensar a fondo las propiedades generales de los conjuntos, las relaciones
+y las funciones para poder hacerlo. Si no está acostumbrado a pensar
+matemáticamente y a formular demostraciones matemáticas, considere
+la primera parte, sobre teoría de conjuntos, como un campo de entrenamiento: se darán todas las
+definiciones básicas, y con ellas daremos demostraciones cada vez más complicadas.
+Tenga en cuenta que entender estas demostraciones ---y ser
+capaz de encontrarlas y formularlas por sí mismo--- es quizá más importante
+que entender los resultados, y sobre todo en la primera parte, y
+sobre todo si el pensamiento matemático es nuevo para usted, es importante
+que piense a fondo los ejemplos y los problemas.
+
+Aun así, en la primera parte estableceremos un resultado importante.
+Este resultado ---el teorema de Cantor--- se apoya en uno de los ejemplos más llamativos
+de análisis conceptual que puedan encontrarse en cualquier ciencia:
+el análisis del infinito debido a Cantor. El infinito ha desconcertado
+durante siglos tanto a matemáticos como a filósofos. Nadie sabía cómo
+pensarlo adecuadamente. Muchos incluso consideraban un error
+pensar en él en absoluto, y creían que la noción misma de un objeto infinito o de una
+colección infinita era incoherente. Cantor hizo del infinito
+un tema con el que se puede trabajar de manera coherente, y desarrolló toda una teoría
+de las colecciones infinitas ---y de los números infinitos con los que podemos
+medir los tamaños de las colecciones infinitas---, y mostró que hay
+distintos niveles de infinito. Esta teoría de los números «transfinitos»
+es bella e intrincada, y no nos adentraremos mucho en ella; pero
+podremos mostrar que hay distintos niveles de infinito,
+en concreto, que hay niveles de infinito «numerables» y «no numerables».
+Este resultado tiene aplicaciones importantes, pero es
+además justamente el tipo de resultado que cualquier matemático,
+informático o filósofo que se precie debería conocer.
+
+En \olref[fol][][]{part} pasamos a la lógica de primer orden. Definiremos el
+lenguaje de la lógica de primer orden y su semántica, es decir, qué
+son las estructuras de primer orden y cuándo una oración de la lógica de primer orden es
+verdadera en una estructura. Esto nos permitirá hacer dos cosas importantes:
+(1)~Podremos definir, con precisión matemática, cuándo una oración es
+consecuencia lógica de otra. (2)~Podremos también considerar cómo las
+relaciones que forman una estructura de primer orden quedan
+descritas ---caracterizadas--- por las oraciones que son verdaderas en ellas.
+Esto nos lleva, en particular, a una discusión del método axiomático,
+en el que se usan oraciones de lenguajes de primer orden para caracterizar
+ciertas clases de estructuras. A continuación nos ocupará la teoría de la demostración, y
+consideraremos la versión original del cálculo de secuentes y de la deducción
+natural tal como las definió Gerhard Gentzen en la década de 1930. (Puede que su profesor
+decida tratar solo uno de ellos; entonces toda referencia a «derivaciones»
+y a la «demostrabilidad» se referirá al sistema que haya elegido.) La
+noción semántica de consecuencia y la noción sintáctica de demostrabilidad
+nos dan dos maneras completamente distintas de precisar la idea de que una
+oración puede seguirse de otras. Los teoremas de corrección y de completitud
+unen estas dos caracterizaciones. En particular, demostraremos el
+teorema de completitud de G\"odel, según el cual, siempre que una oración
+es consecuencia semántica de otras, es también demostrable
+a partir de ellas. Una formulación equivalente es: si una colección de oraciones
+es consistente ---en el sentido de que de ellas no puede demostrarse nada contradictorio---,
+entonces hay una estructura que las hace todas verdaderas.
+
+La segunda formulación del teorema de completitud es quizá la más
+sorprendente. Por la época en que G\"odel demostró este resultado (en 1929), el
+matemático alemán David Hilbert sostenía, como es bien sabido, la opinión (que se basa en una opinión similar del destacado matemático francés Henri Poincar\'e) de que
+la consistencia (es decir, la ausencia de contradicción) es todo lo que requiere la existencia
+matemática. En otras palabras, siempre que un matemático pueda
+describir de manera coherente una estructura o una clase de estructuras,
+debería tener derecho a creer en la existencia de tales estructuras.
+En aquel momento, a muchos esta idea les pareció absurda: del mero hecho de que se pueda
+describir una estructura sin contradecirse no se sigue, sin duda,
+que tal estructura exista realmente. Pero eso es exactamente
+lo que dice el teorema de completitud de G\"odel. Además de este
+aspecto paradójico ---y sin duda filosóficamente intrigante---, el
+teorema de completitud tiene también dos aplicaciones importantes que
+nos permiten demostrar otros resultados sobre la existencia de estructuras que
+hacen verdaderas unas oraciones dadas. Son los teoremas de compacidad y de
+L\"owenheim-Skolem.
+
+En \zcref{incompleteness} presentaremos (en
+\olref[inc][inp][]{chap}) lo que se ha dado en llamar los
+\emph{teoremas de incompletitud de G\"odel}, dos resultados que constituyen
+la segunda gran contribución de G\"odel a la lógica
+matemática.\footnote{Aunque no lo crea, hubo una tercera: la demostración de la
+consistencia relativa del axioma de elección y de la hipótesis generalizada
+del continuo con los axiomas estándar de la teoría de conjuntos. ¡Cualquiera
+de estas contribuciones habría hecho de G\"odel un gigante de la
+disciplina!{}} Hemos mencionado a Hilbert más arriba. Otra de sus contribuciones
+extraordinariamente importantes (de la década de 1890) fue la insistencia en el
+método axiomático, sobre todo para estudiar demostraciones de independencia y
+la consistencia relativa, y, a través de ello, una noción mucho más refinada de
+dependencia lógica de la que había sido posible hasta entonces.\footnote{La búsqueda
+del método axiomático fue lo que llevó a la tesis «consistencia
+$\Rightarrow$ existencia» mencionada en el párrafo anterior.}
+Parte de la idea subyacente era  que las teorías (como la de la aritmética
+de los números naturales o la de los conjuntos) deben formularse mediante sistemas de axiomas
+presentados de manera finita que sean «autosuficientes», en el sentido de que
+todos los hechos aritméticos o conjuntistas importantes pueden derivarse en
+los sistemas de axiomas. Esto lleva, en particular, a dos preguntas:
+\begin{enumerate}
+  \item ¿Cómo podemos mostrar que el sistema de axiomas que damos es
+  \emph{consistente}, es decir, que no lleva a la demostración de contradicciones?
+  (La lógica misma no lleva a ello, como mostraremos, pero los axiomas especiales para
+  números o conjuntos añadidos al sistema lógico podrían hacerlo.)
+  \item ¿Hay verdades, sobre los números, digamos, que no puedan derivarse
+  de un sistema de axiomas natural para la aritmética? Podemos derivar algunas
+  verdades, por ejemplo \[2+2=4\] o \[\forall m, n (m+n=n+m),\]  pero
+  ¿sabemos que las hemos capturado \emph{todas}?
+\end{enumerate}
+La obra de G\"odel se relaciona directamente con estas preguntas.
+
+\emph{El primer teorema de incompletitud} aborda la segunda pregunta.
+Lo que G\"odel inventó fue un método general muy potente para la
+construcción de \emph{oraciones autorreferenciales} en  los
+lenguajes en cuestión (siempre que dispongan de ciertos mecanismos),
+por ejemplo, oraciones del lenguaje restringido de la aritmética (véase
+\olref[inc][art][]{chap}). Más concretamente, podremos
+formar oraciones en el lenguaje aritmético especial de primer orden que
+hablan de sí mismas, y pueden describir propiedades fundamentales que
+poseen. Esto es análogo a la siguiente oración del inglés:
+«I am a sentence  which  contains four commas, consists of 25 words,
+and, when written and set on Richard Zach's  computer,  appears in
+black type». Si hemos contado correctamente el número de comas y de
+palabras, esta oración es, sin más, \emph{verdadera}.
+El método de G\"odel permitió formular una oración de la aritmética perfectamente corriente
+(lógicamente bastante simple, pero bastante larga)
+que dice algo así como «No soy deducible del sistema de
+axiomas de la aritmética», y es fácil mostrar que (dado que el
+sistema de axiomas de la aritmética es consistente ---~y estaríamos en un
+aprieto bastante serio si eso no fuera cierto) esta oración tiene que ser
+\emph{verdadera}, y que, por tanto, lo que dice tiene que ser correcto, de
+lo cual se sigue que, en efecto, no es deducible. Obsérvese esto:
+¡\emph{verdadera} pero \emph{no deducible}!{} Por tanto, la aritmética es
+\emph{incompleta}. El procedimiento de G\"odel nos da una receta general para
+producir oraciones verdaderas pero no derivables para una gama muy amplia
+de teorías y sus lenguajes. Por ejemplo, supongamos que, por
+frustración,  añadimos la oración concreta no derivable  que acabamos de
+describir como nuevo axioma para obtener una nueva teoría de la aritmética; entonces
+podemos usar exactamente el mismo procedimiento para producir una oración \emph{nueva} que
+es verdadera y no puede derivarse de ese  sistema de axiomas ampliado. Es
+el carácter \emph{general} del procedimiento (lo que ahora solemos entender
+cuando nos referimos al «primer teorema de incompletitud de G\"odel») lo que da
+al resultado de G\"odel su enorme fuerza, y garantiza que no
+sea una mera curiosidad, sino un auténtico dilema filosófico.
+
+Estrechamente relacionado con el primer teorema de incompletitud de G\"odel está el
+\emph{teorema de Tarski} sobre la indefinibilidad de la verdad para sistemas de axiomas
+razonables para la aritmética que usan el lenguaje habitual, que también
+examinaremos. Mencionamos más arriba la  importancia crucial del
+supuesto de la consistencia de la aritmética. Lo que vio Tarski fue
+que, si la verdad \emph{fuera} definible en  el lenguaje de la
+aritmética, podríamos mostrar que la aritmética sería de hecho
+\emph{inconsistente}, ya que podríamos producir en efecto en el lenguaje
+de la aritmética una versión de la llamada «oración del mentiroso», una oración
+que es contradictoria porque tiene que ser a la vez verdadera y
+falsa, igual que la oración del inglés corriente «This sentence is
+not true».  (El paralelismo con la oración de G\"odel estándar, que
+dice algo así como «Esta oración no es derivable», es consciente y
+deliberado por parte de G\"odel. La oración de G\"odel es una oración del
+lenguaje de la aritmética; la oración del mentiroso no lo es.)
+
+G\"odel  produjo una modificación bastante directa (pero difícil de ejecutar)
+de la demostración  del primer teorema, que usó para mostrar
+lo siguiente: la consistencia de la aritmética solo puede mostrarse mediante una
+teoría que tenga recursos teóricos \emph{más fuertes} que los
+de que dispone la propia aritmética. Esto (expresado en el \emph{segundo
+teorema de incompletitud}) aborda la \emph{primera} pregunta planteada
+más arriba, pues en cierto sentido dice que en realidad no podemos demostrar la
+consistencia de la aritmética en absoluto, al menos no  si lo hacemos para
+garantizar la «salud y seguridad» de la aritmética formal.  (Por supuesto,
+hay otras razones para estudiar la estructura inferencial de las
+teorías, y por tanto la consistencia, y se han seguido ampliamente.)
+De nuevo, el segundo teorema de incompletitud de G\"odel   tiene un alcance
+extraordinario, y se aplica a una gama muy amplia de teorías corrientes,
+de trabajo, entre ellas la teoría de conjuntos.
+
+Estrechamente relacionado tanto con el primer teorema como con el segundo hay un
+resultado llamado \emph{teorema de L\"ob}, que también examinaremos
+brevemente. Examinaremos además otro resultado que en cierto modo anticipa
+el primer teorema de incompletitud de G\"odel, a menudo llamado \emph{teorema
+de Skolem}, que se refiere al austero y extraño mundo de los modelos no estándar
+de la aritmética. Estos contienen los números naturales habituales, que
+se comportan exactamente como esperamos que se comporten, pero mucho (¡muchísimo!{})
+más,  a saber, una vasta multiplicidad de lo que llamamos \emph{números
+no estándar}, con una estructura muy extraña (véase \zcref{mod:chap}.)
+
+En suma, veremos que estos resultados (algunos de los teoremas más importantes
+de  la lógica del siglo XX) nos dicen mucho sobre la
+fuerza y también sobre las limitaciones de la lógica de primer orden. (Pero ¿cuál es la
+alternativa a la lógica de primer orden? Esto se trata brevemente en
+\olref[fol][byd][]{chap}.) De  estos resultados centrales, de carácter muy
+técnico, empiezan a derivarse consecuencias \emph{filosóficas} más amplias,
+sin duda consecuencias importantes para la filosofía de la
+matemática, por ejemplo en lo que respecta al  papel de la demostración y de la
+demostrabilidad, y a las conexiones entre demostración y verdad, y para el
+programa de Hilbert, algunas de las cuales ya hemos tocado más arriba, pero también
+consecuencias para la filosofía en general, por ejemplo para la
+teoría computacional de la mente, para la teoría de la verdad (y, por tanto, la
+filosofía del lenguaje), y consecuencias relativas a la naturaleza de las
+teorías matemáticas y científicas.
+
+\bigskip
+
+\noindent El material es aquí muy acumulativo, y los resultados
+surgen lentamente. Por eso es importante tanto mantener el ritmo como ser
+paciente. ¡Créanos, merece la pena!{} Y recuerde en todo momento que
+lo que hacemos es realmente demostrar cosas de manera \emph{informal}
+sobre lenguajes \emph{formales} y sistemas de !!{derivation}, aunque ayuda
+estar familiarizado con la realización de demostraciones \emph{formales} (siguiendo reglas de
+demostración) y con la semántica de los lenguajes de primer orden.
+
+La lógica de este nivel es una materia difícil pero muy bella, y es
+muy distinta en naturaleza y enfoque de la lógica tal como se
+presenta en su primer curso de lógica. Ser bueno en aquello no garantiza,
+en absoluto, que vaya a ser bueno en esto. Lo que esto requiere es,
+ante todo, no conocimientos matemáticos, ni siquiera capacidad matemática,
+sino más bien algo a lo que podríamos referirnos, de manera algo oscura, como
+\emph{aptitud matemática}.
+
+Empecemos.
+
+% \section*{Acknowledgments}
+
+% The material in the OLP used in
+% \zcref{inc:int::chap,cmp:rec::chap,inc:art::chap,inc:req::chap,inc:inp::chap}
+% was based originally on Jeremy Avigad's lecture notes on
+% ``Computability and Incompleteness,'' which he contributed to the OLP.
+% I have heavily revised and expanded this material. The lecture notes,
+% e.g., based theories of arithmetic on an axiomatic proof system. Here,
+% we use Gentzen's standard natural deduction system (described in
+% \zcref{fol:nd:chap}), which requires dealing with trees primitive
+% recursively (in \zcref{cmp:rec:tre:sec}) and a more complicated
+% approach to the arithmetization of !!{derivation}s (in
+% \zcref{inc:art:pnd:sec}).
+
+% The biographies of logicians in \zcref{bios:chap} and much of the
+% material in \zcref{fol:nd:chap} are originally due to Samara Burns.
+% Dana H\"agg originally worked on the material in \zcref{fol:part}.

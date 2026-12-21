@@ -1,0 +1,23 @@
+La \emph{semántica} de un lenguaje de primer orden viene dada por una
+\emph{estructura} para ese lenguaje. Consta de un \emph{dominio}, y a
+cada símbolo de constante se le asignan elementos de ese dominio. Los
+símbolos de función se interpretan mediante funciones, y los símbolos
+de relación, mediante relaciones en el dominio. Una función del conjunto
+de las variables en el dominio es una \emph{asignación de variables}. La
+relación de \emph{satisfacción} relaciona estructuras, asignaciones de
+variables y fórmulas; $\Sat{M}{!A}[s]$ se define por inducción sobre la
+estructura de~$!A$. $\Sat{M}{!A}[s]$ depende solo de la interpretación
+de los símbolos que efectivamente aparecen en~$!A$ y, en particular, no
+depende de $s$ si $!A$ no contiene variables libres. Así, si $!A$ es una
+oración, $\Sat{M}{!A}$ si $\Sat{M}{!A}[s]$ para alguna (o para toda)~$s$.
+
+La relación de satisfacción es la base de todas las nociones semánticas.
+Una oración es \emph{válida}, $\Sat{{}}{!A}$, si se satisface en toda
+estructura. Una oración $!A$ es \emph{consecuencia lógica} de un
+conjunto de oraciones~$\Gamma$, $\Gamma \Entails !A$, si y solo si
+$\Sat{M}{!A}$ para todas las $\Struct{M}$ que satisfacen todas las
+oraciones de~$\Gamma$. Un conjunto~$\Gamma$ es \emph{satisfacible} si y
+solo si hay alguna estructura que satisface todas las oraciones
+de~$\Gamma$; en caso contrario, es \emph{insatisfacible}. Estas nociones
+están relacionadas entre sí; por ejemplo, $\Gamma \Entails !A$ si y solo
+si $\Gamma \cup \{\lnot !A\}$ es insatisfacible.

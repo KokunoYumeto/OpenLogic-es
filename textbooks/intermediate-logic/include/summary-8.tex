@@ -1,0 +1,34 @@
+En cierto sentido, los conjuntos de oraciones describen las estructuras
+en las que son conjuntamente verdaderas; esas estructuras son sus
+\emph{modelos}. A la inversa, si partimos de una estructura o de un
+conjunto de estructuras, puede interesarnos el conjunto de las oraciones
+de las que son modelos; esta es la \emph{teoría} de la estructura o del
+conjunto de estructuras. Todo conjunto de oraciones de este tipo tiene
+la propiedad de que toda oración que es consecuencia lógica de ellas
+está ya en el conjunto: son \emph{cerrados}. Más en general, llamamos
+teoría a un conjunto $\Gamma$ si es cerrado bajo la consecuencia
+lógica, y decimos que $\Gamma$ está \emph{axiomatizado} por~$\Delta$ si
+$\Gamma$ consta de todas las oraciones que son consecuencia lógica
+de~$\Delta$.
+
+Las matemáticas ofrecen muchos ejemplos de teorías, por ejemplo, las
+teorías de los órdenes lineales, de los grupos o las teorías de la
+aritmética, como la teoría axiomatizada por los axiomas de Peano. Pero
+hay también muchos ejemplos de teorías importantes en otras
+disciplinas; por ejemplo, las bases de datos relacionales pueden verse
+como teorías, y la metafísica se ocupa de teorías de la relación de ser
+parte de, que pueden axiomatizarse.
+
+Una cuestión importante al plantear una teoría para su estudio es si su
+lenguaje es lo bastante expresivo como para permitirnos formular todo
+aquello de lo que queremos que hable la teoría, y otra es si es lo
+bastante fuerte como para demostrar lo que queremos que demuestre. Para
+\emph{expresar} una relación necesitamos una fórmula con el número
+requerido de variables libres. En la \emph{teoría de conjuntos} solo
+tenemos $\in$ como símbolo de relación, pero nos permite expresar
+$x \subseteq y$ mediante $\lforall[u][(u \in x \lif u \in y)]$. La
+\emph{teoría de conjuntos de Zermelo-Fraenkel}~$\Log{ZFC}$ es, de hecho,
+lo bastante fuerte tanto para expresar (casi) toda afirmación
+matemática como para demostrar (casi) todo teorema matemático, usando un
+puñado de axiomas y una cadena de definiciones cada vez más complicadas,
+como la de~$\subseteq$.

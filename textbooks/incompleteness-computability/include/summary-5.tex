@@ -1,0 +1,56 @@
+El \textbf{primer teorema de incompletitud} afirma que, para cualquier
+teoría~$\Th{T}$ consistente y !!{axiomatizable} que extienda a $\Th{Q}$,
+hay !!a{sentence}~$!G_\Th{T}$ tal que $\Th{T} \Proves/
+!G_\Th{T}$. $!G_\Th{T}$ se construye de tal modo que $!G_\Th{T}$,
+de manera indirecta, dice «$\Th{T}$ no demuestra~$!G_\Th{T}$».
+Como $\Th{T}$ de hecho no la demuestra, lo que dice es verdadero. Si
+$\Sat{N}{\Th{T}}$, entonces $\Th{T}$ no demuestra ninguna afirmación falsa, así que
+$\Th{T} \Proves/ \lnot !G_\Th{T}$. Tal !!{sentence} es
+\textbf{independiente} o \textbf{indecidible} en~$\Th{T}$.  La demostración
+original de G\"odel estableció que $!G_\Th{T}$ es independiente bajo el
+supuesto de que $\Th{T}$ es \textbf{$\omega$-consistente}. Rosser
+mejoró el resultado encontrando una oración distinta~$!R_\Th{T}$ que
+no es ni demostrable ni refutable en~$\Th{T}$ siempre que $\Th{T}$ sea
+simplemente consistente.
+
+La construcción de~$!G_\Th{T}$ es efectiva: dada una axiomatización
+de~$\Th{T}$, podríamos, en principio, escribir~$!G_\Th{T}$. La
+«manera indirecta» en que $!G_\Th{T}$ enuncia su propia indemostrabilidad
+es un caso especial de un resultado general, el \textbf{lema del punto
+  fijo}. Este afirma que, para cualquier !!{formula}~$!B(y)$ en~$\Lang{L_A}$,
+hay !!a{sentence}~$!A$ tal que $\Th{Q} \Proves !A \liff
+!B(\gn{!A})$. (Aquí, $\gn{!A}$ es el numeral estándar del número de G\"odel
+de~$!A$, es decir, $\num{\Gn{!A}}$.)  Para obtener $!G_\Th{T}$, usamos
+la !!{formula}~$\lnot\OProv[\Th{T}](y)$ como~$!B(y)$.  Obtenemos
+$\OProv[\Th{T}]$ como culminación de nuestros esfuerzos anteriores: sabemos
+que $\Prf[\Th{T}](n, m)$, que se cumple si $n$ es el número de G\"odel de
+!!a{derivation} de la !!{sentence} con número de G\"odel~$m$
+a partir de~$\Th{T}$, es recursiva primitiva. También sabemos que $\Th{Q}$
+representa todas las relaciones recursivas primitivas, y por tanto hay alguna
+!!{formula} $\OPrf[\Th{T}](x,y)$ que representa~$\Prf[\Th{T}]$
+en~$\Th{Q}$.  El \textbf{predicado de demostrabilidad} para $\Th{T}$ es
+$\Prov[\Th{T}](y)$ es $\lexists[x][\Prf[\Th{T}](x, y)]$ entonces expresa
+la demostrabilidad en~$\Th{T}$. (Sin embargo, no la representa: si $\Th{T}
+\Proves !A$, entonces $\Th{Q} \Proves \OProv[\Th{T}](\gn{!A})$; pero si
+$\Th{T} \Proves/ !A$, entonces $\Th{Q}$ no demuestra en general $\lnot
+\OProv[\Th{T}](\gn{!A})$.)
+
+El \textbf{segundo teorema de incompletitud} establece que $\Th{T}$
+tampoco demuestra la !!{sentence}~$\OCon[\Th{T}]$ que expresa
+que $\Th{T}$ es consistente, es decir, $\Th{T}$~no demuestra $\lnot
+\OProv[\Th{T}](\gn{\lfalse})$.  La demostración del segundo teorema de incompletitud
+requiere algunas condiciones adicionales sobre~$\Th{T}$, las
+\textbf{condiciones de demostrabilidad}. $\Th{PA}$ las satisface,
+aunque~$\Th{Q}$ no. Las teorías que satisfacen las condiciones de
+demostrabilidad satisfacen también el \textbf{teorema de L\"ob}: $\Th{T} \Proves
+\OProv[\Th{T}](\gn{!A}) \lif !A$ si y solo si $\Th{T} \Proves !A$.
+
+El teorema del punto fijo tiene además otra consecuencia importante. Decimos que
+una relación $R(n)$ es \textbf{definible} en $\Lang{L_A}$ si hay
+!!a{formula}~$!A_R(x)$ tal que $\Sat{N}{!A_R(\num{n})}$ si y solo si $R(n)$
+se cumple. Por ejemplo, $\Prov[\Th{T}]$ es definible, ya que
+$\OProv[\Th{T}]$ la define. La propiedad de ser el número de G\"odel
+de una !!{sentence} verdadera (es decir, la propiedad que tiene $n$ si y solo si $n = \Gn{!A}$ para
+alguna !!{sentence} y $\Sat{N}{!A}$), sin embargo, no es
+definible. Este es el \textbf{teorema de Tarski} sobre la indefinibilidad
+de la verdad.
