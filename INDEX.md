@@ -29,17 +29,6 @@ _[forall x](https://forallx.openlogicproject.org)_.
 - [versión para imprimir (PDF)](textbooks/sets-logic-computation/slc-print-es.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-es/tree/main/textbooks/sets-logic-computation): `textbooks/sets-logic-computation`
 
-La traducción es obra de inteligencia artificial (colección KokunoYumeto).
-
----
-title: 'Open Logic Project en español'
-lang: es
-author:
-- Open Logic Project
-description: |
-  PDF compilados a partir de las fuentes LaTeX de la traducción al español del Open Logic Text
----
-
 ### [*Incompletitud y computabilidad (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
 
 [![](textbooks/incompleteness-computability/ic.png)](textbooks/incompleteness-computability/)_Incompletitud y computabilidad_ es la traducción al español de _[Incompleteness and Computability](https://ic.openlogicproject.org/)_, el libro de texto de Richard Zach sobre los teoremas de incompletitud de Gödel y la teoría de la computabilidad, desarrollado para el curso Logic III de Calgary y basado en el Open Logic Project. Trata la teoría de las funciones recursivas, la aritmetización de la sintaxis, el primer y el segundo teorema de incompletitud, los modelos de la aritmética, la lógica de segundo orden y el cálculo lambda.
@@ -87,3 +76,14 @@ description: |
 - [versión para pantalla (PDF)](textbooks/sequents-proofs-types/spt-screen-es.pdf)
 - [versión para imprimir (PDF)](textbooks/sequents-proofs-types/spt-print-es.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-es/tree/main/textbooks/sequents-proofs-types): `textbooks/sequents-proofs-types`
+
+La traducción es obra de inteligencia artificial (colección KokunoYumeto).
+
+---
+title: 'Open Logic Project en español'
+lang: es
+author:
+- Open Logic Project
+description: |
+  PDF compilados a partir de las fuentes LaTeX de la traducción al español del Open Logic Text
+---
