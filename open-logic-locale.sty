@@ -214,6 +214,29 @@
 % the quotation marks of the language
 \RequirePackage{csquotes}
 
+% Works that have been translated into this language: the translation is printed
+% together with the original (bib/open-logic-es.bib)
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\A(Cantor1878|Cantor1883|Cantor1892|Dedekind1888|Frege1884|Godel1931|Godel1938|Hume1740|Ramsey1925|Russell1905|Russell1919|Russell1967|Russell1968|Russell1969|Solow2013|Wang1990|WhiteheadRussell1910)\Z}, final]
+    \step[fieldset=related, fieldvalue={$1-es}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\AFrege1953\Z}, final]
+    \step[fieldset=related, fieldvalue={Frege1884-es}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{\step[fieldsource=address, match=\regexp{\ALondon\Z}, replace={Londres}]}
+  \map{\step[fieldsource=address, match=\regexp{\ANew York\Z}, replace={Nueva York}]}
+  \map{\step[fieldsource=address, match=\regexp{\ANew York, NY\Z}, replace={Nueva York}]}
+  \map{\step[fieldsource=address, match=\regexp{\ABerlin\Z}, replace={Berlín}]}
+  \map{\step[fieldsource=address, match=\regexp{\ABasel\Z}, replace={Basilea}]}
+  \map{\step[fieldsource=address, match=\regexp{\ABologna\Z}, replace={Bolonia}]}
+  \map{\step[fieldsource=address, match=\regexp{\ASingapore\Z}, replace={Singapur}]}
+  \map{\step[fieldsource=address, match=\regexp{\ABreslau\Z}, replace={Breslavia}]}
+  \map{\step[fieldsource=address, match=\regexp{\ABraunschweig\Z}, replace={Brunswick}]}
+  \map{\step[fieldsource=publisher, match=\regexp{\AAllen\s+and\s+Unwin\Z}, replace=\regexp{{Allen\x20and\x20Unwin}}]}
+}}
+
 % The imprint of the textbooks is longer here than in English, because it names
 % the models that made the translation. All of it is set in the size of the
 % licence at its foot, so that it stays on one page.
