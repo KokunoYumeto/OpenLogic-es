@@ -15,7 +15,7 @@
 Las nociones básicas que relacionan, por una parte, expresiones como los
 términos y las !!{formula}s y, por otra, las !!{structure}s son las de
 \emph{!!{value}} de un término y \emph{satisfacción} de !!a{formula}.
-Informalmente, el !!{value} de un término cerrado es un !!{element} de
+Informalmente, el !!{value} de un término es un !!{element} de
 !!a{structure}: si el término es simplemente un símbolo de constante, su !!{value} es
 el objeto que la !!{structure} asigna al símbolo de constante; si está construido
 mediante !!{function}s, el !!{value} se calcula a partir de los !!{value}s de
@@ -157,8 +157,8 @@ definir la satisfacción de $\lforall[x][!B(x)]$ diciendo «para todo $m \in
 \Domain{M}$, $\Sat{M}{!B(m)}$».}{}\iftag{prvEx}{ No podemos definir la
 satisfacción de $\lexists[x][!B(x)]$ diciendo «para al menos un $m \in
 \Domain{M}$, $\Sat{M}{!B(m)}$».}{} La razón es que, si $m \in \Domain M$,
-no tiene por qué ser un término del lenguaje y, por tanto, $!B(m)$ no está definida en general como !!a{formula} (es
-decir, $\Subst{!B}{m}{x}$ no constituye en general una sustitución sintáctica). Tampoco podemos suponer que
+no es un símbolo del lenguaje y, por tanto, $!B(m)$ no es !!a{formula} (es
+decir, $\Subst{!B}{m}{x}$ no está definida). Tampoco podemos suponer que
 dispongamos de !!{constant}s o términos que designen cada !!{element}
 de~$\Struct{M}$, pues nada en la definición de las !!{structure}s lo exige.
 En el lenguaje estándar, el conjunto de !!{constant}s es !!{denumerable};

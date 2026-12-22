@@ -81,7 +81,7 @@ Disponemos de dos premisas. Para usar la primera, es decir, intentar encontrar !
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
 
-El segundo supuesto con la que tenemos que trabajar es~$\lforall[x][(!B(x) \lif
+El segundo supuesto con el que tenemos que trabajar es~$\lforall[x][(!B(x) \lif
   !C(x,b))]$. Como no existe una condición de variable propia, podemos sustituir $x$ por el !!{constant}~$a$ usando \Elim{\lforall} para obtener $!B(a) \lif !C(a, b)$.  Ahora tenemos $!B(a) \lif !C(a,b)$ y $!B(a)$. Nuestro próximo paso debería ser una aplicación sencilla de la regla \Elim{\lif}. \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -149,7 +149,7 @@ El segundo supuesto con la que tenemos que trabajar es~$\lforall[x][(!B(x) \lif
 \lexists[z][(!A(z) \lor !B(z))]$. \item $\lforall[x][(!A(x) \lif !B)] \Proves \lexists[y][!A(y)] \lif !B$. \item $\lforall[x][\lnot !A(x)] \Proves \lnot\lexists[x][!A(x)]$. \item $\Proves \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$. \item $\Proves \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
 !A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$. \end{enumerate} \end{prob}
 
-\begin{prob} Dé !!{derivation}s que muestren lo siguiente: \begin{enumerate} \item $\Proves \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$. \item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$. \item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$. \end{enumerate} (Utilice la regla $\FalseCl$ en estas derivaciones.) \end{prob}
+\begin{prob} Dé !!{derivation}s que muestren lo siguiente: \begin{enumerate} \item $\Proves \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$. \item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$. \item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$. \end{enumerate} (Todas ellas requieren la regla~$\FalseCl$.) \end{prob}
 
 \end{document}
 

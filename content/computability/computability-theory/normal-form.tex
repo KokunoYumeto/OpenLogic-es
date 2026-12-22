@@ -29,7 +29,7 @@ cierto.
 \ollabel{thm:normal-form}
 Existe una relación recursiva primitiva~$T(e, x, s)$ y una función
 recursiva primitiva~$U(s)$ con la propiedad siguiente: si $f$ es cualquier
-función computable parcial unaria, entonces, para algún~$e$,
+función computable parcial, entonces, para algún~$e$,
 \[
 f(x) \simeq U(\umin{s}{T(e, x, s)})
 \]
@@ -72,7 +72,7 @@ la salida de la secuencia de computación si puede encontrarse una.
 Si el modelo de computación es el de las funciones recursivas parciales
 (que es el que Kleene usó originalmente), el teorema demuestra que solo se
 necesita un único uso de la búsqueda no acotada, es decir, un único
-operador $\umin{y}{f(\vec x, y)}$, para definir cualquier función recursiva parcial. En este
+operador $\umin{y}{f(\vec x, y)}$, para definir cualquier función. En este
 sentido, demuestra que toda función recursiva parcial tiene una forma
 normal.
 
@@ -96,8 +96,6 @@ misma función (el mismo par entrada-salida), pero que lo haga, por ejemplo,
 realizando antes algo que no afecte a la computación (como comprobar si $0 = 0$,
 contar hasta $5$, etc.). El índice de la descripción modificada siempre
 será distinto del índice original. Ambos son índices de la misma función,
-solo que computada de maneras ligeramente distintas. Anteponiendo
-cantidades arbitrariamente grandes de pasos inocuos obtenemos infinitas
-descripciones distintas y, por tanto, infinitos índices.
+solo que computada de maneras ligeramente distintas.
 
 \end{document}

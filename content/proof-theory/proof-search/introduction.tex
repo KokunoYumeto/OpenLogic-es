@@ -21,7 +21,7 @@ por lo general más difícil, es \emph{encontrar} !!a{proof} de un secuente
 dado o de una !!{formula} dada a partir de supuestos dados. Este es el
 problema de la \emph{búsqueda de demostraciones}.
 
-Hay un procedimiento muy elemental para la búsqueda de demostraciones. Podemos considerar
+Hay un procedimiento muy simplista para la búsqueda de demostraciones. Podemos considerar
 las !!{formula}s como secuencias de símbolos de un alfabeto finito.
 Los secuentes y los árboles de secuentes o !!{formula}s también pueden considerarse
 secuencias de !!{formula}s (quizá usando paréntesis especiales para
@@ -31,7 +31,7 @@ comprobar mecánicamente si una secuencia de símbolos representa una
 posibles} !!{proof}s correctas (generando todas las secuencias de símbolos
 del alfabeto usado para representar !!{proof}s y comprobando para cada
 secuencia candidata si representa una !!{proof} correcta). El
-procedimiento elemental de búsqueda de demostraciones es este: generar todas las
+procedimiento simplista de búsqueda de demostraciones es este: generar todas las
 !!{proof}s correctas hasta encontrar una que sea una !!{proof} del secuente dado
 (o de la !!{formula} dada con supuestos abiertos entre los
 dados).
@@ -86,14 +86,14 @@ el !!{main operator} y el lado en que aparece la !!{formula}. Por tanto,
 esa !!{proof} puede traducirse después a \Log{G1c} o \Log{G2c} (o a
 \Log{N1c}, para el caso). Así, disponer de un algoritmo de búsqueda de demostraciones para
 \Log{G3c} y de algoritmos de traducción de !!{proof}s de \Log{G3c} a
-!!{proof}s de otros sistemas también resuelve el problema de búsqueda de demostraciones en
+!!{proof}s de otros sistemas también resuelve los métodos de búsqueda de demostraciones de
 esos sistemas.
 
 ¿Cómo sabemos que un algoritmo de búsqueda de demostraciones es infalible? Esto exigiría
 mostrar que, si el algoritmo no encuentra !!a{proof}, no puede
 existir ninguna !!{proof}. Al fin y al cabo, si elegimos un algoritmo malo, podríamos
 encontrar casos en los que no halle una demostración aunque exista. Este
-problema no afecta al algoritmo elemental, porque recorre
+problema no afecta al algoritmo simplista, porque recorre
 todas las !!{proof}s posibles. Pero se supone que un algoritmo de búsqueda de demostraciones debe
 ser eficiente y emplear el mínimo esfuerzo.
 

@@ -24,10 +24,6 @@ El \olref[eqc]{thm:ce-equiv} nos permite usar diversas caracterizaciones
 de los conjuntos computablemente enumerables. A modo de ilustración,
 daremos varias demostraciones diferentes.
 
-Si uno de los conjuntos es vacío, su intersección es vacía y su unión
-es el otro conjunto, por lo que la conclusión es inmediata. Para las
-dos primeras demostraciones podemos suponer, por tanto, que ambos
-conjuntos son no vacíos.
 Para la primera demostración, supóngase que $A$ es enumerado por una
 función computable~$f$, y que $B$ es enumerado por una función
 computable~$g$. Sean
@@ -67,11 +63,11 @@ c & \text{en caso contrario.}
 \]
 En términos computacionales, $l$ recorre pares de elementos de las
 enumeraciones de $f$ y $g$ y devuelve toda coincidencia que encuentra; en
-caso contrario, devuelve el valor fijo $c$.
+caso contrario, simplemente hace tiempo devolviendo $c$.
 
 Para la última demostración, supóngase que $A$ es el \emph{dominio} de la
-función computable parcial $m(x)$ y que $B$ es el dominio de la función
-computable parcial $n(x)$. Entonces $A \cap B$ es el dominio de la función parcial $m(x) +
+función parcial $m(x)$ y que $B$ es el dominio de la función
+parcial $n(x)$. Entonces $A \cap B$ es el dominio de la función parcial $m(x) +
 n(x)$.
 
 \begin{explain}

@@ -28,8 +28,8 @@ secuentes, y el resultado de la etapa siguiente se obtiene reduciendo
 !!a{formula} en cada secuente superior que todavía no sea un axioma.
 
 En la etapa $0$ comenzamos con $\Gamma \Sequent \Delta$. Para
-garantizar la equidad, asignamos números como índices a las ocurrencias de !!{formula}s de
-$\Gamma$ y $\Delta$ de tal manera que ocurrencias distintas
+garantizar la equidad, asignamos números como índices a las !!{formula}s de
+$\Gamma$ y $\Delta$ de tal manera que !!{formula}s distintas
 reciban números distintos. Por ejemplo, puede pensarse en numerar las
 !!{formula}s de izquierda a derecha. Escribimos los números como superíndices.
 Por ejemplo, si buscamos !!a{proof} de $!A, !B \Sequent !C$, el
@@ -59,7 +59,7 @@ derecha del secuente, o si el lado izquierdo contiene~$\lfalse$, no hacemos nada
 tales secuentes tienen !!{proof}s en~\Log{G3c}, y para este
 secuente superior concreto no queda nada por hacer.
 
-Si el secuente no es un axioma y no contiene ninguna !!{formula} no atómica, se aborta el
+Si no hay ninguna !!{formula} no atómica en el secuente, se aborta el
 algoritmo. No hay ninguna demostración de $\Gamma \Sequent \Delta$.
 
 En caso contrario, se elige la !!{formula} no atómica~$!A$ con el índice

@@ -23,7 +23,7 @@ una máquina de Turing~$D$. Entonces podríamos resolver el problema de la parad
 del modo siguiente. Construimos una máquina de Turing~$E$ que, dados como
 entrada el número~$e$ de la máquina de Turing~$M_e$ y la entrada~$w$, computa la
 !!{sentence} correspondiente~$!T(M_e, w) \lif !E(M_e, w)$ y se detiene
-explorando la casilla situada más a la izquierda de la cinta. La máquina
+examinando la casilla situada más a la izquierda de la cinta. La máquina
 $E \concat D$, dadas las entradas $e$ y $w$, computaría primero~$!T(M_e, w)
 \lif !E(M_e, w)$ y después ejecutaría sobre esa entrada la máquina~$D$ para el
 problema de decisión. $D$ se detiene con salida~$1$ si y solo si $!T(M_e, w)

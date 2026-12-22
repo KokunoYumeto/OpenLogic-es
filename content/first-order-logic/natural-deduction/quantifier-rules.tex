@@ -19,7 +19,7 @@ En las reglas para~$\lforall$, $t$ es un término cerrado (es decir, un término
 
 \begin{defish} \AxiomC{$\Atom{!A}{t}$} \RightLabel{\Intro{\lexists}} \UnaryInfC{$\lexists[x][\Atom{!A}{x}]$} \DisplayProof \hfill \AxiomC{$\lexists[x][\Atom{!A}{x}]$} \AxiomC{[$\Atom{!A}{a}$]$^n$} \DeduceC{$!C$} \DischargeRule{\Elim{\lexists}}{n} \BinaryInfC{$!C$} \DisplayProof \end{defish}
 
-Nuevamente, $t$ es un término cerrado, y $a$ es !!a{constant} que no aparece en la premisa $\lexists[x][!A(x)]$, en la conclusión~$!C$ ni en ningún supuesto que sea !!{undischarged} en las !!{derivation}s que terminan con las dos premisas (salvo los supuestos $!A(a)$ que se descargan en esa inferencia). Llamamos a $a$ la \emph{variable propia} de la inferencia \Elim{\lexists}.
+Nuevamente, $t$ es un término cerrado, y $a$ es !!a{constant} que no aparece en la premisa $\lexists[x][!A(x)]$, en la conclusión~$!C$ ni en ningún supuesto que sea !!{undischarged} en las !!{derivation}s que terminan con las dos premisas (salvo los supuestos $!A(a)$). Llamamos a $a$ la \emph{variable propia} de la inferencia \Elim{\lexists}.
 
 La condición de que una variable propia no aparezca en las premisas ni en ningún supuesto que sea !!{undischarged} en las !!{derivation}s que conducen a las premisas de la inferencia \Intro{\lforall} o \Elim{\lexists} se denomina \emph{condición de variable propia}.
 

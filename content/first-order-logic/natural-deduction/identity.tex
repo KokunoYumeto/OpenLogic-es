@@ -54,7 +54,7 @@ En las reglas anteriores, $t$, $t_1$ y $t_2$ son términos cerrados. La regla \I
 \UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
 \RightLabel{\Intro{\lforall}}
 \UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
-\end{prooftree} La subderivación de la parte superior derecha se completa utilizando sus supuestos para mostrar que $\eq[a][c]$ y $\eq[b][c]$. Esto requiere dos !!{derivation}s separadas. La !!{derivation} de $\eq[a][c]$ es la siguiente: \begin{prooftree}
+\end{prooftree} La sub!!{derivation} de la parte superior derecha se completa utilizando sus supuestos para mostrar que $\eq[a][c]$ y $\eq[b][c]$. Esto requiere dos !!{derivation}s separadas. La !!{derivation} de $\eq[a][c]$ es la siguiente: \begin{prooftree}
 \AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
 \RightLabel{\Elim{\lforall}}
 \UnaryInfC{$!A(a) \lif \eq[a][c]$}

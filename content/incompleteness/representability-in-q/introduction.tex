@@ -16,7 +16,7 @@ teoría mínima de este tipo denominada ``$\Th{Q}$'' (o, a veces, ``$Q$ de
 Robinson'', por Raphael Robinson). Diremos qué significa que una función sea
 \emph{representable} en $\Th{Q}$ y, después, demostraremos lo siguiente:
 \begin{quote}
-  Una función total es representable en $\Th{Q}$ si y solo si es computable.
+  Una función es representable en $\Th{Q}$ si y solo si es computable.
 \end{quote}
 Por una parte, esto nos proporciona otro modelo de computabilidad. Pero también
 lo usaremos para mostrar que el conjunto $\Setabs{!A}{\Th{Q} \Proves !A}$ no
@@ -71,7 +71,7 @@ demostrarse en la aritmética de Peano requiere bastante trabajo!{}
 
 \begin{defn}
 \ollabel{defn:representable-fn}
-  Se dice que una función total $f(x_0,\ldots,x_k)$ de los números naturales en los
+  Se dice que una función $f(x_0,\ldots,x_k)$ de los números naturales en los
   números naturales es {\em representable en $\Th{Q}$} si existe una fórmula
   $!A_f(x_0,\dots,x_k,y)$ tal que, siempre que $f(n_0,\dots,n_k) = m$,
   $\Th{Q}$ demuestra
@@ -88,7 +88,7 @@ forma equivalente que $\Th{Q}$ demuestre $\lforall[y][(!A_f(\num{n_0}, \dots,
 
 \begin{thm}
 \ollabel{thm:representable-iff-comp}
-Una función total es representable en $\Th{Q}$ si y solo si es computable.
+Una función es representable en $\Th{Q}$ si y solo si es computable.
 \end{thm}
 
 La demostración del teorema tiene dos direcciones. La dirección de izquierda a
@@ -116,7 +116,7 @@ mostramos que toda función recursiva general puede definirse a partir de
 funciones básicas usando solo composición y minimización regular. Para ello,
 mostramos que la recursión primitiva puede realizarse mediante una minimización
 regular específica. Sin embargo, para que esto funcione, debemos añadir
-algunas funciones básicas: suma, multiplicación y la función característica
+algunas funciones básicas adicionales: suma, multiplicación y la función característica
 de la relación de identidad~$\Char{=}$. Después podemos demostrar el teorema
 mostrando que todas \emph{estas} funciones básicas son representables
 en~$\Th{Q}$ y que las funciones representables están cerradas bajo composición

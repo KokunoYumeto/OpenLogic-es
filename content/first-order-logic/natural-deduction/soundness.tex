@@ -82,7 +82,7 @@ Ahora consideremos las posibles inferencias con varias premisas: \Elim{\lor}, \I
     \BinaryInfC{$!A \land !B$}
   \end{prooftree} Por hipótesis de inducción, $!A$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma_1$ de~$\delta_1$ y $!B$ se sigue lógicamente de los supuestos !!{undischarged}s~$\Gamma_2$ de~$\delta_2$. Los supuestos !!{undischarged}s de~$\delta$ son $\Gamma_1 \cup
   \Gamma_2$, por lo que tenemos que demostrar que $\Gamma_1 \cup \Gamma_2 \Entails
-  !A \land !B$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} con $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$, debe darse el caso de que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ como $\Gamma_1 \Entails !A$, y puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ puesto que $\Gamma_2 \Entails
+  !A \land !B$. Considere \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$} con $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$, debe darse el caso de que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ya que $\Gamma_1 \Entails !A$, y puesto que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ puesto que $\Gamma_2 \Entails
   !B$. Por ambas cosas, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.    \item La última inferencia es \Elim{\lor}: Ejercicio.
 
 \item La última inferencia es \Elim{\lif}. $!B$ se infiere de las premisas $!A \lif !B$ y~$!A$. La !!{derivation}~$\delta$ se ve así: \begin{prooftree}

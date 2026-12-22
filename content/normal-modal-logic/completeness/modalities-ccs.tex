@@ -43,7 +43,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
 
 \begin{proof} Si $\Gamma \Proves[\Sigma] !A$ entonces hay $!B_1$, \dots, $!B_k
   \in \Gamma$ tales que $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
-  (!B_n \lif !A)\cdots)$. Dado que $\Sigma$ es normal, por regla \RK{}, $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  (!B_n \lif !A)\cdots)$. Dado que $\Sigma$ es normal, por la regla \RK{}, $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
   \Box!A)\cdots)$, donde obviamente $\Box!B_1$, \dots, $\Box!B_k \in
   \Box\Gamma$. Por tanto, por definición, $\Box\Gamma \Proves[\Sigma] \Box
   !A$. \end{proof}
@@ -63,7 +63,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
   \in \Box^{-1}\Gamma \subseteq \Delta$, entonces $!A \in \Delta$.
 
   Para la dirección ``si'', procedemos por contraposición: supongamos $\Box!A \notin \Gamma$. Dado que $\Gamma$ es $\Sigma$-consistente completo, es deductivamente cerrado y, por lo tanto, $\Gamma
-  \Proves/[\Sigma] \Box !A$. Por \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] !A$. Según \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ es consistente con $\Sigma$. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
+  \Proves/[\Sigma] \Box !A$. Por \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] !A$. Según \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ es $\Sigma$-consistente. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
   \Delta$. Por consistencia, $!A \notin \Delta$. \end{proof} }{%
 % Box is not primitive, only Diamond is
  \begin{prop}\ollabel{prop:diamond} Si $\Gamma$ es $\Sigma$-consistente completo, entonces $\Diamond !A \in
@@ -74,7 +74,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
   \in \Gamma$.
 
   Para la dirección de izquierda a derecha, supongamos $\Diamond !A \in \Gamma$. Tenemos que demostrar que existe un conjunto $\Sigma$-consistente completo $\Delta$ con $!A \in \Delta$ y $\Diamond\Delta \subseteq \Gamma$.  Dado que $\Diamond !A \in \Gamma$ y $\Gamma$ es $\Sigma$-consistente, $\Box\lnot !A \notin \Gamma$. Dado que $\Gamma$ es $\Sigma$-consistente completo, está deductivamente cerrado, por lo que $\Gamma
-  \Proves/[\Sigma] \Box\lnot !A$.  Por \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$. Según \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ !A \}$ es consistente con $\Sigma$. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
+  \Proves/[\Sigma] \Box\lnot !A$.  Por \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$. Según \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ !A \}$ es $\Sigma$-consistente. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
   \Delta$. Claramente, $!A \in \Delta$.  Para ver que $\Diamond\Delta
   \subseteq \Gamma$, supongamos que no lo fuera: para algún $!B \in \Delta$, $\Diamond !B \notin \Gamma$. Entonces, dado que $\Gamma$ es $\Sigma$-consistente completo, $\Box\lnot !B \in \Gamma$. Pero también $\lnot
   !B \in \Box^{-1}\Gamma \subseteq \Delta$, lo que haría que $\Delta$ fuera inconsistente. \end{proof}}

@@ -10,21 +10,21 @@
 \olsection{Enumeración de las máquinas de Turing}
 
 \begin{explain}
-Podemos demostrar que las máquinas de Turing, consideradas salvo cambios
-de nombre de sus estados y símbolos, forman un conjunto !!{enumerable}. Esto se sigue del hecho de que cada máquina de Turing puede
-describirse de manera finita. El conjunto de estados y el alfabeto de la
+Podemos demostrar que el conjunto de todas las máquinas de Turing es !!{enumerable}.
+Esto se sigue del hecho de que cada máquina de Turing puede
+describirse de manera finita. El conjunto de estados y el vocabulario de la
 cinta son conjuntos finitos. La función de transición es una función
 parcial de $Q \times \Sigma$ en $Q \times \Sigma \times \{\TMleft,
 \TMright, \TMstay\}$, por lo que también puede especificarse enumerando sus
 valores para los finitos pares de argumentos en los que está definida.
 
-Este argumento requiere una precisión. La
+Esto es cierto hasta donde llega, pero hay una diferencia sutil. La
 definición de las máquinas de Turing no impuso ninguna restricción sobre
 qué !!{element}s pueden tener el conjunto de estados y el alfabeto de la
 cinta. Así, por ejemplo, para cada número real hay técnicamente una máquina
 de Turing que usa ese número como estado. Sin embargo, el
 \emph{comportamiento} de la máquina de Turing no depende de qué objetos
-sirvan como estados y símbolos del alfabeto. Considérense las dos máquinas de Turing
+sirvan como estados y vocabulario. Considérense las dos máquinas de Turing
 de \olref{fig:variants}.
 \begin{figure}
 \begin{center}
@@ -91,7 +91,7 @@ símbolos sean enteros positivos, y considerar únicamente máquinas estándar
 a partir de ahora.\footnote{La terminología «máquina estándar» no es
 estándar.}
 
-Queríamos demostrar que, salvo cambios de nombre, el conjunto de las
+Queríamos demostrar que el conjunto de las
 máquinas de Turing es !!{enumerable}; teniendo presentes las consideraciones anteriores, basta
 demostrar que el conjunto de máquinas de Turing estándar es !!{enumerable}.
 Supóngase que se nos da una máquina de Turing estándar $M = \tuple{Q,

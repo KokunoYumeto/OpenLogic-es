@@ -18,8 +18,8 @@ El teorema de completitud para \Log{K} se puede extender a otros sistemas modale
 \begin{proof} Consideramos cada caso por separado.
 
   Supongamos que $\Sigma$ contiene \Ax{D} y sea $\Delta \in W^\Sigma$; necesitamos demostrar que existe un $\Delta'$ tal que $R^\Sigma
-  \Delta\Delta'$. Es suficiente demostrar que $\Box^{-1}\Delta$ es consistente con $\Sigma$, porque entonces, según el lema de Lindenbaum, hay un conjunto $\Sigma$-consistente completo $\Delta' \supseteq
-  \Box^{-1}\Delta$, y por definición de $R^\Sigma$ \iftag{prvBox}{}{y por \olref[mod]{lem:box-iff-diamond} }tenemos $R^\Sigma \Delta\Delta'$. Supongamos entonces, por reducción al absurdo, que $\Box^{-1}\Delta$ no es \emph{$\Sigma$-consistente}, es decir, que $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$. Por \olref[mod]{lem:box2}, $\Delta \Proves[\Sigma] \Box\lfalse$ y, dado que $\Sigma$ contiene \Ax{D}, también $\Delta \Proves[\Sigma] \Diamond\lfalse$. Pero $\Sigma$ es normal, de modo que $\Sigma \Proves \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot}); por tanto, también $\Delta
+  \Delta\Delta'$. Es suficiente demostrar que $\Box^{-1}\Delta$ es $\Sigma$-consistente, porque entonces, según el lema de Lindenbaum, hay un conjunto $\Sigma$-consistente completo $\Delta' \supseteq
+  \Box^{-1}\Delta$, y por definición de $R^\Sigma$ \iftag{prvBox}{}{y por \olref[mod]{lem:box-iff-diamond} }tenemos $R^\Sigma \Delta\Delta'$. Supongamos entonces, por reducción al absurdo, que $\Box^{-1}\Delta$ \emph{no} es $\Sigma$-consistente, es decir, que $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$. Por \olref[mod]{lem:box2}, $\Delta \Proves[\Sigma] \Box\lfalse$ y, dado que $\Sigma$ contiene \Ax{D}, también $\Delta \Proves[\Sigma] \Diamond\lfalse$. Pero $\Sigma$ es normal, de modo que $\Sigma \Proves \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot}); por tanto, también $\Delta
   \Proves[\Sigma] \lnot\Diamond \lfalse$, en contra de la consistencia de~$\Delta$.
 
   Ahora supongamos que $\Sigma$ contiene \Ax{T} y sea $\Delta \in
@@ -65,7 +65,7 @@ Como corolario obtenemos resultados de completitud para varios sistemas. Por eje
     \Delta_1\Delta_2$. Necesitamos demostrar que existe un conjunto $\Sigma$-consistente completo $\Delta_3$ tal que $R^\Sigma
     \Delta_1\Delta_3$ y $R^\Sigma \Delta_3\Delta_2$. Sea: \[
     \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
-    \] Es suficiente demostrar que $\Gamma$ es consistente con $\Sigma$, pues luego, mediante el lema de Lindenbaum, se puede extender a un conjunto $\Sigma$-consistente completo~$\Delta_3$ tal que $\Box^{-1}\Delta_1
+    \] Es suficiente demostrar que $\Gamma$ es $\Sigma$-consistente, pues luego, mediante el lema de Lindenbaum, se puede extender a un conjunto $\Sigma$-consistente completo~$\Delta_3$ tal que $\Box^{-1}\Delta_1
     \subseteq \Delta_3$ y $\Diamond\Delta_2 \subseteq \Delta_3$, es decir, $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{ (por \olref[mod]{lem:box-iff-diamond})} y $R^\Sigma
     \Delta_3\Delta_2$\iftag{prvBox}{ (por \olref[mod]{lem:box-iff-diamond})}{}.
 
@@ -88,7 +88,7 @@ Como corolario obtenemos resultados de completitud para varios sistemas. Por eje
       & \qquad\text{por \PL} \\
       !A_1, \dots,!A_n & \Proves[\Sigma]
       \Box\lnot (!B_1 \land \dots \land !B_m)\\
-      & \qquad\text{por la equivalencia entre $\Box\lnot$ y $\lnot\Diamond$} \\
+      & \qquad\text{$\Box\lnot$ en lugar de $\lnot\Diamond$} \\
       \Box!A_1, \dots,\Box!A_n
       & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
       & \qquad\text{por \olref[mod]{lem:box1}} \\
