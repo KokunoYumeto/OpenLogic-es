@@ -28,8 +28,8 @@
   insatisfacibles, todo !!{tableau} para un conjunto satisfacible de
   !!{formula}s con prefijo debe tener al menos una rama abierta.
 
-  Para aplicar esta estrategia en el caso intuicionista, debe ampliarse la
-  definición de ``satisfacible'' a los modelos relacionales y los prefijos. Una vez hecho esto, la
+  Para aplicar esta estrategia en el caso modal, debe ampliarse la
+  definición de ``satisfacible'' a los relacionales y los prefijos. Una vez hecho esto, la
   demostración es directa.
 \end{explain}
 
@@ -157,7 +157,7 @@ al menos una de las dos ramas resultantes es satisfacible.
   $\mSat{M}{\Gamma}[f']$. Por tanto, $\mModel{M}, f'$ satisface $\Gamma \cup
   \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
 \end{enumerate}
-Considérense ahora las posibles inferencias que dividen una rama en dos.
+Considérense ahora las posibles inferencias con dos premisas.
 \begin{enumerate}
 \item La rama se amplía aplicando $\TRule{\False}{\land}$ a
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, lo que produce dos ramas:

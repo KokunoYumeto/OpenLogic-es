@@ -24,9 +24,7 @@
   se generan prefijos nuevos mediante las aplicaciones de
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     y }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}%
-  \iftag{notprvBox,notprvDiamond}{; basta aplicar esta regla}{; basta aplicar estas reglas}
-  una sola vez por fórmula con signo y prefijo (y cada aplicación produce
-  un único prefijo nuevo).
+  \iftag{notprvBox,notprvDiamond}{; además, basta aplicar esta regla una sola vez (y produce un único prefijo nuevo).}{; además, basta aplicar estas reglas una sola vez (y producen un único prefijo nuevo).}
   \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     y }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{debe}{deben} aplicarse potencialmente varias

@@ -12,7 +12,7 @@
 
 Para dar !!{proof}s de secuentes suele ser conveniente avanzar hacia arriba
 desde el secuente final: se selecciona !!a{formula} de este como
-!!{formula} principal, se escriben sobre el secuente las premisas de la regla
+!!{formula} activa, se escriben sobre el secuente las premisas de la regla
 correspondiente y se repite el proceso hasta llegar a axiomas. Por ejemplo,
 supongamos que queremos demostrar el secuente
 \[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
@@ -31,7 +31,7 @@ se sugiere tomar $\Gamma = \{!C \lif (!D \lif !E)\}$, $\Delta =
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
 Si repetimos esta idea, centrando la atención en $!D \lif !E$ como fórmula
-principal, generamos
+activa, generamos
 \[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
@@ -150,7 +150,7 @@ La \emph{profundidad}~$\depth{!A}$ de !!a{formula} se define como sigue:
 \end{defn}
 
 No es difícil demostrar que $\depth{A(x)} = \depth{A(t)}$ para cualquier
-término~$t$. El hecho importante para nosotros es que, en toda regla lógica, la
+término~$t$. El hecho importante para nosotros es que, en toda regla, la
 profundidad de la !!{formula} principal siempre es mayor que la profundidad
 de las !!{formula}s activas. Por ejemplo, tenemos:
 \begin{align*}

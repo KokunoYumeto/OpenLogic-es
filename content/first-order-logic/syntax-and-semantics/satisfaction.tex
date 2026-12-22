@@ -29,7 +29,7 @@ satisfacen las !!{formula}s atómicas, y definimos cuándo se satisface una
 satisfagan o no las !!{subformula}s inmediatas.
 
 El caso de los cuantificadores presenta cierta dificultad, pues la
-!!{subformula} inmediata de una !!{formula} cuantificada puede tener una
+!!{subformula} inmediata de una !!{formula} cuantificada tiene una
 !!{variable} libre y las !!{structure}s no especifican los !!{value}s de las
 !!{variable}s. Para resolver esta dificultad, introducimos también
 \emph{asignaciones de variables} y definimos la satisfacción no solo con
@@ -212,8 +212,8 @@ tenemos $\Sat{M}{R(b,f(a,b))}[s]$ porque $\tuple{\Value{b}{M},
 $\Sat/{M}{R(x, f(a,b))}[s]$ porque $\tuple{1, 3} \notin \Assign{R}{M}$.
 
 Para determinar si se satisface una fórmula no atómica~$!A$, se aplica la
-cláusula de la definición inductiva correspondiente al operador principal.
-Por ejemplo, el operador principal de $R(a, a) \lif (R(b, x) \lor R(x, b))$
+cláusula de la definición inductiva correspondiente a la conectiva principal.
+Por ejemplo, la conectiva principal de $R(a, a) \lif (R(b, x) \lor R(x, b))$
 es~$\lif$, y
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ si y solo si }\\

@@ -36,8 +36,8 @@ $N$ indica cómo calcular el valor dado~$x$. El término $(\lambd[x][N]M)$
 representa entonces la aplicación de la función $\lambd[x][N]$ al argumento~$M$,
 y la $\beta$-contracción indica cómo evaluarlo: se sustituye $x$ en $N$ por~$M$
 (y se continúa evaluando el término resultante). Considérense ahora estas
-expresiones como funciones con dominio y codominio fijos. Si el dominio de
-$\lambd[x][N]$ es $A$ y su codominio es~$B$, la variable~$x$ debe tomar solo
+expresiones como funciones con dominio e imagen fijos. Si el dominio de
+$\lambd[x][N]$ es $A$ y su imagen es~$B$, la variable~$x$ debe tomar solo
 argumentos de~$A$ y $N$ debe producir valores de~$B$. En consecuencia,
 $(\lambd[x][N]M)$ solo debe tener sentido si $\lambd[x][N]$ es una función
 $A \to B$ y $M \in A$. Al añadir esta información al cálculo~$\lambd$ se
@@ -53,7 +53,7 @@ tipo~$B$.
 Estas reglas de tipado se corresponden claramente con !!{derivation}s de
 deducción natural, donde los tipos están representados por !!{formula}s y las
 propias !!{derivation}s por términos~$\lambd$. Por ejemplo, !!a{derivation} de
-$!A \lif !B$ que termine en \Intro{\lif} corresponde a un término $\lambd[\typeof{x}{!A}][N]$, que tiene
+$!A \lif !B$ corresponde a un término $\lambd[\typeof{x}{!A}][N]$, que tiene
 el tipo función $!A \lif !B$. Las reglas de inferencia de la deducción natural
 corresponden a reglas de tipado del cálculo lambda tipado; por ejemplo,
 \begin{prooftree}
@@ -71,7 +71,7 @@ tiene tipo~$!B$, entonces $\lambd[\typeof{x}{!A}][N]$ tiene tipo~$!A \lif
 !B$.
 
 La regla $\Elim\lif$ corresponde a la regla de tipado de los términos de
-aplicación, es decir,
+composición, es decir,
 \[
   \AxiomC{$!A \lif !B$}
   \AxiomC{$!A$}

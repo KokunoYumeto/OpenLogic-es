@@ -175,11 +175,11 @@
 
 \renewcommand*{\olremixedby}{Remezcla de \OLPauthor}
 \renewcommand*{\olacknowledgements}
-  {El Open Logic Project agradece el generoso apoyo del
-  \href{https://taylorinstitute.ucalgary.ca/}{Taylor Institute of Teaching
-  and Learning} de la Universidad de Calgary y de la iniciativa Alberta Open
-  Educational Resources (ABOER), posibilitada por una inversión del Gobierno
-  de Alberta.}
+  {El Open Logic Project agradece el generoso apoyo del Taylor Institute of
+  Teaching and Learning de la Universidad de Calgary y de la iniciativa
+  Alberta Open Educational Resources (ABOER), posibilitada por una inversión
+  del Gobierno de Alberta, así como el apoyo del Natural Sciences and
+  Engineering Research Council of Canada (NSERC).}
 \renewcommand*{\olillustrations}
   {Ilustraciones de portada de
   \href{http://mattleadbeater.com}{Matthew Leadbeater}, utilizadas bajo una
@@ -227,3 +227,17 @@
 \def\bibreprintedin#1{Reimpreso y traducido en #1}
 \def\bibcorrectedreprintof#1{Reimpresión corregida de #1}
 \def\bibordinal#1{#1.\textsuperscript{a}}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother
