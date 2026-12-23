@@ -23,9 +23,9 @@ entonces es satisfacible.
 \end{thm}
 
 \begin{proof}
-Supongamos que $\Gamma$ es consistente.\iftag{FOL}{ Por
+Supongamos que $\Gamma$ es consistente.\iftag{FOL}{ Por el
   \olref[hen]{lem:henkin}, existe un conjunto consistente saturado
-  $\Gamma' \supseteq \Gamma$.}{} Por \olref[lin]{lem:lindenbaum}, existe un
+  $\Gamma' \supseteq \Gamma$.}{} Por el \olref[lin]{lem:lindenbaum}, existe un
 $\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$ que es consistente y
 !!{complete}.
 \iftag{FOL}{
@@ -35,13 +35,13 @@ $\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$ que es consistente y
         {$\lexists[x][!A(x)] \lif !A(c)$}
         {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}
   y, por tanto, $\Gamma^*$ es saturado. Si $\Gamma$
-  no contiene~$\eq$, entonces, por}{Por}
+  no contiene~$\eq$, entonces, por}{Por} el
 \olref[mod]{lem:truth},
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si y solo si
 $!A \in \Gamma^*$. De esto se sigue, en particular, que para todo
 $!A \in \Gamma$, $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$,
 por lo que $\Gamma$ es satisfacible.\iftag{FOL}{
-  Si $\Gamma$ contiene~$\eq$, entonces, por \olref[ide]{lem:truth}, para
+  Si $\Gamma$ contiene~$\eq$, entonces, por el \olref[ide]{lem:truth}, para
   todas las !!{sentence}s~$!A$,
   $\Sat{\equivclass{M}{\approx}}{!A}$ si y solo si $!A \in \Gamma^*$. En
   particular, $\Sat{\equivclass{M}{\approx}}{!A}$ para todo $!A \in
@@ -55,20 +55,20 @@ $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
 \end{cor}
 
 \begin{proof}
-Obsérvese que los $\Gamma$ de \olref{cor:completeness} y
-\olref{thm:completeness} están cuantificados universalmente. Para evitar
-confusiones, reformulemos \olref{thm:completeness} utilizando una variable
+Obsérvese que los $\Gamma$ del \olref{cor:completeness} y
+el \olref{thm:completeness} están cuantificados universalmente. Para evitar
+confusiones, reformulemos el \olref{thm:completeness} utilizando una variable
 distinta: para todo conjunto de !!{sentence}s~$\Delta$, si $\Delta$ es
 consistente, entonces es satisfacible. Por contraposición, si $\Delta$ no es
 satisfacible, entonces $\Delta$ es inconsistente. Utilizaremos esto para demostrar el
 corolario.
 
 Supongamos que $\Gamma \Entails !A$. Entonces
-$\Gamma \cup \{\lnot !A\}$ es insatisfacible por
+$\Gamma \cup \{\lnot !A\}$ es insatisfacible por la
 \olref[syn][sem]{prop:entails-unsat}. Tomando
-$\Gamma \cup \{\lnot !A\}$ como nuestro $\Delta$, la versión anterior de
+$\Gamma \cup \{\lnot !A\}$ como nuestro $\Delta$, la versión anterior del
 \olref{thm:completeness} nos dice que $\Gamma \cup \{\lnot !A\}$ es
-inconsistente. Por
+inconsistente. Por \iftagplural{prfAX,prfSC,prfND,prfTab}{las}{la}
 \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
     prfSC/{fol:seq:prv:prop:prov-incons},
@@ -83,7 +83,7 @@ $\Gamma \Proves !A$.
 
 \tagprob{FOL}
 \begin{prob}
-Utilice \olref[fol][com][cth]{cor:completeness} para demostrar
+Utilice el \olref[fol][com][cth]{cor:completeness} para demostrar el
 \olref[fol][com][cth]{thm:completeness}, mostrando así que las dos
 formulaciones del teorema de completitud son equivalentes.
 \end{prob}
@@ -91,7 +91,7 @@ formulaciones del teorema de completitud son equivalentes.
 
 \tagprob{notFOL}
 \begin{prob}
-Utilice \olref[pl][com][cth]{cor:completeness} para demostrar
+Utilice el \olref[pl][com][cth]{cor:completeness} para demostrar el
 \olref[pl][com][cth]{thm:completeness}, mostrando así que las dos
 formulaciones del teorema de completitud son equivalentes.
 \end{prob}
@@ -105,7 +105,7 @@ inconsistente. ¿Qué reglas de !!{derivation} fueron necesarias para demostrar
 la completitud? ¿Hay alguna de estas reglas que no se utilice en ningún punto
 de la demostración? Para responder a estas preguntas, elabore una lista o un
 diagrama que muestre qué reglas de !!{derivation} se utilizaron en cada uno
-de los resultados que conducen a la demostración de
+de los resultados que conducen a la demostración del
 \olref[fol][com][cth]{thm:completeness}. No olvide señalar los usos tácitos
 de reglas en estas demostraciones.
 \end{prob}
@@ -119,7 +119,7 @@ inconsistente. ¿Qué reglas de !!{derivation} fueron necesarias para demostrar
 la completitud? ¿Hay alguna de estas reglas que no se utilice en ningún punto
 de la demostración? Para responder a estas preguntas, elabore una lista o un
 diagrama que muestre qué reglas de !!{derivation} se utilizaron en cada uno
-de los resultados que conducen a la demostración de
+de los resultados que conducen a la demostración del
 \olref[pl][com][cth]{thm:completeness}. No olvide señalar los usos tácitos
 de reglas en estas demostraciones.
 \end{prob}

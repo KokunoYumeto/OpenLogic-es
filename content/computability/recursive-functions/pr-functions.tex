@@ -88,7 +88,7 @@ Comprobemos que $\Add$ es una función recursiva primitiva.
 
 \begin{proof}
 Ya tenemos una definición recursiva primitiva de $\Add$ en términos de dos
-funciones $f$ y~$g$ que se ajusta al formato de
+funciones $f$ y~$g$ que se ajusta al formato de la
 \olref{defn:primitive-recursion}:
 \begin{align*}
   \Add(x_0, 0) & = f(x_0) = x_0\\
@@ -125,8 +125,8 @@ recursivas primitivas.
 \end{proof}
 
 \begin{prob}
-  Demuestre \olref[cmp][rec][prf]{prop:mult-pr} mostrando que la definición
-  recursiva primitiva de $\Mult$ puede escribirse en la forma exigida por
+  Demuestre la \olref[cmp][rec][prf]{prop:mult-pr} mostrando que la definición
+  recursiva primitiva de $\Mult$ puede escribirse en la forma exigida por la
   \olref[cmp][rec][prf]{defn:primitive-recursion} y que las funciones
   correspondientes $f$ y~$g$ son recursivas primitivas.
 \end{prob}
@@ -137,7 +137,7 @@ Este es nuestro primer ejemplo de una definición recursiva primitiva:
 h(0) & =  1 \\
 h(y+1) & =  2 \cdot h(y).
 \end{align*}
-Esta función no puede ajustarse a la forma exigida por
+Esta función no puede ajustarse a la forma exigida por la
 \olref{defn:primitive-recursion}, pues $k=0$. La definición también contiene
 las constantes $1$ y $2$. Para resolver el primer problema, introduzcamos un
 argumento ficticio y definamos la función~$h'$:

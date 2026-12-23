@@ -33,12 +33,12 @@ Sea $\Gamma$ maximalmente consistente; entonces:
 \begin{enumerate}
 \item Supóngase que $!A \in \Gamma$. Si además $\lnot !A \in \Gamma$, entonces
   $\Gamma$ es inconsistente; y si ni $!A$ ni $\lnot!A$ pertenecen a
-  $\Gamma$, entonces, por \olref[pl][axd][prv]{prop:provability-exhaustive}, uno de $\Gamma\cup\{!A\}$ y
+  $\Gamma$, entonces, por la \olref[pl][axd][prv]{prop:provability-exhaustive}, uno de $\Gamma\cup\{!A\}$ y
   $\Gamma \cup \{\lnot !A\}$ es consistente, lo cual significa que $\Gamma$
   no es maximal. La otra dirección se demuestra del mismo modo.
 \item Si $!A \in \Gamma$, entonces, por supuesto, $\Gamma \Proves !A$. Por
   otra parte, supóngase que $\Gamma \Proves !A$. Si $!A \notin \Gamma$,
-  entonces, por \olref{lem:truth-1}, $\lnot !A \in \Gamma$. Por tanto,
+  entonces, por el \olref{lem:truth-1}, $\lnot !A \in \Gamma$. Por tanto,
   $\Gamma \Proves
   !A$ y $\Gamma \Proves \lnot !A$, lo cual es una
   contradicción.
@@ -46,14 +46,14 @@ Sea $\Gamma$ maximalmente consistente; entonces:
 \end{enumerate}
 \end{proof}
 
-La dirección de izquierda a derecha de
+La dirección de izquierda a derecha del
 \olref{lem:truth}\olref{lem:truth-2} muestra que
 $\Gamma$ es \emph{deductivamente cerrado}, es decir, si $\Gamma \Proves !A$,
 entonces $!A
 \in \Gamma$ para todo~$!A$.
 
 \begin{prob}
-  Complete la demostración de \olref{lem:truth}.
+  Complete la demostración del \olref{lem:truth}.
 \end{prob}
 
 \begin{thm}[Completitud] 
@@ -82,7 +82,7 @@ La demostración procede ahora estableciendo, sucesivamente, los siguientes
 hechos:
 \begin{enumerate}
 \item Para cada $n$, el conjunto $\Gamma_n$ es consistente (por inducción sobre
-  $n$, usando \olref[pl][axd][prv]{prop:provability-exhaustive});
+  $n$, usando la \olref[pl][axd][prv]{prop:provability-exhaustive});
 \item $\Gamma^*$ es consistente;
 \item $\Gamma^*$ es maximal.
 \end{enumerate}
@@ -101,7 +101,7 @@ Si $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
 
 \begin{proof}
 Si $\Gamma\Proves/ !A$, entonces $\Gamma \cup \{\lnot !A\}$ es consistente,
-por \olref[pl][axd][prv]{prop:prov-incons}. Así pues, por el teorema de completitud,
+por la \olref[pl][axd][prv]{prop:prov-incons}. Así pues, por el teorema de completitud,
 $\Gamma \cup
 \{\lnot !A\}$ es satisfacible, y $\Gamma \Entails/ !A$.
 \end{proof}

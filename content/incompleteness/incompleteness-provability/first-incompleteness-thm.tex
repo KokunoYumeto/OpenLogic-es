@@ -59,7 +59,7 @@ Supongamos que $\Th{T}$ deriva $!G_\Th{T}$. Entonces
 la relación $\Prf[\Th{T}](m, \Gn{!G_\Th{T}})$. Pero entonces $\Th{Q}$
 deriva la oración $\OPrf[\Th{T}](\num m, \gn{!G_\Th{T}})$. Así,
 $\Th{Q}$ deriva $\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$,
-que es, por definición, $\OProv[\Th{T}](\gn{!G_\Th{T}})$. Por
+que es, por definición, $\OProv[\Th{T}](\gn{!G_\Th{T}})$. Por la
 \olref{eqn:qpf}, $\Th{Q}$ deriva $\lnot !G_\Th{T}$, y, como $\Th{T}$
 extiende a $\Th{Q}$, también lo hace~$\Th{T}$. Hemos demostrado que, si
 $\Th{T}$ deriva $!G_\Th{T}$, entonces también deriva
@@ -92,13 +92,13 @@ Demostramos que, si $\Th{T}$ deriva $\lnot !G_\Th{T}$,
 entonces es $\omega$-inconsistente. Supongamos que $\Th{T}$
 deriva $\lnot !G_\Th{T}$. Si $\Th{T}$ es inconsistente, es $\omega$-inconsistente,
 y hemos terminado. En caso contrario, $\Th{T}$ es consistente, de modo que no
-deriva $!G_\Th{T}$ por \olref{lem:cons-G-unprov}. Como no existe
+deriva $!G_\Th{T}$ por el \olref{lem:cons-G-unprov}. Como no existe
 !!{derivation} de $!G_\Th{T}$ en $\Th{T}$, $\Th{Q}$ deriva
 \[
 \lnot \OPrf[\Th{T}](\num 0, \gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 1,
 \gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 2, \gn{!G_\Th{T}}), \dots
 \]
-y también lo hace~$\Th{T}$. Por otra parte, por \olref{eqn:qpf},
+y también lo hace~$\Th{T}$. Por otra parte, por la \olref{eqn:qpf},
 $\lnot !G_\Th{T}$ equivale a
 $\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$. Por tanto, $\Th{T}$ es
 $\omega$-inconsistente.
@@ -119,7 +119,7 @@ $\Th{T}$ no es completa.
 
 \begin{proof}
   Si $\Th{T}$ es $\omega$-consistente, es consistente, por lo que $\Th{T}
-  \Proves/ !G_\Th{T}$ por \olref{lem:cons-G-unprov}. Por
+  \Proves/ !G_\Th{T}$ por el \olref{lem:cons-G-unprov}. Por el
   \olref{lem:omega-cons-G-unref}, $\Th{T} \Proves/ \lnot !G_\Th{T}$.
   Esto significa que $\Th{T}$ es incompleta, pues no deriva ni
   $!G_\Th{T}$ ni $\lnot !G_\Th{T}$.

@@ -43,13 +43,13 @@ Supongamos que $\Gamma$ es !!{complete} y finitamente satisfacible. Entonces:
 
 \tagprob{FOL}
 \begin{prob}
-Demuestre \olref[fol][com][cpd]{prop:fsat-ccs}. Evite utilizar $\Proves$.
+Demuestre la \olref[fol][com][cpd]{prop:fsat-ccs}. Evite utilizar $\Proves$.
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Demuestre \olref[pl][com][cpd]{prop:fsat-ccs}. Evite utilizar $\Proves$.
+Demuestre la \olref[pl][com][cpd]{prop:fsat-ccs}. Evite utilizar $\Proves$.
 \end{prob}
 \tagendprob
 
@@ -62,7 +62,7 @@ puede extenderse a un conjunto saturado y finitamente satisfacible~$\Gamma'$.
 
 \tagprob{FOL}
 \begin{prob}
-Demuestre \olref[fol][com][cpd]{lem:fsat-henkin}. (Indicación: el paso
+Demuestre el \olref[fol][com][cpd]{lem:fsat-henkin}. (Indicación: el paso
 crucial consiste en mostrar que, si $\Gamma_n$ es finitamente satisfacible,
 también lo es $\Gamma_n \cup \{!D_n\}$, sin recurrir en absoluto a
 !!{derivation}s ni a la consistencia.)
@@ -83,7 +83,7 @@ $!A(t) \in \Gamma$ para todos los términos cerrados~$t$.}{}
 
 \tagprob{FOL}
 \begin{prob}
-Demuestre \olref[fol][com][cpd]{prop:fsat-instances}.
+Demuestre la \olref[fol][com][cpd]{prop:fsat-instances}.
 \end{prob}
 \tagendprob
 
@@ -93,7 +93,7 @@ Demuestre \olref[fol][com][cpd]{prop:fsat-instances}.
 
 \tagprob{FOL}
 \begin{prob}
-Demuestre \olref[fol][com][cpd]{lem:fsat-lindenbaum}. (Indicación: el paso
+Demuestre el \olref[fol][com][cpd]{lem:fsat-lindenbaum}. (Indicación: el paso
 crucial consiste en mostrar que, si $\Gamma_n$ es finitamente satisfacible,
 entonces $\Gamma_n \cup \{!A_n\}$ o $\Gamma_n \cup \{\lnot !A_n\}$ es
 finitamente satisfacible.)
@@ -102,7 +102,7 @@ finitamente satisfacible.)
 
 \tagprob{notFOL}
 \begin{prob}
-Demuestre \olref[pl][com][cpd]{lem:fsat-lindenbaum}. (Indicación: el paso
+Demuestre el \olref[pl][com][cpd]{lem:fsat-lindenbaum}. (Indicación: el paso
 crucial consiste en mostrar que, si $\Gamma_n$ es finitamente satisfacible,
 entonces $\Gamma_n \cup \{!A_n\}$ o $\Gamma_n \cup \{\lnot !A_n\}$ es
 finitamente satisfacible.)
@@ -122,26 +122,26 @@ Naturalmente, esta \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} también satisface
 todo subconjunto finito de~$\Gamma$, por lo que $\Gamma$ es finitamente
 satisfacible.
 
-Supongamos ahora que $\Gamma$ es finitamente satisfacible.\iftag{FOL}{ Por
+Supongamos ahora que $\Gamma$ es finitamente satisfacible.\iftag{FOL}{ Por el
   \olref{lem:fsat-henkin}, existe un conjunto finitamente satisfacible y
-  saturado $\Gamma' \supseteq \Gamma$.}{} Por
+  saturado $\Gamma' \supseteq \Gamma$.}{} Por el
 \olref{lem:fsat-lindenbaum}, $\iftag{FOL}{\Gamma'}{\Gamma}$ puede extenderse
 a un conjunto !!{complete} y finitamente satisfacible~$\Gamma^*$\iftag{FOL}{, y $\Gamma^*$ sigue siendo saturado}{}. Constrúyase
-\iftag{FOL}{el modelo de términos~$\Struct{M(\Gamma^*)}$}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$} como en \olref[mod]{defn:termmodel}.\iftag{FOL}{
-Obsérvese que \olref[mod]{prop:quant-termmodel} no utilizó que $\Gamma^*$
+\iftag{FOL}{el modelo de términos~$\Struct{M(\Gamma^*)}$}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$} como en la \olref[mod]{defn:termmodel}.\iftag{FOL}{
+Obsérvese que la \olref[mod]{prop:quant-termmodel} no utilizó que $\Gamma^*$
 fuera consistente (ni !!{complete} ni saturado, a este respecto), sino solo
 que $\Struct{M(\Gamma^*)}$ estaba cubierto.}{} La demostración del lema de
 verdad (\olref[mod]{lem:truth}) sigue siendo válida si sustituimos las
-referencias a \olref[ccs]{prop:ccs}\iftag{FOL}{ y
-\olref[hen]{prop:saturated-instances}}{} por referencias a
-\olref{prop:fsat-ccs}\iftag{FOL}{ y \olref{prop:fsat-instances}, respectivamente}{}.
+referencias a la \olref[ccs]{prop:ccs}\iftag{FOL}{ y la
+\olref[hen]{prop:saturated-instances}}{} por referencias a la
+\olref{prop:fsat-ccs}\iftag{FOL}{ y la \olref{prop:fsat-instances}, respectivamente}{}.
 \end{proof}
 
 \tagprob{FOL}
 \begin{prob}
 Escriba la demostración completa del lema de verdad
 (\olref[fol][com][mod]{lem:truth}) en la versión necesaria para la
-demostración de \olref[fol][com][cpd]{thm:compactness-direct}.
+demostración del \olref[fol][com][cpd]{thm:compactness-direct}.
 \end{prob}
 \tagendprob
 
@@ -149,7 +149,7 @@ demostración de \olref[fol][com][cpd]{thm:compactness-direct}.
 \begin{prob}
 Escriba la demostración completa del lema de verdad
 (\olref[pl][com][mod]{lem:truth}) en la versión necesaria para la demostración
-de \olref[pl][com][cpd]{thm:compactness-direct}.
+del \olref[pl][com][cpd]{thm:compactness-direct}.
 \end{prob}
 \tagendprob
 

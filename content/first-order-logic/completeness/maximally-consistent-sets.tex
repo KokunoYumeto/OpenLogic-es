@@ -81,7 +81,7 @@ Supongamos en todo lo que sigue que $\Gamma$ es maximalmente consistente.
 Supongamos que $\Gamma \Proves !A$. Supongamos, por reducción al absurdo, que
 $!A \notin \Gamma$: entonces, como $\Gamma$ es maximalmente consistente,
 $\Gamma \cup \{!A\}$ es inconsistente y, por tanto, $\Gamma \cup \{!A\}
-\Proves \lfalse$. Por
+\Proves \lfalse$. Por \iftagplural{prfSC,prfND}{las}{la}
 \tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}},
 $\Gamma$ es inconsistente. Esto contradice el supuesto de que $\Gamma$ es
 consistente. Por consiguiente, no puede ocurrir que $!A \notin \Gamma$, de
@@ -93,7 +93,7 @@ Supongamos, por reducción al absurdo, que para algún~$!A$ se cumplen tanto
 $!A \notin \Gamma$ como $\lnot !A \notin \Gamma$. Como $\Gamma$ es
 maximalmente consistente, $\Gamma \cup \{!A\}$ y $\Gamma \cup \{\lnot !A\}$
 son ambos inconsistentes, de modo que $\Gamma \cup \{!A\} \Proves \lfalse$
-y $\Gamma \cup \{\lnot !A\} \Proves \lfalse$. Por
+y $\Gamma \cup \{\lnot !A\} \Proves \lfalse$. Por \iftagplural{prfSC,prfND}{las}{la}
 \tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}},
 $\Gamma$ es inconsistente, lo cual es una contradicción. Por consiguiente, no
 puede existir !!a{sentence}~$!A$ con esas propiedades y, para toda oración $!A$, $!A \in \Gamma$ o
@@ -106,14 +106,14 @@ $(!A \land !B) \in \Gamma$ si y solo si tanto $!A \in \Gamma$ como $!B \in \Gamm
 Para la implicación de izquierda a derecha, supongamos que
 $(!A \land !B) \in \Gamma$. Entonces $\Gamma \Proves !A \land !B$. Por
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}},
-$\Gamma \Proves !A$ y $\Gamma \Proves !B$. Por
+$\Gamma \Proves !A$ y $\Gamma \Proves !B$. Por la
 \olref{prop:mcs-prov-in}, $!A \in \Gamma$ y $!B \in \Gamma$, como se
 requería.
 
 Para la implicación recíproca, sean $!A \in \Gamma$ y $!B \in
 \Gamma$. Entonces $\Gamma \Proves !A$ y $\Gamma \Proves !B$. Por
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}},
-$\Gamma \Proves !A \land !B$. Por \olref{prop:mcs-prov-in}, $(!A \land
+$\Gamma \Proves !A \land !B$. Por la \olref{prop:mcs-prov-in}, $(!A \land
 !B) \in \Gamma$.}}
 
 \tagitem{defOr}{}{%
@@ -123,15 +123,15 @@ $(!A \lor !B) \in \Gamma$ si y solo si $!A \in \Gamma$ o $!B \in \Gamma$.
 Para la contrapositiva de la implicación de izquierda a derecha, supongamos
 que $!A \notin \Gamma$ y $!B \notin \Gamma$. Queremos mostrar que
 $(!A \lor !B) \notin \Gamma$. Como $\Gamma$ es maximalmente consistente,
-$\Gamma \cup \{!A\} \Proves \lfalse$ y $\Gamma \cup \{!B\} \Proves \lfalse$. Por
+$\Gamma \cup \{!A\} \Proves \lfalse$ y $\Gamma \cup \{!B\} \Proves \lfalse$. Por \iftagplural{prfSC,prfND}{las}{la}
 \tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}},
 $\Gamma \cup \{(!A \lor !B)\}$ es inconsistente. Por tanto,
 $(!A \lor !B) \notin \Gamma$, como se requería.
 
 Para la implicación recíproca, supongamos que $!A \in \Gamma$ o $!B \in
-\Gamma$. Entonces $\Gamma \Proves !A$ o $\Gamma \Proves !B$. Por
+\Gamma$. Entonces $\Gamma \Proves !A$ o $\Gamma \Proves !B$. Por \iftagplural{prfSC,prfND}{las}{la}
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}},
-$\Gamma \Proves !A \lor !B$. Por \olref{prop:mcs-prov-in},
+$\Gamma \Proves !A \lor !B$. Por la \olref{prop:mcs-prov-in},
 $(!A \lor !B) \in \Gamma$, como se requería.}}
 
 \tagitem{defIf}{}{%
@@ -143,26 +143,26 @@ y supongamos, por reducción al absurdo, que $!A \in \Gamma$ y
 $!B \notin \Gamma$. Bajo estos supuestos, $\Gamma \Proves !A \lif !B$ y
 $\Gamma \Proves !A$. Por
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}},
-$\Gamma \Proves !B$. Pero entonces, por \olref{prop:mcs-prov-in},
+$\Gamma \Proves !B$. Pero entonces, por la \olref{prop:mcs-prov-in},
 $!B \in \Gamma$, lo cual contradice el supuesto de que $!B \notin \Gamma$.
 
 Para la implicación recíproca, considérese primero el caso en el que
-$!A \notin \Gamma$. Por \olref{prop:mcs-either-or}, $\lnot !A \in \Gamma$ y,
+$!A \notin \Gamma$. Por la \olref{prop:mcs-either-or}, $\lnot !A \in \Gamma$ y,
 por tanto, $\Gamma \Proves \lnot !A$. Por
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}},
-$\Gamma \Proves !A \lif !B$. De nuevo por \olref{prop:mcs-prov-in}, obtenemos
+$\Gamma \Proves !A \lif !B$. De nuevo por la \olref{prop:mcs-prov-in}, obtenemos
 que $(!A \lif !B) \in \Gamma$, como se requería.
 
 Considérese ahora el caso en el que $!B \in \Gamma$. Entonces
 $\Gamma \Proves !B$ y, por
 \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}},
-$\Gamma \Proves !A \lif !B$. Por \olref{prop:mcs-prov-in},
+$\Gamma \Proves !A \lif !B$. Por la \olref{prop:mcs-prov-in},
 $(!A \lif !B) \in \Gamma$.}}
 \end{enumerate}
 \end{proof}
 
 \begin{prob}
-Complete la demostración de \olref[fol][com][mcs]{prop:mcs}.
+Complete la demostración de la \olref[fol][com][mcs]{prop:mcs}.
 \end{prob}
 
 \end{document}

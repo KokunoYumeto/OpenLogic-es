@@ -42,10 +42,10 @@ $\eq[(a' + \Obj 0)][(a + \Obj 0)']$. Pero tenemos:
   \ollabel{step1}\\
   \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{por el axioma $Q_4$}
   \ollabel{step2} \\
-  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{por \olref{step2}}
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{por la \olref{step2}}
   \ollabel{step3} \\
   \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
-  \text{por \olref{step1} y \olref{step3}}\notag
+  \text{por la \olref{step1} y la \olref{step3}}\notag
 \end{align}
 En el paso de inducción, podemos suponer que hemos mostrado que $\Th{Q}
 \Proves \eq[(a' + \num n)][(a + \num n)']$. Puesto que
@@ -57,7 +57,7 @@ $\eq[(a' + \num{n}')][(a + \num{n}')']$. Tenemos:
   \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
   \text{por la hipótesis de inducción} \ollabel{step6}\\
   \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
-  \text{por \olref{step5} y \olref{step6}.} \notag
+  \text{por la \olref{step5} y la \olref{step6}.} \notag
 \end{align}
 \end{proof}
 
@@ -113,7 +113,7 @@ $\eq[a][c']$. En el primer caso, no hay nada que mostrar. Supongamos, pues,
 $\eq[a][c']$. Entonces tenemos $\eq[(b' + c')][\Obj 0']$. Por el axioma~$!Q_5$
 de $\Th{Q}$, tenemos $\eq[(b'+c)'][\Obj 0']$. Por el axioma~$!Q_1$, tenemos
 $\eq[(b' + c)][\Obj 0]$. Pero esto significa, por el axioma~$!Q_8$, que
-$c < \Obj 0$, lo que contradice \olref{lem:less-zero}.
+$c < \Obj 0$, lo que contradice el \olref{lem:less-zero}.
 
 Pasemos al paso de inducción. Demostramos el caso para $n+1$, suponiendo el caso
 para~$n$. Supongamos, pues, $a < \num {n+2}$. Usando de nuevo $!Q_3$, podemos
@@ -213,7 +213,7 @@ Primero mostramos que, si $f(n) = m$, entonces $\Th{Q} \Proves
 \Th{Q} & \Proves \lforall[w][(w < \num{m} \lif \lnot
   !A_g(w, \num{n}, \Obj 0))]. \ollabel{rep-less}
 \end{align}
-por \olref{lem:less-zero} en el caso $m = 0$ y por
+por el \olref{lem:less-zero} en el caso $m = 0$ y por el
 \olref{lem:less-nsucc} en caso contrario.
 
 Mostremos ahora que, si $f(n) = m$, entonces $\Th{Q} \Proves
@@ -222,7 +222,7 @@ argumento informalmente, dejando la formalización al lector.
 
 Supongamos $!A_f(\num{n}, b)$. De esto obtenemos (a) $!A_g(b, \num{n},
 \Obj 0)$ y (b) $\lforall[w][(w < b \lif \lnot !A_g(w, \num{n}, \Obj
-  0))]$. Por \olref{lem:trichotomy}, $(b < \num{m} \lor \num{m} < b)
+  0))]$. Por el \olref{lem:trichotomy}, $(b < \num{m} \lor \num{m} < b)
 \lor \eq[b][\num{m}]$. Mostraremos que tanto $b < \num{m}$ como $\num{m}
 < b$ conducen a una contradicción.
 
@@ -232,7 +232,7 @@ $\Th{Q} \Proves !A_g(\num{m}, \num{n}, \Obj 0)$, pues $!A_g$ representa~$g$.
 Así, tenemos una contradicción.
 
 Supongamos ahora $b < \num{m}$. Entonces, puesto que $\Th{Q} \Proves
-\lforall[w][(w < \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]$ por
+\lforall[w][(w < \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]$ por la
 \olref{rep-less}, obtenemos $\lnot !A_g(b, \num{n}, \Obj 0)$. Esto contradice
 de nuevo~(a).
 \end{proof}

@@ -8,11 +8,11 @@ demostraciones de estas afirmaciones, sin embargo, solo daban los argumentos inf
 sin exhibir !!{derivation}s reales en deducción natural. En este capítulo damos
 algunas de estas !!{derivation}s.
 
-Por ejemplo, en \olref[inc][req][bre]{lem:q-proves-add} demostramos
+Por ejemplo, en el \olref[inc][req][bre]{lem:q-proves-add} demostramos
 que, para todo $n$ y $m \in \Nat$, $\Th{Q} \Proves (\num{n} +
 \num{m}) = \num{n+m}$. Lo hicimos por inducción sobre $m$.
 
-\begin{proof}[Demostración de {\olref[inc][req][bre]{lem:q-proves-add}}]
+\begin{proof}[Demostración del {\olref[inc][req][bre]{lem:q-proves-add}}]
 Caso base: $m = 0$. Entonces, lo que hay que demostrar es que, para todo $n$,
 $\Th{Q} \Proves \num{n} + \num{0} = \num{n+0}$. Como $\num{0}$ es
 simplemente $\Obj 0$ y $\num{n+0}$ es $\num{n}$, esto equivale a mostrar
@@ -51,10 +51,10 @@ En la última inferencia $\Elim=$, reemplazamos el subtérmino $\num{n} +
 por el término $\num{n+m}$.
 \end{proof}
 
-En \olref[inc][req][min]{lem:less-zero}, mostramos que $\Th{Q} \Proves
+En el \olref[inc][req][min]{lem:less-zero}, mostramos que $\Th{Q} \Proves
 \lforall[x][\lnot x < \Obj 0]$. ¿Qué aspecto tiene una !!{derivation} real?
 
-\begin{proof}[Demostración de {\olref[inc][req][min]{lem:less-zero}}]
+\begin{proof}[Demostración del {\olref[inc][req][min]{lem:less-zero}}]
 Para demostrar una afirmación universal como esta, usamos $\Intro\lforall$, que
 requiere !!a{derivation} de $\lnot a < \Obj 0$. Si miramos el axioma $!Q_8$,
 esto significa demostrar $\lnot \exists z (z' + a) = \Obj 0$. En concreto,
@@ -219,7 +219,7 @@ Juntándolo todo, la demostración completa tiene este aspecto:
 \end{prooftree}
 \end{proof}
 
-En la demostración de \olref[inc][inp][ros]{thm:rosser}, definimos
+En la demostración del \olref[inc][inp][ros]{thm:rosser}, definimos
 $\ORProv(y)$ como \[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x
     \lif \lnot \ORefut(z, y))])].\] $\OPrf(x,y)$ es la fórmula
 que representa la relación de demostración de~$\Th{T}$ (una extensión consistente
@@ -237,8 +237,8 @@ afirmaciones se demostraron indirectamente: mostramos que, si $\Th{T} \Proves !R
 $\Th{T}$ es inconsistente, es decir, $\Th{T} \Proves \lfalse$, y lo mismo
 si $\Th{T} \Proves \lnot !R$.
 
-\begin{proof}[Demostración de {\olref[inc][inp][ros]{thm:rosser}}]
-Primero demostramos algunas cosas sobre~$<$. Por
+\begin{proof}[Demostración del {\olref[inc][inp][ros]{thm:rosser}}]
+Primero demostramos algunas cosas sobre~$<$. Por el
 \olref[inc][req][min]{lem:less-nsucc}, sabemos que $\Th{Q} \Proves
 \lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
   \eq[x][\num n]))]$ para todo~$n$. Así que, por supuesto, también (si $n>1$),
@@ -405,7 +405,7 @@ y $\lambda_2$ es
   \DischargeRule{$\Elim\lor^2$}{3}
   \QuaternaryInfC{$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$}
 \end{prooftree}
-(La !!{derivation} $\lambda_3$ existe por
+(La !!{derivation} $\lambda_3$ existe por el
 \olref[inc][req][min]{lem:trichotomy}. Abreviamos el uso repetido de
 $\Intro\lor$ mediante $\Intro\lor^*$, y el doble uso de $\Elim\lor$ para
 derivar $a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$ a partir de

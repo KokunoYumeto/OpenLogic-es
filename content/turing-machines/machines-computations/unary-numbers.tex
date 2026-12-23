@@ -64,13 +64,13 @@ una marca en la casilla que contiene el $\TMblank$ y borrar el último~$\TMstrok
 \end{ex}
 
 \begin{prob}
-Recorra las configuraciones de la máquina de
+Recorra las configuraciones de la máquina del
 \olref[tur][mac][una]{ex:adder} para la entrada~$\tuple{3,2}$. ¿Qué ocurre
 si la máquina computa $0+0$?
 \end{prob}
 
 \begin{explain}
-En \olref[rep]{ex:doubler} dimos un ejemplo de una máquina de Turing que
+En el \olref[rep]{ex:doubler} dimos un ejemplo de una máquina de Turing que
 recibe como entrada una secuencia de~$\TMstroke$ y se detiene con una
 secuencia que contiene el doble de~$\TMstroke$ en la cinta: la máquina
 duplicadora. Sin embargo, como la salida contiene $\TMblank$ a la izquierda
@@ -79,9 +79,9 @@ $f(x) = 2x$, como podría suponerse. Describiremos dos maneras de corregirla.
 \end{explain}
 
 \begin{ex}
-La máquina de \olref{fig:doubler-disc} computa la función $f(x) = 2x$. En
+La máquina de la \olref{fig:doubler-disc} computa la función $f(x) = 2x$. En
 lugar de borrar la entrada y escribir dos $\TMstroke$ en el extremo
-derecho por cada $\TMstroke$ de la entrada, como hace la máquina de
+derecho por cada $\TMstroke$ de la entrada, como hace la máquina del
 \olref[rep]{ex:doubler}, esta máquina añade un solo~$\TMstroke$ a la derecha
 por cada~$\TMstroke$ de la entrada. Tiene que llevar la cuenta de dónde
 termina la entrada, por lo que deja un~$\TMblank$ entre la entrada y las
@@ -131,7 +131,7 @@ temporalmente un~$\TMstroke$ del bloque de entrada por un~$\TMblank$.
 Una segunda posibilidad para computar $f(x) = 2x$ consiste en conservar la
 máquina duplicadora original, pero añadir al final estados e instrucciones
 que desplacen el bloque duplicado de marcas hasta el extremo izquierdo de
-la cinta. La máquina de \olref{fig:mover} hace precisamente esta última
+la cinta. La máquina de la \olref{fig:mover} hace precisamente esta última
 parte: cuando se inicia sobre una cinta formada por un bloque de~$\TMblank$ seguido por un bloque de~$\TMstroke$ (y con el cabezal situado
 en cualquier punto del bloque de~$\TMblank$), borra los $\TMstroke$ uno a
 uno y los escribe al comienzo de la cinta. Para poder saber cuándo ha
@@ -182,9 +182,9 @@ como ejercicio.)
 \end{ex}
 
 \begin{prob}
-En \olref[tur][mac][una]{ex:mover} describimos una máquina formada por una
-combinación de la máquina duplicadora de
-\olref[tur][mac][rep]{ex:doubler} y la máquina desplazadora de
+En el \olref[tur][mac][una]{ex:mover} describimos una máquina formada por una
+combinación de la máquina duplicadora del
+\olref[tur][mac][rep]{ex:doubler} y la máquina desplazadora de la
 \olref[tur][mac][una]{fig:mover}. ¿Qué ocurre si se inicia esta máquina
 combinada con la entrada~$x=0$, es decir, sobre una cinta vacía? ¿Cómo se
 corregiría la máquina para que, en este caso, se detenga con salida~$2x=0$?

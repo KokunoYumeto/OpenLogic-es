@@ -5,13 +5,13 @@
 \olfileid[es]{sth}{z}{arbintersections}
 \olsection{Apéndice: clausura, comprensión e intersección}
 
-En \olref[sth][z][milestone]{sec} sugerimos que se repasara el trabajo
-ingenuo de \olref[sfr][][]{part} y se comprobara que puede llevarse a cabo
+En la \olref[sth][z][milestone]{sec} sugerimos que se repasara el trabajo
+ingenuo de la \olref[sfr][][]{part} y se comprobara que puede llevarse a cabo
 en~$\Zminus$. Si siguió ese consejo, puede que \emph{un} punto le haya causado
 dificultades: el uso de la \emph{intersección} en el tratamiento de las
 \emph{clausuras} de Dedekind.
 
-Recordemos de \olref[sfr][infinite][dedekind]{Closure} que
+Recordemos de la \olref[sfr][infinite][dedekind]{Closure} que
 \begin{align*}
   \closureofunder{f}{o} & = \bigcap\Setabs{X}{o \in X \text{ y $X$ es cerrado
 bajo $f$}}.
@@ -25,7 +25,7 @@ parece peligrosamente probable que tales definiciones estén haciendo
 
 Por fortuna, no hacen trampa; o, mejor dicho, si \emph{hacen} trampa tal como
 están formuladas, podemos realizar cierto trabajo honrado para convertirlas en
-definiciones legítimas. Ese trabajo honrado ya se anticipó en
+definiciones legítimas. Ese trabajo honrado ya se anticipó en la
 \olref[sth][z][sep]{prop:intersectionsexist}, cuando explicamos por qué
 $\bigcap A$ existe para todo $A \neq \emptyset$. Pero lo expondremos de manera
 explícita.
@@ -37,12 +37,12 @@ que satisfaga lo siguiente:
 	\forall x(x \in C \liff \forall X(\phi(X) \lif x \in X))\tag{*}
 \end{equation}
 Ahora supongamos que existe \emph{algún} conjunto, $S$, tal que $\phi(S)$.
-Entonces, para obtener \olref{bicondelimarbintersection}, podemos definir
+Entonces, para obtener la \olref{bicondelimarbintersection}, podemos definir
 sencillamente $C$ mediante \emph{separación}, como sigue:
 \[
 	C = \Setabs{x \in S}{\forall X(\phi(X) \lif x \in X)}.
 \]
-Dejamos como ejercicio comprobar que esta definición produce
+Dejamos como ejercicio comprobar que esta definición produce la
 \olref{bicondelimarbintersection}, como se deseaba.
 %  fix $x$. First suppose that $x \in C$, as (re)defined; then both $x
 %  \in S$ and $\forall X(\phi(X) \lif x \in X)$; but since
@@ -53,7 +53,7 @@ Dejamos como ejercicio comprobar que esta definición produce
 Y esta estrategia general nos permitirá eludir cualquier uso aparente de la
 comprensión ingenua al definir intersecciones. En el caso particular que inició
 esta línea de razonamiento, a saber, el de $\closureofunder{f}{o}$, así es como
-funcionaría. Comenzamos la demostración de
+funcionaría. Comenzamos la demostración del
 \olref[sfr][infinite][dedekind]{closureproperties} observando que
 $o \in \ran{f}\cup\{o\}$ y que $\ran{f} \cup \{o\}$ es cerrado bajo $f$. Por
 tanto, podemos definir lo que queremos del siguiente modo:

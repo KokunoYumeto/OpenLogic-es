@@ -51,7 +51,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
 \begin{lem}\ollabel{lem:box2} Si $\Box^{-1} \Gamma \Proves[\Sigma] !A$ entonces $\Gamma
   \Proves[\Sigma] \Box!A$. \end{lem}
 
-\begin{proof} Supongamos $\Box^{-1}\Gamma \Proves[\Sigma] !A$; luego por \olref{lem:box1}, $\Box\Box^{-1}\Gamma \Proves \Box!A$. Pero, como $\Box\Box^{-1}\Gamma \subseteq \Gamma$, también $\Gamma \Proves[\Sigma]
+\begin{proof} Supongamos $\Box^{-1}\Gamma \Proves[\Sigma] !A$; luego por el \olref{lem:box1}, $\Box\Box^{-1}\Gamma \Proves \Box!A$. Pero, como $\Box\Box^{-1}\Gamma \subseteq \Gamma$, también $\Gamma \Proves[\Sigma]
   \Box!A$ por monotonía. \end{proof}
 
 \iftag{prvBox}{%
@@ -63,7 +63,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
   \in \Box^{-1}\Gamma \subseteq \Delta$, entonces $!A \in \Delta$.
 
   Para la dirección ``si'', procedemos por contraposición: supongamos $\Box!A \notin \Gamma$. Dado que $\Gamma$ es $\Sigma$-consistente completo, es deductivamente cerrado y, por lo tanto, $\Gamma
-  \Proves/[\Sigma] \Box !A$. Por \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] !A$. Según \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ es $\Sigma$-consistente. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
+  \Proves/[\Sigma] \Box !A$. Por el \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] !A$. Según la \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ es $\Sigma$-consistente. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
   \Delta$. Por consistencia, $!A \notin \Delta$. \end{proof} }{%
 % Box is not primitive, only Diamond is
  \begin{prop}\ollabel{prop:diamond} Si $\Gamma$ es $\Sigma$-consistente completo, entonces $\Diamond !A \in
@@ -74,7 +74,7 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
   \in \Gamma$.
 
   Para la dirección de izquierda a derecha, supongamos $\Diamond !A \in \Gamma$. Tenemos que demostrar que existe un conjunto $\Sigma$-consistente completo $\Delta$ con $!A \in \Delta$ y $\Diamond\Delta \subseteq \Gamma$.  Dado que $\Diamond !A \in \Gamma$ y $\Gamma$ es $\Sigma$-consistente, $\Box\lnot !A \notin \Gamma$. Dado que $\Gamma$ es $\Sigma$-consistente completo, está deductivamente cerrado, por lo que $\Gamma
-  \Proves/[\Sigma] \Box\lnot !A$.  Por \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$. Según \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ !A \}$ es $\Sigma$-consistente. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
+  \Proves/[\Sigma] \Box\lnot !A$.  Por el \olref{lem:box2}, $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$. Según la \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}, $\Box^{-1}\Gamma \cup \{ !A \}$ es $\Sigma$-consistente. Según el lema de Lindenbaum, existe un conjunto $\Sigma$-consistente completo~$\Delta$ tal que $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
   \Delta$. Claramente, $!A \in \Delta$.  Para ver que $\Diamond\Delta
   \subseteq \Gamma$, supongamos que no lo fuera: para algún $!B \in \Delta$, $\Diamond !B \notin \Gamma$. Entonces, dado que $\Gamma$ es $\Sigma$-consistente completo, $\Box\lnot !B \in \Gamma$. Pero también $\lnot
   !B \in \Box^{-1}\Gamma \subseteq \Delta$, lo que haría que $\Delta$ fuera inconsistente. \end{proof}}
@@ -96,10 +96,10 @@ Note que $\Box\Box^{-1}\Gamma \subseteq \Gamma$: \[
   \Gamma$, se cumple que $!A \in \Delta$. \end{prop}
 
 \begin{proof} Supongamos que $\Gamma$ es $\Sigma$-consistente completo.  $\Diamond!A \in
-\Gamma$ si y solo si $\lnot\Box\lnot !A \in \Gamma$ por \Dual{} y cierre deductivo. $\lnot\Box\lnot !A \in \Gamma$ si y solo si $\Box\lnot !A \notin \Gamma$ por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot}, dado que $\Gamma$ es $\Sigma$-consistente completo.  Por \olref{prop:box}, $\Box\lnot !A \notin \Gamma$ si y solo si, para algún conjunto $\Sigma$-consistente completo $\Delta$ con $\Box^{-1}\Gamma \subseteq \Delta$, $\lnot!A \notin \Delta$.  Ahora considere cualquiera de estos~$\Delta$. Por \olref{lem:box-iff-diamond}, $\Box^{-1}\Gamma \subseteq \Delta$ si y solo si $\Diamond\Delta \subseteq \Gamma$. Además, $\lnot !A \notin \Delta$ si y solo si $!A \in \Delta$ por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot}.  Entonces $\Diamond!A \in \Gamma$ si y solo si, para algún conjunto $\Sigma$-consistente completo $\Delta$ con $\Diamond\Delta \subseteq \Gamma$, $!A \in \Delta$. \end{proof}
+\Gamma$ si y solo si $\lnot\Box\lnot !A \in \Gamma$ por \Dual{} y cierre deductivo. $\lnot\Box\lnot !A \in \Gamma$ si y solo si $\Box\lnot !A \notin \Gamma$ por la \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot}, dado que $\Gamma$ es $\Sigma$-consistente completo.  Por la \olref{prop:box}, $\Box\lnot !A \notin \Gamma$ si y solo si, para algún conjunto $\Sigma$-consistente completo $\Delta$ con $\Box^{-1}\Gamma \subseteq \Delta$, $\lnot!A \notin \Delta$.  Ahora considere cualquiera de estos~$\Delta$. Por el \olref{lem:box-iff-diamond}, $\Box^{-1}\Gamma \subseteq \Delta$ si y solo si $\Diamond\Delta \subseteq \Gamma$. Además, $\lnot !A \notin \Delta$ si y solo si $!A \in \Delta$ por la \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot}.  Entonces $\Diamond!A \in \Gamma$ si y solo si, para algún conjunto $\Sigma$-consistente completo $\Delta$ con $\Diamond\Delta \subseteq \Gamma$, $!A \in \Delta$. \end{proof}
 
 }{}}{} \begin{prob} Demuestre que si $\Gamma$ es $\Sigma$-consistente completo, entonces \iftag{prvBox}{$\Diamond !A \in \Gamma$ si y solo si existe un conjunto $\Sigma$-consistente completo $\Delta$ tal que $\Box^{-1}\Gamma
     \subseteq \Delta$ y $!A \in \Delta$.}{$\Box !A \in
-    \Gamma$ si y solo si, para todo conjunto $\Sigma$-consistente completo $\Delta$ tal que $\Box^{-1} \Gamma \subseteq \Delta$, se cumple que $!A \in \Delta$.} \emph{Hágalo sin usar \olref[nml][com][mod]{lem:box-iff-diamond}}. \end{prob}
+    \Gamma$ si y solo si, para todo conjunto $\Sigma$-consistente completo $\Delta$ tal que $\Box^{-1} \Gamma \subseteq \Delta$, se cumple que $!A \in \Delta$.} \emph{Hágalo sin usar el \olref[nml][com][mod]{lem:box-iff-diamond}}. \end{prob}
 
 \end{document}

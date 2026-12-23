@@ -221,13 +221,13 @@ aplica la hipótesis de inducción.
 \end{proof}
 
 \begin{prob}
-Describa los casos de la demostración de \olref{thm:midsequent} en los que
+Describa los casos de la demostración del \olref{thm:midsequent} en los que
 \LeftR{\lexists} termina en la premisa de~\RightR{\lif}, y en los que
 \LeftR{\lforall} termina en la premisa izquierda de~\LeftR{\lor}.
 \end{prob}
 
 \begin{proof}[Demostración del teorema de Herbrand]
-Supongamos que $\pi$ termina en $\Sequent \lexists[x][!A(x)]$. Por
+Supongamos que $\pi$ termina en $\Sequent \lexists[x][!A(x)]$. Por el
 \olref{thm:midsequent}, podemos transformar $\pi$ en !!a{proof}~$\pi'$
 con un secuente medio~$S$, que debe tener la forma \[\Sequent
 \lexists[x][!A(x)], !A(t_1), \dots, !A(t_n).\] Como todas las inferencias

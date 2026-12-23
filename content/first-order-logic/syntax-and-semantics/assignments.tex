@@ -86,7 +86,7 @@ dos últimos casos, solo mostramos la implicación de izquierda a derecha del
     \in \Assign{R}{M}.
     \]
     Para $i = 1$, \dots,~$k$, $\Value{t_i}{M}[s_1] =
-    \Value{t_i}{M}[s_2]$ por \olref{prop:valindep}. Por tanto, también
+    \Value{t_i}{M}[s_2]$ por la \olref{prop:valindep}. Por tanto, también
     tenemos $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2]
     \rangle \in \Assign{R}{M}$ y, en consecuencia,
     $\Sat{M}{\indfrm}[s_2]$.}
@@ -95,11 +95,11 @@ dos últimos casos, solo mostramos la implicación de izquierda a derecha del
     Entonces $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$. Por tanto,
     \begin{align*}
       \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
-      & \text{(por \olref{prop:valindep})} \\
+      & \text{(por la \olref{prop:valindep})} \\
       & = \Value{t_2}{M}[s_1] 
       & \text{(pues $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
       &= \Value{t_2}{M}[s_2]
-      & \text{(por \olref{prop:valindep}),}
+      & \text{(por la \olref{prop:valindep}),}
     \end{align*}
     de modo que $\Sat{M}{\eq[t_1][t_2]}[s_2]$.}
 \end{enumerate}
@@ -197,7 +197,7 @@ entre $x_1$, \dots, $x_n$ y $s_1(x_i)=s_2(x_i)$ para $i = 1$, \dots,~$n$.
 \end{proof}
 
 \begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
-Complete la demostración de \olref[fol][syn][ass]{prop:satindep}.
+Complete la demostración de la \olref[fol][syn][ass]{prop:satindep}.
 \end{probtag}
 
 \begin{explain}
@@ -222,7 +222,7 @@ variables~$s'$.
   Sea $s'$ una asignación de variables cualquiera. Como $!A$ es
   !!a{sentence}, no tiene variables libres y, por tanto, toda asignación de
   variables~$s'$ asigna trivialmente a todas las variables libres de~$!A$ los
-  mismos objetos que~$s$. Así, se cumple la condición de
+  mismos objetos que~$s$. Así, se cumple la condición de la
   \olref{prop:satindep}, y tenemos $\Sat{M}{!A}[s]$ si y solo si
   $\Sat{M}{!A}[s']$.
 \end{proof}
@@ -255,7 +255,7 @@ Ejercicio.
 \end{proof}
 
 \begin{prob}
-Demuestre \olref[fol][syn][ass]{prop:sentence-sat-true}.
+Demuestre la \olref[fol][syn][ass]{prop:sentence-sat-true}.
 \end{prob}
 
 \begin{prop}\ollabel{prop:sat-quant}
@@ -274,7 +274,7 @@ Ejercicio.
 \end{proof}
 
 \begin{prob}
-Demuestre \olref[fol][syn][ass]{prop:sat-quant}.
+Demuestre la \olref[fol][syn][ass]{prop:sat-quant}.
 \end{prob}
 
 \begin{prob}

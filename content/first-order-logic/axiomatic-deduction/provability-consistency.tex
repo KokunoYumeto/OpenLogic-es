@@ -23,9 +23,9 @@ demostración del teorema de completitud.
 
 \begin{proof}
   Si $\Gamma \cup \{!A\}$ es inconsistente, entonces $\Gamma \cup \{!A\}
-  \Proves \lfalse$. Por \olref[ptn]{prop:reflexivity}, $\Gamma \Proves !B$
+  \Proves \lfalse$. Por la \olref[ptn]{prop:reflexivity}, $\Gamma \Proves !B$
   para cada $!B \in \Gamma$. Como además $\Gamma \Proves !A$ por hipótesis,
-  $\Gamma \Proves !B$ para cada $!B \in \Gamma \cup \{!A\}$. Por
+  $\Gamma \Proves !B$ para cada $!B \in \Gamma \cup \{!A\}$. Por la
   \olref[ptn]{prop:transitivity}, $\Gamma \Proves \lfalse$; es decir,
   $\Gamma$ es inconsistente.
 \end{proof}
@@ -38,19 +38,19 @@ inconsistente.
 
 \begin{proof}
 Supongamos primero que $\Gamma \Proves !A$. Entonces $\Gamma \cup \{\lnot
-!A\} \Proves !A$ por \olref[ptn]{prop:monotonicity}. Además, $\Gamma \cup
-\{\lnot !A\} \Proves \lnot !A$ por \olref[ptn]{prop:reflexivity}. También
-tenemos $\Proves \lnot !A \lif (!A \lif \lfalse)$ por
-\olref[prp]{ax:lnot2}. Así, mediante dos aplicaciones de
+!A\} \Proves !A$ por la \olref[ptn]{prop:monotonicity}. Además, $\Gamma \cup
+\{\lnot !A\} \Proves \lnot !A$ por la \olref[ptn]{prop:reflexivity}. También
+tenemos $\Proves \lnot !A \lif (!A \lif \lfalse)$ por la
+\olref[prp]{ax:lnot2}. Así, mediante dos aplicaciones de la
 \olref[ded]{prop:mp}, tenemos $\Gamma \cup \{\lnot !A\} \Proves \lfalse$.
 
 Supongamos ahora que $\Gamma \cup \{\lnot !A\}$ es inconsistente; es decir,
 $\Gamma \cup \{\lnot !A\} \Proves \lfalse$. Por el teorema de deducción,
 $\Gamma \Proves \lnot !A \lif \lfalse$. Tenemos $\Gamma \Proves (\lnot !A
-\lif \lfalse) \lif \lnot\lnot !A$ por \olref[prp]{ax:lfalse2}, de modo que
-$\Gamma \Proves \lnot\lnot !A$ por \olref[ded]{prop:mp}. Como $\Gamma
+\lif \lfalse) \lif \lnot\lnot !A$ por la \olref[prp]{ax:lfalse2}, de modo que
+$\Gamma \Proves \lnot\lnot !A$ por la \olref[ded]{prop:mp}. Como $\Gamma
 \Proves \lnot\lnot !A \lif !A$ (\olref[prp]{ax:dne}), obtenemos de nuevo
-$\Gamma \Proves !A$ por \olref[ded]{prop:mp}.
+$\Gamma \Proves !A$ por la \olref[ded]{prop:mp}.
 \end{proof}
 
 \begin{prob}
@@ -64,9 +64,9 @@ es inconsistente.
 \end{prop}
 
 \begin{proof}
-  $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$ por
+  $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$ por la
   \olref[prp]{ax:lnot2}. $\Gamma \Proves \lfalse$ mediante dos aplicaciones
-  de \olref[ded]{prop:mp}.
+  de la \olref[ded]{prop:mp}.
 \end{proof}
 
 
@@ -81,13 +81,13 @@ Ejercicio.
 
 \tagprob{FOL}
 \begin{prob}
-  Demuestre \olref[fol][axd][prv]{prop:provability-exhaustive}.
+  Demuestre la \olref[fol][axd][prv]{prop:provability-exhaustive}.
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-  Demuestre \olref[pl][axd][prv]{prop:provability-exhaustive}.
+  Demuestre la \olref[pl][axd][prv]{prop:provability-exhaustive}.
 \end{prob}
 \tagendprob
 

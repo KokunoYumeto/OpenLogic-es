@@ -23,25 +23,25 @@ una glosa informal de una afirmación existencial: decir «$A$ puede
 ordenarse bien» equivale a decir «existe una relación que ordena bien
 a~$A$».
 
-Pero \olref{defcardinalasordinal} presenta una dificultad. Querríamos
+Pero la \olref{defcardinalasordinal} presenta una dificultad. Querríamos
 que \emph{todo} conjunto tuviese un tamaño, es decir, que $\card{A}$
 existiese para todo~$A$. Sin embargo, la definición que acabamos de
 dar comienza con una condición: «\emph{Si} $A$ puede ordenarse
 bien\ldots». Si existe algún conjunto $A$ que no pueda ordenarse bien,
 nuestra definición sencillamente no definirá ningún objeto~$\card{A}$.
 
-Por tanto, para usar \olref{defcardinalasordinal}, necesitamos la
+Por tanto, para usar la \olref{defcardinalasordinal}, necesitamos la
 garantía de que todo conjunto puede ordenarse bien. Por desgracia, esa
-garantía no está disponible en~$\ZF$. Así pues, si queremos usar
+garantía no está disponible en~$\ZF$. Así pues, si queremos usar la
 \olref{defcardinalasordinal}, no queda más remedio que añadir un
 axioma nuevo, como el siguiente:
 \begin{axiom}[Buen orden]
 Todo conjunto puede ordenarse bien.
 \end{axiom}
-En \olref[choice][]{chap} examinaremos si el axioma del buen orden
+En el \olref[choice][]{chap} examinaremos si el axioma del buen orden
 es aceptable. A partir de ahora, sin embargo, lo daremos por supuesto.
 Con él resulta bastante sencillo demostrar que los cardinales (tal
-como se definen en \olref{defcardinalasordinal}) existen y se
+como se definen en la \olref{defcardinalasordinal}) existen y se
 comportan adecuadamente:
 
 \begin{lem}\ollabel{lem:CardinalsExist}
@@ -56,7 +56,7 @@ Para todo conjunto $A$:
 
 \begin{proof}
 Fijemos $A$. Por el axioma del buen orden, existe un buen orden $\tuple{A,
-R}$. Según
+R}$. Según el
 \olref[ordinals][ordtype]{thmOrdinalRepresentation}, $\tuple{A,R}$
 es isomorfo a un único ordinal, $\beta$. Por tanto,
 $\cardeq{A}{\beta}$. Por inducción transfinita, existe un menor
@@ -107,32 +107,32 @@ diagrama siguiente:
 \end{tikzpicture}
 \end{center}
 Las flechas de dos puntas indican !!{bijection}s, cuya existencia está
-garantizada por \olref{lem:CardinalsExist}. Al suponer que
+garantizada por el \olref{lem:CardinalsExist}. Al suponer que
 $\cardle{A}{B}$, existe !!a{injection} $A\to B$. Siguiendo ahora las
 flechas desde $\card{A}$ hasta $A$, luego hasta $B$ y finalmente hasta
 $\card{B}$, obtenemos !!a{injection} $\card{A} \to \card{B}$ (la
 flecha discontinua).
-\end{proof}\noindent También podemos usar
+\end{proof}\noindent También podemos usar el
 \olref{lem:CardinalsBehaveRight} para volver a demostrar
 Schr\"{o}der--Bernstein. Se trata de la afirmación de que si
 $\cardle{A}{B}$ y $\cardle{B}{A}$, entonces $\cardeq{A}{B}$. La
-enunciamos como \olref[sfr][siz][sb]{thm:schroder-bernstein}, pero la
-demostramos primero---con cierto esfuerzo---en
+enunciamos como el \olref[sfr][siz][sb]{thm:schroder-bernstein}, pero la
+demostramos primero---con cierto esfuerzo---en la
 \olref[sfr][infinite][card-sb]{sec}. Consideremos ahora:
 
 \begin{proof}[Nueva demostración de Schr\"oder-Bernstein]
 Si $\cardle{A}{B}$ y $\cardle{B}{A}$, entonces $\card{A} \leq
-\card{B}$ y $\card{B} \leq \card{A}$ por
+\card{B}$ y $\card{B} \leq \card{A}$ por el
 \olref{lem:CardinalsBehaveRight}. Por tanto, $\card{A} = \card{B}$ y
-$\cardeq{A}{B}$ por tricotomía y
+$\cardeq{A}{B}$ por tricotomía y el
 \olref{lem:CardinalsBehaveRight}.
 \end{proof}
 \noindent
 Aunque esta demostración es muy sencilla, depende de forma implícita
-tanto del reemplazo (para obtener
+tanto del reemplazo (para obtener el
 \olref[ordinals][ordtype]{thmOrdinalRepresentation}) como del axioma del
-buen orden (para garantizar \olref{lem:CardinalsBehaveRight}). En
-cambio, la demostración de \olref[sfr][infinite][card-sb]{sec} era
+buen orden (para garantizar el \olref{lem:CardinalsBehaveRight}). En
+cambio, la demostración de la \olref[sfr][infinite][card-sb]{sec} era
 mucho más autónoma (de hecho, puede llevarse a cabo en~$\Zminus$).
 
 \end{document}

@@ -73,7 +73,7 @@ axiomas) queda cubierto por los casos~A y~B. Los casos en que $\cheight{\pi} >
 \paragraph{Caso A:}
 Algún $!B$ aparece tanto en $\Gamma$ como en~$\Delta$. 
 Entonces $\Gamma \Sequent \Delta$ es un axioma (si $!B$~es atómica), o tiene
-!!a{proof}~$\pi'$ en \Log{G3c} sin \CutCS{} por
+!!a{proof}~$\pi'$ en \Log{G3c} sin \CutCS{} por la
 \olref[seq][ex]{prop:G3c-axioms}. Esto cubre el caso~(a) de la
 base de inducción, pues si $!A$ no es principal en $\Gamma
 \Sequent \Delta, !A$ o no es principal en $!A, \Gamma \Sequent \Delta$
@@ -213,7 +213,7 @@ donde $\Delta = \Delta', !B \lif !C$. Aplicamos debilitamiento que preserva la !
 (\olref[seq][adm]{prop:weak-G3c-adm}) a $\pi_1$ para obtener
 !!a{proof} $\pi_1'$ de $!B, \Gamma \fCenter \Delta', !B \lif !C, !C,
 !A$ (debilitamos con $!B$ a la izquierda y $!C$ a la derecha).
-Análogamente, aplicamos \olref[seq][adm]{prop:weak-G3c-adm}
+Análogamente, aplicamos la \olref[seq][adm]{prop:weak-G3c-adm}
 a~$\pi_3$ para obtener !!a{proof}~$\pi_3'$ de $!A, !B, \Gamma \fCenter
 \Delta', !B \lif !C, !C$ (debilitando con $!B \lif !C$ a la derecha).
 La hipótesis de inducción se aplica a
@@ -242,7 +242,7 @@ con !!{formula} de corte~$!A$: esta !!{proof} tiene el mismo rango de corte y un
 \DisplayProof
 \]
 Para obtener !!a{proof}~$\pi'$ de $\Gamma \Sequent \Delta$, es decir, $\Gamma
-\fCenter \Delta', !B \lif !C$, aplicamos
+\fCenter \Delta', !B \lif !C$, aplicamos la
 \olref[seq][inv]{prop:G3c-cont-adm} (la admisibilidad de la
 contracción).
 
@@ -278,7 +278,7 @@ Aplicamos de nuevo la hipótesis de inducción a
 Obsérvese que se satisface la condición de variable propia, pues la
 condición de variable propia de~\LeftR{\lexists} en~$\pi_2$ garantiza que
 $c$ no aparece en $\lexists[x][!B(x)]$, $\Gamma'$ ni~$\Delta$.
-Finalmente, aplíquese \olref[seq][inv]{prop:G3c-cont-adm}.
+Finalmente, aplíquese la \olref[seq][inv]{prop:G3c-cont-adm}.
 
 
 \paragraph{Caso D:}
@@ -354,7 +354,7 @@ regla~$\RightR{\land}$:
 \DisplayProof
 \]
 Para obtener !!a{proof} de $\Gamma \Sequent \Delta$, es decir, $\Gamma \fCenter
-\Delta', !B \land !C$, aplíquese \olref[seq][inv]{prop:G3c-cont-adm} (la
+\Delta', !B \land !C$, aplíquese la \olref[seq][inv]{prop:G3c-cont-adm} (la
 admisibilidad de la contracción).
 
 \paragraph{Caso E: Reducción de cortes.}
@@ -547,7 +547,7 @@ Por tanto, $c$~no aparece en~$!B(x)$, $\Gamma$ ni~$\Delta$. Suponemos que la
 solo la inferencia~$\RightR{\lforall}$ siguiente y solo aparece por encima
 de ella, es decir, solo aparece en~$\pi_1'$ y no es una variable propia de una
 inferencia de~$\pi_1'$. Como $c$ no aparece en~$\pi_2$, no puede
-aparecer en~$t$. Por \olref[seq][qua]{lem:subst-regular}, la
+aparecer en~$t$. Por el \olref[seq][qua]{lem:subst-regular}, la
 !!{proof}~$\Subst{\pi_1'}{t}{c}$ es !!a{proof} de $\Gamma \Sequent \Delta,
 !B(t)$. Aplicamos ahora la hipótesis de inducción a la !!{proof}
 \[
@@ -568,26 +568,26 @@ es~$!B(t)$, por lo que la !!{proof} tiene menor rango de corte que~$\pi$.)
 \end{proof}
 
 \begin{prob}
-Verifique el subcaso del caso~D en la demostración de \olref{lem:cut-adm-G3c}
+Verifique el subcaso del caso~D en la demostración del \olref{lem:cut-adm-G3c}
 en el que $!A$ no es principal en la última inferencia de~$\pi_1$, que
 termina en~$\LeftR{\lif}$. (Nota: parte de este ejercicio consiste en enunciar claramente
 qué se debe demostrar, es decir, qué forma tiene $\pi$ en este caso.)
 \end{prob}
 
 \begin{prob}
-Verifique el subcaso del caso~D en la demostración de \olref{lem:cut-adm-G3c}
+Verifique el subcaso del caso~D en la demostración del \olref{lem:cut-adm-G3c}
 en el que $!A$ no es principal en la última inferencia de~$\pi_1$, que
 termina en~$\LeftR{\lforall}$.
 \end{prob}
 
 \begin{prob}
-Verifique el subcaso del caso~E en la demostración de \olref{lem:cut-adm-G3c}
+Verifique el subcaso del caso~E en la demostración del \olref{lem:cut-adm-G3c}
 en el que $!A$ es principal en las últimas inferencias tanto de $\pi_1$ como de
 $\pi_2$ y $!A \ident (!B \land !C)$.
 \end{prob}
 
 \begin{prob}
-Verifique el subcaso del caso~E en la demostración de \olref{lem:cut-adm-G3c}
+Verifique el subcaso del caso~E en la demostración del \olref{lem:cut-adm-G3c}
 en el que $!A$ es principal en las últimas inferencias tanto de $\pi_1$ como de
 $\pi_2$ y $!A \ident \lexists[x][!B(x)]$.
 \end{prob}
@@ -621,7 +621,7 @@ inducción---ya no tiene una !!{height} de corte menor que la de~$\pi$. Sin emba
 !!{formula} de corte de la \CutCS{} inferior es $!B$, su \emph{rango} de corte
 es menor que el rango de corte de~$\pi$.
 
-\olref{lem:cut-adm-G3c} establece que podemos eliminar una única inferencia superior
+El~\olref{lem:cut-adm-G3c} establece que podemos eliminar una única inferencia superior
 \CutCS{} de !!a{proof}. Podemos mostrar que podemos eliminar
 cualquier número de inferencias \CutCS{} de !!a{proof} aplicando el lema
 sucesivamente a las subdemostraciones superiores que terminan en~\CutCS.
@@ -635,7 +635,7 @@ $\Log{G3c} + \CutCS$ puede transformarse en !!a{proof} en~\Log{G3c}.
   $n=0$, no hay nada que hacer: $\pi$ ya es !!a{proof}
   en~\Log{G3c}. En caso contrario, considérese la subdemostración~$\pi'$ que termina en
   una inferencia \CutCS{} más alta. Contiene una única regla \CutCS{} como
-  última inferencia. Aplíquese \olref{lem:cut-adm-G3c} para transformarla en una
+  última inferencia. Aplíquese el \olref{lem:cut-adm-G3c} para transformarla en una
   demostración sin \CutCS{}~$\pi''$, y reemplácese la subdemostración~$\pi'$
   por~$\pi''$. El resultado es !!a{proof} que contiene $n-1$ inferencias \CutCS{},
   y se aplica la hipótesis de inducción.

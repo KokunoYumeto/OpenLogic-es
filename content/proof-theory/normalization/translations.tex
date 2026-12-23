@@ -33,13 +33,13 @@ en~$\Gamma$.
 \end{cor}
 
 \begin{proof}
-Por inspección de la demostración de \olref[nat][tgi]{prop:G2i-to-N2i}: añadimos
+Por inspección de la demostración de la \olref[nat][tgi]{prop:G2i-to-N2i}: añadimos
 reglas de !!{introduction} al final de las !!{proof}s, y
 reglas de !!{elimination} solo en la parte superior de las !!{proof}s, de modo que nunca
 introducimos una regla de !!{introduction} por encima de una regla de !!{elimination}.
 \end{proof}
 
-La traducción de la regla \Cut{} dada en
+La traducción de la regla \Cut{} dada en la
 \olref[nat][tgi]{prop:G2i-to-N2i}, sin embargo, puede introducir cortes en la
 \Log{N2i}-!!{proof}~$\delta$. Si una !!{proof} de \Log{G2i} termina en~\Cut{}
 con subdemostraciones inmediatas $\pi_1$ y $\pi_2$ de $\Gamma_1
@@ -52,7 +52,7 @@ premisa mayor de una regla de !!{elimination}, esto daría lugar a un corte
 en~$\delta$.
 
 También es posible traducir !!{proof}s de \Log{N2i} a !!{proof}s
-de~\Log{G2i}. En la demostración de \olref[nat][tni]{prop:N2-to-G2}, la
+de~\Log{G2i}. En la demostración de la \olref[nat][tni]{prop:N2-to-G2}, la
 traducción de \Elim{\land}, \Elim{\lif}, \Elim{\lnot},
 \Elim{\lforall} da lugar a inferencias~\Cut{} en la
 !!{proof} resultante de \Log{G2i}. Si la !!{proof} de \Log{N2i} de la que partimos, esto
@@ -87,7 +87,7 @@ axioma correspondiente $!A \Sequent !A$ o $\lfalse \Sequent \ $ si $!A
 Si $\delta$ termina en una regla de inferencia, distinguimos casos:
 \begin{enumerate}
   \item Si $R$ es una regla de !!{introduction} o~\FalseInt, la
-  traducción procede exactamente como en la demostración de
+  traducción procede exactamente como en la demostración de la
   \olref[nat][tni]{prop:N2-to-G2}, y no requiere~\Cut.
 
   \item Si la última regla~$R$ de~$\delta$ es una regla de !!{elimination}, obsérvese
@@ -316,7 +316,7 @@ Toda !!{formula} que aparece en una !!{proof} normal de \Log{N1i} o
 \end{cor}
 
 \begin{proof}
-  Por \olref{prop:normal-N2i-to-G2i}, toda \Log{N2i}-!!{proof} normal
+  Por la \olref{prop:normal-N2i-to-G2i}, toda \Log{N2i}-!!{proof} normal
   puede traducirse en una \Log{G2i}-!!{proof}. Una inspección de la demostración
   muestra que cada !!{formula} que aparece en la
   !!{proof} de \Log{N2i} aparece también en la de \Log{G2i}. \Log{G2i}, al

@@ -23,7 +23,7 @@ Para ver que $b$ es transitivo, supóngase $x \in c \in b$. Entonces $c \in
 \alpha$, pues $b \subseteq \alpha$. De nuevo, como $\alpha$ es transitivo, $c
 \subseteq \alpha$, de modo que $x \in \alpha$. Por tanto, $x, c, b \in
 \alpha$. Pero $\in$ ordena bien $\alpha$, así que $\in$ es una relación
-transitiva sobre $\alpha$ por \olref[sth][ordinals][wo]{wo:strictorder}. Por
+transitiva sobre $\alpha$ por la \olref[sth][ordinals][wo]{wo:strictorder}. Por
 tanto, como $x \in c \in b$, se tiene $x \in b$. Generalizando, $c \subseteq b$.
 \end{proof}
 
@@ -33,11 +33,11 @@ cualquier ordinal~$\alpha$.
 \end{cor}
 
 \begin{proof}
-Es inmediato por \olref{ordmemberord}.
+Es inmediato por el \olref{ordmemberord}.
 \end{proof}
 
-La idea general de los dos resultados principales siguientes,
-\olref{ordinductionschema} y \olref{ordtrichotomy}, es que los propios ordinales
+La idea general de los dos resultados principales siguientes, el
+\olref{ordinductionschema} y el \olref{ordtrichotomy}, es que los propios ordinales
 están bien ordenados por la pertenencia:
 
 \begin{thm}[Inducción transfinita]\ollabel{ordinductionschema}
@@ -55,7 +55,7 @@ ordinales.
 Supóngase $\phi(\alpha)$ para algún ordinal $\alpha$. Si $ (\forall \beta \in
 \alpha) \lnot \phi(\beta)$, se ha terminado. En caso contrario, como $\alpha$
 es un ordinal, tiene algún !!{element} mínimo según $\in$ que satisface $\phi$, y este
-es un ordinal por \olref{ordmemberord}.
+es un ordinal por el \olref{ordmemberord}.
 %	\olref{ordinductionschema2}. Suppose there is some ordinal
 %	$\gamma$ such that $\lnot\phi(\gamma)$. Then by
 %	\olref{ordinductionschema1}, there is an $\in$-minimal ordinal
@@ -64,13 +64,13 @@ es un ordinal por \olref{ordmemberord}.
 %	false.
 \end{proof}
 \noindent
-Obsérvese que \olref{ordinductionschema} puede expresarse igualmente mediante
+Obsérvese que el \olref{ordinductionschema} puede expresarse igualmente mediante
 el esquema:
 \[
 \text{si }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
 \phi(\alpha))\text{, entonces }\forall \alpha\phi(\alpha)
 \]
-simplemente tomando $\lnot\phi(\alpha)$ en \olref{ordinductionschema} y
+simplemente tomando $\lnot\phi(\alpha)$ en el \olref{ordinductionschema} y
 realizando después manipulaciones lógicas elementales.
 
 \begin{thm}[Tricotomía]\ollabel{ordtrichotomy} 
@@ -79,7 +79,7 @@ ordinales $\alpha$ y $\beta$.
 \end{thm}
 
 \begin{proof}
-La demostración procede por doble inducción, es decir, utilizando dos veces
+La demostración procede por doble inducción, es decir, utilizando dos veces el
 \olref{ordinductionschema}. Se dice que $x$ es \emph{comparable} con $y$ si y
 solo si $x \in y \lor x = y \lor y \in x$. 
 
@@ -92,7 +92,7 @@ comparable con \emph{todo} ordinal, como se requiere. Basta suponer que $\alpha
 \notin \beta$ y $\beta \notin \alpha$ y mostrar que $\alpha = \beta$. 
 
 Para mostrar que $\alpha \subseteq \beta$, fíjese $\gamma \in \alpha$; este es
-un ordinal por \olref{ordmemberord}. Por tanto, según la primera hipótesis de
+un ordinal por el \olref{ordmemberord}. Por tanto, según la primera hipótesis de
 inducción, $\gamma$ es comparable con $\beta$. Pero, si $\gamma = \beta$ o
 $\beta \in \gamma$, entonces $\beta \in \alpha$ (invocando, si es necesario,
 el hecho de que $\alpha$ es transitivo), en contra del supuesto; por tanto,
@@ -119,11 +119,11 @@ $\alpha \notin \alpha$ como $\alpha \in \beta \in \gamma \lif \alpha \in
 \end{cor}
 
 \begin{proof}
-Al igual que \olref[wo]{wo:strictorder}.
+Al igual que la \olref[wo]{wo:strictorder}.
 \end{proof}
 
 \begin{prob}
-Complete el ``razonamiento exactamente semejante'' de la demostración de
+Complete el ``razonamiento exactamente semejante'' de la demostración del
 \olref[sth][ordinals][basic]{ordtrichotomy}.
 \end{prob}
 
@@ -132,12 +132,12 @@ $A$ es un ordinal si y solo si $A$ es un conjunto transitivo de ordinales.
 \end{cor}
 
 \begin{proof}
-\emph{De izquierda a derecha.} Por \olref{ordmemberord}. \emph{De derecha a
+\emph{De izquierda a derecha.} Por el \olref{ordmemberord}. \emph{De derecha a
 izquierda.} Si $A$ es un conjunto transitivo de ordinales, entonces $\in$ ordena
-bien $A$ por \olref{ordinductionschema} y \olref{ordtrichotomy}.
+bien $A$ por el \olref{ordinductionschema} y el \olref{ordtrichotomy}.
 \end{proof}
 
-Ahora bien, se resumieron \olref{ordinductionschema} y \olref{ordtrichotomy}
+Ahora bien, se resumieron el \olref{ordinductionschema} y el \olref{ordtrichotomy}
 diciendo que $\in$ ordena bien los ordinales. Sin embargo, debe tenerse
 \emph{mucho cuidado} con este tipo de afirmación, debido al resultado
 siguiente:
@@ -148,10 +148,10 @@ No existe el conjunto de todos los ordinales.
 
 \begin{proof}
 Por reducción al absurdo, supóngase que $O$ es el conjunto de todos los
-ordinales. Si $\alpha \in \beta \in O$, entonces $\alpha$ es un ordinal por
+ordinales. Si $\alpha \in \beta \in O$, entonces $\alpha$ es un ordinal por el
 \olref{ordmemberord}, de modo que $\alpha \in O$. Por tanto, $O$ es transitivo
-y, en consecuencia, $O$ es un ordinal por \olref{corordtransitiveord}. Así,
-$O \in O$, lo cual contradice \olref{ordordered}. 
+y, en consecuencia, $O$ es un ordinal por el \olref{corordtransitiveord}. Así,
+$O \in O$, lo cual contradice el \olref{ordordered}. 
 \end{proof}
 \noindent
 Este resultado lleva el nombre de \citeauthor{Burali-Forti1897}. Pero fue Cantor
@@ -170,7 +170,7 @@ por la pertenencia y que, colectivamente, están bien ordenados por la
 pertenencia (sin constituir colectivamente un conjunto). 
 
 Para concluir, se presentan algunas propiedades básicas más de los ordinales
-que se siguen de \olref{ordinductionschema} y \olref{ordtrichotomy}. 
+que se siguen del \olref{ordinductionschema} y el \olref{ordtrichotomy}. 
 
 \begin{prop}
 Toda secuencia estrictamente decreciente de ordinales es finita.
@@ -179,7 +179,7 @@ Toda secuencia estrictamente decreciente de ordinales es finita.
 \begin{proof}
 Toda secuencia infinita estrictamente decreciente de ordinales $\alpha_0 >
 \alpha_1 > \alpha_2 > \ldots$ carece de miembro mínimo según $<$, lo cual
-contradice \olref{ordinductionschema}.
+contradice el \olref{ordinductionschema}.
 \end{proof}
 
 \begin{prop}\ollabel{ordinalsaresubsets}
@@ -191,7 +191,7 @@ $\alpha, \beta$.
 Si $\alpha \in \beta$, entonces $\alpha \subseteq \beta$, pues $\beta$ es
 transitivo. De manera análoga, si $\beta \in \alpha$, entonces $\beta
 \subseteq \alpha$. Y si $\alpha = \beta$, entonces $\alpha \subseteq \beta$ y
-$\beta \subseteq \alpha$. Por tanto, se concluye por \olref{ordtrichotomy}.
+$\beta \subseteq \alpha$. Por tanto, se concluye por el \olref{ordtrichotomy}.
 \end{proof}
 
 \begin{prop}\ollabel{ordisoidentity}
@@ -201,7 +201,7 @@ $\alpha, \beta$.
 
 \begin{proof}
 Los ordinales son buenos órdenes, por lo que esto se sigue inmediatamente de
-la tricotomía (\olref[basic]{ordtrichotomy}) y de
+la tricotomía (\olref[basic]{ordtrichotomy}) y del
 \olref[iso]{wellordnotinitial}. 
 \end{proof}
 

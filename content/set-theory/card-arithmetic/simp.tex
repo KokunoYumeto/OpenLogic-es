@@ -71,14 +71,14 @@ infinito $\alpha$
 \begin{proof}
 Por reducción al absurdo, sea $\alpha$ el menor ordinal infinito para
 el que esto es falso.
-\olref[sfr][siz][zigzag]{natsquaredenumerable} muestra que
+La~\olref[sfr][siz][zigzag]{natsquaredenumerable} muestra que
 $\cardeq{\omega}{\omega\times\omega}$, así que $\omega \in
 \alpha$. Además, $\alpha$ es un cardinal: supongamos lo contrario,
 por reducción al absurdo; entonces $\card{\alpha} \in \alpha$, por
 lo que
 $\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$
 por hipótesis, y $\cardeq{\card{\alpha}}{\alpha}$ por definición;
-se sigue $\cardeq{\alpha}{\alpha\times\alpha}$ por
+se sigue $\cardeq{\alpha}{\alpha\times\alpha}$ por la
 \olref{simplecardproduct}.
 
 Para cada $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$,
@@ -93,8 +93,8 @@ $\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma +
 	\text{Seg}(\gamma_1, \gamma_2) &
 	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
 	&\approx (\gamma \ordtimes \gamma)
-	\text{, por \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} y
-	\olref{simplecardproduct}}\\
+	\text{, por el \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} y
+	la \olref{simplecardproduct}}\\
 	&\approx \gamma \text{, por la hipótesis de inducción}\\
 	& \prec \alpha\text{, pues $\alpha$ es un cardinal}
 \end{align*}
@@ -119,8 +119,8 @@ menos uno de ellos es infinito, entonces:
 \begin{proof}
 Sin pérdida de generalidad, supongamos $\cardfont{a} =
 \max(\cardfont{a}, \cardfont{b})$. Entonces $\cardfont{a}$ es infinito y
-$1 \leq \cardfont{b} \leq \cardfont{a}$. Así, invocando
-\olref[opps]{cardopsmonotone} y \olref{alphatimesalpha}:
+$1 \leq \cardfont{b} \leq \cardfont{a}$. Así, invocando la
+\olref[opps]{cardopsmonotone} y el \olref{alphatimesalpha}:
 \begin{align*}
 	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
 	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
@@ -142,14 +142,14 @@ $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta} \leq
 
 \begin{proof}
 Para cada $\beta \in \cardfont{a}$, fijemos !!a{injection}
-$f_\beta \colon X_\beta \to \cardfont{a}$.\footnote{¿Cómo se «fijan» estas funciones? Véase
+$f_\beta \colon X_\beta \to \cardfont{a}$.\footnote{¿Cómo se «fijan» estas funciones? Véase la
 \olref[sth][choice][countablechoice]{sec}.} Definamos !!a{injection}
 $g \colon \bigcup_{\beta \in \cardfont{a}} X_\beta \to
 \cardfont{a} \times \cardfont{a}$ mediante $g(v) =
 \tuple{\beta, f_\beta(v)}$, donde $v \in X_\beta$ y $v \notin
 X_\gamma$ para todo $\gamma \in \beta$. Ahora,
 $\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq
-\cardfont{a} \times \cardfont{a} \approx \cardfont{a}$ por
+\cardfont{a} \times \cardfont{a} \approx \cardfont{a}$ por el
 \olref{cardplustimesmax}.
 \end{proof}
 

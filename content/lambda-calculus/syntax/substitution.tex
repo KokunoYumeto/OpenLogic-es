@@ -33,7 +33,7 @@ por términos lambda se denomina sustitución.
 \end{defn}
 
 \begin{explain}
-En \olref{defn:substitution}\olref{defn:substitution-4}, exigimos $x
+En la \olref{defn:substitution}\olref{defn:substitution-4}, exigimos $x
 \neq y$ porque no queremos reemplazar las apariciones \emph{ligadas} de la
 variable~$x$ en~$M$ por~$N$. Por ejemplo, si calculamos la
 sustitución $\Subst{\lambd[x][x]}{y}{x}$, el resultado no debería ser
@@ -80,16 +80,16 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
       \text{por \olref{defn:substitution-4}}\\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
-      \text{por \olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
+      \text{por la \olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
       & = \FV{P} \setminus \{y\} && \text{por la hipótesis de inducción} \\
-      & = \FV{\lambd[y][P]} && \text{por \olref[fv]{def:fv}\olref[fv]{def:fv2}}
+      & = \FV{\lambd[y][P]} && \text{por la \olref[fv]{def:fv}\olref[fv]{def:fv2}}
     \end{aligned}
     \end{multline*}
   \end{enumerate}
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[lam][syn][sub]{thm:notinfv}.
+  Complete la demostración del \olref[lam][syn][sub]{thm:notinfv}.
 \end{prob}
 
 \begin{thm} \ollabel{thm:infv}
@@ -126,7 +126,7 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[lam][syn][sub]{thm:infv}.
+  Complete la demostración del \olref[lam][syn][sub]{thm:infv}.
 \end{prob}
 
 \begin{thm}\ollabel{thm:clr}
@@ -139,7 +139,7 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
 \end{proof}
 
 \begin{prob}
-  Demuestre \olref[lam][syn][sub]{thm:clr}.
+  Demuestre el \olref[lam][syn][sub]{thm:clr}.
 \end{prob}
 
 
@@ -172,7 +172,7 @@ tendríamos que ``renombrar'' la variable ligada~$y$.
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[lam][syn][sub]{thm:inv}.
+  Complete la demostración del \olref[lam][syn][sub]{thm:inv}.
 \end{prob}
 
 \end{document}

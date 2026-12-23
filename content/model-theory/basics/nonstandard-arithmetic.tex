@@ -57,7 +57,7 @@ obtenido de $x$ mediante la aplicación de~$*$.
 Ahora bien, si $h$ fuera un isomorfismo entre $\Struct{N}$ y $\Struct{M}$,
 existiría $n \in \Nat$ tal que $h(n) = \Assign{c}{M}$. Sea, pues,
 $s$ cualquier asignación en $\Struct{N}$ tal que $s(x) = n$. Entonces
-$\Sat{N}{\eq[\num{n}][x]}[s]$; por la demostración de
+$\Sat{N}{\eq[\num{n}][x]}[s]$; por la demostración del
 \olref[iso]{thm:isom}, también $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$, de modo
 que $\Assign{c}{M} = \mathbf{z}^{*\cdots *}$ (con $*$ iterado $n$ veces).
 Pero esto es imposible, pues por hipótesis $\Sat{M}{\num{n} < c}$ y
@@ -73,7 +73,7 @@ demuestre que existen modelos no bien fundados de $ZF$, es decir, modelos
 $\mathfrak{M}$ tales que $\dots x_2 \in x_1 \in x_0$.
 \end{prob}
 
-Como el modelo no estándar $\Struct{M}$ de \olref{thm:non-std} es
+Como el modelo no estándar $\Struct{M}$ del \olref{thm:non-std} es
 elementalmente equivalente al estándar, pueden deducirse varias propiedades
 de $\Struct{M}$. El resto de esta sección está dedicado a esta tarea, que nos
 permitirá obtener una caracterización precisa de los modelos no estándar
@@ -95,7 +95,7 @@ permitirá obtener una caracterización precisa de los modelos no estándar
   a $\Nat$: $\mathbf{z}, \mathbf{z}^*, \mathbf{z}^{**}, \dots$, que
   llamamos la \emph{parte estándar} de $\Domain{M}$. Cualquier otro miembro
   de $\Domain{M}$ es \emph{no estándar}. Debe haber miembros no estándar de
-  $\Domain{M}$, pues, de lo contrario, la función $h$ de la demostración de
+  $\Domain{M}$, pues, de lo contrario, la función $h$ de la demostración del
   \olref{thm:non-std} es un isomorfismo. Usamos $n, m, \dots$ como
   !!{variable}s cuyos valores recorren esta parte estándar de $\Struct{M}$.
 \item Todo elemento no estándar es mayor que cualquier elemento estándar;
@@ -175,7 +175,7 @@ contiene $<$ y $=$ son isomorfos. En efecto, puede definirse un isomorfismo
 $h$ del modo siguiente: las partes estándar de $\Struct{M_1}$ y
 $\Struct{M_2}$ son isomorfas al modelo estándar $\Struct{N}$ y, por tanto,
 entre sí. Los bloques que componen la parte no estándar están a su vez
-ordenados como los racionales y, por \olref[dlo]{thm:cantorQ}, son isomorfos;
+ordenados como los racionales y, por el \olref[dlo]{thm:cantorQ}, son isomorfos;
 un isomorfismo de los bloques puede extenderse a un isomorfismo
 \emph{dentro} de los bloques haciendo corresponder elementos arbitrarios de
 cada uno y definiendo la imagen del sucesor de $x$ en $\Struct{M_1}$

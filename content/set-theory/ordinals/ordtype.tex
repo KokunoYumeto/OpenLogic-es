@@ -13,7 +13,7 @@ Todo buen orden es isomorfo a un único ordinal.
 \end{thm}
 
 \begin{proof}
-Sea $\tuple{A, <}$ un buen orden. Por
+Sea $\tuple{A, <}$ un buen orden. Por la
 \olref[basic]{ordisoidentity}, es isomorfo a lo sumo a un ordinal. Así, por
 reducción al absurdo, supongamos que $\tuple{A, <}$ no es isomorfo a
 \emph{ningún} ordinal. Primero haremos ``$\tuple{A, <}$ tan pequeño como
@@ -33,19 +33,19 @@ Para completar la reducción al absurdo, mostraremos que $f$ es un
 isomorfismo $\alpha \to B$, para algún ordinal $\alpha$.
 
 Es evidente que $\ran{f}
-= B$. Y, por \olref[iso]{lemordsegments}, $f$ preserva el orden, es decir,
+= B$. Y, por el \olref[iso]{lemordsegments}, $f$ preserva el orden, es decir,
 $\gamma \in \beta$ si y solo si $f(\gamma) \lessdot f(\beta)$. Para
-demostrar que $\dom{f}$ es un ordinal, por
+demostrar que $\dom{f}$ es un ordinal, por el
 \olref[basic]{corordtransitiveord} basta demostrar que $\dom{f}$ es
 transitivo. Fijemos, pues, $\beta \in \dom{f}$, es decir,
 $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$ para algún $b$. Si $\gamma \in
-\beta$, entonces $\gamma \in \dom{f}$ por
+\beta$, entonces $\gamma \in \dom{f}$ por el
 \olref[iso]{wellordinitialsegment}; generalizando, $\beta \subseteq
 \dom{f}$.
 \end{proof}
 
 Este resultado permite formular la siguiente definición, que queríamos
-ofrecer desde \olref[vn]{sec}:
+ofrecer desde la \olref[vn]{sec}:
 
 \begin{defn}
 Si $\tuple{A, <}$ es un buen orden, entonces su tipo de orden,
@@ -64,7 +64,7 @@ Si $\tuple{A, <}$ y $\tuple{B, \lessdot}$ son buenos órdenes:
 \end{cor}
 
 \begin{proof}
-La primera identidad se cumple por \olref[basic]{ordisoidentity}. Para
+La primera identidad se cumple por la \olref[basic]{ordisoidentity}. Para
 demostrar la segunda afirmación, sean $\ordtype{A, <} = \alpha$ y
 $\ordtype{B, \lessdot} = \beta$, y sea $f \colon \beta \to \tuple {B, \lessdot}$
 nuestro isomorfismo. Entonces:
@@ -73,9 +73,9 @@ nuestro isomorfismo. Entonces:
 	&\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
 	&\text{ si y solo si }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ para algún $b \in B$}
 \end{align*}
-por \olref[iso]{ordisounique},
-\olref[iso]{wellordinitialsegment} y
-\olref[basic]{ordissetofsmallerord}.
+por la \olref[iso]{ordisounique},
+el \olref[iso]{wellordinitialsegment} y
+el \olref[basic]{ordissetofsmallerord}.
 \end{proof}
 
 \end{document}

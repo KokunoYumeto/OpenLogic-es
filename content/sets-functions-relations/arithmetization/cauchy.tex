@@ -10,7 +10,7 @@
 
 \olsection{Apéndice: los reales como secuencias de Cauchy}
 
-En \olref[cuts]{sec} construimos los reales como cortaduras de Dedekind. En
+En la \olref[cuts]{sec} construimos los reales como cortaduras de Dedekind. En
 esta sección explicamos una construcción alternativa. Se basa en la
 definición de Cauchy de lo que hoy denominamos secuencia de Cauchy; pero el
 uso de esta definición para \emph{construir} los reales se debe a otros
@@ -69,7 +69,7 @@ La dificultad esencial es que la secuencia $0,1,0,1,0,1,0,\ldots$ no parece
 secuencias que sí se aproximen a algún real, debemos restringir nuestra
 atención a secuencias que posean algún \emph{límite}.
 
-Ya encontramos la idea de límite en \olref[his][set][limits]{sec}. Pero no
+Ya encontramos la idea de límite en la \olref[his][set][limits]{sec}. Pero no
 podemos utilizar \emph{exactamente} la misma definición que allí. La
 expresión «$(\forall \epsilon>0)$» suponía tácitamente una cuantificación
 sobre los números reales; además, considerábamos los límites de funciones
@@ -99,7 +99,7 @@ manera sencilla de verlo es la siguiente. Dada una secuencia de Cauchy~$f$,
 definimos $g$ como exactamente la misma función que~$f$, salvo que $g(0)\neq
 f(0)$. Puesto que las dos secuencias coinciden en todas partes después del
 primer número, finalmente querremos decir que tienen el mismo límite, en el
-sentido empleado en \olref{def:CauchySequence}, y que por ello deben
+sentido empleado en la \olref{def:CauchySequence}, y que por ello deben
 concebirse como si «definieran» el mismo real. Así pues, debemos considerar
 estas secuencias de Cauchy como el mismo número real.
 
@@ -110,7 +110,7 @@ el límite. Para cualquier función $h : \Nat \to \Rat$, decimos que
 \emph{$h$ tiende a $0$} si y solo si, para todo $\epsilon \in \Rat$
 positivo, se cumple $(\exists \ell \in \Nat)(\forall n > \ell)|h(n)| <
 \epsilon$.\footnote{Compárese con la definición de $\lim_{x
-\mathord{\rightarrow}\infty}f(x) = 0$ en
+\mathord{\rightarrow}\infty}f(x) = 0$ en la
 \olref[his][set][limits]{sec}.} Además, si $f$ y $g$ son funciones $\Nat \to
 \Rat$, sea $(f-g)(n) = f(n) - g(n)$. Definimos ahora:
 \[
@@ -215,7 +215,7 @@ función $(f-g)$ tiende a $0$, pues la diferencia entre $f$ y $g$ se reduce a
 la mitad en cada paso. Por tanto, $\equivrep{f}{} = \equivrep{g}{}$.
 
 Mostramos primero que $\equivrep{f}{}$ es una cota superior de $S$; es decir,\ que
-$(\forall h \in S)\equivrep{h}{} \leq \equivrep{f}{}$. (Utilizaremos
+$(\forall h \in S)\equivrep{h}{} \leq \equivrep{f}{}$. (Utilizaremos el
 \olref{thm:cauchyorderedfield} durante el razonamiento.) Sea $h \in S$ y
 supongamos, por reducción al absurdo, que $\equivrep{f}{} <
 \equivrep{h}{}$, de modo que $0_\Real < \equivrep{(h-f)}{}$. Como $f$ es una

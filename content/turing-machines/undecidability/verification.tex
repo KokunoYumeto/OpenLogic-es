@@ -138,7 +138,7 @@ Consideraremos sucesivamente cada uno de estos tres casos.
 
 \begin{enumerate} 
 \item Supongamos que hay una instrucción de la forma~\olref{right}.
-  Por \olref[rep]{defn:tm-descr}\olref[rep]{rep-right}, esto significa que
+  Por la \olref[rep]{defn:tm-descr}\olref[rep]{rep-right}, esto significa que
 \begin{align*} 
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x,
   y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
@@ -199,7 +199,7 @@ transitividad de~$<$ nos da $\lforall[x][(\num{k}' < x \lif \Obj
   S_\TMblank(x, \num{n}'))]$. (Dejamos su verificación como ejercicio).
 
 \item Supongamos que hay una instrucción de la forma~\olref{left}.
-  Entonces, por \mbox{\olref[rep]{defn:tm-descr}}\olref[rep]{rep-left},
+  Entonces, por la \mbox{\olref[rep]{defn:tm-descr}}\olref[rep]{rep-left},
 \begin{align*} 
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
@@ -239,7 +239,7 @@ Hemos mostrado que, para cualquier~$n$, $!T(M, w) \Entails !C(M, w, n)$.
 \end{proof}
 
 \begin{prob}
-Complete el caso~\olref[tur][und][ver]{stay} de la demostración de
+Complete el caso~\olref[tur][und][ver]{stay} de la demostración del
 \olref[tur][und][ver]{lem:config}.
 \end{prob}
 
@@ -265,14 +265,14 @@ Si $M$ se detiene con la entrada~$w$, entonces $!T(M, w) \lif
 \end{lem}
 
 \begin{proof}
-Por \olref{lem:config}, sabemos que, para cualquier instante~$n$, la
+Por el \olref{lem:config}, sabemos que, para cualquier instante~$n$, la
 descripción~$!C(M, w, n)$ de la configuración de $M$ en el instante~$n$ está
 implicada por~$!T(M, w)$. Supongamos que $M$ se detiene después de $k$ pasos.
 En ese momento estará examinando la casilla~$m$, para algún~$m \in \Nat$.
 Entonces $!C(M, w, k)$ describe una configuración de parada de~$M$, es decir,
 contiene como miembros de la conjunción tanto $\Obj Q_q(\num{m}, \num{k})$
 como $\Obj S_\sigma(\num{m}, \num{k})$, con $\delta(q,\sigma)$ no definida.
-Así, por \olref{lem:halt-config-implies-halt}, $!C(M, w, k) \Entails !E(M,
+Así, por el \olref{lem:halt-config-implies-halt}, $!C(M, w, k) \Entails !E(M,
 w)$. Pero, puesto que $!T(M, w) \Entails !C(M, w, k)$, tenemos $!T(M, w)
 \Entails !E(M, w)$ y, por tanto, $!T(M, w) \lif !E(M, w)$ es válida.
 \end{proof}

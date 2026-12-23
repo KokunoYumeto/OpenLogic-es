@@ -64,8 +64,8 @@ Distinguimos los casos según el tipo de inferencia más baja. Primero, consider
     \DeduceC{$!A(a)$}
     \RightLabel{\Intro{\lforall}}
     \UnaryInfC{$\lforall[x][!A(x)]$}
-  \end{prooftree} La premisa $!A(a)$ es consecuencia lógica de los supuestos !!{undischarged}s $\Gamma$ por hipótesis de inducción.  Considere alguna estructura, $\Struct{M}$, tal que $\Sat{M}{\Gamma}$.  Necesitamos demostrar que $\Sat{M}{\lforall[x][!A(x)]}$. Dado que $\lforall[x][!A(x)]$ es !!a{sentence}, esto significa que tenemos que mostrar que para cada asignación de variables~$s$, $\Sat{M}{!A(x)}[s]$ (\olref[syn][ass]{prop:sat-quant}). Dado que $\Gamma$ se compone enteramente de oraciones, $\Sat{M}{!B}[s]$ para todo $!B \in \Gamma$ por \olref[syn][sat]{defn:satisfaction}.  Sea $\Struct{M'}$ como $\Struct{M}$ excepto que $\Assign{a}{M'} = s(x)$.  Dado que $a$ no aparece en~$\Gamma$, $\Sat{M'}{\Gamma}$ por \olref[syn][ext]{cor:extensionality-sent}. Puesto que $\Gamma \Entails
-  !A(a)$, $\Sat{M'}{!A(a)}$.  Ya que $!A(a)$ es !!a{sentence}, $\Sat{M'}{!A(a)}[s]$ por \olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!A(x)}[s]$ si y solo si $\Sat{M'}{!A(a)}$ por \olref[syn][ext]{prop:ext-formulas} (recordemos que $!A(a)$ es solo $\Subst{!A(x)}{a}{x}$). Entonces, $\Sat{M'}{!A(x)}[s]$. Dado que $a$ no aparece en~$!A(x)$, por \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!A(x)}[s]$. Pero $s$ era una asignación de variables arbitraria, por lo que $\Sat{M}{\lforall[x][!A(x)]}$.    \item La última inferencia es \Intro{\lexists}: Ejercicio.
+  \end{prooftree} La premisa $!A(a)$ es consecuencia lógica de los supuestos !!{undischarged}s $\Gamma$ por hipótesis de inducción.  Considere alguna estructura, $\Struct{M}$, tal que $\Sat{M}{\Gamma}$.  Necesitamos demostrar que $\Sat{M}{\lforall[x][!A(x)]}$. Dado que $\lforall[x][!A(x)]$ es !!a{sentence}, esto significa que tenemos que mostrar que para cada asignación de variables~$s$, $\Sat{M}{!A(x)}[s]$ (\olref[syn][ass]{prop:sat-quant}). Dado que $\Gamma$ se compone enteramente de oraciones, $\Sat{M}{!B}[s]$ para todo $!B \in \Gamma$ por la \olref[syn][sat]{defn:satisfaction}.  Sea $\Struct{M'}$ como $\Struct{M}$ excepto que $\Assign{a}{M'} = s(x)$.  Dado que $a$ no aparece en~$\Gamma$, $\Sat{M'}{\Gamma}$ por el \olref[syn][ext]{cor:extensionality-sent}. Puesto que $\Gamma \Entails
+  !A(a)$, $\Sat{M'}{!A(a)}$.  Ya que $!A(a)$ es !!a{sentence}, $\Sat{M'}{!A(a)}[s]$ por la \olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!A(x)}[s]$ si y solo si $\Sat{M'}{!A(a)}$ por la \olref[syn][ext]{prop:ext-formulas} (recordemos que $!A(a)$ es solo $\Subst{!A(x)}{a}{x}$). Entonces, $\Sat{M'}{!A(x)}[s]$. Dado que $a$ no aparece en~$!A(x)$, por la \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!A(x)}[s]$. Pero $s$ era una asignación de variables arbitraria, por lo que $\Sat{M}{\lforall[x][!A(x)]}$.    \item La última inferencia es \Intro{\lexists}: Ejercicio.
 
 \item La última inferencia es \Elim{\forall}: Ejercicio. }{} \end{enumerate}
 
@@ -100,16 +100,16 @@ Ahora consideremos las posibles inferencias con varias premisas: \Elim{\lor}, \I
 
 \item La última inferencia es \Elim{\lnot}: Ejercicio.    \tagitem{FOL}{La última inferencia es \Elim{\lexists}: Ejercicio.}{} \end{enumerate} \end{proof}
 
-\tagprob{FOL} \begin{prob} Complete la demostración de \olref[fol][ntd][sou]{thm:soundness}. \end{prob}
+\tagprob{FOL} \begin{prob} Complete la demostración del \olref[fol][ntd][sou]{thm:soundness}. \end{prob}
 \tagendprob
 
-\tagprob{notFOL} \begin{prob} Complete la demostración de \olref[pl][ntd][sou]{thm:soundness}. \end{prob}
+\tagprob{notFOL} \begin{prob} Complete la demostración del \olref[pl][ntd][sou]{thm:soundness}. \end{prob}
 \tagendprob
 
 \begin{cor} \ollabel{cor:weak-soundness} Si $\Proves !A$, entonces $!A$ es \iftag{FOL}{válida}{una tautología}. \end{cor}
 
 \begin{cor} \ollabel{cor:consistency-soundness} Si $\Gamma$ es satisfacible, entonces es consistente. \end{cor}
 
-\begin{proof} Demostramos la contraposición.  Supongamos que $\Gamma$ no es consistente. Entonces $\Gamma \Proves \lfalse$, es decir, hay !!a{derivation} de $\lfalse$ a partir de supuestos !!{undischarged}s en~$\Gamma$. Por \olref{thm:soundness}, cualquier \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} que satisfaga $\Gamma$ debe satisfacer $\lfalse$.  Dado que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ para cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, ninguna \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} puede satisfacer $\Gamma$, es decir, $\Gamma$ no es satisfacible. \end{proof}
+\begin{proof} Demostramos la contraposición.  Supongamos que $\Gamma$ no es consistente. Entonces $\Gamma \Proves \lfalse$, es decir, hay !!a{derivation} de $\lfalse$ a partir de supuestos !!{undischarged}s en~$\Gamma$. Por el \olref{thm:soundness}, cualquier \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} que satisfaga $\Gamma$ debe satisfacer $\lfalse$.  Dado que $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ para cada \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, ninguna \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} puede satisfacer $\Gamma$, es decir, $\Gamma$ no es satisfacible. \end{proof}
 
 \end{document}

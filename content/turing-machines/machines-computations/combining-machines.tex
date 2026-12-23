@@ -108,7 +108,7 @@ leyendo la primera marca de la salida de la máquina de suma.
 Ahora resulta fácil duplicar la entrada: solo tenemos que conectar la
 máquina duplicadora al estado~$q_4$. Esto exige cambiar el nombre de los
 estados de la máquina duplicadora para que comiencen en~$q_4$ en lugar de~$q_0$; así no terminamos con dos estados iniciales. El diagrama final
-debería tener el aspecto de \olref{fig:combined}.
+debería tener el aspecto de la \olref{fig:combined}.
 \begin{figure}
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -160,12 +160,12 @@ debería tener el aspecto de \olref{fig:combined}.
     Como $M$ es disciplinada, cuando se detiene con salida~$f(n_1,\dots,n_k) = m$, el cabezal examina la casilla~$1$. Si ahora
     entramos en el estado inicial de~$M'$, la máquina se detendrá con salida
     $f'(m)$, examinando de nuevo la casilla~$1$. También se satisfacen las
-    demás condiciones de \olref[dis]{defn:disciplined}.
+    demás condiciones de la \olref[dis]{defn:disciplined}.
 \end{proof}
 
 \begin{prob}
     Proporcione una máquina de Turing disciplinada que compute $f(x) = x+2$
-    tomando la máquina~$M$ de \zcref{tur:mac:dis:prob:disc-succ} y
+    tomando la máquina~$M$ del \zcref{tur:mac:dis:prob:disc-succ} y
     construyendo $M \frown M$.
 \end{prob}
 \end{document}

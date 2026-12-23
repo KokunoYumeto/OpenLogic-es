@@ -5,7 +5,7 @@
 \olfileid[es]{sth}{spine}{recursion}
 \olsection{Teoremas de recursión transfinita}
 
-Lo primero que debemos hacer es confirmar que
+Lo primero que debemos hacer es confirmar que la
 \olref[valpha]{defValphas} constituye una definición válida. De manera más
 general, tenemos que demostrar que cualquier intento de ofrecer una
 definición por recursión (transfinita) tendrá éxito. Ese es el
@@ -73,7 +73,7 @@ término $\sigma(x)$ tal que $\sigma(\alpha) =
 \end{thm}
 
 \begin{proof}
-Para cada $\alpha$, por \olref{transrecursionfun} existe una única
+Para cada $\alpha$, por el \olref{transrecursionfun} existe una única
 $\alpha$-aproximación, $f_\alpha$, para~$\tau$. Definamos $\sigma(\alpha)$
 como $f_{\ordsucc{\alpha}}(\alpha)$. Entonces:
 	\begin{align*}
@@ -85,17 +85,17 @@ como $f_{\ordsucc{\alpha}}(\alpha)$. Entonces:
 		\tau(\funrestrictionto{\sigma}{\alpha})
 	\end{align*}
 teniendo en cuenta que $f_{\ordsucc{\beta}}(\beta) =
-f_{\ordsucc{\alpha}}(\beta)$ para todo $\beta < \alpha$, como en
+f_{\ordsucc{\alpha}}(\beta)$ para todo $\beta < \alpha$, como en el
 \olref{transrecursionfun}.
 \end{proof}
 \noindent
-Obsérvese que \olref{transrecursionschema} es un \emph{esquema}. Es
+Obsérvese que el \olref{transrecursionschema} es un \emph{esquema}. Es
 fundamental que no podamos esperar que $\sigma$ defina una función, es
 decir, cierto tipo de \emph{conjunto}, pues entonces $\dom{\sigma}$ sería
 el conjunto de todos los ordinales, lo cual contradiría la paradoja de
 Burali-Forti (\olref[ordinals][basic]{buraliforti}).
 
-Queda todavía por demostrar que \olref{transrecursionschema} justifica
+Queda todavía por demostrar que el \olref{transrecursionschema} justifica
 nuestra definición de los $V_\alpha$. Puede que esto no resulte evidente
 de inmediato, pero quedará claro con una última versión sencilla de la
 recursión transfinita.
@@ -125,7 +125,7 @@ Empezamos por definir un término, $\xi(x)$, del modo siguiente:
 			\theta(\ran{x}) & \text{si $\dom{x}$ es un ordinal límite}
 	\end{cases}
 \]
-Por \olref{transrecursionschema}, existe un término $\sigma(x)$ tal que
+Por el \olref{transrecursionschema}, existe un término $\sigma(x)$ tal que
 $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha})$ para todo
 ordinal $\alpha$; además, $\funrestrictionto{\sigma}{\alpha}$ es una
 función con dominio $\alpha$. Mostramos que $\sigma$ tiene las propiedades
@@ -144,7 +144,7 @@ Por último, $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha}) =
 límite.
 \end{proof}
 \noindent
-Ahora, para justificar \olref[valpha]{defValphas}, basta tomar $A
+Ahora, para justificar la \olref[valpha]{defValphas}, basta tomar $A
 = \emptyset$, $\tau(x) = \Pow{x}$ y $\theta(x) = \bigcup x$. ¡Por fin,
 esto justifica la definición de los $V_\alpha$!{}
 

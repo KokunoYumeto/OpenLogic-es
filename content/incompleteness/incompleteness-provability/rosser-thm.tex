@@ -59,7 +59,7 @@ Por el lema del punto fijo, existe una fórmula $!R_\Th{T}$ tal que
   \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
   \ollabel{RT}
 \end{equation}
-A diferencia de la demostración de
+A diferencia de la demostración del
 \olref[1in]{thm:first-incompleteness}, aquí afirmamos que, si $\Th{T}$ es
 consistente, $\Th{T}$ no deriva $!R_\Th{T}$, y $\Th{T}$ tampoco
 deriva $\lnot !R_\Th{T}$. (En otras palabras, no necesitamos el supuesto
@@ -72,7 +72,7 @@ de~$T$; sea $n$ su número de G\"odel. Entonces $\Th{Q} \Proves
 $\Prf[\Th{T}]$ en~$\Th{Q}$. Además, para cada $k < n$, $k$ no es el número
 de G\"odel de !!a{derivation} de $\lnot !R_{\Th{T}}$, puesto que $\Th{T}$ es
 consistente. Por tanto, para cada $k < n$, $\Th{Q} \Proves \lnot
-\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Por
+\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Por el
 \olref[req][min]{lem:less-nsucc}, $\Th{Q} \Proves
 \lforall[z][(z < \num{n} \lif \lnot \ORefut[\Th{T}](z,
   \gn{!R_{\Th{T}}}))]$. Así,
@@ -80,7 +80,7 @@ consistente. Por tanto, para cada $k < n$, $\Th{Q} \Proves \lnot
 \Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land \lforall[z][(z
     < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
 \]
-pero esto es simplemente $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$. Por
+pero esto es simplemente $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$. Por la
 \olref{RT}, $\Th{Q} \Proves \lnot !R_{\Th{T}}$. Como $\Th{T}$ extiende a
 $\Th{Q}$, también $\Th{T} \Proves \lnot !R_{\Th{T}}$. Hemos supuesto que
 $\Th{T} \Proves !R_{\Th{T}}$, de modo que $\Th{T}$ sería inconsistente, en
@@ -114,8 +114,8 @@ $\OPrf[\Th{T}](x, \gn{!R_{\Th{T}}})$. Ya sabemos que $\Th{T} \Proves/
 \OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Así, para todo $k$ se obtiene
 $\eq/[x][\num{k}]$. En particular, tenemos (a) que
 $\eq/[x][\num{n}]$. También tenemos $\lnot(\eq[x][\num{0}]
-\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ y, por
-\olref[req][min]{lem:less-nsucc}, (b) $\lnot(x < \num{n})$. Por
+\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ y, por el
+\olref[req][min]{lem:less-nsucc}, (b) $\lnot(x < \num{n})$. Por el
 \olref[req][min]{lem:trichotomy}, $\num{n} < x$. Como $\Th{Q} \Proves
 \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, tenemos $\num{n} < x \land
 \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, y de ello

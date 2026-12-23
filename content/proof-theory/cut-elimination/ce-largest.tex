@@ -10,7 +10,7 @@
 
 \olsection{Eliminación de los cortes de mayor rango}
 
-La demostración de \olref[seq][inv]{lem:G3c-invert} muestra que si \Log{G3c}
+La demostración del \olref[seq][inv]{lem:G3c-invert} muestra que si \Log{G3c}
 demuestra la conclusión de una regla lógica (distinta de
 \RightR{\lexists} y \LeftR{\lforall}), también demuestra cada una de
 las premisas de la regla sin aumentar la !!{height} de la
@@ -32,7 +32,7 @@ que en~$\pi$.
 \end{lem}
 
 \begin{proof}
-Por inspección de las demostraciones de
+Por inspección de las demostraciones de los
 \zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant}. Esa
 demostración se hizo por inducción sobre~$\pheight{\pi}$. En el caso base,
 reemplazamos un axioma por otro axioma. Por tanto, las condiciones (a) y~(b) se
@@ -81,10 +81,10 @@ Obsérvese que esto no funcionaría si usáramos \Cut{} en lugar de \CutCS, pues
 entonces la conclusión de la última !!{proof} tendría dos copias de
 $!B, !C, \Gamma$ en el antecedente y dos copias de $\Delta$ en el
 sucedente. Tendríamos que recurrir a la admisibilidad de la
-contracción, pero la demostración de \olref[seq][inv]{prop:G3c-cont-adm} usa
+contracción, pero la demostración de la \olref[seq][inv]{prop:G3c-cont-adm} usa
 el lema de invertibilidad. Estaríamos, pues, razonando en círculo.
 
-Podemos usar \zcref{pt:cut:inv:lem:inv-G3c-cut} para dar una demostración
+Podemos usar el \zcref{pt:cut:inv:lem:inv-G3c-cut} para dar una demostración
 alternativa de la eliminación del corte. En esta demostración no eliminamos sucesivamente
 las ocurrencias superiores de inferencias \CutCS{}, sino ocurrencias de
 inferencias \CutCS{} de rango máximo. Es decir, comenzamos con !!a{proof}~$\pi$ en
@@ -125,29 +125,29 @@ fórmula atómica $!C$ es !!a{element} tanto de~$\Gamma$ como de $\Delta$, y $\G
 \Sequent \Delta$ es a su vez un axioma. Si $!A$ es principal, entonces
 $\Delta = \Delta, !A$. En este caso, $\pi_1$ termina en $\Gamma \Sequent
 \Delta', !A, !A$. Obtenemos una demostración sin cortes de $\Gamma \Sequent
-\Delta', !A$ aplicando \olref[seq][inv]{prop:G3c-cont-adm}
+\Delta', !A$ aplicando la \olref[seq][inv]{prop:G3c-cont-adm}
 (admisibilidad de la contracción). Si $\pheight{\pi_2} > 0$, termina en una
 regla~$R$. Tomemos una premisa de esa regla: tiene la forma $!A, \Gamma',
 \Pi \Sequent \Delta', \Lambda$, donde $\Pi$ y $\Lambda$ son las
-!!{formula}s activas de~$R$. \olref[seq][adm]{prop:weak-G3c-adm}
-aplicado a~$\pi_1$ y $\pi_2$ produce !!{proof}s de $\Gamma, \Gamma',
+!!{formula}s activas de~$R$. La~\olref[seq][adm]{prop:weak-G3c-adm}
+aplicada a~$\pi_1$ y $\pi_2$ produce !!{proof}s de $\Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda, !A$ y $!A, \Gamma, \Gamma',
 \Pi \Sequent \Delta, \Delta', \Lambda$, a las que se aplica la hipótesis
 de inducción. Esto nos da !!a{proof} de $\Gamma, \Gamma', \Pi
 \Sequent \Delta, \Delta', \Lambda$ para cada premisa de~$R$. Al aplicar
-$R$ obtenemos $\Gamma, \Gamma \Sequent \Delta, \Delta$, y
+$R$ obtenemos $\Gamma, \Gamma \Sequent \Delta, \Delta$, y la
 \olref[seq][inv]{prop:G3c-cont-adm} proporciona la demostración sin cortes de
 $\Gamma \Sequent \Delta$.
 
 Si $!A$ no es atómica, distinguimos casos según el !!{main
-operator} de~$!A$. En cada caso, aplicamos \olref{lem:inv-G3c-cut} para
+operator} de~$!A$. En cada caso, aplicamos el \olref{lem:inv-G3c-cut} para
 obtener !!{proof}s de las premisas de las reglas izquierda y derecha en las que
 $!A$ es fórmula principal. Procedemos entonces como en el caso~E de la demostración
-de \olref[top]{lem:cut-adm-G3c}.
+del \olref[top]{lem:cut-adm-G3c}.
 \begin{enumerate}
   \item $!A \ident \lnot !B$. Las !!{proof}s $\pi_1$ y $\pi_2$ terminan
   en $\Gamma \Sequent \Delta, \lnot !B$ y $\lnot !B, \Gamma \Sequent
-  \Delta$. Por \olref{lem:inv-G3c-cut}, existen !!{proof}s $\pi_1'$
+  \Delta$. Por el \olref{lem:inv-G3c-cut}, existen !!{proof}s $\pi_1'$
   y $\pi_2'$ de $!B, \Gamma \Sequent
   \Delta$ y $\Gamma \Sequent \Delta, !B$. La !!{proof}~$\pi'$ es:
   \[
@@ -163,12 +163,12 @@ de \olref[top]{lem:cut-adm-G3c}.
   \]
   \item $!A \ident (!B \lor !C)$. Las !!{proof}s $\pi_1$ y $\pi_2$
   terminan en $\Gamma \Sequent \Delta, !B \lor !C$ y $!B \lor !C, \Gamma
-  \Sequent \Delta$. Por \olref{lem:inv-G3c-cut} (inversión para
+  \Sequent \Delta$. Por el \olref{lem:inv-G3c-cut} (inversión para
   \RightR{\lor} aplicada a~$\pi_1$), existe !!a{proof} $\pi_1'$ de
-  $\Gamma \Sequent \Delta, !B, !C$. Por \olref{lem:inv-G3c-cut}
+  $\Gamma \Sequent \Delta, !B, !C$. Por el \olref{lem:inv-G3c-cut}
   (inversión para \LeftR{\lor} aplicada a~$\pi_2$), existe !!a{proof}
   $\pi_2'$ de $!B, \Gamma \Sequent \Delta$ y !!a{proof} $\pi_2''$ de
-  $!C, \Gamma \Sequent \Delta$. Al aplicar
+  $!C, \Gamma \Sequent \Delta$. Al aplicar la
   \olref[seq][adm]{prop:weak-G3c-adm} a $\pi_2''$ obtenemos también
   !!a{proof}~$\pi_2'''$ de $!C, \Gamma \Sequent \Delta, !B$. La
   !!{proof}~$\pi'$ es:
@@ -191,12 +191,12 @@ de \olref[top]{lem:cut-adm-G3c}.
   \item $!A \ident (!B \land !C)$. Ejercicio.
   \item $!A \ident (!B \lif !C)$. Las !!{proof}s $\pi_1$ y $\pi_2$
   terminan en $\Gamma \Sequent \Delta, !B \lif !C$ y $!B \lif !C, \Gamma
-  \Sequent \Delta$. Por \olref{lem:inv-G3c-cut} (inversión para
+  \Sequent \Delta$. Por el \olref{lem:inv-G3c-cut} (inversión para
   \RightR{\lif} aplicada a~$\pi_1$), existe !!a{proof} $\pi_1'$ de
-  $!B, \Gamma \Sequent \Delta, !C$. Por \olref{lem:inv-G3c-cut}
+  $!B, \Gamma \Sequent \Delta, !C$. Por el \olref{lem:inv-G3c-cut}
   (inversión para \LeftR{\lif} aplicada a~$\pi_2$), existe
   !!a{proof} $\pi_2'$ de $\Gamma \Sequent \Delta, !B$ y !!a{proof}
-  $\pi_2''$ de $!C, \Gamma \Sequent \Delta$. Al aplicar
+  $\pi_2''$ de $!C, \Gamma \Sequent \Delta$. Al aplicar la
   \olref[seq][adm]{prop:weak-G3c-adm} a $\pi_2''$ obtenemos también
   !!a{proof}~$\pi_2'''$ de $!C, !B, \Gamma \Sequent \Delta$. La
   !!{proof}~$\pi'$ es:
@@ -218,7 +218,7 @@ de \olref[top]{lem:cut-adm-G3c}.
   \]
   \item $!A \ident \lforall[x][!B(x)]$. Las !!{proof}s $\pi_1$ y
   $\pi_2$ terminan en $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ y
-  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Por
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Por el
   \olref{lem:inv-G3c-cut}, existe !!a{proof}~$\pi_1'$ de $\Gamma
   \Sequent \Delta, !B(c)$.
 
@@ -284,7 +284,7 @@ de \olref[top]{lem:cut-adm-G3c}.
 \end{proof}
 
 \begin{prob}
-Verifique el caso en que $!A \ident (!B \land !C)$ en la demostración de
+Verifique el caso en que $!A \ident (!B \land !C)$ en la demostración del
 \olref{lem:max-cut-red-G3c}. Es decir, muestre que si existe
 !!a{proof}~$\pi$ que termina en 
 \[
@@ -309,7 +309,7 @@ que solo contiene cortes de rango $<\depth{!B \land !C}$.
 % \end{prob}
 
 
-\olref{lem:max-cut-red-G3c} establece que podemos reemplazar una inferencia
+El~\olref{lem:max-cut-red-G3c} establece que podemos reemplazar una inferencia
 \CutCS{} de rango máximo en !!a{proof} por inferencias \CutCS{} de
 menor rango. Podemos usar de nuevo este lema para mostrar que podemos eliminar
 cualquier número de inferencias \CutCS{} de !!a{proof} aplicándolo
@@ -325,7 +325,7 @@ Toda !!{proof} $\pi$ en $\Log{G3c} + \CutCS$ puede transformarse en una demostra
   sea $n$ el número de cortes de rango~$d$. La demostración es por inducción
   sobre~$n$. Si $n=0$, no hay nada que demostrar. Si $n>0$, elijamos un corte
   superior de rango~$d$, y sea $\pi_1$ la subdemostración que termina en él.
-  Por \olref{lem:max-cut-red-G3c}, existe !!a{proof}~$\pi_1'$ del
+  Por el \olref{lem:max-cut-red-G3c}, existe !!a{proof}~$\pi_1'$ del
   mismo secuente final con todos los cortes de rango $<d$. Reemplacemos $\pi_1$ por
   $\pi_1'$ en~$\pi$. El resultado es !!a{proof} que contiene $n-1$ cortes
   de rango~$d$, y se aplica la hipótesis de inducción.

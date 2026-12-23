@@ -25,6 +25,6 @@ p \lif q, \lnot q \}$ no es consistente respecto de \Log{K5}.
 
 \begin{proof} Estos hechos se siguen fácilmente utilizando la lógica proposicional clásica. Damos el argumento de \olref{prop:consistencyfacts-c}. Procedamos por contraposición y supongamos que ni $\Gamma \cup \{ !A \}$ ni $\Gamma \cup \{ \lnot!A \}$ son $\Sigma$-consistentes. Entonces, por \olref{prop:consistencyfacts-b}, tanto $\Gamma, !A \Proves[\Sigma]
   \lfalse$ como $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$. Por el teorema de deducción $\Gamma \Proves[\Sigma] !A \to \lfalse$ y $\Gamma \Proves[\Sigma] \lnot!A \lif \lfalse$. Pero $(!A \lif
-  \lfalse) \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ es una instancia tautológica, por lo que, por \olref[prp]{prop:derivabilityfacts}\olref[prp]{prop:derivabilityfacts-ruleT}, $\Gamma \Proves[\Sigma] \lfalse$. \end{proof}
+  \lfalse) \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ es una instancia tautológica, por lo que, por la \olref[prp]{prop:derivabilityfacts}\olref[prp]{prop:derivabilityfacts-ruleT}, $\Gamma \Proves[\Sigma] \lfalse$. \end{proof}
 
 \end{document}

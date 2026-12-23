@@ -139,22 +139,22 @@ $\Gamma \cup \{ !A \} \Entails !B$.
     \tagitem{prvEx}{%
       \iftag{probEx}{Ejercicio.}{Supongamos $\Sat{M}{!A(t)}$. Sea $s$ una
         asignación de variables con $s(x) = \Value{t}{M}$. Entonces
-        $\Sat{M}{!A(t)}[s]$, pues $!A(t)$ es !!a{sentence}. Por
-        \olref[ext]{prop:ext-formulas}, $\Sat{M}{!A(x)}[s]$. Por
+        $\Sat{M}{!A(t)}[s]$, pues $!A(t)$ es !!a{sentence}. Por la
+        \olref[ext]{prop:ext-formulas}, $\Sat{M}{!A(x)}[s]$. Por la
         \olref[ass]{prop:sat-quant},
         $\Sat{M}{\lexists[x][!A(x)]}$.}}{}
     \tagitem{prvAll}{%
       \iftag{probAll}{Ejercicio.}{Supongamos
         $\Sat{M}{\lforall[x][!A(x)]}$. Sea $s$ una asignación de variables
-        con $s(x) = \Value{t}{M}$. Por \olref[ass]{prop:sat-quant},
-        $\Sat{M}{!A(x)}[s]$. Por \olref[ext]{prop:ext-formulas},
-        $\Sat{M}{!A(t)}[s]$. Por \olref[ass]{prop:sentence-sat-true},
+        con $s(x) = \Value{t}{M}$. Por la \olref[ass]{prop:sat-quant},
+        $\Sat{M}{!A(x)}[s]$. Por la \olref[ext]{prop:ext-formulas},
+        $\Sat{M}{!A(t)}[s]$. Por la \olref[ass]{prop:sentence-sat-true},
         $\Sat{M}{!A(t)}$, pues $!A(t)$ es !!a{sentence}.}}{}
   \end{tagenumerate}
 \end{proof}
 
 \begin{probtag}{probEx,probAll}
-  Complete la demostración de \olref[fol][syn][sem]{prop:quant-terms}.
+  Complete la demostración de la \olref[fol][syn][sem]{prop:quant-terms}.
 \end{probtag}
 
 \end{document}

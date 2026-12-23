@@ -17,7 +17,7 @@ resultado se debe a \citet{Montague1961}; obsérvese que no es una demostración
 \end{thm}
 \begin{proof}
 	Fíjese una $\Th{T}$ finita tal que $\Th{T} \Proves \ZF$. Entonces $\Th{T}$
-	demuestra la reflexión, es decir,\ \olref[sth][replacement][ref]{reflectionschema}.
+	demuestra la reflexión, es decir,\ el \olref[sth][replacement][ref]{reflectionschema}.
 	Como $\Th{T}$ es finita, puede reescribirse como una única conjunción,
 	$\theta$. Reflejando con esta fórmula, $\Th{T} \Proves \exists \beta(\theta
 	\liff \theta^{V_\beta})$. Como trivialmente $\Th{T} \Proves \theta$, se
@@ -56,20 +56,20 @@ He aquí un resultado semejante, señalado por \citet[223]{Potter2004}:
 \begin{prop}\ollabel{finiteextensionofZ}
 	Sea $\Th{T}$ una extensión de $\Z$ con un número finito de axiomas nuevos. Si
 	$\Th{T} \Proves \ZF$, entonces $\Th{T}$ es inconsistente. (Aquí se utilizan
-	las mismas restricciones tácitas que en \olref{zfnotfinitely}.)
+	las mismas restricciones tácitas que en el \olref{zfnotfinitely}.)
 \end{prop}
 \begin{proof}
 	Utilícese $\theta$ para la conjunción de todos los axiomas de $\Th{T}$
 	\emph{excepto} las instancias (infinitamente numerosas) de separación.
-	Definiendo $\psi$ a partir de $\theta$ como en \olref{zfnotfinitely}, puede
+	Definiendo $\psi$ a partir de $\theta$ como en el \olref{zfnotfinitely}, puede
 	mostrarse que $\Th{T} \Proves \exists M \psi(M)$. 
 	
-	Como en \olref{zfnotfinitely}, puede establecerse el esquema según el cual,
+	Como en el \olref{zfnotfinitely}, puede establecerse el esquema según el cual,
 	siempre que $\Th{T} \Proves \sigma$, se tiene $\Th{T} \Proves \forall
 	X(\psi(X) \lif \sigma^X)$. La demostración se termina entonces exactamente
-	como en \olref{zfnotfinitely}.
+	como en el \olref{zfnotfinitely}.
 	
-	Sin embargo, establecer el esquema requiere algo más de trabajo que en
+	Sin embargo, establecer el esquema requiere algo más de trabajo que en el
 	\olref{zfnotfinitely}. Al fin y al cabo, las instancias de separación están en
 	$\Th{T}$, pero no son miembros de la conjunción $\theta$. Este obstáculo puede
 	superarse demostrando que $\Th{T} \Proves \forall X(X\text{ es transitivo}
@@ -78,19 +78,19 @@ He aquí un resultado semejante, señalado por \citet[223]{Potter2004}:
 \begin{prob}
 	Muestre que, para toda instancia de separación $\sigma$, se tiene: $\Z
 	\Proves \forall X(X\text{ es transitivo} \lif \sigma^X)$. (Este esquema se
-	utilizó en \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
+	utilizó en la \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
 \end{prob}
 \begin{prob}
 	Muestre que, para todo $\phi \in \Z$, se tiene $\ZF \Proves \phi^{V_{\omega+\omega}}$.
 \end{prob}
 \begin{prob}
 	Confirme los restantes resultados esquemáticos invocados en las demostraciones
-	de \olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} y
-	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.
+	del \olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} y
+	la \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.
 \end{prob}
 
-Como se señaló en \olref[sth][replacement][absinf]{sec}, esto muestra que
-el reemplazo es estrictamente más fuerte que
+Como se señaló en la \olref[sth][replacement][absinf]{sec}, esto muestra que
+el reemplazo es estrictamente más fuerte que el
 \olref[ordinals][ordtype]{thmOrdinalRepresentation}. O, con algo más de
 precisión: si $\Z$ + ``todo buen orden es isomorfo a un único ordinal'' es
 consistente, entonces hay alguna instancia de reemplazo que no demuestra.

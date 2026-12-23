@@ -51,7 +51,7 @@ Indicaremos el uso de esta proposición mediante~\PL.
 \end{prop}
 
 \begin{proof}
-  Por inducción sobre $n$, como en la demostración de \olref[nor]{prop:rk}.
+  Por inducción sobre $n$, como en la demostración de la \olref[nor]{prop:rk}.
 \end{proof}
 
 Indicaremos el uso de esta proposición mediante~\RK. Ilustremos cómo
@@ -80,7 +80,7 @@ estos resultados permiten establecer con mayor facilidad resultados de
 \end{proof}
 
 \begin{prob}
-  Demuestre \olref[nml][prf][der]{prop:rewriting} probando, por inducción
+  Demuestre la \olref[nml][prf][der]{prop:rewriting} probando, por inducción
   sobre la complejidad de~$!C$, que si $\Log{K} \Proves !A \liff !B$,
   entonces $\Log{K} \Proves \Subst{!C}{!A}{q} \liff
   \Subst{!C}{!B}{q}$.
@@ -88,14 +88,14 @@ estos resultados permiten establecer con mayor facilidad resultados de
 
 Esta proposición resulta especialmente útil cuando queremos convertir
 $\Diamond$ en $\Box$ (o a la inversa), o eliminar dobles negaciones
-dentro de !!a{formula}. En lo sucesivo, indicaremos las aplicaciones de
+dentro de !!a{formula}. En lo sucesivo, indicaremos las aplicaciones de la
 \olref{prop:rewriting} mediante «$!A$ en lugar de $!B$» siempre que reescribamos
 !!a{formula}~$!C(!B)$ en lugar de~$!C(!A)$. En otras palabras, «$!A$ en lugar de $!B$»
 abrevia:
   \begin{derivation}
     & $\Proves !C(!A)$ \\
     & $\Proves !A \liff !B$\\
-    & $\Proves !C(!B)$ & por \olref{prop:rewriting}
+    & $\Proves !C(!B)$ & por la \olref{prop:rewriting}
   \end{derivation}
 Por ejemplo:
 
@@ -128,14 +128,14 @@ abrevia
     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
     p$\\
     & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
-    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & por \olref{prop:rewriting}
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & por la \olref{prop:rewriting}
   \end{derivation}
-Los papeles de $!C(q)$, $!A$ y $!B$ en \olref{prop:rewriting} los
+Los papeles de $!C(q)$, $!A$ y $!B$ en la \olref{prop:rewriting} los
 desempeñan aquí, respectivamente, $\lnot \Box q \lif \Diamond \lnot p$,
 $\lnot\lnot p$ y~$p$.
 
 Cuando !!a{formula} contiene una !!{subformula} $\lnot\Diamond !A$,
-podemos reemplazarla por $\Box\lnot !A$ mediante
+podemos reemplazarla por $\Box\lnot !A$ mediante la
 \olref{prop:rewriting}, pues $\Log{K} \Proves \lnot\Diamond !A \liff
 \Box\lnot !A$. Indicaremos este reemplazo y otros similares simplemente
 mediante «$\Box\lnot$ en lugar de $\lnot\Diamond$».

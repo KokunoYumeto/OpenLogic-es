@@ -39,7 +39,7 @@ corresponde a la reducción-$\beta\eta$.
 \end{proof}
 
 \begin{prob}
-  Demuestre \olref[lam][cr][pbe]{thm:refl}.
+  Demuestre el \olref[lam][cr][pbe]{thm:refl}.
 \end{prob}
 
 \begin{defn}[Desarrollo-$\beta\eta$ completo]\ollabel{defn:becd}
@@ -65,13 +65,13 @@ corresponde a la reducción-$\beta\eta$.
 \begin{proof}
   Por inducción sobre la !!{derivation} de $M \beredpar M'$.
 
-  Los primeros cuatro casos son exactamente como los de \olref[pb]{lem:comp}.
+  Los primeros cuatro casos son exactamente como los del \olref[pb]{lem:comp}.
   Si la última regla es \olref{defn:beredpar5}, entonces $M$ es
   $\lambd[x][Nx]$, $M'$ es $N'$ para ciertos $x$ y~$N'$ donde $x \notin
   FV(N)$, y $N \beredpar N'$. Queremos mostrar que
   $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$, es decir,
   $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$. Esto se
-  sigue de \olref{defn:beredpar}\olref{defn:beredpar5} y de la hipótesis
+  sigue de la \olref{defn:beredpar}\olref{defn:beredpar5} y de la hipótesis
   inductiva.
 \end{proof}
 
@@ -82,7 +82,7 @@ corresponde a la reducción-$\beta\eta$.
 \begin{proof}
   Por inducción sobre la !!{derivation} de $M \beredpar M'$.
 
-  Los primeros cuatro casos son como los de \olref[pb]{lem:cont}. Si la
+  Los primeros cuatro casos son como los del \olref[pb]{lem:cont}. Si la
   última regla es \olref{defn:beredpar5}, entonces $M$ es $\lambd[x][Nx]$ y
   $M'$ es $N'$ para ciertos $x$, $N$, $N'$ donde $x \notin FV(N)$ y $N
   \beredpar N'$. Queremos mostrar que $N' \beredpar
@@ -95,7 +95,7 @@ corresponde a la reducción-$\beta\eta$.
 \end{thm}
 
 \begin{proof}
-  Es inmediato a partir de \olref{lem:cont}.
+  Es inmediato a partir del \olref{lem:cont}.
 \end{proof}
 
 \end{document}

@@ -78,7 +78,7 @@ La primera se demuestra por inducción sobre la complejidad de~$t$.
 \item Si $t \ident c$, entonces $\Value{c}{M}[s] = \Assign{c}{M}$ y
   $\Value{c}{M'}[h \circ s] = \Assign{c}{M'}$. Por tanto,
   $h(\Value{t}{M}[s]) = h(\Assign{c}{M}) = \Assign{c}{M'}$ (por
-  \olref{defn:iso-const} de \olref{defn:isomorphism}) $=
+  \olref{defn:iso-const} de la \olref{defn:isomorphism}) $=
   \Value{t}{M'}[h \circ s]$.
 \item Si $t \ident x$, entonces $\Value{x}{M}[s] = s(x)$ y
   $\Value{x}{M'}[h \circ s] = h(s(x))$. Por tanto,
@@ -100,8 +100,8 @@ La primera se demuestra por inducción sobre la complejidad de~$t$.
     \Value{t_n}{M'}[h \circ s]) \ollabel{iso-2}\\
     & = \Value{t}{M'}[h\circ s] \notag
   \end{align}
-  Aquí, \olref{iso-1} se sigue de \olref{defn:iso-func} de
-  \olref{defn:isomorphism}, y \olref{iso-2}, de la hipótesis de inducción.
+  Aquí, la \olref{iso-1} se sigue de \olref{defn:iso-func} de la
+  \olref{defn:isomorphism}, y la \olref{iso-2}, de la hipótesis de inducción.
 \end{enumerate}
 La parte (b) se deja como ejercicio.
 
@@ -110,9 +110,9 @@ y tenemos $\Sat{M}{!A}$ si y solo si $\Sat{M'}{!A}$.
 \end{proof}
 
 \begin{prob}
-Desarrolle en detalle la demostración de la parte (b) de
+Desarrolle en detalle la demostración de la parte (b) del
 \olref[mod][bas][iso]{thm:isom}. Asegúrese de señalar dónde se utiliza cada
-una de las cinco propiedades que caracterizan los isomorfismos en
+una de las cinco propiedades que caracterizan los isomorfismos en la
 \olref[mod][bas][iso]{defn:isomorphism}.
 \end{prob}
 

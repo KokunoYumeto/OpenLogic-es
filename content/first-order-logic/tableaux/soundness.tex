@@ -124,7 +124,7 @@ Primero consideramos las posibles inferencias que no dividen una rama.
   $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$. Esto produce una nueva
   !!{signed formula}~$\sFmla{\True}{!A(t)}$ en la rama.
   Supongamos que $\Sat{M}{\Gamma}$, en particular,
-  $\Sat{M}{\lforall[x][!A(x)]}$. Por
+  $\Sat{M}{\lforall[x][!A(x)]}$. Por la
   \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!A(t)}$. En consecuencia,
   $\Struct{M}$ satisface $\sFmla{\True}{!A(t)}$.
 
@@ -137,17 +137,17 @@ Primero consideramos las posibles inferencias que no dividen una rama.
   $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ es satisfacible. Para ello,
   definimos una~$\Struct{M'}$ adecuada como sigue.
 
-  Por \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
+  Por la \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
   si y solo si, para algún $s$, $\Sat/{M}{!B(x)}[s]$. Sea ahora
   $\Struct{M'}$ igual que $\Struct{M}$, salvo que $\Assign{a}{M'} = s(x)$.
-  Por \olref[syn][ext]{cor:extensionality-sent}, para todo
+  Por el \olref[syn][ext]{cor:extensionality-sent}, para todo
   $\sFmla{\True}{!C} \in \Gamma$, $\Sat{M'}{!C}$, y para todo
   $\sFmla{\False}{!C} \in \Gamma$, $\Sat/{M'}{!C}$, ya que $a$ no aparece
   en~$\Gamma$.
 
-  Por \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!A(x)}[s]$. Por
+  Por la \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!A(x)}[s]$. Por la
   \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!A(a)}[s]$. Como
-  $!A(a)$ es !!a{sentence}, por
+  $!A(a)$ es !!a{sentence}, por la
   \olref[syn][ass]{prop:sentence-sat-true}, $\Sat/{M'}{!A(a)}$, es decir,
   $\Struct{M'}$ satisface $\sFmla{\False}{!A(a)}$.
 \item La rama se extiende aplicando $\TRule{\True}{\lexists}$ a
@@ -187,13 +187,13 @@ Consideremos ahora las posibles inferencias que dividen una rama.
 
 \tagprob{FOL}
 \begin{prob}
-Complete la demostración de \olref[fol][tab][sou]{thm:tableau-soundness}.
+Complete la demostración del \olref[fol][tab][sou]{thm:tableau-soundness}.
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Complete la demostración de \olref[pl][tab][sou]{thm:tableau-soundness}.
+Complete la demostración del \olref[pl][tab][sou]{thm:tableau-soundness}.
 \end{prob}
 \tagendprob
 
@@ -210,7 +210,7 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
 \begin{proof}
   Si $\Gamma \Proves !A$, entonces, para ciertos $!B_1$, \dots, $!B_n \in
   \Gamma$, $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
-  \sFmla{\True}{!B_n}\}$ tiene un !!{tableau} cerrado. Por
+  \sFmla{\True}{!B_n}\}$ tiene un !!{tableau} cerrado. Por el
   \olref{thm:tableau-soundness}, toda
   \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
   hace falsa alguna $!B_i$ o hace verdadera $!A$. Por tanto, si
@@ -226,7 +226,7 @@ Si $\Gamma$ es satisfacible, entonces es consistente.
 \begin{proof}
 Demostramos la contraposición. Supongamos que $\Gamma$ no es consistente.
 Entonces existen $!B_1$, \dots, $!B_n \in \Gamma$ y un !!{tableau} cerrado
-para $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$. Por
+para $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$. Por el
 \olref{thm:tableau-soundness}, no existe
 $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ tal que
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ para todo $i=1$, \dots,~$n$. Pero

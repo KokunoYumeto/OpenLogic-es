@@ -28,15 +28,15 @@ cualesquiera conjuntos $X$ e $Y$; lo dejamos como ejercicio).
 Demuestre en $\Zminus$ que $\funfromto{X}{Y}$ existe para cualesquiera
 conjuntos $X$ e~$Y$. Trabajando en $\ZF$, calcule
 $\setrank{\funfromto{X}{Y}}$ a partir de $\setrank{X}$ y
-$\setrank{Y}$, al modo de
+$\setrank{Y}$, al modo del
 \olref[sth][ord-arithmetic][using-addition]{rankcomputation}.
 \end{prob}
 
 Puede ser útil explicar esta definición. En cuanto a la suma: usa la
-noción de suma disjunta, $\disjointsum$, definida en
+noción de suma disjunta, $\disjointsum$, definida en la
 \olref[ord-arithmetic][add]{defdissum}, y es fácil ver que da el
 resultado correcto en los casos finitos. En cuanto a la
-multiplicación: \olref[sfr][set][pai]{cardnmprod} nos dice que, si
+multiplicación: la \olref[sfr][set][pai]{cardnmprod} nos dice que, si
 $A$ tiene $n$ miembros y $B$ tiene $m$, entonces $A \times B$ tiene
 $n \cdot m$ miembros; nuestra definición no hace más que generalizar
 esta idea a la multiplicación transfinita. La exponenciación es
@@ -50,7 +50,7 @@ $\cardplus$ y $\cardtimes$ son conmutativas y asociativas.
 \end{prop}
 
 \begin{proof}
-Para la conmutatividad, por
+Para la conmutatividad, por el
 \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} basta observar
 que $\cardeq{(\cardfont{a} \disjointsum
 \cardfont{b})}{(\cardfont{b} \disjointsum \cardfont{a})}$ y
@@ -83,7 +83,7 @@ Como los cardinales son ordinales, $\cardfont{b} \subseteq
 \cardfont{c}$,
 de modo que $\cardfont{a} \disjointsum \cardfont{b}
 \subseteq \cardfont{a} \disjointsum \cardfont{c}$ y $\cardfont{a}
-\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$. La afirmación se sigue de
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$. La afirmación se sigue del
 \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
 
 Para \olref{cardopsmonotone2}, supongamos que $2 \leq \cardfont{b} \leq
@@ -104,17 +104,17 @@ $A$ es infinito si y solo si $\card{A} \cardplus 1 = 1 \cardplus
 \end{prop}
 
 \begin{proof}
-Como en \olref[cardinals][classing]{generalinfinitycharacter}, se
-sigue de
+Como en el \olref[cardinals][classing]{generalinfinitycharacter}, se
+sigue del
 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} y
-\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+el \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
 \end{proof}
 
 Esto explica por qué necesitamos símbolos distintos para la suma y la
 multiplicación ordinales y cardinales: son operaciones realmente
 \emph{diferentes}. Los dos resultados siguientes muestran que la
 exponenciación ordinal y la cardinal también son operaciones
-distintas. (Recuérdese que
+distintas. (Recuérdese que la
 \olref[z][infinity-again]{defnomega} implica que $2 = \{0,1\}$):
 
 \begin{lem}\ollabel{lem:SizePowerset2Exp}
@@ -139,12 +139,12 @@ $\card{\Pow{A}} = \card{\funfromto{\card{A}}{2}} =
 2^{\card{A}}$.
 \end{proof}
 
-Esta concisa demostración engloba esencialmente el análisis de
+Esta concisa demostración engloba esencialmente el análisis de la
 \olref[sfr][siz][red-alt]{sec}. Allí mostramos cómo «reducir» la no
 numerabilidad de $\Pow{\omega}$ a la no numerabilidad del conjunto
 de cadenas binarias infinitas, $\Bin^\omega$. En efecto,
 $\Bin^{\omega}$ no es más que $\funfromto{\omega}{2}$, y la
-demostración anterior mostró que el razonamiento de
+demostración anterior mostró que el razonamiento de la
 \olref[sfr][siz][red-alt]{sec} funciona con cualquier conjunto~$A$
 en lugar de~$\omega$. El resultado proporciona asimismo un resultado
 inmediato sobre la exponenciación cardinal:
@@ -155,14 +155,14 @@ $\cardfont{a} < \cardexpo{2}{\cardfont{a}}$ para todo cardinal~$\cardfont{a}$.
 
 \begin{proof}
 Se sigue del teorema de Cantor
-(\olref[sfr][siz][car]{thm:cantor}) y
+(\olref[sfr][siz][car]{thm:cantor}) y el
 \olref{lem:SizePowerset2Exp}.
 \end{proof}
 \noindent
 Así, $\omega < \cardexpo{2}{\omega}$. Pero obsérvese que este es un
 resultado sobre exponenciación \emph{cardinal}. Debe contrastarse con
 la exponenciación \emph{ordinal}, pues en ese caso
-$\omega = \ordexpo{2}{\omega}$ (véase
+$\omega = \ordexpo{2}{\omega}$ (véase la
 \olref[ord-arithmetic][expo]{sec}).
 
 Ya que tratamos la exponenciación cardinal, podemos precisar un poco
@@ -177,7 +177,7 @@ Hay muchas maneras de demostrarlo. La más directa consiste en probar
 que $\cardle{\Pow{\omega}}{\Real}$ y
 $\cardle{\Real}{\Pow{\omega}}$, usar después
 Schr\"oder-Bernstein para inferir que
-$\cardeq{\Real}{\Pow{\omega}}$ y, por último,
+$\cardeq{\Real}{\Pow{\omega}}$ y, por último, el
 \olref[card-arithmetic][opps]{lem:SizePowerset2Exp} para inferir que
 $\card{\Real} = \cardexpo{2}{\omega}$. Dejamos como ejercicio
 (instructivo) definir inyecciones $f \colon \Pow{\omega} \to
@@ -185,7 +185,7 @@ $\card{\Real} = \cardexpo{2}{\omega}$. Dejamos como ejercicio
 \end{proof}
 
 \begin{prob}
-Complete la demostración de
+Complete la demostración del
 \olref[sth][card-arithmetic][opps]{continuumis2aleph0} mostrando que
 $\cardle{\Pow{\omega}}{\Real}$ y
 $\cardle{\Real}{\Pow{\omega}}$.

@@ -91,7 +91,7 @@ supuestos tiene como consecuencia lógica la !!{formula}.
 
     Supóngase que $\mSat{M}{\Gamma}[w]$. Se desea mostrar que, para todo $w'$ tal
     que $Rww'$, si $\mSat{M}{!B}[w']$, entonces $\mSat{M}{!C}[w']$. Supóngase,
-    pues, que $Rww'$ y $\mSat{M}{!B}[w']$. Por
+    pues, que $Rww'$ y $\mSat{M}{!B}[w']$. Por la
     \olref[sem][rel]{prop:true-monotonic}, $\mSat{M}{\Gamma}[w']$. Como $\Gamma
     \cup \{!B\} \Entails !C$, $\mSat{M}{!C}[w']$, que era lo que se quería
     mostrar. 
@@ -129,9 +129,9 @@ supuestos tiene como consecuencia lógica la !!{formula}.
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[int][sc][snd]{thm:soundness}. Para los
+  Complete la demostración del \olref[int][sc][snd]{thm:soundness}. Para los
   casos de $\Intro\lnot$ y $\Elim\lnot$, utilice la definición de
-  $\mSat{M}{\lnot !A}[w]$ de \olref[int][sem][rel]{defn:true-at-w}; es decir, no
+  $\mSat{M}{\lnot !A}[w]$ de la \olref[int][sem][rel]{defn:true-at-w}; es decir, no
   trate $\lnot !A$ como si estuviera definida por $!A \lif \lfalse$.
 \end{prob}
 

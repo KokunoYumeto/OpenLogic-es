@@ -9,7 +9,7 @@
 
 \olsection{Ejemplos de filtraciones}
 
-Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualquier modelo $\mModel{M}$, existen muchas filtraciones de $\mModel{M}$ respecto de $\Gamma$. Identificamos dos, en particular: la filtración más fina y la más gruesa. Las filtraciones de un mismo modelo diferirán en su relación de accesibilidad (pues \olref[fil]{defn:filtration} estipula directamente cuáles deben ser $W^*$ y~$V^*$). La filtración más fina tendrá el menor número posible de pares de mundos relacionados, mientras que la más gruesa tendrá tantos como sea posible.
+Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualquier modelo $\mModel{M}$, existen muchas filtraciones de $\mModel{M}$ respecto de $\Gamma$. Identificamos dos, en particular: la filtración más fina y la más gruesa. Las filtraciones de un mismo modelo diferirán en su relación de accesibilidad (pues la \olref[fil]{defn:filtration} estipula directamente cuáles deben ser $W^*$ y~$V^*$). La filtración más fina tendrá el menor número posible de pares de mundos relacionados, mientras que la más gruesa tendrá tantos como sea posible.
 
 \begin{defn} Cuando $\Gamma$ está cerrado bajo subfórmulas, la filtración \emph{más fina} $\mModel{M^*}$ de un modelo $\mModel{M}$ se define poniendo: \[
   R^*[u][v] \quad \text{si y solo si} \quad \exists u'\in [u] \;
@@ -18,12 +18,12 @@ Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualqui
 
 \begin{prop}\ollabel{prop:finest} La filtración más fina $\mModel{M^*}$ es efectivamente una filtración.  \end{prop}
 
-\begin{proof} Necesitamos comprobar que $R^*$, así definido, satisface \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R}. Comprobamos las tres condiciones una por una.
+\begin{proof} Necesitamos comprobar que $R^*$, así definido, satisface la \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R}. Comprobamos las tres condiciones una por una.
 
   Si $Ruv$, entonces, como $u \in [u]$ y $v \in [v]$, también $R^*[u][v]$; por tanto, se cumple \olref[fil]{defn:filtration-R1}.      \iftag{prvBox}{\iftag{probBox}{Dejamos la verificación de \olref[fil]{defn:filtration-R2} como ejercicio.}{Para \olref[fil]{defn:filtration-R2}, supongamos $\Box!A \in \Gamma$, $R^*[u][v]$ y $\mSat{M}{\Box!A}[u]$. Por definición de $R^*$, existen $u' \equiv u$ y $v' \equiv v$ tales que $Ru'v'$. Como $u$ y $u'$ coinciden respecto de $\Gamma$, también $\mSat{M}{\Box!A}[u']$, por lo que $\mSat{M}{!A}[v']$. Como $\Gamma$ está cerrado bajo !!{subformula}s, $v$ y $v'$ coinciden respecto de $!A$, por lo que $\mSat{M}{!A}[v]$, como se deseaba.}}{} \iftag{prvDiamond}{\iftag{probDiamond}{Dejamos la verificación de \olref[fil]{defn:filtration-R3} como ejercicio.}{Para verificar \olref[fil]{defn:filtration-R3}, supongamos $\Diamond!A \in
         \Gamma$, $R^*[u][v]$, y $\mSat{M}{!A}[v]$.  Por definición de $R^*$, existen $u' \equiv u$ y $v' \equiv v$ tales que $Ru'v'$. Como $v$ y $v'$ coinciden respecto de~$\Gamma$, y $\Gamma$ está cerrado bajo !!{subformula}s, también $\mSat{M}{!A}[v']$, por lo que $\mSat{M}{\Diamond !A}[u']$. Como $u$ y $u'$ también coinciden respecto de $\Gamma$, $\mSat{M}{\Diamond !A}[u]$.}}{} \end{proof}
 
-\begin{probtag}{probBox,probDiamond} Complete la demostración de \olref[nml][fil][exf]{prop:finest}. \end{probtag}
+\begin{probtag}{probBox,probDiamond} Complete la demostración de la \olref[nml][fil][exf]{prop:finest}. \end{probtag}
 
 \begin{defn} Cuando $\Gamma$ está cerrado bajo subfórmulas, la filtración \emph{más gruesa}~$\mModel{M^*}$ de un modelo~$\mModel{M}$ se define poniendo $R^*[u][v]$ si y solo si \iftag{notprvBox,notprvDiamond}{se cumple la siguiente condición:}{\emph{se cumplen ambas} condiciones siguientes:} \begin{tagenumerate}{prvBox,prvDiamond} \tagitem{prvBox}{\ollabel{defn:coarsest-Box}Si $\Box!A \in \Gamma$ y $\mSat{M}{\Box!A}[u]$ entonces $\mSat{M}{!A}[v]$\iftag{prvDiamond}{;}{.}}{} \tagitem{prvDiamond}{\ollabel{defn:coarsest-Diamond}Si $\Diamond!A
     \in \Gamma$ y $\mSat{M}{!A}[v]$ entonces $\mSat{M}{\Diamond!A}[u]$.}{} \end{tagenumerate} \end{defn}
@@ -34,7 +34,7 @@ Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualqui
     \Gamma$ y $\mSat{M}{!A}[v]$. Entonces $\mSat{M}{\Diamond!A}[u]$ por~$Ruv$\iftag{prvBox}{, y se satisface \olref{defn:coarsest-Diamond}}{}.}{} \end{proof}
 
 \begin{ex} Sea $W = \PosInt$, $Rnm$ si y solo si $m = n + 1$, y $V(p) = \Setabs{2n}{n \in
-    \Nat}$. El modelo $\mModel{M} = \tuple{W, R, V}$ se muestra en \olref{fig:ex-filtration}. Los mundos son $1$, $2$, etc.; cada mundo puede acceder exactamente a otro mundo---su sucesor---y $p$ es verdadero en todos y solo los números pares.
+    \Nat}$. El modelo $\mModel{M} = \tuple{W, R, V}$ se muestra en la \olref{fig:ex-filtration}. Los mundos son $1$, $2$, etc.; cada mundo puede acceder exactamente a otro mundo---su sucesor---y $p$ es verdadero en todos y solo los números pares.
 
   \begin{figure} \centering \begin{tikzpicture}[modal]
       \node[world] (1) [label=below:\mFalse{p}] {$1$};
@@ -65,7 +65,7 @@ Aún no hemos demostrado que existan filtraciones. Pero, en efecto, para cualqui
   V(p)$, $[2] \in V^*(p)$; como $1 \notin V(p)$, $[1] \notin
   V^*(p)$. Entonces $V^*(p) = \{[2]\}$.
 
-  Cualquier filtración basada en $W^*$ debe tener una relación de accesibilidad que incluya $\tuple{[1], [2]}, \tuple{[2],[1]}$: por $R12$, debemos tener $R^*[1][2]$ por \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1}, y por $R23$ debemos tener $R^*[2][3]$; además, $[3]=[1]$. No puede incluir a $\tuple{[1],[1]}$: si lo hiciera, tendríamos $R^*[1][1]$, $\mSat{M}{\Box p}[1]$ pero $\mSat/{M}{p}[1]$, lo que contradiría \olref[fil]{defn:filtration-R2}. Nada exige ni excluye que se cumpla $R^*[2][2]$. Por tanto, existen dos filtraciones posibles de~$\mModel{M}$, correspondientes a las dos relaciones de accesibilidad \[
+  Cualquier filtración basada en $W^*$ debe tener una relación de accesibilidad que incluya $\tuple{[1], [2]}, \tuple{[2],[1]}$: por $R12$, debemos tener $R^*[1][2]$ por la \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1}, y por $R23$ debemos tener $R^*[2][3]$; además, $[3]=[1]$. No puede incluir a $\tuple{[1],[1]}$: si lo hiciera, tendríamos $R^*[1][1]$, $\mSat{M}{\Box p}[1]$ pero $\mSat/{M}{p}[1]$, lo que contradiría \olref[fil]{defn:filtration-R2}. Nada exige ni excluye que se cumpla $R^*[2][2]$. Por tanto, existen dos filtraciones posibles de~$\mModel{M}$, correspondientes a las dos relaciones de accesibilidad \[
   \{\tuple{[1],[2]}, \tuple{[2],[1]}\} \text{ y }
   \{\tuple{[1],[2]}, \tuple{[2],[1]}, \tuple{[2],[2]}\}.
   \] En ambos casos, $p$ y $\Box p \lif p$ son falsos y $\Box p$ es verdadero en~$[1]$; $p$ y $\Box p \lif p$ son verdaderos y $\Box p$ es falso en~$[2]$. \end{ex}

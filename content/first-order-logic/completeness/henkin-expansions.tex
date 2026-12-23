@@ -49,7 +49,7 @@ La siguiente definición se utilizará en la demostración del siguiente teorema
 
 \begin{defn}
 \ollabel{defn:henkin-exp}
-Sea $\Lang L'$ como en \olref{prop:lang-exp}. Fijemos una enumeración
+Sea $\Lang L'$ como en la \olref{prop:lang-exp}. Fijemos una enumeración
 $!A_0(x_0)$, $!A_1(x_1)$, \dots{} de todas las !!{formula}s~$!A_i(x_i)$
 de~$\Lang L'$ en las que aparece libre una variable ($x_i$). Definimos las
 !!{sentence}s~$!D_n$ por inducción sobre~$n$.
@@ -74,9 +74,9 @@ saturado~$\Gamma'$.
 
 \begin{proof}
 Dado un conjunto consistente de oraciones~$\Gamma$ en un lenguaje~$\Lang{L}$, ampliemos el lenguaje añadiendo un conjunto !!{denumerable} de
-nuevos !!{constant}s para formar~$\Lang{L'}$. Por
+nuevos !!{constant}s para formar~$\Lang{L'}$. Por la
 \olref{prop:lang-exp}, $\Gamma$ sigue siendo consistente en el lenguaje más
-rico. Además, sean los $!D_i$ como en \olref{defn:henkin-exp}. Sea
+rico. Además, sean los $!D_i$ como en la \olref{defn:henkin-exp}. Sea
 \begin{align*}
 \Gamma_0 & = \Gamma \\
 \Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
@@ -97,7 +97,7 @@ inductivo, supóngase que $\Gamma_{n}$ es consistente, pero $\Gamma_{n+1} =
 {$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
 {$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
 donde $!A_n(x_n)$ es !!a{formula} de $\Lang{L'}$ en la que solo está libre
-la variable~$x_n$. Por la manera en que elegimos~$c_n$ (véase
+la variable~$x_n$. Por la manera en que elegimos~$c_n$ (véase la
 \olref{defn:henkin-exp}), $c_n$ no aparece ni en~$!A_n(x_n)$ ni
 en~$\Gamma_n$.
 
@@ -115,7 +115,7 @@ Si $\Gamma_n \cup \{!D_n\}$ es inconsistente, entonces $\Gamma_n
 \Gamma_n \Proves !A_n(c_n)
 \]}
 Como $c_n$ no aparece en $\Gamma_n$ ni en~$!A_n(x_n)$,
-se aplica
+se \iftagplural{prfAX,prfSC,prfND,prfTab}{aplican los}{aplica el}
 \tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}.
 De \iftag{prvEx}
 {$\Gamma_n \Proves \lnot !A_n(c_n)$}
@@ -171,14 +171,14 @@ Supóngase que $\Gamma$ es completo, consistente y saturado.
     \iftag{probEx}{Ejercicio.}{Supóngase primero que
       $\lexists[x][!A(x)] \in \Gamma$. Como $\Gamma$ es saturado,
       $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$ para algún
-      !!{constant}~$c$. Por
+      !!{constant}~$c$. Por \iftagplural{prfAX,prfSC,prfND,prfTab}{las}{la}
       \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}, apartado~(1),
-      y \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}, $!A(c)
+      y la \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}, $!A(c)
       \in \Gamma$.
 
     Para la otra implicación no se necesita saturación: supóngase que
-    $!A(t) \in \Gamma$. Entonces $\Gamma \Proves \lexists[x][!A(x)]$ por
-      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}, apartado~(1). Por
+    $!A(t) \in \Gamma$. Entonces $\Gamma \Proves \lexists[x][!A(x)]$ por \iftagplural{prfAX,prfSC,prfND,prfTab}{las}{la}
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}, apartado~(1). Por la
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in},
     $\lexists[x][!A(x)] \in \Gamma$.}}{}
   \tagitem{prvAll}{%
@@ -202,9 +202,9 @@ Supóngase que $\Gamma$ es completo, consistente y saturado.
 
       Para la implicación recíproca no necesitamos saturación: supóngase que
       $\lforall[x][!A(x)] \in \Gamma$. Entonces $\Gamma \Proves !A(t)$
-      por
+      por \iftagplural{prfAX,prfSC,prfND,prfTab}{las}{la}
       \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}},
-      apartado~(2). Obtenemos $!A(t) \in \Gamma$ por
+      apartado~(2). Obtenemos $!A(t) \in \Gamma$ por la
       \olref[ccs]{prop:ccs}.}}{}
   \end{tagenumerate}
 \end{proof}

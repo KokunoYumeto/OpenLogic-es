@@ -127,7 +127,7 @@ siguiente definición equivalente:
         \FV{\lambd[y][\Subst{N}{y}{x}]} &=
         \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
         & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
-         && \text{ por \olref[sub]{thm:infv}} \\
+         && \text{ por el \olref[sub]{thm:infv}} \\
         & = \FV{N} \setminus \{x\} \\
         & = \FV{\lambd[x][N]}
       \end{align*}
@@ -136,7 +136,7 @@ siguiente definición equivalente:
         \FV{\lambd[y][\Subst{N}{y}{x}]}
         & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
         & = \FV{N} \setminus \{x\}
-         && \text{por \olref[sub]{thm:notinfv}} \\
+         && \text{por el \olref[sub]{thm:notinfv}} \\
         & = \FV{\lambd[x][N]}.
       \end{align*}
     \end{enumerate}
@@ -145,7 +145,7 @@ siguiente definición equivalente:
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[lam][syn][alp]{lem:fv-one}.
+  Complete la demostración del \olref[lam][syn][alp]{lem:fv-one}.
 \end{prob}
 
 \begin{lem}\ollabel{lem:inv}
@@ -159,7 +159,7 @@ siguiente definición equivalente:
     forma $\lambd[x][N]$ y $Q$ de la forma
     $\lambd[y][\Subst{N}{y}{x}]$, donde $x \neq y$, $y \notin \FV{N}$
     y $\Subst{N}{y}{x}$ está definida. Primero, tenemos $y \notin
-    \FV{\Subst{N}{y}{x}}$ por \olref[sub]{thm:clr}. Por
+    \FV{\Subst{N}{y}{x}}$ por el \olref[sub]{thm:clr}. Por el
     \olref[sub]{thm:inv}, se tiene que
     $\Subst{\Subst{N}{y}{x}}{x}{y}$ no solo está definida, sino que también
     es igual a~$N$. Entonces, por \olref{defn:aconvone4}, tenemos
@@ -170,7 +170,7 @@ siguiente definición equivalente:
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[lam][syn][alp]{lem:inv}.
+  Complete la demostración del \olref[lam][syn][alp]{lem:inv}.
 \end{prob}
 
 \begin{thm}
@@ -184,7 +184,7 @@ siguiente definición equivalente:
     \emph{cero} cambios de variables ligadas.
   \item Si $P$ se convierte por $\alpha$ en $Q$ mediante una serie de cambios
     de variables ligadas, entonces, a partir de $Q$, podemos simplemente
-    invertir esos cambios (por \olref{lem:inv}) en el orden opuesto para
+    invertir esos cambios (por el \olref{lem:inv}) en el orden opuesto para
     obtener~$P$.
   \item Si $P$ se convierte por $\alpha$ en $Q$ mediante una serie de cambios
     de variables ligadas, y $Q$ en $R$ mediante otra serie, entonces podemos
@@ -201,7 +201,7 @@ acabamos de mostrar, sucede si y solo si $N$ se convierte por $\alpha$ en~$M$).
 \end{thm}
 
 \begin{proof}
-  Es inmediato a partir de \olref{lem:fv-one}.
+  Es inmediato a partir del \olref{lem:fv-one}.
 \end{proof}
 
 \begin{lem}\ollabel{lem:sub:R}
@@ -215,10 +215,10 @@ acabamos de mostrar, sucede si y solo si $N$ se convierte por $\alpha$ en~$M$).
 \end{proof}
 
 \begin{prob}
-  Demuestre \olref[lam][syn][alp]{lem:sub:R}.
+  Demuestre el \olref[lam][syn][alp]{lem:sub:R}.
 \end{prob}
 
-Recuérdese que, en \olref[sub]{sec}, la sustitución no está definida en
+Recuérdese que, en la \olref[sub]{sec}, la sustitución no está definida en
 algunos casos; sin embargo, usando la conversión-$\alpha$ sobre términos,
 podemos hacer que la sustitución siempre esté definida mediante el renombrado
 de variables ligadas. El resultado preserva la equivalencia-$\alpha$, como se
@@ -239,9 +239,9 @@ muestra en este teorema:
     variable $z$ distinta de $x$ e $y$, y tal que $z \notin \FV{N}$ y
     $z \notin \FV{R}$. Por hipótesis de inducción, existe $N'$ tal que
     $N' \aeq N$ y $\Subst{N'}{z}{x}$ está definida. Entonces también
-    $\lambd[x][N] \aeq \lambd[x][N']$, por
+    $\lambd[x][N] \aeq \lambd[x][N']$, por la
     \olref{defn:aconvone}\olref{defn:aconvone1}. Ahora bien,
-    $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$ por
+    $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$ por la
     \olref{defn:aconvone}\olref{defn:aconvone4}. Podemos hacer esto
     porque $z \ne x$, $z \notin FV(N')$ y $\Subst{N'}{z}{x}$ está
     definida. Finalmente, $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$
@@ -253,7 +253,7 @@ muestra en este teorema:
       \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
     \begin{aligned}
       &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
-      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{por
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{por el
         \olref{lem:sub:R}}\\
       &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
       && \text{por hipótesis de inducción}\\
@@ -265,7 +265,7 @@ muestra en este teorema:
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[lam][syn][alp]{thm:sub}.
+  Complete la demostración del \olref[lam][syn][alp]{thm:sub}.
 \end{prob}
 
 \begin{cor}\ollabel{cor:sub}
@@ -276,7 +276,7 @@ muestra en este teorema:
 \end{cor}
 
 \begin{proof}
-  Es inmediato a partir de \olref{thm:sub}.
+  Es inmediato a partir del \olref{thm:sub}.
 \end{proof}
 
 \end{document}

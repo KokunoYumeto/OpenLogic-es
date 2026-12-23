@@ -61,7 +61,7 @@ verdad, estas \emph{sí} tienen tautologías.
 \end{prop}
 
 \begin{proof}
-  Por \olref[syn][sub]{prop:mvl-cl}, si $\Entails[\LogLP] !A$, entonces
+  Por la \olref[syn][sub]{prop:mvl-cl}, si $\Entails[\LogLP] !A$, entonces
   $\Entails[\LogCL] !A$. Para demostrar el recíproco, mostramos que, si
   existe !!a{valuation}~$\pAssign v\colon \PVar \to \{\False, \True,
   \Undef\}$ tal que $\pValue v(!A)[\LogKs] = \False$, entonces existe
@@ -89,7 +89,7 @@ verdad, estas \emph{sí} tienen tautologías.
   $\pValue v(!A)[\LogKs] = \True$, entonces
   $\pValue {v'}(!A)[\LogCL] = \True$
   \begin{enumerate}
-    \item Base de la inducción: $!A \ident p$. Por
+    \item Base de la inducción: $!A \ident p$. Por la
     \olref[syn][val]{defn:pValue}, $\pValue v(!A)[\LogKs]
     = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, lo que implica tanto (a)
     como~(b).
@@ -136,7 +136,7 @@ verdad, estas \emph{sí} tienen tautologías.
 \end{proof}
 
 \begin{prob}
-  Complete la demostración de \olref[mvl][thr][mul]{prop:LP-taut-CL}, es decir,
+  Complete la demostración de la \olref[mvl][thr][mul]{prop:LP-taut-CL}, es decir,
   establezca (a) y~(b) para los casos en que $!A \ident (!B \lor !C)$ y
   $!A \ident (!B \lif !C)$.
 \end{prob}
@@ -208,10 +208,10 @@ $V^+ = \{\True, \Undef\}$ en lugar de~$\{\True\}$.
 \end{proof}
 
 \begin{prob}
-  Demuestre \olref[mvl][thr][mul]{prop:gl-udes} mostrando que, para la
+  Demuestre la \olref[mvl][thr][mul]{prop:gl-udes} mostrando que, para la
   lógica~$\Log L$ definida igual que la lógica de G\"odel pero con
   $V^+=\{\True,\Undef\}$, si $\Gamma \Entails/[\Log L] !B$, entonces
-  $\Gamma \Entails/[\LogCL] !B$. Utilice las ideas de
+  $\Gamma \Entails/[\LogCL] !B$. Utilice las ideas de la
   \olref[mvl][thr][mul]{prop:LP-taut-CL}, pero, en lugar de demostrar las
   propiedades (a) y~(b), muestre que $\pValue v(!A)[\LogGod] = \False$ si y
   solo si $\pValue {v'}(!A)[\LogCL] = \False$ (y, por tanto, que $\pValue

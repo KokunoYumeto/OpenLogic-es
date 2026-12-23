@@ -32,7 +32,7 @@ no es recursiva.
 \begin{proof}
 Supongamos que lo fuera. Entonces podríamos resolver el problema de la parada
 como sigue: dados $e$ y $n$, sabemos que $\cfind{e}(n) \fdefined$ si y solo si
-existe un~$s$ tal que $T(e, n, s)$, donde $T$ es el predicado de Kleene de
+existe un~$s$ tal que $T(e, n, s)$, donde $T$ es el predicado de Kleene del
 \olref[cmp][rec][nft]{thm:kleene-nf}. Puesto que $T$ es recursivo primitivo,
 es representable en~$\Th{Q}$ por una fórmula $!B_T$, es decir, $\Th{Q}
 \Proves !B_T(\num{e}, \num{n}, \num{s})$ si y solo si $T(e, n, s)$. Si
@@ -57,7 +57,7 @@ h(e, n) =
 \end{cases}
 \]
 Esto mostraría que $h$ es recursiva si $\Prov[\Th{Q}]$ lo fuera. Pero~$h$ no
-es recursiva, por \olref[cmp][rec][hlt]{thm:halting-problem}, por lo que
+es recursiva, por el \olref[cmp][rec][hlt]{thm:halting-problem}, por lo que
 $\Prov[\Th{Q}]$ tampoco puede serlo.
 \end{proof}
 

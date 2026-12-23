@@ -76,19 +76,19 @@ axiomatizada por un conjunto decidible de axiomas~$\Gamma$. Entonces $\Th{T}$ es
   es un teorema de~$\Th{T}$.
 
   Más formalmente, podemos proceder como sigue. Si $\Gn{\Gamma}$ es
-  recursivo primitivo, \tagrefs{prfAX/{inc:art:pax:prop:prf-prim-rec},
+  recursivo primitivo, \iftagplural{prfAX,prfSC,prfND}{las}{la} \tagrefs{prfAX/{inc:art:pax:prop:prf-prim-rec},
   prfSC/{inc:art:plk:prop:prf-prim-rec},
-  prfND/{inc:art:pnd:prop:prf-prim-rec}} muestra
+  prfND/{inc:art:pnd:prop:prf-prim-rec}} \iftagplural{prfAX,prfSC,prfND}{muestran}{muestra}
   que el predicado de demostración $\Prf[\Gamma]$ es recursivo primitivo. Cuesta
   poco esfuerzo verificar que la misma demostración muestra que, si
   $\Gn{\Gamma}$ es computable, entonces $\Prf[\Gamma]$ es computable. Sea
   $f(y) = \umin{x}{\Prf[\Gamma](x,y)}$. Obviamente, $f(y)\fdefined$ si y solo si
   $y$ es el número de G\"odel de un teorema de~$\Th{T}$. Así,
   $\Gn{\Th{T}}$ es el dominio de una función computable parcial y, por tanto,
-  es !!{c.e.} por \olref[cmp][thy][eqc]{thm:ce-equiv}.
+  es !!{c.e.} por el \olref[cmp][thy][eqc]{thm:ce-equiv}.
 \end{proof}
 
-Quizá sorprenda que el recíproco de
+Quizá sorprenda que el recíproco de la
 \olref{prop:ax-theory-ce} también sea verdadero: toda teoría !!{c.e.} es
 axiomatizable. Esto se demuestra usando lo que se conoce como «truco de Craig».
 
@@ -99,7 +99,7 @@ conjunto decidible (de hecho, recursivo primitivo) de axiomas.
 
 \begin{proof}
   Como $\Th{T}$ es !!{c.e.}, hay una enumeración computable~$f$ de
-  ella. Podemos suponer que la enumeración es recursiva primitiva por
+  ella. Podemos suponer que la enumeración es recursiva primitiva por el
   \olref[cmp][thy][eqc]{thm:ce-equiv},
   caso~\olref[cmp][thy][eqc]{case:ran-prim}. Sea $!A_n$ el $n$-ésimo
   elemento de esta enumeración. Consideremos el
@@ -128,7 +128,7 @@ conjunto decidible (de hecho, recursivo primitivo) de axiomas.
 \begin{prob}
   Suponga que $f$ es una enumeración recursiva primitiva de algún conjunto de
   números de G\"odel de !!{formula}s~$\Gamma$. Verifique que las funciones $b$
-  y~$i$ de la demostración de \olref{prop:ce-ax} son recursivas primitivas.
+  y~$i$ de la demostración de la \olref{prop:ce-ax} son recursivas primitivas.
 \end{prob}
 
 \end{document}

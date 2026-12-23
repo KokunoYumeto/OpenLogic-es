@@ -32,7 +32,7 @@ por lo que el teorema se generaliza a cualquier teoría con un predicado de
 
 Resulta instructivo leer el esbozo de G\"odel de un argumento, pues el teorema
 aparece como un buen remate. El argumento es el siguiente. Sea $!G_\Th{PA}$
-la oración de G\"odel que construimos en la demostración de
+la oración de G\"odel que construimos en la demostración del
 \olref[1in]{thm:first-incompleteness}. Hemos demostrado: «Si $\Th{PA}$ es
 consistente, entonces $\Th{PA}$ no deriva $!G_\Th{PA}$». Si formalizamos
 esto \emph{en} $\Th{PA}$, tenemos una demostración de
@@ -58,37 +58,37 @@ simplificar, omitimos los subíndices $\Th{PA}$.)
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ es una oración de G\"odel}\notag \\
 & !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
-  & \qquad\text{a partir de \olref{G2-1}} \notag\\
+  & \qquad\text{a partir de la \olref{G2-1}} \notag\\
 & !G \lif
   (\OProv(\gn{!G}) \lif \lfalse) \ollabel{G2-3}\\
-  & \qquad\text{a partir de \olref{G2-2} por lógica}\notag\\
+  & \qquad\text{a partir de la \olref{G2-2} por lógica}\notag\\
 & \OProv(\gn{
     !G \lif
     (\OProv(\gn{!G}) \lif \lfalse)
   }) \ollabel{G2-4}\\
-  & \qquad\text{a partir de \olref{G2-3} por la condición P1} \notag\\
+  & \qquad\text{a partir de la \olref{G2-3} por la condición P1} \notag\\
 & \OProv(\gn{!G}) \lif
   \OProv(\gn{
     (\OProv(\gn{!G}) \lif \lfalse)
     }) \ollabel{G2-5}\\
-  & \qquad\text{a partir de \olref{G2-4} por la condición P2} \notag\\
+  & \qquad\text{a partir de la \olref{G2-4} por la condición P2} \notag\\
 & \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
-  & \qquad\text{a partir de \olref{G2-5} por la condición P2 y lógica} \notag\\
+  & \qquad\text{a partir de la \olref{G2-5} por la condición P2 y lógica} \notag\\
 & \OProv(\gn{!G}) \lif 
   \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
    & \qquad\text{por P3} \notag\\
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
-  & \qquad \text{a partir de \olref{G2-6} y \olref{G2-7} por lógica}\notag\\
+  & \qquad \text{a partir de la \olref{G2-6} y la \olref{G2-7} por lógica}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{contraposición de \olref{G2-8} y $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
+  & \qquad\text{contraposición de la \olref{G2-8} y $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
-  & \qquad\text{a partir de \olref{G2-1} y \olref{G2-9} por lógica}\notag
+  & \qquad\text{a partir de la \olref{G2-1} y la \olref{G2-9} por lógica}\notag
 \end{align}
 El uso de la lógica en lo anterior solo recurre a hechos elementales de la lógica
-proposicional; por ejemplo, \olref{G2-3} usa $\Proves \lnot!A \liff (!A\lif
-\lfalse)$ y \olref{G2-8} usa $!A \lif (!B \lif !C), !A \lif !B
-\Proves !A \lif !C$. El uso de la condición~P2 en \olref{G2-5} y
-\olref{G2-6} se apoya en instancias de~P2, $\OProv(\gn{!A \lif !B}) \lif
+proposicional; por ejemplo, la \olref{G2-3} usa $\Proves \lnot!A \liff (!A\lif
+\lfalse)$ y la \olref{G2-8} usa $!A \lif (!B \lif !C), !A \lif !B
+\Proves !A \lif !C$. El uso de la condición~P2 en la \olref{G2-5} y
+la \olref{G2-6} se apoya en instancias de~P2, $\OProv(\gn{!A \lif !B}) \lif
 (\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$. En la primera, $!A \ident
 !G$ y $!B \ident \OProv(\gn{!G}) \lif \lfalse$; en la segunda, $!A
 \ident \OProv(\gn{!G})$ y $!B \ident \lfalse$.

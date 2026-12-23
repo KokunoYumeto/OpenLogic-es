@@ -40,14 +40,14 @@ V(p)$.
 
     \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{\iftag{probIff}{Ejercicio.}{$\mSat{M}{\indfrm}[w]$ si y solo si $\mSat{M}{!B}[w]$ y $\mSat{M}{!C}[w]$, o $\mSat/{M}{!B}[w]$ y $\mSat/{M}{!C}[w]$. Por hipótesis de inducción, $\mSat{M}{!B}[w]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$, y $\mSat{M}{!C}[w]$ si y solo si $\mSat{M^*}{!C}[{[w]}]$. Y $\mSat{M^*}{\indfrm}[{[w]}]$ si y solo si $\mSat{M^*}{!B}[{[w]}]$ y $\mSat{M^*}{!C}[{[w]}]$, o $\mSat/{M^*}{!B}[{[w]}]$ y $\mSat/{M^*}{!C}[{[w]}]$.}}}{}
 
-    \tagitem{prvBox}{\indcase{!A}{\Box !B}{\iftag{probBox}{Ejercicio.}{Supongamos $\mSat{M}{\indfrm}[w]$; para mostrar que $\mSat{M^*}{\indfrm}[{[w]}]$, sea $v$ tal que $R^*[w][v]$. De \olref{defn:filtration}\olref{defn:filtration-R2}, tenemos que $\mSat{M}{!B}[v]$, y por hipótesis de inducción $\mSat{M^*}{!B}[{[v]}]$. Dado que $v$ era arbitrario, se sigue $\mSat{M^*}{\indfrm}[{[w]}]$.
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{\iftag{probBox}{Ejercicio.}{Supongamos $\mSat{M}{\indfrm}[w]$; para mostrar que $\mSat{M^*}{\indfrm}[{[w]}]$, sea $v$ tal que $R^*[w][v]$. De la \olref{defn:filtration}\olref{defn:filtration-R2}, tenemos que $\mSat{M}{!B}[v]$, y por hipótesis de inducción $\mSat{M^*}{!B}[{[v]}]$. Dado que $v$ era arbitrario, se sigue $\mSat{M^*}{\indfrm}[{[w]}]$.
 
-          Por el contrario, supongamos $\mSat{M^*}{\indfrm}[{[w]}]$ y sea $v$ arbitrario tal que $Rwv$. De \olref{defn:filtration}\olref{defn:filtration-R1}, tenemos $R^*[w][v]$, por lo que $\mSat{M^*}{!B}[{[v]}]$; por hipótesis de inducción $\mSat{M}{!B}[v]$, y dado que $v$ era arbitrario, $\mSat{M}{\indfrm}[w]$.}}}{} \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{\iftag{probDiamond}{Ejercicio.}{Supongamos $\mSat{M}{\indfrm}[w]$. Entonces, para algún $v \in W$, $Rwv$ y $\mSat{M}{!B}[v]$.  Por hipótesis de inducción $\mSat{M^*}{!B}[{[v]}]$, y por \olref{defn:filtration}\olref{defn:filtration-R1}, tenemos $R^*[w][v]$. Por tanto, $\mSat{M^*}{\indfrm}[{[w]}]$.
+          Por el contrario, supongamos $\mSat{M^*}{\indfrm}[{[w]}]$ y sea $v$ arbitrario tal que $Rwv$. De la \olref{defn:filtration}\olref{defn:filtration-R1}, tenemos $R^*[w][v]$, por lo que $\mSat{M^*}{!B}[{[v]}]$; por hipótesis de inducción $\mSat{M}{!B}[v]$, y dado que $v$ era arbitrario, $\mSat{M}{\indfrm}[w]$.}}}{} \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{\iftag{probDiamond}{Ejercicio.}{Supongamos $\mSat{M}{\indfrm}[w]$. Entonces, para algún $v \in W$, $Rwv$ y $\mSat{M}{!B}[v]$.  Por hipótesis de inducción $\mSat{M^*}{!B}[{[v]}]$, y por la \olref{defn:filtration}\olref{defn:filtration-R1}, tenemos $R^*[w][v]$. Por tanto, $\mSat{M^*}{\indfrm}[{[w]}]$.
 
           Supongamos ahora $\mSat{M^*}{\indfrm}[{[w]}]$. Entonces, para algún $[v]
-          \in W^*$ con $R^*[w][v]$, $\mSat{M^*}{!B}[{[v]}]$.  Por hipótesis de inducción $\mSat{M}{!B}[v]$.  Por \olref{defn:filtration}\olref{defn:filtration-R3}, tenemos $\mSat{M}{\indfrm}[w]$.}}}{} \end{enumerate} \end{proof}
+          \in W^*$ con $R^*[w][v]$, $\mSat{M^*}{!B}[{[v]}]$.  Por hipótesis de inducción $\mSat{M}{!B}[v]$.  Por la \olref{defn:filtration}\olref{defn:filtration-R3}, tenemos $\mSat{M}{\indfrm}[w]$.}}}{} \end{enumerate} \end{proof}
 
-\begin{prob} Complete la demostración de \olref[nml][fil][fil]{thm:filtrations}. \end{prob}
+\begin{prob} Complete la demostración del \olref[nml][fil][fil]{thm:filtrations}. \end{prob}
 
 Lo que vale para la verdad en los mundos de un modelo también vale para la verdad en un modelo y para la validez en una clase de modelos.
 

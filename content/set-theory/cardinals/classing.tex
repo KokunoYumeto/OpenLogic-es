@@ -11,7 +11,7 @@ finitos, !!{enumerable}s y !!{nonenumerable}s.
 
 Nuestros dos primeros resultados implican que los cardinales finitos
 son precisamente los ordinales finitos, que definimos como nuestros
-\emph{números naturales} en
+\emph{números naturales} en la
 \olref[z][infinity-again]{defnomega}:
 
 \begin{prop}\ollabel{finitecardisoequal}
@@ -26,7 +26,7 @@ $\cardeq{n}{m}$ aunque $n \neq m$. Por tricotomía, o bien $n \in m$
 o bien $m \in n$; sin pérdida de generalidad, supongamos $n \in m$.
 Entonces $n \subsetneq m$ y existe !!a{bijection} $f \colon m \to n$,
 de modo que $m$ es infinito en el sentido de Dedekind, en contradicción
-con \olref[z][infinity-again]{naturalnumbersarentinfinite}.
+con la \olref[z][infinity-again]{naturalnumbersarentinfinite}.
 \end{proof}
 
 \begin{cor}\ollabel{naturalsarecardinals}
@@ -51,14 +51,14 @@ las afirmaciones siguientes son equivalentes:
 \end{thm}
 
 \begin{proof}
-Se sigue de
+Se sigue del
 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter},
-\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} y
-\olref{naturalsarecardinals}.
+el \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} y
+el \olref{naturalsarecardinals}.
 \end{proof}
 
 Esto permite dar la siguiente \emph{definición} de algunas nociones
-que usamos de manera bastante informal en \olref[sfr][][]{part}:
+que usamos de manera bastante informal en la \olref[sfr][][]{part}:
 
 \begin{defn}\ollabel{defnfinite}
 Decimos que $A$ es \emph{finito} si y solo si $\card{A}$ es un número
@@ -70,7 +70,7 @@ Obsérvese, sin embargo, que esta definición se presenta en el contexto
 de $\ZFC$. Al fin y al cabo, necesitábamos el axioma del buen orden para
 garantizar que todo conjunto tuviera una cardinalidad. De hecho, sin
 el axioma del buen orden puede haber un conjunto que no sea finito ni infinito
-en el sentido de Dedekind. Volveremos sobre este tipo de cuestión en
+en el sentido de Dedekind. Volveremos sobre este tipo de cuestión en el
 \olref[choice][]{chap}. Por ahora seguiremos suponiendo el axioma del
 buen orden.
 
@@ -85,7 +85,7 @@ $\omega$ es el menor cardinal infinito.
 $\omega$ es un cardinal, pues $\omega$ es infinito en el sentido de
 Dedekind y, si $\cardeq{\omega}{n}$ para algún $n \in \omega$,
 entonces $n$ sería infinito en el sentido de Dedekind, en contradicción
-con \olref[z][infinity-again]{naturalnumbersarentinfinite}. Por
+con la \olref[z][infinity-again]{naturalnumbersarentinfinite}. Por
 definición, $\omega$ es el menor cardinal infinito.
 \end{proof}
 
@@ -95,16 +95,16 @@ Todo cardinal infinito es un ordinal límite.
 
 \begin{proof}
 Sea $\alpha$ un ordinal sucesor infinito, de modo que $\alpha = \beta
-\ordplus 1$ para algún $\beta$. Por \olref[z][infinity-again]{defnomega},
+\ordplus 1$ para algún $\beta$. Por la \olref[z][infinity-again]{defnomega},
 $\beta$ también es infinito, por lo que
-$\cardeq{\beta}{\beta \ordplus 1}$ según
+$\cardeq{\beta}{\beta \ordplus 1}$ según el
 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter}. Ahora,
-$\card{\beta} = \card{\beta\ordplus 1} = \card{\alpha}$ por
+$\card{\beta} = \card{\beta\ordplus 1} = \card{\alpha}$ por el
 \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}, de modo que
 $\alpha \neq \card{\alpha}$.
 \end{proof}
 
-Ya en \olref[sfr][siz][enm-alt]{defn:enumerable} señalamos que podemos
+Ya en la \olref[sfr][siz][enm-alt]{defn:enumerable} señalamos que podemos
 distinguir los conjuntos infinitos !!{enumerable}s de los
 !!{nonenumerable}s. Esa definición conduce de forma natural a lo
 siguiente:
@@ -118,20 +118,20 @@ $A$ es !!{enumerable} si y solo si $\card{A} \leq \omega$, y $A$ es
 Por tricotomía, ambas afirmaciones son equivalentes, así que basta
 demostrar que $A$ es !!{enumerable} si y solo si $\card{A} \leq
 \omega$. Para la dirección \emph{de derecha a izquierda}: si
-$\card{A} \leq \omega$, entonces $\cardle{A}{\omega}$ por
+$\card{A} \leq \omega$, entonces $\cardle{A}{\omega}$ por el
 \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} y
-\olref{omegaisacardinal}. Para la dirección \emph{de izquierda a
-derecha}: supongamos que $A$ es !!{enumerable}; entonces, por
+el \olref{omegaisacardinal}. Para la dirección \emph{de izquierda a
+derecha}: supongamos que $A$ es !!{enumerable}; entonces, por la
 \olref[sfr][siz][enm-alt]{defn:enumerable}, hay tres casos posibles:
 \begin{enumerate}
 	\item si $A = \emptyset$, entonces $\card{A} = 0 \in \omega$,
-	por \olref{naturalsarecardinals} y
-	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	por el \olref{naturalsarecardinals} y
+	el \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
 	\item si $\cardeq{n}{A}$, entonces $\card{A} = n \in \omega$,
-	por \olref{naturalsarecardinals} y
-	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	por el \olref{naturalsarecardinals} y
+	el \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
 	\item si $\cardeq{\omega}{A}$, entonces $\card{A} = \omega$,
-	por \olref{omegaisacardinal}.
+	por el \olref{omegaisacardinal}.
 \end{enumerate}
 Así, en todos los casos $\card{A} \leq \omega$.
 \end{proof}
@@ -175,7 +175,7 @@ No existe un cardinal máximo.
 
 \begin{proof}
 Para cualquier cardinal $\cardfont{a}$, el teorema de Cantor
-(\olref[sfr][siz][car]{thm:cantor}) y
+(\olref[sfr][siz][car]{thm:cantor}) y el
 \olref[cardinals][cardsasords]{lem:CardinalsExist} implican que
 $\cardfont{a} < \card{\Pow{\cardfont{a}}}$.
 \end{proof}
@@ -186,8 +186,8 @@ El conjunto de todos los cardinales no existe.
 
 \begin{proof}
 Por reducción al absurdo, supongamos $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{ es un cardinal}}$. Ahora,
-$\bigcup C$ es un cardinal por \olref{unioncardinalscardinal}, así
-que, por \olref{lem:NoLargestCardinal}, existe un cardinal
+$\bigcup C$ es un cardinal por la \olref{unioncardinalscardinal}, así
+que, por el \olref{lem:NoLargestCardinal}, existe un cardinal
 $\cardfont{b} > \bigcup C$. Por definición, $\cardfont{b} \in C$,
 de modo que $\cardfont{b} \subseteq \bigcup{C}$ y, por tanto,
 $\cardfont{b} \leq \bigcup C$, una contradicción.

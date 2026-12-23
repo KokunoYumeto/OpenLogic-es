@@ -23,21 +23,21 @@ en~$\Th{Q}$.
 \end{lem}
 
 \begin{proof}
-  La parte ``si'' es
+  La parte ``si'' es la
 \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}. La parte ``solo si''
 se ve como sigue: supongamos que $\Th{Q} \Proves !A_f(\num{n_0},
 \dots, \num{n_k}, \num{m})$, pero $m \neq f(n_0, \dots, n_k)$. Sea $l =
-f(n_0, \dots, n_k)$. Por
+f(n_0, \dots, n_k)$. Por la
 \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}, $\Th{Q}
-\Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$. Por
+\Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$. Por la
 \olref[int]{defn:representable-fn}\olref[int]{defn:rep:b},
 $\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} =
 y)]$. Usando la lógica y el supuesto de que $\Th{Q} \Proves
 !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$, obtenemos que $\Th{Q}
-\Proves \eq[\num{l}][\num{m}]$. Por otra parte, por
+\Proves \eq[\num{l}][\num{m}]$. Por otra parte, por el
 \olref[bre]{lem:q-proves-neq}, $\Th{Q} \Proves
 \eq/[\num{l}][\num{m}]$. Por tanto, $\Th{Q}$ es inconsistente. Pero esto es
-imposible, pues el modelo estándar satisface $\Th{Q}$ (véase
+imposible, pues el modelo estándar satisface $\Th{Q}$ (véase la
 \olref[int][def]{def:standard-model}), $\Sat{N}{\Th{Q}}$, y las teorías
 satisfacibles son siempre consistentes por el teorema de corrección
 (\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
@@ -56,8 +56,8 @@ procedemos como sigue. Enumeramos todas las !!{derivation}s posibles~$\delta$
 en el lenguaje de la aritmética. Esto puede hacerse mecánicamente. Para cada
 una, comprobamos si es !!a{derivation} de !!a{formula} de la
 forma~$!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$ (la !!{formula} que
-representa $f$ en~$\Th{Q}$ de \olref{lem:rep-q}). Si lo es, $m = f(n_0,
-\dots, n_k)$ por \olref{lem:rep-q}, y hemos encontrado el valor de~$f$. La
+representa $f$ en~$\Th{Q}$ del \olref{lem:rep-q}). Si lo es, $m = f(n_0,
+\dots, n_k)$ por el \olref{lem:rep-q}, y hemos encontrado el valor de~$f$. La
 búsqueda termina porque $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k},
 \num{f(n_0, \dots, n_k)})$, de modo que acabamos por encontrar una $\delta$ de
 la clase adecuada.

@@ -5,7 +5,7 @@
 \olfileid[es]{sth}{card-arithmetic}{fix}
 \olsection{Puntos fijos de $\aleph$}
 
-En \olref[spine][]{chap} se sugirió que el reemplazo requiere una
+En el \olref[spine][]{chap} se sugirió que el reemplazo requiere una
 justificación, porque obliga a que la jerarquía sea bastante alta.
 Tras estudiar algo de aritmética cardinal, puede ofrecerse una pequeña
 ilustración de la altura de la jerarquía. 
@@ -30,7 +30,7 @@ Por recursión, defínase:
 	\kappa_{n+1} &= \aleph_{\kappa_n}\\
 	\kappa&= \bigcup_{n < \omega}\kappa_n
 \end{align*}
-Ahora $\kappa$ es un cardinal por
+Ahora $\kappa$ es un cardinal por la
 \olref[cardinals][classing]{unioncardinalscardinal}. Pero entonces:
 \[
 	\kappa= \bigcup_{n < \omega} \kappa_{n+1} = 
@@ -66,7 +66,7 @@ Si, en efecto, se ha dejado atrás ``todo lo que sea el caso'', entonces debe
 señalarse directamente al reemplazo como culpable, pues es este axioma el que
 permite que funcione la demostración. En tal caso, cabe suponer que Boolos
 tendría que reconsiderar la afirmación que hizo unas décadas antes de que
-el reemplazo no tiene consecuencias ``indeseables'' (véase
+el reemplazo no tiene consecuencias ``indeseables'' (véase la
 \olref[replacement][extrinsic]{sec}).
 
 Pero ¿es tan mala la existencia de $\kappa$? Puede ser útil considerar aquí la
@@ -97,7 +97,7 @@ Existe un punto fijo de $\beth$, es decir, un $\kappa$ tal que $\kappa=
 \end{prop}
 
 \begin{proof}
-Como en \olref{alephfixed}, utilizando ``$\beth$'' en lugar de ``$\aleph$''. 
+Como en la \olref{alephfixed}, utilizando ``$\beth$'' en lugar de ``$\aleph$''. 
 \end{proof}
 
 \begin{prop}\ollabel{stagesize}
@@ -109,7 +109,7 @@ $\card{V_{\omega+\alpha}} = \beth_{\alpha}$. Si $\omega \ordtimes
 La primera afirmación se cumple por una sencilla inducción transfinita. La
 segunda se sigue porque, si $\omega \ordtimes \omega \leq \alpha$, entonces
 $\omega + \alpha = \alpha$. Para establecerlo se utilizan hechos sobre
-aritmética ordinal de \olref[ord-arithmetic][]{chap}. Obsérvese primero
+aritmética ordinal del \olref[ord-arithmetic][]{chap}. Obsérvese primero
 que $\omega \ordtimes \omega = \omega \ordtimes (1 \ordplus \omega) =
 (\omega  \ordtimes 1) \ordplus (\omega\ordtimes\omega) = \omega
 \ordplus (\omega \ordtimes \omega)$. Ahora, si $\omega \ordtimes \omega
@@ -125,9 +125,9 @@ Existe un $\kappa$ tal que $\card{V_\kappa} = \kappa$.
 \end{cor}
 
 \begin{proof}
-Sea $\kappa$ un punto fijo de $\beth$, como en \olref{bethfixed}.
+Sea $\kappa$ un punto fijo de $\beth$, como en la \olref{bethfixed}.
 Claramente, $\omega \ordtimes \omega < \kappa$. Por tanto, $\card{V_\kappa} =
-\beth_\kappa= \kappa$ por \olref{stagesize}.
+\beth_\kappa= \kappa$ por la \olref{stagesize}.
 \end{proof}
 
 Hay tantas etapas por debajo de $V_\kappa$ como !!{element}s de $V_\kappa$.
@@ -146,7 +146,7 @@ Se define un término $\tau$ como sigue. Para todo $A$, sea:
 	\tau_0(A) & \defis \card{A}\\
 	\tau_{n+1}(A) & \defis \beth_{\tau_n(A)}\\
 	\tau(A) & \defis \bigcup_{n < \omega}\tau_n(A)
-\intertext{Como en \olref{bethfixed}, $\tau(A)$ es un punto fijo de
+\intertext{Como en la \olref{bethfixed}, $\tau(A)$ es un punto fijo de
 $\beth$ para todo $A$, y trivialmente $\card{A} < \tau(A)$.
 Considérese ahora esta definición recursiva:}
 	W_0 &\defis 0\\

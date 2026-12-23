@@ -15,8 +15,8 @@
 \end{lem}
 \begin{proof} Si $M \bredone M'$, entonces $M$ es $(\lambd[x][N])Q$ y
   $M'$ es $\Subst{N}{Q}{x}$, para ciertos $x$, $N$ y~$Q$. Como
-  $N \bredpar N$ y $Q \bredpar Q$ por \olref[pb]{thm:refl}, tenemos
-  inmediatamente $(\lambd[x][N])Q \bredpar \Subst{N}{Q}{x}$ por
+  $N \bredpar N$ y $Q \bredpar Q$ por el \olref[pb]{thm:refl}, tenemos
+  inmediatamente $(\lambd[x][N])Q \bredpar \Subst{N}{Q}{x}$ por la
   \olref[pb]{defn:bredpar}\olref[pb]{defn:bredpar4}.
 \end{proof}
 
@@ -57,12 +57,12 @@
   Sea $\xred$ la menor relación transitiva que contiene $\bredpar$.
 
   $\bred \subseteq \xred$: supóngase que $M \bred M'$, es decir,
-  $M \ident M_1 \bredone \dots \bredone M_k \ident M'$. Por
+  $M \ident M_1 \bredone \dots \bredone M_k \ident M'$. Por el
   \olref{lem:one-par}, $M \ident M_1 \bredpar \dots \bredpar M_k \ident M'$.
   Como $\xred$ contiene $\bredpar$ y es transitiva, $M \xred M'$.
 
   $\xred \subseteq \bred$: supóngase que $M \xred M'$, es decir, $M
-  \ident M_1 \bredpar \dots \bredpar M_k \ident M'$. Por
+  \ident M_1 \bredpar \dots \bredpar M_k \ident M'$. Por el
   \olref{lem:par-red}, $M \ident M_1 \bred \dots \bred M_k \ident M'$.
   Como $\bred$ es transitiva, $M \bred M'$.
 \end{proof}
@@ -72,8 +72,8 @@
 \end{thm}
 
 \begin{proof}
-  Es inmediato a partir de \olref[dap]{thm:str}, \olref[pb]{thm:cr} y
-  \olref{lem:str}.
+  Es inmediato a partir del \olref[dap]{thm:str}, el \olref[pb]{thm:cr} y
+  el \olref{lem:str}.
 \end{proof}
 
 \end{document}

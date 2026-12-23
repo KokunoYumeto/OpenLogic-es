@@ -23,7 +23,7 @@ que $\Mod(L){!E} = \Mod(L){!D}$.
 
 \begin{proof} 
 Sea $n$ tal que cualesquiera dos !!{structure}s $n$-equivalentes
-$\Struct{M}$ y $\Struct{N}$ coinciden en el valor asignado a~$!E$. Recuérdese
+$\Struct{M}$ y $\Struct{N}$ coinciden en el valor asignado a~$!E$. Recuérdese la
 \olref[bas][pis]{prop:qr-finite}: solo hay, salvo equivalencia lógica, un
 número finito de !!{sentence}s de primer orden, en un !!{language} finito,
 con rango de cuantificadores no mayor que~$n$. Para cada !!{structure} fija~$\Struct{M}$, sea ahora $!D_{\Struct{M}}$ la
@@ -53,14 +53,14 @@ $\Struct{N} \models_L !D$.
 \end{thm}
 
 \begin{proof}
-Por \olref{lem:lindstrom}, basta mostrar que, para todo
+Por el \olref{lem:lindstrom}, basta mostrar que, para todo
 $!E \in L(\Lang{L})$, con $\Lang{L}$ finito, existe un $n \in \Nat$ tal que,
 para cualesquiera dos !!{structure}s $\Struct{M}$ y~$\Struct{N}$, si
 $\Struct{M} \equiv_n \Struct{N}$, entonces $\Struct{M}$ y $\Struct{N}$
 coinciden respecto de~$!E$. Pues, en tal caso, $!E$ es equivalente a una
 !!{sentence} de primer orden, de donde se sigue
 $\tuple{L, \models_L} \le \tuple{F, \models}$. Como trabajamos en un
-!!{language} finito y puramente relacional, por
+!!{language} finito y puramente relacional, por el
 \olref[bas][pis]{thm:b-n-f} podemos sustituir la afirmación de que
 $\Struct{M} \equiv_n \Struct{N}$ por la afirmación algebraica correspondiente
 de que $I_n(\emptyset,\emptyset)$.
@@ -75,7 +75,7 @@ de !!{sentence}s atómicas en el lenguaje, podemos suponer también que
 satisfacen las mismas !!{sentence}s atómicas (de lo contrario, podemos tomar
 una subsecuencia de las $\Struct{M}_n$). Sea $\Struct{M}$ la unión de todas
 las $\Struct{M}_n$, es decir, la única !!{structure} mínima que tiene cada
-$\Struct{M}_n$ como subestructura. Como en la demostración de
+$\Struct{M}_n$ como subestructura. Como en la demostración del
 \olref[lsp]{thm:abstract-p-isom}, sea $\Struct{M}^*$ la extensión de
 $\Struct{M}$ con !!{domain} $\Domain{M} \cup \Domain{M}^{<\omega}$, en el
 !!{language} ampliado que comprende los predicados de concatenación $P$
@@ -118,7 +118,7 @@ $J(n^*-k, \mathbf{a}, \mathbf{b})$, donde $k$ es la longitud de
 $\mathbf{a}$ y $\mathbf{b}$. Como $n^*$ es no estándar, para cada $k$
 estándar tenemos que $n^* - k > 0$, y el conjunto $\mathcal{I}$
 atestigua el hecho de que $\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$.
-Pero, por \olref[lsp]{thm:abstract-p-isom}, $\Struct{M_{n^*}}$ es
+Pero, por el \olref[lsp]{thm:abstract-p-isom}, $\Struct{M_{n^*}}$ es
 $L$-equivalente a $\Struct{N_{n^*}}$, lo cual es una contradicción.
 \end{proof}
 

@@ -27,13 +27,13 @@ examinando la casilla situada más a la izquierda de la cinta. La máquina
 $E \concat D$, dadas las entradas $e$ y $w$, computaría primero~$!T(M_e, w)
 \lif !E(M_e, w)$ y después ejecutaría sobre esa entrada la máquina~$D$ para el
 problema de decisión. $D$ se detiene con salida~$1$ si y solo si $!T(M_e, w)
-\lif !E(M_e, w)$ es válida y produce~$0$ en caso contrario. Por
-\olref[ver]{lem:halt-if-valid} y \olref[ver]{lem:valid-if-halt}, $!T(M_e, w)
+\lif !E(M_e, w)$ es válida y produce~$0$ en caso contrario. Por el
+\olref[ver]{lem:halt-if-valid} y el \olref[ver]{lem:valid-if-halt}, $!T(M_e, w)
 \lif !E(M_e, w)$ es válida si y solo si $M_e$ se detiene con la entrada~$w$.
 Así pues, $E\concat D$, dadas las entradas $e$ y $w$, se detiene con salida~$1$
 si y solo si $M_e$ se detiene con la entrada~$w$, y se detiene con salida~$0$
 en caso contrario. En otras palabras, $E \concat D$ resolvería el problema de
-la parada. Pero sabemos, por \olref[hal]{thm:halting-problem}, que no puede
+la parada. Pero sabemos, por el \olref[hal]{thm:halting-problem}, que no puede
 existir tal máquina de Turing.
 \end{proof}
 

@@ -45,21 +45,21 @@ $\{\True,\False\}$, son exactamente las funciones de verdad clásicas.
   v[\LogCL](!A)$.
   \item Si $!A \ident \lnot !B$, tenemos
   \begin{align*}
-    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{por \olref[val]{defn:pValue}}\\
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{por la \olref[val]{defn:pValue}}\\
     & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{por hipótesis de inducción}\\
     & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
 &&\text{por el supuesto \olref{prop:not},}\\
 &&&\text{pues $\pValue v[\LogCL](!B) \in \{\True, \False\}$,}\\
-& = \pValue v[\LogCL](!A) &&\text{por \olref[val]{defn:pValue}}.
+& = \pValue v[\LogCL](!A) &&\text{por la \olref[val]{defn:pValue}}.
 \end{align*}
 \item Si $!A \ident (!B \land !C)$, tenemos
 \begin{align*}
-  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{por \olref[val]{defn:pValue}}\\
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{por la \olref[val]{defn:pValue}}\\
   & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{por hipótesis de inducción}\\
   & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
 &&\text{por el supuesto \olref{prop:land},}\\
 &&&\text{pues $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$,}\\
-& = \pValue v[\LogCL](!A) &&\text{por \olref[val]{defn:pValue}}.
+& = \pValue v[\LogCL](!A) &&\text{por la \olref[val]{defn:pValue}}.
 \end{align*}
 \end{enumerate}
 Los casos en que $!A \ident (!B \lor !C)$ y $!A \ident (!B \lif !C)$ son
@@ -67,7 +67,7 @@ análogos.
 \end{proof}
 
 \begin{cor}
-  Si una lógica plurivalente satisface las condiciones de
+  Si una lógica plurivalente satisface las condiciones de la
   \olref{prop:mvl-cl}, $\True \in V^+$ y $\False \notin V^+$, entonces
   ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$; es decir, si $\Gamma
   \Entails[\Log L] !B$, entonces $\Gamma \Entails[\LogCL] !B$. En
@@ -80,7 +80,7 @@ análogos.
   \{\True, \False\}$ tal que $\pValue v[\LogCL](!A) = \True$ para toda
   $!A \in \Gamma$ y $\pValue v[\LogCL](!B) = \False$. Como $\True,
   \False \in V$, la !!{valuation}~$\pAssign v$ es también !!a{valuation}
-  para~$\Log L$. Por \olref{prop:mvl-cl}, $\pValue v[\Log L](!A) = \True$
+  para~$\Log L$. Por la \olref{prop:mvl-cl}, $\pValue v[\Log L](!A) = \True$
   para toda $!A \in \Gamma$ y $\pValue v[\Log L](!B) = \False$. Como
   $\True \in V^+$ y $\False \notin V^+$, esto significa que $\pAssign v
   \Entails[\Log L] \Gamma$ y $\pAssign v \Entails/[\Log L] !B$; es decir,

@@ -78,7 +78,7 @@ $\Setabs{\comp{\rho}{\rho}}{\rho \in \rotationsgroup_1} =
 $\rotationsgroup_2$.
 \end{proof}
 
-Se utilizará este hecho sobre grupos para establecer \olref{vitaliparadox}. Sea
+Se utilizará este hecho sobre grupos para establecer el \olref{vitaliparadox}. Sea
 $\onesphere$ la circunferencia unidad, es decir, el conjunto de puntos situados
 exactamente a~$1$ unidad del origen del plano, es decir,
 $\Setabs{\tuple{r,s} \in \Real^2}{\sqrt{r^2+s^2}=1}$. Se dividirá $\onesphere$
@@ -95,7 +95,7 @@ $\sim$ es una relación de equivalencia.
 \end{lem}
 
 \begin{proof}
-Es trivial, utilizando \olref{rotationsgroupabelian}. 
+Es trivial, utilizando el \olref{rotationsgroupabelian}. 
 \end{proof}
 
 Se invoca ahora elección para obtener un conjunto $C$ que contenga exactamente
@@ -103,8 +103,8 @@ un miembro de cada clase de equivalencia de $\onesphere$ bajo $\sim$. Es decir,
 se considera una función de elección $f$ sobre el conjunto de clases de
 equivalencia,\footnote{Como $\rotationsgroup$ es !!{enumerable}, cada
 !!{element} de $E$ es !!{enumerable}. Como $\onesphere$ es !!{nonenumerable},
-se sigue de \olref{vitalicover} y
-\olref[card-arithmetic][simp]{kappaunionkappasize} que $E$ es
+se sigue del \olref{vitalicover} y
+la \olref[card-arithmetic][simp]{kappaunionkappasize} que $E$ es
 !!{nonenumerable}. Por tanto, este es un uso de elección \emph{no} numerable.}
 \[
 	E = \Setabs{\equivrep{r}{\sim}}{r \in \onesphere},
@@ -148,19 +148,19 @@ $D_{2}$).
 \end{lem}
 
 \begin{proof}
-Utilizando $\rotationsgroup_{1}$ y $\rotationsgroup_{2}$ de \olref{disjointgroup}, sea:
+Utilizando $\rotationsgroup_{1}$ y $\rotationsgroup_{2}$ del \olref{disjointgroup}, sea:
 \begin{align*}
 	D_{1} &= \bigcup_{\rho \in \rotationsgroup_1} \funimage{\rho}{C} & 
 	D_{2} &= \bigcup_{\rho \in \rotationsgroup_2} \funimage{\rho}{C}
 \end{align*}
-Esta es una partición de $\onesphere$ por \olref{vitalicover}, y $D_1$ y $D_2$
-son disjuntos por \olref{vitalinooverlap}. Por construcción, $D_1$ puede
+Esta es una partición de $\onesphere$ por el \olref{vitalicover}, y $D_1$ y $D_2$
+son disjuntos por el \olref{vitalinooverlap}. Por construcción, $D_1$ puede
 dividirse en una cantidad numerable de conjuntos, $\funimage{\rho}{C}$ para cada
 $\rho \in R_1$. Y estos pueden rotarse para formar una copia de $\onesphere$,
 pues $\onesphere = \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C} =
 \bigcup_{\rho \in
-\rotationsgroup_1}\funimage{(\comp{\rho}{\rho})}{C}$ por
-\olref{disjointgroup} y \olref{vitalicover}. El mismo razonamiento se aplica a
+\rotationsgroup_1}\funimage{(\comp{\rho}{\rho})}{C}$ por el
+\olref{disjointgroup} y el \olref{vitalicover}. El mismo razonamiento se aplica a
 $D_2$. \end{proof}\noindent Esto implica inmediatamente la paradoja de Vitali.
 En efecto, pueden generarse \emph{dos} copias de $\onesphere$ a partir de
 $\onesphere$ simplemente dividiéndola en una cantidad numerable de piezas (los
@@ -178,7 +178,7 @@ Banach--Tarski son considerablemente más complicados que los empleados para
 demostrar la paradoja de Vitali. Pero esos hechos algebraicos no tienen nada
 que ver con elección. Se resumirán brevemente. 
 
-Para demostrar Banach--Tarski, se comienza estableciendo un análogo de
+Para demostrar Banach--Tarski, se comienza estableciendo un análogo del
 \olref{disjointgroup}: todo \emph{grupo libre} puede dividirse en cuatro piezas
 que, intuitivamente, pueden ``moverse'' para recuperar dos copias del grupo
 completo.\footnote{El hecho de que puedan utilizarse \emph{cuatro} piezas se
@@ -192,7 +192,7 @@ puntos de la superficie de la esfera si y solo si uno puede obtenerse del otro
 mediante una rotación de~$F$. Después se \emph{utiliza elección} para
 seleccionar exactamente un punto de cada clase de equivalencia de puntos
 ``semejantes''. Aplicando la división de $F$ a la superficie de la esfera, como
-en \olref{pseudobanachtarski}, se divide esa superficie en cuatro piezas que
+en el \olref{pseudobanachtarski}, se divide esa superficie en cuatro piezas que
 pueden ``moverse'' para obtener dos copias de la superficie de la esfera. Y así
 se establece \citep{Hausdorff1914}:
 
@@ -218,16 +218,16 @@ Banach--Tarski) o una descomposición \emph{infinita numerable} (como en la
 paradoja de Vitali) depende de ciertos hechos de teoría de grupos relativos al
 trabajo en dos dimensiones o en tres dimensiones.
 
-Es cierto que esta última observación estropea un poco la broma al final de
+Es cierto que esta última observación estropea un poco la broma al final de la
 \olref[banach]{sec}. Como es bidimensional, ``Banach--Tarski'' debe dividirse en
 una \emph{infinidad} numerable de piezas si se quieren reorganizar esas piezas
 para formar ``Banach--Tarski Banach--Tarski''. Para arreglar la broma hay que
 escribir en tres dimensiones. Se deja como ejercicio al lector.
 
-Un último comentario. En \olref[banach]{sec} se mencionó que las ``piezas'' de
+Un último comentario. En la \olref[banach]{sec} se mencionó que las ``piezas'' de
 la esfera que se obtienen no pueden ser \emph{medibles}, sino que han de ser
 ``dispersiones infinitas'' imposibles de representar. Lo mismo ocurre con el
-uso de elección para obtener \olref{pseudobanachtarski}. Y todo ello merece una
+uso de elección para obtener el \olref{pseudobanachtarski}. Y todo ello merece una
 explicación.
 
 De nuevo, debe esbozarse algo de contexto (pero esto es \emph{solo} un esbozo;
@@ -252,8 +252,8 @@ Por reducción al absurdo, supóngase lo contrario. Sea, pues,
 $\mu(\funimage{\sigma}{C}) = r$ para algún $\sigma \in \rotationsgroup$ y algún
 $r \in \Real$. Para todo $\rho \in C$, $\funimage{\rho}{C}$ y
 $\funimage{\sigma}{C}$ son congruentes y, por tanto,
-$\mu(\funimage{\rho}{C}) = r$ para todo $\rho \in C$. Por \olref{vitalicover}
-y \olref{vitalinooverlap}, $\onesphere = \bigcup_{\rho \in
+$\mu(\funimage{\rho}{C}) = r$ para todo $\rho \in C$. Por el \olref{vitalicover}
+y el \olref{vitalinooverlap}, $\onesphere = \bigcup_{\rho \in
 \rotationsgroup}\funimage{\rho}{C}$ es una unión numerable de conjuntos
 disjuntos dos a dos. Por tanto, la aditividad numerable exige que
 $\mu(\onesphere) = 1$ sea la suma de las medidas de cada

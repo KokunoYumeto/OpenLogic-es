@@ -76,7 +76,7 @@ $Rf(\sigma)f(\sigma.{*})$.
 
   Tampoco puede existir un modelo~$\mModel{M}$ ni una interpretación~$f$ de
   $P(\Gamma)$ tales que se cumplan ambas. Si $\mSat{M}{!A}[f(\sigma)]$,
-  entonces, por \olref[sem][rel]{prop:true-monotonic}, como
+  entonces, por la \olref[sem][rel]{prop:true-monotonic}, como
   $Rf(\sigma)(\sigma.{*})$, $\mSat{M}{!A}[f(\sigma)]$. Por tanto, no pueden
   darse a la vez $\mSat{M}{!A}[f(\sigma)]$ y $\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
@@ -176,7 +176,7 @@ Considérense ahora las posibles inferencias con dos premisas.
 \end{proof}
 
 \begin{prob}
-Complete la demostración de \olref[int][tab][sou]{thm:tableau-soundness}.
+Complete la demostración del \olref[int][tab][sou]{thm:tableau-soundness}.
 \end{prob}
 
 \begin{cor}
@@ -192,7 +192,7 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
   $\mModel{M}$ y algún $w$, $\mSat{M}{!B_i}[w]$ para $i=1$, \dots,~$n$, pero
   $\mSat/{M}{!A}[w]$. Sea $f(1) = w$; entonces $f$ es una interpretación
   de~$P(\Delta)$ en~$\mModel{M}$, y $\mModel{M}$ satisface~$\Delta$ con respecto
-  a~$f$. Pero, por \olref{thm:tableau-soundness}, $\Delta$ es insatisfacible,
+  a~$f$. Pero, por el \olref{thm:tableau-soundness}, $\Delta$ es insatisfacible,
   pues tiene un !!{tableau} cerrado, lo cual es una contradicción. Por tanto,
   debe tenerse finalmente $\Gamma \Proves !A$.
 \end{proof}

@@ -47,7 +47,7 @@ siguiente.
 
 \begin{thm}\ollabel{thm:lob}
 Sea $\Th{T}$ una teoría !!{axiomatizable} que extienda $\Th{Q}$, y supóngase que
-$\OProv[\Th{T}](y)$ es una fórmula que satisface las condiciones P1--P3 de
+$\OProv[\Th{T}](y)$ es una fórmula que satisface las condiciones P1--P3 de la
 \olref[prc]{sec}. Si $\Th{T}$ deriva $\OProv[\Th{T}](\gn{!A}) \lif !A$,
 entonces, de hecho, $\Th{T}$ deriva $!A$.
 \end{thm}
@@ -81,7 +81,7 @@ teorema de L\"ob. El truco consiste en aplicar el lema del punto fijo a la
 oración~$X$ del esbozo anterior.
 \end{explain}
 
-\begin{proof}[Demostración de \olref{thm:lob}]
+\begin{proof}[Demostración del \olref{thm:lob}]
 Supóngase que $!A$ es !!a{sentence} tal que $\Th{T}$ deriva
 $\OProv[\Th{T}](\gn{!A}) \lif !A$. Sea $!B(y)$ la
 !!{formula}~$\OProv[\Th{T}](y) \lif !A$, y úsese el lema del punto fijo para
@@ -92,29 +92,29 @@ en $\Th{T}$:
   & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
   & \qquad \text{$!D$ es un punto fijo de~$!B(y)$}\notag \\
   & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
-  & \qquad\text{a partir de \olref{L-1}}\notag\\
+  & \qquad\text{a partir de la \olref{L-1}}\notag\\
   & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
-  & \qquad \text{a partir de \olref{L-2} por la condición P1}\notag \\
+  & \qquad \text{a partir de la \olref{L-2} por la condición P1}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
   \ollabel{L-4}\\
-  &\qquad \text{a partir de \olref{L-3} usando la condición P2}\notag \\
+  &\qquad \text{a partir de la \olref{L-3} usando la condición P2}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
-  &\qquad \text{a partir de \olref{L-4} usando P2 nuevamente} \notag\\
+  &\qquad \text{a partir de la \olref{L-4} usando P2 nuevamente} \notag\\
 & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
   & \qquad\text{por la condición de !!{derivability} P3} \notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
-  &\qquad\text{a partir de \olref{L-5} y \olref{L-6}}\notag\\
+  &\qquad\text{a partir de la \olref{L-5} y la \olref{L-6}}\notag\\
   & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
   &\qquad\text{por el supuesto del teorema} \notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
-  &\qquad\text{a partir de \olref{L-7} y \olref{L-8}}\notag\\
+  &\qquad\text{a partir de la \olref{L-7} y la \olref{L-8}}\notag\\
   & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
-  & \qquad \text{a partir de \olref{L-1}}\notag \\
+  & \qquad \text{a partir de la \olref{L-1}}\notag \\
   & !D \ollabel{L-11}\\
-  & \qquad\text{a partir de \olref{L-9} y \olref{L-10}}\notag \\
+  & \qquad\text{a partir de la \olref{L-9} y la \olref{L-10}}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
-  & \qquad\text{a partir de \olref{L-11} por la condición~P1}\notag \\
-  & !A \qquad\qquad\text{a partir de \olref{L-9} y \olref{L-12}}\notag
+  & \qquad\text{a partir de la \olref{L-11} por la condición~P1}\notag \\
+  & !A \qquad\qquad\text{a partir de la \olref{L-9} y la \olref{L-12}}\notag
 \end{align}
 \end{proof}
 

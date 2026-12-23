@@ -78,7 +78,7 @@ Comprobaremos ahora que, en efecto, $\Value{t}{M(\Gamma^*)} = t$.
 
 \begin{lem} 
 \ollabel{lem:val-in-termmodel} Sea $\Struct M(\Gamma^*)$ el modelo de
-términos de \olref{defn:termmodel}; entonces $\Value{t}{M(\Gamma^*)} = t$.
+términos de la \olref{defn:termmodel}; entonces $\Value{t}{M(\Gamma^*)} = t$.
 \end{lem}
 \begin{proof} 
  La demostración es por inducción sobre $t$. El caso base, cuando $t$ es
@@ -115,7 +115,7 @@ y, por inducción, esto vale para todo término cerrado~$t$.
 
 \begin{prop}
 \ollabel{prop:quant-termmodel}
-Sea $\Struct M(\Gamma^*)$ el modelo de términos de
+Sea $\Struct M(\Gamma^*)$ el modelo de términos de la
 \olref{defn:termmodel}.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ si y solo si
@@ -128,29 +128,29 @@ Sea $\Struct M(\Gamma^*)$ el modelo de términos de
 \begin{proof}
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{%
-  \iftag{probEx}{Ejercicio.}{Por \olref[syn][ass]{prop:sat-quant},
+  \iftag{probEx}{Ejercicio.}{Por la \olref[syn][ass]{prop:sat-quant},
     $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ si y solo si, para al menos una
     asignación de variables~$s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Como
     $\Domain{M(\Gamma^*)}$ consta de los términos cerrados de~$\Lang{L}$,
     esto ocurre si y solo si existe al menos un término cerrado~$t$ tal que
-    $s(x) = t$ y $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Por
+    $s(x) = t$ y $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Por la
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si y solo si
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, donde $s(x) = t$. Por
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, donde $s(x) = t$. Por la
     \olref[fol][syn][ass]{prop:sentence-sat-true},
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$ si y solo si
     $\Sat{M(\Gamma^*)}{!A(t)}$, pues $!A(t)$ es una oración.}}{}
 \tagitem{prvAll}{%
-  \iftag{probAll}{Ejercicio.}{Por \olref[syn][ass]{prop:sat-quant},
+  \iftag{probAll}{Ejercicio.}{Por la \olref[syn][ass]{prop:sat-quant},
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ si y solo si, para toda
     asignación de variables $s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Recuérdese
     que $\Domain{M(\Gamma^*)}$ consta de los términos cerrados de~$\Lang{L}$;
     por tanto, para todo término cerrado~$t$, $s(x) = t$ es tal asignación de
     variables y, para toda asignación de variables, $s(x)$ es
-    algún término cerrado~$t$. Por
+    algún término cerrado~$t$. Por la
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si y solo si
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, donde $s(x) = t$. Por
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, donde $s(x) = t$. Por la
     \olref[fol][syn][ass]{prop:sentence-sat-true},
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$ si y solo si
     $\Sat{M(\Gamma^*)}{!A(t)}$, pues $!A(t)$ es una oración.}}{}
@@ -160,7 +160,7 @@ Sea $\Struct M(\Gamma^*)$ el modelo de términos de
 
 \tagprob[FOL]{probEx,probAll}
 \begin{prob}
-Complete la demostración de \olref[fol][com][mod]{prop:quant-termmodel}.
+Complete la demostración de la \olref[fol][com][mod]{prop:quant-termmodel}.
 \end{prob}
 \tagendprob
 
@@ -213,7 +213,7 @@ Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ y
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (por la
     definición de satisfacción), si y solo si $!B \in \Gamma^*$ y $!C \in
-    \Gamma^*$ (por la hipótesis de inducción). Por
+    \Gamma^*$ (por la hipótesis de inducción). Por la
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and}, esto ocurre si y solo si
     $(!B \land !C) \in \Gamma^*$.}}}{}
 
@@ -226,7 +226,7 @@ Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
     o $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (por la
     definición de satisfacción), si y solo si $!B \in \Gamma^*$ o $!C \in
     \Gamma^*$ (por la hipótesis de inducción). Esto ocurre si y solo si
-    $(!B \lor !C) \in \Gamma^*$ (por
+    $(!B \lor !C) \in \Gamma^*$ (por la
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or}).}}}{}
   
 \tagitem{prvIf}{%
@@ -238,7 +238,7 @@ Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
     o $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (por la
     definición de satisfacción), si y solo si $!B \notin \Gamma^*$ o $!C
     \in \Gamma^*$ (por la hipótesis de inducción). Esto ocurre si y solo si
-    $(!B \lif !C) \in \Gamma^*$ (por
+    $(!B \lif !C) \in \Gamma^*$ (por la
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}).}}}{}
 
 \iftag{FOL}{%
@@ -249,7 +249,7 @@ Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
       si $\Sat{M(\Gamma^*)}{!B(t)}$ para todos los términos~$t$
       (\olref{prop:quant-termmodel}). Por la hipótesis de inducción, esto
       ocurre si y solo si $!B(t) \in \Gamma^*$ para todos los términos~$t$;
-      por \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
+      por la \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
       solo si $\lforall[x][!A(x)] \in \Gamma^*$.}}}{}
 
 \tagitem{prvEx}{%
@@ -259,7 +259,7 @@ Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
       si $\Sat{M(\Gamma^*)}{!B(t)}$ para al menos un término~$t$
       (\olref{prop:quant-termmodel}). Por la hipótesis de inducción, esto
       ocurre si y solo si $!B(t) \in \Gamma^*$ para al menos un término~$t$.
-      Por \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
+      Por la \olref[hen]{prop:saturated-instances}, esto, a su vez, ocurre si y
       solo si $\lexists[x][!B(x)] \in \Gamma^*$.}}}{}
 }{}
 \end{enumerate}
@@ -269,7 +269,7 @@ Demostramos simultáneamente las dos implicaciones, y por inducción sobre $!A$.
 \tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
-Complete la demostración de \olref[fol][com][mod]{lem:truth}.
+Complete la demostración del \olref[fol][com][mod]{lem:truth}.
 \end{prob}
 
 \tagendprob
@@ -277,7 +277,7 @@ Complete la demostración de \olref[fol][com][mod]{lem:truth}.
 \tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
-Complete la demostración de \olref[pl][com][mod]{lem:truth}.
+Complete la demostración del \olref[pl][com][mod]{lem:truth}.
 \end{prob}
 
 \tagendprob

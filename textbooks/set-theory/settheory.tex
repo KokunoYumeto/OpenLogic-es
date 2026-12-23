@@ -53,14 +53,14 @@ particular, y pensar las funciones como aplicaciones punto a punto. Y, en
 riguroso de la teoría de conjuntos. El resto de este libro explicará parte de
 ese desarrollo.
 
-\Olref[sfr][][]{part} presentará una versión de la teoría \emph{ingenua} de
+La~\olref[sfr][][]{part} presentará una versión de la teoría \emph{ingenua} de
 conjuntos, que basta holgadamente para desarrollar toda la matemática
-que acabamos de describir. Esto llevará un tiempo. Pero, al final de
+que acabamos de describir. Esto llevará un tiempo. Pero, al final de la
 \olref[sfr][][]{part}, estaremos en condiciones de entender cómo
 tratar los números reales como ciertos conjuntos, y cómo tratar las funciones sobre
 ellos ---incluidas las curvas que llenan el espacio--- como conjuntos \emph{adicionales}.
 
-Pero la \emph{ingenuidad} de esta teoría de conjuntos se hará patente en
+Pero la \emph{ingenuidad} de esta teoría de conjuntos se hará patente en la
 \olref[sth][][]{part}, cuando nos encontremos con las paradojas de la teoría de conjuntos y
 con la necesidad sentida de describir las cosas con mucha más precisión. En ese momento
 necesitaremos desarrollar un tratamiento axiomático de los conjuntos, que podamos
@@ -72,26 +72,26 @@ al anochecer.)
 
 \olpart{sfr}{Teoría ingenua de conjuntos}
 
-\section*{Introducción a \Olref[sfr][][]{part}}
+\section*{Introducción a la \olref[sfr][][]{part}}
 
-En \olref[sfr][][]{part} consideraremos los conjuntos de una manera ingenua,
-informal. \Olref[sfr][set][]{chap} introducirá la idea básica de que los conjuntos
+En la \olref[sfr][][]{part} consideraremos los conjuntos de una manera ingenua,
+informal. El~\olref[sfr][set][]{chap} introducirá la idea básica de que los conjuntos
 son colecciones consideradas extensionalmente, e introducirá algunas operaciones muy
-básicas. Luego \zcref[range]{sfr:rel::chap,sfr:fun::chap}
+básicas. Luego los \zcref[range]{sfr:rel::chap,sfr:fun::chap}
 explicarán cómo la teoría de conjuntos nos permite hablar de relaciones y
 (por tanto) de funciones.
 
-\zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} considerarán después algunos de los
-primeros logros de la teoría ingenua de conjuntos. En
+Los~\zcref[range]{sfr:siz::chap,sfr:infinite::chap} considerarán después algunos de los
+primeros logros de la teoría ingenua de conjuntos. En el
 \olref[sfr][siz][]{chap} exploramos cómo comparar conjuntos en cuanto
-a su tamaño. En \olref[sfr][arith][]{chap} exploramos cómo se podrían
+a su tamaño. En el \olref[sfr][arith][]{chap} exploramos cómo se podrían
 reducir los enteros, los racionales y los reales a la teoría de conjuntos más
-la aritmética básica. En \olref[sfr][infinite][]{chap} consideramos cómo se podría
+la aritmética básica. En el \olref[sfr][infinite][]{chap} consideramos cómo se podría
 implementar la aritmética básica dentro de la teoría de conjuntos.
 
 Repitámoslo: todo esto se hará de manera \emph{ingenua}. Pero todo
-lo que hacemos en \olref[sfr][][]{part} puede hacerse con perfecto rigor, en
-la teoría formal de conjuntos que introducimos en \olref[sth][][]{part}.
+lo que hacemos en la \olref[sfr][][]{part} puede hacerse con perfecto rigor, en
+la teoría formal de conjuntos que introducimos en la \olref[sth][][]{part}.
 
 \olchapter{sfr}{set}{Primeros pasos}
 
@@ -144,9 +144,9 @@ la teoría formal de conjuntos que introducimos en \olref[sth][][]{part}.
 \olsetchapter{nosection}
 \chapter{Aritmetización}
 
-En \olref[his][set][]{chap} consideramos algunos de los antecedentes
+En el \olref[his][set][]{chap} consideramos algunos de los antecedentes
 históricos de \emph{por qué} tenemos siquiera una teoría de conjuntos.
-\zcref[range]{sfr:set::chap,sfr:siz::chap} recorrieron después
+Los~\zcref[range]{sfr:set::chap,sfr:siz::chap} recorrieron después
 algunos principios de la teoría ingenua de conjuntos. Así que ahora entendemos,
 de manera ingenua, cómo construir relaciones y funciones y comparar los
 tamaños de los conjuntos, y \emph{cosas así}.
@@ -173,11 +173,11 @@ de conjuntos?
 
 \olpart{sth}{La concepción iterativa}
 
-\section*{Introducción a \Olref[sth][][]{part}}
+\section*{Introducción a la \olref[sth][][]{part}}
 
-\Olref[sfr][][]{part} discutió los conjuntos de una manera ingenua, informal. Ha
+La~\olref[sfr][][]{part} discutió los conjuntos de una manera ingenua, informal. Ha
 llegado el momento de precisar esto y de proporcionar una teoría formal de los conjuntos.
-Ese es el objetivo de \olref[sth][][]{part}.
+Ese es el objetivo de la \olref[sth][][]{part}.
 
 Nuestra teoría formal es una teoría de primer orden con un único predicado
 binario, $\in$. Estableceremos varios axiomas que rigen el
@@ -188,7 +188,7 @@ nos los encontremos. Como resultado, introduciremos nuestros axiomas
 
 Puede, no obstante, resultar útil al lector tener una lista de todos los
 axiomas en un solo lugar. Así que he aquí \emph{todos} los axiomas que
-consideraremos en \olref[sth][][]{part}. Como en \olref[sfr][][]{part}, la
+consideraremos en la \olref[sth][][]{part}. Como en la \olref[sfr][][]{part}, la
 elección de letras minúsculas y mayúsculas se guía únicamente por la
 legibilidad:
 
@@ -264,8 +264,8 @@ es decir, $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ existe para cualquier $A$, si
 \end{defish}
 
 En ambos esquemas, las fórmulas pueden contener parámetros. De hecho,
-a lo largo de \olref[sth][][]{part} seguimos la convención de que cualquier
-fórmula puede contener parámetros. (Véase
+a lo largo de la \olref[sth][][]{part} seguimos la convención de que cualquier
+fórmula puede contener parámetros. (Véase la
 \olref[sfr][infinite][induction]{sec} para recordar qué significa
 decir que una fórmula puede contener parámetros.)
 
@@ -303,7 +303,7 @@ inspirado en \citet{Boolos1971},  \citet{Scott1974} y
 
 \chapter{Aritmética cardinal}
 
-En \olref[sth][cardinals][]{chap} desarrollamos una teoría de los cardinales.
+En el \olref[sth][cardinals][]{chap} desarrollamos una teoría de los cardinales.
 Nuestro siguiente paso es esbozar una teoría de la aritmética cardinal. Este
 capítulo resume brevemente algunos de los hechos elementales, y luego
 señala algunas de las dificultades, que resultan ser fascinantes

@@ -17,10 +17,10 @@ Ahora estamos preparados para utilizar el modelo canónico para establecer la co
 \begin{thm}[Determinación]\ollabel{thm:determination} $\mSat{M^\Sigma}{!A}$ si y solo si $\Sigma \Proves !A$. \end{thm}
 
 \begin{proof} Si $\mSat{M^\Sigma}{!A}$, entonces para cada conjunto $\Sigma$-consistente completo $\Delta$, tenemos $\mSat{M^\Sigma}{!A}[\Delta]$. Por lo tanto, por el lema de verdad, $!A \in
-  \Delta$ para cada conjunto $\Sigma$-consistente completo $\Delta$, de donde, por \olref[lin]{cor:provability-characterization} (con $\Gamma =
+  \Delta$ para cada conjunto $\Sigma$-consistente completo $\Delta$, de donde, por el \olref[lin]{cor:provability-characterization} (con $\Gamma =
   \emptyset$), $\Sigma \Proves !A$.
 
-  Recíprocamente, si $\Sigma \Proves !A$, entonces, por \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed}, cada conjunto $\Sigma$-consistente completo $\Delta$ contiene~$!A$ y, por lo tanto, según el lema de verdad, $\mSat{M^\Sigma}{!A}[\Delta]$ para cada~$\Delta \in
+  Recíprocamente, si $\Sigma \Proves !A$, entonces, por la \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed}, cada conjunto $\Sigma$-consistente completo $\Delta$ contiene~$!A$ y, por lo tanto, según el lema de verdad, $\mSat{M^\Sigma}{!A}[\Delta]$ para cada~$\Delta \in
   W^\Sigma$, es decir, $\mSat{M^\Sigma}{!A}$. \end{proof}
 
 Dado que el modelo canónico para \Log{K} determina~\Log{K}, obtenemos inmediatamente la completitud de~\Log{K} como corolario:

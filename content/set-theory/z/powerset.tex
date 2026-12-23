@@ -29,13 +29,13 @@ Dados cualesquiera conjuntos $A, B$, existe su producto cartesiano $A \times B$.
 \end{prop}
 
 \begin{proof}
-El conjunto $\Pow{\Pow{A \cup B}}$ existe por el axioma de conjuntos potencia y
+El conjunto $\Pow{\Pow{A \cup B}}$ existe por el axioma de conjuntos potencia y la
 \olref[sth][z][pairs]{prop:pairsconsequences}. Por tanto, mediante separación, existe el
 conjunto siguiente:
 \[
 	C = \Setabs{z \in \Pow{\Pow{A \cup B}}}{(\exists x \in A)(\exists y \in B) z = \tuple{x, y}}.
 \]
-Ahora bien, para cualesquiera $x \in A$ e $y \in B$, el conjunto $\tuple{x, y}$ existe por
+Ahora bien, para cualesquiera $x \in A$ e $y \in B$, el conjunto $\tuple{x, y}$ existe por la
 \olref[sth][z][pairs]{prop:pairsconsequences}. Además, puesto que $x, y
 \in A \cup B$, tenemos $\{x\}, \{x, y\} \in \Pow{A \cup B}$, y
 $\tuple{x,y} \in \Pow{\Pow{A \cup B}}$. Por tanto, $A \times B = C$.

@@ -24,7 +24,7 @@ Una breve búsqueda en Internet también mostrará que este es un teorema
 ---como la irracionalidad de $\sqrt{2}$--- para el que existen
 \emph{muchas} demostraciones interesantes y diferentes.
 
-Utilizando una notación semejante a la de
+Utilizando una notación semejante a la de la
 \olref[sfr][infinite][dedekind]{Closure}, sea
 \[
 \Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X
@@ -45,7 +45,7 @@ en el siguiente sentido:
 \end{lem}
 
 \begin{proof}
-Exactamente como en \olref[sfr][infinite][dedekind]{closureproperties}.
+Exactamente como en el \olref[sfr][infinite][dedekind]{closureproperties}.
 \end{proof}
 
 Necesitamos un último hecho para llegar al teorema de
@@ -73,7 +73,7 @@ es !!a{bijection}, completando la demostración ($\cardeq{A}{B}$).
 
 Afirmamos primero que, si $x \in F$ pero $y\notin F$, entonces $g(x) \neq
 g(y)$. Por reducción al absurdo, supongamos lo contrario; entonces $y = g(y)
-= g(x) = f(x)$. Como $x \in F$ y $F$ es $f$-cerrado por
+= g(x) = f(x)$. Como $x \in F$ y $F$ es $f$-cerrado por el
 \olref{Closureprops}, tenemos $y = f(x) \in F$, una contradicción.
 
 Supongamos ahora que $g(x) = g(y)$. Por lo anterior, $x \in F$ si y solo si
@@ -84,7 +84,7 @@ que $x = y$, ya que $f$ es !!a{bijection}. Si $x, y \notin F$, entonces $x
 Queda por demostrar que $\ran{g} = B$. Fijemos, pues, $x \in B \subseteq C$.
 Si $x \notin F$, entonces $g(x) = x$. Si $x \in F$, entonces $x = f(y)$
 para algún $y \in F$, pues, de lo contrario, $F \setminus \{x\}$ sería
-$f$-cerrado y contendría $C\setminus B$, lo cual es imposible por
+$f$-cerrado y contendría $C\setminus B$, lo cual es imposible por el
 \olref{Closureprops}; ahora $g(y) = f(y) = x$.
 \end{proof}
 
@@ -100,7 +100,7 @@ $\comp{f}{g} \colon A \to \funimage{g}{\funimage{f}{A}}$ es
 !!a{injection}, pues tanto $g$ como $f$ lo son; y, de hecho,
 $\comp{f}{g}$ es !!a{bijection} por la propia manera en que definimos su
 codominio. Por tanto, $\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$, y en
-consecuencia, por \olref{sbhelper}, existe !!a{bijection} $h \colon A \to
+consecuencia, por la \olref{sbhelper}, existe !!a{bijection} $h \colon A \to
 \funimage{g}{B}$. Además, $g^{-1}$ es !!a{bijection} $\funimage{g}{B} \to
 B$. Así, $\comp{h}{g^{-1}} \colon A \to B$ es !!a{bijection}.
 \end{proof}

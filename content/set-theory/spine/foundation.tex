@@ -14,7 +14,7 @@ Ahora bien, hay un sentido (matemático) bastante directo en el que no nos
 \emph{importa} que existan conjuntos fuera de la jerarquía. (Si hay alguno
 allí, podemos simplemente ignorarlo.) Pero hemos motivado nuestro
 \emph{concepto} de conjunto mediante la idea de que todo conjunto se forma en
-alguna etapa (véase \stageshier{} en \olref[z][story]{sec}). Por tanto,
+alguna etapa (véase \stageshier{} en la \olref[z][story]{sec}). Por tanto,
 queremos excluir la posibilidad de que haya conjuntos que queden fuera de la
 jerarquía. En consecuencia, debemos añadir un nuevo axioma que garantice que
 todo conjunto aparezca en algún lugar de la jerarquía. 
@@ -64,7 +64,7 @@ Si $A$ es un conjunto transitivo, entonces existe algún $\alpha$ tal que $A
 \end{lem}
 
 \begin{proof}
-Recordando la definición de «$\supstrict(X)$» de
+Recordando la definición de «$\supstrict(X)$» de la
 \olref[ordinals][opps]{defsupstrict}, definimos dos conjuntos:
 \begin{align*}
 	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
@@ -74,7 +74,7 @@ Recordando la definición de «$\supstrict(X)$» de
 Supongamos que $D = \emptyset$. Así, si $x \in A$, existe algún $\delta$ tal
 que $x \subseteq V_\delta$ y, por el buen orden de los ordinales,
 $(\forall \gamma \in \delta)x \nsubseteq V_\gamma$; por tanto,
-$\delta \in \alpha$ y, en consecuencia, $x \in V_\alpha$ por
+$\delta \in \alpha$ y, en consecuencia, $x \in V_\alpha$ por el
 \olref[spine][Valphabasic]{Valphabasicprops}. Así pues, $A \subseteq
 V_{\alpha}$, como se requería. 
 
@@ -96,14 +96,14 @@ Se cumple la regularidad.
 \end{thm}
 
 \begin{proof}
-Fijemos $A$; ahora $A \subseteq \trcl{A}$ por \olref{subsetoftrcl}, que es
+Fijemos $A$; ahora $A \subseteq \trcl{A}$ por la \olref{subsetoftrcl}, que es
 transitivo. Por tanto, existe algún $\alpha$ tal que
-$A \subseteq \trcl{A} \subseteq V_\alpha$ por
+$A \subseteq \trcl{A} \subseteq V_\alpha$ por el
 \olref{lem:TransitiveWellFounded}.
 \end{proof}
 
 Estos resultados muestran que $\ZFminus$ demuestra el condicional
-$\emph{Fundación}\Rightarrow\emph{Regularidad}$. En
+$\emph{Fundación}\Rightarrow\emph{Regularidad}$. En la
 \olref[spine][rank]{zfminusregularityfoundation}, mostraremos que
 $\ZFminus$ demuestra $\emph{Regularidad}\Rightarrow\emph{Fundación}$. Por
 tanto, la fundación y la regularidad son \emph{equivalentes} (módulo

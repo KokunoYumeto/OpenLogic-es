@@ -108,11 +108,11 @@ requiere cierto cuidado. Obsérvese también que, aunque usamos inducción, es
 inducción \emph{fuera} de $\Th{Q}$.
 \end{explain}
 
-\begin{proof}[Demostración de \olref{prop:rep-id}]
+\begin{proof}[Demostración de la \olref{prop:rep-id}]
 Si $n = m$, entonces $\num{n}$ y $\num{m}$ son el mismo término, y
 $\Char{=}(n, m) = 1$. Pero $\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land
 \eq[\num{1}][\num{1}])$, por lo que demuestra $!A_=(\num{n}, \num{m},
-\num{1})$. Si $n \neq m$, entonces $\Char=(n, m) = 0$. Por
+\num{1})$. Si $n \neq m$, entonces $\Char=(n, m) = 0$. Por el
 \olref{lem:q-proves-neq}, $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$ y, por
 tanto, también $(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$. Así,
 $\Th{Q} \Proves !A_=(\num{n}, \num{m}, \num{0})$.
@@ -135,7 +135,7 @@ Supongamos, por otra parte, que $n \neq m$. Entonces $!A_=(\num{n},
 (\eq/[\num{n}][\num{m}] \land \eq[y][\num{0}])
 \]
 Aquí, el disyunto izquierdo contradice
-$\eq/[\num{n}][\num{m}]$, que es demostrable en $\Th{Q}$ por
+$\eq/[\num{n}][\num{m}]$, que es demostrable en $\Th{Q}$ por el
 \olref{lem:q-proves-neq}; el disyunto derecho implica $\eq[y][\num{0}]$.
 \end{proof}
 
@@ -166,12 +166,12 @@ axioma $!Q_5$, $\Th{Q} \Proves \eq[(\num{n} +
 \eq[(\num{n} + \num{m}')][\num{n+m}']$.
 \end{proof}
 
-\begin{proof}[Demostración de \olref{prop:rep-add}]
+\begin{proof}[Demostración de la \olref{prop:rep-add}]
 La !!{formula}~$!A_\Add(x_0, x_1, y)$ que representa $\Add$ es
 $\eq[y][(x_0 + x_1)]$. Primero mostramos que, si $\Add(n, m) = k$, entonces
 $\Th{Q} \Proves !A_\Add(\num{n}, \num{m}, \num{k})$, es decir, $\Th{Q}
 \Proves \eq[\num{k}][(\num{n} + \num{m})]$. Pero, como $k = n + m$,
-$\num{k}$ es simplemente $\num{n+m}$, y hemos mostrado en
+$\num{k}$ es simplemente $\num{n+m}$, y hemos mostrado en el
 \olref{lem:q-proves-add} que $\Th{Q} \Proves \eq[(\num{n} +
   \num{m})][\num{n+m}]$.
 
@@ -207,11 +207,11 @@ $\Th{Q} \Proves \eq[(\num{n} \times \num{m})][\num{n \cdot m}]$.
 \begin{proof} Ejercicio. \end{proof}
 
 \begin{prob}
-Demuestre \olref[inc][req][bre]{lem:q-proves-mult}.
+Demuestre el \olref[inc][req][bre]{lem:q-proves-mult}.
 \end{prob}
 
 \begin{prob}
-Use \olref[inc][req][bre]{lem:q-proves-mult} para demostrar
+Use el \olref[inc][req][bre]{lem:q-proves-mult} para demostrar la
 \olref[inc][req][bre]{prop:rep-mult}.
 \end{prob}
 

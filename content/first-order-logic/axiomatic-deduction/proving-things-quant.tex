@@ -17,16 +17,16 @@ Proporcionemos !!a{derivation} de $(\lforall[x][!A(x)] \land
 Obsérvese primero que
 \begin{align*}
   (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
-  \intertext{es una instancia de \olref[prp]{ax:land1}, y que}
+  \intertext{es una instancia de la \olref[prp]{ax:land1}, y que}
   \lforall[x][!A(x)] & \lif !A(a) \\
-  \intertext{es una instancia de \olref[qua]{ax:q1}. Así, por \olref[pro]{prop:chain}, sabemos que}
+  \intertext{es una instancia de la \olref[qua]{ax:q1}. Así, por la \olref[pro]{prop:chain}, sabemos que}
   (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !A(a) \\
   \intertext{es !!{derivable}. Del mismo modo, puesto que}
   (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[y][!B(y)] \qquad\text{y}\\
     \lforall[y][!B(y)] & \lif !B(a)\\
-    \intertext{son instancias de \olref[prp]{ax:land2} y \olref[qua]{ax:q1}, respectivamente,}
+    \intertext{son instancias de la \olref[prp]{ax:land2} y la \olref[qua]{ax:q1}, respectivamente,}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
-    \intertext{es derivable por \olref[pro]{prop:chain}. Utilizando una instancia adecuada de \olref[prp]{ax:land3} y dos aplicaciones de~\MP, vemos que}
+    \intertext{es derivable por la \olref[pro]{prop:chain}. Utilizando una instancia adecuada de la \olref[prp]{ax:land3} y dos aplicaciones de~\MP, vemos que}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
     \intertext{es derivable. Podemos aplicar ahora \QR{} para obtener}
 (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].

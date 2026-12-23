@@ -7,12 +7,12 @@
 
 Supongamos que queremos sumar $\alpha$ y $\beta$. Podemos colocar
 sencillamente una {copia} de $\beta$ inmediatamente después de una
-copia de $\alpha$. (Necesitamos tomar \emph{copias}, pues sabemos por
+copia de $\alpha$. (Necesitamos tomar \emph{copias}, pues sabemos por la
 \olref[ordinals][basic]{ordinalsaresubsets} que o bien $\alpha
 \subseteq \beta$ o bien $\beta \subseteq \alpha$). El efecto
 intuitivo consiste en recorrer una secuencia de pasos de tipo $\alpha$
 y, \emph{después}, recorrer una secuencia de tipo $\beta$. La secuencia
-resultante estará bien ordenada; por tanto, según
+resultante estará bien ordenada; por tanto, según el
 \olref[ordinals][ordtype]{thmOrdinalRepresentation}, es isomorfa a un
 ordinal (único). Ese ordinal puede considerarse la \emph{suma} de
 $\alpha$ y $\beta$.
@@ -56,7 +56,7 @@ deberíamos escribir «$\Setabs{\tuple{x,y}\in
 «$\rlexless$». Por brevedad, seguiremos abusando de la notación de
 este modo en lo que sigue.
 
-El resultado siguiente, junto con
+El resultado siguiente, junto con el
 \olref[ordinals][ordtype]{thmOrdinalRepresentation}, confirma que
 nuestra definición está bien formulada:
 
@@ -76,7 +76,7 @@ elemento de $Y$ con la primera coordenada menor.
 \end{proof}
 \noindent
 Así obtenemos una definición explícita y adecuada de la suma ordinal.
-He aquí un hecho nada sorprendente (recordemos que $1 = \{0\}$, por
+He aquí un hecho nada sorprendente (recordemos que $1 = \{0\}$, por la
 \olref[z][infinity-again]{defnomega}):
 \begin{prop}
 $\alpha \ordplus  1 = \ordsucc{\alpha}$, para cualquier ordinal
@@ -131,7 +131,7 @@ $\alpha \ordplus \beta = \supstrict_{\delta<
 Pero hay un hecho llamativo. Para definir la suma ordinal, podríamos
 haber usado \emph{en su lugar} simplemente el teorema de recursión
 transfinita y haber establecido las ecuaciones recursivas exactamente
-como aparecen en \olref{ordadditionrecursion} (aunque usando
+como aparecen en el \olref{ordadditionrecursion} (aunque usando
 «$\ordsucc{\beta}$» en vez de «$\beta \ordplus 1$»).
 
 Hay, pues, dos maneras distintas de definir operaciones sobre los
@@ -139,7 +139,7 @@ ordinales. Podemos definirlas \emph{sintéticamente}, construyendo de
 forma explícita un conjunto bien ordenado y considerando su tipo de
 orden. O podemos definirlas \emph{recursivamente}, estableciendo solo
 las ecuaciones recursivas. Si se hace correctamente, el resultado es
-idéntico. En efecto,
+idéntico. En efecto, el
 \olref[ordinals][ordtype]{thmOrdinalRepresentation} garantiza que
 estas ecuaciones recursivas determinan ordinales \emph{únicos}.
 
@@ -164,13 +164,13 @@ Si $\alpha, \beta, \gamma$ son ordinales, entonces:
 \begin{proof}
 Demostramos \olref{ordaddition3} y dejamos el resto como ejercicio. La
 demostración usa inducción transfinita simple sobre $\gamma$, junto
-con \olref{ordadditionrecursion}. Cuando $\gamma = 0$:
+con el \olref{ordadditionrecursion}. Cuando $\gamma = 0$:
 \[
 (\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
 \]
 Cuando $\gamma = \delta\ordplus 1$, supongamos por inducción que
 $(\alpha \ordplus \beta) \ordplus \delta = \alpha \ordplus
-(\beta \ordplus \delta)$; usando ahora tres veces
+(\beta \ordplus \delta)$; usando ahora tres veces el
 \olref{ordadditionrecursion}:
 \begin{align*}
 	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
@@ -190,7 +190,7 @@ $\delta \in \gamma$, entonces $(\alpha \ordplus \beta) \ordplus
 \end{proof}
 
 \begin{prob}
-Demuestre el resto de
+Demuestre el resto del
 \olref[sth][ord-arithmetic][add]{ordinaladditionisnice}.
 \end{prob}
 
@@ -213,7 +213,7 @@ Aunque esto pueda sorprender al principio, \emph{no debería hacerlo}.
 Por una parte, al considerar $1 \ordplus \omega$, pensamos en el tipo
 de orden que se obtiene al colocar un elemento adicional \emph{antes}
 de todos los números naturales. Razonando como hicimos con el Hotel de
-Hilbert en \olref[sfr][infinite][hilbert]{sec}, intuitivamente este
+Hilbert en la \olref[sfr][infinite][hilbert]{sec}, intuitivamente este
 primer elemento adicional no debería alterar el tipo de orden global.
 Por otra parte, al considerar $\omega \ordplus 1$, pensamos en el
 tipo de orden que se obtiene al colocar un elemento adicional

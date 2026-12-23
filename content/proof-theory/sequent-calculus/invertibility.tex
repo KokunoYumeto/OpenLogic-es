@@ -142,7 +142,7 @@ Tenemos
 \end{proof}
 
 \begin{prob}
-Dé la demostración de \olref{lem:G3c-invert} para \RightR{\lif}.
+Dé la demostración del \olref{lem:G3c-invert} para \RightR{\lif}.
 \end{prob}
 
 \begin{lem}\ollabel{lem:invert-quant}
@@ -161,7 +161,7 @@ $\lforall[x][!A(x)]$ o $\lexists[x][!A(x)]$, respectivamente.
 
 \begin{proof}
   Demostramos (1) y dejamos (2) como ejercicio. El argumento es similar a la
-  demostración de \olref{lem:G3c-invert}. En el paso inductivo hay de nuevo
+  demostración del \olref{lem:G3c-invert}. En el paso inductivo hay de nuevo
   dos casos. El caso en que $\lforall[x][!A(x)]$ es principal vuelve a ser
   rápido: la premisa de la última inferencia $\RightR{\lforall}$ tiene la
   forma requerida $\Gamma \Sequent \Delta, !A(a)$, y la subdemostración
@@ -169,7 +169,7 @@ $\lforall[x][!A(x)]$ o $\lexists[x][!A(x)]$, respectivamente.
   \pheight{\pi}$. Además, la condición de variable propia garantiza que $a$
   no aparece en $\Gamma$, $\Delta$ ni $\lforall[x][!A(x)]$. Puesto que
   podemos suponer que $\pi_1$ es regular, $\Subst{\pi_1}{c}{a}$ es
-  !!a{proof} de la misma !!{height} de $\Gamma \Sequent \Delta, !A(c)$ por
+  !!a{proof} de la misma !!{height} de $\Gamma \Sequent \Delta, !A(c)$ por el
   \olref[qua]{lem:subst-regular}.
 
   En el segundo caso, $\lforall[x][!A(x)]$ no es principal en la última
@@ -209,7 +209,7 @@ $\pheight{\pi_1'} \le \pheight{\pi_1}$ y $\pheight{\pi_2'} \le
 con $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'})+1 \le \pheight{\pi}$.
 \end{proof}
 
-\Olref{lem:G3c-invert} desempeña un papel importante en la demostración del
+El~\olref{lem:G3c-invert} desempeña un papel importante en la demostración del
 teorema de eliminación del corte. Pero también puede usarse para demostrar
 lo siguiente:
 
@@ -235,7 +235,7 @@ aplica si el secuente final es $!A, !A, \Gamma \Sequent \Delta$.
 
 Si $n>0$, $\pi$ termina con alguna regla~$R$. Si $!A$ no es principal en
 esta última inferencia, podemos obtener !!a{proof}~$\pi'$ como en la
-demostración de \olref{lem:G3c-invert}, aplicando la hipótesis de inducción a
+demostración del \olref{lem:G3c-invert}, aplicando la hipótesis de inducción a
 las subdemostraciones inmediatas de~$\pi$ y aplicando la misma regla~$R$ a las
 !!{proof}s resultantes. La hipótesis de inducción dice que, si existe
 !!a{proof} de !!{height}~$k<n$ de $\Pi \Sequent \Lambda, !D, !D$ o de $!D,
@@ -292,10 +292,10 @@ $\pi$ tiene la forma siguiente:
 \BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
 \DisplayProof
 \]
-Aplíquese \olref{lem:G3c-invert} a $\pi_1$ para obtener !!a{proof}~$\pi_1'$
+Aplíquese el \olref{lem:G3c-invert} a $\pi_1$ para obtener !!a{proof}~$\pi_1'$
 de $\Gamma \Sequent \Delta, !B, !B$. (También proporciona !!a{proof} de
 $\Gamma \Sequent \Delta, !C, !B$, pero no la necesitamos.) De manera
-análoga, al aplicar \olref{lem:G3c-invert} a~$\pi_2$ obtenemos
+análoga, al aplicar el \olref{lem:G3c-invert} a~$\pi_2$ obtenemos
 !!a{proof}~$\pi_2'$ de $\Gamma \Sequent \Delta, !C, !C$. Como la inversión
 de \RightR{\land} preserva la !!{height}, $\pheight{\pi_1'} \le
 \pheight{\pi_1} < \pheight{\pi}$ y $\pheight{\pi_2'} \le
@@ -331,11 +331,11 @@ Entonces $\pi$ termina en
 \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)], \lforall[x][!B(x)]$
 \DisplayProof
 \]
-Por \olref{lem:invert-quant}, existe !!a{proof}~$\pi_1'$ con
+Por el \olref{lem:invert-quant}, existe !!a{proof}~$\pi_1'$ con
 !!{height} $\le \pheight{\pi_1}$ de $\Gamma \fCenter \Delta, !B(c),
 !B(a)$ para todo~$c$ que no aparezca en $\Gamma \fCenter \Delta,
 \lforall[x][!B(x)], !B(a)$. Podemos suponer que $\pi_1'$ es regular; por
-tanto, por \olref[qua]{lem:subst-regular}, la !!{proof}
+tanto, por el \olref[qua]{lem:subst-regular}, la !!{proof}
 $\Subst{\pi_1'}{a}{c}$ es !!a{proof} de $\Gamma \fCenter \Delta, !B(a),
 !B(a)$ también de !!{height} $\le \pheight{\pi_1}$. Ahora se aplica la
 hipótesis de inducción y nos da !!a{proof}~$\pi_1''$ de $\Gamma \fCenter
@@ -376,13 +376,13 @@ con $\pheight{\pi'} \le \pheight{\pi}$.
 \end{proof}
 
 \begin{prob}
-Esboce la demostración de \olref{prop:G3c-cont-adm} para
+Esboce la demostración de la \olref{prop:G3c-cont-adm} para
 \LeftR{\Contraction}. Describa los casos en que $!A \ident (!B \land !C)$
 y $!A \ident (!B \lif !C)$.
 \end{prob}
 
 \begin{prob}
-Esboce la demostración de \olref{prop:G3c-cont-adm} para
+Esboce la demostración de la \olref{prop:G3c-cont-adm} para
 \LeftR{\Contraction} en los casos de cuantificadores restantes, es decir,
 cuando $!A \ident \lforall[x][!B(x)]$ y $!A \ident \lexists[x][!B(x)]$.
 \end{prob}

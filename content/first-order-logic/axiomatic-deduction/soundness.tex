@@ -39,11 +39,11 @@ demasiadas cosas. En consecuencia, establecer la corrección de un sistema de !!
 
 \begin{proof}
 \iftag{FOL}{Debemos verificar que todos los axiomas sean válidos. Por
-  ejemplo, consideremos el caso de \olref[qua]{ax:q1}: supongamos que $t$ es
+  ejemplo, consideremos el caso de la \olref[qua]{ax:q1}: supongamos que $t$ es
   !!{free for} $x$ en $!A$, y supongamos
   $\Sat{M}{\lforall[x][!A]}[s]$. Entonces, por la definición de satisfacción,
   para cada $\varAssign{s'}{s}{x}$ se cumple también $\Sat{M}{!A}[s']$, y en
-  particular se cumple cuando $s'(x) = \Value{t}{M}[s]$. Por
+  particular se cumple cuando $s'(x) = \Value{t}{M}[s]$. Por la
   \olref[syn][ext]{prop:ext-formulas},
   $\Sat{M}{\Subst{!A}{t}{x}}[s]$. Esto muestra que
   $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$.}{Construya las
@@ -70,7 +70,7 @@ ponens, entonces hay !!{formula}s $!B$ y $!B \lif !A$ en la
 !!{derivation} que termina en esas !!{formula}s (pues contienen al menos
 un paso menos justificado por una inferencia). Así, por hipótesis de
 inducción, $\Gamma \Entails !B$ y $\Gamma \Entails !B \lif !A$. Entonces
-$\Gamma \Entails !A$ por
+$\Gamma \Entails !A$ por el
 \iftag{FOL}
       {\olref[syn][sem]{thm:sem-deduction}}
       {\olref[pl][syn][sem]{thm:sem-deduction}}.
@@ -79,7 +79,7 @@ $\Gamma \Entails !A$ por
 \QR. Entonces ese paso tiene la forma $!C \lif \lforall[x][!B(x)]$ y
 hay un paso anterior $!C \lif !B(c)$ con $c$ que no aparece en $\Gamma$,
 $!C$ ni $\lforall[x][!B(x)]$. Por hipótesis de inducción, $\Gamma
-\Entails !C \lif !B(c)$. Por
+\Entails !C \lif !B(c)$. Por el
 \olref[syn][sem]{thm:sem-deduction}, $\Gamma \cup \{!C\} \Entails
 !B(c)$.
 
@@ -89,21 +89,21 @@ $\lforall[x][!B(x)]$ es !!a{sentence}, esto significa que debemos mostrar
 que, para toda asignación de variables~$s$, $\Sat{M}{!B(x)}[s]$
 (\olref[syn][ass]{prop:sat-quant}). Como $\Gamma \cup \{!C\}$
 consta enteramente de oraciones, $\Sat{M}{!D}[s]$ para toda $!D \in
-\Gamma$ por \olref[syn][ass]{defn:sat} y
-\olref[syn][ass]{defn:satisfaction}. Sea $\Struct{M'}$ como $\Struct{M}$,
+\Gamma$ por la \olref[syn][ass]{defn:sat} y
+la \olref[syn][ass]{defn:satisfaction}. Sea $\Struct{M'}$ como $\Struct{M}$,
 salvo que $\Assign{c}{M'} = s(x)$. Como $c$ no aparece en~$\Gamma$ ni
-en~$!C$, $\Sat{M'}{\Gamma \cup \{!C\}}$ por
+en~$!C$, $\Sat{M'}{\Gamma \cup \{!C\}}$ por el
 \olref[syn][ext]{cor:extensionality-sent}. Como $\Gamma \cup \{!C\}
 \Entails !B(c)$, $\Sat{M'}{!B(c)}$. Como $!B(c)$ es !!a{sentence},
-$\Sat{M'}{!B(c)}[s]$ por
+$\Sat{M'}{!B(c)}[s]$ por la
 \olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!B(x)}[s]$ si y solo
-si $\Sat{M'}{!B(c)}[s]$ por \olref[syn][ext]{prop:ext-formulas} (recuérdese
+si $\Sat{M'}{!B(c)}[s]$ por la \olref[syn][ext]{prop:ext-formulas} (recuérdese
 que $!B(c)$ es simplemente $\Subst{!B(x)}{c}{x}$). Por tanto,
-$\Sat{M'}{!B(x)}[s]$. Como $c$ no aparece en~$!B(x)$, por
+$\Sat{M'}{!B(x)}[s]$. Como $c$ no aparece en~$!B(x)$, por la
 \olref[syn][ext]{prop:extensionality}, $\Sat{M}{!B(x)}[s]$. Pero $s$
 era una asignación de variables arbitraria, de modo que
 $\Sat{M}{\lforall[x][!B(x)]}$. Así, $\Gamma \cup \{!C\} \Entails
-\lforall[x][!B(x)]$. Por \olref[syn][sem]{thm:sem-deduction}, $\Gamma
+\lforall[x][!B(x)]$. Por el \olref[syn][sem]{thm:sem-deduction}, $\Gamma
 \Entails !C \lif \lforall[x][!B(x)]$.
 
 El caso en que $!A$ está justificada por \QR{} pero tiene la forma
@@ -112,7 +112,7 @@ $\lexists[x][!B(x)] \lif !C$ se deja como ejercicio.}{}
 
 \tagprob{FOL}
 \begin{prob}
-  Complete la demostración de \olref[fol][axd][sou]{thm:soundness}.
+  Complete la demostración del \olref[fol][axd][sou]{thm:soundness}.
 \end{prob}
 \tagendprob
 
@@ -129,7 +129,7 @@ Si $\Gamma$ es satisfacible, entonces es consistente.
 \begin{proof}
 Demostramos la contraposición. Supongamos que $\Gamma$ no es consistente.
 Entonces $\Gamma \Proves \lfalse$; es decir, existe !!a{derivation} de
-$\lfalse$ a partir de~$\Gamma$. Por \olref{thm:soundness}, toda
+$\lfalse$ a partir de~$\Gamma$. Por el \olref{thm:soundness}, toda
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
 que satisfaga $\Gamma$ debe satisfacer~$\lfalse$. Como
 \iftag{FOL}{$\Sat/{M}{\lfalse}$ para toda
