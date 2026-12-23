@@ -23,14 +23,17 @@ demostración del teorema de completitud.
 
 \begin{proof}
 Existen conjuntos finitos $\Gamma_0 = \{!B_1, \dots, !B_n\}$ y $\Gamma_1
-  =\{!C_1, \dots, !C_n\} \subseteq \Gamma$ tales que
+  =\{!C_1, \dots, !C_m\} \subseteq \Gamma$ tales que
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
   \end{align*}
-  tienen !!{tableau}s cerrados. Usando la regla \Cut{} sobre $!A$, podemos
+  tienen !!{tableau}s cerrados. \iftag{FOL}{Como en la demostración de la
+  \olref[ptn]{prop:transitivity}, podemos suponer que ningún !!{constant}
+  usado como variable propia en uno de ellos aparece en los supuestos del
+  otro.}{} Usando la regla \Cut{} sobre $!A$, podemos
   combinarlos en un solo !!{tableau} cerrado que demuestra que $\Gamma_0
   \cup \Gamma_1$ es inconsistente. Como $\Gamma_0 \subseteq \Gamma$ y
   $\Gamma_1 \subseteq \Gamma$, se tiene $\Gamma_0 \cup \Gamma_1 \subseteq
@@ -57,18 +60,14 @@ Mediante la regla $\TRule{\True}{\lnot}$, este puede transformarse en un
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-Recíprocamente, si existe un !!{tableau} cerrado para el segundo conjunto,
-podemos transformarlo en un !!{tableau} cerrado para el primero eliminando toda fórmula
-que resulte de aplicar \TRule{\True}{\lnot} al primer supuesto~$\sFmla{\True}{\lnot !A}$, así como ese mismo supuesto, y añadiendo el
-supuesto $\sFmla{\False}{!A}$. En efecto, si una rama estaba cerrada porque
-contenía la conclusión de aplicar \TRule{\True}{\lnot} a
-$\sFmla{\True}{\lnot !A}$, es decir, $\sFmla{\False}{!A}$, la rama
-correspondiente del nuevo !!{tableau} también está cerrada. Si una rama del
-tableau anterior estaba cerrada porque contenía tanto el supuesto
-$\sFmla{\True}{\lnot !A}$ como $\sFmla{\False}{\lnot !A}$, podemos
-convertirla en una rama cerrada aplicando $\TRule{\False}{\lnot}$ a
-$\sFmla{\False}{\lnot !A}$ para obtener $\sFmla{\True}{!A}$. Esto cierra la
-rama, pues añadimos $\sFmla{\False}{!A}$ como supuesto.
+Recíprocamente, supongamos que existe un !!{tableau} cerrado para el
+segundo conjunto. Partimos de los supuestos del primero y aplicamos la regla
+\Cut{} sobre~$\lnot !A$. En la rama con $\sFmla{\True}{\lnot !A}$ están
+disponibles todos los supuestos del !!{tableau} cerrado, de modo que podemos
+añadir la parte de este situada debajo de sus supuestos, y toda rama se
+cierra. En la rama con $\sFmla{\False}{\lnot !A}$, aplicamos
+$\TRule{\False}{\lnot}$ para obtener $\sFmla{\True}{!A}$. Esta rama está
+cerrada, pues $\sFmla{\False}{!A}$ es uno de los supuestos.
 \end{proof}
 
 \begin{prob}
@@ -89,10 +88,9 @@ inconsistente.
   \]
   tiene un tableau cerrado. Sustitúyase el supuesto
   \sFmla{\False}{!A} por \sFmla{\True}{\lnot !A}, e insértese después de los
-  supuestos la conclusión de aplicar \TRule{\True}{\lnot} a
-  \sFmla{\False}{!A}. Toda !!{sentence} del !!{tableau} que se justificaba por
+  supuestos la conclusión de aplicar \TRule{\True}{\lnot} a \sFmla{\True}{\lnot !A}. Toda !!{sentence} del !!{tableau} que se justificaba por
   referencia a la línea~$1$ del !!{tableau} anterior queda ahora justificada
-  por referencia a la línea~$n+1$. Por tanto, si el !!{tableau} anterior era
+  por referencia a la línea~$n+2$. Por tanto, si el !!{tableau} anterior era
   cerrado, el nuevo también lo es. Este demuestra que $\Gamma$ es
   inconsistente, pues todos los supuestos están en~$\Gamma$.
 \end{proof}
@@ -119,30 +117,22 @@ inconsistente.
   produce dos ramas: una comienza con $\sFmla{\True}{!A}$ y la otra con
   $\sFmla{\False}{!A}$.
   
+  \iftag{FOL}{Como en la demostración de la \olref[ptn]{prop:transitivity},
+  podemos suponer que ningún !!{constant} usado como variable propia en uno
+  de los dos !!{tableau}s dados aparece en los supuestos del otro.}{}
   En el lado izquierdo, añádase la parte del primer !!{tableau} situada
   debajo de sus supuestos. Aquí toda aplicación de una regla sigue siendo
   correcta, pues están disponibles todos los supuestos del primer
   !!{tableau}, incluido $\sFmla{\True}{!A}$. Por tanto, toda rama situada
   debajo de $\sFmla{\True}{!A}$ se cierra.
-  
-  En el lado derecho, añádase la parte del segundo !!{tableau} situada debajo
-  de sus supuestos, eliminando los resultados de toda aplicación de~$\TRule{\True}{\lnot}$ a $\sFmla{\True}{\lnot !A}$. La conclusión de
-  aplicar $\TRule{\True}{\lnot}$ a $\sFmla{\True}{\lnot !A}$ es
-  $\sFmla{\False}{!A}$, que no obstante está disponible, pues es la
-  conclusión de la regla \Cut{} en el lado derecho del !!{tableau} combinado.
 
-  Si una rama del segundo tableau estaba cerrada porque contenía el
-  supuesto $\sFmla{\True}{\lnot !A}$ (que ya no aparece como supuesto en
-  el !!{tableau} combinado), así como $\sFmla{\False}{\lnot !A}$, podemos
-  aplicar $\TRule{\False}{\lnot}$ a $\sFmla{\False}{\lnot !A}$ para obtener
-  $\sFmla{\True}{!A}$. La rama correspondiente del !!{tableau} combinado
-  también se cierra ahora, pues contiene la conclusión derecha de la regla
-  \Cut{}, $\sFmla{\False}{!A}$. Si una rama del segundo !!{tableau} se cerró
-  por cualquier otro motivo, la rama correspondiente del !!{tableau}
-  combinado también se cierra, pues toda !!{signed formula} distinta de
-  $\sFmla{\True}{\lnot !A}$ que aparece en la rama del segundo !!{tableau}
-  anterior también aparece en la rama correspondiente del !!{tableau}
-  combinado.
+En el lado derecho, aplíquese de nuevo la regla \Cut{}, esta vez
+  sobre~$\lnot !A$. En la rama con $\sFmla{\True}{\lnot !A}$ están
+  disponibles todos los supuestos del segundo !!{tableau}, de modo que
+  podemos añadir la parte de este situada debajo de sus supuestos, y toda
+  rama se cierra. En la rama con $\sFmla{\False}{\lnot !A}$, aplíquese
+  $\TRule{\False}{\lnot}$ para obtener $\sFmla{\True}{!A}$. Esta rama está
+  cerrada, pues también contiene~$\sFmla{\False}{!A}$.
   \end{proof}
-
+  
 \end{document}

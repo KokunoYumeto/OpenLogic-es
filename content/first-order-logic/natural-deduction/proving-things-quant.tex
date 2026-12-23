@@ -19,7 +19,7 @@ Veamos cómo daríamos !!a{derivation} de la !!{formula} $\lexists[x][\lnot !A(x
 \DeduceC{$\lnot \lforall[x][!A(x)]$}
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
-\end{prooftree} Dado que no existe una regla obvia para aplicar a $\lnot \lforall[x][!A(x)]$, procederemos organizando la !!{derivation} para que podamos usar la regla \Elim{\lexists}. Aquí debemos prestar atención a la condición de variable propia y elegir una constante que no aparezca en $\lexists[x][!A(x)]$ ni en ningún supuesto del que dependa. (Sin embargo, como no aparece ningún !!{constant}, cualquier elección servirá.) \begin{prooftree}
+\end{prooftree} Dado que no existe una regla obvia para aplicar a $\lnot \lforall[x][!A(x)]$, procederemos organizando la !!{derivation} para que podamos usar la regla \Elim{\lexists}. Aquí debemos prestar atención a la condición de variable propia y elegir una constante que no aparezca en $\lexists[x][\lnot !A(x)]$, ni en la conclusión, ni en ningún otro supuesto !!{undischarged}. (Así pues, servirá cualquier !!{constant}~$a$ que no aparezca en~$!A(x)$.) \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
 \DeduceC{$\lnot \lforall[x][!A(x)]$}
@@ -53,7 +53,7 @@ Veamos cómo daríamos !!a{derivation} de la !!{formula} $\lexists[x][\lnot !A(x
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
 
-Es importante, especialmente cuando se trata de cuantificadores, volver a verificar en este punto que no se haya violado la condición de variable propia. Dado que la única regla que aplicamos que está sujeta a la condición de variable propia fue \Elim{\exists}, y la variable propia~$a$ no ocurre en ningún supuesto del que dependa, esta es una !!{derivation} correcta. \end{ex}
+Es importante, especialmente cuando se trata de cuantificadores, volver a verificar en este punto que no se haya violado la condición de variable propia. Dado que la única regla que aplicamos que está sujeta a la condición de variable propia fue \Elim{\exists}, y la variable propia~$a$ no ocurre ni en la conclusión ni en ningún supuesto del que dependa, esta es una !!{derivation} correcta. \end{ex}
 
 \begin{ex} En ocasiones podemos derivar !!a{formula} de otras !!{formula}s. En estos casos, es posible que tengamos supuestos no descargados. Es importante realizar un seguimiento de nuestros supuestos y del objetivo final.
 
@@ -64,7 +64,7 @@ Veamos cómo daríamos !!a{derivation} de la !!{formula} $\lexists[x][!C(x,b)]$ 
 \end{prooftree}
 
 Disponemos de dos premisas. Para usar la primera, es decir, intentar encontrar !!a{derivation} de $\lexists[x][!C(x, b)]$ a partir de $\lexists[x][(!A(x)
-  \land !B(x))]$ usaríamos la regla \Elim{\lexists}. Como tiene una condición de variable propia, aplicaremos esa regla primero. Obtenemos lo siguiente: \begin{prooftree}
+  \land !B(x))]$ usaríamos la regla \Elim{\lexists}. Como tiene una condición de variable propia, aplicaremos esa regla primero. Como los supuestos contienen el !!{constant}~$b$, tenemos que usar otro, por ejemplo~$a$. Obtenemos lo siguiente: \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
 \DeduceC{$\lexists[x][!C(x,b)]$}

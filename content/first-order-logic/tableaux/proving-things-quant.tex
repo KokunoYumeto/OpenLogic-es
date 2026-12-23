@@ -37,7 +37,8 @@ $\TRule{\False}{\lif}$:
 ]
 \end{oltableau}
 La siguiente línea que debemos tratar es la~$2$. Usamos
-$\TRule{\True}{\lexists}$. Esto exige un !!{constant} nuevo; como aún no aparece ningún !!{constant}, podemos elegir cualquiera, por ejemplo~$a$.
+$\TRule{\True}{\lexists}$. Esto exige un !!{constant} nuevo; sirve cualquiera que no aparezca
+en~$!A(x)$, por ejemplo~$a$.
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -212,7 +213,7 @@ cierra:
 \begin{ex}
 Construimos !!a{tableau} para el conjunto
 \[
-\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
+\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)]
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
 Como de costumbre, escribimos los supuestos:
@@ -277,7 +278,7 @@ Ambas !!{signed formula}s nuevas requieren reglas con condiciones de variable pr
   ]
 \end{oltableau}
 Para cerrar las ramas, tenemos que usar las !!{signed formula}s de las líneas
-$1$ y~$3$. Las reglas correspondientes (\TRule{\True}{\lforall} y
+$1$ y~$4$. Las reglas correspondientes (\TRule{\True}{\lforall} y
 \TRule{\False}{\lexists}) no tienen condiciones de variable propia, de modo
 que podemos elegir los términos adecuados. En este caso son $b$ y~$c$,
 respectivamente.

@@ -31,18 +31,17 @@ Dado que $\Gamma_0 \subseteq \Gamma$ y $\Gamma_1 \subseteq \Gamma$, $\Gamma_0 \c
 
 \begin{prop} \ollabel{prop:prov-incons} $\Gamma \Proves !A$ si y solo si $\Gamma \cup \{\lnot !A\}$ es inconsistente. \end{prop}
 
-\begin{proof} Primero supongamos $\Gamma \Proves !A$, es decir, hay !!a{derivation}~$\pi_0$ de $\Gamma \Sequent !A$. Al agregar una regla $\LeftR{\lnot}$, obtenemos !!a{derivation} de~$\lnot !A, \Gamma
-\Sequent \quad$, es decir, $\Gamma \cup \{\lnot !A\}$ es inconsistente.
+\begin{proof} Primero supongamos $\Gamma \Proves !A$, es decir, hay !!a{derivation}~$\pi_0$ de $\Gamma_0 \Sequent !A$ para algún $\Gamma_0 \subseteq \Gamma$ finito. Al agregar una regla $\LeftR{\lnot}$, obtenemos !!a{derivation} de~$\lnot !A, \Gamma_0 \Sequent \quad$, es decir, $\Gamma \cup \{\lnot !A\}$ es inconsistente.
 
-Si $\Gamma \cup \{\lnot !A\}$ es inconsistente, hay !!a{derivation}~$\pi_1$ de $\lnot !A, \Gamma \Sequent \quad$. La siguiente es !!a{derivation} de $\Gamma \Sequent !A$: \begin{prooftree}
+Si $\Gamma \cup \{\lnot !A\}$ es inconsistente, hay !!a{derivation}~$\pi_1$ de $\lnot !A, \Gamma_0 \Sequent \quad$ para algún $\Gamma_0 \subseteq \Gamma$ finito. La siguiente es !!a{derivation} de $\Gamma_0 \Sequent !A$: \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree} \end{proof}
 
 \begin{prob} Demuestre que $\Gamma \Proves \lnot !A$ si y solo si $\Gamma \cup \{!A\}$ es inconsistente. \end{prob}

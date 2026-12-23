@@ -21,7 +21,7 @@ En las reglas para~$\lforall$, $t$ es un término cerrado (es decir, un término
 
 Nuevamente, $t$ es un término cerrado, y $a$ es !!a{constant} que no aparece en la premisa $\lexists[x][!A(x)]$, en la conclusión~$!C$ ni en ningún supuesto que sea !!{undischarged} en las !!{derivation}s que terminan con las dos premisas (salvo los supuestos $!A(a)$). Llamamos a $a$ la \emph{variable propia} de la inferencia \Elim{\lexists}.
 
-La condición de que una variable propia no aparezca en las premisas ni en ningún supuesto que sea !!{undischarged} en las !!{derivation}s que conducen a las premisas de la inferencia \Intro{\lforall} o \Elim{\lexists} se denomina \emph{condición de variable propia}.
+Estas restricciones sobre~$a$ en las inferencias \Intro{\lforall} y \Elim{\lexists} se denominan \emph{condición de variable propia}.
 
 \begin{explain} Recordemos la convención de que cuando $!A$ es !!a{formula} con la !!{variable}~$x$ libre, lo indicamos escribiendo~$!A(x)$. En el mismo contexto, $!A(t)$ es la abreviatura de~$\Subst{!A}{t}{x}$. Entonces también podríamos escribir la regla $\Intro\lexists$ como: \begin{prooftree}
 \AxiomC{$\Subst{!A}{t}{x}$}
@@ -35,7 +35,7 @@ P}{t,x}]$ de~$\Atom{\Obj P}{t,t}$ es una aplicación correcta de~$\Intro\lexists
   \AxiomC{$\Discharge{!A(a)}{1}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[x][!A(x)]$}
-  \RightLabel{\Elim{\lexists}}
+  \DischargeRule{\Elim{\lexists}}{1}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree} Sin embargo, $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$.
 

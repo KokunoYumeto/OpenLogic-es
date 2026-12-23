@@ -32,8 +32,9 @@ Como todas estas propiedades de teoría de la demostración se definen mediante
 !!{tableau}s cerrados de uno u otro tipo, demostrar los puntos (1)--(3)
 anteriores exige demostrar algo acerca de las propiedades semánticas de los
 !!{tableau}s cerrados. Primero definiremos qué significa que !!a{signed
-  formula} sea satisfecha en una estructura y después demostraremos que, si un
-!!{tableau} está cerrado, ninguna estructura satisface todos sus supuestos.
+  formula} sea satisfecha en \iftag{FOL}{!!a{structure}}{!!a{valuation}} y después
+demostraremos que, si un !!{tableau} está cerrado, ninguna
+\iftag{FOL}{!!{structure}}{!!{valuation}} satisface todos sus supuestos.
 Los puntos (1)--(3) se siguen entonces como corolarios de este resultado.
 \end{explain}
 
@@ -64,9 +65,11 @@ las reglas de inferencia siempre produce un !!{tableau} satisfacible. Esto
 demostrará el teorema: todo !!{tableau} cerrado se obtiene aplicando reglas de
 inferencia al !!{tableau} que consta únicamente de supuestos de~$\Gamma$.
 Por tanto, si $\Gamma$ fuera satisfacible, cualquier !!{tableau} para él sería
-satisfacible. Sin embargo, un !!{tableau} cerrado evidentemente no es satisfacible: cada rama
-contiene tanto $\sFmla{\True}{!A}$ como $\sFmla{\False}{!A}$, y ninguna
-estructura puede satisfacer y no satisfacer~$!A$ al mismo tiempo.
+satisfacible. Sin embargo, un !!{tableau} cerrado evidentemente no es satisfacible: ninguna \iftag{FOL}{!!{structure}}{!!{valuation}} puede satisfacer a la vez
+$\sFmla{\True}{!A}$ y $\sFmla{\False}{!A}$.
+\iftag{prvTrue}{Tampoco puede satisfacer $\sFmla{\False}{\ltrue}$.}{}
+\iftag{prvFalse}{Tampoco puede satisfacer $\sFmla{\True}{\lfalse}$.}{}
+Por tanto, toda rama cerrada es insatisfacible.
 
 Supongamos que tenemos un !!{tableau} satisfacible, es decir, !!a{tableau} con
 al menos una rama satisfacible. Aplicar una regla de inferencia añade
@@ -76,9 +79,8 @@ regla en cuestión, esta sigue siendo una rama satisfacible en el !!{tableau}
 extendido, por lo que este último es satisfacible. Solo debemos considerar,
 pues, el caso en que se aplica una regla a una rama satisfacible.
 
-Sea $\Gamma$ el conjunto de !!{signed formula}s de esa rama y sea
-$\sFmla{S}{!A} \in \Gamma$ la !!{signed formula} a la que se aplica la
-regla. Si la regla no divide la rama, debemos demostrar que la rama extendida,
+Sea $\Gamma$ el conjunto de !!{signed formula}s de esa rama y, salvo en el caso de \Cut, sea $\sFmla{S}{!A} \in \Gamma$ la
+!!{signed formula} a la que se aplica la regla. Si la regla no divide la rama, debemos demostrar que la rama extendida,
 es decir, $\Gamma$ junto con las conclusiones de la regla, sigue siendo
 satisfacible. Si la regla divide la rama, debemos demostrar que al menos una
 de las dos ramas resultantes es satisfacible.
@@ -122,19 +124,19 @@ Primero consideramos las posibles inferencias que no dividen una rama.
 \iftag{FOL}{%
 \item La rama se extiende aplicando $\TRule{\True}{\lforall}$ a
   $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$. Esto produce una nueva
-  !!{signed formula}~$\sFmla{\True}{!A(t)}$ en la rama.
+  !!{signed formula}~$\sFmla{\True}{!B(t)}$ en la rama.
   Supongamos que $\Sat{M}{\Gamma}$, en particular,
-  $\Sat{M}{\lforall[x][!A(x)]}$. Por la
-  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!A(t)}$. En consecuencia,
-  $\Struct{M}$ satisface $\sFmla{\True}{!A(t)}$.
+  $\Sat{M}{\lforall[x][!B(x)]}$. Por la
+  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!B(t)}$. En consecuencia,
+  $\Struct{M}$ satisface $\sFmla{\True}{!B(t)}$.
 
 \item La rama se extiende aplicando $\TRule{\False}{\lforall}$ a
   $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$. Esto produce una nueva
-  !!{signed formula}~$\sFmla{\False}{!A(a)}$, donde $a$ es
+  !!{signed formula}~$\sFmla{\False}{!B(a)}$, donde $a$ es
   !!a{constant} que no aparece en~$\Gamma$. Como $\Gamma$ es satisfacible,
   existe una $\Struct{M}$ tal que $\Sat{M}{\Gamma}$, en particular
   $\Sat/{M}{\lforall[x][!B(x)]}$. Debemos demostrar que
-  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ es satisfacible. Para ello,
+  $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ es satisfacible. Para ello,
   definimos una~$\Struct{M'}$ adecuada como sigue.
 
   Por la \olref[syn][ass]{prop:sat-quant}, $\Sat/{M}{\lforall[x][!B(x)]}$
@@ -145,11 +147,11 @@ Primero consideramos las posibles inferencias que no dividen una rama.
   $\sFmla{\False}{!C} \in \Gamma$, $\Sat/{M'}{!C}$, ya que $a$ no aparece
   en~$\Gamma$.
 
-  Por la \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!A(x)}[s]$. Por la
-  \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!A(a)}[s]$. Como
-  $!A(a)$ es !!a{sentence}, por la
-  \olref[syn][ass]{prop:sentence-sat-true}, $\Sat/{M'}{!A(a)}$, es decir,
-  $\Struct{M'}$ satisface $\sFmla{\False}{!A(a)}$.
+  Por la \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!B(x)}[s]$. Por la
+  \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!B(a)}[s]$. Como
+  $!B(a)$ es !!a{sentence}, por la
+  \olref[syn][ass]{prop:sentence-sat-true}, $\Sat/{M'}{!B(a)}$, es decir,
+  $\Struct{M'}$ satisface $\sFmla{\False}{!B(a)}$.
 \item La rama se extiende aplicando $\TRule{\True}{\lexists}$ a
   $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$: ejercicio.
 \item La rama se extiende aplicando $\TRule{\False}{\lexists}$ a

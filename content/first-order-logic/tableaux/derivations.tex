@@ -29,11 +29,14 @@ siguientes:
 \item Las $n$ !!{signed formula}s situadas más arriba en el árbol son
   $\sFmla{S_i}{!A_i}$, una debajo de otra.
 \item Toda !!{signed formula} del árbol que no sea uno de los
-  supuestos se obtiene mediante una aplicación correcta de una regla de
-  inferencia a !!a{signed formula} de la rama situada por encima de ella.
+  supuestos se obtiene mediante una aplicación correcta de una regla de inferencia
+  sobre la rama situada por encima de ella; si la regla divide la rama, el
+  árbol contiene las dos ramas resultantes.
 \end{enumerate}
 Una rama de !!a{tableau} es \emph{cerrada} si y solo si contiene tanto
-$\sFmla{\True}{!A}$ como~$\sFmla{\False}{!A}$, y es \emph{abierta} en
+$\sFmla{\True}{!A}$ como~$\sFmla{\False}{!A}$\iftag{prvTrue}{, o si contiene
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, o si contiene
+$\sFmla{\True}{\lfalse}$}{}, y es \emph{abierta} en
 caso contrario. !!^a{tableau} en el que todas las ramas son cerradas es un
 \emph{!!{tableau} cerrado} (para su conjunto de supuestos). Si
 !!a{tableau} no es cerrado, es decir, si contiene al menos una rama abierta,
@@ -44,10 +47,12 @@ es \emph{abierto}.
   Todo conjunto de supuestos constituye por sí solo !!a{tableau}, pero
   por lo general no será cerrado. (Evidentemente, solo es cerrado si los
   supuestos ya contienen un par de !!{signed formula}s
-  $\sFmla{\True}{!A}$ y~$\sFmla{\False}{!A}$.)
+  $\sFmla{\True}{!A}$ y~$\sFmla{\False}{!A}$\iftag{prvTrue}{, o
+  $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, o
+  $\sFmla{\True}{\lfalse}$}{}.)
 
   A partir de !!a{tableau} (abierto o cerrado) podemos obtener uno nuevo y
-  mayor aplicando una de las reglas de inferencia a !!a{signed formula}~$\sFmla{S}{!A}$ que aparezca en él. La regla añadirá una o más !!{signed formula}s al final de cualquier rama que contenga la aparición de~$!A$ a la que
+  mayor aplicando una de las reglas de inferencia a !!a{signed formula}~$\sFmla{S}{!A}$ que aparezca en él. La regla añadirá una o más !!{signed formula}s al final de cualquier rama que contenga la aparición de~$\sFmla{S}{!A}$ a la que
   aplicamos la regla.
 
   Por ejemplo, considérese el supuesto $\sFmla{\True}{!A \land \lnot

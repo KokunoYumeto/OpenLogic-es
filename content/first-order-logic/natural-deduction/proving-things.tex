@@ -38,7 +38,7 @@ Ahora necesitamos completar los pasos desde el supuesto $!A \land !B$ hasta $!A$
 Comenzamos escribiendo la conclusión deseada en la parte inferior de la !!{derivation}. \begin{prooftree}
 \AxiomC{}
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
-\end{prooftree} Para encontrar una regla lógica que pueda darnos esta conclusión, observamos las conectivas lógicas en la conclusión: $\lnot$, $\lor$ y $\lif$. Por el momento solo nos importa la primera aparición de $\lif$ porque es el !!{main operator} de la !!{sentence} al final de la derivación, mientras que $\lnot$, $\lor$ y la segunda aparición de $\lif$ quedan dentro del alcance de otra conectiva, por lo que nos ocuparemos de ellas más adelante. Por tanto, comenzamos con la regla \Intro{\lif}. Una aplicación correcta debe verse así: \begin{prooftree}
+\end{prooftree} Para encontrar una regla lógica que pueda darnos esta conclusión, observamos las conectivas lógicas en la conclusión: $\lnot$, $\lor$ y $\lif$. Por el momento solo nos importa la primera aparición de $\lif$ porque es el !!{main operator} de la conclusión, mientras que $\lnot$, $\lor$ y la segunda aparición de $\lif$ quedan dentro del alcance de otra conectiva, por lo que nos ocuparemos de ellas más adelante. Por tanto, comenzamos con la regla \Intro{\lif}. Una aplicación correcta debe verse así: \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \DeduceC{$!A \lif !B$}
 \DischargeRule{\Intro{\lif}}{1}
@@ -72,7 +72,7 @@ En cada una de las dos ramas de la derecha, queremos !!{derive} $!A
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 
-Para las dos partes que faltan de la !!{derivation}, necesitamos !!{derivation}s de $!B$ de $\lnot !A$ y $!A$ en el medio, y de $!A$ y $!B$ a la izquierda.  Comencemos por el primer caso. $\lnot
+Para las dos partes que faltan de la !!{derivation}, necesitamos !!{derivation}s de $!B$ de $\lnot !A$ y $!A$ en el medio, y de $!A$ y $!B$ a la derecha.  Comencemos por el primer caso. $\lnot
 !A$ y $!A$ son las dos premisas de \Elim{\lnot}: \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
 \AxiomC{$\Discharge{!A}{3}$}
