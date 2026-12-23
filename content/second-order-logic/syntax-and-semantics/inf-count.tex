@@ -61,14 +61,14 @@ Un conjunto $M$ es !!{enumerable} si existe una enumeración
 \[
 m_0, m_1, m_2, \dots
 \]
-de sus !!{element}s (sin repeticiones, pero posiblemente finita). Tal
-enumeración existe si y solo si hay !!a{element} $z \in M$ y una función
+de sus !!{element}s (sin repeticiones, pero posiblemente finita). Para
+$M$ no vacío, tal enumeración existe si y solo si hay !!a{element} $z \in M$ y una función
 $f\colon M \to M$ tales que $z$, $f(z)$, $f(f(z))$, \dots, son todos los
 !!{element}s de~$M$. En efecto, si la enumeración existe, $z = m_0$ y
 $f(m_k) = m_{k+1}$ (o $f(m_k) = m_k$ si $m_k$ es el último !!{element} de
 la enumeración) son el !!{element} y la función requeridos. Por otra parte,
-si existen tales $z$ y $f$, entonces $z$, $f(z)$, $f(f(z))$, \dots, es una
-enumeración de~$M$, y $M$ es !!{enumerable}. Podemos expresar la existencia
+si existen tales $z$ y $f$, entonces, eliminando las repeticiones de $z$,
+$f(z)$, $f(f(z))$, \dots, se obtiene una enumeración de~$M$, y $M$ es !!{enumerable}. Podemos expresar la existencia
 de $z$ y~$f$ en la lógica de segundo orden para producir una !!{sentence}
 que es verdadera en !!a{structure} si y solo si la !!{structure} es
 !!{enumerable}:
@@ -85,7 +85,8 @@ $\Sat{M}{\fn{Count}}$ si y solo si $\Domain{M}$ es !!{enumerable}.
 \begin{proof}
 Supongamos que $\Domain{M}$ es !!{enumerable}, y sea $m_0$, $m_1$, \dots,
 una enumeración. Eliminando las repeticiones podemos garantizar que ningún
-$m_k$ aparezca dos veces. Definamos $f(m_k) = m_{k+1}$ y tomemos
+$m_k$ aparezca dos veces. Definamos $f(m_k) = m_{k+1}$ (o $f(m_k) = m_k$ si $m_k$ es el último
+!!{element} de la enumeración) y tomemos
 $s(z) = m_0$ y $s(u) = f$. Demostramos que
 \[
 \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])

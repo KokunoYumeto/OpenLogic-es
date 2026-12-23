@@ -32,10 +32,13 @@ lógica de segundo orden.
 Sea $!A$ !!a{sentence} del lenguaje de la aritmética. $\Sat{N}{!A}$ si y
 solo si $\Th{PA^2} \Entails !A$. Sea $!P$ la conjunción de los nueve axiomas
 de~$\Th{PA^2}$. $\Th{PA^2} \Entails !A$ si y solo si
-$\Entails !P \lif !A$, es decir, $\Sat{M}{!P \lif !A}$. Consideremos ahora
+$\Entails !P \lif !A$, es decir, $\Sat{M}{!P \lif !A}$ para toda
+!!{structure}~$\Struct{M}$. Consideremos ahora
 la !!{sentence}
 $\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]$
-que resulta de sustituir $\Obj{0}$ por $z$, $\prime$ por la variable de
+que resulta de renombrar primero las variables ligadas de modo que $z$, $u$,
+$u'$, $u''$ y~$L$ no aparezcan en~$!P$ ni en~$!A$, y de sustituir después
+$\Obj{0}$ por $z$, $\prime$ por la variable de
 función unaria $u$, $+$ y $\times$ por las variables de función binaria $u'$ y $u''$, respectivamente, y $<$ por la variable de
 relación binaria~$L$, y de cuantificar universalmente. Es una
 oración válida de la lógica de segundo orden pura si y solo si la oración

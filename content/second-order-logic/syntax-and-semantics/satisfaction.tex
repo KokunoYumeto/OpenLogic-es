@@ -69,23 +69,23 @@ segundo orden $X$ o $u$.)
   Si $s$ es una asignación de variables para !!a{structure}~$\Struct M$
   y $m \in \Domain{M}$, entonces la asignación~$\Subst{s}{m}{x}$ es la
   asignación de variables definida por
-  \[\Subst{s}{m}{y} = \begin{cases}
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{si } y \ident x\\
     s(y) & \text{en otro caso},
   \end{cases}\]
   Si $X$ es una !!{variable} de relación de $n$ argumentos y $M \subseteq
   \Domain{M}^n$, entonces $\Subst{s}{M}{X}$ es la asignación de variables
   definida por
-  \[\Subst{s}{M}{y} = \begin{cases}
-    M & \text{si } y \ident X\\
-    s(y) & \text{en otro caso}. 
+  \[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{si } Y \ident X\\
+    s(Y) & \text{en otro caso}.
   \end{cases}\]
   Si $u$ es una !!{variable} de función de $n$ argumentos y
   $f\colon \Domain{M}^n \to \Domain{M}$, entonces $\Subst{s}{f}{u}$ es la
   asignación de variables definida por
-  \[\Subst{s}{f}{y} = \begin{cases}
-    f & \text{si } y \ident u\\
-    s(y) & \text{en otro caso}.
+  \[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{si } v \ident u\\
+    s(v) & \text{en otro caso}.
   \end{cases}\]
   En cada caso, $y$ puede ser cualquier !!{variable} de primer o de segundo
   orden.
@@ -125,9 +125,9 @@ adiciones:
     \Atom{Y}{z})]$. No contiene cuantificadores de segundo orden, pero sí
   contiene las !!{variable}s de segundo orden $X$ y~$Y$ (que aquí se
   entienden como unarias). La !!{sentence} de primer orden correspondiente
-  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ afirma que todo lo
-  que pertenece a la interpretación de~$P$ no pertenece a la interpretación
-  de~$R$, y viceversa. En !!a{structure}, la interpretación de
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ afirma que cada
+  objeto pertenece a la interpretación de~$P$ si y solo si no pertenece a la
+  interpretación de~$R$. En !!a{structure}, la interpretación de
   !!a{predicate}~$P$ viene dada por la interpretación~$\Assign{P}{M}$. Pero,
   para las !!{variable}s de segundo orden como $X$ y~$Y$, la interpretación
   no la proporciona la propia !!{structure}, sino una asignación de
@@ -138,8 +138,8 @@ adiciones:
   variables~$s$.
 
   $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$
-  cuando los !!{element}s de~$s(X)$ no son !!{element}s de~$s(Y)$, y
-  viceversa, es decir, si y solo si $s(Y) = \Domain{M} \setminus s(X)$.
+  si y solo si todo objeto está en exactamente uno de~$s(X)$ y~$s(Y)$, es
+  decir, si y solo si $s(Y) = \Domain{M} \setminus s(X)$.
   Por ejemplo, tómese $\Domain{M} = \{1, 2, 3\}$. Como no intervienen
   !!{predicate}s, !!{function}s ni !!{constant}s, lo único pertinente es el
   dominio de~$\Struct{M}$. Ahora bien, para $s_1(X) = \{1, 2\}$ y
@@ -207,8 +207,9 @@ adiciones:
   definir las demás conectivas:
   \begin{enumerate}
     \item Demuestre que en la lógica de segundo orden $!A \land !B$ es
-    equivalente a $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
-    \lforall[x][X(x)])]$.
+    equivalente a $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$, donde la variable de relación unaria~$X$ no
+    aparece libre en~$!A$ ni en~$!B$.
     \item Encuentre una fórmula de segundo orden que use solo $\lforall$ y
     $\lif$ y sea equivalente a $!A \lor !B$.
   \end{enumerate}

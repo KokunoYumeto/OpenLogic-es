@@ -63,7 +63,7 @@ expresa que $s(x)$, mediante $s(R)$, codifica $s(Z)$. La
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 expresa que $s(Y)$ codifica mediante $s(R)$ el conjunto potencia de~$s(X)$;
 es decir, los elementos de $s(Y)$ codifican mediante $s(R)$ exactamente los
@@ -98,7 +98,8 @@ de la recta numérica real,~$\Real$. Si el !!{domain} es suficientemente
 grande para codificar el conjunto potencia de un conjunto !!{denumerable},
 podemos expresar que un conjunto tiene el tamaño del continuo afirmando que
 es equinumeroso con cualquier conjunto~$Y$ que codifique el
-conjunto potencia de un conjunto~$X$ de tamaño~$\aleph_0$. (Si el dominio no es
+conjunto potencia de un conjunto~$X$ de tamaño~$\aleph_0$ y en el que no haya
+dos !!{element}s que codifiquen el mismo conjunto. (Si el dominio no es
 suficientemente grande, es decir, si no contiene ningún subconjunto
 equinumeroso con~$\Real$, tampoco puede haber ninguna relación que
 codifique~$\Pow{X}$.)
@@ -123,14 +124,14 @@ expresa que $\cardeq{s(Y)}{\Real}$.
   aunque puede ser mayor (si varios elementos de $s(Y)$ codifican el mismo
   subconjunto de~$X$). El último miembro de la conjunción excluye esta
   posibilidad, pues exige que la asociación entre los elementos de $s(Y)$ y
-  los subconjuntos de $s(Z)$ mediante $s(R)$ sea !!{injective}.
+  los subconjuntos de $s(X)$ mediante $s(R)$ sea !!{injective}.
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ si y solo si
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
-          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
         \end{multline*}
   \end{prop}
 
