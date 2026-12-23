@@ -30,8 +30,7 @@ configuración de entrada de una ejecución de la máquina~$M'$. Para obtener
 una sola máquina de Turing $M \frown M'$ que haga esto, procédase como
 sigue:
 \begin{enumerate}
-    \item Renumérense (o vuélvanse a etiquetar) todos los estados~$Q'$ de
-    ~$M'$ de modo que $M$ y~$M'$ no tengan ningún estado en común
+    \item Renumérense (o vuélvanse a etiquetar) todos los estados~$Q'$ de~$M'$ de modo que $M$ y~$M'$ no tengan ningún estado en común
     ($Q \cap Q' = \emptyset$).
     \item Los estados de $M \frown M'$ son $Q \cup Q'$.
     \item El alfabeto de la cinta es $\Sigma \cup \Sigma'$.
@@ -108,8 +107,7 @@ leyendo la primera marca de la salida de la máquina de suma.
 \]
 Ahora resulta fácil duplicar la entrada: solo tenemos que conectar la
 máquina duplicadora al estado~$q_4$. Esto exige cambiar el nombre de los
-estados de la máquina duplicadora para que comiencen en~$q_4$ en lugar de
-~$q_0$; así no terminamos con dos estados iniciales. El diagrama final
+estados de la máquina duplicadora para que comiencen en~$q_4$ en lugar de~$q_0$; así no terminamos con dos estados iniciales. El diagrama final
 debería tener el aspecto de \olref{fig:combined}.
 \begin{figure}
 \[
@@ -159,8 +157,7 @@ debería tener el aspecto de \olref{fig:combined}.
 \end{prop}
 
 \begin{proof}
-    Como $M$ es disciplinada, cuando se detiene con salida
-    ~$f(n_1,\dots,n_k) = m$, el cabezal examina la casilla~$1$. Si ahora
+    Como $M$ es disciplinada, cuando se detiene con salida~$f(n_1,\dots,n_k) = m$, el cabezal examina la casilla~$1$. Si ahora
     entramos en el estado inicial de~$M'$, la máquina se detendrá con salida
     $f'(m)$, examinando de nuevo la casilla~$1$. También se satisfacen las
     demás condiciones de \olref[dis]{defn:disciplined}.

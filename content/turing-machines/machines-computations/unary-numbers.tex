@@ -42,8 +42,7 @@ requiere una máquina que comience con dos bloques de $\TMstroke$ de
 longitudes $n$ y~$m$ en la cinta y se detenga con un bloque formado por
 $n+m$~$\TMstroke$. Los dos bloques de entrada de~$\TMstroke$ están
 separados por un~$\TMblank$, por lo que un método consistiría en escribir
-una marca en la casilla que contiene el $\TMblank$ y borrar el último
-~$\TMstroke$.
+una marca en la casilla que contiene el $\TMblank$ y borrar el último~$\TMstroke$.
 \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -133,12 +132,10 @@ Una segunda posibilidad para computar $f(x) = 2x$ consiste en conservar la
 máquina duplicadora original, pero añadir al final estados e instrucciones
 que desplacen el bloque duplicado de marcas hasta el extremo izquierdo de
 la cinta. La máquina de \olref{fig:mover} hace precisamente esta última
-parte: cuando se inicia sobre una cinta formada por un bloque de
-~$\TMblank$ seguido por un bloque de~$\TMstroke$ (y con el cabezal situado
+parte: cuando se inicia sobre una cinta formada por un bloque de~$\TMblank$ seguido por un bloque de~$\TMstroke$ (y con el cabezal situado
 en cualquier punto del bloque de~$\TMblank$), borra los $\TMstroke$ uno a
 uno y los escribe al comienzo de la cinta. Para poder saber cuándo ha
-terminado, marca primero el final del bloque de $\TMstroke$ con un símbolo
-~$\TMendtape$, que se elimina al final. Hemos comenzado a numerar los
+terminado, marca primero el final del bloque de $\TMstroke$ con un símbolo~$\TMendtape$, que se elimina al final. Hemos comenzado a numerar los
 estados en~$q_6$ para que puedan añadirse a la máquina duplicadora. Solo se
 necesita una instrucción adicional $\delta(q_0, \TMblank) =
 \tuple{q_6,\TMblank,\TMstay}$, es decir, una flecha de~$q_0$ a~$q_6$

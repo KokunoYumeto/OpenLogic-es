@@ -31,8 +31,7 @@ instrucción:
 \]
 Recuérdese que la máquina de Turing tiene un cabezal de lectura y escritura
 y una cinta en la que está escrita la entrada. La instrucción puede leerse
-como \emph{si se lee un~$\TMblank$ en el estado $q_0$, escribir un
-~$\TMstroke$, desplazarse a la derecha y pasar al estado $q_1$}. Esto
+como \emph{si se lee un~$\TMblank$ en el estado $q_0$, escribir un~$\TMstroke$, desplazarse a la derecha y pasar al estado $q_1$}. Esto
 equivale a que la función de transición aplique $\tuple{q_0, \TMblank}$ a
 $\tuple{q_1, \TMstroke, \TMright}$.
 \end{explain}
@@ -129,8 +128,7 @@ la cinta:
 \[
 \TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
 \]
-La máquina ha rebasado ya todos los $\TMstroke$ y está leyendo un
-~$\TMblank$ en el estado~$q_1$. Como muestra el diagrama, hay una
+La máquina ha rebasado ya todos los $\TMstroke$ y está leyendo un~$\TMblank$ en el estado~$q_1$. Como muestra el diagrama, hay una
 instrucción de la forma $\delta(q_1, \TMblank) =\tuple{q_1, \TMblank,
 \TMright}$. Puesto que la cinta está llena de $\TMblank$ indefinidamente
 hacia la derecha, la máquina seguirá ejecutando esta instrucción
@@ -206,8 +204,7 @@ Hasta ahora solo hemos considerado máquinas que leen y aceptan entradas.
 Sin embargo, las máquinas de Turing tienen capacidad tanto para leer como
 para escribir. Un ejemplo de una máquina de este tipo (aunque hay
 muchísimos) es un \emph{duplicador}. Un duplicador, cuando se inicia con un
-bloque de~$n$ $\TMstroke$ en la cinta, produce como salida un bloque de
-~$2n$ $\TMstroke$.
+bloque de~$n$ $\TMstroke$ en la cinta, produce como salida un bloque de~$2n$ $\TMstroke$.
 \end{explain}
 
 \begin{ex}

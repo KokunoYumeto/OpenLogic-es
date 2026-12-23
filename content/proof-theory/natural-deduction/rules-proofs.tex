@@ -116,8 +116,7 @@ Las reglas de los cuantificadores son un poco más complicadas. Por ejemplo, las
 regla \Intro{\lexists}, la premisa es~$!A(t)$, donde $t$~es un término cerrado,
 es decir, un término sin variables. Una inferencia de este tipo es
 correcta---es decir, coincide con la regla esquemática \Intro{\lexists}---si
-existen alguna !!{formula}~$!A$, alguna variable~$x$ y algún término cerrado
-~$t$ tales que la conclusión sea $\lexists[x][!A]$ y la premisa
+existen alguna !!{formula}~$!A$, alguna variable~$x$ y algún término cerrado~$t$ tales que la conclusión sea $\lexists[x][!A]$ y la premisa
 sea~$\Subst{!A}{t}{x}$. \Elim{\lexists} nos permite descargar
 supuestos de la forma~$!A(c)$, es decir, para cada inferencia existe
 algún !!{constant}~$c$, y pueden descargarse supuestos de la forma $\Subst{!A}{c}{x}$.
