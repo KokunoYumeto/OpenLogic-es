@@ -38,8 +38,10 @@ clean-all:
 
 index.html: FORCE_MAKE
 	cp INDEX.md index-es.md
-	echo "<h2>Partes, capítulos, secciones</h2>" >> index-es.md
-	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-es.pdf>/g' >> index-es.md
+# The list of every part, chapter and section is left out: its links need a PDF of every section (make everything).
+# To print it again, take the # off the next two lines.
+#	echo "<h2>Partes, capítulos, secciones</h2>" >> index-es.md
+#	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-es.pdf>/g' >> index-es.md
 	echo "<p>Revisión de Git <code>" >> index-es.md
 	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index-es.md
 	grep authsdate .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/(\1)/' >> index-es.md
