@@ -15,9 +15,9 @@ naturales son recursivas primitivas. Por ejemplo, considérese la relación
 «$x$ divide a $y$», que se escribe $x \mid y$. La relación $x \mid y$ se
 cumple si la división de $y$ entre~$x$ es posible sin resto, es decir, si
 $y$ es un múltiplo entero de~$x$. (Si no se cumple, es decir, si el resto
-al dividir $x$ entre $y$ es $> 0$, escribimos $x \nmid y$.) En otras
+al dividir $y$ entre $x$ es $> 0$, escribimos $x \nmid y$.) En otras
 palabras, $x \mid y$ si y solo si, para algún~$z$, $x \cdot z = y$.
-Evidentemente, todo $z$ de este tipo, si existe, debe ser $\leq y$. Por tanto, $x \mid y$
+Evidentemente, si existe un $z$ de este tipo, hay uno que es $\leq y$. Por tanto, $x \mid y$
 si y solo si, para algún $z \le y$, $x \cdot z = y$. Podemos definir la
 relación $x \mid y$ mediante cuantificación existencial acotada a partir
 de $=$ y la multiplicación:
@@ -64,7 +64,8 @@ Esto demuestra que $\fn{nextPrime}(x)$ y, por tanto, $p(x)$ son recursivas
 primitivas (y no meramente computables).
 
 (Para quien tenga curiosidad, he aquí una demostración breve del teorema
-de Euclides. Supóngase que $p_n$ es el mayor primo $\le x$ y considérese el
+de Euclides. Para $x=0$ o $x=1$, el primo $2$ tiene la propiedad requerida. En
+caso contrario, supóngase que $p_n$ es el mayor primo $\le x$ y considérese el
 producto $p = p_0\cdot p_1 \cdot \dots \cdot p_n$ de todos los primos
 $\le x$. O bien $p+1$ es primo, o bien hay un primo entre $x$ y~$p+1$.
 ¿Por qué? Supóngase que $p+1$ no es primo. Entonces algún número primo

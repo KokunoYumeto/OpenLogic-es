@@ -147,7 +147,11 @@ número~$x$. Entonces $s$ tiene a lo sumo $k$ factores primos, cada uno a lo
 sumo~$p_{k-1}$ y cada uno elevado, como máximo, a $x+1$ en la
 factorización prima de~$s$. En otras palabras, si definimos
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) =
+\begin{cases}
+1 & \text{si $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{si $k>0$},
+\end{cases}
 \]
 entonces el código numérico de la secuencia~$s$ descrita arriba es, a lo
 sumo, $\fn{sequenceBound}(x,k)$.
@@ -162,8 +166,9 @@ buscar. Sirve la expresión siguiente:
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -186,7 +191,8 @@ propiedad
 \begin{prop}
   \ollabel{prop:subseq}
   La función $\fn{subseq}(s, i, n)$, que devuelve la subsecuencia de $s$ de
-  longitud~$n$ que comienza en el elemento situado en la posición $i$, es
+  longitud~$n$ que comienza en el elemento situado en la posición $i$, o
+  $0$ si no hay ninguna, es
   recursiva primitiva.
 \end{prop}
 

@@ -14,7 +14,7 @@ Ahora estamos preparados para utilizar el modelo canónico para establecer la co
 \begin{defn} Un modelo $\mModel{M}$ \emph{determina} una lógica modal normal~$\Sigma$ precisamente cuando $\mSat{M}{!A}$ si y solo si $\Sigma
   \Proves !A$, para todas las !!{formula}s~$!A$. \end{defn}
 
-\begin{thm}[Determinación]\ollabel{thm:determination} $\mSat{M^\Sigma}{!A}$ si y solo si $\Sigma \Proves !A$. \end{thm}
+\begin{thm}[Determinación]\ollabel{thm:determination} Sea $\Sigma$ una lógica modal normal consistente. Entonces $\mSat{M^\Sigma}{!A}$ si y solo si $\Sigma \Proves !A$. \end{thm}
 
 \begin{proof} Si $\mSat{M^\Sigma}{!A}$, entonces para cada conjunto $\Sigma$-consistente completo $\Delta$, tenemos $\mSat{M^\Sigma}{!A}[\Delta]$. Por lo tanto, por el lema de verdad, $!A \in
   \Delta$ para cada conjunto $\Sigma$-consistente completo $\Delta$, de donde, por el \olref[lin]{cor:provability-characterization} (con $\Gamma =

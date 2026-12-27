@@ -79,16 +79,16 @@ $(1) \Rightarrow (2)$: Dada $f$, defínase $g$ mediante $g(x,y) \simeq
 \fn{Un}(f(x),y)$. Úsese (1) para obtener un índice~$e$ tal que, para
 todo~$y$,
 \begin{align*}
-\cfind{e}(y) & = \fn{Un}(f(e),y) \\
-& = \cfind{f(e)}(y).
+\cfind{e}(y) & \simeq \fn{Un}(f(e),y) \\
+& \simeq \cfind{f(e)}(y).
 \end{align*}
 
 $(2) \Rightarrow (1)$: Dada $g$, úsese el teorema $s$-$m$-$n$ para obtener
 $f$ tal que, para todos $x$ e~$y$, $\cfind{f(x)}(y) \simeq g(x,y)$.
 Úsese (2) para obtener un índice~$e$ tal que
 \begin{align*}
-\cfind{e}(y) & = \cfind{f(e)}(y) \\
-& = g(e,y).
+\cfind{e}(y) & \simeq \cfind{f(e)}(y) \\
+& \simeq g(e,y).
 \end{align*}
 Esto concluye la demostración.
 \end{proof}
@@ -215,8 +215,8 @@ comprender por qué funciona.
 \begin{digress}
 La misma idea puede usarse para obtener un combinador de «punto fijo».
 Supóngase que se tiene un término lambda $g$ y se quiere otro término $k$
-con la propiedad de que $k$ sea $\beta$-equivalente a $gk$. Defínanse los
-términos
+con la propiedad de que $k$ sea $\beta$-equivalente a $gk$. Elíjase
+$x$ de modo que no esté libre en $g$ y defínanse los términos
 \[
 \fn{diag}(x) = xx
 \]

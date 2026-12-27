@@ -87,8 +87,8 @@ dos últimos casos, solo mostramos la implicación de izquierda a derecha del
     \]
     Para $i = 1$, \dots,~$k$, $\Value{t_i}{M}[s_1] =
     \Value{t_i}{M}[s_2]$ por la \olref{prop:valindep}. Por tanto, también
-    tenemos $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2]
-    \rangle \in \Assign{R}{M}$ y, en consecuencia,
+    tenemos $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}$ y, en consecuencia,
     $\Sat{M}{\indfrm}[s_2]$.}
 \item
   \indcase{!A}{\eq[t_1][t_2]}{supóngase $\Sat{M}{\indfrm}[s_1]$.
@@ -96,7 +96,7 @@ dos últimos casos, solo mostramos la implicación de izquierda a derecha del
     \begin{align*}
       \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
       & \text{(por la \olref{prop:valindep})} \\
-      & = \Value{t_2}{M}[s_1] 
+      & = \Value{t_2}{M}[s_1]
       & \text{(pues $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
       &= \Value{t_2}{M}[s_2]
       & \text{(por la \olref{prop:valindep}),}
@@ -104,7 +104,9 @@ dos últimos casos, solo mostramos la implicación de izquierda a derecha del
     de modo que $\Sat{M}{\eq[t_1][t_2]}[s_2]$.}
 \end{enumerate}
 
-Supóngase ahora que $\Sat{M}{!B}[s_1]$ si y solo si $\Sat{M}{!B}[s_2]$ para todas las !!{formula}s $!B$ menos complejas que~$!A$. El paso inductivo procede por
+Supóngase ahora que, para todas las !!{formula}s $!B$ menos complejas que~$!A$
+y todas las asignaciones de variables $s_1$, $s_2$ que coinciden en las
+variables libres de~$!B$, $\Sat{M}{!B}[s_1]$ si y solo si $\Sat{M}{!B}[s_2]$. El paso inductivo procede por
 casos determinados por el operador principal de~$!A$. En cada caso,
 mostramos solo la implicación de izquierda a derecha del !!{biconditional};
 la demostración de la implicación recíproca es simétrica. En todos los casos,
@@ -179,8 +181,9 @@ inducción se aplica a~$!B$.
       para todo $m \in \Domain{M}$, $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$.
       Queremos mostrar que también, para todo $m \in \Domain{M}$,
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$. Sea, pues, $m \in \Domain{M}$
-      arbitrario, y considérense $s_1' = \Subst{s}{m}{x}$ y
-      $s_2' = \Subst{s}{m}{x}$. Tenemos $\Sat{M}{!B}[s_1']$. Las variables
+      arbitrario, y considérense $s_1' = \Subst{s_1}{m}{x}$ y
+      $s_2' =
+      \Subst{s_2}{m}{x}$. Tenemos $\Sat{M}{!B}[s_1']$. Las variables
       libres de~$!B$ se encuentran entre $x_1$, \dots, $x_n$ y $x$.
       $s_1'(x_i) = s_2'(x_i)$ porque $s_1'$ y $s_2'$ son variantes
       respecto de~$x$ de $s_1$ y~$s_2$, respectivamente, y por hipótesis
@@ -279,7 +282,8 @@ Demuestre la \olref[fol][syn][ass]{prop:sat-quant}.
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
-Supóngase que $\Lang L$ es un lenguaje sin !!{function}s. Dados
+Supóngase que $\Lang L$ es un lenguaje con infinitos !!{constant}s, pero
+sin !!{function}s. Dados
 una !!{structure}~$\Struct M$, !!a{constant} $c$ y $a \in \Domain M$,
 defínase $\Struct M[a/c]$ como la !!{structure} idéntica a~$\Struct M$ salvo
 en que $\Assign{c}{M[a/c]} = a$. Defínase $\Struct M \VDash !A$ para las
@@ -332,7 +336,8 @@ en que $\Assign{c}{M[a/c]} = a$. Defínase $\Struct M \VDash !A$ para las
   $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$, si $c$ no aparece en~$!B$.}}{}
 \end{enumerate}
 Sean $x_1$, \dots, $x_n$ todas las !!{variable}s libres de~$!A$;
-sean $c_1$, \dots, $c_n$ símbolos de constante que no aparecen en~$!A$;
+sean $c_1$, \dots, $c_n$ símbolos de constante distintos dos a dos que no
+aparecen en~$!A$;
 sean $a_1$, \dots, $a_n \in \Domain M$, y sea $s(x_i) = a_i$.
 
 Muestre que $\Sat{M}{!A}[s]$ si y solo si $\Struct M[a_1/c_1,\dots,a_n/c_n]

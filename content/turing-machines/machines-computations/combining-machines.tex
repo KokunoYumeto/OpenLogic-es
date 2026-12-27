@@ -38,7 +38,7 @@ sigue:
     \item La función de transición es la función $\delta''$ dada por:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{si $q \in Q$}\\
+      \delta(q,\sigma) & \text{si $q \in Q$ y $\delta(q,\sigma)$ está definida}\\
       \delta'(q,\sigma) & \text{si $q \in Q'$}\\
       \tuple{q_0', \sigma, \TMstay} & \text{si $q \in Q$ y
       $\delta(q,\sigma)$ no está definida}
@@ -153,13 +153,15 @@ debería tener el aspecto de la \olref{fig:combined}.
 \begin{prop}
     Si $M$ y $M'$ son disciplinadas y computan, respectivamente, las
     funciones $f\colon \Nat^k \to \Nat$ y $f'\colon \Nat \to \Nat$,
-    entonces $M \frown M'$ es disciplinada y computa~$\comp{f}{f'}$.
+    entonces $M \frown M'$ computa~$\comp{f}{f'}$. Si $M$ y $M'$ tienen el
+    mismo alfabeto de la cinta, $M \frown M'$ también es disciplinada.
 \end{prop}
 
 \begin{proof}
     Como $M$ es disciplinada, cuando se detiene con salida~$f(n_1,\dots,n_k) = m$, el cabezal examina la casilla~$1$. Si ahora
     entramos en el estado inicial de~$M'$, la máquina se detendrá con salida
-    $f'(m)$, examinando de nuevo la casilla~$1$. También se satisfacen las
+    $f'(m)$, examinando de nuevo la casilla~$1$. Si los alfabetos de la cinta
+    coinciden, también se satisfacen las
     demás condiciones de la \olref[dis]{defn:disciplined}.
 \end{proof}
 

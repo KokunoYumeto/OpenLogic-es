@@ -14,7 +14,7 @@
 La extensionalidad, denominada a veces relevancia, puede expresarse
 informalmente del modo siguiente: los únicos factores que influyen en la
 satisfacción de la !!{formula}~$!A$ en !!a{structure}~$\Struct M$ con
-respecto a una asignación de variables~$s$ son el tamaño del !!{domain} y
+respecto a una asignación de variables~$s$ son el !!{domain} y
 las asignaciones que~$\Struct M$ y~$s$ hacen a los elementos del lenguaje
 que aparecen efectivamente en~$!A$.
 
@@ -37,7 +37,8 @@ $!A$ es verdadera.
 \end{prop}
 
 \begin{proof}
-  Demuéstrese primero (por inducción sobre~$t$) que, para todo término,
+  Demuéstrese primero (por inducción sobre~$t$) que, para todo término
+  cuyos !!{constant}s y !!{function}s aparezcan en~$!A$,
   $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$. Demuéstrese después la
   proposición por inducción sobre~$!A$, utilizando la afirmación recién
   demostrada para la base de inducción (donde $!A$ es atómica).

@@ -53,13 +53,15 @@ mecanismo se encuentra en el estado inicial designado~$q_0$.
 \begin{defn}[Configuración inicial]
 La \emph{configuración inicial} de $M$ para la entrada $I \in \Sigma^*$ es
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
 El símbolo~$\frown$ denota la \emph{concatenación}: la cadena de entrada
-comienza inmediatamente junto al marcador del extremo izquierdo.
+comienza inmediatamente a la derecha del marcador del extremo izquierdo.
+El~$\TMblank$ final garantiza que la casilla~$1$ exista incluso si la entrada
+es vacía.
 \end{explain}
 
 \begin{defn}

@@ -9,7 +9,7 @@
 
 \olsection{Filtraciones de modelos euclidianos}
 
-El enfoque de la \olref[acc]{sec} no funciona para los modelos euclidianos ni para los modelos seriales y euclidianos. Considere el modelo de la parte superior de la \olref{fig:ser-eucl}, que es a la vez euclidiano y serial. Sea $\Gamma = \{p, \Box p \}$. Al tomar una filtración respecto de $\Gamma$, se tiene $[w_1] = [w_3]$, ya que $w_1$ y $w_3$ son los únicos mundos que coinciden respecto de~$\Gamma$. Cualquier filtración tendrá también la flecha heredada de $\mModel{M}$, como se muestra en la \olref{fig:ser-eucl2}. Ese modelo no es euclidiano. Además, no podemos añadirle flechas para hacerlo euclidiano. Tendríamos que añadir flechas en ambos sentidos entre $[w_2]$ y $[w_4]$, y después también entre $w_2$ y~$w_5$. Pero se supone que $\Box
+El enfoque de la \olref[acc]{sec} no funciona para los modelos euclidianos ni para los modelos seriales y euclidianos. Considere el modelo de la parte superior de la \olref{fig:ser-eucl}, que es a la vez euclidiano y serial. Sea \iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p, \Diamond\lnot p, \Box p\}$}. Al tomar una filtración respecto de $\Gamma$, se tiene $[w_1] = [w_3]$, ya que $w_1$ y $w_3$ son los únicos mundos que coinciden respecto de~$\Gamma$. Cualquier filtración tendrá también la flecha heredada de $\mModel{M}$, como se muestra en la \olref{fig:ser-eucl2}. Ese modelo no es euclidiano. Además, no podemos añadirle flechas para hacerlo euclidiano. Tendríamos que añadir flechas en ambos sentidos entre $[w_2]$ y $[w_4]$, y después también entre $[w_2]$ y~$[w_5]$. Pero se supone que $\Box
 p$ es verdadero en~$w_2$, mientras que $p$ es falso en~$w_5$.
 
 \begin{figure}[htpb] \centering \begin{tikzpicture}[modal]
@@ -45,25 +45,26 @@ p$ es verdadero en~$w_2$, mientras que $p$ es falso en~$w_5$.
     \node[world] (w1)
           [label={left: \mFalse{p}},
             label={right:$[w_1]=[w_3]$},
-            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$};
     \node[world] (w2)
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
-           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+           right=of w1, yshift=1.5cm] {$[w_2]$};
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
            right=of w1,yshift=-1.5cm] {$[w_4]$};
     \draw[->] (w1) to (w4);
-    \draw[reflexive above] (w4) to (w4);     
+    \draw[reflexive above] (w4) to (w4);
     \node[world] (w5)
          [label={right: \mFalse{p}},
              label=below:$\mSat/{{}}{\Box p}$,
-             right=of w4] {$[w_5]$}; 
+             right=of w4] {$[w_5]$};
     \draw[->, bend left] (w4) to (w5);
     \draw[->, bend left] (w5) to (w4);
-    \draw[reflexive above] (w5) to (w5);     
+    \draw[reflexive above] (w5) to (w5);
   \end{tikzpicture} \caption{La filtración del modelo en la \olref{fig:ser-eucl}.} \ollabel{fig:ser-eucl2} \end{figure}
 
 En particular, para obtener una filtración euclidiana no basta con considerar filtraciones respecto de conjuntos arbitrarios $\Gamma$ cerrados bajo !!{subformula}s. Debemos considerar, en cambio, conjuntos $\Gamma$ que sean \emph{modalmente cerrados} (véase la \olref[pre]{defn:modallyclosed}). Tales conjuntos de fórmulas son infinitos y, por tanto, no proporcionan inmediatamente una propiedad del modelo finito ni la decidibilidad del sistema correspondiente.

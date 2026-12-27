@@ -11,7 +11,7 @@
 \olsection{El lenguaje de la lógica epistémica}
 
 \begin{defn}
-Sea $G$ un conjunto de símbolos de agentes. El lenguaje básico de la
+Sea $G$ un conjunto finito de símbolos de agentes. El lenguaje básico de la
 lógica epistémica multiagente contiene
 \begin{enumerate}
   \tagitem{prvFalse}{La constante proposicional para la !!{falsity}~$\lfalse$.}{}
@@ -70,7 +70,7 @@ una !!{formula} \emph{sin operadores modales}.
 \begin{defn}
   Mientras que el operador $\Knows$ pretende simbolizar el conocimiento
   individual, $\EKnows$, que suele leerse como ``todos saben'', simboliza
-  el conocimiento grupal. Donde $G' \subseteq G$, definimos $\EKnows_{G'} !A$
+  el conocimiento grupal. Para $G' \subseteq G$, definimos $\EKnows_{G'} !A$
  como abreviatura de \[\bigwedge_{b \in G'} \Knows_b !A.\]
 \end{defn}
 

@@ -31,11 +31,11 @@
 
 \begin{proof}
   \begin{enumerate}
+  \item Inmediato por la definición de $\Gamma \Entails !A$.
   \item Supongamos que $\mSat{M}{\Gamma}$. Como $\Gamma \Entails !A$,
     sabemos que si $\mSat{M}{\Gamma}[w]$, entonces $\mSat{M}{!A}[w]$. Como
     $\mSat{M}{\Gamma}[u]$ para todo $u \in W$, se cumple
     $\mSat{M}{\Gamma}[w]$. Por tanto, $\mSat{M}{!A}[w]$.
-  \item Se sigue inmediatamente de \olref{prop:sat-entails1}.
   \end{enumerate}
 \end{proof}
 

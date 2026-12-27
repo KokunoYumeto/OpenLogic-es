@@ -50,7 +50,7 @@ conjunto primo de fórmulas:
   Sea $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots, una enumeración de todas las
   !!{formula}s de la forma~$!B \lor !C$. Se definirá una secuencia creciente de
   conjuntos de !!{formula}s~$\Gamma_n$, donde cada $\Gamma_{n+1}$ se define
-  como $\Gamma_n$ junto con una nueva !!{formula}. $\Gamma^*$ será la unión de
+  como $\Gamma_n$ junto con a lo sumo una nueva !!{formula}. $\Gamma^*$ será la unión de
   todos los~$\Gamma_n$. Las nuevas !!{formula}s se eligen de modo que se
   garantice que $\Gamma^*$ sea primo y siga cumpliéndose $\Gamma^* \Proves/ !A$.
   Esto significa que, en cada paso, debe hallarse la primera disyunción~$!B_i
@@ -78,7 +78,7 @@ conjunto primo de fórmulas:
 
   Primero se muestra que, para todo $n$, $\Gamma_n \Proves/ !A$. Se procede por
   inducción sobre~$n$. Para $n = 0$, la afirmación se cumple por la hipótesis
-  del teorema; es decir, $\Gamma \Proves/ !A$. Si $n>0$, debe mostrarse que, si
+  del teorema; es decir, $\Gamma \Proves/ !A$. Para $n \ge 0$, debe mostrarse que, si
   $\Gamma_n \Proves/ !A$, entonces $\Gamma_{n+1} \Proves/ !A$. Si $i(n)$ no
   está definido, $\Gamma_{n+1} = \Gamma_n$ y no hay nada que demostrar.
   Supóngase, pues, que $i(n)$ está definido. Para simplificar, sea $i = i(n)$.
@@ -117,9 +117,11 @@ conjunto primo de fórmulas:
   enumeración de todas las disyunciones, por ejemplo como $!B_j \lor !C_j$.
   $!B_j \lor !C_j$ satisface las propiedades de la definición de $i(n)$; en
   efecto, $\Gamma_n \Proves !B_j \lor !C_j$, mientras que $!B_j \notin
-  \Gamma_n$ y $!C_j \notin \Gamma_n$. En cada etapa, al menos una disyunción
-  $!B_i \lor !C_i$ menos satisface las condiciones (pues en cada etapa se añade
-  bien $!B_i$ o bien $!C_i$), de modo que en alguna etapa~$m$ se tendrá
+  \Gamma_n$ y $!C_j \notin \Gamma_n$. En toda etapa posterior, $j$ sigue siendo
+  elegible hasta que se selecciona. Por tanto, el menor índice elegible es a lo
+  sumo~$j$. Cada índice menor puede seleccionarse a lo sumo una vez, pues
+  entonces se añade de manera permanente uno de sus disyuntos. Solo hay un
+  número finito de índices menores, de modo que en alguna etapa~$m$ se tendrá
   $j = i(m)$. Pero
   entonces $!B \in \Gamma_{m+1}$ o $!C \in \Gamma_{m+1}$, en contradicción con
   el supuesto de que $!B \notin \Gamma^*$ y $!C \notin \Gamma^*$.

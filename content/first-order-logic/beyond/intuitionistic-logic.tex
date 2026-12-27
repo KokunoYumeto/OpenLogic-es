@@ -135,6 +135,8 @@ sigue (piénsese en $!A^N$ como la traducción «intuicionista» de la
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -213,6 +215,8 @@ estado~$w$». La relación se define inductivamente del modo siguiente:
 \item $\mSat{M}{(!A \lif !B)}[w]$ si y solo si, siempre que $w' \geq w$ y
   $\mSat{M}{!A}[w']$, se cumple $\mSat{M}{!B}[w']$.
 \end{enumerate}
+(Léanse $\lnot !A$, $\ltrue$ y $!A \liff !B$ como $!A \lif \lfalse$,
+$\lfalse \lif \lfalse$ y $(!A \lif !B) \land (!B \lif !A)$, respectivamente.)
 Es un buen ejercicio intentar mostrar que $\lnot (p \land q) \lif
 (\lnot p \lor \lnot q)$ no es válida intuicionistamente construyendo una
 !!{structure} de Kripke que proporcione un contraejemplo.

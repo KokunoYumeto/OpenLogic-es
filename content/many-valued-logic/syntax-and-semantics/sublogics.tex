@@ -33,8 +33,10 @@ $\{\True,\False\}$, son exactamente las funciones de verdad clásicas.
     si $x, y \in \{\True, \False\}$.
   \end{enumerate}
   Entonces, para toda valuación $\pAssign v$ en~$V$ tal que $\pAssign
-  v(p) \in \{\True,\False\}$, $\pValue v[\Log L](!A) = \pValue
-  v[\LogCL](!A)$.
+  v(p) \in \{\True,\False\}$ para toda !!{propositional variable}~$p$, se
+  cumple $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ para toda
+  !!{formula}~$!A$ construida a partir de !!{propositional variable}s usando
+  solo estas conectivas.
 \end{prop}
 
 \begin{proof}
@@ -82,8 +84,7 @@ análogos.
   \False \in V$, la !!{valuation}~$\pAssign v$ es también !!a{valuation}
   para~$\Log L$. Por la \olref{prop:mvl-cl}, $\pValue v[\Log L](!A) = \True$
   para toda $!A \in \Gamma$ y $\pValue v[\Log L](!B) = \False$. Como
-  $\True \in V^+$ y $\False \notin V^+$, esto significa que $\pAssign v
-  \Entails[\Log L] \Gamma$ y $\pAssign v \Entails/[\Log L] !B$; es decir,
+  $\True \in V^+$ y $\False \notin V^+$, esto significa que $\pSat{v}{\Gamma}[\Log L]$ y $\pSat/{v}{!B}[\Log L]$; es decir,
   $\Gamma \Entails/[\Log L] !B$.
 \end{proof}
 \end{document}

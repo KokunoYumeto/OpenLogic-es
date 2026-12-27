@@ -20,11 +20,11 @@ axiomatizada por el conjunto
 & \lforall[x][\lforall[y][\lforall[z][((x < y
       \land y < z) \lif x < z)]]] \quad \}
 \end{align*}
-Este conjunto capta por completo las !!{structure}s pretendidas: todo orden
-lineal estricto es un modelo de este sistema de axiomas y, recíprocamente, si
-$R$ es un orden lineal sobre un conjunto $X$, entonces la estructura
+Este conjunto capta por completo las !!{structure}s pretendidas: si
+$R$ es un orden lineal estricto sobre un conjunto no vacío $X$, entonces la estructura
 $\Struct M$ con $\Domain M = X$ y $\Assign{<}{M} = R$ es un modelo de esta
-teoría.
+teoría y, recíprocamente, si $\Struct M$ es un modelo de esta teoría, entonces
+$\Assign{<}{M}$ es un orden lineal estricto sobre~$\Domain M$.
 \end{ex}
 
 \begin{ex}
@@ -56,7 +56,8 @@ Como hay una cantidad infinita de oraciones de esta última forma, el sistema
 de axiomas es infinito. Esta última forma se denomina \emph{esquema de
 inducción}. (En realidad, el esquema de inducción es un poco más complicado de lo que damos a entender aquí.)
 
-El último axioma es una \emph{definición explícita} de~$<$.
+El último axioma antes del esquema de inducción es una \emph{definición
+explícita} de~$<$.
 \end{ex}
 
 \begin{ex}
@@ -78,7 +79,8 @@ teoría de conjuntos puros:
 (\eq[u][x] \lor \eq[u][y]))]]]]\\
 & \lforall[x][\lexists[y][\lforall[z][(z \in y \liff \lexists[u][(z \in
         u \land u \in x)])]]]\\
-\intertext{más todas las oraciones de la forma} &
+\intertext{más todas las oraciones de la forma siguiente, donde $x$ no está
+libre en~$!A(y)$:} &
 \lexists[x][\lforall[y][(y \in x \liff !A(y))]]
 \end{align*}
 El primer axioma afirma que existe un conjunto sin !!{element}s (es decir,

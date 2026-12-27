@@ -73,13 +73,19 @@
 \begin{prop}
   Si $\Gamma$ contiene tanto $\sFmla{\True}{!A}[\sigma]$ como
   $\sFmla{\False}{!A}[\sigma]$, para alguna !!{formula}~$!A$ y algún
-  prefijo~$\sigma$, entonces $\Gamma$ es insatisfacible.
+  prefijo~$\sigma$\iftag{prvFalse}{, o contiene
+  $\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{, o contiene
+  $\sFmla{\False}{\ltrue}[\sigma]$}{}, entonces $\Gamma$ es insatisfacible.
 \end{prop}
 
 \begin{proof}
   No puede haber un modelo~$\mModel{M}$ y una interpretación~$f$ de
   $P(\Gamma)$ tales que se cumplan tanto $\mSat{M}{!A}[f(\sigma)]$ como
-  $\mSat/{M}{!A}[f(\sigma)]$.
+  $\mSat/{M}{!A}[f(\sigma)]$.\iftag{prvFalse}{ Siempre se cumple
+  $\mSat/{M}{\lfalse}[f(\sigma)]$, por lo que $\mModel{M}$ tampoco puede
+  satisfacer $\sFmla{\True}{\lfalse}[\sigma]$.}{}\iftag{prvTrue}{ Siempre se
+  cumple $\mSat{M}{\ltrue}[f(\sigma)]$, por lo que $\mModel{M}$ tampoco puede
+  satisfacer $\sFmla{\False}{\ltrue}[\sigma]$.}{}
 \end{proof}
 
 \begin{thm}[Corrección]
@@ -116,8 +122,7 @@ la regla. Si la regla no produce una rama dividida, debe mostrarse que la rama
 extendida, es decir, $\Gamma$ junto con las conclusiones de la regla, sigue
 siendo satisfacible. Si la regla produce una rama dividida, debe mostrarse que
 al menos una de las dos ramas resultantes es satisfacible.
-\tagfalse{prvDiamond}
-Primero se consideran las inferencias posibles con una sola premisa.
+Primero se consideran las reglas sin ramificación.
 \begin{enumerate}
 \item La rama se expande aplicando $\TRule{\True}{\lnot}$ a
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Entonces la rama extendida
@@ -138,7 +143,7 @@ Primero se consideran las inferencias posibles con una sola premisa.
   $\sFmla{\True}{!B}[\sigma]$ como $\sFmla{\True}{!C}[\sigma]$ con respecto
   a~$f$.
 \item La rama se expande aplicando $\TRule{\False}{\lor}$ a
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: Ejercicio.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: Ejercicio.
 \item La rama se expande aplicando $\TRule{\False}{\lif}$ a
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: esto produce dos nuevas
   !!{signed formula}s en la rama: $\sFmla{\True}{!B}[\sigma]$ y
@@ -165,7 +170,7 @@ Primero se consideran las inferencias posibles con una sola premisa.
 \item La rama se expande aplicando $\TRule{\False}{\Box}$ a
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$:
   \iftag{probBox}{Ejercicio.}{Esto produce una nueva !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$, donde $\sigma.n$ es un
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$, donde $\sigma.n$ es un
     prefijo nuevo en la rama, es decir, $\sigma.n \notin P(\Gamma)$.
     Puesto que $\Gamma$ es satisfacible, hay un modelo $\mModel{M}$ y una
     interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$,
@@ -189,7 +194,7 @@ Primero se consideran las inferencias posibles con una sola premisa.
 \item La rama se expande aplicando $\TRule{\True}{\Diamond}$ a
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$:
   \iftag{probDiamond}{Ejercicio.}{Esto produce una nueva !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$, donde $\sigma.n$ es un
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$, donde $\sigma.n$ es un
     prefijo nuevo en la rama, es decir, $\sigma.n \notin P(\Gamma)$.
     Puesto que $\Gamma$ es satisfacible, hay un modelo $\mModel{M}$ y una
     interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$,
@@ -220,7 +225,7 @@ Primero se consideran las inferencias posibles con una sola premisa.
     $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-Ahora se consideran las inferencias posibles con dos premisas.
+Ahora se consideran las reglas con ramificación.
 \begin{enumerate}
 \item La rama se expande aplicando $\TRule{\False}{\land}$ a
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, lo que produce dos
@@ -259,7 +264,7 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
   de~$P(\Delta)$ en~$\mModel{M}$, y $\mModel{M}$ satisface~$\Delta$ con
   respecto a~$f$. Pero, por el \olref{thm:tableau-soundness}, $\Delta$ es
   insatisfacible porque tiene un !!{tableau} cerrado, lo cual es una
-  contradicción. Por tanto, debe tenerse finalmente $\Gamma \Proves !A$.
+  contradicción. Por tanto, debe tenerse finalmente $\Gamma \Entails !A$.
 \end{proof}
 
 \begin{cor}

@@ -20,7 +20,7 @@ $V^+ = \{\True, \Undef\}$.
 \begin{defn}
 La \emph{lógica de la paradoja}~$\LogLP$ se define mediante la matriz:
 \begin{enumerate}
-  \item El lenguaje proposicional estándar $\Lang L_0$ con
+  \item El sublenguaje de $\Lang L_0$ que contiene solo
   $\lnot$, $\land$, $\lor$, $\lif$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ y $\Undef$ están designados, es decir,
@@ -34,8 +34,8 @@ La \emph{lógica de la paradoja}~$\LogLP$ se define mediante la matriz:
 La lógica de Halld\'en, denominada \emph{lógica del sinsentido}~$\LogHal$,
 se define mediante la matriz:
 \begin{enumerate}
-  \item El lenguaje proposicional estándar $\Lang L_0$ con
-  $\lnot$, $\land$, $\lor$, $\lif$ y una conectiva de aridad~$1$~$+$.
+  \item El sublenguaje de $\Lang L_0$ que contiene solo
+  $\lnot$, $\land$, $\lor$, $\lif$, ampliado con una conectiva de aridad~$1$~$+$.
   \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
   \item $\True$ y $\Undef$ están designados, es decir,
   $V^+ = \{\True, \Undef\}$.
@@ -91,7 +91,9 @@ verdad, estas \emph{sí} tienen tautologías.
   \begin{enumerate}
     \item Base de la inducción: $!A \ident p$. Por la
     \olref[syn][val]{defn:pValue}, $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, lo que implica tanto (a)
+    = \pAssign v(p)$ y $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$, y se tiene
+    $\pAssign {v'}(p) = \pAssign v(p)$ si $\pAssign v(p) \in \{\True, \False\}$,
+    lo que implica tanto (a)
     como~(b).
     
     Para el paso de inducción, consideremos los casos siguientes:
@@ -113,13 +115,13 @@ verdad, estas \emph{sí} tienen tautologías.
     \begin{enumerate}
       \item Supongamos que $\pValue v(!B \land !C)[\LogKs] = \False$. Por
       la definición de $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
-      \False$ o $\pValue v(!B)[\LogKs]  = \False$. Por la hipótesis de
+      \False$ o $\pValue v(!C)[\LogKs]  = \False$. Por la hipótesis de
       inducción, caso~(a), obtenemos $\pValue {v'}(!B)[\LogCL]  = \False$
       o $\pValue {v'}(!C)[\LogCL]  = \False$, por lo que
       $\pValue {v'}(!B \land !C)[\LogCL] = \False$.
       \item Supongamos que $\pValue v(!B \land !C)[\LogKs] = \True$. Por la
       definición de $\tf{\land}[\LogKs]$, $\pValue v(!B)[\LogKs]  =
-      \True$ y $\pValue v(!B)[\LogKs]  = \True$. Por la hipótesis de
+      \True$ y $\pValue v(!C)[\LogKs]  = \True$. Por la hipótesis de
       inducción, caso~(b), obtenemos $\pValue {v'}(!B)[\LogCL]  = \True$
       y $\pValue {v'}(!C)[\LogCL]  = \True$, por lo que
       $\pValue {v'}(!B \land !C)[\LogCL] = \True$.
@@ -166,7 +168,8 @@ tautología.)
   \end{enumerate}
 \end{prob}
 
-¿Qué ocurre si designamos $\Undef$ en $\LogLuk[3]$?
+Hay otras lógicas interesantes en las que $\Undef$ está designado,
+como~$\LogRM[3]$.
 
 \begin{defn}
   La lógica \emph{R-Mingle de 3 valores}~$\LogRM[3]$ se define mediante la
@@ -177,8 +180,18 @@ tautología.)
     \item El conjunto de valores de verdad $V = \{\True, \Undef, \False\}$.
     \item $\True$ y $\Undef$ están designados, es decir,
     $V^+ = \{\True, \Undef\}$.
-    \item Las funciones de verdad son las mismas que en la lógica de
-    \L ukasiewicz~$\LogLuk[3]$.
+    \item La función de verdad de~$\lif$ viene dada por
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    y las demás funciones de verdad son las mismas que en la lógica de
+    \L ukasiewicz~$\LogLuk[3]$ (con $\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 

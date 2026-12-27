@@ -50,8 +50,8 @@ recursiva primitiva; por tanto, basta con enumerar las notaciones. Podemos
 asignar recursivamente un número natural $\#(F)$ a cada notación $F$ como
 sigue:
 \begin{eqnarray*}
-\#(0) & = & \langle 0 \rangle \\
-\#(S) & = & \langle 1 \rangle \\
+\#(\Zero) & = & \langle 0 \rangle \\
+\#(\Succ) & = & \langle 1 \rangle \\
 \#(\Proj{n}{i}) & = & \langle 2, n, i \rangle \\
 \#(\fn{Comp}_{k,l}[H,G_0,\dots,G_{k-1}]) & = & \langle
 3,k,l,\#(H),\#(G_0),\dots,\#(G_{k-1}) \rangle \\
@@ -59,7 +59,7 @@ sigue:
 \end{eqnarray*}
 Aquí usamos el hecho de que toda secuencia de números puede considerarse
 un número natural mediante los códigos de la sección anterior. La
-consecuencia es que se asigna un número natural a cada código. Por
+consecuencia es que a cada notación se le asigna como código un número natural. Por
 supuesto, algunas secuencias (y, por tanto, algunos números) no corresponden
 a notaciones; pero podemos hacer que $f_i$ sea la función recursiva
 primitiva unaria cuya notación está codificada por $i$, si $i$ codifica una
@@ -70,8 +70,9 @@ funciones recursivas primitivas unarias.
 (De hecho, algunas funciones, como la función constante cero, aparecerán
 más de una vez en la lista. Esto no es solo un efecto accidental de
 nuestra codificación, sino también una consecuencia de que la función
-constante cero tiene más de una notación. Veremos más adelante que estas
-repeticiones no pueden evitarse de manera computable; por ejemplo, no hay
+constante cero tiene más de una notación. Veremos más adelante que no se
+puede decidir de manera computable qué notaciones representan la misma
+función; por ejemplo, no hay
 ninguna función computable que decida si una notación dada representa o no
 la función constante cero.)
 

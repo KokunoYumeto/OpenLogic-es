@@ -18,7 +18,7 @@ Un \emph{secuente de $n$ lados} es una expresión de la forma
 \[
 \Gamma_1 \nSequent \dots \nSequent \Gamma_n
 \]
-donde cada $\Gamma_1$ es una secuencia finita (posiblemente vacía) de
+donde cada $\Gamma_i$ es una secuencia finita (posiblemente vacía) de
 !!{sentence}s del lenguaje~$\Lang L$.
 \end{defn}
 
@@ -39,14 +39,14 @@ lógica por cada valor de verdad que esa conectiva puede tomar en~$\Log{L}$.
 Las !!{derivation}s en un cálculo de secuentes de $n$ lados para~$\Log{L}$
 son árboles de secuentes cuyos secuentes superiores son secuentes iniciales;
 si un secuente se encuentra debajo de uno o más secuentes, debe seguirse
-correctamente de ellos mediante una regla de inferencia para las conectivas
-de~$\Log{L}$.
+correctamente de ellos mediante una regla de inferencia lógica o estructural
+del cálculo para~$\Log{L}$.
 
 \begin{defn}[Teoremas]
 !!^a{sentence}~$!A$ es un \emph{teorema} de una lógica de $n$
 valores~$\Log{L}$ si existe !!a{derivation} del secuente de $n$ lados que
 contiene $!A$ en cada posición correspondiente a un valor de verdad designado
-de~$\Log{L}$. Escribimos $\Proves[\Log{L}] !A$ si $!A$ es un teorema y
+de~$\Log{L}$ y tiene vacías todas las demás posiciones. Escribimos $\Proves[\Log{L}] !A$ si $!A$ es un teorema y
 $\Proves/[\Log{L}] !A$ si no lo es.
 \end{defn}
 

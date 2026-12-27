@@ -135,6 +135,14 @@ verdad (\olref[mod]{lem:truth}) sigue siendo válida si sustituimos las
 referencias a la \olref[ccs]{prop:ccs}\iftag{FOL}{ y la
 \olref[hen]{prop:saturated-instances}}{} por referencias a la
 \olref{prop:fsat-ccs}\iftag{FOL}{ y la \olref{prop:fsat-instances}, respectivamente}{}.
+\iftag{FOL}{Si $\Gamma$ contiene~$\eq$, utilizamos en su lugar la
+!!{structure} $\Struct{\equivclass{M}{\approx}}$ de la
+\olref[ide]{defn:term-model-factor} y el \olref[ide]{lem:truth}. La
+\olref[ide]{prop:approx-equiv} también vale para todo~$\Gamma^*$ !!{complete} y
+finitamente satisfacible: si una de las propiedades allí enumeradas fallara,
+$\Gamma^*$ tendría un subconjunto finito insatisfacible; por ejemplo,
+$\{\eq[t][t'], \eq[t'][t''], \eq/[t][t'']\}$ si $\approx$ no fuera
+transitiva.}{}
 \end{proof}
 
 \tagprob{FOL}

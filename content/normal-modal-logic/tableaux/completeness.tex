@@ -47,22 +47,22 @@
 \begin{explain}
 Por ejemplo, una rama completa contiene $\sFmla{\True}{!B}[\sigma]$ y
 $\sFmla{\True}{!C}[\sigma]$ siempre que contiene $\sFmla{\True}{!B
-  \land !C}$. Si contiene $\sFmla{\True}{!B \lor !C}[\sigma]$, contiene al
-menos una de $\sFmla{\False}{!B}[\sigma]$ y
+  \land !C}[\sigma]$. Si contiene $\sFmla{\True}{!B \lor !C}[\sigma]$, contiene al
+menos una de $\sFmla{\True}{!B}[\sigma]$ y
 $\sFmla{\True}{!C}[\sigma]$. Si contiene \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$},
-también contiene \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
-{$\sFmla{\True}{\Diamond}[\sigma.n]$} para al menos un~$n$. Y siempre que
-contiene \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$}, también contiene \iftag{prvBox}
-{$\sFmla{\True}{\Box}[\sigma.n]$}
-{$\sFmla{\False}{\Diamond}[\sigma.n]$} para cada~$n$ tal que $\sigma.n$
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$},
+también contiene \iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} para al menos un~$n$. Y siempre que
+contiene \iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$}, también contiene \iftag{prvBox}
+{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} para cada~$n$ tal que $\sigma.n$
 está usado en la rama.
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  Todo conjunto finito $\Gamma$ tiene !!a{tableau} en el que cada rama es
-  completa.
+  Todo conjunto finito $\Gamma$ tiene !!a{tableau} en el que cada rama está
+  cerrada o es completa.
 \end{prop}
 
 \begin{proof}
@@ -76,19 +76,19 @@ está usado en la rama.
   restantes. Puesto que el número de !!{formula}s con prefijo es finito y el
   número de prefijos usados en la rama es finito, este procedimiento produce
   finalmente (quizá muchas) ramas que extienden la rama original. Aplíquese el
-  procedimiento a cada una y repítase. Pero, por construcción, cada rama está
-  cerrada.
+  procedimiento a cada una y repítase. Por construcción, cada rama que permanece
+  abierta es completa.
 \end{proof}
 
 \begin{thm}[Completitud]
   \ollabel{thm:tableau-completeness}
-  Si $\Gamma$ no tiene un !!{tableau} cerrado, $\Gamma$ es satisfacible.
+  Si $\Gamma$ es finito y no tiene un !!{tableau} cerrado, $\Gamma$ es satisfacible.
 \end{thm}
 
 \begin{proof}
-Por la proposición, $\Gamma$ tiene !!a{tableau} en el que cada rama es
-completa. Como no tiene un !!{tableau} cerrado, tiene entonces !!a{tableau}
-en el que al menos una rama es abierta y completa. Sea $\Delta$ el conjunto
+Por la proposición, $\Gamma$ tiene !!a{tableau} en el que cada rama está
+cerrada o es completa. Como no tiene un !!{tableau} cerrado, al menos una
+rama es abierta y completa. Sea $\Delta$ el conjunto
 de !!{formula}s con prefijo de la rama, y sea $P(\Delta)$ el conjunto de
 prefijos que aparecen en ella.
 
@@ -109,6 +109,12 @@ $\sFmla{\False}{!A}[\sigma] \in \Delta$, entonces
 $\mSat/{M(\Delta)}{!A}[\sigma]$.
 
 \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\sFmla{\True}{\indfrm}[\sigma]
+    \notin \Delta$, pues de lo contrario la rama estaría cerrada. Y
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ por definición.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\sFmla{\False}{\indfrm}[\sigma]
+    \notin \Delta$, pues de lo contrario la rama estaría cerrada. Y
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$ por definición.}}{}
   \item \indcase{!A}{p}{Si $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
     entonces $\sigma \in V(p)$ (por definición de~$V$), y por tanto
     $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
@@ -140,7 +146,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, porque la rama es completa.
       Por la hipótesis de inducción, o bien
       $\mSat/{M(\Delta)}{!B}[\sigma]$, o bien
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Por tanto,
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Por tanto,
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Ejercicio.}{Si
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces o bien
@@ -156,7 +162,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, porque la rama es completa.
       Por la hipótesis de inducción, tanto
       $\mSat/{M(\Delta)}{!B}[\sigma]$ como
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Por tanto,
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Por tanto,
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Ejercicio.}{Si
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces o bien
@@ -172,7 +178,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, porque la rama es completa.
       Por la hipótesis de inducción, tanto
       $\mSat{M(\Delta)}{!B}[\sigma]$ como
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Por tanto,
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Por tanto,
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{Ejercicio.}{Si
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, entonces, puesto que la
@@ -214,7 +220,7 @@ Complete la demostración del \olref[nml][tab][cpl]{thm:tableau-completeness}.
 
 \begin{cor}
 \ollabel{cor:entailment-completeness}
-Si $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
+Si $\Gamma$ es finito y $\Gamma \Entails !A$, entonces $\Gamma \Proves !A$.
 \end{cor}
 
 \begin{cor}

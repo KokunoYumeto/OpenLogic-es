@@ -33,7 +33,7 @@ la relación de inclusión.
 \end{defn}
 
 La intuición que subyace a $O_w$ es que los mundos situados ``alrededor'' de $w$ están
-estratificados según su distancia respecto de~$w$. La esfera más interior
+estratificados según su distancia respecto de~$w$. La esfera no vacía más interior
 es únicamente el propio $w$, es decir, el conjunto~$\{w\}$: $w$ está más cerca
 de~$w$ que los mundos de cualquier otra esfera. Si $S \subsetneq S'$, entonces
 los mundos de $S' \setminus S$ están más lejos de $w$ que los
@@ -99,14 +99,14 @@ $!B$''. Obsérvese que en la definición no exigimos que $S$ sea la esfera que a
 $!B$ \emph{más interior}, en contra de lo que cabría
 esperar de la explicación intuitiva. Pero, si la condición
 de~\olref{sphere-nonvac} se satisface para alguna esfera~$S$, entonces también se
-satisface para todas las esferas que $S$ contiene y, por tanto, en particular,
-para la esfera más interior.
+satisface para toda esfera contenida en~$S$ que admita $!B$ y, por tanto,
+para la esfera más interior que admita $!B$, si existe.
 
 Obsérvese también que la definición de los modelos de esferas no exige que
 \emph{haya} una esfera más interior que admita $!B$: puede haber
 una secuencia infinita $S_1 \supsetneq S_2 \supsetneq \dots \supsetneq
-\{w\}$ de esferas que admiten $!B$ y, por tanto, ninguna esfera más interior
-que admita $!B$. En ese caso, $\mSat{M}{!B \cif !C}[w]$ si y solo si $!B \lif !C$ se
+\{w\}$ de esferas que admiten $!B$ cuya intersección es $\{w\}$, siendo
+$!B$ falso en~$w$. Entonces no hay ninguna esfera más interior que admita $!B$. En ese caso, $\mSat{M}{!B \cif !C}[w]$ si y solo si $!B \lif !C$ se
 cumple en todas las esferas $S_i$, $S_{i+1}$, \dots, para algún~$i$.
 
 \end{document}

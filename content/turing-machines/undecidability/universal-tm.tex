@@ -85,7 +85,10 @@ Un resultado notable es el siguiente:
   $\TMstroke$ es~$3$, que $1$ es el número de~$\TMendtape$ y $2$ es el
   número de~$\TMblank$). En el extremo izquierdo de esta secuencia de
   bloques (separados por símbolos $\TMblank$ en la cinta de~$U$), escribe
-  un solo~$\TMstroke$, el código de~$\TMendtape$.
+  un solo~$\TMstroke$, el código de~$\TMendtape$. También añade al final un
+  bloque de dos~$\TMstroke$ para una casilla inicial en blanco; siempre que el
+  cabezal simulado se desplaza más allá de la cinta representada, añade otro
+  bloque de ese tipo.
 
   $U$ tiene ahora en su cinta: el índice~$e$, el número~$n$, el número de
   código del estado inicial (el «estado actual»), el número de la posición
@@ -125,14 +128,18 @@ Un resultado notable es el siguiente:
   Si en el paso~\olref{find-inst} resulta que la descripción de~$M_e$ no
   contiene ninguna instrucción para el par «estado»/«símbolo» actual,
   entonces $M_e$ se detendría. Si esto ocurre, $U$ borra la parte de su cinta
-  situada a la izquierda de la «cinta». Por cada bloque de tres~$\TMstroke$
+  situada a la izquierda de la «cinta», así como el código de~$\TMendtape$ al
+  comienzo de la «cinta». Por cada bloque de tres~$\TMstroke$
   (que representa un~$\TMstroke$ en la cinta de~$M_e$), escribe un $\TMstroke$
   en el extremo izquierdo de su propia cinta y borra sucesivamente la «cinta».
+  Si solo quedan bloques de dos~$\TMstroke$ (que representan~$\TMblank$),
+  también los borra.
   Cuando termina, la cinta de~$U$ contiene un único bloque de~$\TMstroke$ de
   longitud~$m$.
 
-  Si $U$ encuentra algo distinto de un bloque de tres~$\TMstroke$ en la
-  «cinta», se detiene de inmediato. Como en este caso la cinta de~$U$ no
+  Si $U$ encuentra cualquier otra cosa en la
+  «cinta», borra el resto de la «cinta», escribe $\TMblank\TMstroke$ a la
+  derecha de los~$\TMstroke$ que ya ha escrito y se detiene. Como en este caso la cinta de~$U$ no
   contiene un único bloque de~$\TMstroke$, su salida no es un número natural,
   es decir, $f(e,n)$ no está definida en este caso.
 \end{proof}

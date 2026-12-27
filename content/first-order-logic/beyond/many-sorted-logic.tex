@@ -21,7 +21,8 @@ de «clases»: la «clase» de un objeto indica el «!!{domain}» al que se
 supone que pertenece. Se tienen entonces !!{variable}s y cuantificadores
 para cada clase y, por lo general, un !!{identity} para cada una. Las
 funciones y relaciones también están «tipadas» por las clases de objetos que
-pueden tomar como argumentos. Por lo demás, se conservan las reglas usuales
+pueden tomar como argumentos; además, cada función tiene especificada la
+clase de sus resultados. Por lo demás, se conservan las reglas usuales
 de la lógica de primer orden, con versiones de las reglas de cuantificación
 repetidas para cada clase.
 
@@ -56,7 +57,10 @@ Debemos añadir axiomas que aseguren que las clases sean disjuntas ---por
 ejemplo, $\lforall[x][\lnot (\Atom{\Obj{German}}{x} \land
   \Atom{\Obj{French}}{x})]$---, así como axiomas que garanticen que «bebe
 vino» solo se cumpla para objetos que satisfacen el predicado
-$\Atom{\Obj{French}}{x}$, etcétera. Con estas convenciones y axiomas, no es
+$\Atom{\Obj{French}}{x}$, etcétera. También necesitamos axiomas que afirmen
+que cada clase es no vacía, por ejemplo, $\lexists[x][\Atom{\Obj{German}}{x}]$,
+que los !!{constant}s denotan objetos de la clase correcta y que los valores de
+los !!{function}s son de la clase correcta siempre que lo sean los argumentos. Con estas convenciones y axiomas, no es
 difícil mostrar que las !!{sentence}s multiclase se traducen en
 !!{sentence}s de primer orden y que las !!{derivation}s multiclase se
 traducen en !!{derivation}s de primer orden. Asimismo, las !!{structure}s

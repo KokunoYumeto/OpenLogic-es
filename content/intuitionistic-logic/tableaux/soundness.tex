@@ -28,8 +28,8 @@
   insatisfacibles, todo !!{tableau} para un conjunto satisfacible de
   !!{formula}s con prefijo debe tener al menos una rama abierta.
 
-  Para aplicar esta estrategia en el caso modal, debe ampliarse la
-  definición de ``satisfacible'' a los relacionales y los prefijos. Una vez hecho esto, la
+  Para aplicar esta estrategia en el caso intuicionista, debe ampliarse la
+  definición de ``satisfacible'' a los modelos relacionales y los prefijos. Una vez hecho esto, la
   demostración es directa.
 \end{explain}
 
@@ -37,8 +37,8 @@
   Sea $P$ un conjunto de prefijos, es decir, $P \subseteq (\PosInt)^* \setminus
   \{\emptyseq\}$, y sea $\mModel{M}$ un modelo. Una función~$f\colon P \to W$
   es una \emph{interpretación de}~$P$ en~$\mModel{M}$ si, siempre que
-  $\sigma$ y $\sigma.n$ estén ambos en~$P$, entonces
-  $Rf(\sigma)f(\sigma.n)$.
+  $\sigma$ y $\sigma'$ estén ambos en~$P$ y $\sigma'$ extienda a~$\sigma$, entonces
+  $Rf(\sigma)f(\sigma')$.
 
   Con respecto a una interpretación de prefijos~$P$, puede definirse:
   \begin{enumerate}
@@ -49,9 +49,9 @@
   \end{enumerate}
 \end{defn}
 
-Obsérvese que, como $R$ es reflexiva y transitiva y $\sigma.{*}$ denota
-$\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots, también se tiene que
-$Rf(\sigma)f(\sigma.{*})$. 
+Así, siempre que $\sigma$ y $\sigma.{*}$ pertenecen a~$P$, se tiene que
+$Rf(\sigma)f(\sigma.{*})$; el caso de una extensión vacía se sigue también de
+la reflexividad de~$R$. 
 
 \begin{defn}
   Sea $\Gamma$ un conjunto de !!{formula}s con prefijo, y sea $P(\Gamma)$ el
@@ -72,12 +72,13 @@ $Rf(\sigma)f(\sigma.{*})$.
 
 \begin{proof}
   Como siempre se cumple $\mSat/{M}{\lfalse}[f(\sigma)]$, un $\Gamma$ que
-  contenga $\sFmla{\True}{\lfalse}$ es insatisfacible.
+  contenga $\sFmla{\True}{\lfalse}[\sigma]$ es insatisfacible.
 
   Tampoco puede existir un modelo~$\mModel{M}$ ni una interpretación~$f$ de
-  $P(\Gamma)$ tales que se cumplan ambas. Si $\mSat{M}{!A}[f(\sigma)]$,
+  $P(\Gamma)$ tales que se cumplan tanto $\mSat{M}{!A}[f(\sigma)]$ como
+  $\mSat/{M}{!A}[f(\sigma.{*})]$. Si $\mSat{M}{!A}[f(\sigma)]$,
   entonces, por la \olref[sem][rel]{prop:true-monotonic}, como
-  $Rf(\sigma)(\sigma.{*})$, $\mSat{M}{!A}[f(\sigma)]$. Por tanto, no pueden
+  $Rf(\sigma)f(\sigma.{*})$, $\mSat{M}{!A}[f(\sigma.{*})]$. Por tanto, no pueden
   darse a la vez $\mSat{M}{!A}[f(\sigma)]$ y $\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
 
@@ -134,30 +135,35 @@ al menos una de las dos ramas resultantes es satisfacible.
   $\sFmla{\True}{!B}[\sigma]$ como $\sFmla{\True}{!C}[\sigma]$ con respecto
   a~$f$.
 \item La rama se amplía aplicando $\TRule{\False}{\lor}$ a
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: ejercicio.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: ejercicio.
 \item La rama se amplía aplicando $\TRule{\False}{\lif}$ a
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$: esto produce dos nuevas
   !!{signed formula}s en la rama, $\sFmla{\True}{!B}[\sigma.n]$ y
   $\sFmla{\False}{!C}[\sigma.n]$, donde $\sigma.n$ es un prefijo nuevo en la
-  rama; es decir, $\sigma.n \notin P(\Gamma)$. 
+  rama; es decir, $\sigma.n \notin P(\Gamma)$.
   
   Como $\Gamma$ es satisfacible, existen un $\mModel{M}$ y una
   interpretación~$f$ de $P(\Gamma)$ tales que $\mSat{M}{\Gamma}[f]$; en
-  particular, $\mSat/{M}{!B \lif !C}[f(\sigma)]$. Debe mostrarse que $\Gamma
-  \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ es satisfacible. Para ello se
+  particular, $\mSat/{M}{!B \lif !C}[f(\sigma)]$. Debe mostrarse que $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$ es satisfacible. Para ello se
   define una interpretación de $P(\Gamma) \cup \{\sigma.n\}$ como sigue:
   
   Como $\mSat/{M}{!B \lif !C}[f(\sigma)]$, existe un $w \in W$ tal que
   $Rf(\sigma)w$, $\mSat{M}{!B}[w]$ y $\mSat/{M}{!C}[w]$. Sea $f'$ como
   $f$, salvo que $f'(\sigma.n) = w$. Como $f'(\sigma) = f(\sigma)$ y
-  $Rf(\sigma)w$, se tiene $Rf'(\sigma)f'(\sigma.n)$, por lo que $f'$ es una
+  $Rf(\sigma)w$, se tiene $Rf'(\sigma)f'(\sigma.n)$. Si $\sigma$ extiende a
+  algún $\sigma' \in P(\Gamma)$, entonces $Rf(\sigma')f(\sigma)$ y, por tanto,
+  también $Rf'(\sigma')f'(\sigma.n)$, pues $R$ es transitiva. Ningún prefijo
+  de~$P(\Gamma)$ extiende a~$\sigma.n$: como todos los supuestos tienen el mismo
+  prefijo, un prefijo $\sigma.n.k$ solo puede introducirse en una rama en la que
+  ya aparece $\sigma.n$, pero $\sigma.n$ es nuevo. Por tanto, $f'$ es una
   interpretación de $P(\Gamma) \cup \{\sigma.n\}$. Evidentemente,
   $\mSat{M}{!B}[f'(\sigma.n)]$ y $\mSat/{M}{!C}[f'(\sigma.n)]$. Como
   $f(\sigma') = f'(\sigma')$ para todos los prefijos $\sigma' \in P(\Gamma)$,
   $\mSat{M}{\Gamma}[f']$. Por tanto, $\mModel{M}, f'$ satisface $\Gamma \cup
-  \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
+  \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$.
 \end{enumerate}
-Considérense ahora las posibles inferencias con dos premisas.
+Considérense ahora las posibles inferencias que dividen una rama en dos.
 \begin{enumerate}
 \item La rama se amplía aplicando $\TRule{\False}{\land}$ a
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, lo que produce dos ramas:
@@ -194,7 +200,7 @@ Si $\Gamma \Proves !A$, entonces $\Gamma \Entails !A$.
   de~$P(\Delta)$ en~$\mModel{M}$, y $\mModel{M}$ satisface~$\Delta$ con respecto
   a~$f$. Pero, por el \olref{thm:tableau-soundness}, $\Delta$ es insatisfacible,
   pues tiene un !!{tableau} cerrado, lo cual es una contradicción. Por tanto,
-  debe tenerse finalmente $\Gamma \Proves !A$.
+  debe tenerse finalmente $\Gamma \Entails !A$.
 \end{proof}
 
 \begin{cor}

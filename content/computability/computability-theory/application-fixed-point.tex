@@ -33,7 +33,7 @@ $\cfind{f(e)}$ es su función característica.
 \end{thm}
 
 \begin{proof}
-Sea $f$ una función computable cualquiera; construiremos un $e$ tal que
+Sea $f$ una función computable parcial cualquiera; construiremos un $e$ tal que
 $W_e$ sea computable, pero $\cfind{f(e)}$ no sea su función característica.
 Usando el teorema del punto fijo, podemos encontrar un índice $e$ tal que
 \[
@@ -63,8 +63,9 @@ Pero obsérvese ahora que, si $\cfind{f(e)}(0)$ está definida y es igual a
 $0$, entonces $\cfind{e}(y)$ está definida exactamente cuando $y$ es igual
 a $0$, de modo que $W_e = \{ 0 \}$. Si $\cfind{f(e)}(0)$ no está definida,
 o está definida pero no es igual a $0$, entonces $W_e = \emptyset$. En
-cualquiera de los dos casos, $\cfind{f(e)}$ no es la función característica
-de~$W_e$, pues da la respuesta incorrecta para la entrada $0$.
+cualquiera de los dos casos, $W_e$ es computable, pero $f(e)$ no está definida
+o $\cfind{f(e)}$ no es la función característica de~$W_e$, pues no da ninguna
+respuesta o da la respuesta incorrecta para la entrada $0$.
 \end{proof}
 
 \end{document}
