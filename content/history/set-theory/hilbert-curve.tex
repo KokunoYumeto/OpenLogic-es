@@ -99,7 +99,7 @@ borde del cuadrado (mediante líneas de color !!{colorC}).
 Y ahora vemos el patrón general para definir $h_{n+1}$ a partir de $h_n$.
 Por fin, definimos la curva $h$ \emph{misma} considerando el límite punto a
 punto de estas funciones sucesivas $h_1$, $h_2$, \dots\@ Es decir, para cada
-$x \in \unitsquare$:
+$x \in \unitline$:
 \begin{align*}
 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
 \end{align*}
@@ -118,8 +118,10 @@ la distancia máxima de cualquier punto a $h$ viene dada por:
 \[
 \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
 \]
-Es decir: cada punto de $\unitsquare$ está a distancia $0$ de~$h$. En otras
-palabras, cada punto de $\unitsquare$ está \emph{sobre} la curva. ¡Así que
+Es decir: cada punto de $\unitsquare$ está a distancia $0$ de~$h$. Puesto que $h$ es continua (lo mostraremos enseguida), se sigue
+que cada punto de $\unitsquare$ está \emph{sobre} la curva.\footnote{La
+imagen de una función continua en $\unitline$ es un conjunto cerrado,
+y todo punto a distancia~$0$ de un conjunto cerrado pertenece a él.} ¡Así que
 $h$ llena el espacio!{}
 
 Queda por mostrar que $h$ es, efectivamente, una \emph{curva}. Para ello,
@@ -132,31 +134,32 @@ Una curva es una aplicación continua de $\unitline$ en $\Real^2$.
 \end{defn}
 
 Esto es bastante intuitivo: una curva es, intuitivamente, una aplicación
-«suave» que lleva una línea canónica al plano $\Real^2$. Nuestra
+«sin interrupciones» que lleva una línea canónica a puntos del plano $\Real^2$. Nuestra
 función, $h$, es efectivamente una aplicación de $\unitline$ en $\Real^2$.
 Así pues, solo tenemos que mostrar que $h$ es continua. Definimos la
 continuidad en la \olref[limits]{sec} mediante la notación
 $\epsilon$/$\delta$. En lenguaje corriente, queremos establecer lo
-siguiente: \emph{si especificamos un punto $p$ en $\unitsquare$, junto con
+siguiente: \emph{si especificamos un punto $x_0$ en $\unitline$, junto con
 cualquier grado de precisión deseado $\epsilon$, podemos hallar una sección
-abierta de $\unitline$ tal que, dado cualquier $x$ en esa sección abierta,
-$h(x)$ esté a menos de $\epsilon$ de $p$.}
+abierta de $\unitline$ alrededor de~$x_0$ tal que, dado cualquier $x$ en esa sección abierta,
+$h(x)$ esté a menos de $\epsilon$ de $h(x_0)$.}
 
-Supongamos, pues, que hemos especificado $p$ y $\epsilon$. Esto equivale, en
+Supongamos, pues, que hemos especificado $x_0$ y $\epsilon$, y sea $p = h(x_0)$. Esto equivale, en
 la práctica, a trazar un círculo de centro $p$ y radio $\epsilon$ sobre
 $\unitsquare$. (El círculo puede salirse del borde de $\unitsquare$, pero
 eso no importa.) Ahora recordemos que, al describir la función $h_n$,
 trazamos una cuadrícula de $2^n \times 2^n$ sobre $\unitsquare$. Es obvio
-que, por pequeño que sea $\epsilon$, existe algún $n$ tal que alguna celda
-individual de la cuadrícula de $2^n \times 2^n$ sobre $\unitsquare$ queda
+que, por pequeño que sea $\epsilon$, existe algún $n$ tal que, en la cuadrícula de $2^n \times 2^n$ sobre $\unitsquare$,
+toda celda que contenga $p$ quede
 íntegramente dentro del círculo de centro $p$ y radio $\epsilon$.
 
-Tomemos, pues, ese $n$, y sea $I$ la mayor parte abierta de $\unitline$ que
-$h_n$ aplica íntegramente en la celda correspondiente de la cuadrícula. (Es
-claro que $(a,b)$ existe, pues ya observamos que $h_n$ pasa por todas las
-celdas de la cuadrícula de $2^n\times 2^n$.) Basta ahora mostrar que,
-siempre que $x \in I$, el punto $h(x)$ se encuentra en esa misma celda de la
-cuadrícula. Y para hacer \emph{esto}, basta mostrar que $h_m(x)$ se
+Tomemos, pues, ese $n$, y sea $I$ una parte abierta de $\unitline$ alrededor de~$x_0$ que $h_n$
+aplica íntegramente en una sola celda de la cuadrícula o, si $h_n$ pasa
+de una celda a la siguiente en~$x_0$, íntegramente en la unión de esas
+dos celdas. Basta ahora mostrar que,
+siempre que $x \in I$, el punto $h(x)$ se encuentra en la misma celda de la cuadrícula que $h_n(x)$. (Para $x = x_0$, esto
+nos dice que la celda en cuestión, o cada una de las dos celdas,
+contiene~$p$ y, por tanto, está dentro del círculo.) Y para hacer \emph{esto}, basta mostrar que $h_m(x)$ se
 encuentra en esa misma celda de la cuadrícula para cualquier $m > n$. Pero
 esto es obvio. Si consideramos qué ocurre con $h_m$ para $m > n$, vemos que
 exactamente la «misma parte» del intervalo unitario se aplica en la misma
