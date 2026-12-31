@@ -10,6 +10,16 @@
 
 \olsection{Sustitución}
 
+Tanto las !!{variable}s como los términos representan objetos, de modo que es
+natural pensar en reemplazar !!{variable}s por términos. Pero debemos tener
+cuidado: no podemos reemplazar cualquier !!{variable} que aparezca en
+!!a{formula} por cualquier término. Evidentemente, solo debemos reemplazar las
+apariciones libres de !!{variable}s. Pero también debemos evitar una situación
+en la que !!a{variable} de un término sustituto quede ligada por un
+cuantificador de la !!{formula} en la que insertamos el término. El reemplazo
+(cuidadoso) de !!a{variable} en !!a{formula} de modo que esto no ocurra se
+denomina \emph{sustitución}.
+
 \begin{defn}[Sustitución en un término]
 Definimos recursivamente $\Subst{s}{t}{x}$, el resultado de
 \emph{sustituir} por $t$ cada aparición de~$x$ en $s$:

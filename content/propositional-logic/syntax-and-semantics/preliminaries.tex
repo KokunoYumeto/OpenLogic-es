@@ -9,6 +9,9 @@
 
 \olsection{Preliminares}
 
+Necesitaremos algunos principios y conceptos para hablar de las !!{formula}s y
+demostrar cosas sobre ellas.
+
 \begin{thm}[\emph{Principio de inducción sobre !!{formula}s}] \ollabel{thm:induction} Si alguna propiedad~$P$ se cumple para todas las !!{formula}s atómicas y es tal que \begin{enumerate} \tagitem{prvNot}{se mantiene para $\lnot !A$ siempre que se mantiene para~$!A$;}{} \tagitem{prvAnd}{se mantiene para $(!A \land !B)$ siempre que se mantiene para $!A$ y~$!B$;}{} \tagitem{prvOr}{se mantiene para $(!A \lor !B)$ siempre que se mantiene para $!A$ y~$!B$;}{} \tagitem{prvIf}{se mantiene para $(!A \lif !B)$ siempre que se mantiene para $!A$ y~$!B$;}{} \tagitem{prvIff}{se cumple para $(!A \liff !B)$ siempre que se cumple para $!A$ y~$!B$;}{} \end{enumerate} entonces $P$ se cumple para todas las !!{formula}s. \end{thm}
 
 \begin{proof} Sea $S$ la colección de todas las !!{formula}s con la propiedad~$P$. Claramente $S \subseteq \Frm[L_0]$. $S$~satisface todas las condiciones de la \olref[fml]{defn:formulas}: contiene todas las !!{formula}s atómicas y está cerrado bajo !!{operator}s.  $\Frm[L_0]$ es la menor clase con estas propiedades, por lo que $\Frm[L_0] \subseteq S$. Entonces $\Frm[L_0] = S$, y cada fórmula tiene la propiedad~$P$. \end{proof}

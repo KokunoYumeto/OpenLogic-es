@@ -17,7 +17,11 @@ Una regla de inferencia es un enunciado condicional que da una condición sufici
 !B$ ya están justificadas, entonces $!B$ está justificada. Esto significa que una línea en !!a{derivation} que contiene la !!{sentence}~$!B$ está justificada, siempre que tanto $!A$ como $!A \lif !B$ (para alguna !!{sentence}~$!A$) aparezcan en la !!{derivation} antes de~$!B$.
 
 La relación $\Proves$ basada en las !!{derivation}s axiomáticas se define de la siguiente manera: $\Gamma \Proves !A$ si y solo si existe !!a{derivation} con la !!{sentence}~$!A$ como última fórmula (y toda !!{sentence} de esa !!{derivation} que esté justificada por~(2) más arriba pertenece a~$\Gamma$).  $!A$ es un teorema si~$!A$ tiene !!a{derivation} donde~$\Gamma$ está vacío, es decir, cada !!{sentence} de la !!{derivation} está justificada por (1) o~(3). Por ejemplo, aquí está !!a{derivation} que muestra que $\Proves
-!A  \lif (!B \lif (!B \lor !A))$: \begin{derivation} 1. & $!B \lif (!B \lor !A)$ \\ 2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\ 3. & $!A  \lif (!B \lif (!B \lor !A))$ \end{derivation} La !!{sentence} en la línea~1 tiene la forma del axioma $!A \lif (!A
+!A  \lif (!B \lif (!B \lor !A))$:
+\begin{derivation} 1. & $!B \lif (!B \lor !A)$ \\* 2. &
+$(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\* 3. &
+$!A  \lif (!B \lif (!B \lor !A))$ \end{derivation} La !!{sentence} en la
+línea~1 tiene la forma del axioma $!A \lif (!A
 \lor !B)$ (con los roles de $!A$ y $!B$ invertidos). La oración en la línea~2 tiene la forma del axioma $!A \lif (!B \lif !A)$. Por tanto, ambas líneas están justificadas. La línea~3 está justificada por modus ponens: si la abreviamos como $!D$, entonces la línea~2 tiene la forma $!C \lif !D$, donde $!C$ es $!B \lif (!B \lor !A)$, es decir, la línea~1.
 
 Un conjunto $\Gamma$ es inconsistente si $\Gamma \Proves \lfalse$. Un sistema de axiomas completo también demostrará que $\lfalse \lif !A$ para cualquier~$!A$, por lo que si $\Gamma$ es inconsistente, entonces $\Gamma \Proves !A$ para cualquier~$!A$.

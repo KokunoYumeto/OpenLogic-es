@@ -9,13 +9,18 @@
 \olfileid[es]{inc}{req}{crq}
 \olsection{Las funciones computables son representables en $\Th{Q}$}
 
+Para mostrar que todas las funciones computables son representables
+en~$\Th{Q}$, debemos demostrar este resultado para un modelo de computación
+específico, por ejemplo, la noción de función recursiva general. Basta
+entonces con mostrar que toda función recursiva general es representable
+en~$\Th{Q}$.
+
 \begin{thm}
 Toda función computable es representable en~$\Th{Q}$.
 \end{thm}
 
 \begin{proof}
-Para fijar ideas, y usando la tesis de Church--Turing, digamos que una función
-es computable si y solo si es recursiva general. Las funciones recursivas
+Las funciones recursivas
 generales son aquellas que pueden definirse a partir de la función cero~$\Zero$,
 la función sucesor~$\Succ$ y la función de proyección~$\Proj{n}{i}$, mediante
 composición, recursión primitiva y minimización regular. Por el
