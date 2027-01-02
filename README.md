@@ -39,6 +39,12 @@ Las últimas dos líneas compilan un capítulo. Una sección o una parte se comp
 
 Envíe las correcciones del texto como *pull request* sobre los archivos de `content/`. Si un término debería traducirse de otra manera, abra una incidencia: «X debería traducirse como Y». Los términos están en `open-logic-config.sty` y en [TERMS.tsv](TERMS.tsv).
 
+## Glosario
+
+Los términos de esta traducción están reunidos en un glosario, que cualquiera puede aprovechar para otras traducciones: [TERMS.tsv](TERMS.tsv).
+
+Todos nuestros glosarios juntos: [buscar una palabra](https://kokunoyumeto.github.io/mathematical-glossaries/) · [todas las listas con palabras españolas](https://github.com/KokunoYumeto/mathematical-glossaries/blob/main/languages/spanish.md) · [la colección completa](https://github.com/KokunoYumeto/mathematical-glossaries).
+
 ## Créditos y licencia
 
 El texto original es obra del [Open Logic Project](https://openlogicproject.org/) y de sus colaboradores. Las notas de origen de cada parte figuran en los archivos de `content/`.
